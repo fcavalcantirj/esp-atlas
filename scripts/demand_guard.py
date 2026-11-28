@@ -199,6 +199,13 @@ def check(repo: Path, *, base: str, head: str, branch: str, pr_url: str | None) 
         problems.append(f"R4 a receipt other than {key}, or a receipts top-level field, changed")
     lines.append("R4 every other candidate and receipt unchanged" if not any(p.startswith("R4") for p in problems) else "R4 see above")
 
+    # 2026-11-28: a demand PR merges through the demand canary, which never consulted the human-only list, so a
+    # resolver PR (any jr/** path) could change the switches, the reviewer or the trusted gate (#2204 widened
+    # jr/board_backfill.GATED_FIELDS). Every demand class is refused on a human-only path.
+    import code_canary
+    held = sorted(p for p in paths if code_canary.is_human_only(p))
+    if held:
+        problems.append(f"R0 a demand PR never changes a human-only path: {', '.join(held)}")
     quote = cand.get("quote") if cand.get("source") == rw.SOURCE_QUOTE and isinstance(cand.get("quote"), dict) else None
     resolver = cand.get("resolver") if cand.get("source") == rw.SOURCE_RESOLVER and isinstance(cand.get("resolver"), dict) else None
     if resolver is not None:

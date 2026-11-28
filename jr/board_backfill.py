@@ -29,6 +29,7 @@ and consistent). Non-Espressif boards are OUT of scope and are only LISTED as
 from __future__ import annotations
 
 import html
+import json
 import re
 import subprocess
 import sys
@@ -466,7 +467,9 @@ def _extract_for(text: str, url: str, missing: list[str], raw: str | None = None
 
 # The fields a machine may publish: each one's resolver passed its adversarial suite (2026-11-26). The single
 # source of truth: scripts/check_claims.py re-derives exactly these, and the tick's backfill PR carries only these.
-GATED_FIELDS = ("usb_serial", "download_mode", "getting_started")
+# 2026-11-28: read from jr/gated_fields.json, a HUMAN-ONLY file, so no machine-merged PR can widen the trusted gate
+# (resolver PR #2204 added a field here, and resolver PRs merge through the demand canary).
+GATED_FIELDS = tuple(json.loads((Path(__file__).resolve().parent / "gated_fields.json").read_text(encoding="utf-8"))["fields"])
 
 
 def gated_only(base_text: str, head_text: str) -> str | None:

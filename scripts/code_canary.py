@@ -46,7 +46,12 @@ MERGEABLE_TRIES, MERGEABLE_WAIT = 3, 3   # GitHub computes `mergeable` lazily: U
 HUMAN_ONLY = ("jr/autonomy.json", ".github/", "scripts/code_canary.py", "scripts/demand_canary.py",
               "scripts/tick_canary.py", "scripts/demand_guard.py", "scripts/receipt_guard.py", "scripts/ledger_guard.py",
               "scripts/jr_pr_guard.py", "scripts/validate_main.py", "jr/agent_review.py", "docs/REVIEW-CONTRACT.md",
-              "docs/ops/REVIEW-PROMPT.md", "scripts/check_claims.py", "scripts/data_merge.py")
+              "docs/ops/REVIEW-PROMPT.md", "scripts/check_claims.py", "scripts/data_merge.py", "jr/gated_fields.json")
+
+
+def is_human_only(path: str) -> bool:
+    """One rule for every canary and guard: a path in HUMAN_ONLY, or under one of its directories."""
+    return any(path == h or (h.endswith("/") and path.startswith(h)) for h in HUMAN_ONLY)
 
 
 def human_only_paths(gh, repo_slug: str, pr: int) -> list[str] | None:
@@ -58,7 +63,7 @@ def human_only_paths(gh, repo_slug: str, pr: int) -> list[str] | None:
     files = [f.get("path", "") for f in (doc.get("files") or []) if isinstance(f, dict)]
     if not files or int(doc.get("changedFiles") or 0) != len(files):
         return None
-    return [p for p in files if any(p == h or (h.endswith("/") and p.startswith(h)) for h in HUMAN_ONLY)]
+    return [p for p in files if is_human_only(p)]
 Unreadable = demand_canary.Unreadable
 
 
