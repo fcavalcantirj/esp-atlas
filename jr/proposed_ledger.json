@@ -4136,6 +4136,14 @@
       "status": "rejected",
       "timestamp": "2026-11-08T20:00:54.954530+00:00"
     },
+    "esp32-i2s-microphone-stream": {
+      "expires": "2026-12-28T18:00:33.698986+00:00",
+      "id": "esp32-i2s-microphone-stream",
+      "pr_ref": null,
+      "repo": "sadteeto/esp32-i2s-microphone-stream",
+      "status": "seen",
+      "timestamp": "2026-11-28T18:00:33.698986+00:00"
+    },
     "esp32-iphone-agent": {
       "expires": "2027-01-25T00:03:29+00:00",
       "history": [
@@ -19348,6 +19356,15 @@
       "status": "rejected",
       "timestamp": "2026-11-22T20:00:33.232813+00:00"
     },
+    "repo-note:aliakrami1375/esp32-hdwallet": {
+      "expires": "2026-12-28T18:00:33.698986+00:00",
+      "id": "repo-note:aliakrami1375/esp32-hdwallet",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "aliakrami1375/esp32-hdwallet",
+      "status": "rejected",
+      "timestamp": "2026-11-28T18:00:33.698986+00:00"
+    },
     "repo-note:alienatedsec/solis-ha-modbus-cloud": {
       "expires": "2026-12-25T23:00:35.749165+00:00",
       "id": "repo-note:alienatedsec/solis-ha-modbus-cloud",
@@ -22741,6 +22758,24 @@
       "status": "rejected",
       "timestamp": "2026-11-27T23:00:33.239975+00:00"
     },
+    "repo-note:khoih-prog/asyncesp32_w5500_manager": {
+      "expires": "2027-02-26T18:00:33.698986+00:00",
+      "id": "repo-note:khoih-prog/asyncesp32_w5500_manager",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/asyncesp32_w5500_manager is archived",
+      "repo": "khoih-prog/asyncesp32_w5500_manager",
+      "status": "rejected",
+      "timestamp": "2026-11-28T18:00:33.698986+00:00"
+    },
+    "repo-note:khoih-prog/asynchttpsrequest_esp32_ethernet": {
+      "expires": "2027-02-26T18:00:33.698986+00:00",
+      "id": "repo-note:khoih-prog/asynchttpsrequest_esp32_ethernet",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/asynchttpsrequest_esp32_ethernet is archived",
+      "repo": "khoih-prog/asynchttpsrequest_esp32_ethernet",
+      "status": "rejected",
+      "timestamp": "2026-11-28T18:00:33.698986+00:00"
+    },
     "repo-note:khoih-prog/asynchttpsrequest_generic": {
       "expires": "2027-02-25T18:00:33.572951+00:00",
       "id": "repo-note:khoih-prog/asynchttpsrequest_generic",
@@ -22804,6 +22839,15 @@
       "status": "rejected",
       "timestamp": "2026-11-19T18:00:33.048349+00:00"
     },
+    "repo-note:khoih-prog/esp32_new_timerinterrupt": {
+      "expires": "2027-02-26T18:00:33.698986+00:00",
+      "id": "repo-note:khoih-prog/esp32_new_timerinterrupt",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/esp32_new_timerinterrupt is archived",
+      "repo": "khoih-prog/esp32_new_timerinterrupt",
+      "status": "rejected",
+      "timestamp": "2026-11-28T18:00:33.698986+00:00"
+    },
     "repo-note:khoih-prog/esp32_pwm": {
       "expires": "2027-02-17T18:00:33.048349+00:00",
       "id": "repo-note:khoih-prog/esp32_pwm",
@@ -22839,6 +22883,15 @@
       "repo": "khoih-prog/esp_doubleresetdetector",
       "status": "rejected",
       "timestamp": "2026-11-19T01:00:32.121052+00:00"
+    },
+    "repo-note:khoih-prog/esp_multiresetdetector": {
+      "expires": "2027-02-26T18:00:33.698986+00:00",
+      "id": "repo-note:khoih-prog/esp_multiresetdetector",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/esp_multiresetdetector is archived",
+      "repo": "khoih-prog/esp_multiresetdetector",
+      "status": "rejected",
+      "timestamp": "2026-11-28T18:00:33.698986+00:00"
     },
     "repo-note:khoih-prog/esp_wifimanager": {
       "expires": "2027-02-15T01:00:31.817229+00:00",
@@ -23722,6 +23775,15 @@
       "status": "rejected",
       "timestamp": "2026-11-22T04:00:33.436471+00:00"
     },
+    "repo-note:mauriciobarroso/bme68x_lib": {
+      "expires": "2026-12-28T18:00:33.698986+00:00",
+      "id": "repo-note:mauriciobarroso/bme68x_lib",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "mauriciobarroso/bme68x_lib",
+      "status": "rejected",
+      "timestamp": "2026-11-28T18:00:33.698986+00:00"
+    },
     "repo-note:maxethis/housemaxer": {
       "expires": "2026-12-27T11:00:32.872945+00:00",
       "id": "repo-note:maxethis/housemaxer",
@@ -24243,6 +24305,15 @@
       "repo": "ndom91/crowpanel-homelab-dashboard",
       "status": "rejected",
       "timestamp": "2026-11-18T16:00:32.097075+00:00"
+    },
+    "repo-note:neilbalch/esp32-freertos-tutorial": {
+      "expires": "2026-12-28T18:00:33.698986+00:00",
+      "id": "repo-note:neilbalch/esp32-freertos-tutorial",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "neilbalch/esp32-freertos-tutorial",
+      "status": "rejected",
+      "timestamp": "2026-11-28T18:00:33.698986+00:00"
     },
     "repo-note:neoforge2/streamdeck-esp": {
       "expires": "2026-12-28T03:00:33.452622+00:00",
@@ -26566,6 +26637,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T15:00:31.763832+00:00"
     },
+    "repo-note:stocyr/sourdoughmonitor": {
+      "expires": "2026-12-28T18:00:33.698986+00:00",
+      "id": "repo-note:stocyr/sourdoughmonitor",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "stocyr/sourdoughmonitor",
+      "status": "rejected",
+      "timestamp": "2026-11-28T18:00:33.698986+00:00"
+    },
     "repo-note:storagebits/kronograf": {
       "expires": "2026-12-22T07:00:33.373089+00:00",
       "id": "repo-note:storagebits/kronograf",
@@ -27735,6 +27815,15 @@
       "repo": "zarcolio/flipperzero",
       "status": "rejected",
       "timestamp": "2026-11-18T13:00:31.999065+00:00"
+    },
+    "repo-note:zcattacz/mqtt_as": {
+      "expires": "2026-12-28T18:00:33.698986+00:00",
+      "id": "repo-note:zcattacz/mqtt_as",
+      "pr_ref": null,
+      "reason": "stopword_name: 'mqtt_as' names a radio, not a firmware",
+      "repo": "zcattacz/mqtt_as",
+      "status": "rejected",
+      "timestamp": "2026-11-28T18:00:33.698986+00:00"
     },
     "repo-note:zer0-bit/gaggiuino": {
       "expires": "2026-12-19T15:00:33.556715+00:00",
@@ -30834,6 +30923,7 @@
     "alexkid77/esp32_quake2": "repo-note:alexkid77/esp32_quake2",
     "alexkid77/openlara_esp32p4": "repo-note:alexkid77/openlara_esp32p4",
     "alexsantini10/rilevazioni-temperatura-multisistema": "repo-note:alexsantini10/rilevazioni-temperatura-multisistema",
+    "aliakrami1375/esp32-hdwallet": "repo-note:aliakrami1375/esp32-hdwallet",
     "alienatedsec/solis-ha-modbus-cloud": "repo-note:alienatedsec/solis-ha-modbus-cloud",
     "aliengreen/esp32_uart_bridge": "repo-note:aliengreen/esp32_uart_bridge",
     "aliense44/firmware": "repo-note:aliense44/firmware",
@@ -31838,6 +31928,8 @@
     "keralots/smalloled-pcmonitor": "repo-note:keralots/smalloled-pcmonitor",
     "kestrelrain/m5cardputer_display_off": "m5cardputer-display-off",
     "khlebobul/esp_ble_finder": "repo-note:khlebobul/esp_ble_finder",
+    "khoih-prog/asyncesp32_w5500_manager": "repo-note:khoih-prog/asyncesp32_w5500_manager",
+    "khoih-prog/asynchttpsrequest_esp32_ethernet": "repo-note:khoih-prog/asynchttpsrequest_esp32_ethernet",
     "khoih-prog/asynchttpsrequest_generic": "repo-note:khoih-prog/asynchttpsrequest_generic",
     "khoih-prog/asyncmqtt_esp32": "repo-note:khoih-prog/asyncmqtt_esp32",
     "khoih-prog/asynctcp_ssl": "repo-note:khoih-prog/asynctcp_ssl",
@@ -31845,10 +31937,12 @@
     "khoih-prog/blynk_async_wm": "repo-note:khoih-prog/blynk_async_wm",
     "khoih-prog/esp32_fastpwm": "repo-note:khoih-prog/esp32_fastpwm",
     "khoih-prog/esp32_isr_servo": "repo-note:khoih-prog/esp32_isr_servo",
+    "khoih-prog/esp32_new_timerinterrupt": "repo-note:khoih-prog/esp32_new_timerinterrupt",
     "khoih-prog/esp32_pwm": "repo-note:khoih-prog/esp32_pwm",
     "khoih-prog/esp32timerinterrupt": "repo-note:khoih-prog/esp32timerinterrupt",
     "khoih-prog/esp8266timerinterrupt": "repo-note:khoih-prog/esp8266timerinterrupt",
     "khoih-prog/esp_doubleresetdetector": "repo-note:khoih-prog/esp_doubleresetdetector",
+    "khoih-prog/esp_multiresetdetector": "repo-note:khoih-prog/esp_multiresetdetector",
     "khoih-prog/esp_wifimanager": "repo-note:khoih-prog/esp_wifimanager",
     "khoih-prog/esp_wifimanager_lite": "repo-note:khoih-prog/esp_wifimanager_lite",
     "khoih-prog/espasync_wifimanager": "repo-note:khoih-prog/espasync_wifimanager",
@@ -32971,6 +33065,7 @@
     "matthias-bs/m5serialpngcapture": "repo-note:matthias-bs/m5serialpngcapture",
     "matthias-bs/sx1276_radio_lite": "repo-note:matthias-bs/sx1276_radio_lite",
     "mauricioaalmeida/m5stickc-plus2-avionics-vario": "m5stickc-plus2-avionics-vario",
+    "mauriciobarroso/bme68x_lib": "repo-note:mauriciobarroso/bme68x_lib",
     "maxethis/housemaxer": "repo-note:maxethis/housemaxer",
     "maxgramser/homeassistant_espscreen": "repo-note:maxgramser/homeassistant_espscreen",
     "maxhayim/cardmesh": "cardmesh",
@@ -33115,6 +33210,7 @@
     "nateyo/heltec-t114-platformio-base": "repo-note:nateyo/heltec-t114-platformio-base",
     "ndom91/crowpanel-homelab-dashboard": "repo-note:ndom91/crowpanel-homelab-dashboard",
     "negawatt": "negawatt",
+    "neilbalch/esp32-freertos-tutorial": "repo-note:neilbalch/esp32-freertos-tutorial",
     "neodoggy/bettermochi": "bettermochi",
     "neoforge2/streamdeck-esp": "repo-note:neoforge2/streamdeck-esp",
     "neoxharsh/esp32-gui-flasher": "repo-note:neoxharsh/esp32-gui-flasher",
@@ -33454,6 +33550,7 @@
     "sabas1080/libraryepd": "repo-note:sabas1080/libraryepd",
     "sacriphanius/wdgwatch": "wdgwatch",
     "sacriphanius/zhilly": "zhilly",
+    "sadteeto/esp32-i2s-microphone-stream": "esp32-i2s-microphone-stream",
     "saitekez/remotedeck-app": "repo-note:saitekez/remotedeck-app",
     "sakkra-adv/battleship": "battleship",
     "sakkra-adv/magic8ball": "magic8ball",
@@ -33636,6 +33733,7 @@
     "stewmoss/cardputer-wardriver": "cardputer-wardriver",
     "stickfirmware/stick": "repo-note:stickfirmware/stick",
     "stm32duino/arduino_core_stm32": "repo-note:stm32duino/arduino_core_stm32",
+    "stocyr/sourdoughmonitor": "repo-note:stocyr/sourdoughmonitor",
     "stonedev-app/atoms3rss": "atoms3rss",
     "storagebits/kronograf": "repo-note:storagebits/kronograf",
     "stryderuk/bluetoothhid": "repo-note:stryderuk/bluetoothhid",
@@ -33954,6 +34052,7 @@
     "zaratton/cardputermidimonitor": "cardputermidimonitor",
     "zarcolio/flipperzero": "repo-note:zarcolio/flipperzero",
     "zbruceli/meshcore_cardputer": "meshcore-cardputer",
+    "zcattacz/mqtt_as": "repo-note:zcattacz/mqtt_as",
     "zedward856-spec/breach_os": "breach-os",
     "zeloksa/ai-offline-chat-adv": "ai-offline-chat-adv",
     "zeloksa/cardputer-adv-csi-radar": "cardputer-adv-csi-radar",
