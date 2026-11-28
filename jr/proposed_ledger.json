@@ -766,13 +766,14 @@
       "timestamp": "2026-11-10T04:00:55.198965+00:00"
     },
     "awokxdag": {
+      "expired_at": "2026-11-28T21:00:41.619216+00:00",
       "expires": "2026-11-28T20:00:59.735845+00:00",
       "id": "awokxdag",
       "pr_ref": null,
       "reason": "below_floor: 20 stars / 3 forks",
       "repo": "dagnazty/awokxdag",
       "repo_id": 1339111780,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-10-29T20:00:59.735845+00:00"
     },
     "axisorange": {
@@ -4387,6 +4388,14 @@
       "repo": "jtroyer76/esp32_winkeyer",
       "status": "seen",
       "timestamp": "2026-11-27T06:00:33.568785+00:00"
+    },
+    "esp32c5-rf-gadget": {
+      "expires": "2026-12-28T21:00:41.619216+00:00",
+      "id": "esp32c5-rf-gadget",
+      "pr_ref": null,
+      "repo": "atul-8/esp32c5-rf-gadget",
+      "status": "seen",
+      "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "esp32marauder": {
       "id": "esp32marauder",
@@ -19450,6 +19459,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
+    "repo-note:ammarjmahmood/rebot-phone-teleop": {
+      "expires": "2026-12-28T21:00:41.619216+00:00",
+      "id": "repo-note:ammarjmahmood/rebot-phone-teleop",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ammarjmahmood/rebot-phone-teleop",
+      "status": "rejected",
+      "timestamp": "2026-11-28T21:00:41.619216+00:00"
+    },
     "repo-note:andreafuzz/ble_presskey": {
       "expires": "2026-12-21T04:00:32.449949+00:00",
       "id": "repo-note:andreafuzz/ble_presskey",
@@ -23086,6 +23104,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
+    "repo-note:kiwibryn/seeedlorae5lorawan-netnf": {
+      "expires": "2026-12-28T21:00:41.619216+00:00",
+      "id": "repo-note:kiwibryn/seeedlorae5lorawan-netnf",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'library'",
+      "repo": "kiwibryn/seeedlorae5lorawan-netnf",
+      "status": "rejected",
+      "timestamp": "2026-11-28T21:00:41.619216+00:00"
+    },
     "repo-note:kiwibryn/seeedlorae5lorawan-tinyclr": {
       "expires": "2026-12-27T21:00:33.512014+00:00",
       "id": "repo-note:kiwibryn/seeedlorae5lorawan-tinyclr",
@@ -24211,6 +24238,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
+    "repo-note:mouseart2025/rebot-arm-skills": {
+      "expires": "2026-12-28T21:00:41.619216+00:00",
+      "id": "repo-note:mouseart2025/rebot-arm-skills",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "mouseart2025/rebot-arm-skills",
+      "status": "rejected",
+      "timestamp": "2026-11-28T21:00:41.619216+00:00"
+    },
     "repo-note:mozgi512/clientre5": {
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "repo-note:mozgi512/clientre5",
@@ -24381,6 +24417,15 @@
       "repo": "neilbalch/esp32-freertos-tutorial",
       "status": "rejected",
       "timestamp": "2026-11-28T18:00:33.698986+00:00"
+    },
+    "repo-note:nemethhh/xiao-nrf-openthread": {
+      "expires": "2026-12-28T21:00:41.619216+00:00",
+      "id": "repo-note:nemethhh/xiao-nrf-openthread",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "nemethhh/xiao-nrf-openthread",
+      "status": "rejected",
+      "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:neoforge2/streamdeck-esp": {
       "expires": "2026-12-28T03:00:33.452622+00:00",
@@ -24606,6 +24651,15 @@
       "repo": "nvmedeiros/module3sjnm",
       "status": "rejected",
       "timestamp": "2026-11-18T08:00:31.492566+00:00"
+    },
+    "repo-note:nyannkov/electronic-music-box": {
+      "expires": "2026-12-28T21:00:41.619216+00:00",
+      "id": "repo-note:nyannkov/electronic-music-box",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "nyannkov/electronic-music-box",
+      "status": "rejected",
+      "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:ob-f/openbot": {
       "expires": "2026-12-18T15:00:31.763832+00:00",
@@ -26146,6 +26200,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T06:00:32.296687+00:00"
     },
+    "repo-note:silver2row/motorbridge": {
+      "expires": "2026-12-28T21:00:41.619216+00:00",
+      "id": "repo-note:silver2row/motorbridge",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "silver2row/motorbridge",
+      "status": "rejected",
+      "timestamp": "2026-11-28T21:00:41.619216+00:00"
+    },
     "repo-note:simisimis/blinkmeter": {
       "expires": "2026-12-17T20:00:31.733970+00:00",
       "id": "repo-note:simisimis/blinkmeter",
@@ -26181,6 +26244,15 @@
       "repo": "simplefoc/arduino-foc",
       "status": "rejected",
       "timestamp": "2026-11-19T15:00:33.556715+00:00"
+    },
+    "repo-note:siyka-au/kicad": {
+      "expires": "2026-12-28T21:00:41.619216+00:00",
+      "id": "repo-note:siyka-au/kicad",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'Library'",
+      "repo": "siyka-au/kicad",
+      "status": "rejected",
+      "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:skobkin/antenna-stats": {
       "expires": "2026-12-28T09:00:39.811039+00:00",
@@ -26830,6 +26902,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T11:00:31.972357+00:00"
     },
+    "repo-note:tannernelson16/garden_sensor": {
+      "expires": "2026-12-28T21:00:41.619216+00:00",
+      "id": "repo-note:tannernelson16/garden_sensor",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "tannernelson16/garden_sensor",
+      "status": "rejected",
+      "timestamp": "2026-11-28T21:00:41.619216+00:00"
+    },
     "repo-note:tasmoadmin/tasmoadmin": {
       "expires": "2026-12-27T11:00:32.872945+00:00",
       "id": "repo-note:tasmoadmin/tasmoadmin",
@@ -26919,6 +27000,15 @@
       "repo": "tech1k/helloesp",
       "status": "rejected",
       "timestamp": "2026-11-21T19:01:00.686047+00:00"
+    },
+    "repo-note:telepath/grove-case": {
+      "expires": "2026-12-28T21:00:41.619216+00:00",
+      "id": "repo-note:telepath/grove-case",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "telepath/grove-case",
+      "status": "rejected",
+      "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:th3-priest/vigilance": {
       "expires": "2026-12-17T12:00:31.695549+00:00",
@@ -31058,6 +31148,7 @@
     "amiika/bytebed": "bytebed",
     "amin45mh/custom-m5core2-factorytest": "custom-m5core2-factorytest",
     "amirbawab/avr-cheat-sheet": "repo-note:amirbawab/avr-cheat-sheet",
+    "ammarjmahmood/rebot-phone-teleop": "repo-note:ammarjmahmood/rebot-phone-teleop",
     "ampixa/sanotts": "sanotts",
     "andgohq/seed-phrase-checker": "seed-phrase-checker",
     "andjiang0083/cardputer-charge-station": "cardputer-charge-station",
@@ -31156,6 +31247,7 @@
     "atomnft/rogue-radar": "rogue-radar",
     "atomozero/sestriere": "sestriere",
     "atomvm/atomvm": "repo-note:atomvm/atomvm",
+    "atul-8/esp32c5-rf-gadget": "esp32c5-rf-gadget",
     "audiophyl/heltec_tinkering": "repo-note:audiophyl/heltec_tinkering",
     "aussie5380/chirpr-os---t-deck-pro": "chirpr-os-t-deck-pro",
     "austinmesh/www": "repo-note:austinmesh/www",
@@ -32086,6 +32178,7 @@
     "kiwibryn/rfm9xlora-netmf": "repo-note:kiwibryn/rfm9xlora-netmf",
     "kiwibryn/rfm9xlora-tinyclr": "repo-note:kiwibryn/rfm9xlora-tinyclr",
     "kiwibryn/seeedlorae5lorawan-netcore": "repo-note:kiwibryn/seeedlorae5lorawan-netcore",
+    "kiwibryn/seeedlorae5lorawan-netnf": "repo-note:kiwibryn/seeedlorae5lorawan-netnf",
     "kiwibryn/seeedlorae5lorawan-tinyclr": "repo-note:kiwibryn/seeedlorae5lorawan-tinyclr",
     "kiwibryn/sx127x-netcore": "repo-note:kiwibryn/sx127x-netcore",
     "kkq-kkq/m5stickc-audiospectrum": "m5stickc-audiospectrum",
@@ -33282,6 +33375,7 @@
     "moskic/m5stopwatch-userdemo-arduino": "m5stopwatch-userdemo-arduino",
     "moskic/simple-pomodoro-timer": "simple-pomodoro-timer",
     "mostlywithinspec/network-goblin-db1": "repo-note:mostlywithinspec/network-goblin-db1",
+    "mouseart2025/rebot-arm-skills": "repo-note:mouseart2025/rebot-arm-skills",
     "moy-lightening-firmware/m5-cardputer-sd-security-firmware": "m5-cardputer-sd-security-firmware",
     "mozgi512/clientre5": "repo-note:mozgi512/clientre5",
     "mpwrd-os/mpwrd-os": "repo-note:mpwrd-os/mpwrd-os",
@@ -33329,6 +33423,7 @@
     "ndom91/crowpanel-homelab-dashboard": "repo-note:ndom91/crowpanel-homelab-dashboard",
     "negawatt": "negawatt",
     "neilbalch/esp32-freertos-tutorial": "repo-note:neilbalch/esp32-freertos-tutorial",
+    "nemethhh/xiao-nrf-openthread": "repo-note:nemethhh/xiao-nrf-openthread",
     "neodoggy/bettermochi": "bettermochi",
     "neoforge2/streamdeck-esp": "repo-note:neoforge2/streamdeck-esp",
     "neoxharsh/esp32-gui-flasher": "repo-note:neoxharsh/esp32-gui-flasher",
@@ -33396,6 +33491,7 @@
     "nuto/loratemperaturesensor": "repo-note:nuto/loratemperaturesensor",
     "nvmedeiros/module3sjnm": "repo-note:nvmedeiros/module3sjnm",
     "nw-lab/easyshortcutkey": "easyshortcutkey",
+    "nyannkov/electronic-music-box": "repo-note:nyannkov/electronic-music-box",
     "nyatla/geoputer": "geoputer",
     "ob-f/openbot": "repo-note:ob-f/openbot",
     "ocean-lhy/m5stopwatch-diy-badge": "m5stopwatch-diy-badge",
@@ -33750,12 +33846,14 @@
     "silent-brad/gol_esp32_nim": "repo-note:silent-brad/gol_esp32_nim",
     "siliconlabssoftware/arduino": "repo-note:siliconlabssoftware/arduino",
     "silvainobsolete395/ant-card": "repo-note:silvainobsolete395/ant-card",
+    "silver2row/motorbridge": "repo-note:silver2row/motorbridge",
     "simisimis/blinkmeter": "repo-note:simisimis/blinkmeter",
     "simon-nunez-aschenbrenner/bloom-mcu": "repo-note:simon-nunez-aschenbrenner/bloom-mcu",
     "simondo/unsure-hub": "repo-note:simondo/unsure-hub",
     "simont73/schimihack": "schimihack",
     "simplefoc/arduino-foc": "repo-note:simplefoc/arduino-foc",
     "sira-fiinikkusu/reterminal-sticky-voice-companion": "reterminal-sticky-voice-companion",
+    "siyka-au/kicad": "repo-note:siyka-au/kicad",
     "sjoyce1/plai-meshcore": "plai-meshcore",
     "skizzophrenic/squachwatch-cyd": "squachwatch-cyd",
     "skobkin/antenna-stats": "repo-note:skobkin/antenna-stats",
@@ -33885,6 +33983,7 @@
     "taligentx/dsckeybusinterface": "repo-note:taligentx/dsckeybusinterface",
     "tangeai/xiaotai": "xiaotai",
     "tangeai/xiaotai-esp32": "xiaotai-esp32",
+    "tannernelson16/garden_sensor": "repo-note:tannernelson16/garden_sensor",
     "taraskad3o/fox-hunt-for-m5sticks3": "fox-hunt-for-m5sticks3",
     "taraskad3o/m5stack-atoms3-ble-remote-for-canon": "m5stack-atoms3-ble-remote-for-canon",
     "taraskad3o/sticks3-canonremote": "sticks3-canonremote",
@@ -33902,6 +34001,7 @@
     "teapot174/esp-graber": "esp-graber",
     "tech1k/helloesp": "repo-note:tech1k/helloesp",
     "technoblogy/ulisp-cardputer": "ulisp-cardputer",
+    "telepath/grove-case": "repo-note:telepath/grove-case",
     "temporal/nyan-mode": "nyan",
     "tesa-klebeband/esp32-deauther": "esp32-deauther",
     "th3-priest/vigilance": "repo-note:th3-priest/vigilance",
