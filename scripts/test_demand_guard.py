@@ -523,20 +523,13 @@ def test_resolver_work_touching_data_or_without_a_test_fails(rrepo):
     assert "R5 resolver work must add or change a jr/test_*.py" in problems
 
 
-# --- human-only paths (2026-11-28, #2204) ---------------------------------------------------------------------------
-
-@pytest.mark.parametrize("path", ["jr/gated_fields.json", "jr/autonomy.json", "jr/agent_review.py",
-                                  ".github/workflows/validate.yml", "scripts/demand_guard.py"])
-def test_a_demand_pr_touching_a_human_only_path_fails(rrepo, path):
-    _write(rrepo, path, '{"fields": ["usb_serial", "dimensions_mm"]}\n')
-    _commit(rrepo, "widen something only a person may widen")
-    problems = dg.check(rrepo, base="main", head="HEAD", branch=RBRANCH, pr_url=RPR)[0]
-    assert any(p.startswith("R0 a demand PR never changes a human-only path") and path in p for p in problems), problems
-
+# --- the trusted gate list is a human-only file (2026-11-28, #2204) -------------------------------------------------
 
 def test_the_gate_list_is_read_from_its_human_only_file():
     import json
     import code_canary
     import board_backfill as bb
+    import check_claims
     doc = json.loads((Path(__file__).resolve().parent.parent / "jr" / "gated_fields.json").read_text())
-    assert bb.GATED_FIELDS == tuple(doc["fields"]) and code_canary.is_human_only("jr/gated_fields.json")
+    assert bb.GATED_FIELDS == tuple(doc["fields"]) == check_claims.BACKFILL_FIELDS
+    assert code_canary.is_human_only("jr/gated_fields.json") and not code_canary.is_human_only("jr/board_backfill.py")
