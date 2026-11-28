@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import BrowseSection, { type BrowseItem } from "@/components/BrowseSection";
 import JsonLd from "@/components/JsonLd";
 import { fetchFacets } from "@/lib/api-server";
@@ -7,16 +8,18 @@ import { OG_IMAGE, SITE_NAME } from "@/lib/site";
 import { brandsIndexGraph } from "@/lib/structured-data";
 
 // Index of every vendor/brand in the dataset, from the API's facets (the counts
-// are the core's). Incremental static like "/": regenerated every five minutes,
-// so the build-time render (API not running → empty list, noindex) is replaced
-// within minutes of the first request. The fetch never throws.
-export const revalidate = 300;
+// are the core's). The fetch never throws.
+// Rendered at request time (connection()), never prerendered: `next build` reads no catalog (lib/api-server
+// isBuildPhase), so a build-time render was the empty, noindexed index, and Vercel served it to the first
+// visitor after every deploy (2026-11-28: crawlers met noindex on all four typed indexes). The catalog fetch
+// keeps its Data Cache entry (next.revalidate + tags in api-server): the API is not re-read per request.
 
 const TITLE = "ESP32 boards and modules by brand";
 const DESCRIPTION =
   "Every vendor and brand in the esp-atlas dataset — Espressif, Adafruit, M5Stack, LILYGO, Seeed and more — with their datasheet-verified ESP32 boards and modules.";
 
 export async function generateMetadata(): Promise<Metadata> {
+  await connection();
   const facets = await fetchFacets();
   return {
     title: TITLE,
@@ -30,6 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BrandsPage() {
+  await connection();
   const facets = await fetchFacets();
   const brands = facets.status === "ok" ? facets.data.vendor_or_brand : [];
   const items: BrowseItem[] = brands.map((b) => ({
