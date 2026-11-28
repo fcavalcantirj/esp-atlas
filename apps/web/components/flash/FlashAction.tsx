@@ -12,7 +12,7 @@ import { flashOpenPlan, flashPanelContent, inBrowserRail, installBlocked, type F
 import { flashMethodLabel } from "@/lib/format";
 import { hostOf } from "@/lib/analytics";
 import { downloadModeView, type DownloadMode } from "@/lib/troubleshooter";
-import { elapsedBucket, flashOutcome, isInstallDialogFor } from "@/lib/flash-outcome";
+import { dialogStep, elapsedBucket, flashOutcome, isInstallDialogFor } from "@/lib/flash-outcome";
 
 // The Flash Wizard's per-recipe action (SPEC-wizard "The Flash Wizard" + P2b).
 // Opening the panel decides the rail: the manifest URL is preflighted and only a
@@ -190,8 +190,31 @@ export default function FlashAction({
         elapsed: started === null ? undefined : elapsedBucket(Date.now() - started),
       });
     };
+    // The steps between the click and a closed dialog (lib/flash-outcome dialogStep): the install dialog opening
+    // (a port was picked and opened), or the "no port selected" dialog (the picker was cancelled; connect() then
+    // opens no install dialog, so `closed` never fires and this is the attempt's only outcome).
+    const observer = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          const step = dialogStep(node as Parameters<typeof dialogStep>[0], readyManifest, connectedAt.current !== null);
+          if (step === "dialog") track("flash_dialog", { recipe_id: recipe.id, method });
+          if (step === "no_port") {
+            const started = connectedAt.current;
+            connectedAt.current = null;
+            track("flash_outcome", {
+              recipe_id: recipe.id, method, result: "no_port", stage: "port_picker",
+              elapsed: started === null ? undefined : elapsedBucket(Date.now() - started),
+            });
+          }
+        }
+      }
+    });
+    observer.observe(document.body, { childList: true });
     document.addEventListener("closed", onClosed);
-    return () => document.removeEventListener("closed", onClosed);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("closed", onClosed);
+    };
   }, [readyManifest, recipe.id, method]);
 
   // A <details> toggled open before hydration never fires onToggle: catch up on mount.
