@@ -3,6 +3,9 @@
 // record (the .md in a board / module / SoC directory, or any .md in a firmware directory) or one of its recipes (data/recipes/<b>__<f>/recipe.md,
 // matched by the recipe's own `board:` / `firmware:` fields). signals.json (popularity) never counts.
 //
+// Dates follow main's first-parent history: the committer date of the commit (or merge) that last changed the file
+// on main.
+//
 // No clock is ever read: a date that git cannot give is omitted. Vercel clones shallow (11 commits on
 // 2026-11-28) and with no `origin` remote, where `git log` dates are wrong, so a shallow clone is deepened from
 // the repository's public URL (Vercel's own VERCEL_GIT_* variables); if that fails the output file is removed and
@@ -122,7 +125,10 @@ export function generate({ cwd = process.cwd(), env = process.env, output = OUTP
     rmSync(output, { force: true });
     return { written: false, reason: missing };
   }
-  const lastByPath = parseGitLog(git(root, ["log", "--format=%x00%cI", "--name-only", "--", "data"]));
+  // Main's own line only (--first-parent), each merge listed by what it changed against main
+  // (--diff-merges=first-parent): a branch that edited a record and reverted it before merging moves nothing, and a
+  // kept change is dated when it reached main (review BLOCK on #2200, 2026-11-28).
+  const lastByPath = parseGitLog(git(root, ["log", "--first-parent", "--diff-merges=first-parent", "--format=%x00%cI", "--name-only", "--", "data"]));
   const records = git(root, ["ls-files", "--", "data"]).split("\n")
     .filter(isRecordPath)
     .map((path) => ({ path, fields: frontmatterFields(readFileSync(join(root, path), "utf8")) }));

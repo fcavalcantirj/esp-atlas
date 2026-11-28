@@ -180,3 +180,35 @@ test("every committed part, firmware and recipe record in this repository is one
   assert.ok(files.length > 0);
   assert.deepEqual(files.filter((path) => !isRecordPath(path)), []);
 });
+
+function gitAt(repo: string, date: string, args: string[]) {
+  execFileSync("git", ["-C", repo, ...GIT, ...args], { env: { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date } });
+}
+
+// Review BLOCK on #2200 (2026-11-28): one whole-tree `git log -- data` listed files a branch edited and then
+// reverted before merging, so 13 boards got the date of the revert although main's file never changed. Dates are
+// read along main's own first-parent line, each merge counted by what it changed on main.
+test("a branch that edits a record and reverts it before merging does not move the record's date", () => {
+  const repo = mkdtempSync(join(tmpdir(), "lastmod-revert-"));
+  try {
+    execFileSync("git", ["-C", repo, "init", "-q", "-b", "main"]);
+    commitAt(repo, "2026-09-30T14:22:46-03:00", {
+      "data/boards/um/tinys3/board.md": "---\nid: tinys3\n---\n",
+      "data/boards/um/pros3/board.md": "---\nid: pros3\n---\n",
+    });
+    gitAt(repo, "2026-11-20T00:00:00Z", ["checkout", "-q", "-b", "jr/tick"]);
+    commitAt(repo, "2026-11-21T00:00:00Z", { "data/boards/um/tinys3/board.md": "---\nid: tinys3\nplatformio: x\n---\n" });
+    commitAt(repo, "2026-11-22T08:28:01-03:00", { "data/boards/um/tinys3/board.md": "---\nid: tinys3\n---\n" });
+    commitAt(repo, "2026-11-22T09:00:00Z", { "data/boards/um/pros3/board.md": "---\nid: pros3\nusb: kept\n---\n" });
+    gitAt(repo, "2026-11-23T10:00:00Z", ["checkout", "-q", "main"]);
+    gitAt(repo, "2026-11-23T10:00:00Z", ["merge", "-q", "--no-ff", "-m", "Merge jr/tick", "jr/tick"]);
+    const out = join(repo, "out.json");
+    assert.equal(generate({ cwd: repo, env: {}, output: out }).written, true);
+    assert.deepEqual(JSON.parse(readFileSync(out, "utf8")).parts, {
+      tinys3: "2026-09-30T14:22:46-03:00",   // net unchanged on main: keeps its own date
+      pros3: "2026-11-23T10:00:00Z",          // changed on main by the merge: the date it reached main
+    });
+  } finally {
+    rmSync(repo, { recursive: true, force: true });
+  }
+});
