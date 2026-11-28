@@ -34,7 +34,7 @@ import board_corroboration
 
 DEFAULT_BUDGET = 4
 CALLS_PER_BOARD = 4        # the vendor user guide + its field-source page + the PlatformIO manifest + boards.txt
-SECONDS_PER_BOARD = 30.0   # four fetches (boards.txt is ~3 MB) + parse
+SECONDS_PER_BOARD = 30.0   # up to four fetches (boards.txt is ~3 MB) + parse
 # Skips where every source was actually tried and failed, or the board's usb_serial conflicts with
 # a pinned toolchain source (re-fetching cannot change that; a human resolves it). A no-soc skip
 # fetched nothing: it is fixed by editing the record, so it must not wait out a cooldown.
@@ -158,7 +158,9 @@ def _doc_candidates(path, data_root) -> list[str]:
     soc = board_backfill.resolve_soc(fm, data_root) if resolver else None
     if not soc:
         return []
-    sourced = [u for src in board_backfill.FIELD_SOURCES.get(brand, {}).values() for u in src.candidates(fm)]
+    missing = board_backfill._missing_fields(fm, brand)
+    sourced = [u for field, src in board_backfill.FIELD_SOURCES.get(brand, {}).items() if field in missing
+               for u in src.candidates(fm)]
     return resolver(fm.get("id") or path.parent.name, soc) + sourced
 
 

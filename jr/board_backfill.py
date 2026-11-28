@@ -56,6 +56,8 @@ FETCH_MAX_BYTES = 8_000_000
 
 # The fields this backfill can ground, in write order (also the frontmatter order).
 BACKFILL_FIELDS = ("download_mode", "usb_serial", "getting_started", "images", "dimensions_mm")
+# A field source whose board record cites no page for it: nothing was fetched (not doc_unreachable).
+NO_SOURCE_PAGE = "no_source_page"
 # Fields only a vendor FIELD source grounds (jr/vendor_extractors): on a board's worklist only when its brand has one.
 SOURCED_FIELDS = ("dimensions_mm",)
 
@@ -549,11 +551,6 @@ def backfill_board(path: Path, data_root: Path, fetch, today: str, write: bool =
     res, url = _fetch_first(resolver(board_id, soc), fetch)
     extracted, vendor_reasons = _ground_from_vendor(res, url, missing, brand)
     citations = {f: url for f in extracted}
-    sourced = _ground_from_field_sources(fm, brand, missing, extracted, fetch)
-    extracted.update(sourced["values"])
-    citations.update({f: sourced["url"] for f in sourced["values"]})
-    if sourced["url"] and (sourced["values"] or res is None):
-        url = sourced["url"]  # the document this run read for the board
 
     # The toolchain sources only corroborate the vendor's board-specific values: a value of theirs
     # is never written, and one that disagrees withholds the vendor's and routes it to review.
@@ -564,6 +561,12 @@ def backfill_board(path: Path, data_root: Path, fetch, today: str, write: bool =
         del extracted[field]
         del citations[field]
         vendor_reasons[field] = board_corroboration.NEEDS_REVIEW
+    # after the review: a usb_serial withheld every run must not keep the field sources waiting forever
+    sourced = _ground_from_field_sources(fm, brand, missing, extracted, fetch)
+    extracted.update(sourced["values"])
+    citations.update({f: sourced["url"] for f in sourced["values"]})
+    if sourced["url"] and (sourced["values"] or res is None):
+        url = sourced["url"]  # the document this run read for the board
     field_reasons = _field_reasons(missing, extracted, vendor_reasons,
                                    {**sourced["reasons"],
                                     **board_corroboration.source_reasons(toolchain, corroboration)})
@@ -629,6 +632,9 @@ def _ground_from_field_sources(fm: dict, brand: str, missing: list[str], extract
         candidates = src.candidates(fm)
         if out["read"] and out["url"] not in candidates:
             continue  # another page: a later run
+        if not candidates:
+            out["reasons"].setdefault(src.name, {})[field] = NO_SOURCE_PAGE
+            continue
         res, u = _fetch_first(candidates, fetch)
         out["url"] = u or out["url"]
         if res is None:

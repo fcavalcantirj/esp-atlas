@@ -185,3 +185,53 @@ def test_what_the_stage_publishes_passes_the_trusted_claims_gate(tmp_path):
 def test_a_board_cooled_without_a_doc_url_wakes_once_its_product_page_is_a_source(tmp_path):
     path = _board(tmp_path, FIX / "adafruit-feather-esp32-s2-tft.board.md")
     assert stage_backfill._doc_candidates(path, tmp_path / "data") == [S2_TFT]
+
+
+# ─── adversarial review fixes (2026-11-28) ───────────────────────────────────────────────────────
+
+def test_only_a_whole_record_citation_names_the_boards_product_page():
+    # a product link cited for one field (an accessory's page for `display`, `power`, ...) is not the board's
+    accessory = {"sources": [{"field": "display", "url": S2_TFT}]}
+    assert adafruit.product_page_candidates(accessory) == []
+    both = {"sources": [{"field": "*", "url": S2_TFT}, {"field": "power", "url": "https://www.adafruit.com/product/258"}]}
+    assert adafruit.product_page_candidates(both) == [S2_TFT]
+
+
+def test_a_board_citing_no_product_page_says_so_rather_than_unreachable(tmp_path):
+    src = tmp_path / "src.md"
+    src.write_text("---\nid: adafruit-funhouse\ntype: board\nbrand: adafruit\nsoc: esp32-s2\n---\n\nbody\n")
+    path = _board(tmp_path, src, board_id="adafruit-funhouse")
+    asked = []
+
+    def fetch(url):
+        asked.append(url)
+        return _fetch({})(url)
+    entry = board_backfill.backfill_board(path, tmp_path / "data", fetch, TODAY, fields=("dimensions_mm",))
+    assert entry["field_reasons"]["dimensions_mm"]["product_page"] == board_backfill.NO_SOURCE_PAGE
+    assert asked == []
+
+
+def test_a_board_that_has_its_dimensions_stays_cooled_without_a_doc_url(tmp_path):
+    # its product page is never fetched (nothing to ground there), so it cannot lift a doc-unreachable cooldown
+    src = tmp_path / "src.md"
+    src.write_text("---\nid: adafruit-feather-esp32-s2\ntype: board\nbrand: adafruit\nsoc: esp32-s2\n"
+                   f"dimensions_mm:\n- 50.8\n- 22.8\nsources:\n- field: '*'\n  url: {S2_TFT}\n  verified: '2026-09-11'\n"
+                   "---\n\nbody\n")
+    path = _board(tmp_path, src, board_id="adafruit-feather-esp32-s2")
+    assert stage_backfill._doc_candidates(path, tmp_path / "data") == []
+
+
+def test_a_usb_serial_withheld_for_review_does_not_block_the_product_page(tmp_path, monkeypatch):
+    import board_corroboration
+    src = tmp_path / "src.md"
+    src.write_text("---\nid: adafruit-metro-esp32-s3\ntype: board\nbrand: adafruit\nsoc: esp32-s3\n"
+                   "getting_started: https://learn.adafruit.com/adafruit-metro-esp32-s3\n"
+                   f"sources:\n- field: '*'\n  url: {S2_TFT}\n  verified: '2026-09-11'\n---\n\nbody\n")
+    path = _board(tmp_path, src, board_id="adafruit-metro-esp32-s3")
+    guide = board_backfill.VENDOR_DOC_RESOLVERS["adafruit"]("adafruit-metro-esp32-s3", "esp32-s3")[0]
+    pages = {guide: "<p>The board has a CP2102N USB to serial converter.</p>", S2_TFT: _s2_tft_page()}
+    monkeypatch.setattr(board_corroboration, "needs_review", lambda a: ["usb_serial"])
+    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch(pages), TODAY, write=False,
+                                          fields=stage_backfill.PUBLISHED_FIELDS)
+    assert entry["written"] == ["dimensions_mm"] and entry["url"] == S2_TFT
+    assert entry["needs_review"] == ["usb_serial"]

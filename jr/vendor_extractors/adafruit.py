@@ -13,9 +13,11 @@ _DIMENSIONS_RE = re.compile(rf"Product Dimensions:\s*{_MM}\s*[x×]\s*{_MM}(?:\s*
 
 
 def product_page_candidates(fm: dict) -> list[str]:
-    """The adafruit product page the board record itself cites, or [] when it cites none or several distinct
-    ones (which one is this board would be a guess)."""
-    urls = {s.get("url") for s in fm.get("sources") or [] if isinstance(s, dict)}
+    """The adafruit product page the board record itself cites for the whole record (`field: '*'`) or for its
+    dimensions, or [] when it cites none or several distinct ones (which one is this board would be a guess). A
+    product link cited for one other field may be an accessory's page (a FeatherWing, a battery): never read."""
+    urls = {s.get("url") for s in fm.get("sources") or []
+            if isinstance(s, dict) and s.get("field") in ("*", "dimensions_mm")}
     pages = sorted(u for u in urls if isinstance(u, str) and _PRODUCT_PAGE_RE.match(u))
     return pages if len(pages) == 1 else []
 
