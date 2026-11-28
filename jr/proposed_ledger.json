@@ -702,13 +702,31 @@
       "timestamp": "2026-11-09T10:00:55.175045+00:00"
     },
     "attinycore": {
-      "expires": "2027-01-27T15:00:33.623392+00:00",
+      "expires": "2027-01-27T15:02:41+00:00",
+      "history": [
+        {
+          "expires": "2027-01-27T15:00:33.623392+00:00",
+          "id": "attinycore",
+          "pr_ref": null,
+          "reason": "needs_review_target: arduino_sketch: a .ino but no ESP board named (sketch.yaml fqbn, esp32 build workflow, library.properties architectures=esp32)",
+          "repo": "spencekonde/attinycore",
+          "status": "rejected",
+          "timestamp": "2026-11-28T15:00:33.623392+00:00"
+        }
+      ],
       "id": "attinycore",
       "pr_ref": null,
-      "reason": "needs_review_target: arduino_sketch: a .ino but no ESP board named (sketch.yaml fqbn, esp32 build workflow, library.properties architectures=esp32)",
+      "reason": "needs_review_target: owner review raised in #2195",
       "repo": "spencekonde/attinycore",
+      "review": {
+        "evidence": null,
+        "evidence_rev": null,
+        "outcome": "open",
+        "pr_ref": "#2195",
+        "raised_at": "2026-11-28T15:02:41+00:00"
+      },
       "status": "rejected",
-      "timestamp": "2026-11-28T15:00:33.623392+00:00"
+      "timestamp": "2026-11-28T15:02:41+00:00"
     },
     "audiowiz": {
       "expires": "2026-12-08T21:00:55.166276+00:00",
@@ -4188,7 +4206,7 @@
       "pr_ref": "#2098",
       "repo": "martin-ger/esp32_nat_router",
       "status": "proposed",
-      "timestamp": "2026-11-28T15:00:33.623392+00:00"
+      "timestamp": "2026-11-28T16:00:33.305038+00:00"
     },
     "esp32-navigation": {
       "expires": "2026-12-16T05:00:31.772256+00:00",
@@ -17615,7 +17633,7 @@
       "pr_ref": "#2101",
       "repo": "forged-in-feathers-technology/observore",
       "status": "proposed",
-      "timestamp": "2026-11-28T15:00:33.623392+00:00"
+      "timestamp": "2026-11-28T16:00:33.305038+00:00"
     },
     "oddlings": {
       "id": "oddlings",
