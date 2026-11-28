@@ -701,6 +701,33 @@
       "status": "seen",
       "timestamp": "2026-11-09T10:00:55.175045+00:00"
     },
+    "attinycore": {
+      "expires": "2027-01-27T15:02:41+00:00",
+      "history": [
+        {
+          "expires": "2027-01-27T15:00:33.623392+00:00",
+          "id": "attinycore",
+          "pr_ref": null,
+          "reason": "needs_review_target: arduino_sketch: a .ino but no ESP board named (sketch.yaml fqbn, esp32 build workflow, library.properties architectures=esp32)",
+          "repo": "spencekonde/attinycore",
+          "status": "rejected",
+          "timestamp": "2026-11-28T15:00:33.623392+00:00"
+        }
+      ],
+      "id": "attinycore",
+      "pr_ref": null,
+      "reason": "needs_review_target: owner review raised in #2195",
+      "repo": "spencekonde/attinycore",
+      "review": {
+        "evidence": null,
+        "evidence_rev": null,
+        "outcome": "open",
+        "pr_ref": "#2195",
+        "raised_at": "2026-11-28T15:02:41+00:00"
+      },
+      "status": "rejected",
+      "timestamp": "2026-11-28T15:02:41+00:00"
+    },
     "audiowiz": {
       "expires": "2026-12-08T21:00:55.166276+00:00",
       "id": "audiowiz",
@@ -4179,7 +4206,7 @@
       "pr_ref": "#2098",
       "repo": "martin-ger/esp32_nat_router",
       "status": "proposed",
-      "timestamp": "2026-11-28T14:00:33.304964+00:00"
+      "timestamp": "2026-11-28T16:00:33.305038+00:00"
     },
     "esp32-navigation": {
       "expires": "2026-12-16T05:00:31.772256+00:00",
@@ -17606,7 +17633,7 @@
       "pr_ref": "#2101",
       "repo": "forged-in-feathers-technology/observore",
       "status": "proposed",
-      "timestamp": "2026-11-28T14:00:33.304964+00:00"
+      "timestamp": "2026-11-28T16:00:33.305038+00:00"
     },
     "oddlings": {
       "id": "oddlings",
@@ -19520,6 +19547,15 @@
       "repo": "arkhipenko/esp32-mjpeg-multiclient-espcam-drivers",
       "status": "rejected",
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
+    },
+    "repo-note:arkhipenko/taskscheduler": {
+      "expires": "2026-12-28T15:00:33.623392+00:00",
+      "id": "repo-note:arkhipenko/taskscheduler",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "arkhipenko/taskscheduler",
+      "status": "rejected",
+      "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
     "repo-note:arkwnet/m5stickclock": {
       "expires": "2026-12-19T05:00:32.307897+00:00",
@@ -22356,6 +22392,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
+    "repo-note:joe-scotto/scottokeebs": {
+      "expires": "2026-12-28T15:00:33.623392+00:00",
+      "id": "repo-note:joe-scotto/scottokeebs",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "joe-scotto/scottokeebs",
+      "status": "rejected",
+      "timestamp": "2026-11-28T15:00:33.623392+00:00"
+    },
     "repo-note:joelbaby/esp32-oled-animated-faces": {
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "repo-note:joelbaby/esp32-oled-animated-faces",
@@ -22823,6 +22868,15 @@
       "repo": "kikuchan/pngle",
       "status": "rejected",
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
+    },
+    "repo-note:kitesurfer1404/ws2812fx": {
+      "expires": "2026-12-28T15:00:33.623392+00:00",
+      "id": "repo-note:kitesurfer1404/ws2812fx",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "kitesurfer1404/ws2812fx",
+      "status": "rejected",
+      "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
     "repo-note:kiwibryn/fieldgateway.lora.duinoclientco2": {
       "expires": "2026-12-19T16:00:34.301043+00:00",
@@ -25119,6 +25173,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T14:00:31.883198+00:00"
     },
+    "repo-note:rahix/avr-hal": {
+      "expires": "2026-12-28T15:00:33.623392+00:00",
+      "id": "repo-note:rahix/avr-hal",
+      "pr_ref": null,
+      "reason": "stopword_name: 'avr-hal' names a radio, not a firmware",
+      "repo": "rahix/avr-hal",
+      "status": "rejected",
+      "timestamp": "2026-11-28T15:00:33.623392+00:00"
+    },
     "repo-note:ratspeak/ratcom": {
       "expires": "2026-12-16T01:00:31.941223+00:00",
       "id": "repo-note:ratspeak/ratcom",
@@ -25524,6 +25587,15 @@
       "status": "rejected",
       "timestamp": "2026-11-19T04:00:31.893783+00:00"
     },
+    "repo-note:samdenty/wi-pwn": {
+      "expires": "2026-12-28T15:00:33.623392+00:00",
+      "id": "repo-note:samdenty/wi-pwn",
+      "pr_ref": null,
+      "reason": "stopword_name: 'Wi-PWN' names a radio, not a firmware",
+      "repo": "samdenty/wi-pwn",
+      "status": "rejected",
+      "timestamp": "2026-11-28T15:00:33.623392+00:00"
+    },
     "repo-note:sameesunkaria/swift-flipperzero-hello": {
       "expires": "2026-12-28T13:00:33.136329+00:00",
       "id": "repo-note:sameesunkaria/swift-flipperzero-hello",
@@ -25622,6 +25694,15 @@
       "repo": "saturnsvoid/lilystrike",
       "status": "rejected",
       "timestamp": "2026-11-19T07:00:32.950177+00:00"
+    },
+    "repo-note:sbrin/lopaka": {
+      "expires": "2026-12-28T15:00:33.623392+00:00",
+      "id": "repo-note:sbrin/lopaka",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sbrin/lopaka",
+      "status": "rejected",
+      "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
     "repo-note:schluggi/aiosense": {
       "expires": "2026-12-25T11:00:33.440257+00:00",
@@ -26891,6 +26972,15 @@
       "repo": "trueyuanying/sparkbot-xiaobai",
       "status": "rejected",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
+    },
+    "repo-note:tttapa/control-surface": {
+      "expires": "2026-12-28T15:00:33.623392+00:00",
+      "id": "repo-note:tttapa/control-surface",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "tttapa/control-surface",
+      "status": "rejected",
+      "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
     "repo-note:tuanpmt/vtts": {
       "expires": "2026-12-22T03:00:33.646310+00:00",
@@ -30772,6 +30862,7 @@
     "argosautomation/cz-tv": "repo-note:argosautomation/cz-tv",
     "arkhipenko/esp32-cam-mjpeg": "repo-note:arkhipenko/esp32-cam-mjpeg",
     "arkhipenko/esp32-mjpeg-multiclient-espcam-drivers": "repo-note:arkhipenko/esp32-mjpeg-multiclient-espcam-drivers",
+    "arkhipenko/taskscheduler": "repo-note:arkhipenko/taskscheduler",
     "arkwnet/cruconmate": "cruconmate",
     "arkwnet/m5stickclock": "repo-note:arkwnet/m5stickclock",
     "armel/breakoutatoms3": "breakoutatoms3",
@@ -31623,6 +31714,7 @@
     "jmdmahdi/esp32-usb-to-ble": "repo-note:jmdmahdi/esp32-usb-to-ble",
     "joaogpd/esp8684-cc1101": "repo-note:joaogpd/esp8684-cc1101",
     "jobr99/nspanel-lovelace-ui": "repo-note:jobr99/nspanel-lovelace-ui",
+    "joe-scotto/scottokeebs": "repo-note:joe-scotto/scottokeebs",
     "joejee90/cardputer-camera-companion": "cardputer-camera-companion",
     "joejee90/tiny-journal": "tiny-journal",
     "joelbaby/esp32-oled-animated-faces": "repo-note:joelbaby/esp32-oled-animated-faces",
@@ -31725,6 +31817,7 @@
     "kion85/keyboard-stick": "keyboard-stick",
     "kirosapm8120/spacewar-m5stickc-plus2": "spacewar-m5stickc-plus2",
     "kisaragi-mochi/stackchan-mcp": "stackchan-mcp",
+    "kitesurfer1404/ws2812fx": "repo-note:kitesurfer1404/ws2812fx",
     "kiwibryn/fieldgateway.lora.duinoclientco2": "repo-note:kiwibryn/fieldgateway.lora.duinoclientco2",
     "kiwibryn/fieldgateway.lora.duinoclientuv": "repo-note:kiwibryn/fieldgateway.lora.duinoclientuv",
     "kiwibryn/fieldgateway.lora.netduinoclient": "repo-note:kiwibryn/fieldgateway.lora.netduinoclient",
@@ -33204,6 +33297,7 @@
     "rafacm/vinga": "repo-note:rafacm/vinga",
     "rafags/m5cardputer-c16-emulator": "m5cardputer-c16-emulator",
     "rafags/m5cardputer-mcm-70-emulator": "m5cardputer-mcm-70-emulator",
+    "rahix/avr-hal": "repo-note:rahix/avr-hal",
     "raibisch/m5isobusvt": "m5isobusvt",
     "rainy214-lang/podcast-player": "podcast-player",
     "ramborogers/m5stickcplus2-amg8833-thermal-camera": "m5stickcplus2-amg8833-thermal-camera",
@@ -33314,7 +33408,7 @@
     "sakkra-adv/battleship": "battleship",
     "sakkra-adv/magic8ball": "magic8ball",
     "sakkra-adv/spaceship": "spaceship",
-    "samdenty/wi-pwn": "wi-pwn",
+    "samdenty/wi-pwn": "repo-note:samdenty/wi-pwn",
     "sameesunkaria/swift-flipperzero-hello": "repo-note:sameesunkaria/swift-flipperzero-hello",
     "sams0n1te/lakeshark": "repo-note:sams0n1te/lakeshark",
     "sams0n1te/meshtui": "repo-note:sams0n1te/meshtui",
@@ -33335,6 +33429,7 @@
     "sau412/esp32_cyd_pda": "esp32-cyd-pda",
     "saurav2107/paperos": "paperos",
     "say4n/edf-energy-monitor": "edf-energy-monitor",
+    "sbrin/lopaka": "repo-note:sbrin/lopaka",
     "sc-makers/ppltmini-atoms3": "ppltmini-atoms3",
     "schluggi/aiosense": "repo-note:schluggi/aiosense",
     "schnoog/joystick_esp32s2": "repo-note:schnoog/joystick_esp32s2",
@@ -33461,6 +33556,7 @@
     "sparkfun/sparkfun_tb6612fng_arduino_library": "repo-note:sparkfun/sparkfun_tb6612fng_arduino_library",
     "sparkfun/sparkfun_ublox_arduino_library": "repo-note:sparkfun/sparkfun_ublox_arduino_library",
     "sparkfun/sparkfun_vl53l1x_arduino_library": "repo-note:sparkfun/sparkfun_vl53l1x_arduino_library",
+    "spencekonde/attinycore": "attinycore",
     "spensercai/nfc_apdu_runner": "repo-note:spensercai/nfc_apdu_runner",
     "spexivus/csv2ir": "repo-note:spexivus/csv2ir",
     "spooks4576/ghost_esp": "repo-note:spooks4576/ghost_esp",
@@ -33612,6 +33708,7 @@
     "truonglangquan/idk-firmware": "idk-firmware",
     "truonglangquan/idk-test": "idk-test",
     "tsssu27/m5stack-cardcomputer-mu": "m5stack-cardcomputer-mu",
+    "tttapa/control-surface": "repo-note:tttapa/control-surface",
     "tttym35/hrvflower-esp32": "hrvflower-esp32",
     "tuanpmt/vtts": "repo-note:tuanpmt/vtts",
     "tuconnaisyouknow/badusb_passstealer": "repo-note:tuconnaisyouknow/badusb_passstealer",
