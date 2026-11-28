@@ -468,7 +468,7 @@ def _extract_for(text: str, url: str, missing: list[str], raw: str | None = None
 # The fields a machine may publish: each one's resolver passed its adversarial suite (2026-11-26). The single
 # source of truth: scripts/check_claims.py re-derives exactly these, and the tick's backfill PR carries only these.
 # 2026-11-28: read from jr/gated_fields.json, a HUMAN-ONLY file, so no machine-merged PR can widen the trusted gate
-# (resolver PR #2204 added a field here, and resolver PRs merge through the demand canary).
+# (resolver PR #2204 added a field to the tuple that used to live here; this module is not human-only).
 GATED_FIELDS = tuple(json.loads((Path(__file__).resolve().parent / "gated_fields.json").read_text(encoding="utf-8"))["fields"])
 
 
