@@ -33,8 +33,8 @@ import board_cooldown
 import board_corroboration
 
 DEFAULT_BUDGET = 4
-CALLS_PER_BOARD = 3        # the vendor user guide + the PlatformIO manifest + boards.txt
-SECONDS_PER_BOARD = 30.0   # three fetches (boards.txt is ~3 MB) + parse
+CALLS_PER_BOARD = 4        # the vendor user guide + its field-source page + the PlatformIO manifest + boards.txt
+SECONDS_PER_BOARD = 30.0   # four fetches (boards.txt is ~3 MB) + parse
 # Skips where every source was actually tried and failed, or the board's usb_serial conflicts with
 # a pinned toolchain source (re-fetching cannot change that; a human resolves it). A no-soc skip
 # fetched nothing: it is fixed by editing the record, so it must not wait out a cooldown.
@@ -42,7 +42,7 @@ COOLDOWN_REASONS = ("doc-unreachable", "nothing-groundable", "needs-review")
 # What the stage writes: only the fields the trusted `claims` check re-derives before jr-data-merge merges a
 # backfill PR (scripts/check_claims.BACKFILL_FIELDS, owner-only). `images` waits for its own adversarial suite;
 # written here it turned every backfill PR red by construction (incident 0a6272058890, PR #2146).
-PUBLISHED_FIELDS = ("download_mode", "usb_serial", "getting_started")
+PUBLISHED_FIELDS = ("download_mode", "usb_serial", "getting_started", "dimensions_mm")
 
 
 def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None):
@@ -150,11 +150,16 @@ def _is_cooling(cooldown: dict, path, data_root, now) -> bool:
 
 
 def _doc_candidates(path, data_root) -> list[str]:
-    """The vendor doc URLs board_backfill.backfill_board would try for this board."""
+    """The vendor doc URLs board_backfill.backfill_board would try for this board: its vendor doc resolver's,
+    then its brand's field sources' (jr/vendor_extractors)."""
     fm, _ = board_backfill.parse_frontmatter(path)
-    resolver = board_backfill.VENDOR_DOC_RESOLVERS.get(fm.get("brand") or path.parent.parent.name)
+    brand = fm.get("brand") or path.parent.parent.name
+    resolver = board_backfill.VENDOR_DOC_RESOLVERS.get(brand)
     soc = board_backfill.resolve_soc(fm, data_root) if resolver else None
-    return resolver(fm.get("id") or path.parent.name, soc) if soc else []
+    if not soc:
+        return []
+    sourced = [u for src in board_backfill.FIELD_SOURCES.get(brand, {}).values() for u in src.candidates(fm)]
+    return resolver(fm.get("id") or path.parent.name, soc) + sourced
 
 
 def _with_corroboration(line: str, entry: dict) -> str:

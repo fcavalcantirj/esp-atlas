@@ -139,15 +139,15 @@ def test_brand_without_a_registered_resolver_is_not_in_the_worklist(tmp_path, mo
     assert not any("noresolver-vendor" in p for p in seen)
 
 
-def test_a_board_needs_a_call_for_each_of_its_three_sources(tmp_path, monkeypatch):
-    # vendor page + PlatformIO manifest + Arduino-ESP32 boards.txt (G3b): with only two calls
-    # left the third source could not run, so the board is not started
+def test_a_board_needs_a_call_for_each_of_its_four_sources(tmp_path, monkeypatch):
+    # vendor page + its field-source page (jr/vendor_extractors) + PlatformIO manifest + Arduino-ESP32
+    # boards.txt (G3b): with only three calls left the fourth source could not run, so the board is not started
     _mk_boards(tmp_path, ["b1"])
     _fake_backfill({"b1": "backfilled"}, monkeypatch)
-    res = stage_backfill.run(Ctx(tmp_path, FakeBudget(calls=2)), budget=5)
+    res = stage_backfill.run(Ctx(tmp_path, FakeBudget(calls=3)), budget=5)
     assert res.paths == []
     assert "budget low" in res.summary
-    res = stage_backfill.run(Ctx(tmp_path, FakeBudget(calls=3)), budget=5)
+    res = stage_backfill.run(Ctx(tmp_path, FakeBudget(calls=4)), budget=5)
     assert res.paths == ["data/boards/espressif/b1/board.md"]
 
 
