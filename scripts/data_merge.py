@@ -35,19 +35,19 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
+sys.path.insert(0, str(REPO / "jr"))
 
 import demand_canary  # noqa: E402
+import kinds  # noqa: E402  (jr/kinds.py: the kinds, their owner labels, switches and timeouts; human-only)
 
-FLAG, VARIABLE = "build_target_automerge", "JR_TICK_AUTOMERGE"
 JR_LOGIN = "espatlas-jr"
-DATA_LABEL, QUARANTINE_LABEL, TIMEOUT_LABEL = "jr-data", "jr-quarantine", "jr-timeout"
-TIMEOUT_MARKER = "<!-- jr-data-merge timeout -->"
+DATA_LABEL, QUARANTINE_LABEL, TIMEOUT_LABEL = kinds.DATA_LABEL, kinds.QUARANTINE_LABEL, kinds.TIMEOUT_LABEL
+TIMEOUT_MARKER = kinds.TIMEOUT_MARKER
 REQUIRED_CHECKS = ("schema", "tests", "jr-tests", "quotes", "claims")
 MAX_FACTS_PER_PR, MAX_FACTS_PER_DAY = 10, 30
-BF_FLAG = "backfill_automerge"
 MAX_FIELDS_PER_PR, MAX_FIELDS_PER_DAY = 12, 40
 _BOARD = re.compile(r"^data/boards/[^/]+/[^/]+/board\.md$")
-STALE_HOURS = 6
+STALE_HOURS = kinds.KINDS["bf"].timeout_hours
 _RECIPE = re.compile(r"^data/recipes/([^/]+)/recipe\.md$")
 _FIRMWARE = re.compile(r"^data/firmware/([^/]+)/firmware\.md$")
 _SIGNALS = re.compile(r"^data/firmware/([^/]+)/signals\.json$")
@@ -118,14 +118,15 @@ def decide(pr: dict, st: dict, *, switches: dict, now: str) -> dict:
         return out("skip", "a fork's PR is never merged")
     if pr.get("baseRefName") != "main":
         return out("skip", "base is not main")
-    if not branch.startswith("jr/tick-" if kind == DATA_LABEL else "jr/quarantine-"):
+    prefix = kinds.TICK_PREFIX if kind == DATA_LABEL else kinds.QUARANTINE_PREFIX
+    if not branch.startswith(prefix):
         return out("skip", f"branch {branch} does not match the {kind} label")
-    backfill = kind == DATA_LABEL and branch.endswith("-bf")
-    flag = BF_FLAG if backfill else FLAG
-    if not (switches.get("autonomy") or {}).get(flag):
-        return out("skip", f"switch off: jr/autonomy.json {flag} is not true")
-    if str((switches.get("env") or {}).get(VARIABLE, "")).strip() == "0":
-        return out("skip", f"switch off: {VARIABLE}=0")
+    backfill = kind == DATA_LABEL and kinds.kind_of(branch) == "bf"
+    # Slice 1 keeps today's rule: every other jr-data PR is judged as a build-target (bt) PR.
+    switch_kind = "bf" if backfill else "bt" if kind == DATA_LABEL else "quarantine"
+    on, why = kinds.switch_on(switch_kind, switches.get("autonomy"), switches.get("env"))
+    if not on:
+        return out("skip", why)
     checks = st.get("checks") or {}
     stale = _hours(pr.get("createdAt") or now, now) > STALE_HOURS
     failed = [c for c in REQUIRED_CHECKS if checks.get(c) not in ("pass", "pending")]
@@ -206,7 +207,7 @@ def gather(gh, slug: str, pr: dict, repo: Path = REPO) -> dict:
     facts_today = sum(1 for line in added.split() if _RECIPE.match(line) and "status: build-target" in (show("origin/main", line) or ""))
     out = {"checks": checks, "behind_by": int(cmp.get("behind_by") or 0), "files": files,
            "bookkeeping_ok": ok, "facts_today": facts_today}
-    if str(pr.get("headRefName") or "").endswith("-bf"):
+    if kinds.kind_of(str(pr.get("headRefName") or "")) == "bf":
         out["backfill"] = _rederive(files, show, n, today)
         out["fields_today"] = _fields_today(repo, today)
     elif {l.get("name") for l in pr.get("labels") or []} & {DATA_LABEL}:
@@ -379,7 +380,7 @@ def confirm_deliveries(gh, slug: str, now: str) -> list:
         return p.stdout if p.returncode == 0 else ""
     out = []
     for pr in prs:
-        if not str(pr.get("headRefName") or "").endswith("-bf"):
+        if kinds.kind_of(str(pr.get("headRefName") or "")) != "bf":
             continue
         try:
             out.append((pr["number"], confirm_delivery(gh, slug, pr, now=now, show=show, live=_live_part,
@@ -397,7 +398,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     gh = demand_canary.default_gh
     autonomy = json.loads((REPO / "jr" / "autonomy.json").read_text(encoding="utf-8"))
-    switches = {"autonomy": autonomy, "env": {VARIABLE: os.environ.get(VARIABLE, "")}}
+    switches = {"autonomy": autonomy, "env": {k.kill_variable: os.environ.get(k.kill_variable, "") for k in kinds.KINDS.values()}}
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     prs = _gh_json(gh, "pr", "list", "--repo", args.repo_slug, "--state", "open", "--limit", "100", "--json",
                    "number,headRefName,headRefOid,baseRefName,author,isCrossRepository,labels,createdAt") or []

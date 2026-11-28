@@ -25,12 +25,13 @@ from pathlib import Path
 
 import agent_review
 import ci_watch
+import kinds   # jr/kinds.py: branch prefixes, labels, switches and timeouts (human-only)
 import publish
 
-SKIP_PREFIXES = ("jr/tick-", "jr/research-")   # review_refresh and the demand retry own those
+SKIP_PREFIXES = (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX)   # review_refresh and the demand retry own those
 CONTENT_PREFIXES = SKIP_PREFIXES                 # Jr's catalog PRs: a red check on one is healed on MAIN
 HUMAN_LABEL = "needs-human"
-DEMAND_PREFIX = "jr/demand-"
+DEMAND_PREFIX = kinds.DEMAND_PREFIX
 DIGEST_HOUR = 12
 PR_FIELDS = ("number,headRefName,headRefOid,mergeStateStatus,isDraft,labels,baseRefName,isCrossRepository,updatedAt,"
              "createdAt,statusCheckRollup,autoMergeRequest")
@@ -189,7 +190,8 @@ def red_prs(gh, slug: str, prs: list, store: ci_watch.Store, dry_run: bool, now:
 # PR it did not merge (capped today, a quoted page that did not answer, a guard fixed on main since) was never
 # looked at again: these chores skip such branches and the tick refreshes only its own CONFLICTING tick PRs
 # (2026-11-19: demand PR #1846, judged once on Nov 18). Each gets one more look per UTC day.
-RETRY_LANES = {"jr/research-": ("demand_automerge", "demand-canary"), "jr/tick-": ("tick_automerge", "tick-canary")}
+RETRY_LANES = {kinds.RESEARCH_PREFIX: (kinds.KINDS["research"].switch_flag, "demand-canary"),
+               kinds.TICK_PREFIX: (kinds.KINDS["tick"].switch_flag, "tick-canary")}
 RETRY_PER_TICK = 2
 
 
@@ -230,7 +232,7 @@ def canary_retry(gh, slug: str, prs: list, store: ci_watch.Store, now: str, dry_
                 or HUMAN_LABEL in _labels(p) or n in in_flight or seen.get(str(n)) == day or not rollup
                 or any(str(c.get("status") or "COMPLETED").upper() != "COMPLETED" for c in rollup)):
             continue
-        if prefix == "jr/tick-" and (p.get("isDraft") or "jr-review" not in _labels(p)):
+        if prefix == kinds.TICK_PREFIX and (p.get("isDraft") or kinds.REVIEW_LABEL not in _labels(p)):
             continue
         if required is None:
             required = ci_watch.required_checks(gh, slug) or []
@@ -246,7 +248,7 @@ def canary_retry(gh, slug: str, prs: list, store: ci_watch.Store, now: str, dry_
                              for c in rollup)
         failed = [c for c in rollup if str(c.get("conclusion") or "").upper() == ci_watch.FAILURE
                   and runs[id(c)] and runs[id(c)].group(1) == canary.group(1)]
-        if prefix == "jr/research-" and _behind_main(gh, slug, head):
+        if prefix == kinds.RESEARCH_PREFIX and _behind_main(gh, slug, head):
             kind, call = "update_branch", ("api", "-X", "PUT", f"repos/{slug}/pulls/{n}/update-branch", "-f", f"expected_head_sha={head}")
         elif failed and canary_skipped:
             # a job the canary needs failed, so the canary never ran: rerunning the failed jobs runs it too.
@@ -269,7 +271,7 @@ def canary_retry(gh, slug: str, prs: list, store: ci_watch.Store, now: str, dry_
     return out
 
 
-SNAPSHOT_PREFIX = "jr/demand-"
+SNAPSHOT_PREFIX = kinds.DEMAND_PREFIX
 
 
 def refresh_snapshots(gh, slug: str, prs: list, store: ci_watch.Store, now: str, dry_run: bool) -> list:
@@ -314,7 +316,7 @@ def _give_up_on_pr(gh, rec: dict) -> None:
         return
     text = GAVE_UP.format(n=ci_watch.MAX_PER_FINGERPRINT, kind=rec["context"].get("kind_detail") or "fix",
                           days=ci_watch.ABANDON_DAYS)
-    if branch.startswith(ci_watch.HEAL_BRANCH):
+    if branch.startswith(kinds.HEAL_PREFIX):
         gh("pr", "close", str(n), "--comment", text)
     else:
         gh("pr", "comment", str(n), "--body", text)
@@ -328,7 +330,7 @@ def _give_up_on_pr(gh, rec: dict) -> None:
 # it proposed (jr/pending_prs.py), so Jr does not propose the same unverifiable thing every hour. An eligible
 # PR is never closed here: it only waits for the canary's daily slot. An unreadable upstream closes nothing.
 REPO = Path(__file__).resolve().parent.parent
-EXPIRE_HOURS, EXPIRE_PER_TICK = 72, 2
+EXPIRE_HOURS, EXPIRE_PER_TICK = kinds.KINDS["tick"].timeout_hours, 2
 EXPIRED = ("Jr closes this tick PR after {hours} h: the evidence check cannot vouch for everything it adds, so "
            "nothing here may merge without a person, and Jr does not wait for one.\n\n{why}\n\n"
            "Nothing is lost for good: a tick PR closed unmerged is not proposed again for 30 days, and it comes "
@@ -356,8 +358,8 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
     at most EXPIRE_PER_TICK a tick, oldest first. {"closed", "kept" (eligible), "unreadable"}."""
     guard, fetch = guard or _guard, fetch or _fetch_branch
     out = {"closed": [], "kept": [], "unreadable": []}
-    old = sorted((p for p in prs if str(p.get("headRefName") or "").startswith(ci_watch.TICK_BRANCH)
-                  and "jr-review" in _labels(p) and not p.get("isDraft") and not p.get("isCrossRepository")
+    old = sorted((p for p in prs if str(p.get("headRefName") or "").startswith(kinds.TICK_PREFIX)
+                  and kinds.REVIEW_LABEL in _labels(p) and not p.get("isDraft") and not p.get("isCrossRepository")
                   and p.get("baseRefName") == "main" and _hours_since(p.get("createdAt"), now) >= EXPIRE_HOURS),
                  key=lambda p: (str(p.get("createdAt") or ""), p["number"]))
     for p in old[:EXPIRE_PER_TICK]:
@@ -448,7 +450,7 @@ GROWTH_COUNTS = ("firmware_count", "recipe_count", "boards_with_firmware", "boar
 SCOREBOARD_KEEP = 60
 
 
-JR_BRANCHES = (ci_watch.TICK_BRANCH, "jr/research-", ci_watch.HEAL_BRANCH)
+JR_BRANCHES = (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.HEAL_PREFIX)
 
 
 def _jr_authored(branch) -> bool:
