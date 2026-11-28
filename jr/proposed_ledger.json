@@ -4147,6 +4147,22 @@
           "repo": "onehumanbeing/esp32-iphone-agent",
           "status": "rejected",
           "timestamp": "2026-11-26T00:00:33.415656+00:00"
+        },
+        {
+          "expires": "2027-01-25T00:03:29+00:00",
+          "id": "esp32-iphone-agent",
+          "pr_ref": null,
+          "reason": "needs_review_target: owner review raised in #2098",
+          "repo": "onehumanbeing/esp32-iphone-agent",
+          "review": {
+            "evidence": null,
+            "evidence_rev": null,
+            "outcome": "open",
+            "pr_ref": "#2098",
+            "raised_at": "2026-11-26T00:03:29+00:00"
+          },
+          "status": "rejected",
+          "timestamp": "2026-11-26T00:03:29+00:00"
         }
       ],
       "id": "esp32-iphone-agent",
@@ -4156,7 +4172,7 @@
       "review": {
         "evidence": null,
         "evidence_rev": null,
-        "outcome": "open",
+        "outcome": "closed",
         "pr_ref": "#2098",
         "raised_at": "2026-11-26T00:03:29+00:00"
       },
@@ -4204,9 +4220,10 @@
     "esp32-nat-router": {
       "id": "esp32-nat-router",
       "pr_ref": "#2098",
+      "reason": "PR closed unmerged: #2098",
       "repo": "martin-ger/esp32_nat_router",
-      "status": "proposed",
-      "timestamp": "2026-11-28T16:00:33.305038+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-28T17:00:33.093885+00:00"
     },
     "esp32-navigation": {
       "expires": "2026-12-16T05:00:31.772256+00:00",
@@ -4253,6 +4270,22 @@
           "repo": "waveshareteam/esp32-s3-rlcd-4.2",
           "status": "rejected",
           "timestamp": "2026-11-25T23:00:35.749165+00:00"
+        },
+        {
+          "expires": "2027-01-24T23:03:07+00:00",
+          "id": "esp32-s3-rlcd-4-2",
+          "pr_ref": null,
+          "reason": "needs_review_target: owner review raised in #2095",
+          "repo": "waveshareteam/esp32-s3-rlcd-4.2",
+          "review": {
+            "evidence": null,
+            "evidence_rev": null,
+            "outcome": "open",
+            "pr_ref": "#2095",
+            "raised_at": "2026-11-25T23:03:07+00:00"
+          },
+          "status": "rejected",
+          "timestamp": "2026-11-25T23:03:07+00:00"
         }
       ],
       "id": "esp32-s3-rlcd-4-2",
@@ -4262,7 +4295,7 @@
       "review": {
         "evidence": null,
         "evidence_rev": null,
-        "outcome": "open",
+        "outcome": "closed",
         "pr_ref": "#2095",
         "raised_at": "2026-11-25T23:03:07+00:00"
       },
@@ -17631,9 +17664,10 @@
     "observore": {
       "id": "observore",
       "pr_ref": "#2101",
+      "reason": "PR closed unmerged: #2101",
       "repo": "forged-in-feathers-technology/observore",
-      "status": "proposed",
-      "timestamp": "2026-11-28T16:00:33.305038+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-28T17:00:33.093885+00:00"
     },
     "oddlings": {
       "id": "oddlings",
@@ -30431,6 +30465,22 @@
           "repo": "tangeai/xiaotai-esp32",
           "status": "rejected",
           "timestamp": "2026-11-26T03:00:32.957094+00:00"
+        },
+        {
+          "expires": "2027-01-25T03:03:16+00:00",
+          "id": "xiaotai-esp32",
+          "pr_ref": null,
+          "reason": "needs_review_target: owner review raised in #2102",
+          "repo": "tangeai/xiaotai-esp32",
+          "review": {
+            "evidence": null,
+            "evidence_rev": null,
+            "outcome": "open",
+            "pr_ref": "#2102",
+            "raised_at": "2026-11-26T03:03:16+00:00"
+          },
+          "status": "rejected",
+          "timestamp": "2026-11-26T03:03:16+00:00"
         }
       ],
       "id": "xiaotai-esp32",
@@ -30440,7 +30490,7 @@
       "review": {
         "evidence": null,
         "evidence_rev": null,
-        "outcome": "open",
+        "outcome": "closed",
         "pr_ref": "#2102",
         "raised_at": "2026-11-26T03:03:16+00:00"
       },
