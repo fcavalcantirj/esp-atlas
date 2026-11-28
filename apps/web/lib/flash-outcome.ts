@@ -7,7 +7,7 @@
 // `error`, or a stage the user closed during. Anything this version never produces reads as `unknown` —
 // a version bump that changes the shape degrades to "unknown", never to a wrong "success".
 
-export type FlashResult = "success" | "failed" | "aborted" | "not_started" | "unknown";
+export type FlashResult = "success" | "failed" | "aborted" | "not_started" | "no_port" | "unknown";
 export type FlashOutcome = { result: FlashResult; stage: string; chip: string | undefined };
 
 const IN_PROGRESS = new Set(["initializing", "preparing", "erasing", "writing"]);
@@ -30,6 +30,18 @@ export function flashOutcome(el: DialogLike): FlashOutcome {
   if (state === "error") return { result: "failed", stage: state, chip };
   if (IN_PROGRESS.has(state)) return { result: "aborted", stage: state, chip };
   return { result: "unknown", stage: state.slice(0, 40), chip };
+}
+
+/** Which flash step a node esp-web-tools appended to <body> marks, for this recipe (2026-11-28). connect() appends
+ * <ewt-install-dialog> (its `manifestPath` already set) once a port is picked and opened, or
+ * <ewt-no-port-picked-dialog> when the picker is cancelled (src/connect.ts). The latter names no manifest, so it is
+ * this recipe's only while its "Connect and flash" click is pending. Anything else: null. */
+export function dialogStep(el: { localName?: string; manifestPath?: string } | null | undefined, manifestUrl: string,
+  connectPending: boolean): "dialog" | "no_port" | null {
+  if (!el) return null;
+  if (el.localName === "ewt-install-dialog") return el.manifestPath === manifestUrl ? "dialog" : null;
+  if (el.localName === "ewt-no-port-picked-dialog") return connectPending ? "no_port" : null;
+  return null;
 }
 
 /** Coarse elapsed time from "Connect and flash" to the dialog closing; never a raw duration. */

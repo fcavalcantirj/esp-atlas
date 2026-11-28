@@ -26,3 +26,11 @@ export const guide = { firmware: "cardputer-iss-tracker", firmware_name: "Satell
 export const intent = { kind: "firmware", firmware: "cardputer-iss-tracker", firmware_name: "Satellite/ISS Tracker",
   filters: {}, understood: [], unmapped: [], boards: [], board_reasons: [], cached: true };
 export const build = { goal: "a fixture project", needs: [], firmware: null, boards: [], note: "No matching recipe is recorded." };
+// The board page behind the flash-outcome browser test: one in-browser (release-bin) recipe on fixture-board, and the
+// manifest the API would generate for it. Synthetic; nothing is ever written to a device (Web Serial is faked).
+export const boardDetail = { ...board, frontmatter: {}, body: "", chain: { soc: null, module: null }, related: [], faq: [] };
+export const flashRecipe = { id: "fixture-board__fixture-00", type: "recipe", board: "fixture-board", firmware: "fixture-00",
+  status: "known-good", chip_family: "esp32", firmware_version: null, verified_by: null, verified_at: null, notes: null, sources: [],
+  flash: { method: "release-bin", manifest_url: null, bin_url: "https://example.com/fixture.bin", offset: "0x0", env: null, partition: null } };
+export const flashManifest = { name: "Fixture firmware", version: "1.0.0", new_install_prompt_erase: false,
+  builds: [{ chipFamily: "ESP32", parts: [{ path: "https://example.com/fixture.bin", offset: 0 }] }] };
