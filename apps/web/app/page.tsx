@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import BrowseSection, { type BrowseItem } from "@/components/BrowseSection";
 import HomeView from "@/components/HomeView";
 import JsonLd from "@/components/JsonLd";
@@ -8,13 +9,13 @@ import { selectPopularFirmware } from "@/lib/popular-firmware";
 
 import { homeGraph } from "@/lib/structured-data";
 
-// Incremental static: the example chips and the browse links below the wizard
-// are rendered from the
-// API's examples, facets (counts) and part list (names), all cached underneath, and the
-// page is regenerated every five minutes. At build time the API is not running,
-// so the first static render omits the section; the first request after deploy
-// fills it in. Nothing here throws — a cold API degrades to "no browse links".
-export const revalidate = 300;
+// The example chips and the browse links below the wizard are rendered from the API's examples, facets
+// (counts) and part list (names), all cached underneath. Nothing here throws: a cold API degrades to
+// "no browse links".
+// Rendered at request time (connection()), never the build page: `next build` reads no catalog, and the build
+// page was served to every visitor until `revalidate` expired after each deploy (2026-11-28, measured on a fresh
+// deployment). Vercel's CDN caches each render per deployment (next.config.ts headers), and the catalog fetches
+// keep their Data Cache entries, so this stays as fast as the old ISR page.
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -25,6 +26,7 @@ function pluralParts(n: number, where: string): string {
 }
 
 export default async function Home() {
+  await connection();
   const [facets, parts, examples, firmwareResult] = await Promise.all([
     fetchFacets(),
     fetchAllParts(),

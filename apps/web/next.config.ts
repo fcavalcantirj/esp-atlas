@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
   // The sitemap reads the git-dated <lastmod> file that scripts/data-lastmod.mjs writes during the build
   // (lib/sitemap-lastmod.ts); it is read with fs at request time, so it is traced into the function explicitly.
   outputFileTracingIncludes: { "/sitemap.xml": ["./lib/generated/data-lastmod.json"] },
+  // /, /wizard and /debug render at request time (never the empty build page). Vercel's CDN, and only it, caches
+  // each render per deployment for five minutes and serves it stale while it refreshes, so they stay as fast as
+  // the old ISR page; browsers still get Next's private, no-cache header (2026-11-28 preview spike).
+  async headers() {
+    return ["/", "/wizard", "/debug"].map((source) => ({
+      source,
+      headers: [{ key: "Vercel-CDN-Cache-Control", value: "max-age=300, stale-while-revalidate=86400" }],
+    }));
+  },
   async redirects() {
     return [{ source: "/boards/:id", destination: "/parts/:id", permanent: true }];
   },
