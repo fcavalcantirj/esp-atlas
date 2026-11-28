@@ -2089,10 +2089,12 @@
   "fix-f980089da0041561e9522636": {
    "term": "quote fix adafruit-feather-esp32-c6",
    "source": "quote_check",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-11-27",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2199"
+   ],
    "snapshot": "docs/demand/quote-report.json",
    "quote": {
     "record": "data/boards/adafruit/adafruit-feather-esp32-c6/board.md",

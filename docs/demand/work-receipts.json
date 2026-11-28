@@ -2742,11 +2742,13 @@
    "key": "fix-f980089da0041561e9522636",
    "branch": "jr/research-fix-f980089da0041561e9522636",
    "term": "quote fix adafruit-feather-esp32-c6",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-11-27",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2199"
+   ],
    "quote": {
     "record": "data/boards/adafruit/adafruit-feather-esp32-c6/board.md",
     "id": "adafruit-feather-esp32-c6",
@@ -2798,7 +2800,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-11-28"
+   "last_attempt_on": "2026-11-28",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2199"
   },
   {
    "key": "resolver-0cc6631792bcf99e9934f54b",
