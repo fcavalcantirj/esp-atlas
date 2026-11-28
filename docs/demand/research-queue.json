@@ -2085,6 +2085,67 @@
    },
    "closed_on": "2026-11-10",
    "snapshot": "docs/demand/2026-11-10.json"
+  },
+  "resolver-0cc6631792bcf99e9934f54b": {
+   "term": "resolver adafruit dimensions_mm",
+   "source": "gauge_gap",
+   "status": "validated",
+   "first_seen": "2026-11-27",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "dimensions_mm",
+    "missing": 13,
+    "records": 26,
+    "boards": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2-reverse-tft",
+     "adafruit-feather-esp32-s2-tft",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-feather-esp32-s3-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qualia-esp32-s3",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-11-27"
+   },
+   "validation": {
+    "verified_on": "2026-11-28",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "dasbrow-coder demand executor, run resolver-0cc6631792bcf99e9934f54b 2026-11-28",
+    "primary_sources": [
+     "https://www.adafruit.com/product/5300",
+     "https://www.adafruit.com/product/5345",
+     "https://www.adafruit.com/product/5483",
+     "https://www.adafruit.com/product/5933"
+    ],
+    "expected_ids": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2-reverse-tft",
+     "adafruit-feather-esp32-s2-tft",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-feather-esp32-s3-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qualia-esp32-s3",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "notes": "adafruit Learn guides never state board size; the product page the record cites states 'Product Dimensions: <L>mm x <W>mm x <H>mm'. Offline re-derivation over the real records and pages fills 3 (s2-tft 52.4x22.8x7.2, s2-reverse-tft 52.0x23.0x9.7, s3-tft 52.5x22.8x9.5), each PASS on scripts/check_claims.check_board_backfill. The other 10 stay omitted: their product page states no dimensions (5323, 5500, 5691, 5933) or the record cites no product page (funhouse, magtag, pycamera-s3, qt-py-esp32, qualia-esp32-s3, sparkle-motion-stick).",
+    "identity_verified": true,
+    "term_key": "resolver adafruit dimensions mm"
+   }
   }
  }
 }
