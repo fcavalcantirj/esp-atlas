@@ -20170,6 +20170,15 @@
       "status": "rejected",
       "timestamp": "2026-11-25T11:00:33.440257+00:00"
     },
+    "repo-note:bonnee/fancontrol": {
+      "expires": "2026-12-28T22:00:33.876896+00:00",
+      "id": "repo-note:bonnee/fancontrol",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "bonnee/fancontrol",
+      "status": "rejected",
+      "timestamp": "2026-11-28T22:00:33.876896+00:00"
+    },
     "repo-note:boslx/esp32-its-tap": {
       "expires": "2026-12-28T02:00:33.114600+00:00",
       "id": "repo-note:boslx/esp32-its-tap",
@@ -22194,6 +22203,15 @@
       "repo": "i-am-engineer/ht-hd01-v2-original-firmware",
       "status": "rejected",
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
+    },
+    "repo-note:iainiscreative/awesome-nodebots": {
+      "expires": "2026-12-28T22:00:33.876896+00:00",
+      "id": "repo-note:iainiscreative/awesome-nodebots",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "iainiscreative/awesome-nodebots",
+      "status": "rejected",
+      "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:iamjond/samsung-smartthings-hub": {
       "expires": "2026-12-18T12:00:31.958773+00:00",
@@ -24976,6 +24994,15 @@
       "status": "rejected",
       "timestamp": "2026-11-19T14:00:32.325670+00:00"
     },
+    "repo-note:paulvha/scd30": {
+      "expires": "2026-12-28T22:00:33.876896+00:00",
+      "id": "repo-note:paulvha/scd30",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "paulvha/scd30",
+      "status": "rejected",
+      "timestamp": "2026-11-28T22:00:33.876896+00:00"
+    },
     "repo-note:pbek/usb_hid_autofire": {
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:pbek/usb_hid_autofire",
@@ -26425,6 +26452,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
+    "repo-note:sparkfun/esp8266_thing": {
+      "expires": "2026-12-28T22:00:33.876896+00:00",
+      "id": "repo-note:sparkfun/esp8266_thing",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sparkfun/esp8266_thing",
+      "status": "rejected",
+      "timestamp": "2026-11-28T22:00:33.876896+00:00"
+    },
     "repo-note:sparkfun/github_tutorial": {
       "expires": "2026-12-25T22:00:33.430398+00:00",
       "id": "repo-note:sparkfun/github_tutorial",
@@ -26469,6 +26505,15 @@
       "repo": "sparkfun/logic_level_bidirectional",
       "status": "rejected",
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
+    },
+    "repo-note:sparkfun/midi_shield": {
+      "expires": "2026-12-28T22:00:33.876896+00:00",
+      "id": "repo-note:sparkfun/midi_shield",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sparkfun/midi_shield",
+      "status": "rejected",
+      "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/mma8452_accelerometer": {
       "expires": "2026-12-27T22:00:33.236163+00:00",
@@ -26524,6 +26569,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
+    "repo-note:sparkfun/rogue_router": {
+      "expires": "2026-12-28T22:00:33.876896+00:00",
+      "id": "repo-note:sparkfun/rogue_router",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sparkfun/rogue_router",
+      "status": "rejected",
+      "timestamp": "2026-11-28T22:00:33.876896+00:00"
+    },
     "repo-note:sparkfun/serial7segmentdisplay": {
       "expires": "2026-12-25T22:00:33.430398+00:00",
       "id": "repo-note:sparkfun/serial7segmentdisplay",
@@ -26551,6 +26605,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
+    "repo-note:sparkfun/sparkfun_as3935_lightning_detector_arduino_library": {
+      "expires": "2026-12-28T22:00:33.876896+00:00",
+      "id": "repo-note:sparkfun/sparkfun_as3935_lightning_detector_arduino_library",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "sparkfun/sparkfun_as3935_lightning_detector_arduino_library",
+      "status": "rejected",
+      "timestamp": "2026-11-28T22:00:33.876896+00:00"
+    },
     "repo-note:sparkfun/sparkfun_as7265x_arduino_library": {
       "expires": "2026-12-27T22:00:33.236163+00:00",
       "id": "repo-note:sparkfun/sparkfun_as7265x_arduino_library",
@@ -26559,6 +26622,15 @@
       "repo": "sparkfun/sparkfun_as7265x_arduino_library",
       "status": "rejected",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
+    },
+    "repo-note:sparkfun/sparkfun_ateccx08a_arduino_library": {
+      "expires": "2026-12-28T22:00:33.876896+00:00",
+      "id": "repo-note:sparkfun/sparkfun_ateccx08a_arduino_library",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "sparkfun/sparkfun_ateccx08a_arduino_library",
+      "status": "rejected",
+      "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/sparkfun_can-bus_arduino_library": {
       "expires": "2026-12-17T22:00:32.010942+00:00",
@@ -26569,6 +26641,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
+    "repo-note:sparkfun/sparkfun_ccs811_arduino_library": {
+      "expires": "2026-12-28T22:00:33.876896+00:00",
+      "id": "repo-note:sparkfun/sparkfun_ccs811_arduino_library",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "sparkfun/sparkfun_ccs811_arduino_library",
+      "status": "rejected",
+      "timestamp": "2026-11-28T22:00:33.876896+00:00"
+    },
     "repo-note:sparkfun/sparkfun_eagle_settings": {
       "expires": "2026-12-17T22:00:32.010942+00:00",
       "id": "repo-note:sparkfun/sparkfun_eagle_settings",
@@ -26577,6 +26658,15 @@
       "repo": "sparkfun/sparkfun_eagle_settings",
       "status": "rejected",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
+    },
+    "repo-note:sparkfun/sparkfun_edge": {
+      "expires": "2026-12-28T22:00:33.876896+00:00",
+      "id": "repo-note:sparkfun/sparkfun_edge",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sparkfun/sparkfun_edge",
+      "status": "rejected",
+      "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/sparkfun_esp8266_at_arduino_library": {
       "expires": "2026-12-28T19:00:38.217334+00:00",
@@ -31327,6 +31417,7 @@
     "bolaerts/esp32-2432s028": "repo-note:bolaerts/esp32-2432s028",
     "bomberman30/advanceos-for-cardputer": "advanceos-for-cardputer",
     "bomberman30/carduboy-arduboy-for-cardputer": "carduboy-arduboy-for-cardputer",
+    "bonnee/fancontrol": "repo-note:bonnee/fancontrol",
     "boslx/esp32-its-tap": "repo-note:boslx/esp32-its-tap",
     "botanicfields/bf-018": "repo-note:botanicfields/bf-018",
     "botofancalin/m5stack-multiapp-advanced": "repo-note:botofancalin/m5stack-multiapp-advanced",
@@ -31959,6 +32050,7 @@
     "i12bp8/echo": "echo",
     "i12bp8/tagtinker-adv": "tagtinker-adv",
     "i12bp8/wmbuster-adv": "wmbuster-adv",
+    "iainiscreative/awesome-nodebots": "repo-note:iainiscreative/awesome-nodebots",
     "iamjond/samsung-smartthings-hub": "repo-note:iamjond/samsung-smartthings-hub",
     "icingtomato/stickc-resistor-calculator": "stickc-resistor-calculator",
     "id8872/cardputer-squawkbox": "cardputer-squawkbox",
@@ -33559,6 +33651,7 @@
     "papercodein/elecrow-coin-collector": "repo-note:papercodein/elecrow-coin-collector",
     "pasta0126/stick-rpg": "stick-rpg",
     "pathink1973/aimilia-companion": "repo-note:pathink1973/aimilia-companion",
+    "paulvha/scd30": "repo-note:paulvha/scd30",
     "pavelprosto94/christmas_tree_clock": "christmas-tree-clock",
     "pavelprosto94/space_clock": "space-clock",
     "pawneemilitia/infiltra-firmware": "infiltra-firmware",
@@ -33899,23 +33992,30 @@
     "spacehuhntech/wifiduck": "repo-note:spacehuhntech/wifiduck",
     "sparkfun/arduino_apollo3": "repo-note:sparkfun/arduino_apollo3",
     "sparkfun/cherry_mx_switch_breakout": "repo-note:sparkfun/cherry_mx_switch_breakout",
+    "sparkfun/esp8266_thing": "repo-note:sparkfun/esp8266_thing",
     "sparkfun/github_tutorial": "repo-note:sparkfun/github_tutorial",
     "sparkfun/graphiclcd_nokia_5110": "repo-note:sparkfun/graphiclcd_nokia_5110",
     "sparkfun/hc-sr04_ultrasonicsensor": "repo-note:sparkfun/hc-sr04_ultrasonicsensor",
     "sparkfun/hx711-load-cell-amplifier": "repo-note:sparkfun/hx711-load-cell-amplifier",
     "sparkfun/logic_level_bidirectional": "repo-note:sparkfun/logic_level_bidirectional",
+    "sparkfun/midi_shield": "repo-note:sparkfun/midi_shield",
     "sparkfun/mma8452_accelerometer": "repo-note:sparkfun/mma8452_accelerometer",
     "sparkfun/obd-ii_uart": "repo-note:sparkfun/obd-ii_uart",
     "sparkfun/qwiic_gps-rtk2": "repo-note:sparkfun/qwiic_gps-rtk2",
     "sparkfun/qwiic_py": "repo-note:sparkfun/qwiic_py",
     "sparkfun/qwiic_ublox_gps_py": "repo-note:sparkfun/qwiic_ublox_gps_py",
     "sparkfun/rf_links": "repo-note:sparkfun/rf_links",
+    "sparkfun/rogue_router": "repo-note:sparkfun/rogue_router",
     "sparkfun/serial7segmentdisplay": "repo-note:sparkfun/serial7segmentdisplay",
     "sparkfun/sparkfun-kicad-libraries": "repo-note:sparkfun/sparkfun-kicad-libraries",
     "sparkfun/sparkfun_adxl345_arduino_library": "repo-note:sparkfun/sparkfun_adxl345_arduino_library",
+    "sparkfun/sparkfun_as3935_lightning_detector_arduino_library": "repo-note:sparkfun/sparkfun_as3935_lightning_detector_arduino_library",
     "sparkfun/sparkfun_as7265x_arduino_library": "repo-note:sparkfun/sparkfun_as7265x_arduino_library",
+    "sparkfun/sparkfun_ateccx08a_arduino_library": "repo-note:sparkfun/sparkfun_ateccx08a_arduino_library",
     "sparkfun/sparkfun_can-bus_arduino_library": "repo-note:sparkfun/sparkfun_can-bus_arduino_library",
+    "sparkfun/sparkfun_ccs811_arduino_library": "repo-note:sparkfun/sparkfun_ccs811_arduino_library",
     "sparkfun/sparkfun_eagle_settings": "repo-note:sparkfun/sparkfun_eagle_settings",
+    "sparkfun/sparkfun_edge": "repo-note:sparkfun/sparkfun_edge",
     "sparkfun/sparkfun_esp8266_at_arduino_library": "repo-note:sparkfun/sparkfun_esp8266_at_arduino_library",
     "sparkfun/sparkfun_mlx90640_arduino_example": "repo-note:sparkfun/sparkfun_mlx90640_arduino_example",
     "sparkfun/sparkfun_mpu-9250-dmp_arduino_library": "repo-note:sparkfun/sparkfun_mpu-9250-dmp_arduino_library",
