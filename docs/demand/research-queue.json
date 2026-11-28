@@ -2085,6 +2085,47 @@
    },
    "closed_on": "2026-11-10",
    "snapshot": "docs/demand/2026-11-10.json"
+  },
+  "fix-f980089da0041561e9522636": {
+   "term": "quote fix adafruit-feather-esp32-c6",
+   "source": "quote_check",
+   "status": "validated",
+   "first_seen": "2026-11-27",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/adafruit/adafruit-feather-esp32-c6/board.md",
+    "id": "adafruit-feather-esp32-c6",
+    "quotes": [
+     "built in USB Serial core"
+    ],
+    "urls": [
+     "https://www.adafruit.com/product/5933",
+     "https://learn.adafruit.com/adafruit-esp32-c6-feather/overview",
+     "https://learn.adafruit.com/adafruit-esp32-c6-feather/pinouts",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://learn.adafruit.com/adafruit-esp32-c6-feather",
+     "https://cdn-learn.adafruit.com/assets/assets/000/139/939/medium800/adafruit_products_Adafruit_Feather_ESP32-C6_PrettyPins_2.png?1758739123"
+    ],
+    "report_date": "2026-11-27"
+   },
+   "validation": {
+    "verified_on": "2026-11-28",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr-demand-work-executor fix-f980089da0041561e9522636 2026-11-28",
+    "primary_sources": [
+     "https://learn.adafruit.com/adafruit-esp32-c6-feather/overview",
+     "https://www.adafruit.com/product/5933"
+    ],
+    "expected_ids": [
+     "adafruit-feather-esp32-c6"
+    ],
+    "notes": "Quote fix only: the note quoted \"built in USB Serial core\" but the vendor overview and product page read \"It does have a 'built in' USB Serial core that can be used for debugging, but it cannot act like a mouse, keyboard, or disk drive\". Re-quoted as written (inner quote kept as single quotes); the paraphrase \"for debugging only\"/\"HID or mass-storage\" replaced by the page's own sentence. scripts/check_quotes.py: 4/4 PASS.",
+    "identity_verified": true,
+    "term_key": "quote fix adafruit feather esp32 c6"
+   }
   }
  }
 }
