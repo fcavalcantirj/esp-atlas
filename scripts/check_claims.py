@@ -29,6 +29,7 @@ Exit 0 only when every checked recipe PASSes; 1 on any FAIL; 3 on INCONCLUSIVE w
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -92,9 +93,9 @@ def check_recipe(recipe: dict, firmware: dict, catalog: dict, http, platform_ind
     return {"id": rid, "verdict": FAIL if reasons else PASS, "reasons": reasons}
 
 
-import board_backfill as _bb  # noqa: E402
-
-BACKFILL_FIELDS = _bb.GATED_FIELDS        # one source of truth with the producer (jr/board_backfill.py)
+# The trusted gate reads its human-only file itself (2026-11-28): never through the producer module, which a
+# machine-merged PR may change. The producer reads the same file (jr/board_backfill.GATED_FIELDS).
+BACKFILL_FIELDS = tuple(json.loads((REPO / "jr" / "gated_fields.json").read_text(encoding="utf-8"))["fields"])
 
 
 def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, today: str) -> dict | None:
