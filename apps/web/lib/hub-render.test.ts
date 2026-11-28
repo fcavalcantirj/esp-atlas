@@ -37,13 +37,13 @@ test("the /brands list itself renders at request time", () => {
 });
 
 test("the build check names exactly the request-time routes", () => {
-  assert.deepEqual(REQUEST_TIME_ROUTES, ["/boards", "/modules", "/socs", "/brands"]);
+  assert.deepEqual(REQUEST_TIME_ROUTES, ["/boards", "/modules", "/socs", "/brands", "/", "/wizard", "/debug"]);
 });
 
 test("the build check flags a prerendered request-time route and passes a clean manifest", () => {
-  const routes = { "/": {}, "/modules": {}, "/brands": {}, "/parts/esp32-s3": {} };
-  assert.deepEqual(prerenderedRequestTimeRoutes({ routes }), ["/modules", "/brands"]);
-  assert.deepEqual(prerenderedRequestTimeRoutes({ routes: { "/": {}, "/wizard": {} } }), []);
+  const routes = { "/how-we-work": {}, "/modules": {}, "/brands": {}, "/": {}, "/parts/esp32-s3": {} };
+  assert.deepEqual(prerenderedRequestTimeRoutes({ routes }), ["/modules", "/brands", "/"]);
+  assert.deepEqual(prerenderedRequestTimeRoutes({ routes: { "/how-we-work": {}, "/submit": {}, "/parts/esp32-s3": {} } }), []);
 });
 
 test("the build check refuses a manifest it cannot read instead of passing it", () => {
@@ -55,4 +55,28 @@ test("the build check refuses a manifest it cannot read instead of passing it", 
 test("vercel-build runs the check after next build", () => {
   const { scripts } = JSON.parse(source("package.json")) as { scripts: Record<string, string> };
   assert.match(scripts["vercel-build"], /&& next build && node scripts\/check-prerender\.mjs$/);
+});
+
+// /, /wizard and /debug (2026-11-28): their build-time page was served to EVERY visitor until `revalidate` expired
+// (measured on a fresh deployment: 5 minutes of an empty home and wizard; /debug's period was an hour). They render
+// at request time like the indexes, and Vercel's CDN (only) caches each render per deployment, so they stay as
+// fast as the old ISR HIT (~180 ms measured) without ever showing the empty build page.
+const CDN_CACHED = { "/": ["app/page.tsx", "export default async function Home()"],
+  "/wizard": ["app/wizard/page.tsx", "export default async function WizardPage()"],
+  "/debug": ["app/debug/page.tsx", "export default async function DebugPage()"] } as const;
+
+for (const [route, [path, signature]] of Object.entries(CDN_CACHED)) {
+  test(`${route} renders at request time, never the empty build page`, () => {
+    const src = source(path);
+    assert.match(src, /import \{ connection \} from "next\/server";/);
+    assert.match(bodyOf(src, signature), /^\s*await connection\(\);/m);
+    assert.doesNotMatch(src, CACHE_OPT_OUTS);
+  });
+}
+
+test("Vercel's CDN, and only it, caches the request-time home, wizard and debug pages", () => {
+  const config = source("next.config.ts");
+  for (const route of Object.keys(CDN_CACHED)) assert.ok(config.includes(`"${route}"`), route);
+  assert.match(config, /key: "Vercel-CDN-Cache-Control", value: "max-age=300, stale-while-revalidate=86400"/);
+  assert.doesNotMatch(config, /key: "(Cache-Control|CDN-Cache-Control)"/);
 });

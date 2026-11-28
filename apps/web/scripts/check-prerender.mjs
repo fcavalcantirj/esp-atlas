@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 /** Catalog routes that must never come out of the build as static HTML. */
-export const REQUEST_TIME_ROUTES = ["/boards", "/modules", "/socs", "/brands"];
+export const REQUEST_TIME_ROUTES = ["/boards", "/modules", "/socs", "/brands", "/", "/wizard", "/debug"];
 
 /** The request-time routes a parsed `.next/prerender-manifest.json` lists as prerendered. */
 export function prerenderedRequestTimeRoutes(manifest, routes = REQUEST_TIME_ROUTES) {
