@@ -26,6 +26,7 @@ from pathlib import Path
 import agent_review
 import ci_watch
 import kinds   # jr/kinds.py: branch prefixes, labels, switches and timeouts (human-only)
+import pending_prs
 import publish
 
 SKIP_PREFIXES = (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX)   # review_refresh and the demand retry own those
@@ -326,15 +327,19 @@ def _give_up_on_pr(gh, rec: dict) -> None:
 # A review-routed tick PR merges by itself when scripts/receipt_guard.py can vouch for every recipe it adds
 # (the tick canary, one a day). One the guard cannot vouch for used to sit open until a person read it
 # (2026-11-19: four of them, 25 to 38 hours old). After EXPIRE_HOURS Jr asks the same guard once more and, when
-# it still says no, closes the PR with the reasons. A tick PR closed unmerged is the existing 30-day veto of what
-# it proposed (jr/pending_prs.py), so Jr does not propose the same unverifiable thing every hour. An eligible
-# PR is never closed here: it only waits for the canary's daily slot. An unreadable upstream closes nothing.
+# it still says no, closes the PR with the reasons. That close is a TIMEOUT, never a veto (only a person's close
+# vetoes; Jr full-autonomy slice 1, 2026-11-29): the jr-timeout label, then the coordinator marker with
+# reason=expired, then the close. jr/pending_prs.py holds what it proposed for EXPIRED_HOLD_DAYS (a cooldown), so Jr
+# does not propose the same unverifiable thing every 72 h, and releases it after. An eligible PR is never closed
+# here: it only waits for the canary's daily slot. An unreadable upstream, or a label or marker comment that
+# cannot be posted, closes nothing. Backfill and build-target PRs are never touched: their owner is jr-data-merge.
 REPO = Path(__file__).resolve().parent.parent
 EXPIRE_HOURS, EXPIRE_PER_TICK = kinds.KINDS["tick"].timeout_hours, 2
 EXPIRED = ("Jr closes this tick PR after {hours} h: the evidence check cannot vouch for everything it adds, so "
            "nothing here may merge without a person, and Jr does not wait for one.\n\n{why}\n\n"
-           "Nothing is lost for good: a tick PR closed unmerged is not proposed again for 30 days, and it comes "
-           "back by itself when the upstream's evidence changes. A person who has verified it can reopen and merge it.")
+           "This is a timeout, not a rejection: Jr does not propose these firmware again for {days} days, then "
+           "they come back by themselves when the upstream's evidence allows. A person who has verified it can "
+           "reopen and merge it.")
 
 
 def _fetch_branch(branch: str) -> None:
@@ -358,7 +363,7 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
     at most EXPIRE_PER_TICK a tick, oldest first. {"closed", "kept" (eligible), "unreadable"}."""
     guard, fetch = guard or _guard, fetch or _fetch_branch
     out = {"closed": [], "kept": [], "unreadable": []}
-    old = sorted((p for p in prs if str(p.get("headRefName") or "").startswith(kinds.TICK_PREFIX)
+    old = sorted((p for p in prs if kinds.kind_of(str(p.get("headRefName") or "")) == "tick"
                   and kinds.REVIEW_LABEL in _labels(p) and not p.get("isDraft") and not p.get("isCrossRepository")
                   and p.get("baseRefName") == "main" and _hours_since(p.get("createdAt"), now) >= EXPIRE_HOURS),
                  key=lambda p: (str(p.get("createdAt") or ""), p["number"]))
@@ -375,7 +380,15 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
             continue
         if not dry_run:
             why = "\n".join(f"- {x}" for x in problems[:8])
-            gh("pr", "close", str(n), "--comment", EXPIRED.format(hours=EXPIRE_HOURS, why=why))
+            if not _ok(gh("pr", "edit", str(n), "--add-label", kinds.TIMEOUT_LABEL)):
+                out["unreadable"].append(n)              # no label, no timeout: closing now would be a veto
+                continue
+            body = (f"{kinds.TIMEOUT_MARKER}\n{pending_prs.EXPIRED_REASON}\n"
+                    + EXPIRED.format(hours=EXPIRE_HOURS, why=why, days=pending_prs.EXPIRED_HOLD_DAYS))
+            if not _ok(gh("pr", "comment", str(n), "--body", body)):
+                out["unreadable"].append(n)              # no marker, no timeout: closing now would be a veto
+                continue
+            gh("pr", "close", str(n))
         out["closed"].append(n)
     return out
 

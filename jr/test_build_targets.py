@@ -79,19 +79,31 @@ class _P:
         self.returncode, self.stderr, self.stdout = rc, err, ""
 
 
-def test_label_falls_back_to_rest_when_pr_edit_fails():
-    calls = []
-    def gh(*a):
-        calls.append(a)
-        return _P(1, "GraphQL: something") if a[:2] == ("pr", "edit") else _P(0)
-    ok, why = bt.add_label("https://github.com/o/r/pull/2074", gh)
-    assert ok and why == ""
-    assert calls[1] == ("api", "--method", "POST", "repos/o/r/issues/2074/labels", "-f", "labels[]=jr-data")
+# --- one owner (Jr full-autonomy slice 1, 2026-11-29): a -bt PR belongs to jr-data-merge alone -------------------
+# Published without an owner, review_routing labelled every -bt PR jr-review too (all 4 ever: #2053 #2074 #2100
+# #2127), so the tick canary and the 72 h expiry also claimed it. publish(owner_label=...) labels it jr-data, with
+# publish's own REST fallback (jr/test_publish.py), and never routes it to review or arms it.
+
+class _Pub:
+    def __init__(self, labelled=True):
+        self.calls, self.labelled = [], labelled
+
+    def publish(self, wt, paths, subject, body, **kw):
+        self.calls.append(kw)
+        return type("R", (), {"pr_url": "https://github.com/o/r/pull/9", "labelled": self.labelled})()
 
 
-def test_label_failure_is_reported_not_swallowed():
-    ok, why = bt.add_label("https://github.com/o/r/pull/7", lambda *a: _P(1, "denied"))
-    assert not ok and "pr edit: denied" in why and "REST issues labels: denied" in why
+def test_build_target_facts_are_published_owned_by_jr_data_merge_never_routed_to_review():
+    pub = _Pub()
+    res, failed = bt.publish_facts("wt", ["data/recipes/b__f/recipe.md"], "20261129-0130", pub)
+    kw = pub.calls[0]
+    assert kw["owner_label"] == "jr-data" and kw["auto_merge"] is False and kw["branch"] == "jr/tick-20261129-0130-bt"
+    assert failed is False and res.pr_url
+
+
+def test_an_owner_label_that_could_not_be_set_fails_the_run():
+    _, failed = bt.publish_facts("wt", ["data/recipes/b__f/recipe.md"], "20261129-0130", _Pub(labelled=False))
+    assert failed is True
 
 
 # --- striking distance first (united plan pilot E, 2026-11-26) -------------------------------------------------------
