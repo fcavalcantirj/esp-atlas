@@ -6392,14 +6392,13 @@
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "launcher-1897200000000000109": {
-      "expired_at": "2026-11-23T18:00:33.135636+00:00",
-      "expires": "2026-11-23T18:00:31.810746+00:00",
+      "expires": "2026-12-06T18:00:33.319135+00:00",
       "id": "launcher-1897200000000000109",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'relativity toys user:andjiang'",
       "repo": "launcher:1897200000000000109",
-      "status": "expired",
-      "timestamp": "2026-11-16T18:00:31.810746+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "launcher-1897200000000000111": {
       "expires": "2027-02-24T02:00:33.267631+00:00",
@@ -7737,14 +7736,13 @@
       "timestamp": "2026-11-26T00:00:33.415656+00:00"
     },
     "launcher-1897200000000001079": {
-      "expired_at": "2026-11-21T17:00:32.004222+00:00",
-      "expires": "2026-11-21T16:00:55.104121+00:00",
+      "expires": "2026-12-06T18:00:33.319135+00:00",
       "id": "launcher-1897200000000001079",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 user:m5stack'",
       "repo": "launcher:1897200000000001079",
-      "status": "expired",
-      "timestamp": "2026-11-14T16:00:55.104121+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "launcher-1897200000000001089": {
       "expires": "2027-02-23T10:00:33.219895+00:00",
@@ -8298,14 +8296,13 @@
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
     },
     "launcher-1897200000000001421": {
-      "expired_at": "2026-11-23T22:00:33.297030+00:00",
-      "expires": "2026-11-23T22:00:32.290880+00:00",
+      "expires": "2026-12-06T18:00:33.319135+00:00",
       "id": "launcher-1897200000000001421",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'dual head user:cgroen'",
       "repo": "launcher:1897200000000001421",
-      "status": "expired",
-      "timestamp": "2026-11-16T22:00:32.290880+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "launcher-1897200000000001430": {
       "expires": "2027-02-23T22:00:33.430398+00:00",
@@ -9078,14 +9075,13 @@
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "launcher-1897200000000001983": {
-      "expired_at": "2026-11-23T19:00:34.130407+00:00",
-      "expires": "2026-11-23T19:00:33.230649+00:00",
+      "expires": "2026-12-06T18:00:33.319135+00:00",
       "id": "launcher-1897200000000001983",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'firefly user:andjiang'",
       "repo": "launcher:1897200000000001983",
-      "status": "expired",
-      "timestamp": "2026-11-16T19:00:33.230649+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "launcher-1897200000000001996": {
       "expires": "2026-12-02T11:00:33.440257+00:00",
@@ -9214,14 +9210,13 @@
       "timestamp": "2026-11-28T03:00:33.452622+00:00"
     },
     "launcher-1897200000000002095": {
-      "expired_at": "2026-11-23T18:00:33.135636+00:00",
-      "expires": "2026-11-23T18:00:31.810746+00:00",
+      "expires": "2026-12-06T18:00:33.319135+00:00",
       "id": "launcher-1897200000000002095",
       "pr_ref": null,
-      "reason": "no_source_repo: gh: Validation Failed (HTTP 422)",
+      "reason": "no_source_repo: 0 matches for 'token validator m5tab5 user:theuncancelable'",
       "repo": "launcher:1897200000000002095",
-      "status": "expired",
-      "timestamp": "2026-11-16T18:00:31.810746+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "launcher-1897200000000002100": {
       "expires": "2026-12-06T10:00:33.431659+00:00",
@@ -9649,14 +9644,13 @@
       "timestamp": "2026-11-29T16:00:33.233603+00:00"
     },
     "launcher-1897200000000002468": {
-      "expired_at": "2026-11-27T12:00:33.105729+00:00",
-      "expires": "2026-11-27T12:00:31.870191+00:00",
+      "expires": "2026-12-06T18:00:33.319135+00:00",
       "id": "launcher-1897200000000002468",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'wip speedcube timer user:atsomgawaxi'",
       "repo": "launcher:1897200000000002468",
-      "status": "expired",
-      "timestamp": "2026-11-20T12:00:31.870191+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "launcher-1897200000000002470": {
       "expires": "2026-12-04T17:00:33.686133+00:00",
@@ -9904,14 +9898,13 @@
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "launcher-1897200000000002689": {
-      "expired_at": "2026-11-23T18:00:33.135636+00:00",
-      "expires": "2026-11-23T18:00:31.810746+00:00",
+      "expires": "2026-12-06T18:00:33.319135+00:00",
       "id": "launcher-1897200000000002689",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'pageturner grove user:linclip'",
       "repo": "launcher:1897200000000002689",
-      "status": "expired",
-      "timestamp": "2026-11-16T18:00:31.810746+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "launcher-1897200000000002695": {
       "expires": "2026-12-04T10:00:33.186406+00:00",
@@ -11095,14 +11088,13 @@
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
     "launcher-2105271319802552322": {
-      "expired_at": "2026-11-23T02:00:34.080689+00:00",
-      "expires": "2026-11-23T02:00:31.729728+00:00",
+      "expires": "2027-02-27T18:00:33.319135+00:00",
       "id": "launcher-2105271319802552322",
       "pr_ref": null,
-      "reason": "no_source_repo: gh: Validation Failed (HTTP 422)",
+      "reason": "owner_missing: owner not on GitHub (2501m5stick); gh: Validation Failed (HTTP 422)",
       "repo": "launcher:2105271319802552322",
-      "status": "expired",
-      "timestamp": "2026-11-16T02:00:31.729728+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "launcher-2105285329130233858": {
       "expires": "2027-02-19T05:00:32.251837+00:00",
@@ -11490,14 +11482,13 @@
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "launcher-2113900593171210241": {
-      "expired_at": "2026-11-23T21:00:33.535138+00:00",
-      "expires": "2026-11-23T21:00:32.122497+00:00",
+      "expires": "2027-02-27T18:00:33.319135+00:00",
       "id": "launcher-2113900593171210241",
       "pr_ref": null,
-      "reason": "no_source_repo: gh: Validation Failed (HTTP 422)",
+      "reason": "owner_missing: owner not on GitHub (alpha-fpv); gh: Validation Failed (HTTP 422)",
       "repo": "launcher:2113900593171210241",
-      "status": "expired",
-      "timestamp": "2026-11-16T21:00:32.122497+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "launcher-2114161102906793986": {
       "expires": "2027-02-26T03:00:33.452622+00:00",
@@ -11682,14 +11673,13 @@
       "timestamp": "2026-11-25T23:00:35.749165+00:00"
     },
     "launcher-2119809553573519361": {
-      "expired_at": "2026-11-24T04:00:33.550618+00:00",
-      "expires": "2026-11-24T04:00:31.831476+00:00",
+      "expires": "2026-12-06T18:00:33.319135+00:00",
       "id": "launcher-2119809553573519361",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bridges user:crackulator'",
       "repo": "launcher:2119809553573519361",
-      "status": "expired",
-      "timestamp": "2026-11-17T04:00:31.831476+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "launcher-2119853442271453186": {
       "expired_at": "2026-11-23T00:00:36.050111+00:00",
@@ -19864,6 +19854,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T02:00:31.876893+00:00"
     },
+    "repo-note:arosspope/ticker-tape": {
+      "expires": "2026-12-29T18:00:33.319135+00:00",
+      "id": "repo-note:arosspope/ticker-tape",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "arosspope/ticker-tape",
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
+    },
     "repo-note:arthurfdlr/br-m5": {
       "expires": "2026-12-17T05:00:31.748945+00:00",
       "id": "repo-note:arthurfdlr/br-m5",
@@ -20971,6 +20970,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T02:00:31.876893+00:00"
     },
+    "repo-note:datanoisetv/esparagus": {
+      "expires": "2026-12-29T18:00:33.319135+00:00",
+      "id": "repo-note:datanoisetv/esparagus",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "datanoisetv/esparagus",
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
+    },
     "repo-note:datanoisetv/usbip-esp32p4": {
       "expires": "2026-12-22T03:00:33.646310+00:00",
       "id": "repo-note:datanoisetv/usbip-esp32p4",
@@ -21114,6 +21122,15 @@
       "repo": "dextelktro/black-crow-esp32-c5-firmware",
       "status": "rejected",
       "timestamp": "2026-11-19T02:00:32.224989+00:00"
+    },
+    "repo-note:dfyr433/usb_ware": {
+      "expires": "2026-12-29T18:00:33.319135+00:00",
+      "id": "repo-note:dfyr433/usb_ware",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "dfyr433/usb_ware",
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "repo-note:dj0abr/sx1262-arduino-esp32-driver": {
       "expires": "2026-12-21T09:00:32.125358+00:00",
@@ -23005,6 +23022,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T05:00:31.748945+00:00"
     },
+    "repo-note:joeystrandnes/voicemodulator": {
+      "expires": "2026-12-29T18:00:33.319135+00:00",
+      "id": "repo-note:joeystrandnes/voicemodulator",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "joeystrandnes/voicemodulator",
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
+    },
     "repo-note:johannesl2/esp32-c6-temp-monitor": {
       "expires": "2026-12-27T04:00:33.280906+00:00",
       "id": "repo-note:johannesl2/esp32-c6-temp-monitor",
@@ -23347,6 +23373,24 @@
       "status": "rejected",
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
     },
+    "repo-note:khoih-prog/asyncwebserver_esp32_sc_w5500": {
+      "expires": "2027-02-27T18:00:33.319135+00:00",
+      "id": "repo-note:khoih-prog/asyncwebserver_esp32_sc_w5500",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/asyncwebserver_esp32_sc_w5500 is archived",
+      "repo": "khoih-prog/asyncwebserver_esp32_sc_w5500",
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
+    },
+    "repo-note:khoih-prog/asyncwt32_eth01_manager": {
+      "expires": "2027-02-27T18:00:33.319135+00:00",
+      "id": "repo-note:khoih-prog/asyncwt32_eth01_manager",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/asyncwt32_eth01_manager is archived",
+      "repo": "khoih-prog/asyncwt32_eth01_manager",
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
+    },
     "repo-note:khoih-prog/blynk_async_wm": {
       "expires": "2027-02-25T18:00:33.572951+00:00",
       "id": "repo-note:khoih-prog/blynk_async_wm",
@@ -23374,6 +23418,15 @@
       "status": "rejected",
       "timestamp": "2026-11-19T18:00:33.048349+00:00"
     },
+    "repo-note:khoih-prog/esp32_new_isr_servo": {
+      "expires": "2027-02-27T18:00:33.319135+00:00",
+      "id": "repo-note:khoih-prog/esp32_new_isr_servo",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/esp32_new_isr_servo is archived",
+      "repo": "khoih-prog/esp32_new_isr_servo",
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
+    },
     "repo-note:khoih-prog/esp32_new_timerinterrupt": {
       "expires": "2027-02-26T18:00:33.698986+00:00",
       "id": "repo-note:khoih-prog/esp32_new_timerinterrupt",
@@ -23391,6 +23444,15 @@
       "repo": "khoih-prog/esp32_pwm",
       "status": "rejected",
       "timestamp": "2026-11-19T18:00:33.048349+00:00"
+    },
+    "repo-note:khoih-prog/esp32_w5500_manager": {
+      "expires": "2027-02-27T18:00:33.319135+00:00",
+      "id": "repo-note:khoih-prog/esp32_w5500_manager",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/esp32_w5500_manager is archived",
+      "repo": "khoih-prog/esp32_w5500_manager",
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "repo-note:khoih-prog/esp32timerinterrupt": {
       "expires": "2027-02-15T01:00:31.817229+00:00",
@@ -23463,6 +23525,15 @@
       "repo": "khoih-prog/espasync_wifimanager_lite",
       "status": "rejected",
       "timestamp": "2026-11-19T01:00:32.121052+00:00"
+    },
+    "repo-note:khoih-prog/webserver_esp32_sc_w5500": {
+      "expires": "2027-02-27T18:00:33.319135+00:00",
+      "id": "repo-note:khoih-prog/webserver_esp32_sc_w5500",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/webserver_esp32_sc_w5500 is archived",
+      "repo": "khoih-prog/webserver_esp32_sc_w5500",
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "repo-note:khoih-prog/webserver_wt32_eth01": {
       "expires": "2027-02-17T18:00:33.048349+00:00",
@@ -27126,6 +27197,15 @@
       "repo": "smarthomehub/smartir",
       "status": "rejected",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
+    },
+    "repo-note:smarthomesnowy/ps4-hacking-homebrew": {
+      "expires": "2026-12-29T18:00:33.319135+00:00",
+      "id": "repo-note:smarthomesnowy/ps4-hacking-homebrew",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "smarthomesnowy/ps4-hacking-homebrew",
+      "status": "rejected",
+      "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "repo-note:smh17/m5stackwifisniffer": {
       "expires": "2026-12-17T05:00:31.748945+00:00",
@@ -32269,6 +32349,7 @@
     "armel/rrfremote": "rrfremote",
     "armel/uv-k1-k5v3-firmware-custom": "uv-k1-k5v3-firmware-custom",
     "arn-c0de/ad8232-emg": "repo-note:arn-c0de/ad8232-emg",
+    "arosspope/ticker-tape": "repo-note:arosspope/ticker-tape",
     "aroum/cardmotion": "cardmotion",
     "aroum/cardulator": "cardulator",
     "artem76228/paperos": "paperos",
@@ -32612,6 +32693,7 @@
     "darthcloud/blueretro": "repo-note:darthcloud/blueretro",
     "datagod/meshwatch": "repo-note:datagod/meshwatch",
     "datanoisetv/esp-hosted-open": "repo-note:datanoisetv/esp-hosted-open",
+    "datanoisetv/esparagus": "repo-note:datanoisetv/esparagus",
     "datanoisetv/usbip-esp32p4": "repo-note:datanoisetv/usbip-esp32p4",
     "datapartyjs/meshmarauder": "repo-note:datapartyjs/meshmarauder",
     "datapartyjs/rfparty-monitor": "repo-note:datapartyjs/rfparty-monitor",
@@ -32647,6 +32729,7 @@
     "devsur11/m5tracker": "m5tracker",
     "dextelktro/black-crow-esp32-c5-firmware": "repo-note:dextelktro/black-crow-esp32-c5-firmware",
     "dezusaz/isitdefcon": "isitdefcon",
+    "dfyr433/usb_ware": "repo-note:dfyr433/usb_ware",
     "dheijl/m5core2mpdcli": "m5core2mpdcli",
     "diegoguevara/hamqso-firmware": "hamqso-firmware",
     "digital-farms/microcast": "microcast",
@@ -33151,6 +33234,7 @@
     "joelbaby/esp32-oled-animated-faces": "repo-note:joelbaby/esp32-oled-animated-faces",
     "joeltelling/hexhive": "repo-note:joeltelling/hexhive",
     "joengenduvel/espwv32": "repo-note:joengenduvel/espwv32",
+    "joeystrandnes/voicemodulator": "repo-note:joeystrandnes/voicemodulator",
     "johannesl2/esp32-c6-temp-monitor": "repo-note:johannesl2/esp32-c6-temp-monitor",
     "john-odell/esp32-p4-rtl-sdr": "repo-note:john-odell/esp32-p4-rtl-sdr",
     "john30/ebusd-esp32": "repo-note:john30/ebusd-esp32",
@@ -33226,11 +33310,15 @@
     "khoih-prog/asyncmqtt_esp32": "repo-note:khoih-prog/asyncmqtt_esp32",
     "khoih-prog/asynctcp_ssl": "repo-note:khoih-prog/asynctcp_ssl",
     "khoih-prog/asyncudp_wt32_eth01": "repo-note:khoih-prog/asyncudp_wt32_eth01",
+    "khoih-prog/asyncwebserver_esp32_sc_w5500": "repo-note:khoih-prog/asyncwebserver_esp32_sc_w5500",
+    "khoih-prog/asyncwt32_eth01_manager": "repo-note:khoih-prog/asyncwt32_eth01_manager",
     "khoih-prog/blynk_async_wm": "repo-note:khoih-prog/blynk_async_wm",
     "khoih-prog/esp32_fastpwm": "repo-note:khoih-prog/esp32_fastpwm",
     "khoih-prog/esp32_isr_servo": "repo-note:khoih-prog/esp32_isr_servo",
+    "khoih-prog/esp32_new_isr_servo": "repo-note:khoih-prog/esp32_new_isr_servo",
     "khoih-prog/esp32_new_timerinterrupt": "repo-note:khoih-prog/esp32_new_timerinterrupt",
     "khoih-prog/esp32_pwm": "repo-note:khoih-prog/esp32_pwm",
+    "khoih-prog/esp32_w5500_manager": "repo-note:khoih-prog/esp32_w5500_manager",
     "khoih-prog/esp32timerinterrupt": "repo-note:khoih-prog/esp32timerinterrupt",
     "khoih-prog/esp8266timerinterrupt": "repo-note:khoih-prog/esp8266timerinterrupt",
     "khoih-prog/esp_doubleresetdetector": "repo-note:khoih-prog/esp_doubleresetdetector",
@@ -33239,6 +33327,7 @@
     "khoih-prog/esp_wifimanager_lite": "repo-note:khoih-prog/esp_wifimanager_lite",
     "khoih-prog/espasync_wifimanager": "repo-note:khoih-prog/espasync_wifimanager",
     "khoih-prog/espasync_wifimanager_lite": "repo-note:khoih-prog/espasync_wifimanager_lite",
+    "khoih-prog/webserver_esp32_sc_w5500": "repo-note:khoih-prog/webserver_esp32_sc_w5500",
     "khoih-prog/webserver_wt32_eth01": "repo-note:khoih-prog/webserver_wt32_eth01",
     "ki10-bot/m5kiten": "m5kiten",
     "kiisu-io/kiisu4": "repo-note:kiisu-io/kiisu4",
@@ -35002,6 +35091,7 @@
     "slsafenull-dev/space-invaders-cardputer": "space-invaders-cardputer",
     "smaho-engineering/esptouch_flutter": "repo-note:smaho-engineering/esptouch_flutter",
     "smarthomehub/smartir": "repo-note:smarthomehub/smartir",
+    "smarthomesnowy/ps4-hacking-homebrew": "repo-note:smarthomesnowy/ps4-hacking-homebrew",
     "smh17/m5stackwifisniffer": "repo-note:smh17/m5stackwifisniffer",
     "sminghub/sming": "repo-note:sminghub/sming",
     "smonse/ghostble": "ghostble",

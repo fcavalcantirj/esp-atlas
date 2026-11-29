@@ -15,6 +15,7 @@ popularity:
 socs:
 - esp32
 - esp32-c5
+- esp32-p4
 - esp32-s3
 sources:
 - field: '*'
@@ -41,6 +42,9 @@ sources:
 - field: socs
   url: https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.41.0/manifest-marauder-v8.json
   verified: '2026-11-08'
+- field: socs
+  url: https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-tab5.json
+  verified: '2026-11-29'
 ---
 
 SquachWatch is a firmware for the Cheap Yellow Display that gamifies detecting things like Flock Cameras, Trackers, Meta Glasses and so much more!
