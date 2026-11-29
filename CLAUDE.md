@@ -72,6 +72,21 @@ plumbing, switches (`SPEC-espatlas-jr.md` §3d). **Switches:** `jr/autonomy.json
 reviewed PR; the matching `JR_*` variable set to `0` is the instant kill; every tick PR ends with an
 "Autonomy audit" block.
 
+## Jr's architecture direction (owner-approved 2026-11-28)
+
+Jr grew lane by lane, each lane with its own selector, merger, guard and copied rules; every gap between them
+needed a person. The direction, built slice by slice (each one reviewed at its exact head):
+- **One registry of PR kinds** (`jr/kinds.py`, human-only): branch patterns, owner labels, switches, timeouts. No
+  other file may hold those literals (a stray-literal test guards it).
+- **One merger** grown from `scripts/data_merge.py` (trusted code from main, the PR as data, `--match-head-commit`).
+- **A timeout is never a veto.** A machine close carries the `jr-timeout` label and the coordinator marker
+  (an expiry adds `reason=expired`: a 7-day hold). Only a person's close is a 30-day veto (`jr/pending_prs.py`).
+- **Runner logic lives in the repo, deterministic and tested** (`jr/relay.py`, `jr/launcher.py`, the runner gates);
+  runner wrappers only set environment variables. LLMs write code; they never relay, merge or fill records.
+- **Model providers:** OpenAI first, Anthropic second, both kept (`SPEC-model-providers.md`).
+- **Progress is judged by numbers, not by new layers:** fix PRs per week falling, catalog growth rising, the
+  scoreboard's consecutive ok days. A new mechanism proposed in answer to an objection is a smell, not a fix.
+
 ## How the catalog grows itself (operations, 2026-11-09)
 
 - **Hourly GitHub counts** (`.github/workflows/runtime-popularity.yml`) have **no `schedule:`**: GitHub's
