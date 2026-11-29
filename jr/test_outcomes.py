@@ -57,3 +57,10 @@ def test_a_thin_control_gives_no_effect():
     ch = [{"sha": "1", "day": date(2026, 11, 2), "urls": ["/parts/esp32-devkitc"], "lane": "backfill", "kind": "modified"}]
     w = oc.cohort_effects(ch, oc.page_days(rows), today=date(2026, 12, 15), windows=(7,))[0]["windows"][7]
     assert w["control_ratio"] is None and w["effect"] is None and w["pre"] == 70
+
+
+def test_a_demand_title_merge_is_its_own_cohort():
+    """site-360 leftovers S1 (2026-11-29): scripts/seo_titles.py's merges are measured as their own lane at +28 days."""
+    assert oc.lane_of("Merge pull request #2250 from fcavalcantirj/seo/titles-20261129") == "seo_title"
+    assert oc.lane_of("feat(seo): titles from search demand 2026-11-29") == "seo_title"
+    assert oc.lane_of("Merge pull request #2251 from fcavalcantirj/feat/other") == "person"
