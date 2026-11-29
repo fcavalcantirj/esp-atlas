@@ -32,13 +32,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kinds  # noqa: E402
+
 MARKER = "<!-- agent-review verdict -->"
 FALLBACK_LABEL = "review-fallback"
 FALLBACK_PER_DAY = 3
 # a heal PR is code: the agent reviews it too (§1d, 2026-11-18). A demand snapshot is bookkeeping whose owner is the
 # publisher's auto-merge: reviewing it handed it to the code canary's sweep, which disarmed it hourly (#2057,
 # 2026-11-26), so it is skipped like a tick PR
-SKIP_PREFIXES = ("jr/tick-", "jr/research-", "jr/demand-")
+SKIP_PREFIXES = (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.DEMAND_PREFIX)
 # Only the reviewers' own accounts carry a verdict: the Jr bot (subscription lane, the runner's GH_TOKEN) and
 # GitHub Actions (API lane, the workflow token). The repo is public: a marker comment from anyone else — a
 # PR's author included — is ignored, never a PASS (review BLOCK of #1809, 2026-11-19). A fork's workflow
@@ -134,6 +138,11 @@ def verdict_for_head(comments: list[dict], head: str) -> dict | None:
 
 # --- what to review next --------------------------------------------------------------------------------
 
+def _machine_path(branch: str) -> bool:
+    kind = kinds.kind_of(branch)
+    return not kind or kinds.KINDS[kind].machine_path
+
+
 def candidates(prs: list[dict], comments_by_pr: dict) -> list[dict]:
     """Open, non-draft code PRs (not Jr's tick/research/heal branches) with no verdict for their current
     head and no fallback review pending. A PR that already has a trusted verdict for an EARLIER head comes
@@ -146,6 +155,8 @@ def candidates(prs: list[dict], comments_by_pr: dict) -> list[dict]:
         # (review BLOCK of #1809, 2026-11-19); a human reviews forks
         if pr.get("isDraft") or pr.get("isCrossRepository") or branch.startswith(SKIP_PREFIXES) or not pr.get("headRefOid"):
             continue
+        if not _machine_path(branch):
+            continue                        # e.g. quarantine (jr/kinds.py): a person merges it, nothing reviews it
         labels = {(l.get("name") if isinstance(l, dict) else l) for l in (pr.get("labels") or [])}
         if FALLBACK_LABEL in labels:
             continue                        # the API lane owns it until its verdict comment lands
@@ -412,6 +423,7 @@ def main(argv=None) -> int:
     once.add_argument("--state", type=Path, default=DEFAULT_STATE)
     once.add_argument("--fallback-per-day", type=int, default=int(os.environ.get("JR_REVIEW_FALLBACK_PER_DAY", FALLBACK_PER_DAY)))
     once.add_argument("--dry-run", action="store_true")
+    once.add_argument("--json", action="store_true", help="emit one structured JSON line to stdout and human logs to stderr")
     once.add_argument("--review-python", default=None, help="the interpreter the reviewer runs the PR's tests with")
     com = sub.add_parser("comment", help="post a verdict comment (the API lane's workflow step)")
     com.add_argument("--pr", type=int, required=True)
@@ -432,9 +444,17 @@ def main(argv=None) -> int:
     state = load_state(args.state)
     rep = run_once(gh=default_gh, git=make_git(args.checkout), delegate=make_delegate(args.delegate, args.python),
                    slug=args.slug, now=datetime.now(timezone.utc), state=state, dry_run=args.dry_run,
-                   fallback_per_day=args.fallback_per_day, review_python=args.review_python)
+                   fallback_per_day=args.fallback_per_day, review_python=args.review_python,
+                   out=(sys.stderr if args.json else sys.stdout))
     if not args.dry_run:
         save_state(args.state, rep["state"])
+    if args.json:
+        print(json.dumps({
+            "outcome": rep.get("outcome"),
+            "pr": rep.get("pr"),
+            "head": rep.get("head"),
+            "verdict": rep.get("verdict"),
+        }))
     return 0
 
 

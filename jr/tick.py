@@ -281,7 +281,7 @@ SUPERSEDED_COMMENT = ("Superseded by later Jr ticks. This PR only touched tick b
 
 def _list_open_prs_once(gh) -> list | None:
     p = gh("pr", "list", "--state", "open", "--limit", str(OPEN_PR_LIMIT),
-           "--json", f"number,createdAt,headRefName,mergeable,labels,{pending_prs.PR_LIST_FIELDS}")
+           "--json", f"number,createdAt,headRefName,mergeable,labels,autoMergeRequest,{pending_prs.PR_LIST_FIELDS}")
     if getattr(p, "returncode", 1) != 0:
         return None
     try:
@@ -363,6 +363,10 @@ def _triage_tick_prs(gh, prs: list, now: datetime, hours: float) -> tuple[list, 
         paths = _pr_changed_paths(gh, pr.get("number"))
         if paths and all(_is_bookkeeping(p) for p in paths):
             superseded.append(pr)
+        elif is_stale and "autoMergeRequest" in pr and not pr.get("autoMergeRequest"):
+            # held back: publish never armed its auto-merge (switch, trust, protection, deletions). jr-data-merge
+            # owns it and closes it as a re-queue (slice 2 PR C, 2026-11-29); it never halts the tick
+            continue
         elif is_stale:
             stuck.append({**pr, "content": [p for p in paths if not _is_bookkeeping(p)]})
     return superseded, stuck
@@ -855,7 +859,7 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
         catalogued = {p.parent.name for p in (root / "data" / "firmware").glob("*/firmware.md")}
         ledger_before = memory.load(ledger_path)["by_id"] if dry_run else {}
         expired = memory.expire(path=ledger_path, now=now)
-        state_fn = pr_state or (lambda ref: memory.gh_pr_state(ref, gh=gh_c))
+        state_fn = pr_state or (lambda ref: memory.gh_pr_close_info(ref, gh=gh_c))   # timeouts are never vetoes
         settled = memory.reconcile_prs(state_fn, path=ledger_path, now=now)
         # 3b. hydrate the working ledger from open Jr PRs BEFORE reconcile_merged, so the
         #     content stages can see firmware already sitting in an un-merged PR (this worktree
@@ -968,11 +972,12 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
             steer_cfg, steer_warnings = steering.load(root)
             r.warnings += steer_warnings
             ycfg = steer_cfg["yield"]
-            carried_yield = []
+            carried_yield, yield_rows = [], []
             try:
                 main_rows = yield_ledger.read_rows(root / yield_ledger.RELPATH)
                 carried_yield = yield_ledger.rows_missing(main_rows, open_pr_yield)
-                r.yields = yield_ledger.lane_yield(main_rows + carried_yield, now, ycfg["window_ticks"])
+                yield_rows = main_rows + carried_yield
+                r.yields = yield_ledger.lane_yield(yield_rows, now, ycfg["window_ticks"])
             except Exception as e:  # noqa: BLE001 — a report/steer step must never abort the tick
                 r.yields = None
                 r.warnings.append(f"yield ledger unreadable: {type(e).__name__}: {e}")
@@ -982,11 +987,11 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
             ytxt = ""
             if r.yields and r.yields.get("ticks_in_window"):      # no rows yet: nothing to steer by, nothing claimed
                 dead = yield_ledger.dead_lanes(r.yields, ycfg["window_ticks"])
-                stalled = yield_ledger.stalled_lanes(r.yields, ycfg["stall_ticks"])
                 ytxt = " · " + yield_ledger.summary(r.yields) + (f" → {', '.join(dead)} at floor" if dead else "")
-                if stalled:
-                    r.stall = {"lanes": stalled, "stall_ticks": ycfg["stall_ticks"], "yields": r.yields}
-                    r.warnings.append(f"stall: {', '.join(stalled)} produced nothing over {ycfg['stall_ticks']} ticks")
+                r.stall = yield_ledger.stall(yield_rows, now, ycfg)      # each lane over its own stall window
+                if r.stall:
+                    r.warnings.append("stall: " + ", ".join(f"{lane} produced nothing over {n} ticks"
+                                                            for lane, n in r.stall["stall_ticks"].items()))
             r.allocation = (f"boards {r.boards_pct:.1f}% -> "
                             f"backfill {split['backfill']} / firmware {split['firmware']} (hourly){steer}{ytxt}")
             r.split = dict(split)

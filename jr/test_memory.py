@@ -398,3 +398,147 @@ def test_an_empty_id_and_empty_repo_is_corruption_and_is_never_persisted(path):
     assert not path.exists()
     memory.record_proposed("", "", path=path, now=NOW)
     assert not path.exists()
+
+
+# --- a machine close is a timeout, never a permanent rejection (Jr full-autonomy slice 2 PR A, 2026-11-29) --------
+# reconcile_prs used to make EVERY closed-unmerged PR a permanent rejection, so a jr-timeout close (slice 1) was
+# still permanent in the ledger: #1985, closed by Jr's own 72 h expiry, left sectrustkey rejected forever. Only a
+# person's close vetoes. An expiry holds EXPIRED_HOLD_DAYS from the close; a plain coordinator timeout re-queues.
+
+import pending_prs                                                     # noqa: E402
+
+CLOSED = "2026-11-25T06:02:40Z"
+CLOSED_DT = datetime(2026, 11, 25, 6, 2, 40, tzinfo=timezone.utc)
+LATER = datetime(2026, 11, 29, 3, 0, 0, tzinfo=timezone.utc)
+LEGACY_EXPIRY = ("Jr closes this tick PR after 72 h: the evidence check cannot vouch for everything it adds, so nothing "
+                 "here may merge without a person, and Jr does not wait for one.\n\n- E1 no receipt\n\nNothing is lost "
+                 "for good: a tick PR closed unmerged is not proposed again for 30 days, and it comes back by itself.")
+
+
+def _gh_view(state="CLOSED", labels=(), comments=(), closed=CLOSED):
+    class P:
+        returncode = 0
+        stdout = json.dumps({"state": state, "mergedAt": None, "closedAt": closed,
+                             "labels": [{"name": n} for n in labels],
+                             "comments": [{"author": {"login": a}, "body": b} for a, b in comments]})
+    return lambda *a: P()
+
+
+def _info(**kw):
+    return memory.gh_pr_close_info("#1985", gh=_gh_view(**kw))
+
+
+EXPIRED_CLOSE = dict(labels=["jr-review", "jr-timeout"],
+                     comments=[("espatlas-jr", f"{pending_prs.TIMEOUT_MARKER}\n{pending_prs.EXPIRED_REASON}\nJr closes this tick PR after 72 h")])
+TIMEOUT_CLOSE = dict(labels=["jr-data", "jr-timeout"],
+                     comments=[("github-actions", f"{pending_prs.TIMEOUT_MARKER}\nClosed by jr-data-merge: stale.")])
+
+
+def test_close_info_tells_an_expiry_a_timeout_a_legacy_expiry_and_a_persons_close_apart():
+    assert _info(**EXPIRED_CLOSE)["state"] == "expired"
+    assert _info(**TIMEOUT_CLOSE)["state"] == "timeout"
+    legacy = _info(labels=["jr-review"], comments=[("espatlas-jr", LEGACY_EXPIRY)])
+    assert legacy["state"] == "closed" and legacy["legacy_expiry"] is True
+    person = _info(labels=["jr-review"], comments=[("fcavalcantirj", "Closing: wrong values, superseded on main.")])
+    assert person["state"] == "closed" and person["legacy_expiry"] is False
+    pasted = _info(labels=["jr-review"], comments=[("fcavalcantirj", LEGACY_EXPIRY)])          # a person pasted it
+    assert pasted["legacy_expiry"] is False
+    assert _info(**EXPIRED_CLOSE)["closed_at"] == CLOSED_DT
+    assert memory.gh_pr_close_info("#1", gh=lambda *a: type("P", (), {"returncode": 1, "stdout": ""})())["state"] == "unknown"
+
+
+def _proposed(path, fid="sectrustkey", ref="#1985"):
+    memory.record_proposed(fid, f"o/{fid}", pr_ref=ref, path=path, now=CLOSED_DT - timedelta(hours=80))
+
+
+def test_the_1985_shape_an_expired_close_is_a_seven_day_hold_from_the_close_not_permanent(path):
+    _proposed(path)
+    out = memory.reconcile_prs(lambda ref: _info(**EXPIRED_CLOSE), path=path, now=CLOSED_DT + timedelta(hours=1))
+    rec = memory.load(path)["by_id"]["sectrustkey"]
+    assert out["rejected"] == ["sectrustkey"]
+    assert rec["status"] == "rejected" and rec["reason"] == "PR timed out (expired): #1985" and rec["pr_ref"] == "#1985"
+    assert rec["expires"] == (CLOSED_DT + timedelta(days=pending_prs.EXPIRED_HOLD_DAYS)).isoformat()
+    assert rec["closed_at"] == CLOSED_DT.isoformat()
+    led = memory.load(path)
+    assert memory.is_blocked(led, firmware_id="sectrustkey", now=CLOSED_DT + timedelta(days=6))
+    assert not memory.is_blocked(led, firmware_id="sectrustkey", now=CLOSED_DT + timedelta(days=8))
+
+
+def test_a_plain_coordinator_timeout_re_queues_at_once(path):
+    _proposed(path, "newtool", "#2166")
+    memory.reconcile_prs(lambda ref: _info(**TIMEOUT_CLOSE), path=path, now=CLOSED_DT + timedelta(hours=1))
+    rec = memory.load(path)["by_id"]["newtool"]
+    assert rec["status"] == "rejected" and rec["reason"] == "PR timed out: #2166" and rec["expires"] == CLOSED_DT.isoformat()
+    assert not memory.is_blocked(memory.load(path), firmware_id="newtool", now=CLOSED_DT + timedelta(hours=1))
+
+
+def test_a_persons_close_is_still_a_permanent_veto(path):
+    _proposed(path, "observore", "#2101")
+    info = lambda ref: _info(labels=["jr-review"], comments=[("fcavalcantirj", "Closing: wrong values.")])  # noqa: E731
+    memory.reconcile_prs(info, path=path, now=LATER)
+    rec = memory.load(path)["by_id"]["observore"]
+    assert rec["status"] == "rejected" and "expires" not in rec and rec["reason"] == "PR closed unmerged: #2101"
+
+
+# The legacy repair: the one explicit exception to "a permanent rejection is never overwritten". Machine closes
+# before #2214 (chores' 72 h expiry, its old text, posted by Jr's bot) were written permanent by mistake. Measured
+# 2026-11-29 on main's ledger: 12 permanent "PR closed unmerged" records; 6 of them (#1828, #1875 x2, #1895, #1969,
+# #1985) were closed by espatlas-jr with that text. #165 (Jr's bot, no expiry text) and #2098/#2101 (a person) stay.
+
+def _legacy_ledger(path, refs):
+    led = memory.load(path)
+    for fid, ref in refs.items():
+        led["by_id"][fid] = {"id": fid, "repo": f"o/{fid}", "status": "rejected", "pr_ref": ref,
+                             "reason": f"PR closed unmerged: {ref}", "timestamp": "2026-11-25T07:00:00+00:00"}
+    ledger._save(led, path)
+
+
+@pytest.mark.parametrize("ref", ["#1828", "#1875", "#1895", "#1969", "#1985", "#1991", "#2012", "#2050", "#2052"])
+def test_a_legacy_machine_expiry_is_repaired_into_a_lapsed_hold(path, ref):
+    _legacy_ledger(path, {"fw": ref})
+    asked = []
+    def info(r):
+        asked.append(r)
+        return _info(labels=["jr-review"], comments=[("espatlas-jr", LEGACY_EXPIRY)])
+    out = memory.reconcile_prs(info, path=path, now=LATER)
+    rec = memory.load(path)["by_id"]["fw"]
+    assert out.get("repaired") == ["fw"] and asked == [ref]
+    assert rec["status"] == "rejected" and rec["reason"] == f"PR timed out (legacy expiry): {ref}"
+    assert rec["expires"] == (CLOSED_DT + timedelta(days=pending_prs.EXPIRED_HOLD_DAYS)).isoformat()
+    led = memory.load(path)
+    assert memory.is_blocked(led, firmware_id="fw", now=CLOSED_DT + timedelta(days=7) - timedelta(seconds=1))
+    assert not memory.is_blocked(led, firmware_id="fw", now=CLOSED_DT + timedelta(days=7, seconds=1))   # day 8
+    memory.reconcile_prs(info, path=path, now=LATER)
+    assert asked == [ref]                                                                  # never asked again
+
+
+@pytest.mark.parametrize("ref, comments", [
+    ("#2098", [("fcavalcantirj", "Closing: wrong values, superseded on main.")]),            # a person's close
+    ("#2101", [("fcavalcantirj", LEGACY_EXPIRY)]),                                            # a person, pasted text
+    ("#165", [("espatlas-jr", "Superseded by later Jr ticks.")]),                             # Jr's bot, no expiry text
+])
+def test_anything_else_stays_a_permanent_veto_and_is_asked_once(path, ref, comments):
+    _legacy_ledger(path, {"fw": ref})
+    asked = []
+    def info(r):
+        asked.append(r)
+        return _info(labels=["jr-review"], comments=comments)
+    memory.reconcile_prs(info, path=path, now=LATER)
+    memory.reconcile_prs(info, path=path, now=LATER)
+    rec = memory.load(path)["by_id"]["fw"]
+    assert rec["status"] == "rejected" and "expires" not in rec and rec["reason"] == f"PR closed unmerged: {ref}"
+    assert asked == [ref] and rec.get("close_checked")
+
+
+def test_an_unreadable_pr_repairs_nothing_and_is_asked_again(path):
+    _legacy_ledger(path, {"fw": "#1985"})
+    memory.reconcile_prs(lambda r: {"state": "unknown"}, path=path, now=LATER)
+    rec = memory.load(path)["by_id"]["fw"]
+    assert "expires" not in rec and not rec.get("close_checked")
+
+
+def test_a_plain_string_reader_keeps_todays_behaviour_and_never_repairs(path):
+    _legacy_ledger(path, {"fw": "#1985"})
+    memory.reconcile_prs(lambda r: "closed", path=path, now=LATER)
+    rec = memory.load(path)["by_id"]["fw"]
+    assert "expires" not in rec and not rec.get("close_checked")

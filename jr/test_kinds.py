@@ -82,3 +82,9 @@ def test_the_timeout_label_and_marker_are_the_ones_pending_prs_honours():
 def test_the_registry_is_human_only():
     import code_canary
     assert "jr/kinds.py" in code_canary.HUMAN_ONLY
+
+
+def test_heal_label_matches_chores_required_labels():
+    import chores
+    assert kinds.HEAL_LABEL == "jr-heal"
+    assert kinds.HEAL_LABEL in chores.REQUIRED_LABELS

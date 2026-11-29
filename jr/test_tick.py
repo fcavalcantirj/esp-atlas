@@ -172,7 +172,9 @@ def test_dry_run_reads_the_checkout_ledger_not_the_real_clone(checkout, tmp_path
     r = run(dry_run=True, git=git_ok(tmp_path), gh=gh)
     assert not r.aborted
     # the seeded entry (not the clone's ledger) is what the memory step settles
-    assert [c for c in gh.calls if c[:2] == ("pr", "view")] == [("pr", "view", "#9999", "--json", "state,mergedAt")]
+    # the reconciler's reader also reads closedAt, labels and comments: a machine close is a timeout, never a veto
+    assert [c for c in gh.calls if c[:2] == ("pr", "view")] == [("pr", "view", "#9999", "--json",
+                                                                 "state,mergedAt,closedAt,labels,comments")]
     assert all(is_read_only_gh(c) for c in gh.calls), [c for c in gh.calls if not is_read_only_gh(c)]
     assert json.loads((checkout / "jr" / "proposed_ledger.json").read_text())["by_id"]["fw-under-review"] == proposed
 
@@ -372,7 +374,9 @@ def test_stage_output_is_guarded_then_published_with_auto_merge(wt_dir):
     assert ("add", "--", "data/firmware/x", "jr/proposed_ledger.json") in calls
     assert any(c[:3] == ("checkout", "-q", "-B") and c[3] == "jr/tick-20260905-0407" for c in calls)
     assert ("push", "-u", "origin", "jr/tick-20260905-0407") in calls
-    assert gh.calls[-1] == ("pr", "merge", "https://github.com/o/r/pull/1", "--auto", "--squash")
+    merge = gh.calls[-1]                     # armed at the exact head it pushed (slice 2 PR C, 2026-11-29)
+    assert merge[:5] == ("pr", "merge", "https://github.com/o/r/pull/1", "--auto", "--squash")
+    assert merge[5] == "--match-head-commit" and merge[6]
     assert calls[-3:] == [("worktree", "remove", "--force", str(wt_dir)), ("worktree", "prune"),
                           ("branch", "-D", "jr/tick-20260905-0407")]
     body = [c for c in gh.calls if c[:2] == ("pr", "create")][0]
@@ -770,9 +774,10 @@ FRESH = (NOW - timedelta(minutes=30)).isoformat().replace("+00:00", "Z")
 BOOKKEEPING = ["jr/proposed_ledger.json", "docs/telemetry/data-trend.jsonl", "docs/telemetry/data-2026-09-05.md"]
 
 
-def _tick_pr(number, created, mergeable="MERGEABLE"):
+def _tick_pr(number, created, mergeable="MERGEABLE", armed=True):
     return {"number": number, "createdAt": created, "headRefName": f"jr/tick-20260905-{number:04d}",
-            "mergeable": mergeable, "files": [], "changedFiles": 0, **JR_OWN}
+            "mergeable": mergeable, "files": [], "changedFiles": 0,
+            "autoMergeRequest": {"enabledAt": created} if armed else None, **JR_OWN}
 
 
 def gh_with_prs(prs, files=None, view_rc=0, close_rc=0, **kw):
@@ -1026,3 +1031,31 @@ def test_a_red_guard_publishes_no_backfill_pr(wt_dir):
             guard=lambda root: {"ok": False, "output": "✗ board.md: missing source"},
             backfill_publisher=lambda root, paths, **kw: got.append(paths) or {})
     assert got == [] and r.aborted.startswith("guard red")
+
+
+
+# --- a held-back AUTO PR belongs to jr-data-merge, not to a person (Jr full-autonomy slice 2 PR C, 2026-11-29) ------
+# A content tick PR whose auto-merge was never armed (trust, protection, a switch, deletions) used to go "stuck" after
+# 3 h and abort every tick for a person. It is now jr-data-merge's: it closes it at 6 h as a plain re-queue. An
+# ARMED stale content PR (its merge is stuck) still aborts and names it.
+
+def test_a_stale_held_back_content_pr_is_left_to_jr_data_merge_and_the_tick_proceeds(wt_dir):
+    gh = gh_with_prs([_tick_pr(786, STALE, armed=False)], files={786: ["data/recipes/b__x/recipe.md"]})
+    r = run(git=git_ok(wt_dir), gh=gh)
+    assert not r.aborted and _closes(gh) == []
+
+
+def test_a_stale_armed_content_pr_still_aborts_naming_it(wt_dir):
+    gh = gh_with_prs([_tick_pr(787, STALE, armed=True)], files={787: ["data/recipes/b__x/recipe.md"]})
+    r = run(git=git_ok(wt_dir), gh=gh)
+    assert _closes(gh) == [] and "#787" in r.aborted and "needs a human" in r.aborted
+
+
+def test_the_open_pr_list_reads_auto_merge_state():
+    import tick
+    calls = []
+    def gh(*a):
+        calls.append(a)
+        return type("P", (), {"returncode": 0, "stdout": "[]"})()
+    tick._list_open_prs_once(gh)
+    assert "autoMergeRequest" in calls[0][calls[0].index("--json") + 1]

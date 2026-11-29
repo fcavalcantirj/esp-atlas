@@ -16,6 +16,9 @@ Slice 1 records TODAY's behaviour; it decides nothing new. Stdlib only: the trus
   heal        jr/heal-<id>                  (routed)        code_automerge, JR_CODE_AUTOMERGE            none
   quarantine  jr/quarantine-<stamp>         jr-quarantine   build_target_automerge, JR_TICK_AUTOMERGE    6 h
 
+Quarantine has NO machine path (slice 2, 2026-11-29): nothing opens those PRs yet, so jr-data-merge, the agent
+reviewer and the code canary all refuse one (machine_path=False); a person merges it.
+
 A timeout is never a veto: a machine close carries TIMEOUT_LABEL and a comment starting with TIMEOUT_MARKER
 (jr/pending_prs.py coordinator_timeout). Only a person's close vetoes ("person-only" for every kind).
 """
@@ -29,6 +32,7 @@ TIMEOUT_MARKER = "<!-- jr-data-merge timeout -->"
 REVIEW_LABEL = "jr-review"
 DATA_LABEL = "jr-data"
 QUARANTINE_LABEL = "jr-quarantine"
+HEAL_LABEL = "jr-heal"
 
 TICK_PREFIX = "jr/tick-"
 RESEARCH_PREFIX = "jr/research-"
@@ -49,6 +53,7 @@ class Kind:
     kill_variable: str               # repository variable; "0" is the instant kill
     timeout_hours: int | None        # a machine close after this long is a timeout (re-queue), never a veto
     veto: str = "person-only"        # who may veto: only a person's close
+    machine_path: bool = True        # False: no mechanism may merge it; a person does (slice 2, 2026-11-29)
 
     def matches(self, branch: str) -> bool:
         return bool(self.pattern.fullmatch(branch or ""))
@@ -64,7 +69,7 @@ KINDS: dict[str, Kind] = {k.name: k for k in (
          "JR_DEMAND_AUTOMERGE", None),
     Kind("heal", re.compile(r"jr/heal-[A-Za-z0-9._-]+"), HEAL_PREFIX, None, "code_automerge", "JR_CODE_AUTOMERGE", None),
     Kind("quarantine", re.compile(r"jr/quarantine-[A-Za-z0-9._-]+"), QUARANTINE_PREFIX, QUARANTINE_LABEL,
-         "build_target_automerge", "JR_TICK_AUTOMERGE", 6),
+         "build_target_automerge", "JR_TICK_AUTOMERGE", 6, machine_path=False),
 )}
 
 # The most specific pattern first: a backfill or build-target branch is also a "jr/tick-…" branch.
