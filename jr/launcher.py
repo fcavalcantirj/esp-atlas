@@ -47,7 +47,10 @@ def _state(text: str | None, key: str, today: str) -> str:
         return "unreadable"
 
 
-def decide(clone: Path, today: str, gh) -> tuple[list[tuple[str, str]], list[str]]:
+REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "fcavalcantirj/esp-atlas")
+
+
+def decide(clone: Path, today: str, gh, repo_slug: str = REPO_SLUG) -> tuple[list[tuple[str, str]], list[str]]:
     """((key, branch) to launch, [one line per skipped key with its reason])."""
     main_text = _git(clone, "show", f"origin/main:{RECEIPTS}").stdout
     ok, unsafe = work_record.launchable(main_text)
@@ -78,7 +81,7 @@ def decide(clone: Path, today: str, gh) -> tuple[list[tuple[str, str]], list[str
                 lines.append(f"SKIP {key}: remote branch receipt {s}")
                 continue
         try:
-            prs = json.loads(gh("pr", "list", "--head", branch, "--state", "all", "--json", "url") or "[]")
+            prs = json.loads(gh("pr", "list", "--repo", repo_slug, "--head", branch, "--state", "all", "--json", "url") or "[]")
         except Exception as e:  # noqa: BLE001 — unreadable means skip (fail closed)
             lines.append(f"SKIP {key}: gh pr list failed ({str(e)[:80]})")
             continue

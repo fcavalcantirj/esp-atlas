@@ -53,6 +53,7 @@ def repo(tmp_path, monkeypatch):
 
 def gh_with(prs: dict):
     def gh(*a):
+        assert "--repo" in a, "the launcher must name the repository (the scheduler starts outside any clone)"
         branch = a[a.index("--head") + 1]
         return json.dumps(prs.get(branch, []))
     return gh
