@@ -2880,11 +2880,13 @@
    "key": "resolver-997b68a379143d15090ef38a",
    "branch": "jr/research-resolver-997b68a379143d15090ef38a",
    "term": "resolver adafruit download_mode",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-11-29",
    "source": "gauge_gap",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2253"
+   ],
    "resolver": {
     "vendor": "adafruit",
     "field": "download_mode",
@@ -2962,7 +2964,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-11-29"
+   "last_attempt_on": "2026-11-29",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2253"
   }
  ]
 }
