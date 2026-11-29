@@ -133,6 +133,21 @@ def add_label(pr_url: str, gh, label: str = LABEL) -> tuple[bool, str]:
     return False, "; ".join(why)
 
 
+def publish_facts(wt, paths: list, stamp: str, publish) -> tuple:
+    """Open the build-target PR, owned by jr-data-merge alone (Jr full-autonomy slice 1, 2026-11-29): publish()'s
+    `owner_label` puts the kind's one owner label on it (with publish's REST fallback) and never routes it to
+    jr-review or arms auto-merge. Published without an owner, every -bt PR was labelled jr-review as well (all 4:
+    #2053 #2074 #2100 #2127), so the tick canary and the 72 h expiry also claimed it. Returns (result, failed)."""
+    import kinds
+    kind = kinds.KINDS["bt"]
+    res = publish.publish(wt, paths, f"feat(jr): build-target facts {stamp} ({len(paths)})",
+                          "Build-target facts (configuration only), re-proved by the claims job. jr-data-merge, "
+                          "their one owner, decides the merge.\n",
+                          branch=f"{kind.prefix}{stamp}-{kind.name}", auto_merge=False, owner_label=kind.owner_label)
+    failed = bool(getattr(res, "pr_url", None)) and not getattr(res, "labelled", False)
+    return res, failed
+
+
 def blocked_ids(firmware: str, root: Path):
     """The recipe ids a person removed for `firmware` (jr/overrides/<firmware>__edges.json, current and history,
     via writers.removed_recipes): never written back. None when the override exists but cannot be read; the
@@ -281,21 +296,15 @@ def main(argv=None) -> int:
                 p.write_text(text, encoding="utf-8")
                 paths.append(str(p.relative_to(wt.path)))
             stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
-            branch = f"{kinds.TICK_PREFIX}{stamp}-{kinds.KINDS['bt'].name}"
-            res = publish.publish(wt, paths, f"feat(jr): build-target facts {stamp} ({len(paths)})",
-                                  "Build-target facts (configuration only), re-proved by the claims job. Shadow: "
-                                  "jr-data-merge decides in dry run; nothing merges.\n",
-                                  branch=branch, auto_merge=False)
+            res, failed = publish_facts(wt, paths, stamp, publish)
             pr_url = getattr(res, "pr_url", None)
-            say(f"  published: {pr_url if pr_url is not None else res}")
+            say(f"  published: {pr_url if pr_url is not None else res} · {getattr(res, 'reason', '')}")
             if pr_url:
-                ok, why = add_label(pr_url, publish.default_gh)
-                say(f"  label {LABEL}: {'added' if ok else 'FAILED: ' + why}")
-                label_added = ok
-                if ok:
-                    status, reason = "published", ""
+                label_added = not failed
+                if failed:
+                    status, reason = "label_failed", getattr(res, "reason", "")
                 else:
-                    status, reason, failed = "label_failed", why, True
+                    status, reason = "published", ""
             else:
                 status, reason = "noop", str(res)
         finally:
@@ -303,6 +312,7 @@ def main(argv=None) -> int:
     if new_cursor:
         state_dir.mkdir(parents=True, exist_ok=True)
         cursor_file.write_text(new_cursor)
+    # an unlabelled PR is invisible to jr-data-merge: fail the run so it is reported
     return finish(1 if failed else 0, status=status, reason=reason, repos_checked=len(batch),
                   recipes_written=picked_ids, pr_url=pr_url, label_added=label_added)
 
