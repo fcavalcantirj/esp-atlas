@@ -41,7 +41,7 @@ PR_FIELDS = ("number,headRefName,headRefOid,mergeStateStatus,isDraft,labels,base
 # (2026-11-19, measured: 17 of 25 UNKNOWN, 12 s later 6 CONFLICTING). A listing with UNKNOWN in it is read again.
 SLEEP = time.sleep
 SETTLE_WAIT, SETTLE_TRIES = 10, 3
-REQUIRED_LABELS = {"agent-pass": "0E8A16", "needs-human": "B60205", "review-fallback": "FBCA04", "jr-heal": "D93F0B"}
+REQUIRED_LABELS = {"agent-pass": "0E8A16", "needs-human": "B60205", "review-fallback": "FBCA04", kinds.HEAL_LABEL: "D93F0B"}
 
 
 def list_settled(fetch, unknown, tries: int = SETTLE_TRIES, wait: int = SETTLE_WAIT):

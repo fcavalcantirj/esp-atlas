@@ -414,3 +414,56 @@ def test_a_demand_snapshot_pr_is_never_reviewed_its_owner_is_the_publishers_auto
     kept it behind; it conflicted and went STUCK. One owner per output kind: the publisher's auto-merge."""
     prs = [pr(1, branch="jr/demand-20261124-1115"), pr(2, branch="jr/demand-queue-20261124-1115"), pr(3)]
     assert [p["number"] for p in ar.candidates(prs, {})] == [3]
+
+
+def test_once_json_emits_structured_stdout_and_routes_human_output_to_stderr(monkeypatch, tmp_path, capsys):
+    state_path = tmp_path / "state.json"
+    checkout = tmp_path / "clone"
+    delegate_path = tmp_path / "delegate.py"
+
+    # Case 1: reviewed -> stdout is clean JSON without internal state, human line goes to stderr
+    monkeypatch.setattr(ar, "default_gh", FakeGh([pr(5)]))
+    monkeypatch.setattr(ar, "make_git", lambda _c: fake_git)
+    monkeypatch.setattr(ar, "make_delegate", lambda _d, _p: delegate_answering({"verdict": "PASS"}, verdict("PASS")))
+    rc = ar.main(["once", "--json", "--checkout", str(checkout), "--delegate", str(delegate_path), "--state", str(state_path)])
+    assert rc == 0
+    cap = capsys.readouterr()
+    doc = json.loads(cap.out)
+    assert doc == {"outcome": "reviewed", "pr": 5, "head": HEAD, "verdict": "PASS"}
+    assert "state" not in doc
+    assert "posted (subscription lane)" in cap.err
+
+    # Case 2: noop
+    monkeypatch.setattr(ar, "default_gh", FakeGh([]))
+    rc = ar.main(["once", "--json", "--checkout", str(checkout), "--delegate", str(delegate_path), "--state", str(state_path)])
+    assert rc == 0
+    cap = capsys.readouterr()
+    assert json.loads(cap.out) == {"outcome": "noop", "pr": None, "head": None, "verdict": None}
+    assert "nothing to review" in cap.err
+
+    # Case 3: busy
+    monkeypatch.setattr(ar, "default_gh", FakeGh([pr(6, head=HEAD2)]))
+    monkeypatch.setattr(ar, "make_delegate", lambda _d, _p: delegate_answering({"verdict": "BUSY", "reason": "lock"}))
+    rc = ar.main(["once", "--json", "--checkout", str(checkout), "--delegate", str(delegate_path), "--state", str(state_path)])
+    assert rc == 0
+    cap = capsys.readouterr()
+    assert json.loads(cap.out) == {"outcome": "busy", "pr": 6, "head": HEAD2, "verdict": None}
+    assert "busy" in cap.err
+
+
+def test_skip_prefixes_come_from_kinds_registry():
+    import kinds
+    assert ar.SKIP_PREFIXES == (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.DEMAND_PREFIX)
+    # Verify agent_review actually imports kinds instead of keeping its own literals
+    assert getattr(ar, "kinds", None) is kinds
+
+
+def test_isolated_mode_cli_help_and_json_flag():
+    import subprocess
+    p = subprocess.run([sys.executable, "-I", str(ar.REPO / "jr" / "agent_review.py"), "--help"],
+                       capture_output=True, text=True)
+    assert p.returncode == 0
+    p_once = subprocess.run([sys.executable, "-I", str(ar.REPO / "jr" / "agent_review.py"), "once", "--help"],
+                            capture_output=True, text=True)
+    assert p_once.returncode == 0
+    assert "--json" in p_once.stdout
