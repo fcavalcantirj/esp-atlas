@@ -855,7 +855,7 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
         catalogued = {p.parent.name for p in (root / "data" / "firmware").glob("*/firmware.md")}
         ledger_before = memory.load(ledger_path)["by_id"] if dry_run else {}
         expired = memory.expire(path=ledger_path, now=now)
-        state_fn = pr_state or (lambda ref: memory.gh_pr_state(ref, gh=gh_c))
+        state_fn = pr_state or (lambda ref: memory.gh_pr_close_info(ref, gh=gh_c))   # timeouts are never vetoes
         settled = memory.reconcile_prs(state_fn, path=ledger_path, now=now)
         # 3b. hydrate the working ledger from open Jr PRs BEFORE reconcile_merged, so the
         #     content stages can see firmware already sitting in an un-merged PR (this worktree
