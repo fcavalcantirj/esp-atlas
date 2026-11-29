@@ -36,7 +36,6 @@ REPO = Path(__file__).resolve().parent.parent
 FLAG, VARIABLE = "build_target_shadow", "JR_BUILD_TARGETS"
 MAX_FACTS = 10
 REPOS_PER_RUN = 5
-LABEL = "jr-data"
 _GITHUB = re.compile(r"^https?://github\.com/([^/\s]+)/([^/\s#?]+)")
 
 
@@ -111,21 +110,19 @@ def render(board: str, firmware: str, chip_family: str, claim: dict, today: str)
     return rid, "---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True) + "---\n\n" + body
 
 
-def add_label(pr_url: str, gh, label: str = LABEL) -> tuple[bool, str]:
-    """Put `label` on the PR; (labelled, why-not). `gh pr edit --add-label` (GraphQL) first, then the REST issues
-    endpoint, the same fallback jr/publish.apply_review_label uses. Measured 2026-11-24/25: pr edit failed
-    silently on the runner for #2053 and #2074, so the coordinator never saw either PR."""
-    e = gh("pr", "edit", pr_url, "--add-label", label)
-    if getattr(e, "returncode", 1) == 0:
-        return True, ""
-    why = [f"pr edit: {(getattr(e, 'stderr', '') or '').strip()[:160]}"]
-    m = re.search(r"github\.com/([^/]+/[^/]+)/pull/(\d+)", pr_url)
-    if m:
-        a = gh("api", "--method", "POST", f"repos/{m.group(1)}/issues/{m.group(2)}/labels", "-f", f"labels[]={label}")
-        if getattr(a, "returncode", 1) == 0:
-            return True, ""
-        why.append(f"REST issues labels: {(getattr(a, 'stderr', '') or '').strip()[:160]}")
-    return False, "; ".join(why)
+def publish_facts(wt, paths: list, stamp: str, publish) -> tuple:
+    """Open the build-target PR, owned by jr-data-merge alone (Jr full-autonomy slice 1, 2026-11-29): publish()'s
+    `owner_label` puts the kind's one owner label on it (with publish's REST fallback) and never routes it to
+    jr-review or arms auto-merge. Published without an owner, every -bt PR was labelled jr-review as well (all 4:
+    #2053 #2074 #2100 #2127), so the tick canary and the 72 h expiry also claimed it. Returns (result, failed)."""
+    import kinds
+    kind = kinds.KINDS["bt"]
+    res = publish.publish(wt, paths, f"feat(jr): build-target facts {stamp} ({len(paths)})",
+                          "Build-target facts (configuration only), re-proved by the claims job. jr-data-merge, "
+                          "their one owner, decides the merge.\n",
+                          branch=f"{kind.prefix}{stamp}-bt", auto_merge=False, owner_label=kind.owner_label)
+    failed = bool(getattr(res, "pr_url", None)) and not getattr(res, "labelled", False)
+    return res, failed
 
 
 def blocked_ids(firmware: str, root: Path):
@@ -248,16 +245,8 @@ def main(argv=None) -> int:
                 p.write_text(text, encoding="utf-8")
                 paths.append(str(p.relative_to(wt.path)))
             stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
-            res = publish.publish(wt, paths, f"feat(jr): build-target facts {stamp} ({len(paths)})",
-                                  "Build-target facts (configuration only), re-proved by the claims job. Shadow: "
-                                  "jr-data-merge decides in dry run; nothing merges.\n",
-                                  branch=f"jr/tick-{stamp}-bt", auto_merge=False)
-            print(f"  published: {getattr(res, 'pr_url', res)}")
-            if getattr(res, "pr_url", None):
-                ok, why = add_label(res.pr_url, publish.default_gh)
-                print(f"  label {LABEL}: {'added' if ok else 'FAILED: ' + why}")
-                if not ok:
-                    failed = True
+            res, failed = publish_facts(wt, paths, stamp, publish)
+            print(f"  published: {getattr(res, 'pr_url', res)} · {getattr(res, 'reason', '')}")
         finally:
             publish.remove_worktree(wt)
     if new_cursor:
