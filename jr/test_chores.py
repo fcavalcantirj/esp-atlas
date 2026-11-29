@@ -1007,11 +1007,12 @@ def review_tick(n, created=OLD, labels=("jr-review",), **kw):
 
 class ExpGh(Gh):
     label_ok = True
+    comment_ok = True
 
     def __call__(self, *a):
         if a[:2] in (("pr", "close"), ("pr", "comment"), ("pr", "edit")):
             self.calls.append(a)
-            ok = self.label_ok or a[:2] != ("pr", "edit")
+            ok = {("pr", "edit"): self.label_ok, ("pr", "comment"): self.comment_ok}.get(a[:2], True)
             return SimpleNamespace(returncode=0 if ok else 1, stdout="", stderr="" if ok else "HTTP 502")
         return super().__call__(*a)
 
@@ -1304,6 +1305,16 @@ def test_a_label_that_cannot_be_set_closes_nothing(tmp_path):
     out, _ = expire(gh, {p["headRefName"]: ["E1 no receipt"]})
     assert out["closed"] == [] and out["unreadable"] == [1828] and gh.closed() == []
     assert not any(c[:2] == ("pr", "comment") for c in gh.calls)
+
+
+def test_a_marker_comment_that_fails_closes_nothing(tmp_path):
+    """Review BLOCK of #2214: the label alone is not a timeout. pending_prs needs the label AND the coordinator's
+    marker comment; a close after a failed comment would read as a person's 30-day veto."""
+    p = review_tick(1828)
+    gh = ExpGh([p])
+    gh.comment_ok = False
+    out, _ = expire(gh, {p["headRefName"]: ["E1 no receipt"]})
+    assert out["closed"] == [] and out["unreadable"] == [1828] and gh.closed() == []
 
 
 def test_backfill_and_build_target_prs_are_never_expired_here_their_owner_is_jr_data_merge(tmp_path):

@@ -331,8 +331,8 @@ def _give_up_on_pr(gh, rec: dict) -> None:
 # vetoes; Jr full-autonomy slice 1, 2026-11-29): the jr-timeout label, then the coordinator marker with
 # reason=expired, then the close. jr/pending_prs.py holds what it proposed for EXPIRED_HOLD_DAYS (a cooldown), so Jr
 # does not propose the same unverifiable thing every 72 h, and releases it after. An eligible PR is never closed
-# here: it only waits for the canary's daily slot. An unreadable upstream, or a label that cannot be set, closes
-# nothing. Backfill and build-target PRs are never touched: their owner is jr-data-merge.
+# here: it only waits for the canary's daily slot. An unreadable upstream, or a label or marker comment that
+# cannot be posted, closes nothing. Backfill and build-target PRs are never touched: their owner is jr-data-merge.
 REPO = Path(__file__).resolve().parent.parent
 EXPIRE_HOURS, EXPIRE_PER_TICK = kinds.KINDS["tick"].timeout_hours, 2
 EXPIRED = ("Jr closes this tick PR after {hours} h: the evidence check cannot vouch for everything it adds, so "
@@ -385,7 +385,9 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
                 continue
             body = (f"{kinds.TIMEOUT_MARKER}\n{pending_prs.EXPIRED_REASON}\n"
                     + EXPIRED.format(hours=EXPIRE_HOURS, why=why, days=pending_prs.EXPIRED_HOLD_DAYS))
-            gh("pr", "comment", str(n), "--body", body)
+            if not _ok(gh("pr", "comment", str(n), "--body", body)):
+                out["unreadable"].append(n)              # no marker, no timeout: closing now would be a veto
+                continue
             gh("pr", "close", str(n))
         out["closed"].append(n)
     return out
