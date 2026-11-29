@@ -1,0 +1,29 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-11-29",
+ "notes": [],
+ "ref": "main",
+ "repo": "danst0/fennek",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": [
+   "t-deck_pro"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "fennek",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 20,
+   "rank": 2,
+   "soc": null,
+   "token": "t-deck_pro",
+   "url": "https://github.com/danst0/fennek/blob/main/platformio.ini#L20"
+  }
+ ]
+}

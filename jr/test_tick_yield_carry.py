@@ -58,7 +58,8 @@ def test_a_producing_ticks_row_held_in_its_review_pr_counts_and_lands_on_main(tm
         seen.append({"stall": stall, "yields": yields})
         return {"status": "ok", "incidents": [], "resolved": [], "nudges": []}
     checkout = _checkout(tmp_path / "checkout")
-    silent = [r for h in range(24, 0, -1) if h != 7 for r in _rows(h)]          # main: every tick but 7h ago, all silent
+    silent = [r for h in range(49, 0, -1) if h != 7 for r in _rows(h)]          # main: every tick but 7h ago, all silent
+    #   (49h: without the carried row, topics' own 48-tick stall window is full and silent)
     yl.append_rows(checkout / yl.RELPATH, silent)
     held = _rows(7, topics=1)                                                   # the tick 7h ago authored one record
     pr, read, text = _review_pr(1895, "".join(json.dumps(r, sort_keys=True) + "\n" for r in sorted(

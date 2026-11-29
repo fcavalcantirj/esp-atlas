@@ -168,6 +168,21 @@ def stalled_lanes(yields: dict, stall_ticks: int) -> list[str]:
             and yields.get(lane, {}).get("produced", 0) == 0]
 
 
+def stall(rows: list[dict], now: datetime, ycfg: dict) -> dict | None:
+    """The tick's stall ({lanes, stall_ticks, yields}, per lane) with each lane judged over its OWN window:
+    `topics_stall_ticks` for topics (it authors about one record a day), `stall_ticks` for the others
+    (2026-11-29: topics judged over 24 ticks opened a stall on a 25-tick gap between two records). None when
+    no lane stalled."""
+    windows = {lane: int(ycfg["topics_stall_ticks"] if lane == "topics" else ycfg["stall_ticks"]) for lane in LANES}
+    yields = {lane: lane_yield(rows, now, n) for lane, n in windows.items()}
+    lanes = [lane for lane, n in windows.items() if lane in stalled_lanes(yields[lane], n)]
+    if not lanes:
+        return None
+    return {"lanes": lanes, "stall_ticks": {lane: windows[lane] for lane in lanes},
+            "yields": {**{lane: yields[lane][lane] for lane in lanes},
+                       "ticks_in_window": {lane: yields[lane]["ticks_in_window"] for lane in lanes}}}
+
+
 def summary(yields: dict) -> str:
     """`yield backfill 0/72u firmware 3/72u topics 0/48u (24 ticks)`: produced over units per lane."""
     parts = [f"{lane} {yields.get(lane, {}).get('produced', 0)}/{yields.get(lane, {}).get('units', 0)}u" for lane in LANES]

@@ -1,23 +1,8 @@
 {
  "version": 1,
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "complete": true,
  "records": [
-  {
-   "record": "data/boards/adafruit/adafruit-feather-esp32-c6/board.md",
-   "id": "adafruit-feather-esp32-c6",
-   "urls": [
-    "https://www.adafruit.com/product/5933",
-    "https://learn.adafruit.com/adafruit-esp32-c6-feather/overview",
-    "https://learn.adafruit.com/adafruit-esp32-c6-feather/pinouts",
-    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
-    "https://learn.adafruit.com/adafruit-esp32-c6-feather",
-    "https://cdn-learn.adafruit.com/assets/assets/000/139/939/medium800/adafruit_products_Adafruit_Feather_ESP32-C6_PrettyPins_2.png?1758739123"
-   ],
-   "quotes": [
-    "built in USB Serial core"
-   ]
-  },
   {
    "record": "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md",
    "id": "adafruit-feather-esp32-s2-tft",
@@ -63,20 +48,6 @@
    ]
   },
   {
-   "record": "data/boards/dfrobot/firebeetle-2-esp32-c6/board.md",
-   "id": "firebeetle-2-esp32-c6",
-   "urls": [
-    "https://wiki.dfrobot.com/dfr1075/",
-    "https://documentation.espressif.com/esp32-c6_datasheet_en.html",
-    "https://dfimg.dfrobot.com/wiki/20576/DFR1075_firebeetle-esp32-c6-microcontroller_schematics_v1.zip",
-    "https://wiki.dfrobot.com/dfr1075",
-    "https://dfimg.dfrobot.com/5d57611a3416442fa39bffca/wiki/1fa8b29bf6d340347ccdc39f4648b949_0x0.png.webp"
-   ],
-   "quotes": [
-    "Digital I/O: x19"
-   ]
-  },
-  {
    "record": "data/boards/elecrow/elecrow-crowpanel-esp32-s3-579-epaper/board.md",
    "id": "elecrow-crowpanel-esp32-s3-579-epaper",
    "urls": [
@@ -91,29 +62,48 @@
    ]
   },
   {
-   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
-   "id": "lilygo-t5-epaper-s3-pro",
+   "record": "data/boards/freenove/freenove-fnk0104a/board.md",
+   "id": "freenove-fnk0104a",
    "urls": [
-    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
+    "https://store.freenove.com/products/fnk0104",
     "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://lilygo.cc/products/t5-e-paper-s3-pro",
-    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
+    "https://docs.freenove.com/projects/fnk0104/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104A_Bottom.png"
    ],
    "quotes": [
-    "lilygo_t5_epd_s3_pro"
+    "freenove_fnk0104a"
    ]
   },
   {
-   "record": "data/boards/m5stack/m5atom-lite/board.md",
-   "id": "m5atom-lite",
+   "record": "data/boards/freenove/freenove-fnk0104b/board.md",
+   "id": "freenove-fnk0104b",
    "urls": [
-    "https://docs.m5stack.com/en/core/ATOM%20Lite",
-    "https://documentation.espressif.com/esp32-pico_series_datasheet_en.html",
-    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
-    "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/m5stack-atom.json"
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
+    "https://store.freenove.com/products/fnk0104",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104B_Bottom.png"
    ],
    "quotes": [
-    "PIN Interface: G19, G21, G22, G23, G25, G33"
+    "freenove_fnk0104b"
+   ]
+  },
+  {
+   "record": "data/boards/freenove/freenove-fnk0104s/board.md",
+   "id": "freenove-fnk0104s",
+   "urls": [
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/Freenove_ESP32S3_Display.html",
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display/blob/90004f874ed567b3c09d534d021172cb716e61a1/README.md#L17",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/12_TFT_Touch_Drawing.html",
+    "https://store.freenove.com/products/fnk0104",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104S_Bottom.png"
+   ],
+   "quotes": [
+    "freenove_fnk0104s"
    ]
   },
   {
@@ -150,18 +140,6 @@
    "quotes": [
     "PORT.A | G13 | G15",
     "PORT.B | G2 | G1"
-   ]
-  },
-  {
-   "record": "data/boards/m5stack/m5nanoc6/board.md",
-   "id": "m5nanoc6",
-   "urls": [
-    "https://docs.m5stack.com/en/core/M5NanoC6",
-    "https://documentation.espressif.com/esp32-c6_datasheet_en.html",
-    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt"
-   ],
-   "quotes": [
-    "Grove Maximum Output Current: DC 5V@600mA (depends on USB supply)"
    ]
   },
   {
@@ -307,6 +285,20 @@
    ]
   },
   {
+   "record": "data/boards/dfrobot/firebeetle-2-esp32-c6/board.md",
+   "id": "firebeetle-2-esp32-c6",
+   "urls": [
+    "https://wiki.dfrobot.com/dfr1075/",
+    "https://documentation.espressif.com/esp32-c6_datasheet_en.html",
+    "https://dfimg.dfrobot.com/wiki/20576/DFR1075_firebeetle-esp32-c6-microcontroller_schematics_v1.zip",
+    "https://wiki.dfrobot.com/dfr1075",
+    "https://dfimg.dfrobot.com/5d57611a3416442fa39bffca/wiki/1fa8b29bf6d340347ccdc39f4648b949_0x0.png.webp"
+   ],
+   "quotes": [
+    "Digital I/O: x19"
+   ]
+  },
+  {
    "record": "data/boards/dfrobot/firebeetle-esp32/board.md",
    "id": "firebeetle-esp32",
    "urls": [
@@ -334,54 +326,6 @@
    ],
    "quotes": [
     "is used by the embedded PSRAM on the ESP32-S2-MINI-2-N4R2 ... and cannot be used for other purposes"
-   ]
-  },
-  {
-   "record": "data/boards/freenove/freenove-fnk0104a/board.md",
-   "id": "freenove-fnk0104a",
-   "urls": [
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
-    "https://store.freenove.com/products/fnk0104",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/",
-    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104A_Bottom.png"
-   ],
-   "quotes": [
-    "Freenove ESP32 Touch Display ESP32-S3 CYD Wi-Fi Bluetooth, 2.8 3.5 4.0 Inch IPS Touch Screen, Dual-core 32-bit 240 MHz",
-    "freenove_fnk0104a"
-   ]
-  },
-  {
-   "record": "data/boards/freenove/freenove-fnk0104b/board.md",
-   "id": "freenove-fnk0104b",
-   "urls": [
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
-    "https://store.freenove.com/products/fnk0104",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/",
-    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104B_Bottom.png"
-   ],
-   "quotes": [
-    "Freenove ESP32 Touch Display ESP32-S3 CYD Wi-Fi Bluetooth, 2.8 3.5 4.0 Inch IPS Touch Screen, Dual-core 32-bit 240 MHz",
-    "freenove_fnk0104b"
-   ]
-  },
-  {
-   "record": "data/boards/freenove/freenove-fnk0104s/board.md",
-   "id": "freenove-fnk0104s",
-   "urls": [
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/Freenove_ESP32S3_Display.html",
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display/blob/90004f874ed567b3c09d534d021172cb716e61a1/README.md#L17",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/12_TFT_Touch_Drawing.html",
-    "https://store.freenove.com/products/fnk0104",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/",
-    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104S_Bottom.png"
-   ],
-   "quotes": [
-    "Freenove ESP32 Touch Display ESP32-S3 CYD Wi-Fi Bluetooth, 2.8 3.5 4.0 Inch IPS Touch Screen, Dual-core 32-bit 240 MHz",
-    "freenove_fnk0104s"
    ]
   },
   {
@@ -438,19 +382,6 @@
    ]
   },
   {
-   "record": "data/boards/lilygo/lilygo-t-embed/board.md",
-   "id": "lilygo-t-embed",
-   "urls": [
-    "https://www.lilygo.cc/products/t-embed",
-    "https://github.com/Xinyuan-LilyGO/T-Embed/blob/main/schematic/schematic.pdf",
-    "https://lilygo.cc/products/t-embed",
-    "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Embed/main/image/T-Embed1.png"
-   ],
-   "quotes": [
-    "2.54 x 8pin GPIO interface"
-   ]
-  },
-  {
    "record": "data/boards/lilygo/lilygo-t-qt-pro/board.md",
    "id": "lilygo-t-qt-pro",
    "urls": [
@@ -476,6 +407,32 @@
    ]
   },
   {
+   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
+   "id": "lilygo-t5-epaper-s3-pro",
+   "urls": [
+    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://lilygo.cc/products/t5-e-paper-s3-pro",
+    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
+   ],
+   "quotes": [
+    "lilygo_t5_epd_s3_pro"
+   ]
+  },
+  {
+   "record": "data/boards/m5stack/m5atom-lite/board.md",
+   "id": "m5atom-lite",
+   "urls": [
+    "https://docs.m5stack.com/en/core/ATOM%20Lite",
+    "https://documentation.espressif.com/esp32-pico_series_datasheet_en.html",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+    "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/m5stack-atom.json"
+   ],
+   "quotes": [
+    "PIN Interface: G19, G21, G22, G23, G25, G33"
+   ]
+  },
+  {
    "record": "data/boards/m5stack/m5cardputer-adv/board.md",
    "id": "m5cardputer-adv",
    "urls": [
@@ -488,6 +445,18 @@
    ],
    "quotes": [
     "8 MB (Quad SPI)"
+   ]
+  },
+  {
+   "record": "data/boards/m5stack/m5nanoc6/board.md",
+   "id": "m5nanoc6",
+   "urls": [
+    "https://docs.m5stack.com/en/core/M5NanoC6",
+    "https://documentation.espressif.com/esp32-c6_datasheet_en.html",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt"
+   ],
+   "quotes": [
+    "Grove Maximum Output Current: DC 5V@600mA (depends on USB supply)"
    ]
   },
   {
@@ -511,9 +480,9 @@
  "counts": {
   "with_quotes": 90,
   "judged": 90,
-  "fail": 22,
+  "fail": 20,
   "inconclusive": 14,
   "pages": 368,
-  "pages_read": 338
+  "pages_read": 331
  }
 }
