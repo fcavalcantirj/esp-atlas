@@ -72,6 +72,7 @@ TICK_BRANCH_PREFIX = "jr/tick-"
 OPEN, VETOED, COOLDOWN = "open", "vetoed", "cooldown"
 EXPIRED_HOLD_DAYS = 7     # Jr's own 72 h expiry (jr/chores.py): a cooldown, shorter than a person's 30-day veto
 EXPIRED_REASON = "<!-- jr-timeout reason=expired -->"
+GAVE_UP_REASON = "<!-- jr-timeout reason=gave-up -->"   # jr/chores.py: Jr gave up on its own heal PR
 AMBIGUOUS = "identity_ambiguous"
 IDENTITY_MARKER = "jr-identity"
 

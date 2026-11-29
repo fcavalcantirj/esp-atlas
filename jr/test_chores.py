@@ -919,14 +919,23 @@ def test_the_fix_prompt_tells_the_agent_how_to_correct_a_pr_description_and_to_l
 
 # --- Jr never parks a PR on a person (2026-11-19) ----------------------------------------------------------------
 
-def _third_block(tmp_path, branch):
+class WriteGh(Gh):
+    """GitHub accepting Jr's writes (label, comment, close), as the real one does."""
+    def __call__(self, *a):
+        if a[:2] in (("pr", "edit"), ("pr", "comment"), ("pr", "close")):
+            self.calls.append(a)
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        return super().__call__(*a)
+
+
+def _third_block(tmp_path, branch, gh_cls=Gh):
     store = _store(tmp_path)
     for day in ("2026-11-15", "2026-11-16"):                                 # two fix rounds that did not end it
         rec = store.record(cw.pr_fix_verdict("review-fix", 11, branch, H1), f"{day}T09:00:00+00:00")
         data = store._load()
         data["incidents"][rec["id"]]["state"] = "resolved"
         store._save(data)
-    gh = Gh([pr(11, branch=branch, labels=["needs-human"], head=H1)], comments={11: [block(H1)]})
+    gh = gh_cls([pr(11, branch=branch, labels=["needs-human"], head=H1)], comments={11: [block(H1)]})
     out = chores.run(gh, store, NOW, slug="o/r")
     return store, gh, out
 
@@ -944,10 +953,14 @@ def test_the_third_block_on_a_persons_pr_is_given_up_with_one_comment_and_the_pr
     assert store.claim(LATER, allow_pr_fix=True) is None                     # and never handed to the delegate
 
 
-def test_the_third_block_on_jrs_own_heal_pr_closes_it(tmp_path):
-    store, gh, out = _third_block(tmp_path, "jr/heal-0cf1acb95f79")
-    closed = [c for c in gh.calls if c[:2] == ("pr", "close")]
-    assert len(closed) == 1 and closed[0][2] == "11" and "Jr stops here" in closed[0][-1]
+def test_the_third_block_on_jrs_own_heal_pr_closes_it_as_a_timeout(tmp_path):
+    """Slice 2 PR D (2026-11-29): the close is the timeout shape (label, marker + reason, close), never a bare close."""
+    import pending_prs
+    store, gh, out = _third_block(tmp_path, "jr/heal-0cf1acb95f79", gh_cls=WriteGh)
+    writes = [c for c in gh.calls if c[:2] in {("pr", "edit"), ("pr", "comment"), ("pr", "close")}]
+    assert [c[:3] for c in writes] == [("pr", "edit", "11"), ("pr", "comment", "11"), ("pr", "close", "11")]
+    body = writes[1][-1]
+    assert pending_prs.TIMEOUT_MARKER in body and pending_prs.GAVE_UP_REASON in body and "Jr stops here" in body
 
 
 def test_a_pause_is_named_in_the_daily_line_only_on_its_own_day(tmp_path):
@@ -1323,3 +1336,47 @@ def test_backfill_and_build_target_prs_are_never_expired_here_their_owner_is_jr_
     gh = ExpGh(prs)
     out, fetched = expire(gh, {p["headRefName"]: ["E1 no receipt"] for p in prs})
     assert out == {"closed": [], "kept": [], "unreadable": []} and fetched == [] and gh.calls == []
+
+
+# --- a heal give-up is a timeout, never an unmarked close (Jr full-autonomy slice 2 PR D, 2026-11-29) ------------
+# After ci_watch.MAX_PER_FINGERPRINT failed fixes Jr gives up on its own heal PR and closed it with a plain
+# comment: no jr-timeout label, no coordinator marker. Every machine close is now the same shape: the label, then
+# the marker with reason=gave-up, then the close, each step checked. A person's PR is only ever commented on.
+
+class GiveUpGh:
+    def __init__(self, label_ok=True, comment_ok=True):
+        self.calls, self.label_ok, self.comment_ok = [], label_ok, comment_ok
+
+    def __call__(self, *a):
+        self.calls.append(a)
+        ok = {("pr", "edit"): self.label_ok, ("pr", "comment"): self.comment_ok}.get(a[:2], True)
+        return SimpleNamespace(returncode=0 if ok else 1, stdout="", stderr="" if ok else "HTTP 502")
+
+
+def _abandoned(branch, n=2174):
+    return {"context": {"evidence": {"pr": n, "pr_branch": branch}, "kind_detail": "conflict"}}
+
+
+def test_a_heal_give_up_labels_then_marks_then_closes_and_reads_as_a_coordinator_timeout():
+    import pending_prs
+    gh = GiveUpGh()
+    assert chores._give_up_on_pr(gh, _abandoned("jr/heal-acdad64deee3")) is True
+    assert [c[:2] for c in gh.calls] == [("pr", "edit"), ("pr", "comment"), ("pr", "close")]
+    assert gh.calls[0] == ("pr", "edit", "2174", "--add-label", "jr-timeout")
+    body = gh.calls[1][gh.calls[1].index("--body") + 1]
+    assert body.startswith(pending_prs.TIMEOUT_MARKER) and pending_prs.GAVE_UP_REASON in body and "tried this PR" in body
+    closed = {"labels": [{"name": "jr-timeout"}], "comments": [{"author": {"login": "espatlas-jr"}, "body": body}]}
+    assert pending_prs.coordinator_timeout(closed) and not pending_prs.expired_timeout(closed)
+
+
+@pytest.mark.parametrize("label_ok, comment_ok", [(False, True), (True, False)])
+def test_a_label_or_marker_that_fails_closes_nothing(label_ok, comment_ok):
+    gh = GiveUpGh(label_ok=label_ok, comment_ok=comment_ok)
+    assert chores._give_up_on_pr(gh, _abandoned("jr/heal-acdad64deee3")) is False
+    assert not any(c[:2] == ("pr", "close") for c in gh.calls)
+
+
+def test_a_persons_pr_is_only_commented_on_never_closed():
+    gh = GiveUpGh()
+    chores._give_up_on_pr(gh, _abandoned("feat/x", n=1822))
+    assert [c[:2] for c in gh.calls] == [("pr", "comment")] and "jr-timeout" not in str(gh.calls)
