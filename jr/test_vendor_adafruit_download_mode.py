@@ -2,9 +2,10 @@
 
 adafruit's Learn guide overview (the vendor doc resolver's page) never states how to enter the ESP32-S2/S3 ROM
 bootloader; the guide's own "Factory Reset" page (`learn.adafruit.com/<guide>/factory-reset`) does, under
-"Step 2. Enter ROM bootloader mode": "To enter the bootloader: Press and hold the BOOT/DFU button down. Don't let
+"Step 2. Enter ROM bootloader mode": "... To enter the bootloader: Press and hold the BOOT/DFU button down. Don't let
 go of it yet! Press and release the Reset button. ... Now you can release the BOOT/DFU button." The extractor
-quotes that passage as the page writes it and nothing else (cite-or-omit); the backfill reads the Factory Reset
+quotes that whole step as the page writes it, from the heading to the release, so a board's own precondition (the
+FunHouse's "Turn on the On/Off switch") is never cut, and nothing else (cite-or-omit); the backfill reads the Factory Reset
 page of the one Learn guide the board record itself cites. Fixtures: jr/fixtures/doc_resolvers/adafruit/
 (pages as served, SOURCES.md)."""
 from __future__ import annotations
@@ -25,10 +26,16 @@ FIX = REPO / "jr" / "fixtures" / "doc_resolvers" / "adafruit"
 TODAY = "2026-11-29"
 FUNHOUSE_RESET = "https://learn.adafruit.com/adafruit-funhouse/factory-reset"
 QTPY_S3_RESET = "https://learn.adafruit.com/adafruit-qt-py-esp32-s3/factory-reset"
-# copied from the pages (the three fixtures state it word for word)
-STEPS = ("Press and hold the BOOT/DFU button down. Don't let go of it yet! Press and release the Reset button. "
-         "You should still have the BOOT/DFU button pressed while you do this. "
-         "Now you can release the BOOT/DFU button")
+# copied from the pages: everything under "Step 2. Enter ROM bootloader mode" up to the release
+_INTRO = ("Entering the ROM bootloader is easy. Complete the following steps. Before you start, make sure your "
+          "ESP32-S2/S3 is plugged into USB port to your computer using a data/sync cable. Charge-only cables will not "
+          "work! ")
+_SEQUENCE = ("To enter the bootloader: Press and hold the BOOT/DFU button down. Don't let go of it yet! Press and "
+             "release the Reset button. You should still have the BOOT/DFU button pressed while you do this. "
+             "Now you can release the BOOT/DFU button")
+STEPS = _INTRO + _SEQUENCE                     # QT Py ESP32-S3, Feather ESP32-S2 TFT
+FUNHOUSE_STEPS = (_INTRO + "Turn on the On/Off switch - check that you see the OK light on so you know the board is "
+                  "powered, a prerequisite! " + _SEQUENCE)
 
 
 def _raw(name: str) -> str:
@@ -41,13 +48,13 @@ def _page(name: str) -> str:
 
 # ─── the extractor ────────────────────────────────────────────────────────────────────────────────
 
-@pytest.mark.parametrize("board_id", [
-    "adafruit-funhouse",                  # ESP32-S2, its "Turn on the On/Off switch" precondition before the steps
-    "adafruit-qt-py-esp32-s3",            # ESP32-S3
-    "adafruit-feather-esp32-s2-tft",      # ESP32-S2
+@pytest.mark.parametrize("board_id, steps", [
+    ("adafruit-funhouse", FUNHOUSE_STEPS),        # ESP32-S2, its "Turn on the On/Off switch" precondition kept
+    ("adafruit-qt-py-esp32-s3", STEPS),           # ESP32-S3
+    ("adafruit-feather-esp32-s2-tft", STEPS),     # ESP32-S2
 ])
-def test_the_factory_reset_page_rom_bootloader_steps_are_quoted_as_written(board_id):
-    assert adafruit.extract_download_mode(_page(board_id)) == {"mode": "manual", "steps": STEPS}
+def test_the_factory_reset_page_rom_bootloader_step_is_quoted_whole_as_written(board_id, steps):
+    assert adafruit.extract_download_mode(_page(board_id)) == {"mode": "manual", "steps": steps}
 
 
 def test_a_factory_reset_page_without_the_rom_bootloader_steps_grounds_nothing():
@@ -63,6 +70,7 @@ SEQ = ("To enter the bootloader: Press and hold the BOOT/DFU button down. Don't 
 @pytest.mark.parametrize("text", [
     "",
     SEQ,                                                                  # no ROM bootloader heading: whose bootloader?
+    ROM + "x " * 400 + SEQ,                                               # the heading is not this sequence's
     ROM + "To enter UF2 bootloader mode, plug in the board into a USB cable with data/sync capability. "
           "Press the reset button once, wait till the RGB LED turns purple, then quickly press the reset button again.",
     ROM + "To enter the bootloader: Press and hold the BOOT/DFU button down. Don't let go of it yet! "
@@ -77,7 +85,7 @@ def test_anything_but_one_stated_rom_bootloader_sequence_is_omitted(text):
 
 def test_the_same_sequence_stated_twice_is_one_statement():
     assert adafruit.extract_download_mode(ROM + SEQ + ROM + SEQ)["steps"] == (
-        "Press and hold the BOOT/DFU button down. Don't let go of it yet! Press and release the Reset button. "
+        "Entering the ROM bootloader is easy. To enter the bootloader: Press and hold the BOOT/DFU button down. Don't let go of it yet! Press and release the Reset button. "
         "Now you can release the BOOT/DFU button")
 
 
@@ -134,7 +142,7 @@ def test_backfill_writes_download_mode_cited_to_the_factory_reset_page(tmp_path)
     assert entry["written"] == ["download_mode"]
     assert entry["url"] == FUNHOUSE_RESET and entry["citations"] == {"download_mode": FUNHOUSE_RESET}
     fm, _ = board_backfill.parse_frontmatter(path)
-    assert fm["download_mode"] == {"mode": "manual", "steps": STEPS}
+    assert fm["download_mode"] == {"mode": "manual", "steps": FUNHOUSE_STEPS}
     assert fm["sources"][-1] == {"field": "download_mode", "url": FUNHOUSE_RESET, "verified": TODAY}
     from esp_atlas_core.frontmatter import parse_frontmatter_text
     old, _ = parse_frontmatter_text(before)
@@ -272,3 +280,22 @@ def test_a_board_that_has_its_download_mode_stays_cooled_without_a_doc_url(tmp_p
                    "getting_started: https://learn.adafruit.com/adafruit-funhouse\n---\n\nbody\n")
     path = _board(tmp_path, src, "adafruit-funhouse")
     assert stage_backfill._doc_candidates(path, tmp_path / "data") == []
+
+
+def test_a_second_field_source_never_cites_a_value_to_another_page(tmp_path, monkeypatch):
+    # adversarial review 2026-11-29: field A reads page P; field B lists [Q, P]. Fetching Q for B would re-point the
+    # run's url at Q and cite A's value to a page it was never read from. Once a page is read, later fields read it.
+    from vendor_extractors import FieldSource
+    P, Q = "https://example.test/p", "https://example.test/q"
+    monkeypatch.setitem(board_backfill.FIELD_SOURCES, "adafruit", {
+        "download_mode": FieldSource("a", lambda fm: [P], lambda text: {"mode": "auto"} if "auto" in text else None),
+        "usb_serial": FieldSource("b", lambda fm: [Q, P], lambda text: "native" if "native" in text else None),
+    })
+    src = tmp_path / "src.md"
+    src.write_text("---\nid: adafruit-funhouse\ntype: board\nbrand: adafruit\nsoc: esp32-s2\n---\n\nbody\n")
+    path = _board(tmp_path, src, "adafruit-funhouse")
+    asked = []
+    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({P: "auto", Q: "native"}, asked), TODAY,
+                                          write=False, fields=("download_mode", "usb_serial"))
+    assert entry["url"] == P and entry["citations"] == {"download_mode": P}
+    assert Q not in asked
