@@ -21340,6 +21340,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T23:00:31.883511+00:00"
     },
+    "repo-note:fdivitto/fabgl": {
+      "expires": "2027-02-27T00:00:33.266826+00:00",
+      "id": "repo-note:fdivitto/fabgl",
+      "pr_ref": null,
+      "reason": "archived: fdivitto/fabgl is archived",
+      "repo": "fdivitto/fabgl",
+      "status": "rejected",
+      "timestamp": "2026-11-29T00:00:33.266826+00:00"
+    },
     "repo-note:felixkunzjr/esppinoutwebsite": {
       "expires": "2026-12-19T01:00:32.121052+00:00",
       "id": "repo-note:felixkunzjr/esppinoutwebsite",
@@ -24085,6 +24094,15 @@
       "status": "rejected",
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
+    "repo-note:mfactory-osaka/esptimecast": {
+      "expires": "2026-12-29T00:00:33.266826+00:00",
+      "id": "repo-note:mfactory-osaka/esptimecast",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "mfactory-osaka/esptimecast",
+      "status": "rejected",
+      "timestamp": "2026-11-29T00:00:33.266826+00:00"
+    },
     "repo-note:mhamidjamil/ttgo_tcall": {
       "expires": "2026-12-19T07:00:32.950177+00:00",
       "id": "repo-note:mhamidjamil/ttgo_tcall",
@@ -25237,6 +25255,15 @@
       "status": "rejected",
       "timestamp": "2026-11-19T07:00:32.950177+00:00"
     },
+    "repo-note:pikastech/pikapython": {
+      "expires": "2026-12-29T00:00:33.266826+00:00",
+      "id": "repo-note:pikastech/pikapython",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "pikastech/pikapython",
+      "status": "rejected",
+      "timestamp": "2026-11-29T00:00:33.266826+00:00"
+    },
     "repo-note:pingequalab/scout-lite": {
       "expires": "2026-12-19T02:00:32.224989+00:00",
       "id": "repo-note:pingequalab/scout-lite",
@@ -25651,6 +25678,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T09:00:32.863482+00:00"
     },
+    "repo-note:rmk-rs/rmk": {
+      "expires": "2026-12-29T00:00:33.266826+00:00",
+      "id": "repo-note:rmk-rs/rmk",
+      "pr_ref": null,
+      "reason": "stopword_name: 'rmk' names a radio, not a firmware",
+      "repo": "rmk-rs/rmk",
+      "status": "rejected",
+      "timestamp": "2026-11-29T00:00:33.266826+00:00"
+    },
     "repo-note:robertmoro/7colorepaperphotoframe": {
       "expires": "2026-12-28T23:00:33.275417+00:00",
       "id": "repo-note:robertmoro/7colorepaperphotoframe",
@@ -26046,6 +26082,15 @@
       "repo": "schnoog/joystick_esp32s2",
       "status": "rejected",
       "timestamp": "2026-11-17T18:00:31.692410+00:00"
+    },
+    "repo-note:schreibfaul1/esp32-audioi2s": {
+      "expires": "2026-12-29T00:00:33.266826+00:00",
+      "id": "repo-note:schreibfaul1/esp32-audioi2s",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "schreibfaul1/esp32-audioi2s",
+      "status": "rejected",
+      "timestamp": "2026-11-29T00:00:33.266826+00:00"
     },
     "repo-note:schreibfaul1/esp32-tft-library-ili9341-hx8347d": {
       "expires": "2026-12-28T23:00:33.275417+00:00",
@@ -27198,6 +27243,15 @@
       "repo": "thelastoutpostworkshop/espconnect",
       "status": "rejected",
       "timestamp": "2026-11-28T00:00:33.314981+00:00"
+    },
+    "repo-note:thelastoutpostworkshop/gpio_viewer": {
+      "expires": "2026-12-29T00:00:33.266826+00:00",
+      "id": "repo-note:thelastoutpostworkshop/gpio_viewer",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "thelastoutpostworkshop/gpio_viewer",
+      "status": "rejected",
+      "timestamp": "2026-11-29T00:00:33.266826+00:00"
     },
     "repo-note:theminer203/m5mp3": {
       "expires": "2026-12-14T20:00:55.786187+00:00",
@@ -31887,6 +31941,7 @@
     "fcavalcantirj/pense-bem-cardputer-adv": "pense-bem-cardputer-adv",
     "fcavalcantirj/sticks3-ai-usage": "sticks3-ai-usage",
     "fdantasb/sticker-level": "sticker-level",
+    "fdivitto/fabgl": "repo-note:fdivitto/fabgl",
     "felixkunzjr/esppinoutwebsite": "repo-note:felixkunzjr/esppinoutwebsite",
     "fengzeest-cpu/cardradio": "repo-note:fengzeest-cpu/cardradio",
     "fermintm/tab5-weather-clock-tmp711v4": "tab5-weather-clock-tmp711v4",
@@ -33481,6 +33536,7 @@
     "meshnomad/meshnomad-firmware": "repo-note:meshnomad/meshnomad-firmware",
     "meshsat/meshsat": "meshsat",
     "meshtastic/firmware": "meshtastic",
+    "mfactory-osaka/esptimecast": "repo-note:mfactory-osaka/esptimecast",
     "mhamidjamil/ttgo_tcall": "repo-note:mhamidjamil/ttgo_tcall",
     "mhrsntrk/ask-master": "ask-master",
     "mhwlng/arduino-albumcover": "repo-note:mhwlng/arduino-albumcover",
@@ -33769,6 +33825,7 @@
     "picoplus-devel/pico-smsplus": "repo-note:picoplus-devel/pico-smsplus",
     "pierrebak/m5cardputer_voice-changer": "m5cardputer-voice-changer",
     "pigro141/ble-hud-navigation-esp32-lilygotdisplays3": "repo-note:pigro141/ble-hud-navigation-esp32-lilygotdisplays3",
+    "pikastech/pikapython": "repo-note:pikastech/pikapython",
     "pingequalab/scout-lite": "repo-note:pingequalab/scout-lite",
     "pingequalab/sigroam-wardriving": "repo-note:pingequalab/sigroam-wardriving",
     "pingequalab/stick-rf-424": "stick-rf-424",
@@ -33879,6 +33936,7 @@
     "rlee203/cardputeros.git": "cardputeros",
     "rlee203/purple.git": "purple",
     "rmh78/no2-measurement": "repo-note:rmh78/no2-measurement",
+    "rmk-rs/rmk": "repo-note:rmk-rs/rmk",
     "robertklofgren/cardelbrot": "cardelbrot",
     "robertmoro/7colorepaperphotoframe": "repo-note:robertmoro/7colorepaperphotoframe",
     "robinsonlabsltd-ui/faketec-v4.1pcb": "repo-note:robinsonlabsltd-ui/faketec-v4.1pcb",
@@ -33967,6 +34025,7 @@
     "sc-makers/ppltmini-atoms3": "ppltmini-atoms3",
     "schluggi/aiosense": "repo-note:schluggi/aiosense",
     "schnoog/joystick_esp32s2": "repo-note:schnoog/joystick_esp32s2",
+    "schreibfaul1/esp32-audioi2s": "repo-note:schreibfaul1/esp32-audioi2s",
     "schreibfaul1/esp32-tft-library-ili9341-hx8347d": "repo-note:schreibfaul1/esp32-tft-library-ili9341-hx8347d",
     "scottbez1/splitflap": "repo-note:scottbez1/splitflap",
     "scottlawsonbc/audio-reactive-led-strip": "repo-note:scottlawsonbc/audio-reactive-led-strip",
@@ -34193,6 +34252,7 @@
     "thededman/realtime_pc_stats": "realtime-pc-stats",
     "thekojac304/ultima-v-native": "ultima-v-native",
     "thelastoutpostworkshop/espconnect": "repo-note:thelastoutpostworkshop/espconnect",
+    "thelastoutpostworkshop/gpio_viewer": "repo-note:thelastoutpostworkshop/gpio_viewer",
     "theminer203/m5mp3": "repo-note:theminer203/m5mp3",
     "theminer203/porttest": "porttest",
     "themusicnerd/m5-atommatrix-companion-v4-satellite": "m5-atommatrix-companion-v4-satellite",
