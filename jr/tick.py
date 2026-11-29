@@ -281,7 +281,7 @@ SUPERSEDED_COMMENT = ("Superseded by later Jr ticks. This PR only touched tick b
 
 def _list_open_prs_once(gh) -> list | None:
     p = gh("pr", "list", "--state", "open", "--limit", str(OPEN_PR_LIMIT),
-           "--json", f"number,createdAt,headRefName,mergeable,labels,{pending_prs.PR_LIST_FIELDS}")
+           "--json", f"number,createdAt,headRefName,mergeable,labels,autoMergeRequest,{pending_prs.PR_LIST_FIELDS}")
     if getattr(p, "returncode", 1) != 0:
         return None
     try:
@@ -363,6 +363,10 @@ def _triage_tick_prs(gh, prs: list, now: datetime, hours: float) -> tuple[list, 
         paths = _pr_changed_paths(gh, pr.get("number"))
         if paths and all(_is_bookkeeping(p) for p in paths):
             superseded.append(pr)
+        elif is_stale and "autoMergeRequest" in pr and not pr.get("autoMergeRequest"):
+            # held back: publish never armed its auto-merge (switch, trust, protection, deletions). jr-data-merge
+            # owns it and closes it as a re-queue (slice 2 PR C, 2026-11-29); it never halts the tick
+            continue
         elif is_stale:
             stuck.append({**pr, "content": [p for p in paths if not _is_bookkeeping(p)]})
     return superseded, stuck
