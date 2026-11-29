@@ -369,17 +369,21 @@ def test_pr_fix_matching_head_on_real_bare_origin_checks_out_detached(tmp_path):
 
     env = _base_env(tmp_path, clone)
     _record_pr_fix_incident(Path(env["JR_HEAL_STATE"]), kind="review-fix", pr=88, branch="feat/fixme", head=pr_head)
-    manifests = []
+    manifests, scripts = [], []
+    # the PR's own tree carries a different supervisor: it must never be the one that runs (review BLOCK of #2222)
+    (clone / "jr").mkdir(exist_ok=True)
 
     def fake_spawn(cmd, *, lock_fd, env, log_path):
         idx = cmd.index("--manifest")
         manifests.append(json.loads(Path(cmd[idx + 1]).read_text(encoding="utf-8")))
+        scripts.append(cmd[cmd.index("-B") + 1])
         runner_gates.release_lock(lock_fd)
         return 42424
 
     rc = sup.run(env=env, now=OUTSIDE_WINDOW, tmp_root=tmp_path / "tmp", spawner=fake_spawn)
     assert rc == 0
     assert len(manifests) == 1
+    assert scripts == [str(Path(sup.__file__).resolve())] and not scripts[0].startswith(str(clone))
     assert manifests[0]["prn"] == "88"
     assert manifests[0]["tgt"] == "feat/fixme"
     assert manifests[0]["start"] == pr_head
@@ -895,3 +899,19 @@ def test_full_heal_relay_pushes_creates_labelled_pr_never_merges_and_isolated_he
     p = subprocess.run([sys.executable, "-I", str(SUPERVISOR_SCRIPT), "--help"], capture_output=True, text=True)
     assert p.returncode == 0
     assert "supervise" in p.stdout
+
+
+# Review BLOCK of #2222: a missing delegate aborts BEFORE any claim, in a live run and in a dry run
+@pytest.mark.parametrize("dry", [False, True])
+def test_a_missing_delegate_aborts_before_any_claim(tmp_path, capsys, monkeypatch, dry):
+    sup = _sup()
+    origin, clone = _make_repo_pair(tmp_path)
+    env = _base_env(tmp_path, clone)
+    env.pop("JR_DELEGATE", None)
+    rec = _record_pr_fix_incident(Path(env["JR_HEAL_STATE"]), kind="conflict", pr=77, branch="feat/demo", head="0" * 40)
+    before = Path(env["JR_HEAL_STATE"]).read_text(encoding="utf-8")
+    spawned = []
+    rc = sup.run(dry_run=dry, env=env, now=OUTSIDE_WINDOW, tmp_root=tmp_path / "tmp", spawner=lambda *a, **kw: spawned.append(a))
+    assert rc == 1 and spawned == []
+    assert "ABORT: JR_DELEGATE or JR_DELEGATE_PYTHON is not set" in capsys.readouterr().out
+    assert Path(env["JR_HEAL_STATE"]).read_text(encoding="utf-8") == before        # nothing claimed

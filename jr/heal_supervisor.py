@@ -606,6 +606,12 @@ def run(
             say("ABORT: no heal clone")
             return 1
 
+        # Review BLOCK of #2222: checked before anything is claimed (and in a dry run too), so a missing delegate
+        # never leaves an incident marked dispatched with nothing working on it.
+        if not delegate_raw or not dpy:
+            say("ABORT: JR_DELEGATE or JR_DELEGATE_PYTHON is not set")
+            return 1
+
         dirty_res = _git(clone, "status", "--porcelain", "--untracked-files=normal", env=child_env)
         clone_dirty = bool((dirty_res.stdout or "").strip())
         if clone_dirty:
@@ -764,10 +770,6 @@ def run(
             say("dry-run: nothing claimed")
             return 0
 
-        if not delegate_raw or not dpy:
-            say("ABORT: JR_DELEGATE or JR_DELEGATE_PYTHON is not set")
-            return 1
-
         pr_suffix = f", PR #{prn}" if prn else ""
         say(f"claimed {inc_id} -> {tgt} (start {start}{pr_suffix})")
 
@@ -781,9 +783,9 @@ def run(
         }
         manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
-        sup_script = clone / "jr" / "heal_supervisor.py"
-        if not sup_script.is_file():
-            sup_script = Path(__file__).resolve()
+        # Review BLOCK of #2222: the supervisor holds the relay gate, so it runs THIS launcher's file (main's code,
+        # from Jr's own clone), never the heal clone's copy, which PR-fix mode checks out at the PR's head.
+        sup_script = Path(__file__).resolve()
         sup_cmd = [jpy, "-I", "-B", str(sup_script), "supervise", "--manifest", str(manifest_path), "--lock-fd", str(lock_fd)]
         spawn = spawner or _default_spawner
         pid = spawn(sup_cmd, lock_fd=lock_fd, env=child_env, log_path=log_path)
