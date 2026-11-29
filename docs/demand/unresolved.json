@@ -9,19 +9,41 @@
    "source": [
     "gsc_query"
    ],
-   "impressions": 67,
+   "impressions": 69,
    "clicks": 1,
-   "ctr": 0.0149,
+   "ctr": 0.0145,
    "position": 8.7,
    "events": null,
    "zero_result": null,
-   "weight": 57.42,
+   "weight": 59.16,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/area512",
    "first_seen": "2026-11-08",
-   "last_seen": "2026-11-28"
+   "last_seen": "2026-11-29"
+  },
+  {
+   "term": "teamnerdminer@getalby.com",
+   "raw_terms": [
+    "teamnerdminer@getalby.com"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "impressions": 23,
+   "clicks": 1,
+   "ctr": 0.0435,
+   "position": 8.6,
+   "events": null,
+   "zero_result": null,
+   "weight": 18.92,
+   "trends_interest": null,
+   "resolved": null,
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/firmware/nerdminer-v2",
+   "first_seen": "2026-11-25",
+   "last_seen": "2026-11-29"
   },
   {
    "term": "marauders esp",
@@ -43,29 +65,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/esp32marauder",
    "first_seen": "2026-11-27",
-   "last_seen": "2026-11-28"
-  },
-  {
-   "term": "teamnerdminer@getalby.com",
-   "raw_terms": [
-    "teamnerdminer@getalby.com"
-   ],
-   "source": [
-    "gsc_query"
-   ],
-   "impressions": 16,
-   "clicks": null,
-   "ctr": 0.0,
-   "position": 8.1,
-   "events": null,
-   "zero_result": null,
-   "weight": 12.96,
-   "trends_interest": null,
-   "resolved": null,
-   "gap": "UNRESOLVED",
-   "landing_page": "https://esp-atlas.com/firmware/nerdminer-v2",
-   "first_seen": "2026-11-25",
-   "last_seen": "2026-11-28"
+   "last_seen": "2026-11-29"
   },
   {
    "term": "keeloq_mfcodes",
@@ -75,19 +75,19 @@
    "source": [
     "gsc_query"
    ],
-   "impressions": 15,
+   "impressions": 16,
    "clicks": 1,
-   "ctr": 0.0667,
+   "ctr": 0.0625,
    "position": 7.1,
    "events": null,
    "zero_result": null,
-   "weight": 9.94,
+   "weight": 10.65,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/flipper-zero-esp32-adv",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-11-28"
+   "last_seen": "2026-11-29"
   }
  ]
 }
