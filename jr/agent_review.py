@@ -138,6 +138,11 @@ def verdict_for_head(comments: list[dict], head: str) -> dict | None:
 
 # --- what to review next --------------------------------------------------------------------------------
 
+def _machine_path(branch: str) -> bool:
+    kind = kinds.kind_of(branch)
+    return not kind or kinds.KINDS[kind].machine_path
+
+
 def candidates(prs: list[dict], comments_by_pr: dict) -> list[dict]:
     """Open, non-draft code PRs (not Jr's tick/research/heal branches) with no verdict for their current
     head and no fallback review pending. A PR that already has a trusted verdict for an EARLIER head comes
@@ -150,6 +155,8 @@ def candidates(prs: list[dict], comments_by_pr: dict) -> list[dict]:
         # (review BLOCK of #1809, 2026-11-19); a human reviews forks
         if pr.get("isDraft") or pr.get("isCrossRepository") or branch.startswith(SKIP_PREFIXES) or not pr.get("headRefOid"):
             continue
+        if not _machine_path(branch):
+            continue                        # e.g. quarantine (jr/kinds.py): a person merges it, nothing reviews it
         labels = {(l.get("name") if isinstance(l, dict) else l) for l in (pr.get("labels") or [])}
         if FALLBACK_LABEL in labels:
             continue                        # the API lane owns it until its verdict comment lands

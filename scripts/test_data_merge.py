@@ -120,10 +120,12 @@ def test_bookkeeping_transition_rule():
     assert dm.lines_appended("x\ny\n", "x\ny\nz\n") and not dm.lines_appended("x\ny\n", "x\nz\n")
 
 
-def test_quarantine_prs_have_their_own_scope_and_no_fact_limits():
+def test_quarantine_prs_have_no_machine_path_a_person_merges_them():
+    """Slice 2 PR E (2026-11-29): jr/kinds.py marks quarantine "no machine path"; even an in-scope one is skipped."""
     q = pr(headRefName="jr/quarantine-20261122", labels=[{"name": "jr-quarantine"}])
     ok = state(files=[{"path": "data/quarantine.json", "status": "modified"}], facts_today=999)
-    assert decide(p=q, s=ok)["action"] == "merge"
+    d = decide(p=q, s=ok)
+    assert d["action"] == "skip" and "no machine path" in d["why"]
     bad = state(files=[{"path": "data/quarantine.json", "status": "modified"}, {"path": "data/recipes/b__f/recipe.md", "status": "removed"}])
     assert decide(p=q, s=bad)["action"] == "skip"
 
