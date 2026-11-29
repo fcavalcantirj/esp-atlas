@@ -224,7 +224,7 @@ def test_publish_stages_only_the_pathspec_plus_ledger_then_commits_pushes_and_op
     assert ("commit", "-q", "-m", "feat(jr): tick") in calls
     assert ("push", "-u", "origin", "jr/tick-20260905-0407") in calls
     assert gh.calls[0][:6] == ("pr", "create", "--base", "main", "--head", "jr/tick-20260905-0407")
-    assert gh.calls[1] == ("pr", "merge", "https://github.com/o/r/pull/9", "--auto", "--squash")
+    assert gh.calls[1] == ("pr", "merge", "https://github.com/o/r/pull/9", "--auto", "--squash", "--match-head-commit", "feedbee")
     assert res.published and res.auto_merge and res.commit == "feedbee"
     assert res.pr_url == "https://github.com/o/r/pull/9"
     # every git write happened inside the worktree, never on the clone's checkout
@@ -556,7 +556,7 @@ def test_a_bookkeeping_only_pr_stays_auto_and_is_never_labelled():
     res = publish.publish(WT, [], "s", "b", git=git, gh=gh, now=NOW, protection=PROTECTED_OK, trust=TRUSTED)
     assert res.published and res.auto_merge and res.route == "auto" and not res.labelled
     assert _label_calls(gh) == []
-    assert ("pr", "merge", "https://github.com/o/r/pull/12", "--auto", "--squash") in gh.calls
+    assert ("pr", "merge", "https://github.com/o/r/pull/12", "--auto", "--squash", "--match-head-commit", "feedbee") in gh.calls
 
 
 def test_a_label_failure_still_withholds_auto_merge_and_says_so():
@@ -650,3 +650,38 @@ def test_an_owner_label_that_pr_edit_refuses_is_applied_through_rest():
                           protection=PROTECTED_OK, trust=TRUSTED, include_ledger=False, owner_label="jr-data")
     assert any(c[:3] == ("api", "--method", "POST") and c[3].endswith("/issues/31/labels") for c in gh.calls)
     assert res.labelled
+
+
+
+# --- publish arms at the exact head it pushed, behind its kind's switch (Jr full-autonomy slice 2 PR C, 2026-11-29) --
+# `gh pr merge --auto --squash` had no --match-head-commit and no switch. It now names the sha it just pushed (gh
+# 2.46 passes it as expectedHeadOid with --auto) and asks jr/kinds.py switch_on for the branch's kind: tick ->
+# tick_automerge / JR_TICK_AUTOMERGE, demand -> demand_automerge / JR_DEMAND_AUTOMERGE. Off, killed or an unknown
+# kind: the PR is published and held back with the reason (jr-data-merge then owns it).
+
+def _arm(branch=None, autonomy=None, env=None):
+    git = _git_ok()
+    gh = recorder({("pr", "create"): (0, "https://github.com/o/r/pull/9\n")})
+    res = publish.publish(WT, ["data/firmware/x"], "s", "b", git=git, gh=gh, now=NOW, protection=PROTECTED_OK,
+                          trust=TRUSTED, branch=branch, autonomy={"tick_automerge": True, "demand_automerge": True}
+                          if autonomy is None else autonomy, env=env or {})
+    return res, [c for c in gh.calls if c[:2] == ("pr", "merge")]
+
+
+def test_auto_merge_is_armed_at_the_exact_head_publish_pushed():
+    res, merges = _arm()
+    assert res.auto_merge and merges == [("pr", "merge", "https://github.com/o/r/pull/9", "--auto", "--squash",
+                                          "--match-head-commit", "feedbee")]
+    res, merges = _arm(branch="jr/demand-20261129-1115")
+    assert res.auto_merge and merges[0][-2:] == ("--match-head-commit", "feedbee")
+
+
+@pytest.mark.parametrize("branch, autonomy, env, why", [
+    (None, {"tick_automerge": False, "demand_automerge": True}, {}, "tick_automerge"),
+    (None, {"tick_automerge": True}, {"JR_TICK_AUTOMERGE": "0"}, "JR_TICK_AUTOMERGE=0"),
+    ("jr/demand-20261129-1115", {"tick_automerge": True, "demand_automerge": False}, {}, "demand_automerge"),
+    ("jr/other-1", {"tick_automerge": True}, {}, "kind"),
+])
+def test_a_switch_off_a_kill_or_an_unknown_kind_holds_the_pr_back_with_the_reason(branch, autonomy, env, why):
+    res, merges = _arm(branch=branch, autonomy=autonomy, env=env)
+    assert res.published and not res.auto_merge and merges == [] and why in res.reason
