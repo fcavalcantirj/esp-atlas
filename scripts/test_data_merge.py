@@ -294,3 +294,60 @@ def test_recheck_judges_added_build_target_recipes_with_main_s_checker(monkeypat
     files = [{"path": "data/recipes/b__f/recipe.md", "status": "added"}, {"path": "jr/proposed_ledger.json", "status": "modified"}]
     r = dm._recheck(files, lambda ref, path: rec if path.endswith("recipe.md") else None, 7)
     assert r == {"facts": 1, "pass": 0, "problems": ["b__f: FAIL product name: x"]} and seen == [("b__f", True)]
+
+
+# --- jr-data-merge owns -bf and -bt (Jr full-autonomy slice 1, 2026-11-29) ----------------------------------------
+# A -bf whose checks are green but which this coordinator keeps skipping (re-derivation refused, scope, a per-PR cap)
+# was never closed: only a FAILED check timed out, and the tick publishes no backfill while one is open. An eligible
+# -bf/-bt older than its kind's timeout that still cannot merge is now closed as a timeout (a re-queue, never a veto).
+# A daily cap is a rate limit that resets tomorrow: it never times out. Nor does a switch off, a wait or an ineligible PR.
+
+STALE = "2026-11-22T10:00:00Z"                                     # 8 h before NOW, past the 6 h timeout
+BT_ON = {"autonomy": {"build_target_automerge": True}, "env": {}}
+
+
+def bt_pr(**over):
+    return pr(headRefName="jr/tick-20261122-0930-bt", **over)
+
+
+def test_a_stale_backfill_that_keeps_failing_its_re_derivation_times_out():
+    s = bf_state(backfill={"boards": 2, "pass": 1, "fields": 5, "problems": ["esp32-devkitc: FAIL"]})
+    d = dm.decide(bf_pr(createdAt=STALE), s, switches=BF_ON, now=NOW)
+    assert d["action"] == "close-timeout" and "re-deriv" in d["why"], d
+
+
+@pytest.mark.parametrize("over", [
+    {"files": [{"path": "data/boards/x/y/board.md", "status": "added"}]},                       # scope
+    {"backfill": {"boards": 0, "pass": 0, "fields": 0, "problems": []}},                         # nothing re-derived
+    {"backfill": {"boards": 2, "pass": 2, "fields": dm.MAX_FIELDS_PER_PR + 1, "problems": []}},  # per-PR cap: never passes
+])
+def test_every_stale_backfill_skip_that_can_never_pass_times_out(over):
+    assert dm.decide(bf_pr(createdAt=STALE), bf_state(**over), switches=BF_ON, now=NOW)["action"] == "close-timeout"
+
+
+def test_a_stale_build_target_pr_main_s_checker_refuses_times_out():
+    s = state(recheck={"facts": 1, "pass": 0, "problems": ["b__f: product name"]})
+    d = dm.decide(bt_pr(createdAt=STALE), s, switches=BT_ON, now=NOW)
+    assert d["action"] == "close-timeout" and "main's checker" in d["why"], d
+
+
+def test_a_daily_cap_never_times_out_it_resets_tomorrow():
+    d = dm.decide(bf_pr(createdAt=STALE), bf_state(fields_today=dm.MAX_FIELDS_PER_DAY), switches=BF_ON, now=NOW)
+    assert d["action"] == "skip" and "per day" in d["why"], d
+    d = dm.decide(bt_pr(createdAt=STALE), state(facts_today=dm.MAX_FACTS_PER_DAY), switches=BT_ON, now=NOW)
+    assert d["action"] == "skip" and "per day" in d["why"], d
+
+
+@pytest.mark.parametrize("p, s, sw, action", [
+    (bf_pr(createdAt=STALE), bf_state(), ON, "skip"),                                            # its switch is off
+    (bf_pr(createdAt=STALE), bf_state(), {"autonomy": {"backfill_automerge": True}, "env": {"JR_TICK_AUTOMERGE": "0"}}, "skip"),
+    (bf_pr(createdAt=STALE, author={"login": "someone"}), bf_state(), BF_ON, "skip"),           # not Jr's
+    (bf_pr(createdAt=STALE), bf_state(checks={**GREEN, "claims": "pending"}), BF_ON, "wait"),   # still running
+    (bf_pr(), bf_state(backfill={"boards": 2, "pass": 1, "fields": 5, "problems": ["x"]}), BF_ON, "skip"),  # fresh
+])
+def test_a_switch_off_an_ineligible_a_running_or_a_fresh_pr_is_never_timed_out(p, s, sw, action):
+    assert dm.decide(p, s, switches=sw, now=NOW)["action"] == action
+
+
+def test_a_clean_stale_backfill_still_merges():
+    assert dm.decide(bf_pr(createdAt=STALE), bf_state(), switches=BF_ON, now=NOW)["action"] == "merge"
