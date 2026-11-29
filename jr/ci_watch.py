@@ -116,6 +116,11 @@ def stall_fingerprint(lane: str) -> str:
     return hashlib.sha256(f"stall\n{lane}".encode()).hexdigest()
 
 
+def _per_lane(value, lane: str):
+    """A stall field given per lane ({lane: v}: jr/yield_ledger.stall, each lane over its own window) or once."""
+    return value.get(lane) if isinstance(value, dict) else value
+
+
 def stall_verdicts(stall: dict | None, stages: list[dict] | None = None, rejects: dict | None = None) -> list[Verdict]:
     """One incident Verdict per stalled lane named by the tick's `stall` ({lanes, stall_ticks, yields})."""
     if not isinstance(stall, dict) or not stall.get("lanes"):
@@ -126,11 +131,13 @@ def stall_verdicts(stall: dict | None, stages: list[dict] | None = None, rejects
         summaries = {s.get("name"): (s.get("summary") or "")[:400] for s in (stages or [])
                      if s.get("name") in names.get(lane, (lane,))}
         counts = {s.get("name"): dict(s.get("counts") or {}) for s in (stages or []) if s.get("name") in names.get(lane, (lane,))}
-        evidence = {"lane": lane, "stall_ticks": stall.get("stall_ticks"),
-                    "yield": (stall.get("yields") or {}).get(lane), "window": (stall.get("yields") or {}).get("ticks_in_window"),
+        stall_ticks = _per_lane(stall.get("stall_ticks"), lane)
+        evidence = {"lane": lane, "stall_ticks": stall_ticks,
+                    "yield": (stall.get("yields") or {}).get(lane),
+                    "window": _per_lane((stall.get("yields") or {}).get("ticks_in_window"), lane),
                     "stage_summaries": summaries, "stage_counts": counts, "tick_rejects": dict(rejects or {})}
         out.append(Verdict(kind="incident", source="yield", check=f"{STALL_CHECK}{lane}", fingerprint=stall_fingerprint(lane),
-                           failed=f"{lane} produced nothing over {stall.get('stall_ticks')} ticks", kind_detail="stall",
+                           failed=f"{lane} produced nothing over {stall_ticks} ticks", kind_detail="stall",
                            evidence=evidence))
     return out
 
