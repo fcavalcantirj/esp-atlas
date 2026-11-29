@@ -12,6 +12,7 @@ import SourcesList from "@/components/part/SourcesList";
 import SpecGroups from "@/components/part/SpecGroups";
 import type { RecipeRow } from "@/components/RecipeGroupList";
 import TrackedLink from "@/components/TrackedLink";
+import { citedGettingStarted } from "@/lib/getting-started";
 import VerifyBoard from "@/components/verify/VerifyBoard";
 import type { Firmware, PartDetail } from "@/lib/api";
 import { asStringArray } from "@/lib/frontmatter";
@@ -39,6 +40,8 @@ export default function PartDetailView({
   // A SoC page is the hub for everything built on the chip: the list is promoted
   // to the main column (SocHub) and the aside only points at it.
   const isHub = part.type === "soc" && part.related.length > 0;
+  // The record's cited getting-started guide, shown in the verify area (cite-or-omit: lib/getting-started.ts).
+  const gettingStarted = part.type === "board" ? citedGettingStarted(part) : null;
   const issueUrl = newIssueUrl({
     title: `Data issue: ${part.name} (${part.id})`,
     body: `Part: ${part.name} (\`${part.id}\`)\nFile: \`${part._path}\`\n\n**What is wrong:**\n\n\n**Official source that shows the correct value:**\n\n`,
@@ -91,6 +94,13 @@ export default function PartDetailView({
               board={{ soc: part.soc_ref, flashMb: part.flash_mb, psramMb: part.psram_mb }}
               defaultBoardId={part.id}
             />
+            {gettingStarted && (
+              <p className="verify-getting-started">
+                <TrackedLink href={gettingStarted} linkType="source" extra={{ part_id: part.id, field: "getting_started" }}>
+                  Official getting-started guide
+                </TrackedLink>
+              </p>
+            )}
           </div>
         )}
       </div>

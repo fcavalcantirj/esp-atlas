@@ -34,3 +34,11 @@ export const flashRecipe = { id: "fixture-board__fixture-00", type: "recipe", bo
   flash: { method: "release-bin", manifest_url: null, bin_url: "https://example.com/fixture.bin", offset: "0x0", env: null, partition: null } };
 export const flashManifest = { name: "Fixture firmware", version: "1.0.0", new_install_prompt_erase: false,
   builds: [{ chipFamily: "ESP32", parts: [{ path: "https://example.com/fixture.bin", offset: 0 }] }] };
+// Board pages behind the getting-started link test (site-360 leftovers S3): one cites `getting_started`, one carries the
+// field with no source row for it (cite-or-omit: nothing renders), and fixture-board has no such field.
+export const GETTING_STARTED_URL = "https://example.com/fixture-getting-started";
+export const boardWithGuide = { ...boardDetail, id: "fixture-board-guide", name: "Fixture board guide",
+  frontmatter: { getting_started: GETTING_STARTED_URL },
+  sources: [{ field: "getting_started", url: GETTING_STARTED_URL, verified: "2026-11-28" }] };
+export const boardUncitedGuide = { ...boardDetail, id: "fixture-board-uncited", name: "Fixture board uncited",
+  frontmatter: { getting_started: GETTING_STARTED_URL }, sources: [{ field: "*", url: "https://example.com", verified: "2026-11-28" }] };
