@@ -34,3 +34,7 @@ export const flashRecipe = { id: "fixture-board__fixture-00", type: "recipe", bo
   flash: { method: "release-bin", manifest_url: null, bin_url: "https://example.com/fixture.bin", offset: "0x0", env: null, partition: null } };
 export const flashManifest = { name: "Fixture firmware", version: "1.0.0", new_install_prompt_erase: false,
   builds: [{ chipFamily: "ESP32", parts: [{ path: "https://example.com/fixture.bin", offset: 0 }] }] };
+// Board pages behind the same-chip sibling test (site-360 leftovers S4): fixture-board-lonely has no recipe and shares
+// fixture-board's chip (esp32), which has one; fixture-board-alone is the only board on its chip.
+export const boardLonely = { ...boardDetail, id: "fixture-board-lonely", name: "Fixture board lonely", soc_ref: "esp32" };
+export const boardAlone = { ...boardDetail, id: "fixture-board-alone", name: "Fixture board alone", soc_ref: "esp32-h2" };

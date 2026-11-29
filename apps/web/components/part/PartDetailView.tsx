@@ -1,4 +1,5 @@
 import BoardFirmware from "@/components/part/BoardFirmware";
+import type { Sibling } from "@/lib/sibling-boards";
 import BoardFlashCta from "@/components/part/BoardFlashCta";
 import BoardImage from "@/components/part/BoardImage";
 import ChipFirmware from "@/components/part/ChipFirmware";
@@ -25,10 +26,13 @@ import { editSourceUrl, newIssueUrl, viewSourceUrl } from "@/lib/github";
 export default function PartDetailView({
   part,
   boardFirmwareRows = null,
+  siblings = [],
   chipFirmware = [],
 }: {
   part: PartDetail;
   boardFirmwareRows?: RecipeRow[] | null;
+  /** Same-chip boards with recipes, for a board with none (lib/sibling-boards.ts); navigation only. */
+  siblings?: Sibling[];
   chipFirmware?: Firmware[];
 }) {
   const notes = asStringArray(part.frontmatter.notes);
@@ -58,7 +62,7 @@ export default function PartDetailView({
         <SpecGroups part={part} />
         <ChipChain part={part} />
         <PartBody body={part.body} />
-        {part.type === "board" && boardFirmwareRows !== null && <BoardFirmware rows={boardFirmwareRows} />}
+        {part.type === "board" && boardFirmwareRows !== null && <BoardFirmware rows={boardFirmwareRows} siblings={siblings} />}
         {isHub && <SocHub part={part} />}
         {part.type === "soc" && <ChipFirmware part={part} firmware={chipFirmware} />}
         {part.type === "soc" && <PartFaq items={part.faq} />}

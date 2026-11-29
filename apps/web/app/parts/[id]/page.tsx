@@ -5,7 +5,8 @@ import PartDetailView from "@/components/part/PartDetailView";
 import PartViewTracker from "@/components/part/PartViewTracker";
 import type { RecipeRow } from "@/components/RecipeGroupList";
 import type { Firmware } from "@/lib/api";
-import { dataOrThrow, fetchFirmwareList, fetchPartDetail, fetchRecipesForBoard } from "@/lib/api-server";
+import { dataOrThrow, fetchAllPartsResult, fetchAllRecipes, fetchFirmwareList, fetchPartDetail, fetchRecipesForBoard } from "@/lib/api-server";
+import { siblingBoards, type Sibling } from "@/lib/sibling-boards";
 import { firmwareForChip } from "@/lib/chip-firmware";
 import { detailRobots } from "@/lib/detail-robots";
 import { partMetaDescription, partMetaTitle } from "@/lib/format";
@@ -98,12 +99,19 @@ export default async function PartPage({ params }: PageProps<"/parts/[id]">) {
     ? await fetchBoardFirmwareRows(id, result.data.name, usbConnector, downloadMode)
     : null;
   const chipFirmware = result.data.type === "soc" ? await fetchChipFirmware(id) : [];
+  // A board with no recipe links other boards on its chip that have some, as navigation only (site-360 leftovers
+  // S4). An unreadable list shows no section: the honest empty state, never a thrown page.
+  let siblings: Sibling[] = [];
+  if (boardFirmwareRows !== null && boardFirmwareRows.length === 0) {
+    const [parts, recipes] = await Promise.all([fetchAllPartsResult(), fetchAllRecipes()]);
+    if (parts.status === "ok" && recipes.status === "ok") siblings = siblingBoards(result.data, parts.data.results, recipes.data.results);
+  }
 
   return (
     <main id="main" className="container" tabIndex={-1}>
       <JsonLd data={partGraph(result.data)} />
       <PartViewTracker part={result.data} />
-      <PartDetailView part={result.data} boardFirmwareRows={boardFirmwareRows} chipFirmware={chipFirmware} />
+      <PartDetailView part={result.data} boardFirmwareRows={boardFirmwareRows} chipFirmware={chipFirmware} siblings={siblings} />
     </main>
   );
 }

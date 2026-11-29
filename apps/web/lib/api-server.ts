@@ -183,6 +183,11 @@ export function fetchFirmware(id: string): Promise<ServerFetchResult<Firmware>> 
   return serverFetch<Firmware>(`/firmware/${encodeURIComponent(id)}`);
 }
 
+/** GET /recipes, every recipe: the same-chip sibling list on a board with none of its own (site-360 leftovers S4). */
+export function fetchAllRecipes(): Promise<ServerFetchResult<{ results: Recipe[] }>> {
+  return serverFetch<{ results: Recipe[] }>(`/recipes`);
+}
+
 export function fetchRecipesForBoard(boardId: string): Promise<ServerFetchResult<{ results: Recipe[] }>> {
   return serverFetch<{ results: Recipe[] }>(`/recipes?board=${encodeURIComponent(boardId)}`);
 }
