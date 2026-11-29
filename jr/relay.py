@@ -101,6 +101,10 @@ def path_problems(kind: str, changes: list[tuple[str, str]], receipt: dict) -> l
             bad.append(f"{status} {path} is outside the {kind} work shape")
     if kind != "settle" and not any(p.startswith(DEMAND_DIR) for _, p in changes):
         bad.append("no docs/demand/ change: the work item was not recorded")
+    # Review BLOCK of #2213: a branch holding only the step-1 `attempt` bookkeeping is work never done; relaying
+    # it opened a PR that then blocked the item forever. Work classes must change something besides docs/demand/.
+    if kind != "settle" and not any(not p.startswith(DEMAND_DIR) for _, p in changes):
+        bad.append(f"only docs/demand/ changed: no {kind} work on the branch")
     if kind == "settle" and not changes:
         bad.append("nothing changed")
     return bad
@@ -168,6 +172,8 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
         raise Defer("rewrite: the remote branch is not an ancestor of TIP")
     receipt = _receipt(clone, tip, key)
     kind = work_class(receipt)
+    if kind != "settle" and receipt.get("phase") != "author":
+        raise Defer(f"the work item is not validated at TIP (receipt phase {receipt.get('phase')!r}, expected 'author')")
     changes = [tuple(line.split("\t", 1)) for line in
                _git(clone, "diff", "--name-status", "--no-renames", bases[0], tip).splitlines() if line]
     problems = path_problems(kind, changes, receipt)

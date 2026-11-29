@@ -31,7 +31,7 @@ def _receipts(rows):
 
 
 def _row(key, source, **extra):
-    return {"key": key, "branch": rw.branch_for(key), "state": "reserved", "source": source, **extra}
+    return {"key": key, "branch": rw.branch_for(key), "state": "reserved", "source": source, "phase": "author", **extra}
 
 
 @pytest.fixture
@@ -157,3 +157,21 @@ def test_candidates_are_local_research_branches_ahead_of_main(repo):
     _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
     _g(repo, "branch", "jr/research-0000000000000000", "origin/main")                       # no commits ahead
     assert relay.candidates(repo) == [RKEY]
+
+
+def test_a_branch_with_only_the_attempt_bookkeeping_is_never_relayed(repo):
+    """Review BLOCK of #2213: the step-1 `attempt` commit alone is work never done."""
+    _branch(repo, RKEY, {}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
+    with pytest.raises(relay.Defer, match="only docs/demand/ changed"):
+        _relay(repo, RKEY, dry_run=True)
+
+
+def test_an_unvalidated_work_item_is_never_relayed(repo):
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, {**_row(RKEY, rw.SOURCE_RESOLVER, **RES), "phase": "research"})
+    with pytest.raises(relay.Defer, match="not validated at TIP"):
+        _relay(repo, RKEY, dry_run=True)
+
+
+def test_a_settle_needs_no_validation_and_only_bookkeeping(repo):
+    _branch(repo, RKEY, {}, {**_row(RKEY, rw.SOURCE_RESOLVER, **RES), "state": "abandoned", "phase": "research"})
+    assert _relay(repo, RKEY, dry_run=True)["title"] == f"chore(demand): settle {RKEY} abandoned"
