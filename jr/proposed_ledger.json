@@ -6938,12 +6938,13 @@
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "launcher-1897200000000000468": {
+      "expired_at": "2026-11-29T07:00:34.666046+00:00",
       "expires": "2026-11-29T07:00:33.373089+00:00",
       "id": "launcher-1897200000000000468",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'web radio user:rafael5050'",
       "repo": "launcher:1897200000000000468",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
     },
     "launcher-1897200000000000471": {
@@ -7149,12 +7150,13 @@
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
     "launcher-1897200000000000594": {
+      "expired_at": "2026-11-29T07:00:34.666046+00:00",
       "expires": "2026-11-29T07:00:33.373089+00:00",
       "id": "launcher-1897200000000000594",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow tough user:m5stack'",
       "repo": "launcher:1897200000000000594",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
     },
     "launcher-1897200000000000595": {
@@ -8586,12 +8588,13 @@
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
     "launcher-1897200000000001583": {
+      "expired_at": "2026-11-29T07:00:34.666046+00:00",
       "expires": "2026-11-29T07:00:33.373089+00:00",
       "id": "launcher-1897200000000001583",
       "pr_ref": null,
       "reason": "no_source_repo: 29 matches for 'userdemo user:m5stack'",
       "repo": "launcher:1897200000000001583",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
     },
     "launcher-1897200000000001586": {
@@ -8867,12 +8870,13 @@
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "launcher-1897200000000001772": {
+      "expired_at": "2026-11-29T07:00:34.666046+00:00",
       "expires": "2026-11-29T07:00:33.373089+00:00",
       "id": "launcher-1897200000000001772",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 atoms3r user:m5stack'",
       "repo": "launcher:1897200000000001772",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
     },
     "launcher-1897200000000001781": {
@@ -8913,12 +8917,13 @@
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "launcher-1897200000000001816": {
+      "expired_at": "2026-11-29T07:00:34.666046+00:00",
       "expires": "2026-11-29T07:00:33.373089+00:00",
       "id": "launcher-1897200000000001816",
       "pr_ref": null,
       "reason": "no_source_repo: 2 matches for 'factorytest user:m5stack'",
       "repo": "launcher:1897200000000001816",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
     },
     "launcher-1897200000000001825": {
@@ -9886,12 +9891,13 @@
       "timestamp": "2026-11-22T20:00:33.232813+00:00"
     },
     "launcher-1897200000000002635": {
+      "expired_at": "2026-11-29T07:00:34.666046+00:00",
       "expires": "2026-11-29T07:00:33.373089+00:00",
       "id": "launcher-1897200000000002635",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'marauder not user:tech-nickk'",
       "repo": "launcher:1897200000000002635",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
     },
     "launcher-1897200000000002638": {
@@ -10032,12 +10038,13 @@
       "timestamp": "2026-11-22T04:00:33.436471+00:00"
     },
     "launcher-1897200000000002753": {
+      "expired_at": "2026-11-29T07:00:34.666046+00:00",
       "expires": "2026-11-29T07:00:33.373089+00:00",
       "id": "launcher-1897200000000002753",
       "pr_ref": null,
       "reason": "no_source_repo: no searchable name tokens or owner",
       "repo": "launcher:1897200000000002753",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
     },
     "launcher-1897200000000002756": {
@@ -10428,12 +10435,13 @@
       "timestamp": "2026-11-25T20:00:33.782794+00:00"
     },
     "launcher-1897200000000003053": {
+      "expired_at": "2026-11-29T07:00:34.666046+00:00",
       "expires": "2026-11-29T07:00:33.373089+00:00",
       "id": "launcher-1897200000000003053",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'marauder static user:bicurico'",
       "repo": "launcher:1897200000000003053",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
     },
     "launcher-1897200000000003061": {
@@ -11361,12 +11369,13 @@
       "timestamp": "2026-11-15T17:00:31.529719+00:00"
     },
     "launcher-2109317614434283522": {
+      "expired_at": "2026-11-29T07:00:34.666046+00:00",
       "expires": "2026-11-29T07:00:33.373089+00:00",
       "id": "launcher-2109317614434283522",
       "pr_ref": null,
       "reason": "no_source_repo: no searchable name tokens or owner",
       "repo": "launcher:2109317614434283522",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
     },
     "launcher-2109376178574094337": {
@@ -11530,12 +11539,13 @@
       "timestamp": "2026-11-16T22:00:32.290880+00:00"
     },
     "launcher-2112505826964230145": {
+      "expired_at": "2026-11-29T07:00:34.666046+00:00",
       "expires": "2026-11-29T07:00:33.373089+00:00",
       "id": "launcher-2112505826964230145",
       "pr_ref": null,
       "reason": "no_source_repo: no searchable name tokens or owner",
       "repo": "launcher:2112505826964230145",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
     },
     "launcher-2112569732558573569": {
@@ -24633,6 +24643,15 @@
       "status": "rejected",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
+    "repo-note:mqr1oo/glyph": {
+      "expires": "2026-12-29T07:00:34.666046+00:00",
+      "id": "repo-note:mqr1oo/glyph",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "mqr1oo/glyph",
+      "status": "rejected",
+      "timestamp": "2026-11-29T07:00:34.666046+00:00"
+    },
     "repo-note:mr-paui/esp32-binforge": {
       "expires": "2026-12-17T17:00:31.748345+00:00",
       "id": "repo-note:mr-paui/esp32-binforge",
@@ -34052,6 +34071,7 @@
     "moy-lightening-firmware/m5-cardputer-sd-security-firmware": "m5-cardputer-sd-security-firmware",
     "mozgi512/clientre5": "repo-note:mozgi512/clientre5",
     "mpwrd-os/mpwrd-os": "repo-note:mpwrd-os/mpwrd-os",
+    "mqr1oo/glyph": "repo-note:mqr1oo/glyph",
     "mr-paui/esp32-binforge": "repo-note:mr-paui/esp32-binforge",
     "mr-paui/gameboy-enhanced-firmware-m5stack-cardputer-": "gameboy-enhanced-firmware-m5stack-cardpu",
     "mr-proxy-source/badusb-payloads": "repo-note:mr-proxy-source/badusb-payloads",
