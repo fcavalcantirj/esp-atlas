@@ -456,6 +456,14 @@
       "status": "rejected",
       "timestamp": "2026-11-15T08:00:31.415117+00:00"
     },
+    "ambientlogger": {
+      "expires": "2026-12-29T05:00:33.768184+00:00",
+      "id": "ambientlogger",
+      "pr_ref": null,
+      "repo": "gkmaro634/ambientlogger",
+      "status": "seen",
+      "timestamp": "2026-11-29T05:00:33.768184+00:00"
+    },
     "amstradcpc464cardputeradv": {
       "expires": "2026-12-09T04:00:55.175597+00:00",
       "id": "amstradcpc464cardputeradv",
@@ -486,6 +494,14 @@
       "repo_id": 1096003203,
       "status": "expired",
       "timestamp": "2026-09-12T21:00:32.629123+00:00"
+    },
+    "animatedmouth": {
+      "expires": "2026-12-29T05:00:33.768184+00:00",
+      "id": "animatedmouth",
+      "pr_ref": null,
+      "repo": "marceld23/animatedmouth",
+      "status": "seen",
+      "timestamp": "2026-11-29T05:00:33.768184+00:00"
     },
     "antievilportal": {
       "expires": "2026-12-22T05:00:34.103182+00:00",
@@ -3798,6 +3814,14 @@
       "repo_id": 1320771220,
       "status": "rejected",
       "timestamp": "2026-11-15T02:00:31.969279+00:00"
+    },
+    "embarquai": {
+      "expires": "2026-12-29T05:00:33.768184+00:00",
+      "id": "embarquai",
+      "pr_ref": null,
+      "repo": "sorann753/embarquai",
+      "status": "seen",
+      "timestamp": "2026-11-29T05:00:33.768184+00:00"
     },
     "ember": {
       "expires": "2026-12-14T07:00:55.306459+00:00",
@@ -13696,6 +13720,14 @@
       "status": "rejected",
       "timestamp": "2026-11-16T04:00:31.943499+00:00"
     },
+    "lockcracker": {
+      "expires": "2026-12-29T05:00:33.768184+00:00",
+      "id": "lockcracker",
+      "pr_ref": null,
+      "repo": "marceld23/lockcracker",
+      "status": "seen",
+      "timestamp": "2026-11-29T05:00:33.768184+00:00"
+    },
     "lora-tunnel": {
       "id": "lora-tunnel",
       "pr_ref": "#1744",
@@ -13721,6 +13753,14 @@
       "repo_id": 796942695,
       "status": "rejected",
       "timestamp": "2026-11-14T17:00:55.342931+00:00"
+    },
+    "lost": {
+      "expires": "2026-12-29T05:00:33.768184+00:00",
+      "id": "lost",
+      "pr_ref": null,
+      "repo": "celliesprojects/lost",
+      "status": "seen",
+      "timestamp": "2026-11-29T05:00:33.768184+00:00"
     },
     "lothesome-audio-analyzer-for-m5tab5": {
       "expires": "2026-12-14T17:00:55.342931+00:00",
@@ -15383,6 +15423,14 @@
       "status": "rejected",
       "timestamp": "2026-11-15T00:00:55.378741+00:00"
     },
+    "m5shotclock": {
+      "expires": "2026-12-29T05:00:33.768184+00:00",
+      "id": "m5shotclock",
+      "pr_ref": null,
+      "repo": "whywaita/m5shotclock",
+      "status": "seen",
+      "timestamp": "2026-11-29T05:00:33.768184+00:00"
+    },
     "m5spectrumanalyzer": {
       "expires": "2026-12-05T20:00:59.980852+00:00",
       "id": "m5spectrumanalyzer",
@@ -15593,6 +15641,14 @@
       "repo": "datjan/m5stack_examples",
       "status": "seen",
       "timestamp": "2026-11-09T10:00:55.175045+00:00"
+    },
+    "m5stack-fidgets": {
+      "expires": "2026-12-29T05:00:33.768184+00:00",
+      "id": "m5stack-fidgets",
+      "pr_ref": null,
+      "repo": "8loser/m5stack-fidgets",
+      "status": "seen",
+      "timestamp": "2026-11-29T05:00:33.768184+00:00"
     },
     "m5stack-gw-catm-v3": {
       "expired_at": "2026-09-20T00:00:12.870490+00:00",
@@ -15833,6 +15889,14 @@
       "repo_id": 250475443,
       "status": "rejected",
       "timestamp": "2026-11-14T17:00:55.342931+00:00"
+    },
+    "m5stacklogger": {
+      "expires": "2026-12-29T05:00:33.768184+00:00",
+      "id": "m5stacklogger",
+      "pr_ref": null,
+      "repo": "gkmaro634/m5stacklogger",
+      "status": "seen",
+      "timestamp": "2026-11-29T05:00:33.768184+00:00"
     },
     "m5stackprojects": {
       "expires": "2026-12-15T03:00:32.103528+00:00",
@@ -18476,6 +18540,14 @@
       "repo_id": 1414556918,
       "status": "rejected",
       "timestamp": "2026-11-15T02:00:31.969279+00:00"
+    },
+    "pixoo64controller": {
+      "expires": "2026-12-29T05:00:33.768184+00:00",
+      "id": "pixoo64controller",
+      "pr_ref": null,
+      "repo": "pf-tiger/pixoo64controller",
+      "status": "seen",
+      "timestamp": "2026-11-29T05:00:33.768184+00:00"
     },
     "plai": {
       "id": "plai",
@@ -23642,6 +23714,15 @@
       "repo": "lepczynski-cloud/crowpanel-pocket-arcade",
       "status": "rejected",
       "timestamp": "2026-11-17T16:00:31.699892+00:00"
+    },
+    "repo-note:lets-fiware/lets-fiware.m5stack": {
+      "expires": "2026-12-29T05:00:33.768184+00:00",
+      "id": "repo-note:lets-fiware/lets-fiware.m5stack",
+      "pr_ref": null,
+      "reason": "ambiguous_board: names m5atom-lite, m5stack-core2, m5stick-c, m5stick-cplus",
+      "repo": "lets-fiware/lets-fiware.m5stack",
+      "status": "rejected",
+      "timestamp": "2026-11-29T05:00:33.768184+00:00"
     },
     "repo-note:lghs/uvexposurebox": {
       "expires": "2027-02-20T20:00:33.232813+00:00",
@@ -31608,6 +31689,7 @@
     "7wp81x/nrsuite-android": "repo-note:7wp81x/nrsuite-android",
     "8432r983/yamb_game_cardputer": "yamb-game-cardputer",
     "868meshbot/saitama": "saitama",
+    "8loser/m5stack-fidgets": "m5stack-fidgets",
     "a-uta/ai_stackchan_minimal": "ai-stackchan-minimal",
     "aarondrew313/sondedeck": "sondedeck",
     "aat440hz/8encoderunit-brainwavegenerator-bluetooth-m5stickcplus2": "8encoderunit-brainwavegenerator-bluetoot",
@@ -31926,6 +32008,7 @@
     "cc": "cc",
     "cdrlpart/tdongle-yk": "repo-note:cdrlpart/tdongle-yk",
     "celliesprojects/esp32_vs1053_stream": "repo-note:celliesprojects/esp32_vs1053_stream",
+    "celliesprojects/lost": "lost",
     "celliesprojects/openstreetmap-esp32": "repo-note:celliesprojects/openstreetmap-esp32",
     "cesanta/mjs": "repo-note:cesanta/mjs",
     "cesanta/mongoose-os": "repo-note:cesanta/mongoose-os",
@@ -32383,6 +32466,8 @@
     "git-psi/noxpass": "noxpass",
     "github.com/marstechhan": "marstechhan",
     "githubapache2/v2xtend": "repo-note:githubapache2/v2xtend",
+    "gkmaro634/ambientlogger": "ambientlogger",
+    "gkmaro634/m5stacklogger": "m5stacklogger",
     "gkoh/furble": "furble",
     "glomargadaffi/esp32_adblocker_reborn": "repo-note:glomargadaffi/esp32_adblocker_reborn",
     "gnarzilla/deadmesh": "repo-note:gnarzilla/deadmesh",
@@ -33655,6 +33740,7 @@
     "leonferlo/crptvfplayer-carputer-videoplayer": "crptvfplayer-carputer-videoplayer",
     "leonrinkel/nrf52-eink-epaper": "repo-note:leonrinkel/nrf52-eink-epaper",
     "lepczynski-cloud/crowpanel-pocket-arcade": "repo-note:lepczynski-cloud/crowpanel-pocket-arcade",
+    "lets-fiware/lets-fiware.m5stack": "repo-note:lets-fiware/lets-fiware.m5stack",
     "lexcibien/snake_game_cardputer": "snake-game-cardputer",
     "lexilexiko/0n3p0rk": "0n3p0rk",
     "lexilexiko/0n3p0rk-stick2": "0n3p0rk-stick2",
@@ -33799,7 +33885,9 @@
     "mangox0567/m5stack-cardputer-ssh": "m5stack-cardputer-ssh",
     "manujabadrajith/diy-ir-emitter": "repo-note:manujabadrajith/diy-ir-emitter",
     "marauder 0.13.6 for m5stickcplus2": "marauder-0-13-6-for-m5stickcplus2",
+    "marceld23/animatedmouth": "animatedmouth",
     "marceld23/commputer": "commputer",
+    "marceld23/lockcracker": "lockcracker",
     "marceld23/miniloopdeck": "miniloopdeck",
     "marceld23/pocketwebgames": "pocketwebgames",
     "marceld23/watchingeyes": "watchingeyes",
@@ -34154,6 +34242,7 @@
     "petoicamp/opencat-quadruped-robot": "repo-note:petoicamp/opencat-quadruped-robot",
     "petrisi/tanmatsu-multimesh": "repo-note:petrisi/tanmatsu-multimesh",
     "petsven/s3_decibel_meter": "s3-decibel-meter",
+    "pf-tiger/pixoo64controller": "pixoo64controller",
     "pfefferle/m5-atoms3-palnagotchi": "m5-atoms3-palnagotchi",
     "pfrankov/codex-microputer-adv": "codex-microputer-adv",
     "pham-tuan-binh/radio-llm": "repo-note:pham-tuan-binh/radio-llm",
@@ -34462,6 +34551,7 @@
     "sonys9/antievilportal": "antievilportal",
     "sonys9/m5tool": "m5tool",
     "sor3nt/flipper-zero-esp32-port": "flipper-zero-esp32-port",
+    "sorann753/embarquai": "embarquai",
     "sosprz/esp_level": "esp-level",
     "sosprz/meshcore-cardputer-adv": "meshcore-cardputer-adv",
     "sosprz/nettemp_esp32": "nettemp-esp32",
@@ -34786,6 +34876,7 @@
     "whitecatboard/lua-rtos-esp32": "repo-note:whitecatboard/lua-rtos-esp32",
     "whitewhidow/bboink": "bboink",
     "whyisthisbroken/marstek-lilygo-rs485": "repo-note:whyisthisbroken/marstek-lilygo-rs485",
+    "whywaita/m5shotclock": "m5shotclock",
     "whywilson/grovenfc": "grovenfc",
     "whywilson/grovenfc.git": "grovenfc",
     "wildtimo/m5stickc-plus-tlite-cfw": "m5stickc-plus-tlite-cfw",
