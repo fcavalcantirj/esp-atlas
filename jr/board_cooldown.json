@@ -36,7 +36,7 @@
     },
     "adafruit-feather-esp32-s2-reverse-tft": {
       "board": "adafruit-feather-esp32-s2-reverse-tft",
-      "expires": "2026-11-29T03:00:33.646310+00:00",
+      "expires": "2026-12-06T03:00:33.845029+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -49,12 +49,12 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-11-22T03:00:33.646310+00:00",
+      "timestamp": "2026-11-29T03:00:33.845029+00:00",
       "url": null
     },
     "adafruit-feather-esp32-s2-tft": {
       "board": "adafruit-feather-esp32-s2-tft",
-      "expires": "2026-11-29T03:00:33.646310+00:00",
+      "expires": "2026-12-06T03:00:33.845029+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -67,7 +67,7 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-11-22T03:00:33.646310+00:00",
+      "timestamp": "2026-11-29T03:00:33.845029+00:00",
       "url": null
     },
     "adafruit-feather-esp32-s3": {
