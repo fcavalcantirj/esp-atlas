@@ -1,0 +1,275 @@
+"""EspAtlas Jr — the demand-work relay (jr/relay.py; replaces the runner's agent-prompt EXECUTOR RELAY v5).
+
+The coding delegate (launched by the operator's jr-daily launcher) commits a work item on its local branch
+`jr/research-<key>` and stops: it cannot push or open pull requests. This relay pushes each such branch and
+opens its ONE draft PR, deterministically, with every rule read from the repo — the work-key shape
+(research_work.KEY_RE), the class of the work (research_work.class_of), the PR titles of
+docs/demand/EXECUTOR-PROMPT.md, and the human-only list (scripts/code_canary.HUMAN_ONLY). It never merges.
+
+Per branch, binding everything to ONE commit (TIP), exactly as RELAY v5 did, plus a path allowlist v5 lacked:
+  R1 the key is one the broker mints and the branch is jr/research-<key>; no PR exists for the branch (any state);
+  R2 `git merge-base --all origin/main TIP` is exactly one sha; a remote branch, if any, is an ancestor of TIP;
+  R3 the paths TIP changes (against that merge base) fit the work class: resolver = jr/** + docs/demand/
+     (never a human-only path); hygiene = the quoted record + docs/demand/; settle = docs/demand/ only; a
+     board (search/pam) = added data/boards/**/board.md + docs/demand/; every class but settle changes more than
+     docs/demand/ and its queue candidate at TIP is validated (work_record.link's own gate, which R7 runs);
+  R4 in a throwaway worktree at TIP, with no tokens in the environment: scripts/validate.py and
+     `jr/work_record.py check` pass;
+  R5 push TIP (never --force, never main) and `git ls-remote` equals TIP;
+  R6 open ONE draft PR labelled jr-review whose body names TIP; title per class;
+  R7 when the receipt has no pr_url: `work_record.py link` in the same worktree, commit, re-check, push TIP2,
+     ls-remote equals TIP2, update the local branch.
+A failure skips that key with its reason (RELAY DEFER); nothing is pushed for it.
+
+    python3 jr/relay.py --clone <exec clone> [--dry-run]      # one JSON line per key, then a summary line
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(REPO / "jr"), str(REPO / "scripts"), str(REPO / "apps" / "core" / "src")]
+
+import research_work as rw  # noqa: E402
+
+LABEL = "jr-review"
+DEMAND_DIR = "docs/demand/"
+RECEIPTS = "docs/demand/work-receipts.json"
+QUEUE = "docs/demand/research-queue.json"
+SETTLE_STATES = ("abandoned", "rejected")
+
+
+class Defer(Exception):
+    """This key is not relayed today; the message is the reason."""
+
+
+def _git(clone: Path, *args: str, check: bool = True) -> str:
+    p = subprocess.run(["git", *args], cwd=clone, capture_output=True, text=True)
+    if check and p.returncode != 0:
+        raise Defer(f"git {' '.join(args[:3])} failed: {(p.stderr or p.stdout).strip()[:200]}")
+    return p.stdout.strip()
+
+
+def default_gh(*args: str) -> str:
+    p = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if p.returncode != 0:
+        raise Defer(f"gh {' '.join(args[:2])} failed: {(p.stderr or p.stdout).strip()[:200]}")
+    return p.stdout.strip()
+
+
+def _receipt(clone: Path, tip: str, key: str) -> dict:
+    try:
+        doc = json.loads(_git(clone, "show", f"{tip}:{RECEIPTS}"))
+    except ValueError as e:
+        raise Defer(f"receipts unreadable at {tip[:8]}: {e}") from e
+    rows = [r for r in doc.get("receipts") or [] if isinstance(r, dict) and r.get("key") == key]
+    if len(rows) != 1:
+        raise Defer(f"{len(rows)} receipts for {key} at {tip[:8]}, expected 1")
+    return rows[0]
+
+
+def _require_validated(clone: Path, tip: str, key: str) -> None:
+    """The queue candidate at TIP passes work_record.link's own gate (validated or linked, with a readable
+    validation). Review BLOCK 2 of #2213: the receipt's phase is no gate, it reads 'author' only after link (R7)."""
+    try:
+        found = [c for c in json.loads(_git(clone, "show", f"{tip}:{QUEUE}"))["candidates"].values()
+                 if isinstance(c, dict) and rw.candidate_key(c) == key]
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        raise Defer(f"queue unreadable at {tip[:8]}: {e}") from e
+    if len(found) != 1:
+        raise Defer(f"{len(found)} queue candidates for {key} at {tip[:8]}, expected 1")
+    status = found[0].get("status")
+    if status not in (rw.STATUS_VALIDATED, rw.STATUS_LINKED) or rw.readable_validation(found[0]) is None:
+        raise Defer(f"the work item is not validated at TIP (queue candidate {status!r}, "
+                    f"readable validation: {rw.readable_validation(found[0]) is not None})")
+
+
+def work_class(receipt: dict) -> str:
+    """settle | resolver | hygiene | board — the shape of the branch's change."""
+    if receipt.get("state") in SETTLE_STATES:
+        return "settle"
+    c = rw.class_of(receipt.get("source"))
+    return {rw.CLASS_RESOLVER: "resolver", rw.CLASS_HYGIENE: "hygiene"}.get(c, "board")
+
+
+def path_problems(kind: str, changes: list[tuple[str, str]], receipt: dict) -> list[str]:
+    """R3: the changed (status, path) pairs outside the class's allowlist; [] when the change fits."""
+    import code_canary
+    bad = []
+    record = ((receipt.get("quote") or {}).get("record") or "") if kind == "hygiene" else ""
+    for status, path in changes:
+        if code_canary.is_human_only(path):
+            bad.append(f"human-only path {path}")
+        elif path.startswith(DEMAND_DIR):
+            continue
+        elif kind == "resolver" and path.startswith("jr/"):
+            continue
+        elif kind == "hygiene" and path == record and status == "M":
+            continue
+        elif kind == "board" and status == "A" and path.startswith("data/boards/") and path.endswith("/board.md"):
+            continue
+        else:
+            bad.append(f"{status} {path} is outside the {kind} work shape")
+    if kind != "settle" and not any(p.startswith(DEMAND_DIR) for _, p in changes):
+        bad.append("no docs/demand/ change: the work item was not recorded")
+    # Review BLOCK of #2213: a branch holding only the step-1 `attempt` bookkeeping is work never done; relaying
+    # it opened a PR that then blocked the item forever. Work classes must change something besides docs/demand/.
+    if kind != "settle" and not any(not p.startswith(DEMAND_DIR) for _, p in changes):
+        bad.append(f"only docs/demand/ changed: no {kind} work on the branch")
+    if kind == "settle" and not changes:
+        bad.append("nothing changed")
+    return bad
+
+
+def title_for(kind: str, key: str, receipt: dict, board_name: str | None = None) -> str:
+    """The PR title docs/demand/EXECUTOR-PROMPT.md names for each class."""
+    if kind == "settle":
+        return f"chore(demand): settle {key} {receipt.get('state')}"
+    if kind == "resolver":
+        prov = receipt.get("resolver") or {}
+        return f"feat(jr): {prov.get('vendor')} {prov.get('field')} extractor (demand work {key})"
+    if kind == "hygiene":
+        return f"fix(catalog): {(receipt.get('quote') or {}).get('id')} quotes (demand work {key})"
+    if not board_name:
+        raise Defer("board branch: no added board.md with a name")
+    return f"feat(catalog): {board_name} (demand work {key})"
+
+
+def _board_name(clone: Path, tip: str, changes: list[tuple[str, str]]) -> str | None:
+    import yaml
+    for status, path in changes:
+        if status == "A" and path.startswith("data/boards/") and path.endswith("/board.md"):
+            text = _git(clone, "show", f"{tip}:{path}")
+            parts = text.split("---")
+            fm = yaml.safe_load(parts[1]) if len(parts) > 2 else None
+            if isinstance(fm, dict) and fm.get("name"):
+                return str(fm["name"])
+    return None
+
+
+def _sandboxed_checks(worktree: Path, today: str) -> None:
+    """R4: the catalog validator and the work-record check at TIP, with no GitHub token in the environment."""
+    with tempfile.TemporaryDirectory() as home:
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": home}
+        for cmd in ([sys.executable, "scripts/validate.py"],
+                    [sys.executable, "jr/work_record.py", "check", "--date", today]):
+            p = subprocess.run(cmd, cwd=worktree, env=env, capture_output=True, text=True)
+            if p.returncode != 0:
+                line = ((p.stdout or "") + (p.stderr or "")).strip().splitlines()[-1:] or ["(no output)"]
+                raise Defer(f"{' '.join(cmd[1:3])} failed at TIP: {line[0][:200]}")
+
+
+def _link(worktree: Path, key: str, url: str, today: str) -> None:
+    """R7's write: the one write path into the queue/receipts pair (CLAUDE.md). Review BLOCK 3 of #2213: it runs
+    THIS relay's work_record.py (main's code) against the TIP worktree's docs/demand, never the branch's own copy,
+    and with no token in the environment and a throwaway HOME, so nothing the delegate wrote runs with the relay's
+    credentials."""
+    with tempfile.TemporaryDirectory() as home:
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": home}
+        p = subprocess.run([sys.executable, str(REPO / "jr" / "work_record.py"), "--demand-dir",
+                            str(worktree / "docs" / "demand"), "--date", today, "link", key, url],
+                           cwd=worktree, env=env, capture_output=True, text=True)
+    if p.returncode != 0:
+        raise Defer(f"work_record.py link refused: {(p.stderr or p.stdout).strip()[:200]}")
+
+
+def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=default_gh, dry_run: bool = False,
+                 checks=_sandboxed_checks, link=_link) -> dict:
+    branch = rw.branch_for(key)
+    if not rw.safe_key(key):
+        raise Defer(f"{key!r} is not a key the broker mints")
+    if json.loads(gh("pr", "list", "--repo", repo_slug, "--head", branch, "--state", "all", "--json", "number") or "[]"):
+        raise Defer("a PR already exists for the branch")
+    tip = _git(clone, "rev-parse", f"refs/heads/{branch}")
+    bases = _git(clone, "merge-base", "--all", "origin/main", tip).split()
+    if len(bases) != 1:
+        raise Defer(f"diverged: {len(bases)} merge bases with origin/main")
+    remote = _git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split()
+    if remote and subprocess.run(["git", "merge-base", "--is-ancestor", remote[0], tip], cwd=clone).returncode != 0:
+        raise Defer("rewrite: the remote branch is not an ancestor of TIP")
+    receipt = _receipt(clone, tip, key)
+    kind = work_class(receipt)
+    if kind != "settle":
+        _require_validated(clone, tip, key)
+    changes = [tuple(line.split("\t", 1)) for line in
+               _git(clone, "diff", "--name-status", "--no-renames", bases[0], tip).splitlines() if line]
+    problems = path_problems(kind, changes, receipt)
+    if problems:
+        raise Defer("; ".join(problems)[:400])
+    title = title_for(kind, key, receipt, _board_name(clone, tip, changes) if kind == "board" else None)
+    out = {"key": key, "branch": branch, "kind": kind, "tip": tip, "title": title}
+    if dry_run:
+        return {**out, "action": "would relay"}
+    worktree = Path(tempfile.mkdtemp()) / f"relay-{key}"
+    _git(clone, "worktree", "add", "--detach", str(worktree), tip)
+    try:
+        checks(worktree, today)
+        _git(clone, "push", "origin", f"{tip}:refs/heads/{branch}")
+        if _git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [tip]:
+            raise Defer("ls-remote does not equal TIP after the push")
+        body = (f"Demand work: {key}\n\nRelayed by jr/relay.py at TIP `{tip}` (validate.py and "
+                f"work_record.py check passed there). Never merged by the relay.")
+        url = gh("pr", "create", "--repo", repo_slug, "--base", "main", "--head", branch, "--draft",
+                 "--title", title, "--body", body, "--label", LABEL).splitlines()[-1].strip()
+        out.update(action="relayed", pr=url)
+        if not receipt.get("pr_url") and kind != "settle":
+            link(worktree, key, url, today)
+            _git(worktree, "add", "-A", DEMAND_DIR)
+            _git(worktree, "commit", "-q", "-m", f"chore(demand): link work {key} to draft PR #{url.rsplit('/', 1)[-1]}")
+            tip2 = _git(worktree, "rev-parse", "HEAD")
+            checks(worktree, today)
+            _git(clone, "push", "origin", f"{tip2}:refs/heads/{branch}")
+            if _git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [tip2]:
+                raise Defer("ls-remote does not equal TIP2 after the link push")
+            _git(clone, "update-ref", f"refs/heads/{branch}", tip2, tip)
+            out["tip2"] = tip2
+        return out
+    finally:
+        _git(clone, "worktree", "remove", "--force", str(worktree), check=False)
+        _git(clone, "worktree", "prune", check=False)
+
+
+def candidates(clone: Path) -> list[str]:
+    """Local jr/research-<key> branches with commits not on origin/main."""
+    keys = []
+    # for-each-ref matches whole path components: list refs/heads/jr/ and keep the research prefix
+    for ref in _git(clone, "for-each-ref", "--format=%(refname:short)", "refs/heads/jr/").splitlines():
+        if ref.startswith(rw.BRANCH_PREFIX) and _git(clone, "rev-list", "--count", f"origin/main..{ref}") != "0":
+            keys.append(ref[len(rw.BRANCH_PREFIX):])
+    return keys
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--clone", required=True, help="the executor's clone holding the local research branches")
+    ap.add_argument("--repo-slug", default=os.environ.get("GITHUB_REPOSITORY", "fcavalcantirj/esp-atlas"))
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    clone = Path(a.clone)
+    today = datetime.now(timezone.utc).date().isoformat()
+    if subprocess.run(["pgrep", "-f", "delegate_coder"], capture_output=True).returncode == 0:
+        print(json.dumps({"action": "defer", "reason": "the coding delegate is still running"}))
+        return 0
+    _git(clone, "fetch", "-q", "origin")
+    results = []
+    for key in candidates(clone):
+        try:
+            r = relay_branch(clone, key, repo_slug=a.repo_slug, today=today, dry_run=a.dry_run)
+        except (Defer, subprocess.CalledProcessError) as e:
+            r = {"key": key, "action": "defer", "reason": str(e)[:400]}
+        results.append(r)
+        print(json.dumps(r))
+    print(json.dumps({"summary": {k: sum(1 for r in results if r.get("action") == k)
+                                  for k in ("relayed", "would relay", "defer")}}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

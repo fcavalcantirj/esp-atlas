@@ -1,0 +1,104 @@
+"""jr/launcher.py — the daily demand-work launcher (replaces the runner's jr-daily.sh logic). Real git refs; the
+receipt rules themselves (work_record.launchable / launch_state) are tested in test_work_record.py and faked here
+so these tests cover only the launcher's flow: main, local branch, remote branch, PR."""
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+import launcher
+import work_record
+
+K1, K2, K3, K4 = "a" * 16, "b" * 16, "c" * 16, "d" * 16
+
+
+def _g(cwd, *a):
+    return subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def _commit(clone: Path, states: dict, msg: str):
+    p = clone / launcher.RECEIPTS
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"receipts": [{"key": k, "branch": f"jr/research-{k}", "st": s} for k, s in states.items()]}))
+    _g(clone, "add", "-A"); _g(clone, "commit", "-qm", msg)
+
+
+@pytest.fixture
+def repo(tmp_path, monkeypatch):
+    origin = tmp_path / "o.git"
+    _g(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
+    clone = tmp_path / "c"
+    _g(tmp_path, "clone", "-q", str(origin), str(clone))
+    _g(clone, "config", "user.email", "t@t"); _g(clone, "config", "user.name", "t")
+    _commit(clone, {K1: "free", K2: "busy", K3: "free", K4: "free"}, "main")
+    _g(clone, "push", "-q", "origin", "HEAD:main"); _g(clone, "fetch", "-q", "origin")
+
+    def launchable(text):
+        rows = json.loads(text)["receipts"]
+        return [(r["key"], r["branch"]) for r in rows], []
+
+    def launch_state(text, key, today):
+        rows = [r for r in json.loads(text)["receipts"] if r["key"] == key]
+        if not rows:
+            raise work_record.RecordError("absent")
+        return rows[0]["st"]
+
+    monkeypatch.setattr(work_record, "launchable", launchable)
+    monkeypatch.setattr(work_record, "launch_state", launch_state)
+    return clone
+
+
+def gh_with(prs: dict):
+    def gh(*a):
+        branch = a[a.index("--head") + 1]
+        return json.dumps(prs.get(branch, []))
+    return gh
+
+
+def test_only_free_items_without_a_pr_and_free_on_every_branch_copy_launch(repo):
+    _g(repo, "checkout", "-q", "-b", f"jr/research-{K3}", "origin/main")
+    _commit(repo, {K3: "busy"}, "local attempt today")                         # local copy says busy
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+    _g(repo, "checkout", "-q", "-b", f"jr/research-{K4}", "origin/main")
+    _commit(repo, {K4: "exhausted"}, "remote copy exhausted")
+    _g(repo, "push", "-q", "origin", f"jr/research-{K4}")
+    _g(repo, "checkout", "-q", "--detach", "origin/main"); _g(repo, "branch", "-q", "-D", f"jr/research-{K4}")
+    launch, lines = launcher.decide(repo, "2026-11-29", gh_with({}))
+    assert launch == [(K1, f"jr/research-{K1}")]
+    assert any(l.startswith(f"SKIP {K3}: local branch receipt busy") for l in lines)
+    assert any(l.startswith(f"SKIP {K4}: remote branch receipt exhausted") for l in lines)
+    assert not any(K2 in l for l in lines)                                       # busy on main: silent, as before
+
+
+def test_an_existing_pr_or_an_unreadable_gh_skips(repo):
+    launch, lines = launcher.decide(repo, "2026-11-29", gh_with({f"jr/research-{K1}": [{"url": "u"}]}))
+    assert (K1, f"jr/research-{K1}") not in launch and any(f"SKIP {K1}: 1 PR(s)" in l for l in lines)
+
+    def broken(*a):
+        raise RuntimeError("gh down")
+
+    launch, lines = launcher.decide(repo, "2026-11-29", broken)
+    assert launch == [] and all("gh pr list failed" in l for l in lines if l.startswith("SKIP") and "receipt" not in l)
+
+
+def test_unsafe_keys_are_reported_and_never_launched(repo, monkeypatch):
+    monkeypatch.setattr(work_record, "launchable", lambda text: ([], ["x;rm jr/research-x;rm"]))
+    launch, lines = launcher.decide(repo, "2026-11-29", gh_with({}))
+    assert launch == [] and lines == ["SKIP-UNSAFE x;rm jr/research-x;rm"]
+
+
+def test_the_last_json_of_a_delegate_log_is_its_verdict(tmp_path):
+    p = tmp_path / "d.log"
+    p.write_text('noise\n{"verdict": "GREEN", "branch": "b"}')
+    assert launcher._last_json(p)["verdict"] == "GREEN" and launcher._last_json(tmp_path / "missing") is None
+
+
+def test_an_exhausted_item_prints_the_old_scripts_words(repo, monkeypatch):
+    real = work_record.launch_state
+    monkeypatch.setattr(work_record, "launch_state", lambda text, key, today: "exhausted" if key == K1 else real(text, key, today))
+    launch, lines = launcher.decide(repo, "2026-11-29", gh_with({}))
+    assert (K1, f"jr/research-{K1}") not in launch
+    assert f"EXHAUSTED {K1}: past its research window on main; needs a human settle or work_record.py retry" in lines
