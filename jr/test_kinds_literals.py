@@ -13,6 +13,7 @@ COVERED = (
     "scripts/data_merge.py",
     "jr/chores.py",
     "jr/agent_review.py",
+    "jr/review_loop.py",
 )
 STRAY = re.compile(r"^(jr/(tick|research|demand|heal|quarantine)-|-b[ft]$|jr-(data|quarantine|timeout|review|heal)$)"
                    r"|<!-- jr-data-merge timeout -->")
