@@ -27,16 +27,9 @@ if [ -n "${JR_KEYS_FILE:-}" ] && [ -f "$JR_KEYS_FILE" ]; then
 fi
 
 # Thermal gate (the Pi runs at its warn line with the fan maxed): when the SoC is above
-# JR_MAX_TEMP_MC millidegrees (default 78000 = 78 °C), skip this hour instead of adding load.
+# JR_MAX_TEMP_MC millidegrees (default in jr/runner_gates.py), skip this hour instead of adding load.
 # Exit 76 so the scheduler can tell "too hot, nothing ran" from "lock busy" (75) and a real run.
-THERMAL="${JR_THERMAL_FILE:-/sys/class/thermal/thermal_zone0/temp}"
-if [ -r "$THERMAL" ]; then
-  TEMP_MC="$(cat "$THERMAL" 2>/dev/null || echo 0)"
-  if [ "${TEMP_MC:-0}" -gt "${JR_MAX_TEMP_MC:-78000}" ] 2>/dev/null; then
-    echo "jr-tick: skipped, SoC at $((TEMP_MC / 1000)) °C > $((${JR_MAX_TEMP_MC:-78000} / 1000)) °C" >&2
-    exit 76
-  fi
-fi
+"${JR_PYTHON:-python3}" -I jr/runner_gates.py check-thermal || exit $?
 
 # Self-update: the tick's CODE is whatever this clone has checked out (its DATA comes from a
 # fresh worktree of origin/main), so a merged fix reached the Pi only when someone pulled.
@@ -50,5 +43,5 @@ if [ -z "${JR_NO_SELF_UPDATE:-}" ] && [ -z "$(git status --porcelain --untracked
   fi
 fi
 
-LOCK="${JR_LOCK:-/tmp/jr-tick.lock}"
+LOCK="$("${JR_PYTHON:-python3}" -I jr/runner_gates.py tick-lock-path)"
 exec flock -n -E 75 "$LOCK" timeout -k 30 "${JR_TIMEOUT:-600}" "${JR_PYTHON:-python3}" jr/tick.py "$@"
