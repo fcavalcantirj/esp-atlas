@@ -10,22 +10,25 @@ import { useState } from "react";
 export default function IntentPrompt({
   onSubmit,
   loading,
+  compact = false,
 }: {
   onSubmit: (text: string) => void;
   loading: boolean;
+  /** One search line (the home, site-360 leftovers S2): the label stays the input's accessible name, unseen. */
+  compact?: boolean;
 }) {
   const [text, setText] = useState("");
   const trimmed = text.trim();
 
   return (
     <form
-      className="intent-prompt"
+      className={compact ? "intent-prompt intent-prompt--compact" : "intent-prompt"}
       onSubmit={(event) => {
         event.preventDefault();
         if (trimmed && !loading) onSubmit(trimmed);
       }}
     >
-      <label className="intent-prompt-label" htmlFor="intent-input">
+      <label className={compact ? "sr-only" : "intent-prompt-label"} htmlFor="intent-input">
         Tell me what you want to build or run…
       </label>
       <div className="intent-prompt-row">
@@ -42,7 +45,7 @@ export default function IntentPrompt({
           {loading ? "Searching…" : "Go"}
         </button>
       </div>
-      <p className="intent-prompt-hint">…or tap an idea below.</p>
+      {!compact && <p className="intent-prompt-hint">…or tap an idea below.</p>}
     </form>
   );
 }

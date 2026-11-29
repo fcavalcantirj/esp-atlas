@@ -2412,6 +2412,33 @@ input[type="checkbox"]:checked::after {
   outline-offset: -1px;
 }
 
+.intent-prompt--compact {
+  gap: 0;
+}
+
+.intent-prompt--compact .intent-prompt-input {
+  padding: 0.6rem 0.9rem;
+  font-size: var(--t-body);
+}
+
+/* The home's headline alone leads; the search line and the cards follow right under it (S2, 2026-11-29). */
+.home-intro--lead {
+  padding-block: clamp(1rem, 2.5vw, 2rem) clamp(0.75rem, 1.5vw, 1.25rem);
+  margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.home-standfirst {
+  margin-block: clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: clamp(1rem, 2vw, 1.5rem);
+  border-block: 1px solid var(--border);
+}
+
+.home-standfirst p {
+  color: var(--muted);
+  max-width: 60ch;
+  line-height: 1.55;
+}
+
 .intent-prompt-hint {
   margin: 0;
   font-size: var(--t-sm);

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import BrowseSection, { type BrowseItem } from "@/components/BrowseSection";
 import HomeView from "@/components/HomeView";
@@ -87,14 +88,21 @@ export default async function Home() {
   return (
     <main id="main" className="container container--wide" tabIndex={-1}>
       <JsonLd data={homeGraph()} />
-      <div className="home-intro">
+      {/* The first page leads with what people use (site-360 leftovers S2, 2026-11-29): the headline, one search
+          line, the Run a firmware cards; then the standfirst and the interactive atlas, linked once. */}
+      <div className="home-intro home-intro--lead">
         <h1>What do you want to build with ESP32?</h1>
+      </div>
+      <HomeView examples={examples.status === "ok" ? examples.data.results : []} />
+      <div className="home-standfirst">
         <p>
           Every ESP32 SoC, module and dev board in one place, every spec cited to an official datasheet. Say what you
           want to build or run and get the parts that fit — nothing guessed, nothing invented.
         </p>
+        <p>
+          <Link href="/atlas">The interactive atlas</Link>
+        </p>
       </div>
-      <HomeView examples={examples.status === "ok" ? examples.data.results : []} />
       <BrowseSection
         id="browse-firmware"
         title="Popular firmware"
