@@ -6701,12 +6701,13 @@
       "timestamp": "2026-11-22T04:00:33.436471+00:00"
     },
     "launcher-1897200000000000284": {
+      "expired_at": "2026-11-29T08:00:33.492824+00:00",
       "expires": "2026-11-29T08:00:33.362264+00:00",
       "id": "launcher-1897200000000000284",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 user:m5stack'",
       "repo": "launcher:1897200000000000284",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T08:00:33.362264+00:00"
     },
     "launcher-1897200000000000291": {
@@ -6755,12 +6756,13 @@
       "timestamp": "2026-11-27T10:00:33.186406+00:00"
     },
     "launcher-1897200000000000319": {
+      "expired_at": "2026-11-29T08:00:33.492824+00:00",
       "expires": "2026-11-29T08:00:33.362264+00:00",
       "id": "launcher-1897200000000000319",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'circuitpython stamps3 user:stellasfun'",
       "repo": "launcher:1897200000000000319",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T08:00:33.362264+00:00"
     },
     "launcher-1897200000000000320": {
@@ -7068,12 +7070,13 @@
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
     "launcher-1897200000000000568": {
+      "expired_at": "2026-11-29T08:00:33.492824+00:00",
       "expires": "2026-11-29T08:00:33.362264+00:00",
       "id": "launcher-1897200000000000568",
       "pr_ref": null,
       "reason": "no_source_repo: 3 matches for 'aws user:m5stack'",
       "repo": "launcher:1897200000000000568",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T08:00:33.362264+00:00"
     },
     "launcher-1897200000000000571": {
@@ -7662,12 +7665,13 @@
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "launcher-1897200000000001011": {
+      "expired_at": "2026-11-29T08:00:33.492824+00:00",
       "expires": "2026-11-29T08:00:33.362264+00:00",
       "id": "launcher-1897200000000001011",
       "pr_ref": null,
       "reason": "no_source_repo: no searchable name tokens or owner",
       "repo": "launcher:1897200000000001011",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T08:00:33.362264+00:00"
     },
     "launcher-1897200000000001012": {
@@ -9359,12 +9363,13 @@
       "timestamp": "2026-11-14T17:00:55.342931+00:00"
     },
     "launcher-1897200000000002178": {
+      "expired_at": "2026-11-29T08:00:33.492824+00:00",
       "expires": "2026-11-29T08:00:33.362264+00:00",
       "id": "launcher-1897200000000002178",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'openai voice assistant user:m5stack'",
       "repo": "launcher:1897200000000002178",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T08:00:33.362264+00:00"
     },
     "launcher-1897200000000002185": {
@@ -9459,12 +9464,13 @@
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "launcher-1897200000000002276": {
+      "expired_at": "2026-11-29T08:00:33.492824+00:00",
       "expires": "2026-11-29T08:00:33.362264+00:00",
       "id": "launcher-1897200000000002276",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'fireclock user:tuenhidiy'",
       "repo": "launcher:1897200000000002276",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T08:00:33.362264+00:00"
     },
     "launcher-1897200000000002280": {
@@ -10730,12 +10736,13 @@
       "timestamp": "2026-11-28T03:00:33.452622+00:00"
     },
     "launcher-1897200000000003268": {
+      "expired_at": "2026-11-29T08:00:33.492824+00:00",
       "expires": "2026-11-29T08:00:33.362264+00:00",
       "id": "launcher-1897200000000003268",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow coreink user:m5stack'",
       "repo": "launcher:1897200000000003268",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T08:00:33.362264+00:00"
     },
     "launcher-1897200000000003270": {
