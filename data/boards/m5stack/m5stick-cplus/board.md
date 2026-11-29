@@ -6,6 +6,7 @@ name: StickC-Plus
 soc: esp32
 aka:
 - M5Stick v2
+getting_started: https://docs.m5stack.com/en/core/m5stickc_plus
 sources:
 - field: '*'
   url: https://docs.m5stack.com/en/core/m5stickc_plus
@@ -13,6 +14,9 @@ sources:
 - field: aka
   url: https://github.com/7h30th3r0n3/Evil-M5Project#readme
   verified: '2026-09-21'
+- field: getting_started
+  url: https://docs.m5stack.com/en/core/m5stickc_plus
+  verified: '2026-11-29'
 ---
 
 # StickC-Plus
