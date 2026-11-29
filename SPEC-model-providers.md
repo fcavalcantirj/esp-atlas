@@ -46,15 +46,25 @@ OpenAI is used nowhere today. The Anthropic load is every review and every codin
      (`docs/demand/EXECUTOR-PROMPT.md` / `docs/ops/HEAL-PROMPT.md`), never `--dangerously-bypass-…`.
 4. **One adapter in the repo, `jr/agents.py`:**
    - `run(lane, prompt, workdir, *, env) -> {verdict, provider, model, output}` implements rules 1–3.
-   - `jr/agent_review.py`, `jr/launcher.py` and the heal supervisor (slice 3b) call it.
+   - `jr/agent_review.py`, the launcher (`jr/launcher.py`, landing with PR #2213) and the heal supervisor
+     (`jr/heal_supervisor.py`, landing with PR #2222) call it.
    - The operator's Claude delegate stays the `anthropic` coding provider, unchanged. The `openai` provider is
      the Codex CLI.
 5. **Keys and secrets:**
    - `OPENAI_API_KEY` is a repository secret (set 2026-11-29) and, on the runner, an env file outside the repo
      readable only by its user.
    - Never in the repo, in logs, or in a PR or comment.
-   - The Actions lane passes the secret only to the Codex step, never to the PR's code (the fallback job already
-     runs the PR's head with a read-only token).
+   - **A step holding a model key never executes the PR's code.** The review contract asks the reviewer to run the
+     PR's tests, and code the PR adds could read the key from the environment. So the Actions lane splits:
+     - a keyless job runs the PR's tests (read-only token, as the fallback job does today) and uploads their
+       output;
+     - the keyed review step reads the diff and that output, with Codex's sandbox set to `read-only` and its
+       shell restricted to read commands (`git diff/show/log`, `cat`, `grep`, `ls`); it runs no Python,
+       `pytest`, `npm` or the PR's scripts;
+     - the same rule holds on the runner: the coding lane runs the agent in the work branch's worktree, but the
+       key is passed only to the agent CLI process and never exported to the tests it runs (the agent's own
+       sandbox environment drops it), and the review lane never executes the PR's code with the key present.
+   - A test asserts the keyed step's environment holds the key and the test step's environment does not.
 6. **Cost:**
    - per-lane daily caps in `jr/providers.json` (`max_runs_per_day`);
    - kill variables `JR_PROVIDER_OPENAI=0` / `JR_PROVIDER_ANTHROPIC=0` drop a provider from every lane at once;
@@ -68,7 +78,8 @@ OpenAI is used nowhere today. The Anthropic load is every review and every codin
    each failure class, no fallback on a real BLOCK, provider recorded, caps, kill variables).
 3. **PR B:** the Actions fallback lane runs `jr/agents.py run review` (the Codex step installed and pinned;
    `claude -p` stays as the second provider).
-4. **PR C:** `jr/agent_review.py` and `jr/launcher.py` use `jr/agents.py`; the heal supervisor follows in slice 3b.
+4. **PR C:** `jr/agent_review.py` and, once #2213 and #2222 have merged, `jr/launcher.py` and
+   `jr/heal_supervisor.py` use `jr/agents.py`.
 5. **[REAL] acceptance:**
    - one week of reviews where the verdict JSON shows `provider: openai` for at least 90% of runs, with Anthropic
      used only on recorded OpenAI failures;
