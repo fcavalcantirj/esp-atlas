@@ -11,9 +11,15 @@ import pytest
 import relay
 import research_work as rw
 
-RKEY = rw.resolver_key({"vendor": "adafruit", "field": "dimensions_mm", "report_date": "2026-11-27"})
-QKEY = rw.quote_key({"record": "data/boards/adafruit/feather/board.md", "report_date": "2026-11-27"})
-SKEY = rw.work_key("esp32 c6 devkit", "2026-11-27")
+RPROV = {"vendor": "adafruit", "field": "dimensions_mm", "missing": 1, "records": 1, "boards": ["feather"],
+         "report_date": "2026-11-27"}
+QPROV = {"record": "data/boards/adafruit/feather/board.md", "id": "feather", "report_date": "2026-11-27",
+         "quotes": ["q"], "urls": []}
+RKEY, QKEY, SKEY = rw.resolver_key(RPROV), rw.quote_key(QPROV), rw.work_key("esp32 c6 devkit", "2026-11-27")
+# The queue candidate of each key as work_record.py adopt/validate leave it on the work branch.
+CANDIDATES = {RKEY: {"source": rw.SOURCE_RESOLVER, "term": rw.resolver_term(RPROV), "resolver": RPROV},
+              QKEY: {"source": rw.SOURCE_QUOTE, "term": rw.quote_term(QPROV), "quote": QPROV},
+              SKEY: {"source": "gsc_query", "term": "esp32 c6 devkit", "first_seen": "2026-11-27"}}
 SLUG = "o/r"
 
 
@@ -31,7 +37,15 @@ def _receipts(rows):
 
 
 def _row(key, source, **extra):
-    return {"key": key, "branch": rw.branch_for(key), "state": "reserved", "source": source, "phase": "author", **extra}
+    """A receipt as demand_broker reserves it: phase 'research' until work_record.py link (R7) writes 'author'."""
+    return {"key": key, "branch": rw.branch_for(key), "state": "reserved", "source": source, "phase": "research", **extra}
+
+
+def _candidate(key, status="validated"):
+    c = CANDIDATES[key]
+    v = {"identity_verified": True, "term_key": rw.term_key(c["term"]), "validated_by": "t", "verified_on": "2026-11-28",
+         "primary_sources": ["https://example.com/doc"], "expected_ids": ["feather"], "forbidden_ids": []}
+    return {**c, "status": status, **({"validation": v} if status != "new" else {})}
 
 
 @pytest.fixture
@@ -48,11 +62,12 @@ def repo(tmp_path):
     return clone
 
 
-def _branch(clone, key, files: dict, receipt: dict):
+def _branch(clone, key, files: dict, receipt: dict, candidate: dict | None = None):
     _g(clone, "checkout", "-q", "-b", rw.branch_for(key), "origin/main")
     for rel, text in files.items():
         _write(clone, rel, text)
     _write(clone, relay.RECEIPTS, _receipts([receipt]))
+    _write(clone, relay.QUEUE, json.dumps({"version": 1, "candidates": {key: candidate or _candidate(key)}}, indent=1))
     _g(clone, "add", "-A"); _g(clone, "commit", "-qm", f"work {key}")
     _g(clone, "checkout", "-q", "--detach", "origin/main")
 
@@ -166,12 +181,26 @@ def test_a_branch_with_only_the_attempt_bookkeeping_is_never_relayed(repo):
         _relay(repo, RKEY, dry_run=True)
 
 
-def test_an_unvalidated_work_item_is_never_relayed(repo):
-    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, {**_row(RKEY, rw.SOURCE_RESOLVER, **RES), "phase": "research"})
+def test_a_validated_item_is_relayed_although_its_receipt_is_still_in_research(repo):
+    """Review BLOCK 2 of #2213: `validate` changes only the queue candidate; the receipt's phase becomes 'author'
+    only through `link`, which the relay itself runs at R7. Gating on the receipt deferred every item forever."""
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
+    assert _relay(repo, RKEY, dry_run=True)["action"] == "would relay"
+
+
+@pytest.mark.parametrize("candidate", [_candidate(RKEY, "new"), {**_candidate(RKEY), "validation": {"identity_verified": True}}])
+def test_an_unvalidated_work_item_is_never_relayed(repo, candidate):
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES), candidate)
     with pytest.raises(relay.Defer, match="not validated at TIP"):
         _relay(repo, RKEY, dry_run=True)
 
 
+def test_a_work_item_with_no_queue_candidate_at_tip_is_never_relayed(repo):
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES), _candidate(SKEY))
+    with pytest.raises(relay.Defer, match="0 queue candidates"):
+        _relay(repo, RKEY, dry_run=True)
+
+
 def test_a_settle_needs_no_validation_and_only_bookkeeping(repo):
-    _branch(repo, RKEY, {}, {**_row(RKEY, rw.SOURCE_RESOLVER, **RES), "state": "abandoned", "phase": "research"})
+    _branch(repo, RKEY, {}, {**_row(RKEY, rw.SOURCE_RESOLVER, **RES), "state": "abandoned"}, _candidate(RKEY, "new"))
     assert _relay(repo, RKEY, dry_run=True)["title"] == f"chore(demand): settle {RKEY} abandoned"

@@ -11,7 +11,8 @@ Per branch, binding everything to ONE commit (TIP), exactly as RELAY v5 did, plu
   R2 `git merge-base --all origin/main TIP` is exactly one sha; a remote branch, if any, is an ancestor of TIP;
   R3 the paths TIP changes (against that merge base) fit the work class: resolver = jr/** + docs/demand/
      (never a human-only path); hygiene = the quoted record + docs/demand/; settle = docs/demand/ only; a
-     board (search/pam) = added data/boards/**/board.md + docs/demand/;
+     board (search/pam) = added data/boards/**/board.md + docs/demand/; every class but settle changes more than
+     docs/demand/ and its queue candidate at TIP is validated (work_record.link's own gate, which R7 runs);
   R4 in a throwaway worktree at TIP, with no tokens in the environment: scripts/validate.py and
      `jr/work_record.py check` pass;
   R5 push TIP (never --force, never main) and `git ls-remote` equals TIP;
@@ -41,6 +42,7 @@ import research_work as rw  # noqa: E402
 LABEL = "jr-review"
 DEMAND_DIR = "docs/demand/"
 RECEIPTS = "docs/demand/work-receipts.json"
+QUEUE = "docs/demand/research-queue.json"
 SETTLE_STATES = ("abandoned", "rejected")
 
 
@@ -71,6 +73,22 @@ def _receipt(clone: Path, tip: str, key: str) -> dict:
     if len(rows) != 1:
         raise Defer(f"{len(rows)} receipts for {key} at {tip[:8]}, expected 1")
     return rows[0]
+
+
+def _require_validated(clone: Path, tip: str, key: str) -> None:
+    """The queue candidate at TIP passes work_record.link's own gate (validated or linked, with a readable
+    validation). Review BLOCK 2 of #2213: the receipt's phase is no gate, it reads 'author' only after link (R7)."""
+    try:
+        found = [c for c in json.loads(_git(clone, "show", f"{tip}:{QUEUE}"))["candidates"].values()
+                 if isinstance(c, dict) and rw.candidate_key(c) == key]
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        raise Defer(f"queue unreadable at {tip[:8]}: {e}") from e
+    if len(found) != 1:
+        raise Defer(f"{len(found)} queue candidates for {key} at {tip[:8]}, expected 1")
+    status = found[0].get("status")
+    if status not in (rw.STATUS_VALIDATED, rw.STATUS_LINKED) or rw.readable_validation(found[0]) is None:
+        raise Defer(f"the work item is not validated at TIP (queue candidate {status!r}, "
+                    f"readable validation: {rw.readable_validation(found[0]) is not None})")
 
 
 def work_class(receipt: dict) -> str:
@@ -172,8 +190,8 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
         raise Defer("rewrite: the remote branch is not an ancestor of TIP")
     receipt = _receipt(clone, tip, key)
     kind = work_class(receipt)
-    if kind != "settle" and receipt.get("phase") != "author":
-        raise Defer(f"the work item is not validated at TIP (receipt phase {receipt.get('phase')!r}, expected 'author')")
+    if kind != "settle":
+        _require_validated(clone, tip, key)
     changes = [tuple(line.split("\t", 1)) for line in
                _git(clone, "diff", "--name-status", "--no-renames", bases[0], tip).splitlines() if line]
     problems = path_problems(kind, changes, receipt)
