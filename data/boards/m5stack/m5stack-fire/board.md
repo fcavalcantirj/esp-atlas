@@ -4,10 +4,14 @@ type: board
 brand: m5stack
 name: Fire
 soc: esp32
+getting_started: https://docs.m5stack.com/en/core/fire
 sources:
 - field: '*'
   url: https://docs.m5stack.com/en/core/fire
   verified: '2026-09-21'
+- field: getting_started
+  url: https://docs.m5stack.com/en/core/fire
+  verified: '2026-11-29'
 ---
 
 # Fire
