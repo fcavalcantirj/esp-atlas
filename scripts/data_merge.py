@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """The one serialized merger of Jr's data PRs (scripts/data_merge.py; Jr redesign plan, step 6).
 
-Jr's tick publishes build-target facts in PRs labelled `jr-data`; a failing fact is hidden through PRs labelled
-`jr-quarantine`. This coordinator is the ONLY thing that merges them, and it is LEVEL-TRIGGERED: every run reads
+Jr's tick publishes build-target facts in PRs labelled `jr-data`. This coordinator is the ONLY thing that merges
+them. A `jr-quarantine` PR (a failing fact hidden) has NO machine path (jr/kinds.py, slice 2, 2026-11-29): this
+coordinator, the agent reviewer and the code canary all leave it to a person. The coordinator is LEVEL-TRIGGERED: every run reads
 the open PRs and main as they are now and decides each PR afresh, so a run that GitHub replaced or cancelled
 loses nothing. It runs in the `jr-data-merge` workflow (one concurrency group) from main's own code.
 
@@ -121,6 +122,9 @@ def decide(pr: dict, st: dict, *, switches: dict, now: str) -> dict:
     prefix = kinds.TICK_PREFIX if kind == DATA_LABEL else kinds.QUARANTINE_PREFIX
     if not branch.startswith(prefix):
         return out("skip", f"branch {branch} does not match the {kind} label")
+    branch_kind = kinds.kind_of(branch)
+    if branch_kind and not kinds.KINDS[branch_kind].machine_path:
+        return out("skip", f"no machine path: a person merges {branch_kind} PRs (jr/kinds.py)")
     backfill = kind == DATA_LABEL and kinds.kind_of(branch) == "bf"
     # Slice 1 keeps today's rule: every other jr-data PR is judged as a build-target (bt) PR.
     switch_kind = "bf" if backfill else "bt" if kind == DATA_LABEL else "quarantine"
@@ -129,6 +133,15 @@ def decide(pr: dict, st: dict, *, switches: dict, now: str) -> dict:
         return out("skip", why)
     checks = st.get("checks") or {}
     stale = _hours(pr.get("createdAt") or now, now) > STALE_HOURS
+    owned = switch_kind in ("bf", "bt")      # jr-data-merge is the one owner of -bf and -bt (slice 1, 2026-11-29)
+
+    def gate(why: str) -> dict:
+        """A gate this PR fails. An owned PR past its kind's timeout that still cannot merge is closed as a timeout
+        (a re-queue, never a veto): a skipped -bf blocked every later backfill (jr/tick.py, one open at a time)."""
+        hours = kinds.KINDS[switch_kind].timeout_hours
+        if owned and hours is not None and _hours(pr.get("createdAt") or now, now) > hours:
+            return out("close-timeout", f"open over {hours} h and still not mergeable: {why}")
+        return out("skip", why)
     failed = [c for c in REQUIRED_CHECKS if checks.get(c) not in ("pass", "pending")]
     if failed:
         if stale:
@@ -143,35 +156,35 @@ def decide(pr: dict, st: dict, *, switches: dict, now: str) -> dict:
         files = st.get("files") or []
         bad = [f"{f['status']} {f['path']}" for f in files if not (_BOARD.match(f["path"]) and f["status"] == "modified")]
         if bad or not files:
-            return out("skip", f"scope: a backfill PR changes only existing board.md files ({', '.join(bad)[:200]})")
+            return gate(f"scope: a backfill PR changes only existing board.md files ({', '.join(bad)[:200]})")
         bf = st.get("backfill") or {}
         if not bf.get("boards") or not bf.get("fields"):
-            return out("skip", "nothing re-derived: zero backfilled fields is never a merge")
+            return gate("nothing re-derived: zero backfilled fields is never a merge")
         if bf.get("pass") != bf.get("boards") or bf.get("boards") != len(files):
-            return out("skip", "re-derivation did not pass every board: " + "; ".join(bf.get("problems") or [])[:240])
+            return gate("re-derivation did not pass every board: " + "; ".join(bf.get("problems") or [])[:240])
         if bf["fields"] > MAX_FIELDS_PER_PR:
-            return out("skip", f"{bf['fields']} fields, more than {MAX_FIELDS_PER_PR} per PR")
+            return gate(f"{bf['fields']} fields, more than {MAX_FIELDS_PER_PR} per PR")
         if st.get("fields_today", 0) + bf["fields"] > MAX_FIELDS_PER_DAY:
-            return out("skip", f"would pass {MAX_FIELDS_PER_DAY} fields per day")
+            return out("skip", f"would pass {MAX_FIELDS_PER_DAY} fields per day")      # a daily cap: never a timeout
         return out("merge")
     problems, facts = _scope(kind, st.get("files") or [])
     if problems:
-        return out("skip", "; ".join(problems)[:300])
+        return gate("; ".join(problems)[:300])
     if kind == DATA_LABEL:
         if not st.get("bookkeeping_ok", False):
-            return out("skip", "bookkeeping removes entries or rewrites appended lines")
+            return gate("bookkeeping removes entries or rewrites appended lines")
         if facts > MAX_FACTS_PER_PR:
-            return out("skip", f"{facts} facts, more than {MAX_FACTS_PER_PR} per PR")
+            return gate(f"{facts} facts, more than {MAX_FACTS_PER_PR} per PR")
         if st.get("facts_today", 0) + facts > MAX_FACTS_PER_DAY:
-            return out("skip", f"would pass {MAX_FACTS_PER_DAY} facts per day")
+            return out("skip", f"would pass {MAX_FACTS_PER_DAY} facts per day")       # a daily cap: never a timeout
         # 2026-11-28: the coordinator re-checks every added fact with MAIN's checker, as it already re-derives
         # backfills. A `claims` pass computed before a checker change is not trusted: #2100 passed before the
         # product-name refusal (#2140) and merged after it, putting the refused class on main.
         rc = st.get("recheck")
         if not rc or not rc.get("facts"):
-            return out("skip", "no fact re-checked by main's checker: zero is never a merge")
+            return gate("no fact re-checked by main's checker: zero is never a merge")
         if rc.get("pass") != rc.get("facts") or rc.get("facts") != facts:
-            return out("skip", "main's checker does not pass every fact: " + "; ".join(rc.get("problems") or [])[:240])
+            return gate("main's checker does not pass every fact: " + "; ".join(rc.get("problems") or [])[:240])
     return out("merge")
 
 

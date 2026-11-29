@@ -69,7 +69,9 @@ PR_LIST_FIELDS = ("files,changedFiles,body,headRefOid,"   # changedFiles proves 
 LEDGER_PATH = "jr/proposed_ledger.json"
 RAW_MEDIA = "Accept: application/vnd.github.raw+json"   # the contents API answers with the file itself
 TICK_BRANCH_PREFIX = "jr/tick-"
-OPEN, VETOED = "open", "vetoed"
+OPEN, VETOED, COOLDOWN = "open", "vetoed", "cooldown"
+EXPIRED_HOLD_DAYS = 7     # Jr's own 72 h expiry (jr/chores.py): a cooldown, shorter than a person's 30-day veto
+EXPIRED_REASON = "<!-- jr-timeout reason=expired -->"
 AMBIGUOUS = "identity_ambiguous"
 IDENTITY_MARKER = "jr-identity"
 
@@ -88,7 +90,7 @@ class Hold:
     firmware: str
     pr_ref: str
     state: str
-    until: datetime | None = None        # a veto's lapse; None for an open PR
+    until: datetime | None = None        # a veto's or a cooldown's lapse; None for an open PR
     repo_id: int | None = None           # GitHub's stable repository id the PR verified; None = unknown
     repo: str | None = None              # owner/repo it was proposed under (the slug alias)
     seen_as: str | None = None           # match(): the candidate's own slug, when renamed since
@@ -98,11 +100,12 @@ class Hold:
     def reason(self) -> str:
         if self.seen_id is not None:
             return AMBIGUOUS
-        return "already_proposed" if self.state == OPEN else "vetoed"
+        return "already_proposed" if self.state == OPEN else "cooldown" if self.state == COOLDOWN else "vetoed"
 
     @property
     def note(self) -> str:
         where = (f"{self.pr_ref} open" if self.state == OPEN
+                 else f"{self.pr_ref} expired by Jr, cooldown until {self.until:%Y-%m-%d}" if self.state == COOLDOWN
                  else f"{self.pr_ref} closed unmerged, veto until {self.until:%Y-%m-%d}")
         if self.seen_id is not None:
             return (f"{self.firmware} is repo id {self.repo_id} in {where}; this one is repo id "
@@ -242,6 +245,27 @@ def coordinator_timeout(pr: dict) -> bool:
         for c in pr.get("comments") or [])
 
 
+def expired_timeout(pr: dict) -> bool:
+    """A coordinator timeout that Jr's own 72 h expiry wrote (jr/chores.py expire_tick_prs): its marker comment, by a
+    coordinator login, also carries EXPIRED_REASON. Held EXPIRED_HOLD_DAYS (a cooldown), not re-queued at once and
+    not vetoed: a receipt-failing recipe is not proposed again every 72 h, and only a person's close vetoes."""
+    return coordinator_timeout(pr) and any(
+        TIMEOUT_MARKER in str((c or {}).get("body") or "") and EXPIRED_REASON in str((c or {}).get("body") or "")
+        and ((c or {}).get("author") or {}).get("login") in COORDINATOR_LOGINS
+        for c in pr.get("comments") or [])
+
+
+def _cooldown_until(pr: dict, now: datetime) -> datetime | None:
+    """When an expired PR's cooldown lapses, or None when it is no live cooldown."""
+    if pr.get("mergedAt") or not expired_timeout(pr):
+        return None
+    closed = _when(pr.get("closedAt"))
+    if closed is None:
+        return None
+    until = closed + timedelta(days=EXPIRED_HOLD_DAYS)
+    return until if until > now else None
+
+
 def _veto_until(pr: dict, now: datetime) -> datetime | None:
     """When a closed tick PR's veto lapses, or None when it is no live veto (merged, undated, lapsed, or a
     coordinator timeout)."""
@@ -262,11 +286,11 @@ def _held(pr: dict, ids, state: str, until: datetime | None) -> list[Hold]:
 
 
 def _wins(new: Hold, old: Hold | None) -> bool:
-    """An open PR wins over a veto (the later listed open PR over another); among vetoes, the one
-    that lapses last."""
+    """An open PR wins over a veto or a cooldown (the later listed open PR over another); among the closed holds,
+    the one that lapses last."""
     if old is None or new.state == OPEN:
         return True
-    return old.state == VETOED and new.until > old.until
+    return old.state != OPEN and new.until > old.until
 
 
 def build(open_prs: list, closed_prs: list, now: datetime, gaps: tuple = ()) -> PendingIndex:
@@ -275,9 +299,15 @@ def build(open_prs: list, closed_prs: list, now: datetime, gaps: tuple = ()) -> 
     vetoes, the one that lapses last."""
     found: list[Hold] = []
     for pr in closed_prs:
-        until = _veto_until(pr, now) if _is_tick_pr(pr) else None
+        if not _is_tick_pr(pr):
+            continue
+        until = _veto_until(pr, now)
         if until is not None:
             found += _held(pr, proposed_ids(_paths(pr)), VETOED, until)
+            continue
+        until = _cooldown_until(pr, now)
+        if until is not None:
+            found += _held(pr, proposed_ids(_paths(pr)), COOLDOWN, until)
     for pr in open_prs:
         if _is_tick_pr(pr):
             found += _held(pr, firmware_ids(_paths(pr)), OPEN, None)

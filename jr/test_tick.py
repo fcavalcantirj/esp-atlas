@@ -172,7 +172,9 @@ def test_dry_run_reads_the_checkout_ledger_not_the_real_clone(checkout, tmp_path
     r = run(dry_run=True, git=git_ok(tmp_path), gh=gh)
     assert not r.aborted
     # the seeded entry (not the clone's ledger) is what the memory step settles
-    assert [c for c in gh.calls if c[:2] == ("pr", "view")] == [("pr", "view", "#9999", "--json", "state,mergedAt")]
+    # the reconciler's reader also reads closedAt, labels and comments: a machine close is a timeout, never a veto
+    assert [c for c in gh.calls if c[:2] == ("pr", "view")] == [("pr", "view", "#9999", "--json",
+                                                                 "state,mergedAt,closedAt,labels,comments")]
     assert all(is_read_only_gh(c) for c in gh.calls), [c for c in gh.calls if not is_read_only_gh(c)]
     assert json.loads((checkout / "jr" / "proposed_ledger.json").read_text())["by_id"]["fw-under-review"] == proposed
 

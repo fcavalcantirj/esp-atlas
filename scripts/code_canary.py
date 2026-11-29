@@ -36,6 +36,9 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 import demand_canary  # noqa: E402
 
+sys.path.insert(0, str(REPO / "jr"))
+import kinds  # noqa: E402  (jr/kinds.py: a kind with no machine path is never merged here)
+
 FLAG, VARIABLE = "code_automerge", "JR_CODE_AUTOMERGE"
 PASS_LABEL, HUMAN_LABEL = "agent-pass", "needs-human"
 HOURLY_CAP = 1
@@ -126,6 +129,21 @@ def merged_last_hour(gh, repo_slug: str, now: datetime, ignore=frozenset()) -> l
         raise Unreadable(f"merged list unparsable: {e}") from e
 
 
+def pr_branch(gh, repo_slug: str, pr: int) -> str | None:
+    """The PR's head branch, or None when it cannot be read."""
+    try:
+        name = json.loads(gh("pr", "view", str(pr), "--repo", repo_slug, "--json", "headRefName") or "").get("headRefName")
+    except (json.JSONDecodeError, TypeError, AttributeError, demand_canary.Unreadable):
+        return None
+    return name if isinstance(name, str) and name else None
+
+
+def _no_machine_path(gh, repo_slug: str, pr: int) -> bool:
+    branch = pr_branch(gh, repo_slug, pr)
+    kind = kinds.kind_of(branch) if branch else None
+    return bool(kind) and not kinds.KINDS[kind].machine_path
+
+
 def decide(*, pr: int, head: str, verdict_json: str | None, repo_slug: str, now: datetime, env: dict,
            autonomy_path: Path = demand_canary.AUTONOMY, gh=demand_canary.default_gh, dry_run: bool = False,
            out=None, cap_used: tuple = (), released=frozenset(), pause=time.sleep) -> str:
@@ -148,6 +166,16 @@ def decide(*, pr: int, head: str, verdict_json: str | None, repo_slug: str, now:
             gh("pr", "edit", str(pr), "--repo", repo_slug, "--add-label", HUMAN_LABEL)
         return "block"
     say(f"C3 PASS at exact head {head}; checked: {', '.join(v.get('checked') or [])[:200]}")
+    branch = pr_branch(gh, repo_slug, pr)
+    if branch is None:
+        say("C3c the PR's branch cannot be read: no merge on a guess, no label (decided again next run)")
+        return "unreadable"
+    branch_kind = kinds.kind_of(branch)
+    if branch_kind and not kinds.KINDS[branch_kind].machine_path:
+        say(f"C3c {branch} is a {branch_kind} PR, which has no machine path: a human merges this one; label {HUMAN_LABEL}")
+        if not dry_run:
+            gh("pr", "edit", str(pr), "--repo", repo_slug, "--add-label", HUMAN_LABEL)
+        return "no_machine_path"
     held = human_only_paths(gh, repo_slug, pr)
     if held is None or held:
         say("C3b " + ("the changed files cannot be listed whole" if held is None else
@@ -280,6 +308,8 @@ def sweep(*, repo_slug: str, now: datetime, env: dict, autonomy_path: Path = dem
                 results[n] = "block_known"
             elif is_pass and HUMAN_LABEL in labels[n] and human_only_paths(gh, repo_slug, n) != []:
                 results[n] = "human_only_known"
+            elif is_pass and HUMAN_LABEL in labels[n] and _no_machine_path(gh, repo_slug, n):
+                results[n] = "no_machine_path_known"
             else:
                 print(f"sweep: #{n} at {head[:8]}", file=out)
                 try:

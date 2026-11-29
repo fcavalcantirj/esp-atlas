@@ -4,7 +4,9 @@
 Compares `jr/proposed_ledger.json` at HEAD with the base ref. Fails (exit 1, ::error::) when:
   - a record disappears (the ledger is append-only; expiry sets `expired`, it never deletes);
   - a `merged` record changes to anything but a PERMANENT rejection (a human veto: no `expires`);
-  - a `proposed` record changes to anything but `merged` or a permanent rejection;
+  - a `proposed` record changes to anything but `merged`, a permanent rejection, or a TIMEOUT hold: jr/memory.py
+    settled its PR as a machine close (reason "PR timed out…", the same pr_ref, `closed_at` set, and `expires` at most
+    TIMEOUT_HOLD_MAX_DAYS after it). Only a person's close vetoes (Jr full-autonomy slice 2 PR A, 2026-11-29);
   - a `rejected` or `seen` record carries no `expires` unless it is a permanent rejection;
   - a record's `id` differs from its key, or the key is empty.
 Only records the PR adds or changes are checked (legacy records are not re-litigated).
@@ -25,6 +27,29 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 LEDGER = "jr/proposed_ledger.json"
+TIMED_OUT_PREFIX = "PR timed out"          # jr/memory.py TIMED_OUT_PREFIX
+TIMEOUT_HOLD_MAX_DAYS = 7                  # jr/pending_prs.py EXPIRED_HOLD_DAYS: a machine close holds at most this long
+
+
+def _when(value):
+    from datetime import datetime, timezone
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def _timeout_hold(old: dict, rec: dict) -> bool:
+    """A proposal settled as a machine close: tagged, the same PR, and a hold of 0..TIMEOUT_HOLD_MAX_DAYS from the
+    close. Anything that is not exactly this stays under the old rule."""
+    from datetime import timedelta
+    if rec.get("status") != "rejected" or not str(rec.get("reason") or "").startswith(TIMED_OUT_PREFIX):
+        return False
+    if not rec.get("pr_ref") or rec.get("pr_ref") != old.get("pr_ref"):
+        return False
+    closed, expires = _when(rec.get("closed_at")), _when(rec.get("expires"))
+    return bool(closed and expires) and timedelta(0) <= expires - closed <= timedelta(days=TIMEOUT_HOLD_MAX_DAYS)
 
 
 def _corrupt(k, rec) -> bool:
@@ -57,7 +82,7 @@ def check(base: dict, head: dict) -> list[str]:
         was = old.get("status")
         if was == "merged" and not permanent:
             out.append(f"'{k}': merged -> {status} (only a permanent rejection, a human veto, may change a merged record)")
-        if was == "proposed" and not (status == "merged" or permanent):
+        if was == "proposed" and not (status == "merged" or permanent or _timeout_hold(old, rec)):
             out.append(f"'{k}': proposed -> {status} (only merged or a permanent rejection may follow a proposal)")
     return out
 

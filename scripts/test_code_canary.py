@@ -21,8 +21,12 @@ class FakeGh:
         self.calls, self.merged, self.queued = [], list(merged), list(queued)
         self.files, self.changed = list(files), (len(files) if changed is None else changed)
 
+    branch = "feat/x"
+
     def __call__(self, *args):
         self.calls.append(args)
+        if args[:2] == ("pr", "view") and "headRefName" in args:
+            return json.dumps({"headRefName": self.branch}) if self.branch is not None else "not json"
         if args[:2] == ("pr", "view") and "files,changedFiles" in args:
             return json.dumps({"files": [{"path": f} for f in self.files], "changedFiles": self.changed})
         assert not (args[:2] == ("pr", "list") and "--label" in args)   # the label search lags: REST only
@@ -125,6 +129,8 @@ def test_the_cli_from_comments_is_a_noop_without_a_verdict_and_decides_with_one(
     def gh(*args):
         if args[:2] == ("pr", "view") and "files,changedFiles" in args:
             return json.dumps({"files": [{"path": "jr/x.py"}], "changedFiles": 1})
+        if args[:2] == ("pr", "view") and "headRefName" in args:
+            return json.dumps({"headRefName": "feat/x"})
         if args[:2] == ("pr", "view"):
             return json.dumps({"headRefOid": HEAD})
         if args[:1] == ("api",) and "/comments" in args[1]:
@@ -195,6 +201,8 @@ class Repo:
         if args[:1] == ("api",) and "/pulls?state=closed" in args[1]:
             return json.dumps([{"number": n, "merged_at": t, "labels": [{"name": cc.PASS_LABEL}]} for n, t in self.merged])
         n = int(args[2]) if args[:2] in {("pr", "view"), ("pr", "edit"), ("pr", "merge")} else None
+        if args[:2] == ("pr", "view") and "headRefName" in args:
+            return json.dumps({"headRefName": self.prs[n].get("branch", "feat/x")})
         if args[:2] == ("pr", "view") and "files,changedFiles" in args:
             files = self.prs[n].get("files", ["jr/x.py"])
             return json.dumps({"files": [{"path": f} for f in files], "changedFiles": len(files)})
@@ -456,3 +464,52 @@ def test_a_stuck_merge_that_cannot_be_disarmed_keeps_the_cap_and_is_reported(aut
     out = cc.sweep(repo_slug="o/r", now=NOW, env={}, autonomy_path=autonomy(True), gh=failing, pause=lambda s: None)
     assert out[1].startswith("unreadable") and out[2] == "capped"     # still armed: the hour stays used
     assert gh.merges() == [] and gh.prs[1]["armed"] is True
+
+
+# --- quarantine has no machine path (Jr full-autonomy slice 2 PR E, 2026-11-29) ----------------------------------
+# Nothing opens jr/quarantine-* PRs yet. If one existed, the agent reviewer would have reviewed it and this canary
+# merged it on a PASS, outside jr-data-merge's scope checks; jr-data-merge itself merged it under a data switch.
+# jr/kinds.py now marks the kind "no machine path", and every mechanism that merges refuses it.
+
+def test_a_pass_on_a_quarantine_branch_is_never_merged_a_person_merges_it(autonomy):
+    gh = FakeGh(files=("data/quarantine.json",))
+    gh.branch = "jr/quarantine-20261129-0100"
+    assert run(autonomy(), gh, verdict()) == "no_machine_path"
+    assert gh.writes() == [("pr", "edit", "1797", "--repo", "o/r", "--add-label", cc.HUMAN_LABEL)]
+
+
+def test_an_unreadable_branch_merges_nothing_and_labels_nothing(autonomy):
+    gh = FakeGh()
+    gh.branch = None
+    assert run(autonomy(), gh, verdict()) == "unreadable"
+    assert gh.writes() == []
+
+
+def test_no_mechanism_merges_a_quarantine_pr(autonomy):
+    import agent_review
+    import data_merge
+    import kinds
+    branch = "jr/quarantine-20261129-0100"
+    assert kinds.kind_of(branch) == "quarantine" and kinds.KINDS["quarantine"].machine_path is False
+    assert [k for k, v in kinds.KINDS.items() if not v.machine_path] == ["quarantine"]
+    pr = {"number": 7, "headRefName": branch, "headRefOid": "a" * 40, "baseRefName": "main",
+          "author": {"login": "espatlas-jr"}, "isCrossRepository": False, "labels": [{"name": "jr-quarantine"}],
+          "createdAt": "2026-11-29T00:00:00Z"}
+    st = {"checks": {c: "pass" for c in data_merge.REQUIRED_CHECKS}, "behind_by": 0,
+          "files": [{"path": "data/quarantine.json", "status": "modified"}], "bookkeeping_ok": True, "facts_today": 0}
+    on = {"autonomy": {"build_target_automerge": True}, "env": {}}
+    d = data_merge.decide(pr, st, switches=on, now="2026-11-29T01:00:00Z")
+    assert d["action"] == "skip" and "no machine path" in d["why"], d
+    d = data_merge.decide(pr, st, switches=on, now="2026-11-30T01:00:00Z")          # stale: still never closed
+    assert d["action"] == "skip", d
+    assert agent_review.candidates([{**pr, "isDraft": False, "updatedAt": "2026-11-29T00:00:00Z"}], {}) == []
+    gh = FakeGh(files=("data/quarantine.json",))
+    gh.branch = branch
+    assert run(autonomy(), gh, verdict()) == "no_machine_path"
+
+
+def test_a_quarantine_pr_already_labelled_is_not_re_decided_every_sweep(autonomy):
+    gh = Repo({7: {"head": HEAD, "verdict": "PASS", "labels": [cc.HUMAN_LABEL], "branch": "jr/quarantine-20261129-0100",
+                   "files": ["data/quarantine.json"]}})
+    results = sweep(gh, autonomy())
+    assert results == {7: "no_machine_path_known"} and gh.merges() == [] and gh.labelled() == []
