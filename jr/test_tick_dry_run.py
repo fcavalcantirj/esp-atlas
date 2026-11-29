@@ -251,10 +251,10 @@ def test_the_stall_watch_runs_only_once_the_ledger_holds_rows_and_gets_the_ticks
     monkeypatch.setattr(publish.tempfile, "mkdtemp", lambda prefix="": str(wt))
     r = _run(False, git_ok(wt, diff=f"M\0{GROUNDABLE_MD}\0"), tmp_path, stall_watcher=watcher)
     assert not r.aborted and calls == [] and r.stall_watch == {}          # no rows before this tick: nothing to judge
-    # a second checkout whose ledger says every lane was silent for 24 ticks
+    # a second checkout whose ledger says every lane was silent for 48 ticks (topics' own stall window)
     checkout2 = _checkout(tmp_path / "checkout2")
     rows = []
-    for h in range(24, 0, -1):
+    for h in range(48, 0, -1):
         rows += yl.rows_for_tick([{"name": n, "produced": 0, "paths": [], "counts": {}} for n in ("backfill", "admit", "boardmap", "admit_topics")],
                                  {"backfill": 3, "firmware": 3}, NOW - timedelta(hours=h), units_topics=2)
     yl.append_rows(checkout2 / "docs/telemetry/yield.jsonl", rows)
@@ -266,5 +266,6 @@ def test_the_stall_watch_runs_only_once_the_ledger_holds_rows_and_gets_the_ticks
     assert not r.aborted, r.aborted
     assert len(calls) == 1 and set(calls[0]["stall"]["lanes"]) >= {"firmware", "topics"} and calls[0]["dry_run"] is False
     assert calls[0]["yields"]["ticks_in_window"] == 24 and "backfill" in calls[0]["stages"]
+    assert calls[0]["stall"]["stall_ticks"]["topics"] == 48 and calls[0]["stall"]["stall_ticks"]["firmware"] == 24
     assert r.stall_watch["incidents"] == ["deadbeef0000"]
     assert any("stall incident deadbeef0000" in w for w in r.warnings) and any(w.startswith("stall:") for w in r.warnings)
