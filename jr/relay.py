@@ -167,9 +167,15 @@ def _sandboxed_checks(worktree: Path, today: str) -> None:
 
 
 def _link(worktree: Path, key: str, url: str, today: str) -> None:
-    """R7's write: the one write path into the queue/receipts pair (CLAUDE.md)."""
-    p = subprocess.run([sys.executable, "jr/work_record.py", "link", key, url, "--date", today],
-                       cwd=worktree, capture_output=True, text=True)
+    """R7's write: the one write path into the queue/receipts pair (CLAUDE.md). Review BLOCK 3 of #2213: it runs
+    THIS relay's work_record.py (main's code) against the TIP worktree's docs/demand, never the branch's own copy,
+    and with no token in the environment and a throwaway HOME, so nothing the delegate wrote runs with the relay's
+    credentials."""
+    with tempfile.TemporaryDirectory() as home:
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": home}
+        p = subprocess.run([sys.executable, str(REPO / "jr" / "work_record.py"), "--demand-dir",
+                            str(worktree / "docs" / "demand"), "--date", today, "link", key, url],
+                           cwd=worktree, env=env, capture_output=True, text=True)
     if p.returncode != 0:
         raise Defer(f"work_record.py link refused: {(p.stderr or p.stdout).strip()[:200]}")
 

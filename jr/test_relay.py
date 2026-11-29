@@ -204,3 +204,20 @@ def test_a_work_item_with_no_queue_candidate_at_tip_is_never_relayed(repo):
 def test_a_settle_needs_no_validation_and_only_bookkeeping(repo):
     _branch(repo, RKEY, {}, {**_row(RKEY, rw.SOURCE_RESOLVER, **RES), "state": "abandoned"}, _candidate(RKEY, "new"))
     assert _relay(repo, RKEY, dry_run=True)["title"] == f"chore(demand): settle {RKEY} abandoned"
+
+
+def test_the_link_runs_mains_work_record_without_tokens(monkeypatch, tmp_path):
+    """Review BLOCK 3 of #2213: the branch's own work_record.py never runs, and never with credentials."""
+    calls = []
+
+    def fake_run(cmd, **kw):
+        calls.append((cmd, kw))
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+
+    monkeypatch.setenv("GH_TOKEN", "secret-gh"); monkeypatch.setenv("GITHUB_TOKEN", "secret-gha")
+    monkeypatch.setattr(relay.subprocess, "run", fake_run)
+    relay._link(tmp_path, "k", "https://github.com/o/r/pull/1", "2026-11-29")
+    cmd, kw = calls[0]
+    assert cmd[1] == str(relay.REPO / "jr" / "work_record.py")                  # main's copy, not the TIP's
+    assert "--demand-dir" in cmd and cmd[cmd.index("--demand-dir") + 1] == str(tmp_path / "docs" / "demand")
+    assert set(kw["env"]) == {"PATH", "HOME"} and kw["env"]["HOME"] != str(Path.home())
