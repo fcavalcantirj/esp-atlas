@@ -353,3 +353,37 @@ def test_a_switch_off_an_ineligible_a_running_or_a_fresh_pr_is_never_timed_out(p
 
 def test_a_clean_stale_backfill_still_merges():
     assert dm.decide(bf_pr(createdAt=STALE), bf_state(), switches=BF_ON, now=NOW)["action"] == "merge"
+
+
+
+# --- jr-data-merge owns held-back AUTO PRs (Jr full-autonomy slice 2 PR C, 2026-11-29) ----------------------------
+# An AUTO tick or demand PR whose auto-merge publish never armed has no merger. After HELD_HOURS it is closed as a
+# plain timeout (a re-queue: the next tick or demand run proposes again); never merged here, never a veto.
+
+def held(**over):
+    p = {"number": 31, "headRefName": "jr/tick-20261129-0300", "headRefOid": "c" * 40, "baseRefName": "main",
+         "author": {"login": "espatlas-jr"}, "isCrossRepository": False, "isDraft": False, "labels": [],
+         "autoMergeRequest": None, "createdAt": "2026-11-22T10:00:00Z"}                      # 8 h before NOW
+    p.update(over)
+    return p
+
+
+def test_a_held_back_auto_tick_or_demand_pr_times_out_after_six_hours():
+    assert dm.HELD_HOURS == 6
+    for branch in ("jr/tick-20261129-0300", "jr/demand-20261129-1115"):
+        d = dm.decide_held(held(headRefName=branch), now=NOW)
+        assert d["action"] == "close-timeout" and "held back" in d["why"], d
+
+
+@pytest.mark.parametrize("over", [
+    {"createdAt": "2026-11-22T14:00:00Z"},                                   # 4 h: not yet
+    {"autoMergeRequest": {"enabledAt": "x"}},                                # armed: GitHub's merge owns it
+    {"labels": [{"name": "jr-review"}]},                                     # review-routed: the expiry owns it
+    {"labels": [{"name": "jr-data"}]},                                       # decide() owns it
+    {"headRefName": "jr/tick-20261129-0300-bf"},                             # an owned kind
+    {"headRefName": "jr/research-abc"},                                      # the demand canary's
+    {"headRefName": "feat/x"},                                               # a person's
+    {"author": {"login": "someone"}}, {"isCrossRepository": True}, {"baseRefName": "dev"}, {"isDraft": True},
+])
+def test_anything_else_is_never_closed_as_held_back(over):
+    assert dm.decide_held(held(**over), now=NOW)["action"] == "skip"

@@ -1,0 +1,29 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-11-29",
+ "notes": [],
+ "ref": "main",
+ "repo": "Reytian/pocketpedia",
+ "resolved": {
+  "boards": [
+   "m5cardputer-adv"
+  ],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "pocketpedia-cardputer-adv.bin",
+    "release": "v1.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cardputer-adv",
+   "url": "https://github.com/Reytian/pocketpedia/releases/download/v1.0.0/pocketpedia-cardputer-adv.bin"
+  }
+ ]
+}

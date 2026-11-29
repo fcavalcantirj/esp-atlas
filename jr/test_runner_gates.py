@@ -24,6 +24,7 @@ TICK_SCRIPT = REPO / "scripts" / "jr-tick.sh"
 COVERED_GATE_FILES = (
     "scripts/jr-tick.sh",
     "jr/heal_supervisor.py",
+    "jr/review_loop.py",
 )
 
 GATE_LITERAL_RE = re.compile(

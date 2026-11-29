@@ -308,19 +308,28 @@ GAVE_UP = ("Jr's fix agent has tried this PR {n} times and it is still not merge
            "does not try again for {days} days. Nobody is waited on: the author decides what happens next.")
 
 
-def _give_up_on_pr(gh, rec: dict) -> None:
+def _give_up_on_pr(gh, rec: dict) -> bool:
     """The third time the same PR needs the same kind of fix, Jr says so on the PR once and moves on. A PR Jr
-    opened itself (a heal) is closed with that comment; a person's PR stays open for its author."""
+    opened itself (a heal) is closed as a TIMEOUT, never an unmarked close (slice 2 PR D, 2026-11-29): the jr-timeout
+    label, then the coordinator marker with reason=gave-up and that text, then the close, each step checked; a step
+    that fails closes nothing (a failed label still leaves the plain text for a person). A person's PR stays open
+    for its author, with the text. Returns whether a heal PR was closed."""
     ev = rec["context"].get("evidence") or {}
     n, branch = ev.get("pr"), str(ev.get("pr_branch") or "")
     if not n:
-        return
+        return False
     text = GAVE_UP.format(n=ci_watch.MAX_PER_FINGERPRINT, kind=rec["context"].get("kind_detail") or "fix",
                           days=ci_watch.ABANDON_DAYS)
-    if branch.startswith(kinds.HEAL_PREFIX):
-        gh("pr", "close", str(n), "--comment", text)
-    else:
+    if not branch.startswith(kinds.HEAL_PREFIX):
         gh("pr", "comment", str(n), "--body", text)
+        return False
+    if not _ok(gh("pr", "edit", str(n), "--add-label", kinds.TIMEOUT_LABEL)):
+        gh("pr", "comment", str(n), "--body", text)
+        return False
+    if not _ok(gh("pr", "comment", str(n), "--body", f"{kinds.TIMEOUT_MARKER}\n{pending_prs.GAVE_UP_REASON}\n{text}")):
+        return False
+    gh("pr", "close", str(n))
+    return True
 
 
 # --- Jr's own tick PRs never wait for a person ----------------------------------------------------------------

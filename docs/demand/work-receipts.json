@@ -2875,6 +2875,93 @@
     },
     "reserved_by": "jr/demand_run.py"
    }
+  },
+  {
+   "key": "resolver-997b68a379143d15090ef38a",
+   "branch": "jr/research-resolver-997b68a379143d15090ef38a",
+   "term": "resolver adafruit download_mode",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-11-29",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "download_mode",
+    "missing": 20,
+    "records": 26,
+    "boards": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2",
+     "adafruit-feather-esp32-s2-reverse-tft",
+     "adafruit-feather-esp32-s2-tft",
+     "adafruit-feather-esp32-s3",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-feather-esp32-s3-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-matrixportal-s3",
+     "adafruit-metro-esp32-s2",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qt-py-esp32-c3",
+     "adafruit-qt-py-esp32-s2",
+     "adafruit-qt-py-esp32-s3",
+     "adafruit-qt-py-esp32-s3-no-psram",
+     "adafruit-qualia-esp32-s3"
+    ],
+    "report_date": "2026-11-28"
+   },
+   "candidate": {
+    "term": "resolver adafruit download_mode",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-11-28",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "adafruit",
+     "field": "download_mode",
+     "missing": 20,
+     "records": 26,
+     "boards": [
+      "adafruit-feather-esp32-c6",
+      "adafruit-feather-esp32-s2",
+      "adafruit-feather-esp32-s2-reverse-tft",
+      "adafruit-feather-esp32-s2-tft",
+      "adafruit-feather-esp32-s3",
+      "adafruit-feather-esp32-s3-no-psram",
+      "adafruit-feather-esp32-s3-reverse-tft",
+      "adafruit-feather-esp32-s3-tft",
+      "adafruit-funhouse",
+      "adafruit-magtag",
+      "adafruit-matrixportal-s3",
+      "adafruit-metro-esp32-s2",
+      "adafruit-metro-esp32-s3",
+      "adafruit-pycamera-s3",
+      "adafruit-qt-py-esp32",
+      "adafruit-qt-py-esp32-c3",
+      "adafruit-qt-py-esp32-s2",
+      "adafruit-qt-py-esp32-s3",
+      "adafruit-qt-py-esp32-s3-no-psram",
+      "adafruit-qualia-esp32-s3"
+     ],
+     "report_date": "2026-11-28"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-11-28",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
   }
  ]
 }
