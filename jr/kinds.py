@@ -29,6 +29,7 @@ TIMEOUT_MARKER = "<!-- jr-data-merge timeout -->"
 REVIEW_LABEL = "jr-review"
 DATA_LABEL = "jr-data"
 QUARANTINE_LABEL = "jr-quarantine"
+HEAL_LABEL = "jr-heal"
 
 TICK_PREFIX = "jr/tick-"
 RESEARCH_PREFIX = "jr/research-"

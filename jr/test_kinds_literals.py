@@ -9,8 +9,12 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parent.parent
-COVERED = ("scripts/data_merge.py", "jr/chores.py")
-STRAY = re.compile(r"^(jr/(tick|research|demand|heal|quarantine)-|-b[ft]$|jr-(data|quarantine|timeout|review)$)"
+COVERED = (
+    "scripts/data_merge.py",
+    "jr/chores.py",
+    "jr/agent_review.py",
+)
+STRAY = re.compile(r"^(jr/(tick|research|demand|heal|quarantine)-|-b[ft]$|jr-(data|quarantine|timeout|review|heal)$)"
                    r"|<!-- jr-data-merge timeout -->")
 
 
@@ -40,3 +44,8 @@ def test_the_scan_sees_a_literal_and_ignores_a_docstring(tmp_path):
     src = 'def f():\n    """jr/tick- in a docstring"""\n    return "jr/tick-"\nX = "-bf"\nY = "jr/proposed_ledger.json"\n'
     (tmp_path / "m.py").write_text(src)
     assert sorted(s.split(" ", 1)[1] for s in stray_literals("m.py", tmp_path)) == ["'-bf'", "'jr/tick-'"]
+
+
+def test_the_scan_detects_stray_heal_label(tmp_path):
+    (tmp_path / "h.py").write_text('L = "jr-heal"\n', encoding="utf-8")
+    assert [s.split(" ", 1)[1] for s in stray_literals("h.py", tmp_path)] == ["'jr-heal'"]
