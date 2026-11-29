@@ -49,6 +49,7 @@ MAX_FACTS_PER_PR, MAX_FACTS_PER_DAY = 10, 30
 MAX_FIELDS_PER_PR, MAX_FIELDS_PER_DAY = 12, 40
 _BOARD = re.compile(r"^data/boards/[^/]+/[^/]+/board\.md$")
 STALE_HOURS = kinds.KINDS["bf"].timeout_hours
+HELD_HOURS = 6     # a held-back AUTO tick/demand PR (auto-merge never armed) is re-queued after this (slice 2 PR C)
 _RECIPE = re.compile(r"^data/recipes/([^/]+)/recipe\.md$")
 _FIRMWARE = re.compile(r"^data/firmware/([^/]+)/firmware\.md$")
 _SIGNALS = re.compile(r"^data/firmware/([^/]+)/signals\.json$")
@@ -186,6 +187,31 @@ def decide(pr: dict, st: dict, *, switches: dict, now: str) -> dict:
         if rc.get("pass") != rc.get("facts") or rc.get("facts") != facts:
             return gate("main's checker does not pass every fact: " + "; ".join(rc.get("problems") or [])[:240])
     return out("merge")
+
+
+def decide_held(pr: dict, *, now: str) -> dict:
+    """An AUTO tick or demand PR whose auto-merge jr/publish.py never armed (a switch off, trust not earned, no
+    protection, deletions): nothing else merges it, and a stale one used to halt every tick for a person. This
+    coordinator owns it (Jr full-autonomy slice 2 PR C, 2026-11-29): after HELD_HOURS it is closed as a plain timeout
+    (a re-queue, never a veto); it is never merged here. Anything else is `skip`."""
+    n, head = pr.get("number"), pr.get("headRefOid")
+    out = lambda action, why="": {"pr": n, "head": head, "action": action, "why": why}  # noqa: E731
+    branch = str(pr.get("headRefName") or "")
+    kind = kinds.kind_of(branch)
+    labels = {l.get("name") for l in pr.get("labels") or []}
+    if kind not in ("tick", "demand"):
+        return out("skip", f"not an AUTO tick/demand branch: {branch}")
+    if (pr.get("author") or {}).get("login") != JR_LOGIN or pr.get("isCrossRepository") or pr.get("baseRefName") != "main":
+        return out("skip", "not Jr's own PR on main")
+    if pr.get("isDraft"):
+        return out("skip", "a draft")
+    if labels & {kinds.REVIEW_LABEL, DATA_LABEL, QUARANTINE_LABEL}:
+        return out("skip", "routed to another owner")
+    if pr.get("autoMergeRequest"):
+        return out("skip", "auto-merge armed: GitHub merges it when its checks pass")
+    if _hours(pr.get("createdAt") or now, now) <= HELD_HOURS:
+        return out("skip", f"held back, younger than {HELD_HOURS} h")
+    return out("close-timeout", f"held back over {HELD_HOURS} h: its auto-merge was never armed")
 
 
 # --- live state (the workflow) -----------------------------------------------------------------------------
@@ -414,7 +440,8 @@ def main(argv=None) -> int:
     switches = {"autonomy": autonomy, "env": {k.kill_variable: os.environ.get(k.kill_variable, "") for k in kinds.KINDS.values()}}
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     prs = _gh_json(gh, "pr", "list", "--repo", args.repo_slug, "--state", "open", "--limit", "100", "--json",
-                   "number,headRefName,headRefOid,baseRefName,author,isCrossRepository,labels,createdAt") or []
+                   "number,headRefName,headRefOid,baseRefName,author,isCrossRepository,labels,createdAt,isDraft,"
+                   "autoMergeRequest") or []
     mine = [p for p in prs if {l.get("name") for l in p.get("labels") or []} & {DATA_LABEL, QUARANTINE_LABEL}]
     print(f"jr-data-merge {'APPLY' if args.apply else 'dry run'} at {now}: {len(mine)} labelled PR(s)")
     for p in sorted(mine, key=lambda x: x["number"]):
@@ -429,6 +456,13 @@ def main(argv=None) -> int:
             act(gh, args.repo_slug, d)
             if d["action"] == "merge":
                 break                                         # one merge per run: main moved, the rest re-check
+    for p in sorted((p for p in prs if p not in mine), key=lambda x: x["number"]):
+        d = decide_held(p, now=now)
+        if d["action"] == "skip" and kinds.kind_of(str(p.get("headRefName") or "")) not in ("tick", "demand"):
+            continue                                          # not an AUTO kind: not this coordinator's business
+        print(f"  #{d['pr']} held: {d['action']}{': ' + d['why'] if d['why'] else ''}")
+        if args.apply and d["action"] == "close-timeout":
+            act(gh, args.repo_slug, d)
     if args.apply:
         for n, outcome in confirm_deliveries(gh, args.repo_slug, now):
             print(f"  deploy #{n}: {outcome}")
