@@ -1,17 +1,17 @@
 {
-  "catalog_revision": "4216e581d7311536e8a0814b1836894f5a9a69cd",
-  "published_at": "2026-11-29T12:07:17Z",
+  "catalog_revision": "14563b35be0b987187b4494abd84dbb052b5fa8d",
+  "published_at": "2026-11-29T13:07:15Z",
   "records": {
     "acid-drop": {
       "forks": 13,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 802650177,
       "repository_url": "https://github.com/acidvegas/acid-drop",
       "stars": 159
     },
     "advanceos-for-cardputer": {
       "forks": 12,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1099556447,
       "repository_url": "https://github.com/bomberman30/advanceos-for-cardputer",
       "stars": 109
@@ -39,14 +39,14 @@
     },
     "al-anqa-firmware": {
       "forks": 7,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 714360231,
       "repository_url": "https://github.com/abdallahnatsheh/al-anqa-firmware",
       "stars": 37
     },
     "area512": {
       "forks": 8,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1288290564,
       "repository_url": "https://github.com/engneer-hamachan/area512",
       "stars": 125
@@ -60,7 +60,7 @@
     },
     "atom-watch": {
       "forks": 4,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 977168025,
       "repository_url": "https://github.com/fbiego/atom-watch",
       "stars": 27
@@ -81,7 +81,7 @@
     },
     "bbn-m5stack-tough": {
       "forks": 19,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 615000425,
       "repository_url": "https://github.com/bareboat-necessities/bbn-m5stack-tough",
       "stars": 130
@@ -102,14 +102,14 @@
     },
     "bitmap16dx": {
       "forks": 0,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1146877244,
       "repository_url": "https://github.com/bradmcnally/bitmap16dx",
       "stars": 38
     },
     "boot-linux-esp32s3-playground": {
       "forks": 43,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 641708105,
       "repository_url": "https://github.com/esp32de/boot-linux-esp32s3-playground",
       "stars": 467
@@ -123,21 +123,21 @@
     },
     "breezybox-cardputer": {
       "forks": 3,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1240332176,
       "repository_url": "https://github.com/chrisdiana/breezybox-cardputer",
       "stars": 37
     },
     "bruce": {
-      "forks": 2543,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "forks": 2544,
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 795166961,
       "repository_url": "https://github.com/brucedevices/firmware",
       "stars": 7459
     },
     "bytebed": {
       "forks": 0,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1173776053,
       "repository_url": "https://github.com/amiika/bytebed",
       "stars": 3
@@ -193,14 +193,14 @@
     },
     "cardputer-iss-tracker": {
       "forks": 4,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1096825391,
       "repository_url": "https://github.com/adammelancon/cardputer-satellite-tracker",
       "stars": 71
     },
     "cardputer-microhydra": {
       "forks": 41,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 752958524,
       "repository_url": "https://github.com/echo-lalia/microhydra",
       "stars": 331
@@ -235,7 +235,7 @@
     },
     "cardskimmerdetector-m5cardputer": {
       "forks": 1,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 777925318,
       "repository_url": "https://github.com/aat440hz/cardskimmerdetector-m5cardputer",
       "stars": 31
@@ -249,7 +249,7 @@
     },
     "circuitpython": {
       "forks": 1432,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 66166069,
       "repository_url": "https://github.com/adafruit/circuitpython",
       "stars": 4600
@@ -270,7 +270,7 @@
     },
     "clawputer": {
       "forks": 23,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1171006398,
       "repository_url": "https://github.com/bryant24hao/clawputer",
       "stars": 160
@@ -284,7 +284,7 @@
     },
     "codebuddy": {
       "forks": 10,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1216668171,
       "repository_url": "https://github.com/charlexh/codebuddy",
       "stars": 72
@@ -305,21 +305,21 @@
     },
     "cypher-puter-os": {
       "forks": 3,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1239312378,
       "repository_url": "https://github.com/dkyazzentwatwa/cypher-puter-os",
       "stars": 23
     },
     "daoa-mini-cardputeradv": {
       "forks": 1,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1327755395,
       "repository_url": "https://github.com/chatelp/daoa-mini-cardputeradv",
       "stars": 6
     },
     "deskpet-firmware": {
       "forks": 4,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1213831079,
       "repository_url": "https://github.com/bryant24hao/deskpet-firmware",
       "stars": 36
@@ -333,21 +333,21 @@
     },
     "doutor-vpd": {
       "forks": 0,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1427214302,
       "repository_url": "https://github.com/fcavalcantirj/doutor-vpd-firmware",
       "stars": 0
     },
     "draftling": {
       "forks": 17,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1260665366,
       "repository_url": "https://github.com/clackups/draftling",
       "stars": 143
     },
     "droidputter": {
       "forks": 7,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1354773174,
       "repository_url": "https://github.com/fcavalcantirj/droidputer",
       "stars": 67
@@ -361,7 +361,7 @@
     },
     "esp-claw": {
       "forks": 533,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1213212865,
       "repository_url": "https://github.com/espressif/esp-claw",
       "stars": 2427
@@ -375,7 +375,7 @@
     },
     "esp32-bit-pirate": {
       "forks": 552,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1014515436,
       "repository_url": "https://github.com/geo-tp/esp32-bit-pirate",
       "stars": 6450
@@ -389,7 +389,7 @@
     },
     "esp32-r4sgate-for-redmond": {
       "forks": 21,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 278231913,
       "repository_url": "https://github.com/alutov/esp32-r4sgate-for-redmond",
       "stars": 261
@@ -402,18 +402,18 @@
       "stars": 13274
     },
     "esphome": {
-      "forks": 5859,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "forks": 5858,
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 128479644,
       "repository_url": "https://github.com/esphome/esphome",
       "stars": 12203
     },
     "evil-m5project": {
       "forks": 272,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 734739273,
       "repository_url": "https://github.com/7h30th3r0n3/evil-m5project",
-      "stars": 2969
+      "stars": 2970
     },
     "evil-portal-m5stack": {
       "forks": 9,
@@ -424,7 +424,7 @@
     },
     "fennek": {
       "forks": 1,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1266907380,
       "repository_url": "https://github.com/danst0/fennek",
       "stars": 13
@@ -438,28 +438,28 @@
     },
     "flipper-zero-meets-m5stack-cardputer": {
       "forks": 15,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1288804579,
       "repository_url": "https://github.com/elicoftz/flipper-zero-meets-m5stack-cardputer",
       "stars": 81
     },
     "flock-you": {
       "forks": 218,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1041765798,
       "repository_url": "https://github.com/colonelpanichacks/flock-you",
       "stars": 1522
     },
     "fraudtagger-cardputer": {
       "forks": 0,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1032109319,
       "repository_url": "https://github.com/forshaws/fraudtagger-cardputer",
       "stars": 9
     },
     "furble": {
       "forks": 41,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 295602252,
       "repository_url": "https://github.com/gkoh/furble",
       "stars": 260
@@ -480,14 +480,14 @@
     },
     "ghostesp": {
       "forks": 212,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 891566125,
       "repository_url": "https://github.com/ghostesp-revival/ghostesp",
       "stars": 1198
     },
     "glide-synth-cardputer-adv": {
       "forks": 7,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1273961631,
       "repository_url": "https://github.com/charl3x/glide-synth-cardputer-adv",
       "stars": 136
@@ -501,21 +501,21 @@
     },
     "infiltra": {
       "forks": 14,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 917929512,
       "repository_url": "https://github.com/d3crypt-1/infiltra-firmware",
       "stars": 213
     },
     "interactivesetup-m5cardputer-sshclient": {
       "forks": 13,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 734161317,
       "repository_url": "https://github.com/fernandofatech/tool-m5cardputer-sshclient",
       "stars": 70
     },
     "inw-mesh": {
       "forks": 5,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1365718458,
       "repository_url": "https://github.com/bambam1121/inw-mesh",
       "stars": 19
@@ -528,8 +528,8 @@
       "stars": 181
     },
     "launcher": {
-      "forks": 293,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "forks": 294,
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 755727720,
       "repository_url": "https://github.com/bmorcelli/launcher",
       "stars": 2436
@@ -543,7 +543,7 @@
     },
     "little-devhelper": {
       "forks": 1,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1109157152,
       "repository_url": "https://github.com/chrisdacrunk/little-devhelper",
       "stars": 9
@@ -571,7 +571,7 @@
     },
     "m5-crystal": {
       "forks": 6,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 831710789,
       "repository_url": "https://github.com/dlazder/m5_crystal_firmware",
       "stars": 119
@@ -585,7 +585,7 @@
     },
     "m5apps": {
       "forks": 4,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1103740185,
       "repository_url": "https://github.com/d4rkmen/m5apps",
       "stars": 102
@@ -627,7 +627,7 @@
     },
     "m5cardputer-webradio": {
       "forks": 30,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 731736959,
       "repository_url": "https://github.com/cyberwisk/m5cardputer_webradio",
       "stars": 137
@@ -641,21 +641,21 @@
     },
     "m5claw": {
       "forks": 11,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1180676135,
       "repository_url": "https://github.com/fwz233-re/m5claw",
       "stars": 54
     },
     "m5gotchi": {
       "forks": 14,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 837642781,
       "repository_url": "https://github.com/devsur11/m5gotchi",
       "stars": 187
     },
     "m5hamradio": {
       "forks": 17,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 545245958,
       "repository_url": "https://github.com/armel/m5hamradio",
       "stars": 169
@@ -669,7 +669,7 @@
     },
     "m5monsterc5-cardputeradv": {
       "forks": 17,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1121236821,
       "repository_url": "https://github.com/c5lab/m5monsterc5-cardputeradv",
       "stars": 257
@@ -683,7 +683,7 @@
     },
     "m5porkchop": {
       "forks": 67,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1110910539,
       "repository_url": "https://github.com/0ct0sec/m5porkchop",
       "stars": 985
@@ -718,7 +718,7 @@
     },
     "m5stamp-c3dev": {
       "forks": 6,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 443270774,
       "repository_url": "https://github.com/h1romas4/m5stamp-c3dev",
       "stars": 25
@@ -746,7 +746,7 @@
     },
     "meshcore-cardputer": {
       "forks": 0,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1444906952,
       "repository_url": "https://github.com/arthubhub/meshcore-cardputer",
       "stars": 7
@@ -760,7 +760,7 @@
     },
     "meshcoreterm": {
       "forks": 10,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1135169816,
       "repository_url": "https://github.com/dabeani/meshcoreterm",
       "stars": 148
@@ -774,7 +774,7 @@
     },
     "meshtastic-adv": {
       "forks": 3,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1288636423,
       "repository_url": "https://github.com/anton-vinogradov/meshtastic-adv",
       "stars": 46
@@ -788,7 +788,7 @@
     },
     "microcast": {
       "forks": 2,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1083391033,
       "repository_url": "https://github.com/digital-farms/microcast",
       "stars": 46
@@ -809,7 +809,7 @@
     },
     "minigotchi-esp32": {
       "forks": 26,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 783438652,
       "repository_url": "https://github.com/dj1ch/minigotchi-esp32",
       "stars": 313
@@ -823,7 +823,7 @@
     },
     "nerdminer-v2": {
       "forks": 661,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 616222670,
       "repository_url": "https://github.com/bitmaker-hub/nerdminer_v2",
       "stars": 2843
@@ -844,7 +844,7 @@
     },
     "oddlings": {
       "forks": 0,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1435850713,
       "repository_url": "https://github.com/ericliberda7/oddlings",
       "stars": 0
@@ -858,14 +858,14 @@
     },
     "openmqttgateway": {
       "forks": 913,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 68460326,
       "repository_url": "https://github.com/1technophile/openmqttgateway",
       "stars": 4131
     },
     "opensailingrc-display": {
       "forks": 0,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 990062494,
       "repository_url": "https://github.com/fra-222/opensailingrc-display",
       "stars": 1
@@ -879,14 +879,14 @@
     },
     "orcdial": {
       "forks": 0,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1404717120,
       "repository_url": "https://github.com/hardcoreerik/orcdial",
       "stars": 14
     },
     "paperweb": {
       "forks": 2,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1189881877,
       "repository_url": "https://github.com/artem76228/paperweb",
       "stars": 34
@@ -900,7 +900,7 @@
     },
     "pd-camera-m5": {
       "forks": 3,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 685390587,
       "repository_url": "https://github.com/abenokobo/pd-camera-m5",
       "stars": 31
@@ -914,7 +914,7 @@
     },
     "pigtail": {
       "forks": 3,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1125984917,
       "repository_url": "https://github.com/benbaker76/pigtail",
       "stars": 62
@@ -928,7 +928,7 @@
     },
     "plai": {
       "forks": 15,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1169090650,
       "repository_url": "https://github.com/d4rkmen/plai",
       "stars": 203
@@ -956,7 +956,7 @@
     },
     "raising-hell-cardputer": {
       "forks": 1,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1150124550,
       "repository_url": "https://github.com/acpayers-alt/raising-hell-cardputer",
       "stars": 108
@@ -984,7 +984,7 @@
     },
     "rill-world": {
       "forks": 1,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1377797332,
       "repository_url": "https://github.com/bruceblay/rill-world",
       "stars": 4
@@ -1012,7 +1012,7 @@
     },
     "semi-evil-m5dial": {
       "forks": 4,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 904506947,
       "repository_url": "https://github.com/dagnazty/semi-evil-m5dial",
       "stars": 32
@@ -1033,21 +1033,21 @@
     },
     "smart-rattle": {
       "forks": 0,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1414617935,
       "repository_url": "https://github.com/abdrakhmanov/smart-rattle",
       "stars": 0
     },
     "solotputer": {
       "forks": 0,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 907510425,
       "repository_url": "https://github.com/aspikray/solotputer",
       "stars": 3
     },
     "sondedeck": {
       "forks": 0,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1318654722,
       "repository_url": "https://github.com/aarondrew313/sondedeck",
       "stars": 1
@@ -1117,7 +1117,7 @@
     },
     "tasmota": {
       "forks": 5223,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 80286288,
       "repository_url": "https://github.com/arendst/tasmota",
       "stars": 25045
@@ -1166,14 +1166,14 @@
     },
     "vibestick-for-mac": {
       "forks": 3,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1330523734,
       "repository_url": "https://github.com/hanminyin/vibestick-for-mac",
       "stars": 102
     },
     "wadamesh": {
       "forks": 82,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1267772932,
       "repository_url": "https://github.com/allfather-bv/wadamesh",
       "stars": 216
@@ -1208,26 +1208,26 @@
     },
     "xadas-hud-link": {
       "forks": 2,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1446024556,
       "repository_url": "https://github.com/drivedeck/xadas-hud-link",
       "stars": 6
     },
     "xiaozhi-esp32": {
-      "forks": 8191,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "forks": 8192,
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 850267588,
       "repository_url": "https://github.com/78/xiaozhi-esp32",
-      "stars": 33974
+      "stars": 33978
     },
     "zx-spectrum-cardputer-internal": {
       "forks": 11,
-      "github_as_of": "2026-11-29T12:07:17Z",
+      "github_as_of": "2026-11-29T13:07:15Z",
       "github_repo_id": 1097136443,
       "repository_url": "https://github.com/andyaicardputer/zx-spectrum-cardputer-external",
       "stars": 54
     }
   },
   "schema_version": 1,
-  "version": "sha256:22ad6fed12c69cf2b36ee5500a1db2f9bfe8c6e4fef6aa118eb29cb5208a8738"
+  "version": "sha256:d4c0de818f965e16b11dff21f25c2cd4f8762531fb3ea02a28c95ce2ae52c7b4"
 }
