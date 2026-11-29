@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """The one serialized merger of Jr's data PRs (scripts/data_merge.py; Jr redesign plan, step 6).
 
-Jr's tick publishes build-target facts in PRs labelled `jr-data`; a failing fact is hidden through PRs labelled
-`jr-quarantine`. This coordinator is the ONLY thing that merges them, and it is LEVEL-TRIGGERED: every run reads
+Jr's tick publishes build-target facts in PRs labelled `jr-data`. This coordinator is the ONLY thing that merges
+them. A `jr-quarantine` PR (a failing fact hidden) has NO machine path (jr/kinds.py, slice 2, 2026-11-29): this
+coordinator, the agent reviewer and the code canary all leave it to a person. The coordinator is LEVEL-TRIGGERED: every run reads
 the open PRs and main as they are now and decides each PR afresh, so a run that GitHub replaced or cancelled
 loses nothing. It runs in the `jr-data-merge` workflow (one concurrency group) from main's own code.
 
@@ -121,6 +122,9 @@ def decide(pr: dict, st: dict, *, switches: dict, now: str) -> dict:
     prefix = kinds.TICK_PREFIX if kind == DATA_LABEL else kinds.QUARANTINE_PREFIX
     if not branch.startswith(prefix):
         return out("skip", f"branch {branch} does not match the {kind} label")
+    branch_kind = kinds.kind_of(branch)
+    if branch_kind and not kinds.KINDS[branch_kind].machine_path:
+        return out("skip", f"no machine path: a person merges {branch_kind} PRs (jr/kinds.py)")
     backfill = kind == DATA_LABEL and kinds.kind_of(branch) == "bf"
     # Slice 1 keeps today's rule: every other jr-data PR is judged as a build-target (bt) PR.
     switch_kind = "bf" if backfill else "bt" if kind == DATA_LABEL else "quarantine"
