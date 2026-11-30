@@ -467,3 +467,30 @@ def test_isolated_mode_cli_help_and_json_flag():
                             capture_output=True, text=True)
     assert p_once.returncode == 0
     assert "--json" in p_once.stdout
+
+
+def test_a_fallback_label_the_runner_never_set_for_this_head_does_not_hide_the_pr():
+    """2026-11-30, #2219: a builder created the PR with `review-fallback` already on it. GitHub started no
+    `labeled` run, so no API review ever came, and the runner skipped the PR because of the label: 36 h with
+    no reviewer. The label hands a PR to the API lane only when the runner itself asked for THIS head."""
+    hand_labelled = pr(9, labels=("review-fallback",))
+    assert [p["number"] for p in ar.candidates([hand_labelled], {}, state={})] == [9]
+    old_head = {"fallback_prs": [{"day": "2026-11-29", "pr": 9, "head": HEAD2}]}
+    assert [p["number"] for p in ar.candidates([hand_labelled], {}, state=old_head)] == [9]
+    asked = {"fallback_prs": [{"day": "2026-11-30", "pr": 9, "head": HEAD}]}
+    assert ar.candidates([hand_labelled], {}, state=asked) == []
+
+
+def test_run_once_reviews_a_pr_whose_fallback_label_is_stale():
+    gh = FakeGh([pr(9, labels=("review-fallback",))])
+    rep = run(gh, delegate_answering({"verdict": "PASS"}, review="PASS"))
+    assert rep["outcome"] != "noop"
+
+
+def test_labelling_over_a_stale_fallback_label_removes_it_first_so_github_fires_a_new_labeled_event():
+    gh = SnapGh([pr(9, labels=("review-fallback",))], snapshot_blob="same", main_blob="same")
+    rep = run(gh, delegate_answering(DOWN))
+    assert rep["outcome"] == "fallback_requested"
+    edits = gh.labelled()
+    assert edits == [("pr", "edit", "9", "--repo", "o/r", "--remove-label", ar.FALLBACK_LABEL),
+                     ("pr", "edit", "9", "--repo", "o/r", "--add-label", ar.FALLBACK_LABEL)]
