@@ -6,7 +6,7 @@ import FirmwareDetailView from "@/components/firmware/FirmwareDetailView";
 import type { Firmware } from "@/lib/api";
 import { dataOrThrow, fetchAllPartsResult, fetchFirmware, fetchRecipesForFirmware } from "@/lib/api-server";
 import { detailRobots } from "@/lib/detail-robots";
-import { firmwareMetaDescription, firmwareMetaTitle } from "@/lib/format";
+import { firmwareMetaDescription, firmwareMetaTitle, firmwareTitleMetadata } from "@/lib/format";
 import { fetchReadme, type RepoReadme } from "@/lib/readme";
 import { SITE_NAME } from "@/lib/site";
 
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: PageProps<"/firmware/[id]">):
   // url must be restated here. The preview image is the segment's own
   // opengraph-image.tsx (per-firmware card), which Next adds to both og and twitter.
   return {
-    title,
+    title: firmwareTitleMetadata(firmware),     // a record's own seo_title is the whole <title> (no suffix)
     description,
     alternates: { canonical: path },
     openGraph: { type: "article", siteName: SITE_NAME, title, description, url: path },

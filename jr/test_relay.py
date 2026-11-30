@@ -1,0 +1,223 @@
+"""jr/relay.py — the deterministic demand-work relay (replaces the runner's agent-prompt RELAY v5). Real git: a
+bare origin and a clone in tmp; gh, the sandboxed checks and the link write are fakes."""
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+import relay
+import research_work as rw
+
+RPROV = {"vendor": "adafruit", "field": "dimensions_mm", "missing": 1, "records": 1, "boards": ["feather"],
+         "report_date": "2026-11-27"}
+QPROV = {"record": "data/boards/adafruit/feather/board.md", "id": "feather", "report_date": "2026-11-27",
+         "quotes": ["q"], "urls": []}
+RKEY, QKEY, SKEY = rw.resolver_key(RPROV), rw.quote_key(QPROV), rw.work_key("esp32 c6 devkit", "2026-11-27")
+# The queue candidate of each key as work_record.py adopt/validate leave it on the work branch.
+CANDIDATES = {RKEY: {"source": rw.SOURCE_RESOLVER, "term": rw.resolver_term(RPROV), "resolver": RPROV},
+              QKEY: {"source": rw.SOURCE_QUOTE, "term": rw.quote_term(QPROV), "quote": QPROV},
+              SKEY: {"source": "gsc_query", "term": "esp32 c6 devkit", "first_seen": "2026-11-27"}}
+SLUG = "o/r"
+
+
+def _g(cwd, *a):
+    return subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def _write(root: Path, rel: str, text: str):
+    (root / rel).parent.mkdir(parents=True, exist_ok=True)
+    (root / rel).write_text(text)
+
+
+def _receipts(rows):
+    return json.dumps({"version": 1, "receipts": rows}, indent=1)
+
+
+def _row(key, source, **extra):
+    """A receipt as demand_broker reserves it: phase 'research' until work_record.py link (R7) writes 'author'."""
+    return {"key": key, "branch": rw.branch_for(key), "state": "reserved", "source": source, "phase": "research", **extra}
+
+
+def _candidate(key, status="validated"):
+    c = CANDIDATES[key]
+    v = {"identity_verified": True, "term_key": rw.term_key(c["term"]), "validated_by": "t", "verified_on": "2026-11-28",
+         "primary_sources": ["https://example.com/doc"], "expected_ids": ["feather"], "forbidden_ids": []}
+    return {**c, "status": status, **({"validation": v} if status != "new" else {})}
+
+
+@pytest.fixture
+def repo(tmp_path):
+    origin = tmp_path / "origin.git"
+    _g(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
+    clone = tmp_path / "clone"
+    _g(tmp_path, "clone", "-q", str(origin), str(clone))
+    _g(clone, "config", "user.email", "t@t"); _g(clone, "config", "user.name", "t")
+    _write(clone, relay.RECEIPTS, _receipts([]))
+    _write(clone, "data/boards/adafruit/feather/board.md", "---\nid: feather\nname: Feather\n---\n")
+    _g(clone, "add", "-A"); _g(clone, "commit", "-qm", "base"); _g(clone, "push", "-q", "origin", "HEAD:main")
+    _g(clone, "fetch", "-q", "origin")
+    return clone
+
+
+def _branch(clone, key, files: dict, receipt: dict, candidate: dict | None = None):
+    _g(clone, "checkout", "-q", "-b", rw.branch_for(key), "origin/main")
+    for rel, text in files.items():
+        _write(clone, rel, text)
+    _write(clone, relay.RECEIPTS, _receipts([receipt]))
+    _write(clone, relay.QUEUE, json.dumps({"version": 1, "candidates": {key: candidate or _candidate(key)}}, indent=1))
+    _g(clone, "add", "-A"); _g(clone, "commit", "-qm", f"work {key}")
+    _g(clone, "checkout", "-q", "--detach", "origin/main")
+
+
+class FakeGh:
+    def __init__(self, existing=()):
+        self.calls, self.existing = [], list(existing)
+
+    def __call__(self, *a):
+        self.calls.append(a)
+        if a[:2] == ("pr", "list"):
+            return json.dumps(self.existing)
+        if a[:2] == ("pr", "create"):
+            return "https://github.com/o/r/pull/77"
+        return ""
+
+
+def _relay(clone, key, gh=None, **kw):
+    return relay.relay_branch(clone, key, repo_slug=SLUG, today="2026-11-29", gh=gh or FakeGh(),
+                              checks=lambda wt, today: None, **kw)
+
+
+RES = {"resolver": {"vendor": "adafruit", "field": "dimensions_mm"}}
+
+
+def test_a_resolver_branch_of_the_right_shape_is_relayed_with_its_title(repo):
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "x = 1\n", "jr/test_vendor_adafruit_dimensions_mm.py": "\n"},
+            _row(RKEY, rw.SOURCE_RESOLVER, **RES))
+    r = _relay(repo, RKEY, dry_run=True)
+    assert r["action"] == "would relay" and r["kind"] == "resolver"
+    assert r["title"] == f"feat(jr): adafruit dimensions_mm extractor (demand work {RKEY})"
+
+
+@pytest.mark.parametrize("path", ["scripts/code_canary.py", ".github/workflows/x.yml", "jr/autonomy.json",
+                                  "jr/gated_fields.json", "apps/web/app/page.tsx", "data/boards/adafruit/feather/board.md"])
+def test_a_resolver_branch_outside_its_shape_or_on_a_human_only_path_is_deferred(repo, path):
+    _branch(repo, RKEY, {path: "changed\n", "jr/test_vendor_adafruit_dimensions_mm.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
+    with pytest.raises(relay.Defer, match="human-only|outside the resolver"):
+        _relay(repo, RKEY, dry_run=True)
+
+
+def test_a_board_branch_takes_the_added_boards_name_and_nothing_else(repo):
+    _branch(repo, SKEY, {"data/boards/espressif/esp32-c6-devkitc-1/board.md": "---\nid: esp32-c6-devkitc-1\nname: ESP32-C6-DevKitC-1\n---\n"},
+            _row(SKEY, "gsc_query"))
+    r = _relay(repo, SKEY, dry_run=True)
+    assert r["title"] == f"feat(catalog): ESP32-C6-DevKitC-1 (demand work {SKEY})"
+
+
+def test_a_board_branch_that_edits_an_existing_record_is_deferred(repo):
+    _branch(repo, SKEY, {"data/boards/adafruit/feather/board.md": "---\nid: feather\nname: Feather 2\n---\n"}, _row(SKEY, "gsc_query"))
+    with pytest.raises(relay.Defer, match="outside the board"):
+        _relay(repo, SKEY, dry_run=True)
+
+
+def test_a_hygiene_branch_may_modify_only_its_quoted_record(repo):
+    q = {"quote": {"id": "feather", "record": "data/boards/adafruit/feather/board.md"}}
+    _branch(repo, QKEY, {"data/boards/adafruit/feather/board.md": "---\nid: feather\nname: Feather\nnotes: x\n---\n"},
+            _row(QKEY, rw.SOURCE_QUOTE, **q))
+    assert _relay(repo, QKEY, dry_run=True)["title"] == f"fix(catalog): feather quotes (demand work {QKEY})"
+
+
+def test_an_existing_pr_or_a_rewritten_remote_defers(repo):
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
+    with pytest.raises(relay.Defer, match="already exists"):
+        _relay(repo, RKEY, gh=FakeGh(existing=[{"number": 1}]), dry_run=True)
+    _g(repo, "push", "-q", "origin", f"origin/main:refs/heads/{rw.branch_for(RKEY)}")   # remote = main: an ancestor, fine
+    assert _relay(repo, RKEY, dry_run=True)["action"] == "would relay"
+    _write(repo, "other.txt", "x"); _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "elsewhere")
+    _g(repo, "push", "-q", "-f", "origin", f"HEAD:refs/heads/{rw.branch_for(RKEY)}")        # remote not an ancestor
+    with pytest.raises(relay.Defer, match="rewrite"):
+        _relay(repo, RKEY, dry_run=True)
+
+
+def test_a_full_relay_pushes_tip_opens_one_draft_pr_and_links_it(repo):
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
+    tip = _g(repo, "rev-parse", f"refs/heads/{rw.branch_for(RKEY)}")
+    gh = FakeGh()
+
+    def link(wt, key, url, today):
+        _write(wt, relay.RECEIPTS, _receipts([_row(key, rw.SOURCE_RESOLVER, pr_url=url, **RES)]))
+
+    r = _relay(repo, RKEY, gh=gh, link=link)
+    create = [c for c in gh.calls if c[:2] == ("pr", "create")]
+    assert len(create) == 1 and "--draft" in create[0] and "jr-review" in create[0] and tip in create[0][create[0].index("--body") + 1]
+    remote = _g(repo, "ls-remote", "origin", f"refs/heads/{rw.branch_for(RKEY)}").split()[0]
+    assert r["tip2"] == remote == _g(repo, "rev-parse", f"refs/heads/{rw.branch_for(RKEY)}") != tip
+    assert _g(repo, "worktree", "list").count("\n") == 0                                    # throwaway worktree removed
+
+
+def test_a_failing_check_at_tip_pushes_nothing(repo):
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
+
+    def bad(wt, today):
+        raise relay.Defer("scripts/validate.py failed at TIP: 1 error")
+
+    with pytest.raises(relay.Defer, match="validate"):
+        relay.relay_branch(repo, RKEY, repo_slug=SLUG, today="2026-11-29", gh=FakeGh(), checks=bad)
+    assert _g(repo, "ls-remote", "origin", f"refs/heads/{rw.branch_for(RKEY)}") == ""
+
+
+def test_candidates_are_local_research_branches_ahead_of_main(repo):
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
+    _g(repo, "branch", "jr/research-0000000000000000", "origin/main")                       # no commits ahead
+    assert relay.candidates(repo) == [RKEY]
+
+
+def test_a_branch_with_only_the_attempt_bookkeeping_is_never_relayed(repo):
+    """Review BLOCK of #2213: the step-1 `attempt` commit alone is work never done."""
+    _branch(repo, RKEY, {}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
+    with pytest.raises(relay.Defer, match="only docs/demand/ changed"):
+        _relay(repo, RKEY, dry_run=True)
+
+
+def test_a_validated_item_is_relayed_although_its_receipt_is_still_in_research(repo):
+    """Review BLOCK 2 of #2213: `validate` changes only the queue candidate; the receipt's phase becomes 'author'
+    only through `link`, which the relay itself runs at R7. Gating on the receipt deferred every item forever."""
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
+    assert _relay(repo, RKEY, dry_run=True)["action"] == "would relay"
+
+
+@pytest.mark.parametrize("candidate", [_candidate(RKEY, "new"), {**_candidate(RKEY), "validation": {"identity_verified": True}}])
+def test_an_unvalidated_work_item_is_never_relayed(repo, candidate):
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES), candidate)
+    with pytest.raises(relay.Defer, match="not validated at TIP"):
+        _relay(repo, RKEY, dry_run=True)
+
+
+def test_a_work_item_with_no_queue_candidate_at_tip_is_never_relayed(repo):
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES), _candidate(SKEY))
+    with pytest.raises(relay.Defer, match="0 queue candidates"):
+        _relay(repo, RKEY, dry_run=True)
+
+
+def test_a_settle_needs_no_validation_and_only_bookkeeping(repo):
+    _branch(repo, RKEY, {}, {**_row(RKEY, rw.SOURCE_RESOLVER, **RES), "state": "abandoned"}, _candidate(RKEY, "new"))
+    assert _relay(repo, RKEY, dry_run=True)["title"] == f"chore(demand): settle {RKEY} abandoned"
+
+
+def test_the_link_runs_mains_work_record_without_tokens(monkeypatch, tmp_path):
+    """Review BLOCK 3 of #2213: the branch's own work_record.py never runs, and never with credentials."""
+    calls = []
+
+    def fake_run(cmd, **kw):
+        calls.append((cmd, kw))
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+
+    monkeypatch.setenv("GH_TOKEN", "secret-gh"); monkeypatch.setenv("GITHUB_TOKEN", "secret-gha")
+    monkeypatch.setattr(relay.subprocess, "run", fake_run)
+    relay._link(tmp_path, "k", "https://github.com/o/r/pull/1", "2026-11-29")
+    cmd, kw = calls[0]
+    assert cmd[1] == str(relay.REPO / "jr" / "work_record.py")                  # main's copy, not the TIP's
+    assert "--demand-dir" in cmd and cmd[cmd.index("--demand-dir") + 1] == str(tmp_path / "docs" / "demand")
+    assert set(kw["env"]) == {"PATH", "HOME"} and kw["env"]["HOME"] != str(Path.home())

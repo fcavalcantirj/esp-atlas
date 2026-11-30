@@ -15,6 +15,8 @@ COVERED = (
     "jr/build_targets.py",
     "jr/build_targets_runner.py",
     "jr/agent_review.py",
+    "jr/ci_watch.py",
+    "jr/heal_supervisor.py",
     "jr/review_loop.py",
 )
 STRAY = re.compile(r"^(jr/(tick|research|demand|heal|quarantine)-|-b[ft]$|jr-(data|quarantine|timeout|review|heal)$)"

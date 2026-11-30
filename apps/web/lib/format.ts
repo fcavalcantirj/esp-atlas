@@ -160,6 +160,16 @@ function buildMetaTitle(name: string, benefit: string): string {
  * whole override string instead. Absent/empty seo_title falls straight
  * through to the formula below, byte-identical to before it existed.
  */
+/** The firmware page's `title` metadata. A record's own `seo_title` is the whole <title> (`absolute`: the layout's
+ * " · esp-atlas" suffix would push the searched phrase's title past what Google shows; site-360 leftovers S1,
+ * 2026-11-29); every formula title keeps the template. */
+export function firmwareTitleMetadata(
+  firmware: Pick<Firmware, "name" | "socs" | "boards" | "seo_title">,
+): string | { absolute: string } {
+  const title = firmwareMetaTitle(firmware);
+  return firmware.seo_title ? { absolute: title } : title;
+}
+
 export function firmwareMetaTitle(firmware: Pick<Firmware, "name" | "socs" | "boards" | "seo_title">): string {
   if (firmware.seo_title) {
     return truncateAtWord(firmware.seo_title, TITLE_MAX);
