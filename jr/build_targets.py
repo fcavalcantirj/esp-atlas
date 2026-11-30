@@ -33,9 +33,15 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
+if str(REPO / "jr") not in sys.path:
+    sys.path.insert(0, str(REPO / "jr"))
+
+import kinds  # noqa: E402
+
 FLAG, VARIABLE = "build_target_shadow", "JR_BUILD_TARGETS"
 MAX_FACTS = 10
 REPOS_PER_RUN = 5
+LABEL = kinds.DATA_LABEL
 _GITHUB = re.compile(r"^https?://github\.com/([^/\s]+)/([^/\s#?]+)")
 
 
@@ -110,6 +116,23 @@ def render(board: str, firmware: str, chip_family: str, claim: dict, today: str)
     return rid, "---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True) + "---\n\n" + body
 
 
+def add_label(pr_url: str, gh, label: str = LABEL) -> tuple[bool, str]:
+    """Put `label` on the PR; (labelled, why-not). `gh pr edit --add-label` (GraphQL) first, then the REST issues
+    endpoint, the same fallback jr/publish.apply_review_label uses. Measured 2026-11-24/25: pr edit failed
+    silently on the runner for #2053 and #2074, so the coordinator never saw either PR."""
+    e = gh("pr", "edit", pr_url, "--add-label", label)
+    if getattr(e, "returncode", 1) == 0:
+        return True, ""
+    why = [f"pr edit: {(getattr(e, 'stderr', '') or '').strip()[:160]}"]
+    m = re.search(r"github\.com/([^/]+/[^/]+)/pull/(\d+)", pr_url)
+    if m:
+        a = gh("api", "--method", "POST", f"repos/{m.group(1)}/issues/{m.group(2)}/labels", "-f", f"labels[]={label}")
+        if getattr(a, "returncode", 1) == 0:
+            return True, ""
+        why.append(f"REST issues labels: {(getattr(a, 'stderr', '') or '').strip()[:160]}")
+    return False, "; ".join(why)
+
+
 def publish_facts(wt, paths: list, stamp: str, publish) -> tuple:
     """Open the build-target PR, owned by jr-data-merge alone (Jr full-autonomy slice 1, 2026-11-29): publish()'s
     `owner_label` puts the kind's one owner label on it (with publish's REST fallback) and never routes it to
@@ -120,7 +143,7 @@ def publish_facts(wt, paths: list, stamp: str, publish) -> tuple:
     res = publish.publish(wt, paths, f"feat(jr): build-target facts {stamp} ({len(paths)})",
                           "Build-target facts (configuration only), re-proved by the claims job. jr-data-merge, "
                           "their one owner, decides the merge.\n",
-                          branch=f"{kind.prefix}{stamp}-bt", auto_merge=False, owner_label=kind.owner_label)
+                          branch=f"{kind.prefix}{stamp}-{kind.name}", auto_merge=False, owner_label=kind.owner_label)
     failed = bool(getattr(res, "pr_url", None)) and not getattr(res, "labelled", False)
     return res, failed
 
@@ -189,18 +212,41 @@ def facts_for(slug: str, http, index, workdir: Path) -> list[dict]:
 
 
 def main(argv=None) -> int:
-    sys.path[:0] = [str(REPO / "jr")]
-    import claims_pio_sources as src
-    import tools
+    for p in (str(REPO / "jr"), str(REPO / "apps" / "core" / "src")):
+        if p not in sys.path:
+            sys.path.insert(0, p)
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--publish", action="store_true", help="write the recipes and open the jr-data PR")
     ap.add_argument("--repos", type=int, default=REPOS_PER_RUN)
+    ap.add_argument("--json", action="store_true", help="emit one structured JSON object to stdout and logs to stderr")
     args = ap.parse_args(argv)
+    import claims_pio_sources as src
+    import tools
+    log_out = sys.stderr if args.json else sys.stdout
+    say = lambda s: print(s, file=log_out)  # noqa: E731
+    mode = "publish" if args.publish else "dry-run"
+
+    def finish(rc: int, *, status: str, reason: str, repos_checked: int, recipes_written: list[str],
+               pr_url: str | None = None, label_added: bool | None = None) -> int:
+        if args.json:
+            print(json.dumps({
+                "mode": mode,
+                "status": status,
+                "reason": reason,
+                "repos_checked": repos_checked,
+                "facts_count": len(recipes_written),
+                "recipes": recipes_written,
+                "pr_url": pr_url,
+                "label": LABEL,
+                "label_added": label_added,
+            }))
+        return rc
+
     autonomy = json.loads((REPO / "jr" / "autonomy.json").read_text(encoding="utf-8"))
     on, why = enabled(autonomy, dict(os.environ))
     if args.publish and not on:
-        print(f"build-targets: {why}; nothing published")
-        return 0
+        say(f"build-targets: {why}; nothing published")
+        return finish(0, status="switch_off", reason=why, repos_checked=0, recipes_written=[])
     state_dir = Path(os.environ.get("JR_STATE_DIR", Path.home() / ".local" / "state" / "esp-atlas-jr"))
     cursor_file = state_dir / "build_targets_cursor"
     firmware, boards, recipes = _catalog(REPO)
@@ -214,25 +260,30 @@ def main(argv=None) -> int:
         fid, slug = item.split("\t")
         removed = blocked_ids(fid, REPO)
         if removed is None:
-            print(f"  {slug}: skipped (its jr/overrides file cannot be read)")
+            say(f"  {slug}: skipped (its jr/overrides file cannot be read)")
             continue
         recipes |= removed
         try:
             with tempfile.TemporaryDirectory(prefix="bt-") as tmp:
                 claims = facts_for(slug, http, index, Path(tmp) / "tree")
         except (src.Unreadable, RuntimeError) as e:
-            print(f"  {slug}: skipped ({str(e)[:120]})")
+            say(f"  {slug}: skipped ({str(e)[:120]})")
             continue
-        print(f"  {slug}: {len(claims)} fact(s)")
+        say(f"  {slug}: {len(claims)} fact(s)")
         per_repo.append((fid, slug, claims))
     names = src.product_names(REPO / "data")
     picked = plan(per_repo, lambda bid, dig: src.board_for(bid, dig, boards), recipes,
                   conflict=lambda env, board: src.product_conflict(env, board, names))
     today = dt.date.today().isoformat()
-    print(f"build-targets {'publish' if args.publish else 'dry run'}: {len(picked)} new linked fact(s) from {len(batch)} repo(s)")
+    say(f"build-targets {'publish' if args.publish else 'dry run'}: {len(picked)} new linked fact(s) from {len(batch)} repo(s)")
     for rid, board, fid, c in picked:
-        print(f"    {rid}  (env {c['env']} -> {c['board_id']} @ {c['sha'][:7]})")
+        say(f"    {rid}  (env {c['env']} -> {c['board_id']} @ {c['sha'][:7]})")
+    picked_ids = [rid for rid, *_ in picked]
     failed = False
+    status = "noop"
+    reason = "dry-run" if not args.publish else "no new linked facts"
+    pr_url: str | None = None
+    label_added: bool | None = None
     if args.publish and picked:
         import publish
         wt = publish.add_worktree()
@@ -246,13 +297,24 @@ def main(argv=None) -> int:
                 paths.append(str(p.relative_to(wt.path)))
             stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
             res, failed = publish_facts(wt, paths, stamp, publish)
-            print(f"  published: {getattr(res, 'pr_url', res)} · {getattr(res, 'reason', '')}")
+            pr_url = getattr(res, "pr_url", None)
+            say(f"  published: {pr_url if pr_url is not None else res} · {getattr(res, 'reason', '')}")
+            if pr_url:
+                label_added = not failed
+                if failed:
+                    status, reason = "label_failed", getattr(res, "reason", "")
+                else:
+                    status, reason = "published", ""
+            else:
+                status, reason = "noop", str(res)
         finally:
             publish.remove_worktree(wt)
     if new_cursor:
         state_dir.mkdir(parents=True, exist_ok=True)
         cursor_file.write_text(new_cursor)
-    return 1 if failed else 0      # an unlabelled PR is invisible to jr-data-merge: fail the run so it is reported
+    # an unlabelled PR is invisible to jr-data-merge: fail the run so it is reported
+    return finish(1 if failed else 0, status=status, reason=reason, repos_checked=len(batch),
+                  recipes_written=picked_ids, pr_url=pr_url, label_added=label_added)
 
 
 if __name__ == "__main__":

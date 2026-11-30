@@ -12,6 +12,8 @@ REPO = Path(__file__).resolve().parent.parent
 COVERED = (
     "scripts/data_merge.py",
     "jr/chores.py",
+    "jr/build_targets.py",
+    "jr/build_targets_runner.py",
     "jr/agent_review.py",
     "jr/ci_watch.py",
     "jr/heal_supervisor.py",
