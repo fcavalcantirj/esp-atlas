@@ -12229,6 +12229,42 @@
       "status": "rejected",
       "timestamp": "2026-11-30T04:00:33.571466+00:00"
     },
+    "launcher-2127281497915043842": {
+      "expires": "2026-12-07T09:00:33.283308+00:00",
+      "id": "launcher-2127281497915043842",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'flying squirrel page turning user:hebian'",
+      "repo": "launcher:2127281497915043842",
+      "status": "rejected",
+      "timestamp": "2026-11-30T09:00:33.283308+00:00"
+    },
+    "launcher-2127295342490464258": {
+      "expires": "2026-12-07T09:00:33.283308+00:00",
+      "id": "launcher-2127295342490464258",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'cardputerscope pocket audio oscilloscope user:hebian'",
+      "repo": "launcher:2127295342490464258",
+      "status": "rejected",
+      "timestamp": "2026-11-30T09:00:33.283308+00:00"
+    },
+    "launcher-2127314076978425858": {
+      "expires": "2026-12-07T09:00:33.283308+00:00",
+      "id": "launcher-2127314076978425858",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'stackchan voice satellite user:m5stack'",
+      "repo": "launcher:2127314076978425858",
+      "status": "rejected",
+      "timestamp": "2026-11-30T09:00:33.283308+00:00"
+    },
+    "launcher-2127314507444039681": {
+      "expires": "2026-12-30T09:00:33.283308+00:00",
+      "id": "launcher-2127314507444039681",
+      "pr_ref": null,
+      "reason": "resolved: m5stack/StackChan-BSP",
+      "repo": "launcher:2127314507444039681",
+      "status": "seen",
+      "timestamp": "2026-11-30T09:00:33.283308+00:00"
+    },
     "launcher-214c554f9da22d70e6837d4db79fc793": {
       "expired_at": "2026-11-12T05:00:55.352053+00:00",
       "expires": "2026-11-12T03:01:00.115486+00:00",
@@ -15453,7 +15489,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-11-30T08:00:33.470417+00:00"
+      "timestamp": "2026-11-30T09:00:33.283308+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -35016,6 +35052,10 @@
     "launcher:2127048750697066498": "launcher-2127048750697066498",
     "launcher:2127068038963179521": "launcher-2127068038963179521",
     "launcher:2127227585971400705": "launcher-2127227585971400705",
+    "launcher:2127281497915043842": "launcher-2127281497915043842",
+    "launcher:2127295342490464258": "launcher-2127295342490464258",
+    "launcher:2127314076978425858": "launcher-2127314076978425858",
+    "launcher:2127314507444039681": "launcher-2127314507444039681",
     "launcher:214c554f9da22d70e6837d4db79fc793": "launcher-214c554f9da22d70e6837d4db79fc793",
     "launcher:215b511e97a94512db05452db92ba0bf": "launcher-215b511e97a94512db05452db92ba0bf",
     "launcher:2548946a6457aaec0fdb7586e1eec770": "launcher-2548946a6457aaec0fdb7586e1eec770",
