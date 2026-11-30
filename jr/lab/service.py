@@ -61,6 +61,12 @@ def record(state: dict, item: dict, res: dict, *, serial: str, now: str) -> None
     state["last"] = {"recipe": item["recipe"], "verdict": v, "at": now, "reason": str(res.get("reason") or "")[:200]}
 
 
+def canary_ok(lab) -> bool:
+    """A stranded board's parking image booted again (a reset and a capture, no flash)."""
+    ok, _why = lab._canary(*lab._boot())
+    return bool(ok)
+
+
 def unstrand(state: dict, serial: str) -> None:
     (state.get("stranded") or {}).pop(serial, None)
 
@@ -101,16 +107,16 @@ def one_pass(clone: Path, state: dict, env: dict, *, now: datetime) -> str:
     work = Path(env.get("JR_LAB_WORK") or tempfile.gettempdir()) / "jr-lab"
     for b in doc["boards"]:
         if b["serial"] in (state.get("stranded") or {}) and b["serial"] in present:
-            lab = run.Lab(b, effects=run.RealEffects({**env, "JR_LAB_CHIP": lab_boards.chip_name(b)}), out=work / "o",
+            lab = run.Lab(b, effects=run.RealEffects(env, chip=lab_boards.chip_name(b)), out=work / "o",
                           work=work, env=env)
-            if lab._canary(lab._boot()):
+            if canary_ok(lab):
                 unstrand(state, b["serial"])
     pick = next_item(queue, doc, present=present, in_flight=in_flight_recipes(), state=state)
     if pick is None:
         return "idle"
     item, b = pick
     out = Path(tempfile.mkdtemp(prefix="lab-out-", dir=work.parent if work.parent.exists() else None))
-    lab = run.Lab(b, effects=run.RealEffects({**env, "JR_LAB_CHIP": lab_boards.chip_name(b)}), out=out, work=work, env=env)
+    lab = run.Lab(b, effects=run.RealEffects(env, chip=lab_boards.chip_name(b)), out=out, work=work, env=env)
     res = lab.run_item(item, run_id=now.strftime("%Y%m%dT%H%M%SZ"))
     record(state, item, res, serial=b["serial"], now=stamp)
     if res["verdict"] in ("boots", "broken") and res.get("result"):

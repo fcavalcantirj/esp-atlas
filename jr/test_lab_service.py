@@ -197,3 +197,15 @@ def test_the_daily_watch_line_carries_the_lab_segment(tmp_path, monkeypatch):
     monkeypatch.setenv("JR_LAB_STATE", str(state))
     line = chores.lab_line()
     assert line.startswith("lab: tested ") and line.endswith("stranded 1")
+
+
+def test_a_stranded_board_is_unstranded_only_when_its_parking_image_really_boots(tmp_path):
+    from test_lab import CLEAN, Rig, board_entry
+    from lab import run
+    boots = run.Lab(board_entry(), effects=Rig(tmp_path, [CLEAN]), out=tmp_path / "o", work=tmp_path / "w", env={})
+    assert service.canary_ok(boots) is True
+    silent = run.Lab(board_entry(), effects=Rig(tmp_path, [""]), out=tmp_path / "o", work=tmp_path / "w", env={})
+    assert service.canary_ok(silent) is False
+    gone = run.Lab(board_entry(), effects=Rig(tmp_path, [CLEAN], port_back=False), out=tmp_path / "o",
+                   work=tmp_path / "w", env={})
+    assert service.canary_ok(gone) is False
