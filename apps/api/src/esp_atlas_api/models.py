@@ -542,6 +542,23 @@ class RecipeClaim(BaseModel):
     platformio_version: str
 
 
+class RecipeTested(BaseModel):
+    """The hardware lab's cited fact (jr/lab, schema/recipe.schema.json `tested`): this exact release asset booted
+    (`boots`) or boot-looped (`broken`) on the listed board `board_serial`; `log_url` is the immutable capture."""
+
+    status: str
+    via: str
+    as_of: str
+    version: str
+    asset_url: str
+    sha256: str
+    offset: str
+    board_serial: str
+    log_url: str
+    capture_seconds: int
+    resets: int
+
+
 class RecipeRecord(BaseModel):
     """A recipe record straight from data/recipes/<id>/recipe.md — see
     esp_atlas_core.firmware. First-class like a brand: never in /search, /wizard,
@@ -561,6 +578,8 @@ class RecipeRecord(BaseModel):
     sources: list[SourceEntry]
     #: present only on status "build-target"
     claim: Optional[RecipeClaim] = None
+    #: the hardware lab's cited fact; the web shows "REAL TESTED BY ATLAS JR" only for a cited `boots`
+    tested: Optional[RecipeTested] = None
 
 
 class RecipeListResponse(BaseModel):
