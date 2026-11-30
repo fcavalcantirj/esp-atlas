@@ -40,10 +40,24 @@ def test_the_committed_file_matches_the_owners_variables_as_set_on_2026_11_30():
     assert fc.check(text, {"SPONSORS_URL": S, "KOFI_URL": K}) == []
 
 
-def test_ci_runs_the_check_with_the_owners_variables():
+def test_ci_runs_the_check_from_the_trusted_tag_with_the_owners_variables():
     import yaml
     job = yaml.safe_load((REPO / ".github" / "workflows" / "validate.yml").read_text())["jobs"]["funding-agreement"]
-    step = next(s for s in job["steps"] if s.get("run") == "python3 scripts/funding_check.py")
+    step = next(s for s in job["steps"] if "funding_check.py" in (s.get("run") or ""))
+    assert "python3 -I trusted/scripts/funding_check.py --repo pr" in step["run"]
+    assert "if [ -f trusted/scripts/funding_check.py ]" in step["run"] and "skipped" in step["run"]
     assert step["env"] == {"SPONSORS_URL": "${{ vars.SPONSORS_URL }}", "KOFI_URL": "${{ vars.KOFI_URL }}"}
     assert "head.repo.full_name == github.repository" in job["if"]
     assert "continue-on-error" not in job and "continue-on-error" not in step
+
+
+def test_the_check_is_a_human_only_trusted_gate_that_reads_the_repo_it_is_given(tmp_path, monkeypatch, capsys):
+    import code_canary as cc
+    import trusted_closure as tc
+    assert "scripts/funding_check.py" in tc.GATES and cc.is_human_only("scripts/funding_check.py")
+    (tmp_path / ".github").mkdir()
+    (tmp_path / ".github" / "FUNDING.yml").write_text("github: someone-else\n")
+    monkeypatch.setenv("SPONSORS_URL", S)
+    monkeypatch.delenv("KOFI_URL", raising=False)
+    assert fc.main(["--repo", str(tmp_path)]) == 1
+    assert "someone-else" in capsys.readouterr().out

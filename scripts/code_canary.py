@@ -56,7 +56,9 @@ HUMAN_ONLY = ("jr/autonomy.json", "jr/kinds.py", ".github/", "scripts/code_canar
               # the model providers (SPEC-model-providers.md): the order, the no-shopping rule, the scrub, the key proxy
               "jr/providers.json", "jr/model_lanes.py", "jr/key_proxy.py",
               # SPEC-monetization.md §5: the guard that keeps money off facts is itself a trusted gate
-              "scripts/monetization_guard.py")
+              "scripts/monetization_guard.py",
+              # SPEC-monetization.md §3: FUNDING.yml agrees with the owner's repo variables
+              "scripts/funding_check.py")
 # Human-only modules that no gate imports (each runs as its own process); the trusted-closure drift test keeps them out
 # of its "stale" check and fails if one of them ever enters a gate's import closure (then it belongs in the check).
 HUMAN_ONLY_NOT_IMPORTED = ("jr/key_proxy.py", "jr/model_lanes.py")

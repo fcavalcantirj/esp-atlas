@@ -482,11 +482,24 @@ jobs:
   funding-agreement:
     # SPEC-monetization.md §3: the site's donation links come from .github/FUNDING.yml (a Vercel build cannot read
     # Actions variables); the owner's repo variables SPONSORS_URL / KOFI_URL must agree with it in both directions.
-    # Fork pull requests receive no repo variables, so they skip; main and same-repo PRs always run.
+    # Fork pull requests receive no repo variables, so they skip; main and same-repo PRs always run. A trusted gate
+    # (Jr autonomy slice 4): it says it skipped until a person moves jr-trusted past the script.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: pr
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -494,7 +507,8 @@ jobs:
         env:
           SPONSORS_URL: ${{ vars.SPONSORS_URL }}
           KOFI_URL: ${{ vars.KOFI_URL }}
-        run: python3 scripts/funding_check.py
+        run: |
+          if [ -f trusted/scripts/funding_check.py ]; then python3 -I trusted/scripts/funding_check.py --repo pr; else echo "funding check: jr-trusted predates scripts/funding_check.py; skipped until a person moves the tag (DEPLOY.md, Moving jr-trusted)"; fi
 
   jr-lock-install:
     # Recipe/install verification of jr/runtime-lock/ on x86_64 with a CI-built esptool wheel,

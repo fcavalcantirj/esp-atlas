@@ -5,11 +5,12 @@ The site's donation links come from .github/FUNDING.yml (a Vercel build cannot r
 owner declared the same links as the repo variables SPONSORS_URL and KOFI_URL. This check fails when the two disagree
 in either direction: a variable without its FUNDING.yml key, a key without its variable, or a different handle.
 
-CI (job `funding-agreement`, same-repo pull requests and main):
-    SPONSORS_URL=${{ vars.SPONSORS_URL }} KOFI_URL=${{ vars.KOFI_URL }} python3 scripts/funding_check.py
+CI (job `funding-agreement`, same-repo pull requests and main; a trusted gate run from the `jr-trusted` tag):
+    SPONSORS_URL=${{ vars.SPONSORS_URL }} KOFI_URL=${{ vars.KOFI_URL }} python3 -I trusted/scripts/funding_check.py --repo pr
 """
 from __future__ import annotations
 
+import argparse
 import os
 import re
 import sys
@@ -65,8 +66,12 @@ def check(text: str | None, env: dict) -> list[str]:
     return errors
 
 
-def main() -> int:
-    text = FUNDING.read_text(encoding="utf-8") if FUNDING.exists() else None
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="FUNDING.yml and the repo variables name the same donation pages")
+    ap.add_argument("--repo", type=Path, default=REPO, help="the checkout whose .github/FUNDING.yml is read")
+    args = ap.parse_args(argv)
+    funding = args.repo / ".github" / "FUNDING.yml"
+    text = funding.read_text(encoding="utf-8") if funding.exists() else None
     errors = check(text, os.environ)
     for e in errors:
         print(f"::error::funding: {e}")
