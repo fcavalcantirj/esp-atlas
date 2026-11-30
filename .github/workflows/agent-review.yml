@@ -173,11 +173,14 @@ jobs:
       contents: read
       pull-requests: write
     steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
       - uses: actions/checkout@v4
         with:
-          # main's TIP, not base.sha (main as it was when the PR's head was last synchronized: a day old on
-          # PRs opened the day before, measured 2026-11-19)
-          ref: ${{ github.event.repository.default_branch }}
+          ref: refs/tags/jr-trusted
+          path: trusted
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -195,7 +198,7 @@ jobs:
           GH_TOKEN: ${{ secrets.ESPATLAS_JR_TOKEN || github.token }}
           VERDICT_JSON: ${{ needs.agent-review.outputs.verdict }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: python3 jr/agent_review.py comment --pr "$PR_NUMBER" --lane api
+        run: python3 -I trusted/jr/agent_review.py comment --pr "$PR_NUMBER" --lane api
 
   disarm-on-push:
     # a new head is a new review: any auto-merge a canary queued for the old head is switched off and the
@@ -253,7 +256,20 @@ jobs:
       pull-requests: write
       actions: write     # only to start validate on main after a merge (last step)
     steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: main
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -265,17 +281,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.ESPATLAS_JR_TOKEN || github.token }}
           JR_CODE_AUTOMERGE: ${{ vars.JR_CODE_AUTOMERGE }}
-        run: python3 scripts/code_canary.py --pr ${{ github.event.issue.number }} --from-comments
+        run: python3 -I trusted/scripts/code_canary.py --state-root main --pr ${{ github.event.issue.number }} --from-comments
       - name: Sweep - the same decision for every other open PR with a verdict for its current head
         if: always()
         env:
           GH_TOKEN: ${{ secrets.ESPATLAS_JR_TOKEN || github.token }}
           JR_CODE_AUTOMERGE: ${{ vars.JR_CODE_AUTOMERGE }}
-        run: python3 scripts/code_canary.py --sweep
+        run: python3 -I trusted/scripts/code_canary.py --state-root main --sweep
       - name: main gets its CI even when this job's token merged (a workflow-token push starts no workflow)
         # 2026-11-19: #1799, the first PR the machine merged, left main's new head with zero runs. Dispatch is
         # the documented exception.
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/validate_main.py
+        run: python3 -I trusted/scripts/validate_main.py

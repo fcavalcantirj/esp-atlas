@@ -143,14 +143,14 @@ Stop it: `gh variable set JR_CODE_AUTOMERGE --body 0`. Stop the tick canary: `gh
 ## Moving jr-trusted (Jr autonomy slice 4, 2026-11-30)
 
 Every trusted gate (the `claims` and `quotes` checks, the demand, receipt, G2, ledger and PR guards, the three canaries,
-the merger and the agent reviewer) runs its code, and every module that code imports, from the `jr-trusted` tag (from the
-workflow change that follows the tag's creation; until then they run from main as before). The
+the merger and the agent reviewer) runs its code, and every module that code imports, from the `jr-trusted` tag. The
 PR is only data, and the switches and state come from main. `scripts/trusted_closure.py` measures that import closure.
 `scripts/test_trusted_closure.py` keeps it equal to `HUMAN_ONLY` (merged only by a person) plus `TAG_PINNED` (Jr edits
 them on main; a gate sees the change only when the tag moves) in `scripts/code_canary.py`.
 
-- **Who:** the owner or the validator session, and nobody else. A tag ruleset restricts creating, moving and deleting
-  `jr-trusted` to the owner; no workflow, Jr job or agent can move it.
+- **Who:** the owner or the validator session, and nobody else. The tag ruleset "jr-trusted tag" restricts creating,
+  moving and deleting `jr-trusted`, with the owner's account as the only bypass actor; no workflow, Jr job or agent can
+  move it.
 - **When:** at most once a UTC day, after reading the closure diff at the exact commit you will tag:
   ```
   git fetch origin --tags --force
