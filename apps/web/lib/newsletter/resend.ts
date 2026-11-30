@@ -11,6 +11,8 @@ const DEFAULT_BASE = "https://api.resend.com";
 export interface ResendConfig {
   apiKey: string;
   from: string;
+  /** An owner-named mailbox replies go to (optional). */
+  replyTo?: string;
   base?: string;
   fetch?: typeof fetch;
 }
@@ -122,6 +124,7 @@ export function createResend(cfg: ResendConfig) {
         text,
         html,
         tags: [{ name: "kind", value: "newsletter_confirm" }, { name: "board", value: board }],
+        ...(cfg.replyTo ? { reply_to: cfg.replyTo } : {}),
       });
       return ok(r.status);
     },

@@ -9,6 +9,7 @@ export interface NewsletterConfig {
   secret: string;
   from: string;
   siteUrl: string;
+  replyTo?: string;
   base?: string;
 }
 
@@ -18,14 +19,17 @@ export interface NewsletterProvider {
 }
 
 /** The feature's server config, or null (feature off: no form renders) unless the owner set the Resend key, a signing
- * secret of 16+ characters and a sender. RESEND_API_BASE exists for the test suite's fake provider. */
+ * secret of 16+ characters and a sender. On Vercel it runs in Production only (VERCEL_ENV), so a preview never sends.
+ * RESEND_API_BASE exists for the test suite's fake provider. */
 export function newsletterConfig(env: Record<string, string | undefined>): NewsletterConfig | null {
+  if (env.VERCEL_ENV && env.VERCEL_ENV !== "production") return null;
   const apiKey = env.RESEND_API_KEY?.trim();
   const secret = env.NEWSLETTER_SIGNING_SECRET?.trim();
   const from = env.NEWSLETTER_FROM?.trim();
   if (!apiKey || !secret || secret.length < 16 || !from || !from.includes("@")) return null;
   const siteUrl = (env.NEWSLETTER_SITE_URL || env.NEXT_PUBLIC_SITE_URL || "https://esp-atlas.com").replace(/\/+$/, "");
-  return { apiKey, secret, from, siteUrl, base: env.RESEND_API_BASE?.trim() || undefined };
+  const replyTo = validEmail(env.NEWSLETTER_REPLY_TO?.trim()) ? env.NEWSLETTER_REPLY_TO!.trim() : undefined;
+  return { apiKey, secret, from, siteUrl, replyTo, base: env.RESEND_API_BASE?.trim() || undefined };
 }
 
 type Reply = { status: number; body: { status?: string; error?: string } };

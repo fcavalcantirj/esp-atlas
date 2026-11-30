@@ -7,7 +7,7 @@ import { signBoard } from "./token";
 export function serverNewsletter(): { cfg: NewsletterConfig; provider: ReturnType<typeof createResend> } | null {
   const cfg = newsletterConfig(process.env);
   if (!cfg) return null;
-  return { cfg, provider: createResend({ apiKey: cfg.apiKey, from: cfg.from, base: cfg.base }) };
+  return { cfg, provider: createResend({ apiKey: cfg.apiKey, from: cfg.from, replyTo: cfg.replyTo, base: cfg.base }) };
 }
 
 export interface SignupBoard {

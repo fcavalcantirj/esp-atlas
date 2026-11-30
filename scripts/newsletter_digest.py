@@ -10,8 +10,8 @@ unsubscribe headers. Boards nobody subscribed to are skipped. Any provider error
     python3 scripts/newsletter_digest.py                       # dry run: the last 7 days, prints what it would send
     RESEND_API_KEY=... NEWSLETTER_FROM='esp-atlas <news@esp-atlas.com>' python3 scripts/newsletter_digest.py --send
 
-The owner runs it (or decides that Jr's tick does). Resend Free allows 1,000 contacts; from the 1,001st every
-Broadcast stops until Marketing Pro (DEPLOY.md "Newsletter").
+The owner runs it (or decides that Jr's tick does), with its own Full-access key; it never sends under CI (CI=true).
+Resend Free allows 1,000 contacts; from the 1,001st every Broadcast stops until Marketing Pro (DEPLOY.md "Newsletter").
 """
 from __future__ import annotations
 
@@ -148,7 +148,7 @@ def _list_all(http, path: str) -> list | None:
     return None
 
 
-def run(repo: Path, since: str, until: str, send: bool, http=None, sender: str = "") -> int:
+def run(repo: Path, since: str, until: str, send: bool, http=None, sender: str = "", reply_to: str = "") -> int:
     digests = build_digests(repo, since, until)
     print(f"newsletter digest {since}..{until}: {len(digests)} board(s) with new firmware")
     if not send:
@@ -172,7 +172,8 @@ def run(repo: Path, since: str, until: str, send: bool, http=None, sender: str =
         mail = compose(board, d)
         status, data = http("POST", "/broadcasts", {"segment_id": seg, "topic_id": topic, "from": sender,
                                                      "subject": mail["subject"], "text": mail["text"], "html": mail["html"],
-                                                     "name": f"digest {until} {board}", "send": True})
+                                                     "name": f"digest {until} {board}", "send": True,
+                                                     **({"reply_to": reply_to} if reply_to else {})})
         if not (200 <= status < 300):
             print(f"::error::newsletter digest: Resend refused the broadcast for {board} (HTTP {status}); stopped")
             return 1
@@ -190,11 +191,16 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     if not args.send:
         return run(args.repo, args.since, args.until, send=False)
+    if os.environ.get("CI", "").strip().lower() == "true":
+        print("::error::newsletter digest: refusing --send under CI (CI=true); the owner's runner sends, never CI")
+        return 2
     key, sender = os.environ.get("RESEND_API_KEY", "").strip(), os.environ.get("NEWSLETTER_FROM", "").strip()
     if not key or "@" not in sender:
         print("::error::newsletter digest: --send needs RESEND_API_KEY and NEWSLETTER_FROM in the environment")
         return 2
-    return run(args.repo, args.since, args.until, send=True, http=resend_http(key), sender=sender)
+    reply_to = os.environ.get("NEWSLETTER_REPLY_TO", "").strip()
+    return run(args.repo, args.since, args.until, send=True, http=resend_http(key), sender=sender,
+               reply_to=reply_to if "@" in reply_to else "")
 
 
 if __name__ == "__main__":

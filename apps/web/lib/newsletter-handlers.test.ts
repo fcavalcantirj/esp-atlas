@@ -70,3 +70,20 @@ test("a refused topic confirms nobody and says so", async () => {
   assert.equal(await confirm(token, cfg, resend), "/newsletter/confirmed?board=fixture-board-lonely&status=error");
   assert.equal(fake.state.contacts.length, 0);
 });
+
+test("on Vercel the newsletter runs only in Production: a preview never sends", () => {
+  assert.equal(newsletterConfig({ ...ENV, VERCEL_ENV: "preview" }), null);
+  assert.equal(newsletterConfig({ ...ENV, VERCEL_ENV: "development" }), null);
+  assert.ok(newsletterConfig({ ...ENV, VERCEL_ENV: "production" }));
+});
+
+test("an owner-named reply-to mailbox rides on the confirmation email", async () => {
+  const cfg = newsletterConfig({ ...ENV, NEWSLETTER_REPLY_TO: "hello@esp-atlas.com" })!;
+  assert.equal(cfg.replyTo, "hello@esp-atlas.com");
+  assert.equal(newsletterConfig({ ...ENV, NEWSLETTER_REPLY_TO: "not an address" })!.replyTo, undefined);
+  const fake = createFakeResend();
+  const resend = createResend({ apiKey: cfg.apiKey, from: cfg.from, replyTo: cfg.replyTo, base: "https://fake.resend", fetch: fake.fetch });
+  await signup({ email: "a@example.com", board: BOARD.id, board_name: BOARD.name, board_sig: signBoard(BOARD, cfg.secret),
+    consent: true, website: "" }, cfg, resend);
+  assert.equal(fake.state.emails[0].reply_to, "hello@esp-atlas.com");
+});

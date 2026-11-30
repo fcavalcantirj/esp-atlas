@@ -167,3 +167,17 @@ def test_sending_without_a_sender_or_key_refuses(repo, monkeypatch):
     monkeypatch.delenv("RESEND_API_KEY", raising=False)
     monkeypatch.delenv("NEWSLETTER_FROM", raising=False)
     assert nd.main(["--repo", str(repo), "--since", "2026-11-23", "--until", "2026-11-30", "--send"]) == 2
+
+
+def test_ci_never_sends(repo, monkeypatch, capsys):
+    monkeypatch.setenv("CI", "true")
+    monkeypatch.setenv("RESEND_API_KEY", "re_x")
+    monkeypatch.setenv("NEWSLETTER_FROM", "esp-atlas <news@esp-atlas.com>")
+    assert nd.main(["--repo", str(repo), "--since", "2026-11-23", "--until", "2026-11-30", "--send"]) == 2
+    assert "CI" in capsys.readouterr().out
+
+
+def test_the_reply_to_rides_on_each_broadcast(repo):
+    http = FakeResend(topics=[{"id": "t_a", "name": "board:board-a"}])
+    nd.run(repo, "2026-11-23", "2026-11-30", send=True, http=http, sender="x <x@example.com>", reply_to="hello@esp-atlas.com")
+    assert [c[2]["reply_to"] for c in http.calls if c[0] == "POST"] == ["hello@esp-atlas.com"]

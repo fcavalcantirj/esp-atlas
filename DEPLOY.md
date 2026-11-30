@@ -81,9 +81,10 @@ fallback (server-to-server fetches get a 401) — expected.
 | `GROQ_API_KEY` | No (future) | Groq API key for the grounded `ask()` chat layer (`esp_atlas_core.llm`). Not used by any current route. |
 | `ESP_ATLAS_REPO_ROOT` | Set by `api/index.py` | Where `esp_atlas_core` looks for `data/`, `schema/`, `prompts/`. Only needed manually for non-standard layouts. |
 | `ESP_ATLAS_DB_PATH` | No | Overrides where `esp-atlas.db` gets built/read. Defaults to `/tmp/esp-atlas.db` on Vercel. |
-| `RESEND_API_KEY` | No (newsletter) | Resend API key, **Sensitive**. With the two below it turns the newsletter on (see "Newsletter"); without all three no signup form renders. |
+| `RESEND_API_KEY` | No (newsletter) | Resend API key with **Full access** (a Sending-access key cannot create contacts or segments), **Sensitive**, **Production only**. With the two below it turns the newsletter on (see "Newsletter"); without all three no signup form renders. |
 | `NEWSLETTER_SIGNING_SECRET` | No (newsletter) | 16+ random characters, **Sensitive**: signs the double opt-in links and the board ids a form may submit. Rotating it voids unconfirmed links only. |
-| `NEWSLETTER_FROM` | No (newsletter) | Sender, e.g. `esp-atlas <news@esp-atlas.com>`, on a domain verified in Resend. |
+| `NEWSLETTER_FROM` | No (newsletter) | Sender on the verified root domain: `esp-atlas <news@esp-atlas.com>`. |
+| `NEWSLETTER_REPLY_TO` | No | A mailbox the owner reads; replies to the confirmation email and the digests go there. |
 
 Never commit `GROQ_API_KEY` or any secret — set it in the Vercel project's
 Environment Variables settings.
@@ -101,11 +102,21 @@ Resend adds the one-click unsubscribe headers to Broadcasts.
 2. **1,000 contacts.** From the 1,001st contact every Broadcast stops until the plan is Marketing Pro ($40/month). The
    confirmation emails are transactional: 100 a day, 3,000 a month on Free.
 
-**Before launch (owner):** create the Resend account; verify the sending domain (SPF/DKIM/DMARC DNS records on
-esp-atlas.com); set the three variables above in Vercel (Production, Sensitive); then **probe the Topic limit** by
+**Sending domain (owner's dashboard, 2026-11-30):** the root domain `esp-atlas.com`, region sa-east-1, DKIM and SPF
+verified, DMARC `p=none` being added.
+
+**Keys: two Full-access keys, each revocable alone.** Resend's docs: "sending_access: Can only send emails" and it
+"can't create contacts or update segments"; creating a Broadcast also needs full access. One key lives in Vercel
+(`RESEND_API_KEY`, Production only, Sensitive): the confirm route creates the contact. The other lives only in the
+digest runner's environment, outside the repo.
+
+**Where it may send:** Production only. `newsletterConfig` turns the feature off whenever `VERCEL_ENV` is set and is
+not `production`, so a preview never sends, and `newsletter_digest.py --send` refuses to run under `CI=true`.
+
+**Before launch (owner):** set the variables above in Vercel (Production, Sensitive); then **probe the Topic limit** by
 creating ten Topics by hand in the Resend dashboard (and deleting them) before the form goes live. The digest runs
-`python3 scripts/newsletter_digest.py` (dry run) and `--send` with `RESEND_API_KEY` and `NEWSLETTER_FROM` in its
-environment; who runs it weekly (the owner, or Jr's tick) is the owner's decision.
+`python3 scripts/newsletter_digest.py` (dry run) and `--send` with `RESEND_API_KEY`, `NEWSLETTER_FROM` and optionally
+`NEWSLETTER_REPLY_TO` in its environment; who runs it weekly (the owner, or Jr's tick) is the owner's decision.
 
 ## Deploying
 
