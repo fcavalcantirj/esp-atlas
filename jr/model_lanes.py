@@ -567,14 +567,26 @@ def delegate_main(argv: list[str], *, env: dict | None = None, policy: dict | No
         # --branch names the branch (the launcher); without it the delegate makes its own from HEAD and reports it in
         # the verdict's `branch` (the heal supervisor relays that branch's tip to its target)
         branch = d.branch or "model-lanes/" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        orig = subprocess.run(["git", "symbolic-ref", "-q", "--short", "HEAD"], cwd=repo, capture_output=True,
+                              text=True).stdout.strip()
+        orig_sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True).stdout.strip()
         exists = subprocess.run(["git", "rev-parse", "-q", "--verify", f"refs/heads/{branch}"], cwd=repo,
                                 capture_output=True, text=True).returncode == 0
         subprocess.run(["git", "checkout", "-q", *([] if exists else ["-b"]), branch], cwd=repo, check=True,
                        capture_output=True, text=True)
         start = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True).stdout.strip()
         ctx = {"start": start, **task_context(d.task)}
-        impl = {("coding", "anthropic"): claude_delegate(a.fallback_python, a.fallback_delegate,
-                                                         [x for x in theirs]), **(providers or {})}
+        claude = claude_delegate(a.fallback_python, a.fallback_delegate, list(theirs))
+
+        def claude_from_the_callers_head(entry, prompt, workdir, env_, context):
+            # the Claude delegate gets the clone as the caller left it: the same checkout, and no branch of ours
+            _reset(repo, start)
+            subprocess.run(["git", "checkout", "-q", *([orig] if orig else ["--detach", orig_sha])], cwd=repo,
+                           capture_output=True, text=True)
+            if not d.branch:
+                subprocess.run(["git", "branch", "-q", "-D", branch], cwd=repo, capture_output=True, text=True)
+            return claude(entry, prompt, workdir, env_, context)
+        impl = {("coding", "anthropic"): claude_from_the_callers_head, **(providers or {})}
         r = run("coding", d.task, str(repo), env=env, context=ctx, policy=policy, providers=impl,
                 state_path=a.state_dir / "model-lanes.json")
         v = r["verdict"] if isinstance(r["verdict"], dict) else {

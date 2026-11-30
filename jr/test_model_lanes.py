@@ -460,3 +460,23 @@ def test_delegate_without_a_branch_makes_one_from_head_and_reports_it(repo, tmp_
     last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
     assert rc == 0 and last["branch"].startswith("model-lanes/")
     assert _git(repo, "rev-parse", f"refs/heads/{last['branch']}").strip() == start
+
+
+def test_the_claude_fallback_finds_the_clone_as_the_caller_left_it(repo, tmp_path, capsys):
+    _git(repo, "checkout", "-q", "--detach", "HEAD")
+    start = _git(repo, "rev-parse", "HEAD").strip()
+    fake = tmp_path / "delegate.py"
+    fake.write_text("import json, subprocess, sys\nr = sys.argv[sys.argv.index('--repo') + 1]\n"
+                    "head = subprocess.run(['git', 'symbolic-ref', '-q', 'HEAD'], cwd=r, capture_output=True, text=True).stdout\n"
+                    "branches = subprocess.run(['git', 'branch', '--list', 'model-lanes/*'], cwd=r, capture_output=True, text=True).stdout\n"
+                    "print(json.dumps({'verdict': 'PASS', 'reason': '', 'head': head.strip(), 'ours': branches.strip()}))\n")
+
+    def half_then_fail(entry, prompt, workdir, env, context):
+        (Path(workdir) / "m.py").write_text("half")
+        raise ml.ProviderFailure("rate_limit", "429")
+    ml.delegate_main(["--fallback-python", sys.executable, "--fallback-delegate", str(fake), "--state-dir",
+                      str(tmp_path / "s"), "--", "--repo", str(repo), "--no-merge", "--task", "T"],
+                     env={"PATH": os.environ["PATH"]}, policy=POLICY, providers={("coding", "openai"): half_then_fail})
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert last["provider"] == "anthropic" and last["head"] == "" and last["ours"] == ""     # detached, no branch left
+    assert _git(repo, "rev-parse", "HEAD").strip() == start and "return 1" in (repo / "m.py").read_text()
