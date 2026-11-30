@@ -5,6 +5,7 @@ import {
   compactCount,
   firmwareMetaDescription,
   firmwareMetaTitle,
+  firmwareTitleMetadata,
   partMetaDescription,
   partMetaTitle,
   popularityGlance,
@@ -556,4 +557,15 @@ test("GitHub-specific date takes precedence over the legacy snapshot", () => {
 test("GitHub timestamps display in UTC regardless of their encoded offset", () => {
   assert.equal(popularityGlance({ stars: 7, github_as_of: "2026-11-06T15:30:20-03:00" })?.scope,
     "GitHub repo · as of 2026-11-06 18:30 UTC");
+});
+
+// site-360 leftovers S1 (2026-11-29): a record's own seo_title is the whole <title>; the layout's " · esp-atlas"
+// suffix stays on every formula title.
+test("an seo_title record's title is absolute (no suffix); every other firmware keeps the template", () => {
+  const titled = { name: "Flipper Zero Meets Cardputers", socs: ["esp32-s3"], boards: 2,
+                   seo_title: "Flipper Zero ESP32 Port — Flipper Zero Meets Cardputers" };
+  assert.deepEqual(firmwareTitleMetadata(titled), { absolute: "Flipper Zero ESP32 Port — Flipper Zero Meets Cardputers" });
+  const plain = { name: "Picoware", socs: ["esp32-s3"], boards: 1, seo_title: undefined };
+  assert.equal(firmwareTitleMetadata(plain), firmwareMetaTitle(plain));
+  assert.equal(firmwareTitleMetadata({ ...plain, seo_title: "" }), firmwareMetaTitle(plain));
 });

@@ -38,3 +38,11 @@ export const flashManifest = { name: "Fixture firmware", version: "1.0.0", new_i
 // fixture-board's chip (esp32), which has one; fixture-board-alone is the only board on its chip.
 export const boardLonely = { ...boardDetail, id: "fixture-board-lonely", name: "Fixture board lonely", soc_ref: "esp32" };
 export const boardAlone = { ...boardDetail, id: "fixture-board-alone", name: "Fixture board alone", soc_ref: "esp32-h2" };
+// Board pages behind the getting-started link test (site-360 leftovers S3): one cites `getting_started`, one carries the
+// field with no source row for it (cite-or-omit: nothing renders), and fixture-board has no such field.
+export const GETTING_STARTED_URL = "https://example.com/fixture-getting-started";
+export const boardWithGuide = { ...boardDetail, id: "fixture-board-guide", name: "Fixture board guide",
+  frontmatter: { getting_started: GETTING_STARTED_URL },
+  sources: [{ field: "getting_started", url: GETTING_STARTED_URL, verified: "2026-11-28" }] };
+export const boardUncitedGuide = { ...boardDetail, id: "fixture-board-uncited", name: "Fixture board uncited",
+  frontmatter: { getting_started: GETTING_STARTED_URL }, sources: [{ field: "*", url: "https://example.com", verified: "2026-11-28" }] };

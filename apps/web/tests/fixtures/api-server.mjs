@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { firmware, orderedFirmware, board, guide, intent, build, boardDetail, flashRecipe, flashManifest, boardLonely, boardAlone } from "./catalog.mjs";
+import { firmware, orderedFirmware, board, guide, intent, build, boardDetail, flashRecipe, flashManifest, boardLonely, boardAlone, boardWithGuide, boardUncitedGuide } from "./catalog.mjs";
 const facets = Object.fromEntries(["type", "vendor_or_brand", "form_factor", "wifi_standard", "price_tier", "soc_ref", "wifi_bands", "ieee802154_protocols", "psram_min", "flash_min"].map(k => [k, []]));
 createServer((req, res) => {
   const url = new URL(req.url, "http://127.0.0.1:8766");
@@ -17,6 +17,8 @@ createServer((req, res) => {
     : path === "/parts/fixture-board-lonely" ? boardLonely
     : path === "/parts/fixture-board-alone" ? boardAlone
     : path === "/recipes" && !url.searchParams.get("board") && !url.searchParams.get("firmware") ? { results: [flashRecipe] }
+    : path === "/parts/fixture-board-guide" ? boardWithGuide
+    : path === "/parts/fixture-board-uncited" ? boardUncitedGuide
     : path === "/recipes" && url.searchParams.get("board") === "fixture-board" ? { results: [flashRecipe] }
     : path === `/manifest/${flashRecipe.id}.json` ? flashManifest
     : path === "/status" ? { status: "operational" } : { results: [] };

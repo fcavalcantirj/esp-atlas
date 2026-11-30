@@ -43,6 +43,8 @@ def lane_of(subject: str) -> str:
         return "tick"
     if "jr/research-" in s or "jr/demand-" in s or s.startswith("chore(jr): demand"):
         return "demand"
+    if "seo/titles-" in s or s.startswith("feat(seo): titles"):
+        return "seo_title"                         # scripts/seo_titles.py, titles from search demand (2026-11-29)
     return "person"
 
 
