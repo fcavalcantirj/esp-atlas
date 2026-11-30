@@ -11265,14 +11265,13 @@
       "timestamp": "2026-11-28T00:00:33.314981+00:00"
     },
     "launcher-2109449979118776321": {
-      "expired_at": "2026-11-23T04:00:36.537535+00:00",
-      "expires": "2026-11-23T04:00:31.943499+00:00",
+      "expires": "2027-02-28T00:00:33.581986+00:00",
       "id": "launcher-2109449979118776321",
       "pr_ref": null,
-      "reason": "no_source_repo: gh: Validation Failed (HTTP 422)",
+      "reason": "owner_missing: owner not on GitHub (jirochan); gh: Validation Failed (HTTP 422)",
       "repo": "launcher:2109449979118776321",
-      "status": "expired",
-      "timestamp": "2026-11-16T04:00:31.943499+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "launcher-2109916806110277634": {
       "expires": "2027-02-27T22:00:33.377527+00:00",
@@ -11329,14 +11328,13 @@
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
     },
     "launcher-2111246373044441090": {
-      "expired_at": "2026-11-24T01:00:33.226916+00:00",
-      "expires": "2026-11-24T01:00:31.817229+00:00",
+      "expires": "2027-02-28T00:00:33.581986+00:00",
       "id": "launcher-2111246373044441090",
       "pr_ref": null,
-      "reason": "no_source_repo: gh: Validation Failed (HTTP 422)",
+      "reason": "owner_missing: owner not on GitHub (happyeveryday); gh: Validation Failed (HTTP 422)",
       "repo": "launcher:2111246373044441090",
-      "status": "expired",
-      "timestamp": "2026-11-17T01:00:31.817229+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "launcher-2111307432308592641": {
       "expires": "2027-02-26T01:00:34.210679+00:00",
@@ -11357,14 +11355,13 @@
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
     "launcher-2111778955439984641": {
-      "expired_at": "2026-11-23T16:00:33.423041+00:00",
-      "expires": "2026-11-23T16:00:31.784586+00:00",
+      "expires": "2026-12-07T00:00:33.581986+00:00",
       "id": "launcher-2111778955439984641",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'm5cores3 nfc inspector rfid user:zytorx'",
       "repo": "launcher:2111778955439984641",
-      "status": "expired",
-      "timestamp": "2026-11-16T16:00:31.784586+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "launcher-2111813107178622978": {
       "expires": "2026-12-04T12:00:33.105729+00:00",
@@ -11763,24 +11760,22 @@
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
     "launcher-2122558170192625665": {
-      "expired_at": "2026-11-24T08:00:32.975441+00:00",
-      "expires": "2026-11-24T08:00:31.747262+00:00",
+      "expires": "2026-12-07T00:00:33.581986+00:00",
       "id": "launcher-2122558170192625665",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'arduventure black white touch user:gywan94'",
       "repo": "launcher:2122558170192625665",
-      "status": "expired",
-      "timestamp": "2026-11-17T08:00:31.747262+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "launcher-2122586321891311618": {
-      "expired_at": "2026-11-24T08:00:32.975441+00:00",
-      "expires": "2026-11-24T08:00:31.747262+00:00",
+      "expires": "2026-12-07T00:00:33.581986+00:00",
       "id": "launcher-2122586321891311618",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'rovercpro self test stickcplus user:kur1k0'",
       "repo": "launcher:2122586321891311618",
-      "status": "expired",
-      "timestamp": "2026-11-17T08:00:31.747262+00:00"
+      "status": "rejected",
+      "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "launcher-2122590750057119746": {
       "expires": "2027-02-26T02:00:33.114600+00:00",
@@ -19444,6 +19439,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
     },
+    "repo-note:agharsallah/esp-labs-web": {
+      "expires": "2026-12-30T00:00:33.581986+00:00",
+      "id": "repo-note:agharsallah/esp-labs-web",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "agharsallah/esp-labs-web",
+      "status": "rejected",
+      "timestamp": "2026-11-30T00:00:33.581986+00:00"
+    },
     "repo-note:agittins/bermuda": {
       "expires": "2026-12-17T11:00:31.753985+00:00",
       "id": "repo-note:agittins/bermuda",
@@ -21352,6 +21356,15 @@
       "status": "rejected",
       "timestamp": "2026-11-28T10:00:33.393246+00:00"
     },
+    "repo-note:ducalex/retro-go": {
+      "expires": "2026-12-30T00:00:33.581986+00:00",
+      "id": "repo-note:ducalex/retro-go",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ducalex/retro-go",
+      "status": "rejected",
+      "timestamp": "2026-11-30T00:00:33.581986+00:00"
+    },
     "repo-note:dudanov/iot-uni-dongle": {
       "expires": "2026-12-18T11:00:31.972357+00:00",
       "id": "repo-note:dudanov/iot-uni-dongle",
@@ -21675,6 +21688,15 @@
       "repo": "espkvm/espkvm-term",
       "status": "rejected",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
+    },
+    "repo-note:espresense/espresense": {
+      "expires": "2026-12-30T00:00:33.581986+00:00",
+      "id": "repo-note:espresense/espresense",
+      "pr_ref": null,
+      "reason": "ambiguous_board: names m5atom-lite, m5stick-cplus",
+      "repo": "espresense/espresense",
+      "status": "rejected",
+      "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "repo-note:evert-arias/easybutton": {
       "expires": "2026-12-29T04:00:33.498795+00:00",
@@ -22774,6 +22796,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T12:00:31.958773+00:00"
     },
+    "repo-note:iandchasse/silkscreen-pcb": {
+      "expires": "2026-12-30T00:00:33.581986+00:00",
+      "id": "repo-note:iandchasse/silkscreen-pcb",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "iandchasse/silkscreen-pcb",
+      "status": "rejected",
+      "timestamp": "2026-11-30T00:00:33.581986+00:00"
+    },
     "repo-note:idreesinc/pokemesh": {
       "expires": "2026-12-19T10:00:34.922574+00:00",
       "id": "repo-note:idreesinc/pokemesh",
@@ -23313,6 +23344,15 @@
       "repo": "judasgutenberg/esp8266_remotecontrol",
       "status": "rejected",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
+    },
+    "repo-note:juemian-deng/engram": {
+      "expires": "2026-12-30T01:00:33.273603+00:00",
+      "id": "repo-note:juemian-deng/engram",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "juemian-deng/engram",
+      "status": "rejected",
+      "timestamp": "2026-11-30T01:00:33.273603+00:00"
     },
     "repo-note:juliannojungle/gc9a01-overlay": {
       "expires": "2027-02-26T23:00:33.275417+00:00",
@@ -24834,6 +24874,15 @@
       "repo": "mhwlng/arduino-albumcover",
       "status": "rejected",
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
+    },
+    "repo-note:miaokingsoft/touchbot-esp32": {
+      "expires": "2026-12-30T01:00:33.273603+00:00",
+      "id": "repo-note:miaokingsoft/touchbot-esp32",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "miaokingsoft/touchbot-esp32",
+      "status": "rejected",
+      "timestamp": "2026-11-30T01:00:33.273603+00:00"
     },
     "repo-note:michtronics/axloratnc": {
       "expires": "2026-12-18T09:00:32.863482+00:00",
@@ -26410,6 +26459,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
+    "repo-note:qyhhhh/bleremotebrideg": {
+      "expires": "2026-12-30T01:00:33.273603+00:00",
+      "id": "repo-note:qyhhhh/bleremotebrideg",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "qyhhhh/bleremotebrideg",
+      "status": "rejected",
+      "timestamp": "2026-11-30T01:00:33.273603+00:00"
+    },
     "repo-note:rafacm/vinga": {
       "expires": "2026-12-17T14:00:31.883198+00:00",
       "id": "repo-note:rafacm/vinga",
@@ -27211,6 +27269,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
+    "repo-note:sepfy/libpeer": {
+      "expires": "2026-12-30T00:00:33.581986+00:00",
+      "id": "repo-note:sepfy/libpeer",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'Library'",
+      "repo": "sepfy/libpeer",
+      "status": "rejected",
+      "timestamp": "2026-11-30T00:00:33.581986+00:00"
+    },
     "repo-note:serial-studio/serial-studio": {
       "expires": "2026-12-17T15:00:33.111992+00:00",
       "id": "repo-note:serial-studio/serial-studio",
@@ -27228,6 +27295,15 @@
       "repo": "serialgeist/esp32marauder",
       "status": "rejected",
       "timestamp": "2026-11-14T17:00:55.342931+00:00"
+    },
+    "repo-note:serialx/eink-qemu": {
+      "expires": "2026-12-30T01:00:33.273603+00:00",
+      "id": "repo-note:serialx/eink-qemu",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "serialx/eink-qemu",
+      "status": "rejected",
+      "timestamp": "2026-11-30T01:00:33.273603+00:00"
     },
     "repo-note:sfeli/esp32pro_sht30_epaper": {
       "expires": "2026-12-17T20:00:31.733970+00:00",
@@ -28551,6 +28627,15 @@
       "repo": "todd-herbert/heltec-eink-modules",
       "status": "rejected",
       "timestamp": "2026-11-17T09:00:32.446822+00:00"
+    },
+    "repo-note:toitlang/toit": {
+      "expires": "2026-12-30T00:00:33.581986+00:00",
+      "id": "repo-note:toitlang/toit",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "toitlang/toit",
+      "status": "rejected",
+      "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "repo-note:tom-23/tasmomanager": {
       "expires": "2026-12-29T11:00:33.348608+00:00",
@@ -32601,6 +32686,7 @@
     "advascript/calcputer": "calcputer",
     "advascript/geminiputer": "geminiputer",
     "afetisa/pocket-wui": "pocket-wui",
+    "agharsallah/esp-labs-web": "repo-note:agharsallah/esp-labs-web",
     "agittins/bermuda": "repo-note:agittins/bermuda",
     "agucova/awesome-esp": "repo-note:agucova/awesome-esp",
     "ah2005na": "ah2005na",
@@ -33145,6 +33231,7 @@
     "drrhesus/rhesus-life": "rhesus-life",
     "drrhesus/rhesus-radio-v3": "rhesus-radio-v3",
     "drw41823/pocket-studio-cardputer-adv": "pocket-studio-cardputer-adv",
+    "ducalex/retro-go": "repo-note:ducalex/retro-go",
     "dudanov/iot-uni-dongle": "repo-note:dudanov/iot-uni-dongle",
     "dukeko369/cardputer-drum-machine.git": "cardputer-drum-machine",
     "dunkinkkd/lotei-qflipper": "repo-note:dunkinkkd/lotei-qflipper",
@@ -33224,6 +33311,7 @@
     "espargos/t-dongle-c5-transmitter": "repo-note:espargos/t-dongle-c5-transmitter",
     "esphome/esphome": "esphome",
     "espkvm/espkvm-term": "repo-note:espkvm/espkvm-term",
+    "espresense/espresense": "repo-note:espresense/espresense",
     "espressif/esp-claw": "esp-claw",
     "espressif/esp-hosted-mcu": "esp-hosted-mcu",
     "evert-arias/easybutton": "repo-note:evert-arias/easybutton",
@@ -33507,6 +33595,7 @@
     "i12bp8/wmbuster-adv": "wmbuster-adv",
     "iainiscreative/awesome-nodebots": "repo-note:iainiscreative/awesome-nodebots",
     "iamjond/samsung-smartthings-hub": "repo-note:iamjond/samsung-smartthings-hub",
+    "iandchasse/silkscreen-pcb": "repo-note:iandchasse/silkscreen-pcb",
     "icingtomato/stickc-resistor-calculator": "stickc-resistor-calculator",
     "id8872/cardputer-squawkbox": "cardputer-squawkbox",
     "ideealab/wheecon-for-whee-arhackathon": "wheecon-for-whee-arhackathon",
@@ -33650,6 +33739,7 @@
     "jtroyer76/esp32_winkeyer": "esp32-winkeyer",
     "juanpabloaj/lolin_d32_waveshare": "repo-note:juanpabloaj/lolin_d32_waveshare",
     "judasgutenberg/esp8266_remotecontrol": "repo-note:judasgutenberg/esp8266_remotecontrol",
+    "juemian-deng/engram": "repo-note:juemian-deng/engram",
     "juicecultus/crosspoint-reader-papers3": "crosspoint-reader-papers3",
     "juicecultus/epub-m5stack-paper-s3": "epub-m5stack-paper-s3",
     "juliannojungle/gc9a01-overlay": "repo-note:juliannojungle/gc9a01-overlay",
@@ -34903,6 +34993,7 @@
     "mhrsntrk/ask-master": "ask-master",
     "mhwlng/arduino-albumcover": "repo-note:mhwlng/arduino-albumcover",
     "mi-bee-studio/seeed-xiao-esp32c5": "seeed-xiao-esp32c5",
+    "miaokingsoft/touchbot-esp32": "repo-note:miaokingsoft/touchbot-esp32",
     "michaelrizn/hi5stack-m5stack-papsers3-m5papers3": "hi5stack-m5stack-papsers3-m5papers3",
     "michtronics/axloratnc": "repo-note:michtronics/axloratnc",
     "micokonsep/flipcard-papers3": "flipcard-papers3",
@@ -35262,6 +35353,7 @@
     "quietsystems5171/waves-renaissance-bass": "repo-note:quietsystems5171/waves-renaissance-bass",
     "quixotesystems/nostrastic": "repo-note:quixotesystems/nostrastic",
     "qwertyuu/cardputer-adv-tracker": "cardputer-adv-tracker",
+    "qyhhhh/bleremotebrideg": "repo-note:qyhhhh/bleremotebrideg",
     "r0sin/alpha-buddy": "alpha-buddy",
     "r3dfish/heavenlypointer": "heavenlypointer",
     "r3dfish/m5cores3bluebox": "m5cores3bluebox",
@@ -35447,9 +35539,11 @@
     "seeed-studio/seeed-ambd-firmware": "repo-note:seeed-studio/seeed-ambd-firmware",
     "sekdisorkf944sskixozad/m5stack_gw_catm_v3.git": "m5stack-gw-catm-v3",
     "semper-ad-fundum/vangelis": "repo-note:semper-ad-fundum/vangelis",
+    "sepfy/libpeer": "repo-note:sepfy/libpeer",
     "serginator/cardputer-mouse-jiggler": "cardputer-mouse-jiggler",
     "serial-studio/serial-studio": "repo-note:serial-studio/serial-studio",
     "serialgeist/esp32marauder": "esp32marauder",
+    "serialx/eink-qemu": "repo-note:serialx/eink-qemu",
     "servantos/vrsticks3": "vrsticks3",
     "sfeli/esp32pro_sht30_epaper": "repo-note:sfeli/esp32pro_sht30_epaper",
     "sfoulad/midad-by-foulad": "repo-note:sfoulad/midad-by-foulad",
@@ -35706,6 +35800,7 @@
     "tobozo/wifichanviz": "wifichanviz",
     "todd-herbert/heltec-213r-v2": "repo-note:todd-herbert/heltec-213r-v2",
     "todd-herbert/heltec-eink-modules": "repo-note:todd-herbert/heltec-eink-modules",
+    "toitlang/toit": "repo-note:toitlang/toit",
     "tom-23/tasmomanager": "repo-note:tom-23/tasmomanager",
     "tombueng/luxdmx": "luxdmx",
     "tomcasa/m5cardputer-webradio-fr": "m5cardputer-webradio-fr",
