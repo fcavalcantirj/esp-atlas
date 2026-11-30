@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import DonateLink from "@/components/DonateLink";
 import FirmwareReadme from "@/components/firmware/FirmwareReadme";
 import FirmwareViewTracker from "@/components/firmware/FirmwareViewTracker";
 import JsonLd from "@/components/JsonLd";
@@ -108,6 +109,7 @@ export default function FirmwareDetailView({
         {rows.length === 0 ? <p className="muted">No boards recorded for this firmware yet.</p> : <RecipeGroupList rows={rows} />}
       </section>
       {readmeSection ?? <FirmwareReadme firmware={firmware} readme={readme} />}
+      <DonateLink placement="firmware" variant="inline" />
     </main>
   );
 }

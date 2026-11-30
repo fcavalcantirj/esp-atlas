@@ -479,6 +479,23 @@ jobs:
         run: |
           if [ -f trusted/scripts/monetization_guard.py ]; then python3 -I trusted/scripts/monetization_guard.py --repo pr; else echo "monetization guard: jr-trusted predates scripts/monetization_guard.py; skipped until a person moves the tag (DEPLOY.md, Moving jr-trusted)"; fi
 
+  funding-agreement:
+    # SPEC-monetization.md §3: the site's donation links come from .github/FUNDING.yml (a Vercel build cannot read
+    # Actions variables); the owner's repo variables SPONSORS_URL / KOFI_URL must agree with it in both directions.
+    # Fork pull requests receive no repo variables, so they skip; main and same-repo PRs always run.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: FUNDING.yml and the repo variables name the same donation pages
+        env:
+          SPONSORS_URL: ${{ vars.SPONSORS_URL }}
+          KOFI_URL: ${{ vars.KOFI_URL }}
+        run: python3 scripts/funding_check.py
+
   jr-lock-install:
     # Recipe/install verification of jr/runtime-lock/ on x86_64 with a CI-built esptool wheel,
     # NOT proof of the Pi archive (aarch64). Downloads hash-pinned wheels + the esptool sdist,

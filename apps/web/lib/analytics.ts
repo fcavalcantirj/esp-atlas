@@ -41,6 +41,8 @@ export type EventName =
   | "theme_change"
   | "font_size_change"
   | "outbound_click"
+  // Donations (SPEC-monetization.md §3): a click on the GitHub Sponsors / Ko-fi link, footer or firmware page.
+  | "donate_click"
   | "api_error"
   | "not_found"
   | "shelf_see_all"

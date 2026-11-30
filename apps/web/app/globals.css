@@ -3114,3 +3114,17 @@ html { scroll-behavior: smooth; }
   }
   .site-menu-nav .nav-link { justify-content: flex-start; }
 }
+
+/* Donations (SPEC-monetization.md §3): the firmware page's closing line. */
+.donate-inline {
+  margin-top: 2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.donate-inline .donate-link {
+  color: var(--fg);
+}
+
