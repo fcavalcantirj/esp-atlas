@@ -451,6 +451,21 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -I trusted/scripts/jr_pr_guard.py --repo pr
 
+  monetization-guard:
+    # SPEC-monetization.md §5: a monetization change never touches a record, a recipe status, ranking, search or
+    # SEO, data/buy.json never rides with another data change, and the monetization modules import only their
+    # allow-list. Offline; stdlib only.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Money never touches a fact, a verdict, ranking or SEO
+        run: python3 scripts/monetization_guard.py
+
   jr-lock-install:
     # Recipe/install verification of jr/runtime-lock/ on x86_64 with a CI-built esptool wheel,
     # NOT proof of the Pi archive (aarch64). Downloads hash-pinned wheels + the esptool sdist,

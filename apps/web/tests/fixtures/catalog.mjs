@@ -46,3 +46,13 @@ export const boardWithGuide = { ...boardDetail, id: "fixture-board-guide", name:
   sources: [{ field: "getting_started", url: GETTING_STARTED_URL, verified: "2026-11-28" }] };
 export const boardUncitedGuide = { ...boardDetail, id: "fixture-board-uncited", name: "Fixture board uncited",
   frontmatter: { getting_started: GETTING_STARTED_URL }, sources: [{ field: "*", url: "https://example.com", verified: "2026-11-28" }] };
+
+// Where to buy (SPEC-monetization.md §2), synthetic: one store with an affiliate variable set by the Playwright config
+// (AFFILIATE_EXAMPLE_COM) and one without, so both the labelled and the plain link render.
+export const buyFixtureBoard = { board: "fixture-board", entries: [
+  { vendor: "Fixture Maker", url: "https://shop.example.com/products/fixture-board", kind: "maker-store",
+    proof: "cited-product-page", evidence: { cited_url: "https://shop.example.com/products/fixture-board" }, verified: "2026-11-30" },
+  { vendor: "Other Maker", url: "https://store.example.org/p/fixture-board", kind: "maker-store",
+    proof: "doc-sku", evidence: { cited_url: "https://docs.example.org/fixture-board", sku: "FX1" }, verified: "2026-11-30" },
+] };
+

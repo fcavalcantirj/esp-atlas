@@ -23,6 +23,7 @@ import type { BrandPage, Example, Facets, Firmware, PartDetail, PartRecord, Reci
 import { DEFAULT_SORT } from "./firmware-sort.ts";
 import { apiQueryString, type FirmwareFacets, type FirmwareQuery } from "./firmware-filters.ts";
 import type { BootBoard } from "@/lib/troubleshooter";
+import type { BuyEntry } from "@/lib/buy";
 
 const REVALIDATE_SECONDS = 3600;
 // Every server fetch is tagged so a deletion can be purged on demand (POST /api/revalidate)
@@ -132,6 +133,12 @@ export function dataOrThrow<T>(result: ServerFetchResult<T>, what: string): T {
 
 export function fetchPartDetail(id: string): Promise<ServerFetchResult<PartDetail>> {
   return serverFetch<PartDetail>(`/parts/${encodeURIComponent(id)}`);
+}
+
+/** Where to buy a board (SPEC-monetization.md §2): GET /buy/{board_id}, data/buy.json only. The caller treats any
+ * failure as "no card" — the buy card is optional and never takes a part page down. */
+export function fetchBuy(boardId: string): Promise<ServerFetchResult<{ board: string; entries: BuyEntry[] }>> {
+  return serverFetch<{ board: string; entries: BuyEntry[] }>(`/buy/${encodeURIComponent(boardId)}`);
 }
 
 export function fetchAllPartsResult(): Promise<ServerFetchResult<{ results: PartRecord[] }>> {
