@@ -120,3 +120,24 @@ def test_a_tested_fact_without_its_source_row_fails(drop):
     head = "\n".join(lines[:i] + lines[i + 3:])
     r = check(head=head)
     assert r["result"] == check_lab.FAIL and drop in " ".join(r["problems"])
+
+
+def _job_step():
+    import yaml
+    wf = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github" / "workflows" / "validate.yml").read_text())
+    return next(st["run"] for st in wf["jobs"]["check-lab"]["steps"] if "check_lab.py" in str(st.get("run", "")))
+
+
+def test_before_the_tag_holds_check_lab_the_job_warns_and_passes(tmp_path):
+    import subprocess
+    r = subprocess.run(["bash", "-c", _job_step()], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == 0 and "::warning::check_lab is not at jr-trusted yet" in r.stdout
+
+
+@pytest.mark.parametrize("code,rc", [("raise SystemExit(1)", 1), ("raise SystemExit(0)", 0)])
+def test_once_the_tag_holds_check_lab_its_answer_is_the_jobs(tmp_path, code, rc):
+    import subprocess
+    (tmp_path / "trusted" / "scripts").mkdir(parents=True)
+    (tmp_path / "trusted" / "scripts" / "check_lab.py").write_text(code + "\n")
+    r = subprocess.run(["bash", "-c", _job_step()], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == rc and "::warning::" not in r.stdout

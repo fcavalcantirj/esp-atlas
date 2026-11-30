@@ -183,7 +183,15 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml jsonschema && pip install -r trusted/jr/requirements-image.txt
       - name: Re-check the lab's tested facts this PR adds or changes (PASS / FAIL / INCONCLUSIVE)
-        run: python3 -I trusted/scripts/check_lab.py --pr-dir pr --state-root main
+        # Until a person moves jr-trusted to a commit holding check_lab.py, the gate does not exist at the tag: say so
+        # and pass, rather than a red check on every PR. jr-data-merge (also from the tag) merges no jr/lab-* PR
+        # before then either. Once the gate is at the tag, its FAIL fails this job.
+        run: |
+          if [ ! -f trusted/scripts/check_lab.py ]; then
+            echo "::warning::check_lab is not at jr-trusted yet; the lab's gate (this job and jr-data-merge's lab path) turns on when the tag moves (DEPLOY.md, Moving jr-trusted)"
+            exit 0
+          fi
+          python3 -I trusted/scripts/check_lab.py --pr-dir pr --state-root main
 
   quotes:
     # Every quoted span in a record this PR adds or changes must appear verbatim on a page the record
