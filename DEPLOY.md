@@ -140,6 +140,31 @@ result's error and cost. The Console's "Spend limits" page is a ceiling, not a b
 caps what this lane may spend in a month.
 Stop it: `gh variable set JR_CODE_AUTOMERGE --body 0`. Stop the tick canary: `gh variable set JR_TICK_AUTOMERGE --body 0`.
 
+## Moving jr-trusted (Jr autonomy slice 4, 2026-11-30)
+
+Every trusted gate (the `claims` and `quotes` checks, the demand, receipt, G2, ledger and PR guards, the three canaries,
+the merger and the agent reviewer) runs its code, and every module that code imports, from the `jr-trusted` tag (from the
+workflow change that follows the tag's creation; until then they run from main as before). The
+PR is only data, and the switches and state come from main. `scripts/trusted_closure.py` measures that import closure.
+`scripts/test_trusted_closure.py` keeps it equal to `HUMAN_ONLY` (merged only by a person) plus `TAG_PINNED` (Jr edits
+them on main; a gate sees the change only when the tag moves) in `scripts/code_canary.py`.
+
+- **Who:** the owner or the validator session, and nobody else. A tag ruleset restricts creating, moving and deleting
+  `jr-trusted` to the owner; no workflow, Jr job or agent can move it.
+- **When:** at most once a UTC day, after reading the closure diff at the exact commit you will tag:
+  ```
+  git fetch origin --tags --force
+  python3 scripts/trusted_closure.py --diff jr-trusted origin/main   # the closure modules that changed, then their diff
+  git tag -f jr-trusted <the sha you reviewed> && git push --force origin refs/tags/jr-trusted
+  ```
+  Then log it in the Jr ledger: the old and new shas, both closure hashes, and who reviewed.
+- **Between moves:** Jr's tick produces with main's resolvers while `check_claims` re-derives with the tag's copy. While
+  the two closures differ, a value that fails to re-derive is INCONCLUSIVE, never FAIL. The verdict names both closure
+  hashes and the files that differ, the PR times out as `jr-timeout` (never a veto), and it is regenerated after the tag
+  moves.
+- **No tag, no gate:** a gate job that cannot find `refs/tags/jr-trusted` fails with a message pointing here. It never
+  falls back to main or to the PR.
+
 ## Deploy only when the site changed (2026-11-21)
 
 `apps/web/vercel.json` sets `ignoreCommand: bash scripts/ignore-build.sh` (Vercel's Ignored Build Step: exit 0
