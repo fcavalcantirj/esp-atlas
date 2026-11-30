@@ -176,3 +176,19 @@ def test_read_examples_does_not_call_wizard_again(built_db_path, monkeypatch):
 
     monkeypatch.setattr("esp_atlas_core.examples.wizard", _boom)
     assert read_examples(db_path=built_db_path) == baseline
+
+
+def test_a_firmware_example_carries_its_name_and_only_a_cited_logo(built_db_path, monkeypatch):
+    """site-360 leftovers S2b: the home card shows the firmware's own name and its mark; a logo without its
+    `field: logo` source row never leaves the record (the card draws a monogram instead)."""
+    logo = {"kind": "emoji", "emoji": "\U0001F988", "sha": "2b6ba4d" + "0" * 33}
+    cited = {"id": "cited", "name": "Cited FW", "category": "multi", "capabilities": [], "logo": logo,
+             "sources": [{"field": "logo", "url": "https://github.com/o/r/blob/x/README.md", "verified": "2026-11-30"}]}
+    uncited = {"id": "uncited", "name": "Uncited FW", "category": "multi", "capabilities": [], "logo": logo,
+               "sources": [{"field": "*", "url": "https://github.com/o/r", "verified": "2026-11-30"}]}
+    recipes = [{"id": f"b__{f}", "board": "b", "firmware": f} for f in ("cited", "uncited")]
+    monkeypatch.setattr("esp_atlas_core.examples.list_firmware", lambda: [cited, uncited])
+    monkeypatch.setattr("esp_atlas_core.examples.list_recipes", lambda: recipes)
+    by_id = {e["firmware"]: e for e in _by_kind(generate_examples(db_path=built_db_path), "firmware")}
+    assert by_id["cited"]["name"] == "Cited FW" and by_id["cited"]["logo"] == logo
+    assert by_id["uncited"]["name"] == "Uncited FW" and "logo" not in by_id["uncited"]

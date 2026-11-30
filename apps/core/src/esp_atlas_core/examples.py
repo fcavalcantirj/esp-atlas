@@ -115,6 +115,7 @@ def _firmware_examples():
             "kind": "firmware",
             "group": RUN_FIRMWARE,
             "firmware": fw["id"],
+            "name": fw["name"],
             "count": len(recipes),
         }
         description = describe_firmware(fw)
@@ -129,8 +130,9 @@ def _firmware_examples():
             example["github_as_of"] = popularity["github_as_of"]
         if popularity.get("as_of") is not None:
             example["as_of"] = popularity["as_of"]
-        if isinstance(fw.get("logo"), dict):
-            example["logo"] = fw["logo"]           # cited (validate.py _check_logo_cited); absent = a monogram
+        if isinstance(fw.get("logo"), dict) and any(
+                isinstance(s, dict) and s.get("field") == "logo" for s in fw.get("sources") or []):
+            example["logo"] = fw["logo"]           # only with its source row (cite-or-omit); absent = a monogram
         examples.append(example)
     return examples
 
