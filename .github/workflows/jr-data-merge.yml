@@ -21,20 +21,31 @@ jobs:
   decide:
     runs-on: ubuntu-latest
     steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          fetch-depth: 0   # the merger reads origin/main and fetches each PR head into this repository
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
-          fetch-depth: 0
+          path: main
           persist-credentials: false
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       # data_merge imports demand_canary, which reads frontmatter through esp_atlas_core (yaml, jsonschema).
       # 2026-11-23: without this step every run since #2007 failed (ModuleNotFoundError: No module named 'yaml').
       - name: Install what scripts/data_merge.py imports
-        run: pip install pyyaml jsonschema httpx pypdf && pip install -e apps/core
+        run: pip install pyyaml jsonschema httpx pypdf && pip install -e trusted/apps/core
       - name: Decide and act on every labelled data PR
         env:
           GH_TOKEN: ${{ github.token }}
           JR_TICK_AUTOMERGE: ${{ vars.JR_TICK_AUTOMERGE }}
-        run: python3 scripts/data_merge.py --apply
+        run: python3 -I trusted/scripts/data_merge.py --apply --state-root main
