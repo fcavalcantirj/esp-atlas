@@ -313,9 +313,20 @@ def apply(md: str, mark: dict | None, repo: str, readme_path: str | None, today:
 
 # --- fetching (thin; the rules above are pure) --------------------------------------------------------------------
 
-def _gh(path: str):
+class FetchError(RuntimeError):
+    """A source could not be read. Never "no mark": the record is skipped and keeps its cited logo (review BLOCK of
+    #2282, 2026-11-30: a failed tree or README call used to resolve to a monogram, and --write deleted the logo)."""
+
+
+def _gh(path: str, missing_ok: bool = False):
+    """The API answer; None only for a genuine 404 when `missing_ok` (a repository without a README). Anything else
+    that isn't an answer (5xx, rate limit, network, an empty body) raises FetchError."""
     p = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=60)
-    return json.loads(p.stdout) if p.returncode == 0 and p.stdout.strip() else None
+    if p.returncode == 0 and p.stdout.strip():
+        return json.loads(p.stdout)
+    if missing_ok and "HTTP 404" in (p.stderr or ""):
+        return None
+    raise FetchError(f"gh api {path}: {(p.stderr or 'empty answer').strip()[:160]}")
 
 
 def _get(url: str, limit: int = 2_000_000) -> bytes:
@@ -334,15 +345,16 @@ def resolve_record(fm: dict, emojis: dict, hosts: frozenset) -> tuple[dict | Non
     repo = github_repo(fm.get("url", ""))
     if not repo:
         return None, "", None, None
-    info = _gh(f"repos/{repo}") or {}
+    info = _gh(f"repos/{repo}")
     branch = info.get("default_branch")
-    commit = _gh(f"repos/{repo}/commits/{branch}") if branch else None
-    sha = (commit or {}).get("sha")
+    sha = (_gh(f"repos/{repo}/commits/{branch}") if branch else {}).get("sha")
     if not sha:
-        raise RuntimeError(f"{repo}: no default-branch commit")
-    tree = [t["path"] for t in ((_gh(f"repos/{repo}/git/trees/{sha}?recursive=1") or {}).get("tree") or [])
-            if t.get("type") == "blob"]
-    readme_doc = _gh(f"repos/{repo}/readme?ref={sha}")
+        raise FetchError(f"{repo}: no default-branch commit")
+    tree_doc = _gh(f"repos/{repo}/git/trees/{sha}?recursive=1")
+    if tree_doc.get("truncated") or not isinstance(tree_doc.get("tree"), list):
+        raise FetchError(f"{repo}: the file tree at {sha[:8]} came back truncated or unreadable")
+    tree = [t["path"] for t in tree_doc["tree"] if t.get("type") == "blob"]
+    readme_doc = _gh(f"repos/{repo}/readme?ref={sha}", missing_ok=True)
     readme_path = (readme_doc or {}).get("path")
     readme = base64.b64decode(readme_doc["content"]).decode("utf-8", "replace") if readme_doc else ""
     site = None
@@ -350,8 +362,8 @@ def resolve_record(fm: dict, emojis: dict, hosts: frozenset) -> tuple[dict | Non
     if homepage and _host(homepage) in hosts:
         try:
             site = {"page": homepage, "html": _get(homepage).decode("utf-8", "replace")}
-        except Exception:  # noqa: BLE001 — an unreachable site falls through to the README rules
-            site = None
+        except Exception as e:  # noqa: BLE001 — unreachable is not "no logo": skip, never fall to a lower rule
+            raise FetchError(f"{homepage}: unreachable ({type(e).__name__})") from e
     mark = resolve(repo=repo, sha=sha, fid=fm["id"], name=fm.get("name", ""), tree=tree, readme_path=readme_path,
                    readme=readme, emojis=emojis, site=site, hosts=hosts)
     digest = hashlib.sha256(_get(mark["url"])).hexdigest() if mark and mark["kind"] == "site" else None
@@ -387,7 +399,12 @@ def main(argv=None) -> int:
         problems = verify(data_dir)
         print("\n".join(problems) or "all site logos match their stored sha256")
         return 1 if problems else 0
-    hosts, emojis = load_hosts(), _gh("emojis") or {}
+    hosts = load_hosts()
+    try:
+        emojis = _gh("emojis")
+    except FetchError as e:              # without GitHub's list every shortcode mark would read as "none": stop
+        print(f"STOP   the emoji list is unreadable, nothing written: {e}")
+        return 2
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     for md in sorted(data_dir.glob("*/firmware.md")):
         fid = md.parent.name

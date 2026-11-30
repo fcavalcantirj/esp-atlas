@@ -7,6 +7,8 @@ named banner/logo/<id>; 4 the H1's emoji or GitHub shortcode; 5 nothing (the car
 Fixtures are the shapes measured on the 12 most-demanded firmware's repositories on 2026-11-29."""
 from __future__ import annotations
 
+import pytest
+
 import firmware_logo as fl
 
 SHA = "2b6ba4d" + "0" * 33
@@ -182,3 +184,88 @@ def test_writing_a_real_record_only_inserts_lines_and_round_trips():
     fm, _ = fl._split(out)
     assert fm["logo"]["url"] == site["url"] and fm["sources"][-1]["field"] == "logo"
     assert fl.apply(out, None, REPO, "README.md", "2026-11-29") == real          # removal restores the record exactly
+
+
+# --- review BLOCK of #2282 (2026-11-30): a failed fetch is never "this project has no mark" ---------------------------
+# A transient API or site failure must SKIP the record (keep its cited logo), never resolve to a monogram (which
+# `--write` turns into deleting the logo and its source row) or to a lower rule (Bruce's site logo -> the banner).
+import subprocess as _sp
+
+SHA40 = "a" * 40
+
+
+class _Proc:
+    def __init__(self, code=0, out="", err=""):
+        self.returncode, self.stdout, self.stderr = code, out, err
+
+
+def _fake_gh(monkeypatch, answers):
+    """answers: {path-prefix: (code, json-or-'', stderr)}; the first matching prefix answers."""
+    import json as _json
+    def run(cmd, **kw):
+        path = cmd[-1]
+        for prefix, (code, body, err) in answers.items():
+            if path.startswith(prefix):
+                return _Proc(code, _json.dumps(body) if body != "" else "", err)
+        raise AssertionError(f"unexpected gh call {path}")
+    monkeypatch.setattr(fl.subprocess, "run", run)
+
+
+RECORD = {"id": "meshtastic", "name": "Meshtastic", "url": "https://github.com/meshtastic/firmware"}
+OK = {"repos/meshtastic/firmware/commits/": (0, {"sha": SHA40}, ""),
+      "repos/meshtastic/firmware/git/trees/": (0, {"tree": [{"path": "README.md", "type": "blob"}]}, ""),
+      "repos/meshtastic/firmware/readme": (0, {"path": "README.md", "content": ""}, ""),
+      "repos/meshtastic/firmware": (0, {"default_branch": "main", "homepage": ""}, "")}
+
+
+@pytest.mark.parametrize("failing", ["repos/meshtastic/firmware/git/trees/", "repos/meshtastic/firmware/readme"])
+def test_a_failed_tree_or_readme_call_raises_into_skip_never_a_monogram(monkeypatch, failing):
+    answers = {**OK, failing: (1, "", "gh: Server Error (HTTP 502)")}
+    _fake_gh(monkeypatch, answers)
+    with pytest.raises(RuntimeError):
+        fl.resolve_record(RECORD, {}, frozenset())
+
+
+def test_a_readme_404_is_a_repository_without_a_readme_not_an_error(monkeypatch):
+    _fake_gh(monkeypatch, {**OK, "repos/meshtastic/firmware/readme": (1, "", "gh: Not Found (HTTP 404)")})
+    mark, repo, readme_path, digest = fl.resolve_record(RECORD, {}, frozenset())
+    assert mark is None and readme_path is None and repo == "meshtastic/firmware"
+
+
+def test_an_unreachable_allowlisted_site_raises_never_falls_to_the_banner(monkeypatch):
+    _fake_gh(monkeypatch, {**OK, "repos/meshtastic/firmware": (0, {"default_branch": "main",
+                                                                  "homepage": "https://bruce.computer"}, "")})
+    def down(url, limit=2_000_000):
+        raise OSError("connection reset")
+    monkeypatch.setattr(fl, "_get", down)
+    with pytest.raises(RuntimeError):
+        fl.resolve_record(RECORD, {}, frozenset({"bruce.computer"}))
+
+
+def test_a_failed_emoji_list_stops_the_run_before_any_record_is_written(monkeypatch, tmp_path, capsys):
+    d = tmp_path / "data" / "firmware" / "fennek"
+    d.mkdir(parents=True)
+    md = d / "firmware.md"
+    before = "---\nid: fennek\nname: Fennek\nurl: https://github.com/o/r\nlogo:\n  kind: emoji\n  emoji: x\n  sha: " + SHA40 + "\nsources:\n- field: logo\n  url: https://github.com/o/r/blob/x/README.md\n  verified: '2026-11-30'\n---\n"
+    md.write_text(before)
+    monkeypatch.setattr(fl, "ROOT", tmp_path)
+    monkeypatch.setattr(fl, "load_hosts", lambda: frozenset())
+    _fake_gh(monkeypatch, {"emojis": (1, "", "gh: API rate limit exceeded (HTTP 403)")})
+    assert fl.main(["--write"]) != 0
+    assert md.read_text() == before
+
+
+def test_a_record_whose_fetch_fails_is_skipped_and_left_exactly_as_it_was(monkeypatch, tmp_path, capsys):
+    d = tmp_path / "data" / "firmware" / "meshtastic"
+    d.mkdir(parents=True)
+    md = d / "firmware.md"
+    before = ("---\nid: meshtastic\nname: Meshtastic\nurl: https://github.com/meshtastic/firmware\nlogo:\n  kind: file\n"
+              f"  url: https://raw.githubusercontent.com/meshtastic/firmware/{SHA40}/logo.png\n  sha: {SHA40}\nsources:\n"
+              "- field: logo\n  url: https://github.com/meshtastic/firmware/blob/x/logo.png\n  verified: '2026-11-30'\n---\n")
+    md.write_text(before)
+    monkeypatch.setattr(fl, "ROOT", tmp_path)
+    monkeypatch.setattr(fl, "load_hosts", lambda: frozenset())
+    _fake_gh(monkeypatch, {"emojis": (0, {}, ""), **OK,
+                           "repos/meshtastic/firmware/git/trees/": (1, "", "gh: Server Error (HTTP 502)")})
+    assert fl.main(["--write"]) == 0
+    assert md.read_text() == before and "SKIP   meshtastic" in capsys.readouterr().out
