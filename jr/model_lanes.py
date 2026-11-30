@@ -396,18 +396,28 @@ def _reset(root: Path, start: str | None) -> None:
 
 
 def openai_coding(entry: dict, prompt: str, workdir: str, env: dict, context: dict) -> dict:
-    from agents import Agent, ModelSettings, Runner, function_tool, set_tracing_disabled
-    from agents.exceptions import MaxTurnsExceeded
-    import openai
-    from openai.types.shared import Reasoning
+    model = context.get("model")
+    base = _proxy_base(env) if model is None else None          # no proxy configured: not_configured, before any import
+    # The SDK is optional on an interpreter: without jr/requirements-agents.txt (the runner until its job-user
+    # migration) this lane is not configured, a provider failure, and the policy falls through to the Claude delegate.
+    # An ImportError escaping here killed the delegate with no verdict line (#2293's BLOCK, 2026-11-30).
+    try:
+        from agents import Agent, ModelSettings, Runner, function_tool, set_tracing_disabled
+        from agents.exceptions import MaxTurnsExceeded
+        import openai
+        from openai.types.shared import Reasoning
+    except ImportError as e:
+        raise ProviderFailure("not_configured", f"openai-agents missing (jr/requirements-agents.txt): {e}") from e
 
     root = Path(workdir).resolve()
     start = context.get("start") or subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True,
                                                    text=True).stdout.strip()
-    model = context.get("model")
     if model is None:
-        from agents import OpenAIResponsesModel
-        client = openai.AsyncOpenAI(base_url=_proxy_base(env), api_key="via-proxy", max_retries=2, timeout=600)
+        try:
+            from agents import OpenAIResponsesModel
+        except ImportError as e:
+            raise ProviderFailure("not_configured", f"openai-agents missing (jr/requirements-agents.txt): {e}") from e
+        client = openai.AsyncOpenAI(base_url=base, api_key="via-proxy", max_retries=2, timeout=600)
         model = OpenAIResponsesModel(model=entry["model"], openai_client=client)
     set_tracing_disabled(True)
     ws = Workspace(root, python=context.get("python") or sys.executable, env=env, writable=context.get("writable") or ())
