@@ -240,6 +240,8 @@ class ExampleRecord(BaseModel):
     #: needs-examples, whose query already says what they select for.
     description: Optional[str] = None
     firmware: Optional[str] = None
+    #: The firmware's own name (the home card's title); absent on needs-examples.
+    name: Optional[str] = None
     needs: Optional[WizardNeeds] = None
     count: int
     #: A firmware-kind example's popularity, carried through from its

@@ -515,6 +515,29 @@ def test_a_failing_snapshot_warns_but_never_aborts(wt_dir):
     assert r.data_row is None
 
 
+def test_the_home_order_rides_the_commit_when_written_and_never_aborts(wt_dir):
+    """site-360 leftovers S2b: the weekly docs/telemetry/home-order.json joins the tick's commit like the snapshot."""
+    calls = []
+    def order(root, date):
+        calls.append((root, date))
+        (root / "docs" / "telemetry").mkdir(parents=True, exist_ok=True)
+        (root / "docs" / "telemetry" / "home-order.json").write_text("{}\n")
+        return "docs/telemetry/home-order.json"
+    git = git_ok(wt_dir)
+    r = run(git=git, gh=gh_ok(), home_order=order)
+    assert not r.aborted and calls == [(wt_dir, "2026-09-05")]
+    assert "docs/telemetry/home-order.json" in r.paths
+    r = run(git=git_ok(wt_dir), gh=gh_ok(), home_order=lambda root, date: None)       # not due: nothing joins
+    assert "docs/telemetry/home-order.json" not in r.paths
+    def boom(root, date):
+        raise RuntimeError("offline")
+    r = run(git=git_ok(wt_dir), gh=gh_ok(), home_order=boom)
+    assert not r.aborted and any("home order failed" in w for w in r.warnings)
+    called = []
+    run(dry_run=True, git=git_ok(wt_dir), gh=gh_ok(), home_order=lambda root, date: called.append(1))
+    assert called == []                                                               # never on a dry run
+
+
 # --- demand steering (SPEC-demand-steering.md) -------------------------------------------------
 
 def _demand_snap(stale=False, age_days=0, items=None, date="2026-09-05"):

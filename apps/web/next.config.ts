@@ -1,4 +1,10 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { NextConfig } from "next";
+
+// Firmware logos (jr/firmware_logo.py): repository images pinned to a commit on raw.githubusercontent.com, and website
+// images only from the hosts in schema/logo-hosts.json (a host joins by reviewed PR). Nothing else is optimized.
+const logoHosts: string[] = JSON.parse(readFileSync(join(process.cwd(), "..", "..", "schema", "logo-hosts.json"), "utf8")).hosts;
 
 const nextConfig: NextConfig = {
   agentRules: false,
@@ -9,7 +15,14 @@ const nextConfig: NextConfig = {
   experimental: { inlineCss: true },
   // The sitemap reads the git-dated <lastmod> file that scripts/data-lastmod.mjs writes during the build
   // (lib/sitemap-lastmod.ts); it is read with fs at request time, so it is traced into the function explicitly.
-  outputFileTracingIncludes: { "/sitemap.xml": ["./lib/generated/data-lastmod.json"] },
+  // The home reads its card order (lib/home-order.ts) the same way: copied from docs/telemetry at build.
+  outputFileTracingIncludes: { "/sitemap.xml": ["./lib/generated/data-lastmod.json"], "/": ["./lib/generated/home-order.json"] },
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "raw.githubusercontent.com", pathname: "/**" },
+      ...logoHosts.map((hostname) => ({ protocol: "https" as const, hostname, pathname: "/**" })),
+    ],
+  },
   // /, /wizard and /debug render at request time (never the empty build page). Vercel's CDN, and only it, caches
   // each render per deployment for five minutes and serves it stale while it refreshes, so they stay as fast as
   // the old ISR page; browsers still get Next's private, no-cache header (2026-11-28 preview spike).
