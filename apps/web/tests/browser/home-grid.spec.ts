@@ -91,6 +91,21 @@ test("the search line follows the grid and the interactive atlas is linked once"
   expect(atlas.map((t) => t.trim())).toEqual(["The interactive atlas"]);
 });
 
+// The shelf's design language on the first screen (owner, 2026-11-30: "missing orange details, look below, then
+// cards up"): the shelf's one-line description under the name, and the "GitHub repo · as of …" provenance kept in the
+// glance's title and aria-label instead of its own line (the shelf below and the record page still draw it).
+test("a home card carries the shelf's description and keeps its provenance in the glance's title", async ({ page }) => {
+  await page.goto("/");
+  const first = page.locator(".home-card").first();
+  await expect(first.locator(".home-card-desc")).toHaveText("Multi-tool · wifi");
+  await expect(page.locator(".home-card .popularity-glance-scope")).toHaveCount(0);
+  await expect(first.locator(".popularity-glance")).toHaveAttribute("title", /GitHub repo · /);
+  await expect(first.locator(".popularity-glance")).toHaveAttribute("aria-label", /GitHub repo · /);
+  await expect(page.locator(".example-card .popularity-glance-scope").first()).toBeVisible();   // the shelf keeps it
+  const noDesc = page.locator('.home-card[href="/firmware/fixture-02"]');
+  await expect(noDesc.locator(".home-card-desc")).toHaveCount(0);                                // none, no blank line
+});
+
 // The cards' accent (owner, 2026-11-30: "where's the orange details?"): screenshots for the PR when HOME_SHOTS is set.
 for (const [w, h] of [[390, 844], [1440, 900]] as const) {
   for (const scheme of ["light", "dark"] as const) {

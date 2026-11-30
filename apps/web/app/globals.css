@@ -3002,7 +3002,7 @@ html { scroll-behavior: smooth; }
   position: relative;               /* the corner chevron (.home-card::after) */
   display: grid;
   grid-template-columns: 2.5rem minmax(0, 1fr);
-  grid-template-areas: "mark name" "mark line" "glance glance";
+  grid-template-areas: "mark name" "mark desc" "mark line" "glance glance";
   align-items: center;
   gap: 0.15rem 0.6rem;
   height: 100%;
@@ -3055,6 +3055,16 @@ html { scroll-behavior: smooth; }
    mixes 15% toward --fg so it stays AA in both themes: light 4.92:1, dark 6.51:1 (at rest 5.02 / 6.99 on --surface).
    lib/home-card-accent.test.ts recomputes both from the tokens. */
 .home-card-line { grid-area: line; font-family: var(--font-data); font-size: var(--t-xs); color: var(--accent); }
+/* the shelf's one-line description under the name (.example-card-desc), clamped to one line */
+.home-card-desc {
+  grid-area: desc;
+  font-size: var(--t-xs);
+  line-height: var(--lead-snug);
+  color: var(--muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .home-card-count { white-space: nowrap; }      /* a narrow card breaks after the dot, never inside "N boards" */
 .home-card:hover .home-card-line,
 .home-card:focus-visible .home-card-line { color: color-mix(in srgb, var(--accent) 85%, var(--fg)); }

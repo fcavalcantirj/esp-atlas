@@ -15,7 +15,7 @@ createServer((req, res) => {
   if (req.method === "OPTIONS") { res.end(); return; }
   const path = url.pathname;
   const payload = path === "/firmware" ? { results: orderedFirmware(url.searchParams.get("sort")), total: firmware.length }
-    : path === "/examples" ? { results: firmware.map(f => ({ kind: "firmware", id: f.id, firmware: f.id, label: f.name, name: f.name, group: "run-firmware", count: f.boards, stars: f.popularity.stars, forks: f.popularity.forks, as_of: f.popularity.as_of, github_as_of: f.popularity.github_as_of, ...(EXAMPLE_LOGOS[f.id] ? { logo: EXAMPLE_LOGOS[f.id] } : {}) })) }
+    : path === "/examples" ? { results: firmware.map(f => ({ kind: "firmware", id: f.id, firmware: f.id, label: f.name, name: f.name, description: f.id === "fixture-02" ? undefined : "Multi-tool · wifi", group: "run-firmware", count: f.boards, stars: f.popularity.stars, forks: f.popularity.forks, as_of: f.popularity.as_of, github_as_of: f.popularity.github_as_of, ...(EXAMPLE_LOGOS[f.id] ? { logo: EXAMPLE_LOGOS[f.id] } : {}) })) }
     : path === "/facets" ? facets : path === "/intent" ? intent : path.startsWith("/run/") ? guide : path === "/build" ? build
     : ["/wizard", "/search", "/parts"].includes(path) ? { results: [board] }
     : path.startsWith("/firmware/") ? firmware.find(f => f.id === path.split("/").pop())
