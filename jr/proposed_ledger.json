@@ -15489,7 +15489,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-11-30T15:00:36.278843+00:00"
+      "timestamp": "2026-11-30T16:00:34.890626+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -31363,6 +31363,12 @@
       "timestamp": "2026-11-15T14:00:31.673907+00:00"
     },
     "spaceu-cardcomm": {
+      "aliases": [
+        {
+          "id": "spaceu-cardcomm",
+          "repo": "jsaludes/spaceu-cardcomm"
+        }
+      ],
       "expires": "2026-12-14T21:00:55.045531+00:00",
       "id": "spaceu-cardcomm",
       "pr_ref": null,
@@ -34640,6 +34646,7 @@
     "jrdntnnr/m5chord": "m5chord",
     "jrydval/m5cardputer-env-iv-app": "m5cardputer-env-iv-app",
     "jsaludes/mccc": "mccc",
+    "jsaludes/spaceu-cardcomm": "spaceu-cardcomm",
     "jtcozart/atom-artificial-horizon": "atom-artificial-horizon",
     "jtcozart/atom-plane-tracker": "atom-plane-tracker",
     "jtenniswood/espframe": "repo-note:jtenniswood/espframe",
