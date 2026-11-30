@@ -30,7 +30,7 @@ ROOTS = ("scripts", "jr", "apps/core/src", "apps/api/src")
 GATES = ("scripts/check_claims.py", "scripts/check_quotes.py", "scripts/demand_guard.py", "scripts/demand_canary.py",
          "scripts/receipt_guard.py", "scripts/tick_canary.py", "scripts/g2_guard.py", "scripts/ledger_guard.py",
          "scripts/jr_pr_guard.py", "scripts/validate_main.py", "scripts/code_canary.py", "scripts/data_merge.py",
-         "jr/agent_review.py")
+         "jr/agent_review.py", "scripts/monetization_guard.py")
 
 
 def _resolve(root: Path, name: str) -> Path | None:

@@ -454,17 +454,30 @@ jobs:
   monetization-guard:
     # SPEC-monetization.md §5: a monetization change never touches a record, a recipe status, ranking, search or
     # SEO, data/buy.json never rides with another data change, and the monetization modules import only their
-    # allow-list. Offline; stdlib only.
+    # allow-list. A trusted gate (Jr autonomy slice 4): its code comes from the `jr-trusted` tag and reads the PR
+    # checkout. Until a person moves the tag past this script, the step says it skipped (DEPLOY.md, Moving jr-trusted).
     runs-on: ubuntu-latest
     steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
       - uses: actions/checkout@v4
         with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: pr
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Money never touches a fact, a verdict, ranking or SEO
-        run: python3 scripts/monetization_guard.py
+        run: |
+          if [ -f trusted/scripts/monetization_guard.py ]; then python3 -I trusted/scripts/monetization_guard.py --repo pr; else echo "monetization guard: jr-trusted predates scripts/monetization_guard.py; skipped until a person moves the tag (DEPLOY.md, Moving jr-trusted)"; fi
 
   jr-lock-install:
     # Recipe/install verification of jr/runtime-lock/ on x86_64 with a CI-built esptool wheel,

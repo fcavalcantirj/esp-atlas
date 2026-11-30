@@ -136,15 +136,25 @@ def test_green_on_a_monetization_pr_that_touches_only_its_own_paths(repo, capsys
     assert "::error::" not in capsys.readouterr().out
 
 
-def test_ci_runs_the_guard_with_full_history():
+def test_ci_runs_the_guard_from_the_trusted_tag_against_the_pr():
+    """Like every gate since Jr autonomy slice 4: the guard's code comes from `jr-trusted` (a PR cannot edit its own
+    guard into passing), it reads the PR checkout, and until the tag carries the script it says it skipped."""
     import yaml
     jobs = yaml.safe_load((REPO / ".github" / "workflows" / "validate.yml").read_text())["jobs"]
-    job = jobs["monetization-guard"]
-    steps = job["steps"]
-    assert any(s.get("run") == "python3 scripts/monetization_guard.py" for s in steps)
-    checkout = next(s for s in steps if str(s.get("uses", "")).startswith("actions/checkout"))
-    assert checkout["with"]["fetch-depth"] == 0
-    assert "continue-on-error" not in job and not any("continue-on-error" in s for s in steps)
+    steps = jobs["monetization-guard"]["steps"]
+    run = next(s["run"] for s in steps if "monetization_guard.py" in (s.get("run") or ""))
+    assert "python3 -I trusted/scripts/monetization_guard.py --repo pr" in run
+    assert "if [ -f trusted/scripts/monetization_guard.py ]" in run and "skipped" in run
+    pr = next(s for s in steps if (s.get("with") or {}).get("path") == "pr")
+    assert pr["with"]["fetch-depth"] == 0
+    assert "continue-on-error" not in jobs["monetization-guard"]
+
+
+def test_the_guard_is_a_human_only_trusted_gate():
+    import code_canary as cc
+    import trusted_closure as tc
+    assert "scripts/monetization_guard.py" in tc.GATES
+    assert cc.is_human_only("scripts/monetization_guard.py")
 
 
 def test_nested_monetization_modules_are_import_checked_too(tmp_path):
