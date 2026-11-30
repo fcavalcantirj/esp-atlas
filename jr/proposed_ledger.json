@@ -15489,7 +15489,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-11-30T09:00:33.283308+00:00"
+      "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -19433,6 +19433,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
+    "repo-note:0xjmux/iot_leddriver_hw": {
+      "expires": "2026-12-30T10:00:33.509802+00:00",
+      "id": "repo-note:0xjmux/iot_leddriver_hw",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'Driver'",
+      "repo": "0xjmux/iot_leddriver_hw",
+      "status": "rejected",
+      "timestamp": "2026-11-30T10:00:33.509802+00:00"
+    },
     "repo-note:0xnura/badusb_payloadbuilder": {
       "expires": "2026-12-19T05:00:32.307897+00:00",
       "id": "repo-note:0xnura/badusb_payloadbuilder",
@@ -19513,6 +19522,15 @@
       "repo": "463n7/cerberus-dev-board",
       "status": "rejected",
       "timestamp": "2026-11-18T02:00:31.876893+00:00"
+    },
+    "repo-note:62fixolab/printer-tools-app": {
+      "expires": "2026-12-30T10:00:33.509802+00:00",
+      "id": "repo-note:62fixolab/printer-tools-app",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "62fixolab/printer-tools-app",
+      "status": "rejected",
+      "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:7wp81x/nrsuite-android": {
       "expires": "2026-12-28T13:00:33.136329+00:00",
@@ -20198,6 +20216,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T04:00:31.917403+00:00"
     },
+    "repo-note:aurelienchartier29-netizen/tuxrgb": {
+      "expires": "2026-12-30T10:00:33.509802+00:00",
+      "id": "repo-note:aurelienchartier29-netizen/tuxrgb",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "aurelienchartier29-netizen/tuxrgb",
+      "status": "rejected",
+      "timestamp": "2026-11-30T10:00:33.509802+00:00"
+    },
     "repo-note:austinmesh/bridger": {
       "expires": "2026-12-29T09:00:33.401688+00:00",
       "id": "repo-note:austinmesh/bridger",
@@ -20368,6 +20395,15 @@
       "repo": "batear-io/batear",
       "status": "rejected",
       "timestamp": "2026-11-17T07:00:32.097367+00:00"
+    },
+    "repo-note:bax137/klipper-leds": {
+      "expires": "2026-12-30T10:00:33.509802+00:00",
+      "id": "repo-note:bax137/klipper-leds",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "bax137/klipper-leds",
+      "status": "rejected",
+      "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:bblanchon/arduinojson": {
       "expires": "2026-12-17T00:00:31.875326+00:00",
@@ -23807,6 +23843,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T01:00:31.817229+00:00"
     },
+    "repo-note:kfox/c64cast": {
+      "expires": "2026-12-30T10:00:33.509802+00:00",
+      "id": "repo-note:kfox/c64cast",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "kfox/c64cast",
+      "status": "rejected",
+      "timestamp": "2026-11-30T10:00:33.509802+00:00"
+    },
     "repo-note:khlebobul/esp_ble_finder": {
       "expires": "2026-12-27T23:00:33.239975+00:00",
       "id": "repo-note:khlebobul/esp_ble_finder",
@@ -24868,6 +24913,15 @@
       "repo": "manzolo/wio-terminal-modern-tls",
       "status": "rejected",
       "timestamp": "2026-11-29T21:00:33.353524+00:00"
+    },
+    "repo-note:marcellieb/musicsync": {
+      "expires": "2026-12-30T10:00:33.509802+00:00",
+      "id": "repo-note:marcellieb/musicsync",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "marcellieb/musicsync",
+      "status": "rejected",
+      "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:marekwo/mc-webui": {
       "expires": "2026-12-17T09:00:32.446822+00:00",
@@ -27461,6 +27515,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T23:00:31.883511+00:00"
     },
+    "repo-note:sascha432/esp8266-kfc-fw": {
+      "expires": "2026-12-30T10:00:33.509802+00:00",
+      "id": "repo-note:sascha432/esp8266-kfc-fw",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sascha432/esp8266-kfc-fw",
+      "status": "rejected",
+      "timestamp": "2026-11-30T10:00:33.509802+00:00"
+    },
     "repo-note:satsdisco/meshngr": {
       "expires": "2026-12-27T10:00:33.186406+00:00",
       "id": "repo-note:satsdisco/meshngr",
@@ -27595,6 +27658,15 @@
       "repo": "seanchangx/qbit",
       "status": "rejected",
       "timestamp": "2026-11-18T01:00:32.420498+00:00"
+    },
+    "repo-note:sebedard-creator/ambiplex": {
+      "expires": "2026-12-30T10:00:33.509802+00:00",
+      "id": "repo-note:sebedard-creator/ambiplex",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sebedard-creator/ambiplex",
+      "status": "rejected",
+      "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:seeed-projects/recamera-2002-cpp-dev": {
       "expires": "2026-12-29T21:00:33.353524+00:00",
@@ -28550,6 +28622,15 @@
       "status": "rejected",
       "timestamp": "2026-11-28T10:00:33.393246+00:00"
     },
+    "repo-note:stanleyondrus/ledboxv3": {
+      "expires": "2026-12-30T10:00:33.509802+00:00",
+      "id": "repo-note:stanleyondrus/ledboxv3",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "stanleyondrus/ledboxv3",
+      "status": "rejected",
+      "timestamp": "2026-11-30T10:00:33.509802+00:00"
+    },
     "repo-note:stanleyondrus/reterminalem": {
       "expires": "2026-12-25T21:00:33.420028+00:00",
       "id": "repo-note:stanleyondrus/reterminalem",
@@ -29350,6 +29431,15 @@
       "repo": "valerio-vaccaro/sfyl-wallet",
       "status": "rejected",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
+    },
+    "repo-note:vandalon/ultimatrix": {
+      "expires": "2026-12-30T10:00:33.509802+00:00",
+      "id": "repo-note:vandalon/ultimatrix",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "vandalon/ultimatrix",
+      "status": "rejected",
+      "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:vansamaevo/xiaoyin-esp32-s3": {
       "expires": "2026-12-19T14:00:32.325670+00:00",
@@ -33063,6 +33153,7 @@
     "0m3gx": "0m3gx",
     "0x1abin/crossmux": "crossmux",
     "0xhalloween/flipper-zero-esp32-adv": "flipper-zero-esp32-adv",
+    "0xjmux/iot_leddriver_hw": "repo-note:0xjmux/iot_leddriver_hw",
     "0xnura/badusb_payloadbuilder": "repo-note:0xnura/badusb_payloadbuilder",
     "1234lucius/meshlab-rf": "repo-note:1234lucius/meshlab-rf",
     "18684092/car": "repo-note:18684092/car",
@@ -33087,6 +33178,7 @@
     "5tufil1k3/m5stick-handheld-tally-clicker": "m5stick-handheld-tally-clicker",
     "610t/m5bit-less": "m5bit-less",
     "610t/m5scratch": "m5scratch",
+    "62fixolab/printer-tools-app": "repo-note:62fixolab/printer-tools-app",
     "74th/m5-trackpad-module": "m5-trackpad-module",
     "74th/m5atoms3u-wifi-usb-keyboard": "m5atoms3u-wifi-usb-keyboard",
     "78/xiaozhi-esp32": "xiaozhi-esp32",
@@ -33298,6 +33390,7 @@
     "atomvm/atomvm": "repo-note:atomvm/atomvm",
     "atul-8/esp32c5-rf-gadget": "esp32c5-rf-gadget",
     "audiophyl/heltec_tinkering": "repo-note:audiophyl/heltec_tinkering",
+    "aurelienchartier29-netizen/tuxrgb": "repo-note:aurelienchartier29-netizen/tuxrgb",
     "aussie5380/chirpr-os---t-deck-pro": "chirpr-os-t-deck-pro",
     "austinmesh/bridger": "repo-note:austinmesh/bridger",
     "austinmesh/www": "repo-note:austinmesh/www",
@@ -33324,6 +33417,7 @@
     "bartloeff/heltec_htit-wb32": "repo-note:bartloeff/heltec_htit-wb32",
     "bastelschlumpf/m5paperweather": "repo-note:bastelschlumpf/m5paperweather",
     "batear-io/batear": "repo-note:batear-io/batear",
+    "bax137/klipper-leds": "repo-note:bax137/klipper-leds",
     "bblanchon/arduinojson": "repo-note:bblanchon/arduinojson",
     "bbqkees/wemos-the-clone-wars": "repo-note:bbqkees/wemos-the-clone-wars",
     "bbulkow/fastled-idf": "repo-note:bbulkow/fastled-idf",
@@ -34257,6 +34351,7 @@
     "keralots/bambuhelper": "repo-note:keralots/bambuhelper",
     "keralots/smalloled-pcmonitor": "repo-note:keralots/smalloled-pcmonitor",
     "kestrelrain/m5cardputer_display_off": "m5cardputer-display-off",
+    "kfox/c64cast": "repo-note:kfox/c64cast",
     "khlebobul/esp_ble_finder": "repo-note:khlebobul/esp_ble_finder",
     "khoih-prog/asyncesp32_w5500_manager": "repo-note:khoih-prog/asyncesp32_w5500_manager",
     "khoih-prog/asynchttpsrequest_esp32_ethernet": "repo-note:khoih-prog/asynchttpsrequest_esp32_ethernet",
@@ -35403,6 +35498,7 @@
     "marceld23/miniloopdeck": "miniloopdeck",
     "marceld23/pocketwebgames": "pocketwebgames",
     "marceld23/watchingeyes": "watchingeyes",
+    "marcellieb/musicsync": "repo-note:marcellieb/musicsync",
     "marcelloemme/paperspecimens3": "paperspecimens3",
     "marcorr/brokensignal": "brokensignal",
     "marcvermeeren/clawy": "clawy",
@@ -36002,6 +36098,7 @@
     "sanni/cartreader": "repo-note:sanni/cartreader",
     "santoru/pihole-dashboard": "repo-note:santoru/pihole-dashboard",
     "sarah-c/m5stickc_plus_slot_machine": "m5stickc-plus-slot-machine",
+    "sascha432/esp8266-kfc-fw": "repo-note:sascha432/esp8266-kfc-fw",
     "satsdisco/meshngr": "repo-note:satsdisco/meshngr",
     "saturnsvoid/lilystrike": "repo-note:saturnsvoid/lilystrike",
     "sau412/esp32_cyd_pda": "esp32-cyd-pda",
@@ -36027,6 +36124,7 @@
     "seanchangx/qbit": "repo-note:seanchangx/qbit",
     "search": "search",
     "sebaspinto/misspoppyrabbit": "misspoppyrabbit",
+    "sebedard-creator/ambiplex": "repo-note:sebedard-creator/ambiplex",
     "seeed-projects/oshw-reterminal-series-e-d": "oshw-reterminal-series-e-d",
     "seeed-projects/oshw-reterminal-sticky": "oshw-reterminal-sticky",
     "seeed-projects/recamera-2002-cpp-dev": "repo-note:seeed-projects/recamera-2002-cpp-dev",
@@ -36191,6 +36289,7 @@
     "stanleychanh/mcp2xiaozhi": "repo-note:stanleychanh/mcp2xiaozhi",
     "stanleychanh/xiaozhiflash": "repo-note:stanleychanh/xiaozhiflash",
     "stanleyondrus/ledboxv2": "repo-note:stanleyondrus/ledboxv2",
+    "stanleyondrus/ledboxv3": "repo-note:stanleyondrus/ledboxv3",
     "stanleyondrus/reterminalem": "repo-note:stanleyondrus/reterminalem",
     "stego-lab/espflash": "repo-note:stego-lab/espflash",
     "steveatinfincia/circuitpython": "repo-note:steveatinfincia/circuitpython",
@@ -36378,6 +36477,7 @@
     "valerio-vaccaro/sfyl-wallet": "repo-note:valerio-vaccaro/sfyl-wallet",
     "valleytechsolutions/dragon-detector": "dragon-detector",
     "valleytechsolutions/lora-tunnel": "lora-tunnel",
+    "vandalon/ultimatrix": "repo-note:vandalon/ultimatrix",
     "vansamaevo/xiaoyin-esp32-s3": "repo-note:vansamaevo/xiaoyin-esp32-s3",
     "vanshksingh/m5cardputer-chat-with-gemini-api": "m5cardputer-chat-with-gemini-api",
     "vanzt/z80-4-m5cardputer": "z80-4-m5cardputer",
