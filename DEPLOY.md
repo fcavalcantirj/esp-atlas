@@ -81,9 +81,31 @@ fallback (server-to-server fetches get a 401) — expected.
 | `GROQ_API_KEY` | No (future) | Groq API key for the grounded `ask()` chat layer (`esp_atlas_core.llm`). Not used by any current route. |
 | `ESP_ATLAS_REPO_ROOT` | Set by `api/index.py` | Where `esp_atlas_core` looks for `data/`, `schema/`, `prompts/`. Only needed manually for non-standard layouts. |
 | `ESP_ATLAS_DB_PATH` | No | Overrides where `esp-atlas.db` gets built/read. Defaults to `/tmp/esp-atlas.db` on Vercel. |
+| `RESEND_API_KEY` | No (newsletter) | Resend API key, **Sensitive**. With the two below it turns the newsletter on (see "Newsletter"); without all three no signup form renders. |
+| `NEWSLETTER_SIGNING_SECRET` | No (newsletter) | 16+ random characters, **Sensitive**: signs the double opt-in links and the board ids a form may submit. Rotating it voids unconfirmed links only. |
+| `NEWSLETTER_FROM` | No (newsletter) | Sender, e.g. `esp-atlas <news@esp-atlas.com>`, on a domain verified in Resend. |
 
 Never commit `GROQ_API_KEY` or any secret — set it in the Vercel project's
 Environment Variables settings.
+
+## Newsletter (Resend, owner's pick 2026-11-30; SPEC-monetization.md §4)
+
+"New firmware for your board": a signup on board pages and firmware pages, a double opt-in link we sign ourselves (Resend
+has no built-in double opt-in), and `scripts/newsletter_digest.py`, which sends one Broadcast per board topic from the
+week's catalog diff. One Resend segment holds every subscriber; one Topic per board (`board:<id>`) scopes each send, and
+Resend adds the one-click unsubscribe headers to Broadcasts.
+
+**Resend Free's two conditions (read 2026-11-30 from resend.com):**
+1. **3 segments.** That is why every subscriber sits in one segment and boards are Topics. The Free plan's Topic limit is
+   not published; a Topic Resend refuses subscribes nobody and the confirmed page says so (fail closed).
+2. **1,000 contacts.** From the 1,001st contact every Broadcast stops until the plan is Marketing Pro ($40/month). The
+   confirmation emails are transactional: 100 a day, 3,000 a month on Free.
+
+**Before launch (owner):** create the Resend account; verify the sending domain (SPF/DKIM/DMARC DNS records on
+esp-atlas.com); set the three variables above in Vercel (Production, Sensitive); then **probe the Topic limit** by
+creating ten Topics by hand in the Resend dashboard (and deleting them) before the form goes live. The digest runs
+`python3 scripts/newsletter_digest.py` (dry run) and `--send` with `RESEND_API_KEY` and `NEWSLETTER_FROM` in its
+environment; who runs it weekly (the owner, or Jr's tick) is the owner's decision.
 
 ## Deploying
 

@@ -1,0 +1,114 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
+
+// "New firmware for your board" (SPEC-monetization.md §4). The form posts to our own route (no third-party script or
+// cookie); the address goes nowhere until its owner clicks the emailed confirmation link. An unticked consent box is
+// required everywhere. Events carry the board as `part_id` and the page type as `surface` (registered/collected GA4
+// dimensions; 47 of 50 slots are taken) and never the address. Strings are proposals for the owner.
+
+export interface SignupBoard {
+  id: string;
+  name: string;
+  sig: string;
+}
+
+type State = "idle" | "sending" | "check_inbox" | "error";
+
+export default function NewsletterSignup({ boards, surface }: { boards: SignupBoard[]; surface: "board" | "firmware" }) {
+  const [boardId, setBoardId] = useState(boards.length === 1 ? boards[0].id : "");
+  const [state, setState] = useState<State>("idle");
+  const ref = useRef<HTMLFormElement>(null);
+  const shown = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || boards.length === 0) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!shown.current && entries.some((e) => e.isIntersecting)) {
+        shown.current = true;
+        track("newsletter_shown", { part_id: boards.length === 1 ? boards[0].id : undefined, surface });
+        io.disconnect();
+      }
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [boards, surface]);
+
+  if (boards.length === 0) return null;
+  const board = boards.find((b) => b.id === boardId);
+  const single = boards.length === 1 ? boards[0] : null;
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!board) return;
+    const data = new FormData(e.currentTarget);
+    setState("sending");
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: data.get("email"), board: board.id, board_name: board.name, board_sig: board.sig,
+          consent: data.get("consent") === "on", website: data.get("website") ?? "" }),
+      });
+      if (res.status === 202) {
+        setState("check_inbox");
+        track("newsletter_signup", { part_id: board.id, surface });
+      } else {
+        setState("error");
+      }
+    } catch {
+      setState("error");
+    }
+  }
+
+  return (
+    <section className="newsletter" aria-labelledby={`newsletter-${surface}`}>
+      <h2 id={`newsletter-${surface}`}>{single ? `New firmware for ${single.name}` : "New firmware for your board"}</h2>
+      {state === "check_inbox" ? (
+        <p className="newsletter-done" role="status">Check your inbox: we sent a link to confirm. Nothing is stored until you click it.</p>
+      ) : (
+        <form ref={ref} className="newsletter-form" onSubmit={submit}>
+          <p className="newsletter-what">
+            At most one email a week, only in weeks when {single ? "this board" : "your board"} gets new firmware. You confirm by
+            email first, and every email has a one-click unsubscribe.
+          </p>
+          {!single && (
+            <label className="newsletter-field">
+              <span>Board</span>
+              <select value={boardId} onChange={(e) => setBoardId(e.target.value)} required>
+                <option value="">Choose your board</option>
+                {boards.map((b) => (
+                  <option key={b.id} value={b.id}>{b.name}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          <label className="newsletter-field">
+            <span>Email</span>
+            <input type="email" name="email" autoComplete="email" required maxLength={254} />
+          </label>
+          <label className="newsletter-consent">
+            <input type="checkbox" name="consent" required />
+            <span>Email me when new firmware for this board appears on esp-atlas.</span>
+          </label>
+          <input className="newsletter-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <button type="submit" className="btn btn--primary btn--sm" disabled={state === "sending" || !board}>{state === "sending" ? "Sending…" : "Subscribe"}</button>
+          {state === "error" && <p className="newsletter-error" role="alert">Could not subscribe right now. Please try again later.</p>}
+        </form>
+      )}
+    </section>
+  );
+}
+
+/** Fires newsletter_confirmed once on /newsletter/confirmed when the confirmation succeeded. */
+export function NewsletterConfirmedTracker({ board }: { board: string }) {
+  const sent = useRef(false);
+  useEffect(() => {
+    if (sent.current) return;
+    sent.current = true;
+    track("newsletter_confirmed", { part_id: board });
+  }, [board]);
+  return null;
+}

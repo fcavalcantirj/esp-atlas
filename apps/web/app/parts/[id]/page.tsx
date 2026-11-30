@@ -14,6 +14,7 @@ import { partMetaDescription, partMetaTitle } from "@/lib/format";
 import { asString, fmObject } from "@/lib/frontmatter";
 import { boardFirmwareRows } from "@/lib/recipe-rows";
 import { SITE_NAME } from "@/lib/site";
+import { signupBoards } from "@/lib/newsletter/server";
 import { partGraph } from "@/lib/structured-data";
 import type { DownloadMode } from "@/lib/troubleshooter";
 
@@ -119,7 +120,8 @@ export default async function PartPage({ params }: PageProps<"/parts/[id]">) {
     <main id="main" className="container" tabIndex={-1}>
       <JsonLd data={partGraph(result.data)} />
       <PartViewTracker part={result.data} />
-      <PartDetailView part={result.data} boardFirmwareRows={boardFirmwareRows} chipFirmware={chipFirmware} siblings={siblings} buyLinks={buyLinks} />
+      <PartDetailView part={result.data} boardFirmwareRows={boardFirmwareRows} chipFirmware={chipFirmware} siblings={siblings} buyLinks={buyLinks}
+        newsletter={result.data.type === "board" ? signupBoards([{ id: result.data.id, name: result.data.name }]) : []} />
     </main>
   );
 }
