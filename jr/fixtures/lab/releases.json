@@ -1,0 +1,182 @@
+{
+ "releases": {
+  "lshaf/unigeek": {
+   "tag_name": "1.9.0",
+   "assets": [
+    {
+     "name": "unigeek-m5_cardputer.bin",
+     "browser_download_url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5_cardputer.bin",
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+     "name": "unigeek-m5_cardputer_adv.bin",
+     "browser_download_url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5_cardputer_adv.bin",
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    }
+   ]
+  },
+  "o/meshtastic-adv": {
+   "tag_name": "v1.1.2",
+   "assets": [
+    {
+     "name": "meshtastic-adv-cardputer-adv-merged.bin",
+     "browser_download_url": "https://github.com/o/meshtastic-adv/releases/download/v1.1.2/meshtastic-adv-cardputer-adv-merged.bin",
+     "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+    }
+   ]
+  },
+  "o/cardbuddy": {
+   "tag_name": "v0.1.4",
+   "assets": [
+    {
+     "name": "cardbuddy.bin",
+     "browser_download_url": "https://github.com/o/cardbuddy/releases/download/v0.1.4/cardbuddy.bin",
+     "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    }
+   ]
+  },
+  "o/m5monsterc5": {
+   "tag_name": "v1.8.7",
+   "assets": [
+    {
+     "name": "M5MonsterC5-CardputerADV-adv-full-1.8.7.bin",
+     "browser_download_url": "https://github.com/o/m5monsterc5/releases/download/v1.8.7/M5MonsterC5-CardputerADV-adv-full-1.8.7.bin",
+     "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    {
+     "name": "M5MonsterC5-CardputerADV-adv-full.bin",
+     "browser_download_url": "https://github.com/o/m5monsterc5/releases/download/v1.8.7/M5MonsterC5-CardputerADV-adv-full.bin",
+     "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    {
+     "name": "M5MonsterC5-CardputerADV-k132-full.bin",
+     "browser_download_url": "https://github.com/o/m5monsterc5/releases/download/v1.8.7/M5MonsterC5-CardputerADV-k132-full.bin",
+     "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    {
+     "name": "M5MonsterC5-CardputerADV-adv.bin",
+     "browser_download_url": "https://github.com/o/m5monsterc5/releases/download/v1.8.7/M5MonsterC5-CardputerADV-adv.bin",
+     "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777"
+    }
+   ]
+  },
+  "o/marauder": {
+   "tag_name": "v1.21.0",
+   "assets": [
+    {
+     "name": "esp32_marauder_v1_21_0_m5cardputer_adv.bin",
+     "browser_download_url": "https://github.com/o/marauder/releases/download/v1.21.0/esp32_marauder_v1_21_0_m5cardputer_adv.bin",
+     "digest": "sha256:8888888888888888888888888888888888888888888888888888888888888888"
+    }
+   ]
+  },
+  "o/ghostesp": {
+   "tag_name": "v2.2.2",
+   "assets": [
+    {
+     "name": "ghostesp.zip",
+     "browser_download_url": "https://github.com/o/ghostesp/releases/download/v2.2.2/ghostesp.zip",
+     "digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+    }
+   ]
+  },
+  "o/nerdminer": {
+   "tag_name": "v1",
+   "assets": [
+    {
+     "name": "ESP32-S3-a_factory.bin",
+     "browser_download_url": "https://github.com/o/nerdminer/releases/download/v1/ESP32-S3-a_factory.bin",
+     "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+     "name": "ESP32-S3-b_factory.bin",
+     "browser_download_url": "https://github.com/o/nerdminer/releases/download/v1/ESP32-S3-b_factory.bin",
+     "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+   ]
+  },
+  "o/raising-hell": {
+   "tag_name": "v3.0.0",
+   "assets": [
+    {
+     "name": "raising_hell_cpADV_v3.0.0.bin",
+     "browser_download_url": "https://github.com/o/raising-hell/releases/download/v3.0.0/raising_hell_cpADV_v3.0.0.bin",
+     "digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+     "name": "raising_hell_classic.bin",
+     "browser_download_url": "https://github.com/o/raising-hell/releases/download/v3.0.0/raising_hell_classic.bin",
+     "digest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+   ]
+  },
+  "o/wrongchip": {
+   "tag_name": "v1",
+   "assets": [
+    {
+     "name": "thing.bin",
+     "browser_download_url": "https://github.com/o/wrongchip/releases/download/v1/thing.bin",
+     "digest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+   ]
+  }
+ },
+ "probe": {
+  "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5_cardputer.bin": [
+   "merged",
+   9
+  ],
+  "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5_cardputer_adv.bin": [
+   "merged",
+   9
+  ],
+  "https://github.com/o/meshtastic-adv/releases/download/v1.1.2/meshtastic-adv-cardputer-adv-merged.bin": [
+   "merged",
+   9
+  ],
+  "https://github.com/o/cardbuddy/releases/download/v0.1.4/cardbuddy.bin": [
+   "merged",
+   9
+  ],
+  "https://github.com/o/m5monsterc5/releases/download/v1.8.7/M5MonsterC5-CardputerADV-adv-full-1.8.7.bin": [
+   "merged",
+   9
+  ],
+  "https://github.com/o/m5monsterc5/releases/download/v1.8.7/M5MonsterC5-CardputerADV-adv-full.bin": [
+   "merged",
+   9
+  ],
+  "https://github.com/o/m5monsterc5/releases/download/v1.8.7/M5MonsterC5-CardputerADV-k132-full.bin": [
+   "merged",
+   9
+  ],
+  "https://github.com/o/m5monsterc5/releases/download/v1.8.7/M5MonsterC5-CardputerADV-adv.bin": [
+   "app",
+   9
+  ],
+  "https://github.com/o/marauder/releases/download/v1.21.0/esp32_marauder_v1_21_0_m5cardputer_adv.bin": [
+   "app",
+   9
+  ],
+  "https://github.com/o/nerdminer/releases/download/v1/ESP32-S3-a_factory.bin": [
+   "merged",
+   9
+  ],
+  "https://github.com/o/nerdminer/releases/download/v1/ESP32-S3-b_factory.bin": [
+   "merged",
+   9
+  ],
+  "https://github.com/o/raising-hell/releases/download/v3.0.0/raising_hell_cpADV_v3.0.0.bin": [
+   "merged",
+   9
+  ],
+  "https://github.com/o/raising-hell/releases/download/v3.0.0/raising_hell_classic.bin": [
+   "merged",
+   9
+  ],
+  "https://github.com/o/wrongchip/releases/download/v1/thing.bin": [
+   "merged",
+   0
+  ]
+ }
+}
