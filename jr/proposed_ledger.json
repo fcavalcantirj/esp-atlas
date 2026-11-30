@@ -3863,6 +3863,14 @@
       "status": "rejected",
       "timestamp": "2026-11-19T18:00:33.048349+00:00"
     },
+    "env-sensor": {
+      "expires": "2026-12-30T05:00:34.074263+00:00",
+      "id": "env-sensor",
+      "pr_ref": null,
+      "repo": "remainez/env-sensor",
+      "status": "seen",
+      "timestamp": "2026-11-30T05:00:34.074263+00:00"
+    },
     "envmonitor-coreink": {
       "expires": "2026-12-15T03:00:32.103528+00:00",
       "id": "envmonitor-coreink",
@@ -5512,6 +5520,14 @@
       "repo": "https:/",
       "status": "rejected",
       "timestamp": "2026-11-29T21:00:33.353524+00:00"
+    },
+    "huealarm": {
+      "expires": "2026-12-30T05:00:34.074263+00:00",
+      "id": "huealarm",
+      "pr_ref": null,
+      "repo": "ard-pri/huealarm",
+      "status": "seen",
+      "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "i-r-s": {
       "expires": "2026-12-06T09:00:33.401688+00:00",
@@ -15432,6 +15448,14 @@
       "status": "rejected",
       "timestamp": "2026-11-15T06:00:32.532426+00:00"
     },
+    "m5pomodoro": {
+      "id": "m5pomodoro",
+      "pr_ref": null,
+      "repo": "chistokhinsv/m5pomodoro",
+      "repo_id": 713880225,
+      "status": "proposed",
+      "timestamp": "2026-11-30T05:00:34.074263+00:00"
+    },
     "m5porkchop": {
       "id": "m5porkchop",
       "pr_ref": "#1503",
@@ -15642,6 +15666,14 @@
       "repo_id": 1428789343,
       "status": "rejected",
       "timestamp": "2026-11-15T09:00:31.430360+00:00"
+    },
+    "m5stack-co2cheacker": {
+      "expires": "2026-12-30T05:00:34.074263+00:00",
+      "id": "m5stack-co2cheacker",
+      "pr_ref": null,
+      "repo": "yukiwith526/m5stack_co2cheacker",
+      "status": "seen",
+      "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "m5stack-core-uart-buddy": {
       "expires": "2026-12-06T20:00:33.388002+00:00",
@@ -22962,6 +22994,24 @@
       "status": "rejected",
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
     },
+    "repo-note:hyx0329/ft6336-rs": {
+      "expires": "2026-12-30T05:00:34.074263+00:00",
+      "id": "repo-note:hyx0329/ft6336-rs",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
+      "repo": "hyx0329/ft6336-rs",
+      "status": "rejected",
+      "timestamp": "2026-11-30T05:00:34.074263+00:00"
+    },
+    "repo-note:hyx0329/ina3221-rs": {
+      "expires": "2026-12-30T05:00:34.074263+00:00",
+      "id": "repo-note:hyx0329/ina3221-rs",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
+      "repo": "hyx0329/ina3221-rs",
+      "status": "rejected",
+      "timestamp": "2026-11-30T05:00:34.074263+00:00"
+    },
     "repo-note:hyx0329/mpu6886-rs": {
       "expires": "2026-12-28T05:00:39.927083+00:00",
       "id": "repo-note:hyx0329/mpu6886-rs",
@@ -22970,6 +23020,15 @@
       "repo": "hyx0329/mpu6886-rs",
       "status": "rejected",
       "timestamp": "2026-11-28T05:00:39.927083+00:00"
+    },
+    "repo-note:hyx0329/pcf8563-rs": {
+      "expires": "2026-12-30T05:00:34.074263+00:00",
+      "id": "repo-note:hyx0329/pcf8563-rs",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
+      "repo": "hyx0329/pcf8563-rs",
+      "status": "rejected",
+      "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "repo-note:i-am-engineer/ht-hd01-v2-original-firmware": {
       "expires": "2026-12-21T09:00:32.125358+00:00",
@@ -26201,6 +26260,15 @@
       "repo": "pathink1973/aimilia-companion",
       "status": "rejected",
       "timestamp": "2026-11-19T14:00:32.325670+00:00"
+    },
+    "repo-note:paulschulze1337/m5stack-device-tests": {
+      "expires": "2026-12-30T05:00:34.074263+00:00",
+      "id": "repo-note:paulschulze1337/m5stack-device-tests",
+      "pr_ref": null,
+      "reason": "ambiguous_board: names m5stack-core2, m5stick-c",
+      "repo": "paulschulze1337/m5stack-device-tests",
+      "status": "rejected",
+      "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "repo-note:paulvha/scd30": {
       "expires": "2026-12-28T22:00:33.876896+00:00",
@@ -31819,6 +31887,14 @@
       "status": "rejected",
       "timestamp": "2026-11-15T14:00:31.673907+00:00"
     },
+    "tinkertuner": {
+      "expires": "2026-12-30T05:00:34.074263+00:00",
+      "id": "tinkertuner",
+      "pr_ref": null,
+      "repo": "matthias-bs/tinkertuner",
+      "status": "seen",
+      "timestamp": "2026-11-30T05:00:34.074263+00:00"
+    },
     "tiny-journal": {
       "id": "tiny-journal",
       "pr_ref": "#1506",
@@ -32265,6 +32341,14 @@
       "repo_id": 1282833916,
       "status": "rejected",
       "timestamp": "2026-11-15T13:00:31.808604+00:00"
+    },
+    "vruksh-aiot": {
+      "expires": "2026-12-30T05:00:34.074263+00:00",
+      "id": "vruksh-aiot",
+      "pr_ref": null,
+      "repo": "heet434/vruksh.aiot",
+      "status": "seen",
+      "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "wadamesh": {
       "id": "wadamesh",
@@ -33120,6 +33204,7 @@
     "aparatowo/squirrel": "squirrel",
     "apeadv/m5clock-atoms3r": "m5clock-atoms3r",
     "arashsm79/ofmon": "repo-note:arashsm79/ofmon",
+    "ard-pri/huealarm": "huealarm",
     "arduino-irremote/arduino-irremote": "repo-note:arduino-irremote/arduino-irremote",
     "arduino/arduino": "repo-note:arduino/arduino",
     "arduino/arduino-cli": "repo-note:arduino/arduino-cli",
@@ -33336,6 +33421,7 @@
     "chillyc0de/totp-auth-for-cardputer-adv": "totp-auth-for-cardputer-adv",
     "chinderdelis/meshtastic-arduino-nesso-n1": "meshtastic-arduino-nesso-n1",
     "chinese1123243/esp32-c5-wifi6-rf-toolkit": "repo-note:chinese1123243/esp32-c5-wifi6-rf-toolkit",
+    "chistokhinsv/m5pomodoro": "m5pomodoro",
     "chlp/meme-board": "meme-board",
     "chongjiazhen/cardputer-puzzles": "cardputer-puzzles",
     "chrisdacrunk/christdadriver": "christdadriver",
@@ -33874,6 +33960,7 @@
     "headblockhead/metronome": "repo-note:headblockhead/metronome",
     "hecsall/arduino-midi-footswitch": "repo-note:hecsall/arduino-midi-footswitch",
     "hedykan/feiyuos": "feiyuos",
+    "heet434/vruksh.aiot": "vruksh-aiot",
     "helloruru/ruru-reader-papers3": "ruru-reader-papers3",
     "hellz0wnzj00/hellzgate": "repo-note:hellz0wnzj00/hellzgate",
     "hellz0wnzj00/hellzgate-espnow-cluster": "repo-note:hellz0wnzj00/hellzgate-espnow-cluster",
@@ -33933,7 +34020,10 @@
     "hyperion-project/hyperion.ng": "repo-note:hyperion-project/hyperion.ng",
     "hypnotoad08/sen66-matter-sensor": "repo-note:hypnotoad08/sen66-matter-sensor",
     "hyx0329/axp2101-rs": "repo-note:hyx0329/axp2101-rs",
+    "hyx0329/ft6336-rs": "repo-note:hyx0329/ft6336-rs",
+    "hyx0329/ina3221-rs": "repo-note:hyx0329/ina3221-rs",
     "hyx0329/mpu6886-rs": "repo-note:hyx0329/mpu6886-rs",
+    "hyx0329/pcf8563-rs": "repo-note:hyx0329/pcf8563-rs",
     "i-am-engineer/ht-hd01-v2-original-firmware": "repo-note:i-am-engineer/ht-hd01-v2-original-firmware",
     "i-am-shodan/usbarmyknife.git": "usbarmyknife",
     "i12bp8/echo": "echo",
@@ -35305,6 +35395,7 @@
     "matthias-bs/flora2": "repo-note:matthias-bs/flora2",
     "matthias-bs/m5serialpngcapture": "repo-note:matthias-bs/m5serialpngcapture",
     "matthias-bs/sx1276_radio_lite": "repo-note:matthias-bs/sx1276_radio_lite",
+    "matthias-bs/tinkertuner": "tinkertuner",
     "mauricioaalmeida/m5stickc-plus2-avionics-vario": "m5stickc-plus2-avionics-vario",
     "mauriciobarroso/bme68x_lib": "repo-note:mauriciobarroso/bme68x_lib",
     "maxethis/housemaxer": "repo-note:maxethis/housemaxer",
@@ -35612,6 +35703,7 @@
     "papercodein/elecrow-coin-collector": "repo-note:papercodein/elecrow-coin-collector",
     "pasta0126/stick-rpg": "stick-rpg",
     "pathink1973/aimilia-companion": "repo-note:pathink1973/aimilia-companion",
+    "paulschulze1337/m5stack-device-tests": "repo-note:paulschulze1337/m5stack-device-tests",
     "paulvha/scd30": "repo-note:paulvha/scd30",
     "pavelprosto94/christmas_tree_clock": "christmas-tree-clock",
     "pavelprosto94/space_clock": "space-clock",
@@ -35752,6 +35844,7 @@
     "reef-pi/reef-pi": "repo-note:reef-pi/reef-pi",
     "reinhardjesolowitz24/esp32-shelly-zendure-monitor": "repo-note:reinhardjesolowitz24/esp32-shelly-zendure-monitor",
     "relayfabric/relayfabric": "repo-note:relayfabric/relayfabric",
+    "remainez/env-sensor": "env-sensor",
     "remixer-dec/m5stack_experiments": "repo-note:remixer-dec/m5stack_experiments",
     "renbrant/meshcrossway": "repo-note:renbrant/meshcrossway",
     "rennancockles/m5-amiibolink": "m5-amiibolink",
@@ -36383,6 +36476,7 @@
     "yubox-node-org/yubox-sampleproject-skeleton": "repo-note:yubox-node-org/yubox-sampleproject-skeleton",
     "yuikawa-akira/pict_camera": "pict-camera",
     "yuikawa-akira/spherepongwars": "spherepongwars",
+    "yukiwith526/m5stack_co2cheacker": "m5stack-co2cheacker",
     "yuleshow/m5stack-paper-s3-chinese-books": "m5stack-paper-s3-chinese-books",
     "yuleshow/m5tab-macintosh": "m5tab-macintosh",
     "yushin-ito/m5battery": "repo-note:yushin-ito/m5battery",
