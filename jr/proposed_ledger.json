@@ -4691,6 +4691,14 @@
       "status": "rejected",
       "timestamp": "2026-11-18T13:00:31.999065+00:00"
     },
+    "flipperzero-wavehound": {
+      "expires": "2026-12-30T18:00:34.223775+00:00",
+      "id": "flipperzero-wavehound",
+      "pr_ref": null,
+      "repo": "matkier/flipperzero-wavehound",
+      "status": "seen",
+      "timestamp": "2026-11-30T18:00:34.223775+00:00"
+    },
     "flipperzeroirplayer": {
       "expires": "2026-12-21T07:00:32.173066+00:00",
       "id": "flipperzeroirplayer",
@@ -15489,7 +15497,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-11-30T17:00:33.386617+00:00"
+      "timestamp": "2026-11-30T18:00:34.223775+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -20900,6 +20908,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
+    "repo-note:caseywebb/mayfly": {
+      "expires": "2026-12-30T18:00:34.223775+00:00",
+      "id": "repo-note:caseywebb/mayfly",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "caseywebb/mayfly",
+      "status": "rejected",
+      "timestamp": "2026-11-30T18:00:34.223775+00:00"
+    },
     "repo-note:catorendal-a11y/diy-welding-positioner-esp32-p4": {
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "repo-note:catorendal-a11y/diy-welding-positioner-esp32-p4",
@@ -23015,6 +23032,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T00:00:31.739025+00:00"
     },
+    "repo-note:hggh/window-handle-sensor": {
+      "expires": "2026-12-30T18:00:34.223775+00:00",
+      "id": "repo-note:hggh/window-handle-sensor",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "hggh/window-handle-sensor",
+      "status": "rejected",
+      "timestamp": "2026-11-30T18:00:34.223775+00:00"
+    },
     "repo-note:highcodeh/tentacleos": {
       "expires": "2026-12-17T02:00:33.347838+00:00",
       "id": "repo-note:highcodeh/tentacleos",
@@ -23104,6 +23130,15 @@
       "repo": "home-controls/stick-bridge",
       "status": "rejected",
       "timestamp": "2026-11-28T03:00:33.452622+00:00"
+    },
+    "repo-note:homeaccessorykid/lcm4esp32": {
+      "expires": "2026-12-30T18:00:34.223775+00:00",
+      "id": "repo-note:homeaccessorykid/lcm4esp32",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "homeaccessorykid/lcm4esp32",
+      "status": "rejected",
+      "timestamp": "2026-11-30T18:00:34.223775+00:00"
     },
     "repo-note:homespan/homespan": {
       "expires": "2026-12-28T00:00:33.314981+00:00",
@@ -23482,6 +23517,15 @@
       "repo": "itszeeshanrajput/aetherpulse-esp32",
       "status": "rejected",
       "timestamp": "2026-11-19T04:00:31.893783+00:00"
+    },
+    "repo-note:ixy05/homespan-garage": {
+      "expires": "2026-12-30T18:00:34.223775+00:00",
+      "id": "repo-note:ixy05/homespan-garage",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ixy05/homespan-garage",
+      "status": "rejected",
+      "timestamp": "2026-11-30T18:00:34.223775+00:00"
     },
     "repo-note:iz0kew/weatherstation2meshtastic": {
       "expires": "2026-12-18T09:00:32.863482+00:00",
@@ -24041,6 +24085,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T23:00:33.239975+00:00"
     },
+    "repo-note:khoih-prog/asyncesp32_enc_manager": {
+      "expires": "2027-02-28T18:00:34.223775+00:00",
+      "id": "repo-note:khoih-prog/asyncesp32_enc_manager",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/asyncesp32_enc_manager is archived",
+      "repo": "khoih-prog/asyncesp32_enc_manager",
+      "status": "rejected",
+      "timestamp": "2026-11-30T18:00:34.223775+00:00"
+    },
     "repo-note:khoih-prog/asyncesp32_w5500_manager": {
       "expires": "2027-02-26T18:00:33.698986+00:00",
       "id": "repo-note:khoih-prog/asyncesp32_w5500_manager",
@@ -24049,6 +24102,15 @@
       "repo": "khoih-prog/asyncesp32_w5500_manager",
       "status": "rejected",
       "timestamp": "2026-11-28T18:00:33.698986+00:00"
+    },
+    "repo-note:khoih-prog/asynchttprequest_esp32_ethernet": {
+      "expires": "2027-02-28T18:00:34.223775+00:00",
+      "id": "repo-note:khoih-prog/asynchttprequest_esp32_ethernet",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/asynchttprequest_esp32_ethernet is archived",
+      "repo": "khoih-prog/asynchttprequest_esp32_ethernet",
+      "status": "rejected",
+      "timestamp": "2026-11-30T18:00:34.223775+00:00"
     },
     "repo-note:khoih-prog/asynchttpsrequest_esp32_ethernet": {
       "expires": "2027-02-26T18:00:33.698986+00:00",
@@ -24086,6 +24148,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
     },
+    "repo-note:khoih-prog/asyncudp_esp32_w5500": {
+      "expires": "2027-02-28T18:00:34.223775+00:00",
+      "id": "repo-note:khoih-prog/asyncudp_esp32_w5500",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/asyncudp_esp32_w5500 is archived",
+      "repo": "khoih-prog/asyncudp_esp32_w5500",
+      "status": "rejected",
+      "timestamp": "2026-11-30T18:00:34.223775+00:00"
+    },
     "repo-note:khoih-prog/asyncudp_wt32_eth01": {
       "expires": "2027-02-25T18:00:33.572951+00:00",
       "id": "repo-note:khoih-prog/asyncudp_wt32_eth01",
@@ -24121,6 +24192,15 @@
       "repo": "khoih-prog/blynk_async_wm",
       "status": "rejected",
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
+    },
+    "repo-note:khoih-prog/esp32_ethernet_manager": {
+      "expires": "2027-02-28T18:00:34.223775+00:00",
+      "id": "repo-note:khoih-prog/esp32_ethernet_manager",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/esp32_ethernet_manager is archived",
+      "repo": "khoih-prog/esp32_ethernet_manager",
+      "status": "rejected",
+      "timestamp": "2026-11-30T18:00:34.223775+00:00"
     },
     "repo-note:khoih-prog/esp32_fastpwm": {
       "expires": "2027-02-25T18:00:33.572951+00:00",
@@ -33852,6 +33932,7 @@
     "captgrizzly/musicplayer": "musicplayer",
     "carlosdanieldev/copyrfid": "copyrfid",
     "cartufer/egbert": "repo-note:cartufer/egbert",
+    "caseywebb/mayfly": "repo-note:caseywebb/mayfly",
     "cassiofiorin/c6l-meshcore": "c6l-meshcore",
     "catorendal-a11y/diy-welding-positioner-esp32-p4": "repo-note:catorendal-a11y/diy-welding-positioner-esp32-p4",
     "cattivole/darkroomtimer": "darkroomtimer",
@@ -34448,6 +34529,7 @@
     "hey-its-brian/m5weather": "m5weather",
     "hey-its-brian/tab5-cyberdeck": "tab5-cyberdeck",
     "heywillow/willow": "repo-note:heywillow/willow",
+    "hggh/window-handle-sensor": "repo-note:hggh/window-handle-sensor",
     "hhoozzii/tab5-split-keyboard": "tab5-split-keyboard",
     "highcodeh/tentacleos": "repo-note:highcodeh/tentacleos",
     "hikhvar/mqtt2prometheus": "repo-note:hikhvar/mqtt2prometheus",
@@ -34467,6 +34549,7 @@
     "hogworxslabs/heron_squawk": "repo-note:hogworxslabs/heron_squawk",
     "holyszewski/microhamclock": "repo-note:holyszewski/microhamclock",
     "home-controls/stick-bridge": "repo-note:home-controls/stick-bridge",
+    "homeaccessorykid/lcm4esp32": "repo-note:homeaccessorykid/lcm4esp32",
     "homertrix/meshtastic-tdisplay-p4": "meshtastic-tdisplay-p4",
     "homespan/homespan": "repo-note:homespan/homespan",
     "homieiot/homie-esp8266": "repo-note:homieiot/homie-esp8266",
@@ -34558,6 +34641,7 @@
     "isonimus/wifi-sapper": "wifi-sapper",
     "itohio/fishfeeder": "fishfeeder",
     "itszeeshanrajput/aetherpulse-esp32": "repo-note:itszeeshanrajput/aetherpulse-esp32",
+    "ixy05/homespan-garage": "repo-note:ixy05/homespan-garage",
     "iz0kew/weatherstation2meshtastic": "repo-note:iz0kew/weatherstation2meshtastic",
     "j15marti/stackchan-gpt": "stackchan-gpt",
     "jabrena/juno": "juno",
@@ -34695,15 +34779,19 @@
     "kestrelrain/m5cardputer_display_off": "m5cardputer-display-off",
     "kfox/c64cast": "repo-note:kfox/c64cast",
     "khlebobul/esp_ble_finder": "repo-note:khlebobul/esp_ble_finder",
+    "khoih-prog/asyncesp32_enc_manager": "repo-note:khoih-prog/asyncesp32_enc_manager",
     "khoih-prog/asyncesp32_w5500_manager": "repo-note:khoih-prog/asyncesp32_w5500_manager",
+    "khoih-prog/asynchttprequest_esp32_ethernet": "repo-note:khoih-prog/asynchttprequest_esp32_ethernet",
     "khoih-prog/asynchttpsrequest_esp32_ethernet": "repo-note:khoih-prog/asynchttpsrequest_esp32_ethernet",
     "khoih-prog/asynchttpsrequest_generic": "repo-note:khoih-prog/asynchttpsrequest_generic",
     "khoih-prog/asyncmqtt_esp32": "repo-note:khoih-prog/asyncmqtt_esp32",
     "khoih-prog/asynctcp_ssl": "repo-note:khoih-prog/asynctcp_ssl",
+    "khoih-prog/asyncudp_esp32_w5500": "repo-note:khoih-prog/asyncudp_esp32_w5500",
     "khoih-prog/asyncudp_wt32_eth01": "repo-note:khoih-prog/asyncudp_wt32_eth01",
     "khoih-prog/asyncwebserver_esp32_sc_w5500": "repo-note:khoih-prog/asyncwebserver_esp32_sc_w5500",
     "khoih-prog/asyncwt32_eth01_manager": "repo-note:khoih-prog/asyncwt32_eth01_manager",
     "khoih-prog/blynk_async_wm": "repo-note:khoih-prog/blynk_async_wm",
+    "khoih-prog/esp32_ethernet_manager": "repo-note:khoih-prog/esp32_ethernet_manager",
     "khoih-prog/esp32_fastpwm": "repo-note:khoih-prog/esp32_fastpwm",
     "khoih-prog/esp32_isr_servo": "repo-note:khoih-prog/esp32_isr_servo",
     "khoih-prog/esp32_new_isr_servo": "repo-note:khoih-prog/esp32_new_isr_servo",
@@ -35868,6 +35956,7 @@
     "mateusrodriguesf/stackchan-mp3_player-for-m5-cardputer": "stackchan-mp3-player-for-m5-cardputer",
     "mateuszparol/nessocharger": "nessocharger",
     "mathews2115/autodashbackend": "repo-note:mathews2115/autodashbackend",
+    "matkier/flipperzero-wavehound": "flipperzero-wavehound",
     "matoslav/microgroove": "microgroove",
     "mattb00ker/m5stack-core2-digital-photo-album": "m5stack-core2-digital-photo-album",
     "mattermeshos/mattermesh-os": "mattermesh-os",
