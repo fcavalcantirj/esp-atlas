@@ -28,7 +28,7 @@ OpenAI is used nowhere today. The Anthropic load is every review and every codin
    - The Groq lanes are unchanged (not Anthropic, not in scope).
    - Model ids are verified against `GET /v1/models` with the project's key before they enter the file; on
      2026-11-29 the key reaches `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-5.5` and others.
-   - Add `jr/providers.json` to `scripts/code_canary.HUMAN_ONLY`.
+   - Add `jr/providers.json` and `jr/key_proxy.py` (rule 5) to `scripts/code_canary.HUMAN_ONLY`.
 2. **Fallback, never both:**
    - A lane tries its providers in order. It moves to the next ONLY on a provider failure: missing key, auth
      error, quota or rate limit (429), 5xx, timeout, or no verdict produced.
@@ -39,8 +39,12 @@ OpenAI is used nowhere today. The Anthropic load is every review and every codin
 3. **OpenAI mechanics: the Codex CLI with the API key, never the ChatGPT subscription login:**
    - `codex exec -m <model> -c model_reasoning_effort=<effort> -s <sandbox>`, with stdin closed (`< /dev/null`;
      the CLI otherwise waits on stdin).
-   - Auth: `printenv OPENAI_API_KEY | codex login --with-api-key` into a dedicated `CODEX_HOME` per lane, so it
-     never touches a person's own Codex login.
+   - Auth differs by where it runs (rule 5 says why):
+     - Actions, the keyed review step only: `printenv OPENAI_API_KEY | codex login --with-api-key` into a
+       `CODEX_HOME` under the step's temp directory, deleted when the step ends;
+     - the operator's runner: no `codex login` and no key in Codex's environment. A dedicated `CODEX_HOME` per
+       lane holds only a config whose model provider points at the key proxy of rule 5, so no file Codex writes
+       holds the key and a person's own Codex login is never touched.
    - Review: sandbox `read-only`, the same `docs/REVIEW-CONTRACT.md` prompt, and the same verdict JSON on stdout.
    - Coding: sandbox `workspace-write` inside the work branch's worktree, the same task text
      (`docs/demand/EXECUTOR-PROMPT.md` / `docs/ops/HEAL-PROMPT.md`), never `--dangerously-bypass-…`.
@@ -52,7 +56,7 @@ OpenAI is used nowhere today. The Anthropic load is every review and every codin
      the Codex CLI.
 5. **Keys and secrets:**
    - `OPENAI_API_KEY` is a repository secret (set 2026-11-29) and, on the runner, an env file outside the repo
-     readable only by its user.
+     owned by a separate key user (mode 0600), never by the runner's user.
    - Never in the repo, in logs, or in a PR or comment.
    - **A step holding a model key never executes the PR's code.** The review contract asks the reviewer to run the
      PR's tests, and code the PR adds could read the key from the environment. So the Actions lane splits:
@@ -61,21 +65,47 @@ OpenAI is used nowhere today. The Anthropic load is every review and every codin
      - the keyed review step reads the diff and that output, with Codex's sandbox set to `read-only` and its
        shell restricted to read commands (`git diff/show/log`, `cat`, `grep`, `ls`); it runs no Python,
        `pytest`, `npm` or the PR's scripts;
-     - the same rule holds on the runner: the coding lane runs the agent in the work branch's worktree, but the
-       key is passed only to the agent CLI process and never exported to the tests it runs (the agent's own
-       sandbox environment drops it), and the review lane never executes the PR's code with the key present.
-   - A test asserts the keyed step's environment holds the key and the test step's environment does not.
+   - **On the runner, no process the runner's user starts can read the key, from the environment or from a
+     file.** Both lanes there run PR or branch code as that user (the reviewer runs the PR's tests; the coding
+     agent runs the branch's tests inside its `workspace-write` sandbox, which restricts writes, not reads), so
+     dropping the key from a test's environment is not enough. The mechanism:
+     - the key at rest is only the key user's env file above; nothing the runner's user can read holds it: no
+       `codex login`, no `auth.json`, no key in any `CODEX_HOME`, env file or process environment of that user;
+     - a key proxy (`jr/key_proxy.py`, PR A) runs as the key user, listens on `127.0.0.1`, adds the
+       `Authorization` header and forwards only to `https://api.openai.com` on the paths the spike records Codex
+       using; any other host or path is refused;
+     - Codex on the runner reaches OpenAI only through that proxy (rule 3), so the agent, its shell and every
+       test it or the reviewer runs hold no key; the most a PR's code can do is spend through the proxy, which
+       the proxy's daily request cap (rule 6) and the OpenAI project's spend limit bound;
+     - if the spike cannot make `codex exec` work keyless through the proxy, the `openai` provider is not used
+       on the runner (its lanes stay `anthropic`) until it can; the key is never placed where the runner's
+       user can read it as a workaround.
+   - **Every verdict is scrubbed before it can be posted** (`jr/agents.py`, which every lane's output passes
+     through): text containing the key value (where the step holds it) or an OpenAI key pattern (`sk-` followed
+     by 20 or more key characters) posts nothing and fails the step.
+     This is the backstop for the Actions keyed step, where the reviewing agent itself can read its step's
+     `CODEX_HOME`.
+   - Tests:
+     - the keyed step's environment holds the key and the test step's environment does not;
+     - the proxy adds the header, forwards an allowed path, refuses another host or path, and stops at its cap;
+     - the scrub refuses a verdict containing the key or the pattern and passes a clean one.
 6. **Cost:**
-   - per-lane daily caps in `jr/providers.json` (`max_runs_per_day`);
+   - per-lane daily caps in `jr/providers.json` (`max_runs_per_day`), and the key proxy's daily request cap
+     (`max_proxy_requests_per_day`, same file);
    - kill variables `JR_PROVIDER_OPENAI=0` / `JR_PROVIDER_ANTHROPIC=0` drop a provider from every lane at once;
    - the owner sets a monthly spend limit on the OpenAI project.
 
 ## Order (spike first)
 1. **Spike, offline plus one real call:** `codex exec` headless with the API key in a scratch `CODEX_HOME`,
    read-only sandbox, on a fixture PR diff. Prove auth works, the run exits on its own, the verdict JSON parses,
-   and measure wall time and tokens. Prove a forced 401 (bad key) falls back to the next provider.
-2. **PR A, human-only:** `jr/providers.json` + `HUMAN_ONLY`, and `jr/agents.py` with tests (order, fallback on
-   each failure class, no fallback on a real BLOCK, provider recorded, caps, kill variables).
+   and measure wall time and tokens. Prove a forced 401 (bad key) falls back to the next provider. Then, on the
+   runner: run `codex exec` with no key in its environment or `CODEX_HOME`, through a scratch key proxy running
+   as the key user; record the paths Codex calls; show that the runner's user is denied reading the key user's env
+   file; and show that a search run by root of the runner user's `$HOME` and every `CODEX_HOME` for the key value
+   finds nothing.
+2. **PR A, human-only:** `jr/providers.json` + `HUMAN_ONLY`, `jr/agents.py` and `jr/key_proxy.py` with tests
+   (order, fallback on each failure class, no fallback on a real BLOCK, provider recorded, caps, kill variables,
+   and rule 5's proxy and scrub tests).
 3. **PR B:** the Actions fallback lane runs `jr/agents.py run review` (the Codex step installed and pinned;
    `claude -p` stays as the second provider).
 4. **PR C:** `jr/agent_review.py` and, once #2213 and #2222 have merged, `jr/launcher.py` and
