@@ -139,7 +139,7 @@ def test_the_workflow_installs_what_the_script_imports():
     steps = wf["jobs"]["decide"]["steps"]
     run_at = next(i for i, s in enumerate(steps) if "scripts/data_merge.py" in str(s.get("run", "")))
     installs = " ".join(str(s.get("run", "")) for s in steps[:run_at])
-    for need in ("pyyaml", "jsonschema", "-e apps/core"):
+    for need in ("pyyaml", "jsonschema", "-e trusted/apps/core"):     # slice 4: core comes from the jr-trusted tag
         assert need in installs, need
 
 
