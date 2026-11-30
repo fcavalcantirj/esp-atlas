@@ -20330,6 +20330,15 @@
       "status": "rejected",
       "timestamp": "2026-11-22T20:00:33.232813+00:00"
     },
+    "repo-note:bitenginetech/bitengine-hub-firmware": {
+      "expires": "2026-12-30T02:00:33.462947+00:00",
+      "id": "repo-note:bitenginetech/bitengine-hub-firmware",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "bitenginetech/bitengine-hub-firmware",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:00:33.462947+00:00"
+    },
     "repo-note:bitenginetech/bitengine-hub-hardware": {
       "expires": "2026-12-29T02:00:33.971324+00:00",
       "id": "repo-note:bitenginetech/bitengine-hub-hardware",
@@ -21446,6 +21455,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T19:00:32.203883+00:00"
     },
+    "repo-note:eberhart441/shadowcast": {
+      "expires": "2026-12-30T02:00:33.462947+00:00",
+      "id": "repo-note:eberhart441/shadowcast",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "eberhart441/shadowcast",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:00:33.462947+00:00"
+    },
     "repo-note:eddieoz/btcmesh": {
       "expires": "2026-12-27T09:00:33.423338+00:00",
       "id": "repo-note:eddieoz/btcmesh",
@@ -21959,6 +21977,24 @@
       "status": "rejected",
       "timestamp": "2026-11-22T20:00:33.232813+00:00"
     },
+    "repo-note:foonerd/evo-esp32": {
+      "expires": "2026-12-30T02:00:33.462947+00:00",
+      "id": "repo-note:foonerd/evo-esp32",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "foonerd/evo-esp32",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:00:33.462947+00:00"
+    },
+    "repo-note:foonerd/volumio-esp-companion": {
+      "expires": "2026-12-30T02:00:33.462947+00:00",
+      "id": "repo-note:foonerd/volumio-esp-companion",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
+      "repo": "foonerd/volumio-esp-companion",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:00:33.462947+00:00"
+    },
     "repo-note:formulahendry/vscode-iot-utility": {
       "expires": "2026-12-29T19:00:33.961829+00:00",
       "id": "repo-note:formulahendry/vscode-iot-utility",
@@ -22336,6 +22372,15 @@
       "repo": "gurugio/lowlevelprogramming-university",
       "status": "rejected",
       "timestamp": "2026-11-17T15:00:33.111992+00:00"
+    },
+    "repo-note:gurvinny/spectre": {
+      "expires": "2026-12-30T02:00:33.462947+00:00",
+      "id": "repo-note:gurvinny/spectre",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "gurvinny/spectre",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:gustavoffg991/boatproject": {
       "expires": "2026-12-22T04:00:33.436471+00:00",
@@ -24461,6 +24506,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T10:00:32.143438+00:00"
     },
+    "repo-note:m33k-t3ch/m33k-x-source": {
+      "expires": "2026-12-30T02:00:33.462947+00:00",
+      "id": "repo-note:m33k-t3ch/m33k-x-source",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "m33k-t3ch/m33k-x-source",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:00:33.462947+00:00"
+    },
     "repo-note:m5ez/m5ez": {
       "expires": "2026-12-17T21:00:31.805157+00:00",
       "id": "repo-note:m5ez/m5ez",
@@ -26090,6 +26144,15 @@
       "status": "rejected",
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
+    "repo-note:pgodlews/ihandclaw": {
+      "expires": "2026-12-30T02:00:33.462947+00:00",
+      "id": "repo-note:pgodlews/ihandclaw",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "pgodlews/ihandclaw",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:00:33.462947+00:00"
+    },
     "repo-note:pham-tuan-binh/radio-llm": {
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "repo-note:pham-tuan-binh/radio-llm",
@@ -26323,6 +26386,15 @@
       "repo": "prcutler/awesome-macropad",
       "status": "rejected",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
+    },
+    "repo-note:probablytheguy/dronk": {
+      "expires": "2026-12-30T02:00:33.462947+00:00",
+      "id": "repo-note:probablytheguy/dronk",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "probablytheguy/dronk",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:profi-max/jc8012p4a1_bsp_esp32p4": {
       "expires": "2026-12-27T03:00:33.160697+00:00",
@@ -27565,6 +27637,15 @@
       "repo": "socxin/esp32p4",
       "status": "rejected",
       "timestamp": "2026-11-22T03:00:33.646310+00:00"
+    },
+    "repo-note:sodavk/ssd1306_oled_risc-v_lp-core": {
+      "expires": "2026-12-30T02:00:33.462947+00:00",
+      "id": "repo-note:sodavk/ssd1306_oled_risc-v_lp-core",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: GitHub topics match ['esp-idf-component']",
+      "repo": "sodavk/ssd1306_oled_risc-v_lp-core",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:sodavk/ssd1312_oled_risc-v_lp-core": {
       "expires": "2026-12-28T02:00:33.114600+00:00",
@@ -29311,6 +29392,15 @@
       "repo": "windowsair/wireless-esp8266-dap",
       "status": "rejected",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
+    },
+    "repo-note:wirebits/c5deauther": {
+      "expires": "2026-12-30T02:00:33.462947+00:00",
+      "id": "repo-note:wirebits/c5deauther",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "wirebits/c5deauther",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:wisdoverse/itoy-ota-mogu": {
       "expires": "2026-12-28T14:00:33.304964+00:00",
@@ -32900,6 +32990,7 @@
     "billybag2/tab5-burner": "tab5-burner",
     "biofieldua/esp-coordinator": "repo-note:biofieldua/esp-coordinator",
     "biohzrdmx/board-arena": "repo-note:biohzrdmx/board-arena",
+    "bitenginetech/bitengine-hub-firmware": "repo-note:bitenginetech/bitengine-hub-firmware",
     "bitenginetech/bitengine-hub-hardware": "repo-note:bitenginetech/bitengine-hub-hardware",
     "bitmaker-hub/nerdminer_v2": "nerdminer-v2",
     "blackhole1/passportsim": "repo-note:blackhole1/passportsim",
@@ -33244,6 +33335,7 @@
     "earlephilhower/arduino-pico": "repo-note:earlephilhower/arduino-pico",
     "earlephilhower/esp8266audio": "repo-note:earlephilhower/esp8266audio",
     "easytarget/esp32-cam-webserver": "repo-note:easytarget/esp32-cam-webserver",
+    "eberhart441/shadowcast": "repo-note:eberhart441/shadowcast",
     "ebicochineal/e512w3d": "e512w3d",
     "echo-lalia/cardputer-microhydra": "cardputer-microhydra",
     "echo-lalia/microhydra": "cardputer-microhydra",
@@ -33369,6 +33461,8 @@
     "fmazz97/dual-framework-library-guide": "repo-note:fmazz97/dual-framework-library-guide",
     "foky26/msxemul": "repo-note:foky26/msxemul",
     "foobert/daily-reminder": "repo-note:foobert/daily-reminder",
+    "foonerd/evo-esp32": "repo-note:foonerd/evo-esp32",
+    "foonerd/volumio-esp-companion": "repo-note:foonerd/volumio-esp-companion",
     "forairaaaaa/stupinake.git": "stupinake",
     "forged-in-feathers-technology/observore": "observore",
     "formulahendry/vscode-iot-utility": "repo-note:formulahendry/vscode-iot-utility",
@@ -33480,6 +33574,7 @@
     "gsurma/jetson": "repo-note:gsurma/jetson",
     "guimpt/iot_hdmi_mux": "repo-note:guimpt/iot_hdmi_mux",
     "gurugio/lowlevelprogramming-university": "repo-note:gurugio/lowlevelprogramming-university",
+    "gurvinny/spectre": "repo-note:gurvinny/spectre",
     "gustavoffg991/boatproject": "repo-note:gustavoffg991/boatproject",
     "guvtg/animated-train": "animated-train",
     "gvrubio/gvm5bubblelevel": "gvm5bubblelevel",
@@ -34836,6 +34931,7 @@
     "m0rg0t/catputer": "catputer",
     "m1k0s/esp32-hellowifi": "esp32-hellowifi",
     "m33k-t3ch/m33k-x-flasher": "m33k-x-flasher",
+    "m33k-t3ch/m33k-x-source": "repo-note:m33k-t3ch/m33k-x-source",
     "m5dev1000/m5-ble-controller": "m5-ble-controller",
     "m5dev1000/m5-clicker-hamster": "m5-clicker-hamster",
     "m5dev1000/m5-clicker_game": "m5-clicker-game",
@@ -35283,6 +35379,7 @@
     "pf-tiger/pixoo64controller": "pixoo64controller",
     "pfefferle/m5-atoms3-palnagotchi": "m5-atoms3-palnagotchi",
     "pfrankov/codex-microputer-adv": "codex-microputer-adv",
+    "pgodlews/ihandclaw": "repo-note:pgodlews/ihandclaw",
     "pham-tuan-binh/radio-llm": "repo-note:pham-tuan-binh/radio-llm",
     "phancak/esp32p4c5_board": "repo-note:phancak/esp32p4c5_board",
     "phfbertoleti/placa_lorawan": "repo-note:phfbertoleti/placa_lorawan",
@@ -35326,6 +35423,7 @@
     "prathimacode-hub/iot-spot": "repo-note:prathimacode-hub/iot-spot",
     "prcutler/awesome-macropad": "repo-note:prcutler/awesome-macropad",
     "pro1bossssss/flappystick": "flappystick",
+    "probablytheguy/dronk": "repo-note:probablytheguy/dronk",
     "profi-max/jc8012p4a1_bsp_esp32p4": "repo-note:profi-max/jc8012p4a1_bsp_esp32p4",
     "project-march/input-device": "repo-note:project-march/input-device",
     "project-sternbergia/cybergear_m5": "repo-note:project-sternbergia/cybergear_m5",
@@ -35598,6 +35696,7 @@
     "sndjy1986/cyberkey": "cyberkey",
     "sneezegui/sparkminer": "repo-note:sneezegui/sparkminer",
     "socxin/esp32p4": "repo-note:socxin/esp32p4",
+    "sodavk/ssd1306_oled_risc-v_lp-core": "repo-note:sodavk/ssd1306_oled_risc-v_lp-core",
     "sodavk/ssd1312_oled_risc-v_lp-core": "repo-note:sodavk/ssd1312_oled_risc-v_lp-core",
     "soe6/aethertone": "aethertone",
     "softplus/esp32repartition": "repo-note:softplus/esp32repartition",
@@ -35957,6 +36056,7 @@
     "williamd1k0/m5-vids": "m5-vids",
     "williamruckman/diceroller-cardputeradv": "diceroller-cardputeradv",
     "windowsair/wireless-esp8266-dap": "repo-note:windowsair/wireless-esp8266-dap",
+    "wirebits/c5deauther": "repo-note:wirebits/c5deauther",
     "wisdoverse/itoy-ota-mogu": "repo-note:wisdoverse/itoy-ota-mogu",
     "wisnc/crub": "crub",
     "wisnc/ember": "ember",
