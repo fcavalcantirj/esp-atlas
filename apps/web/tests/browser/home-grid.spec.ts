@@ -90,3 +90,20 @@ test("the search line follows the grid and the interactive atlas is linked once"
   const atlas = await page.locator("main a[href='/atlas']").allTextContents();
   expect(atlas.map((t) => t.trim())).toEqual(["The interactive atlas"]);
 });
+
+// The cards' accent (owner, 2026-11-30: "where's the orange details?"): screenshots for the PR when HOME_SHOTS is set.
+for (const [w, h] of [[390, 844], [1440, 900]] as const) {
+  for (const scheme of ["light", "dark"] as const) {
+    test(`home cards with the accent ${w}x${h} ${scheme}`, async ({ page }) => {
+      test.skip(!process.env.HOME_SHOTS, "HOME_SHOTS not set");
+      await page.setViewportSize({ width: w, height: h });
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto("/");
+      const line = page.locator(".home-card-line").first();
+      await expect(line).toBeVisible();
+      const color = await line.evaluate((el) => getComputedStyle(el).color);
+      expect(color).not.toBe(await page.locator(".home-card-name").first().evaluate((el) => getComputedStyle(el).color));
+      await page.screenshot({ path: `${process.env.HOME_SHOTS}/home-accent-${w}x${h}-${scheme}.png` });
+    });
+  }
+}

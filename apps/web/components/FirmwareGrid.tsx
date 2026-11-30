@@ -47,7 +47,8 @@ export default function FirmwareGrid({ cards, labelledBy }: { cards: HomeCard[];
                 <Mark name={name} card={card} />
                 <span className="home-card-name">{name}</span>
                 <span className="home-card-line">
-                  Flash guide · {example.count} {example.count === 1 ? "board" : "boards"}
+                  Flash guide ·{" "}
+                  <span className="home-card-count">{example.count} {example.count === 1 ? "board" : "boards"}</span>
                 </span>
                 <PopularityGlance popularity={example} />
               </Link>
