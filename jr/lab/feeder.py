@@ -125,3 +125,69 @@ def probe_http(url: str) -> tuple[str, int | None]:
     if head[0] != 0xE9:
         return "other", None
     return ("merged" if table == b"\xaa\x50" else "app"), int.from_bytes(head[12:14], "little")
+
+
+FEED_HOUR = 5        # once a UTC day (and whenever the queue file is missing)
+
+
+def _releases_gh(repo: str) -> dict | None:
+    import subprocess
+    p = subprocess.run(["gh", "api", f"repos/{repo}/releases/latest"], capture_output=True, text=True, timeout=60)
+    if p.returncode != 0:
+        return None
+    try:
+        return json.loads(p.stdout)
+    except ValueError:
+        return None
+
+
+def _inputs(root: Path) -> dict:
+    """main's facts: recipes, the lab's boards, each firmware's repo and stars, the lab's results, the demand order."""
+    from esp_atlas_core.frontmatter import parse_frontmatter_text
+    recipes, repos, stars, results = [], {}, {}, set()
+    for p in sorted((root / "data" / "recipes").glob("*/recipe.md")):
+        fm = parse_frontmatter_text(p.read_text(encoding="utf-8"))[0] or {}
+        recipes.append({"id": fm.get("id"), "board": fm.get("board"), "firmware": fm.get("firmware"),
+                        "tested": fm.get("tested")})
+    for p in sorted((root / "data" / "firmware").glob("*/signals.json")):
+        try:
+            repo = json.loads(p.read_text(encoding="utf-8")).get("repo")
+        except ValueError:
+            continue
+        if repo:
+            repos[p.parent.name] = repo
+        fw = p.parent / "firmware.md"
+        if fw.exists():
+            stars[p.parent.name] = ((parse_frontmatter_text(fw.read_text(encoding="utf-8"))[0] or {}).get("popularity") or {}).get("stars") or 0
+    for p in sorted((root / "docs" / "lab").glob("*/*/result.json")):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            results.add((d.get("recipe"), d.get("sha256")))
+        except ValueError:
+            continue
+    order = None
+    home = root / "docs" / "telemetry" / "home-order.json"
+    if home.exists():
+        try:
+            doc = json.loads(home.read_text(encoding="utf-8"))
+            order = [x.get("firmware") if isinstance(x, dict) else x for x in (doc.get("order") or doc.get("items") or [])]
+        except (ValueError, AttributeError):
+            order = None
+    return {"recipes": recipes, "repos": repos, "stars": stars, "results": results, "order": order}
+
+
+def maybe_write(root: Path, now: datetime, *, dry_run: bool = False, releases=None, probe=None) -> bool:
+    path = Path(root) / RELPATH
+    if path.exists() and now.astimezone(timezone.utc).hour != FEED_HOUR:
+        return False
+    boards = json.loads((Path(root) / "jr" / "lab_boards.json").read_text(encoding="utf-8"))
+    if not boards.get("boards"):
+        return False                                             # no lab board yet: nothing to queue
+    previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    q = build_queue(boards=boards, previous=previous, releases=releases or _releases_gh, probe=probe or probe_http,
+                    now=now, **_inputs(Path(root)))
+    before = path.read_text(encoding="utf-8") if path.exists() else None
+    if dry_run:
+        return True
+    write(path, q)
+    return path.read_text(encoding="utf-8") != before

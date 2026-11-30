@@ -119,3 +119,31 @@ def test_the_queue_file_is_deterministic_json(tmp_path):
 def test_the_queue_path_is_tick_bookkeeping():
     import review_routing
     assert review_routing.is_bookkeeping(feeder.RELPATH) and feeder.RELPATH == "docs/lab/queue.json"
+
+
+# --- the tick's daily write --------------------------------------------------------------------------------------------
+def _root(tmp_path, boards):
+    (tmp_path / "jr").mkdir()
+    (tmp_path / "jr" / "lab_boards.json").write_text(json.dumps(boards))
+    rd = tmp_path / "data" / "recipes" / "m5cardputer-adv__unigeek"
+    rd.mkdir(parents=True)
+    rd.joinpath("recipe.md").write_text("---\nid: m5cardputer-adv__unigeek\ntype: recipe\nboard: m5cardputer-adv\n"
+                                        "firmware: unigeek\nstatus: unverified\nchip_family: esp32-s3\nsources: []\n---\n")
+    fd = tmp_path / "data" / "firmware" / "unigeek"
+    fd.mkdir(parents=True)
+    fd.joinpath("signals.json").write_text(json.dumps({"repo": "lshaf/unigeek"}))
+    fd.joinpath("firmware.md").write_text("---\nid: unigeek\npopularity:\n  stars: 95\n---\n")
+    return tmp_path
+
+
+def test_the_tick_writes_the_queue_once_a_day_and_never_without_a_lab_board(tmp_path):
+    root = _root(tmp_path, {"boards": [ADV]})
+    at5 = datetime(2026, 12, 1, 5, tzinfo=timezone.utc)
+    assert feeder.maybe_write(root, at5, releases=releases, probe=probe) is True
+    q = json.loads((root / feeder.RELPATH).read_text())
+    assert [i["recipe"] for i in q["items"]] == ["m5cardputer-adv__unigeek"]
+    assert feeder.maybe_write(root, at5, releases=releases, probe=probe) is False          # unchanged: no change
+    assert feeder.maybe_write(root, datetime(2026, 12, 1, 9, tzinfo=timezone.utc), releases=releases, probe=probe) is False
+    empty = _root(tmp_path / "e", {"boards": []}) if (tmp_path / "e").mkdir() is None else None
+    assert feeder.maybe_write(empty, at5, releases=releases, probe=probe) is False
+    assert not (empty / feeder.RELPATH).exists()

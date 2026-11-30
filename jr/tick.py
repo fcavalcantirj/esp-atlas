@@ -421,6 +421,12 @@ def _note_abort_watch(r: report.TickReport) -> None:
     for i in w.get("resolved") or []:
         r.warnings.append(f"abort incident {i} resolved")
 
+def default_lab_queue(root: Path, now: datetime, dry_run: bool) -> bool:
+    """The hardware lab's queue, once a UTC day (jr/lab/feeder.py). True when docs/lab/queue.json changed."""
+    from lab import feeder as lab_feeder
+    return lab_feeder.maybe_write(root, now, dry_run=dry_run)
+
+
 def default_chores_runner(gh, now: datetime, dry_run: bool) -> dict:
     """The chores (SPEC-jr-self-heal.md §1d): the same runner-local incident store as the CI watch."""
     import chores
@@ -770,7 +776,8 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
              abort_watcher: Callable | None = None,
              refresher: Callable | None = None,
              backfill_publisher: Callable | None = None,
-             chores_runner: Callable | None = None) -> report.TickReport:
+             chores_runner: Callable | None = None,
+             lab_queue: Callable | None = None) -> report.TickReport:
     now = now or datetime.now(timezone.utc)
     env = os.environ if env is None else env
     budget = budget or Budget()
@@ -1052,6 +1059,20 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
                 except Exception as e:  # noqa: BLE001
                     r.warnings.append(f"admit progress unavailable: {type(e).__name__}: {e}")
 
+        # 6a. the hardware lab's queue (jr/lab/feeder.py, 2026-11-30): once a UTC day, deterministic rules, no model;
+        #     docs/lab/queue.json is tick bookkeeping (review_routing.BOOKKEEPING_FILES) riding this commit. A feeder
+        #     failure warns and never aborts.
+        if hourly and lab_queue is not None:
+            try:
+                if lab_queue(root, now, dry_run):
+                    from lab import feeder as lab_feeder
+                    if dry_run:
+                        r.dry_writes.append({"path": lab_feeder.RELPATH, "field": "lab queue", "value": None})
+                    elif lab_feeder.RELPATH not in r.extra_paths:
+                        r.extra_paths.append(lab_feeder.RELPATH)
+            except Exception as e:  # noqa: BLE001
+                r.warnings.append(f"lab queue failed: {type(e).__name__}: {e}"[:200])
+
         # 6b. yield ledger (SPEC-data-completion.md "Yield"): one row per content stage this tick, an AUTO
         #     bookkeeping path (docs/telemetry/) that rides the tick's commit like the trend snapshot. A ledger
         #     failure warns and never aborts; the dry run lists the would-be rows.
@@ -1254,7 +1275,7 @@ def main(argv=None) -> int:
                  ci_watcher=default_ci_watcher, stall_watcher=default_stall_watcher, admit_watcher=default_admit_watcher,
                  abort_watcher=default_abort_watcher, refresher=review_refresh.refresh,
                  backfill_publisher=default_backfill_publisher,
-                 chores_runner=default_chores_runner, home_order=default_home_order)
+                 chores_runner=default_chores_runner, home_order=default_home_order, lab_queue=default_lab_queue)
     return 1 if r.aborted else 0
 
 

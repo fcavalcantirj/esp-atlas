@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import time
 from datetime import datetime, timedelta
+import os
 from pathlib import Path
 
 import agent_review
@@ -580,7 +581,18 @@ def daily(gh, store: ci_watch.Store, prs: list, now: str) -> str | None:
     verdict = (f"self-sufficient {min(streak, SELF_SUFFICIENT_DAYS)}/{SELF_SUFFICIENT_DAYS} days"
                + (" — SELF-SUFFICIENT" if streak >= SELF_SUFFICIENT_DAYS else ""))
     growth = (span if grew is None else f"catalog {grew:+d} ({span})" if grew else f"catalog did not grow ({span})")
-    return f"🧹 Jr daily {day} (last 24 h): {merges} · {growth} · {held} · {jrq} · {people} · {verdict}"
+    return f"🧹 Jr daily {day} (last 24 h): {merges} · {growth} · {held} · {jrq} · {people} · {lab_line()} · {verdict}"
+
+
+def lab_line() -> str:
+    """The hardware lab's segment (jr/lab/status.py): its results on this checkout, its stranded boards from the
+    runner's lab state (`?` when there is none here). Never raises: a watch line is never lost to it."""
+    try:
+        from lab import service, status
+        state = service._load(Path(os.environ.get("JR_LAB_STATE") or service.DEFAULT_STATE)) or None
+        return status.line(REPO, state)
+    except Exception as e:  # noqa: BLE001
+        return f"lab: unavailable ({type(e).__name__})"
 
 
 def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False,
