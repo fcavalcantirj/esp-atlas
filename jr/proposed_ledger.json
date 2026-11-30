@@ -23345,6 +23345,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
+    "repo-note:juemian-deng/engram": {
+      "expires": "2026-12-30T01:00:33.273603+00:00",
+      "id": "repo-note:juemian-deng/engram",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "juemian-deng/engram",
+      "status": "rejected",
+      "timestamp": "2026-11-30T01:00:33.273603+00:00"
+    },
     "repo-note:juliannojungle/gc9a01-overlay": {
       "expires": "2027-02-26T23:00:33.275417+00:00",
       "id": "repo-note:juliannojungle/gc9a01-overlay",
@@ -24865,6 +24874,15 @@
       "repo": "mhwlng/arduino-albumcover",
       "status": "rejected",
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
+    },
+    "repo-note:miaokingsoft/touchbot-esp32": {
+      "expires": "2026-12-30T01:00:33.273603+00:00",
+      "id": "repo-note:miaokingsoft/touchbot-esp32",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "miaokingsoft/touchbot-esp32",
+      "status": "rejected",
+      "timestamp": "2026-11-30T01:00:33.273603+00:00"
     },
     "repo-note:michtronics/axloratnc": {
       "expires": "2026-12-18T09:00:32.863482+00:00",
@@ -26441,6 +26459,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
+    "repo-note:qyhhhh/bleremotebrideg": {
+      "expires": "2026-12-30T01:00:33.273603+00:00",
+      "id": "repo-note:qyhhhh/bleremotebrideg",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "qyhhhh/bleremotebrideg",
+      "status": "rejected",
+      "timestamp": "2026-11-30T01:00:33.273603+00:00"
+    },
     "repo-note:rafacm/vinga": {
       "expires": "2026-12-17T14:00:31.883198+00:00",
       "id": "repo-note:rafacm/vinga",
@@ -27268,6 +27295,15 @@
       "repo": "serialgeist/esp32marauder",
       "status": "rejected",
       "timestamp": "2026-11-14T17:00:55.342931+00:00"
+    },
+    "repo-note:serialx/eink-qemu": {
+      "expires": "2026-12-30T01:00:33.273603+00:00",
+      "id": "repo-note:serialx/eink-qemu",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "serialx/eink-qemu",
+      "status": "rejected",
+      "timestamp": "2026-11-30T01:00:33.273603+00:00"
     },
     "repo-note:sfeli/esp32pro_sht30_epaper": {
       "expires": "2026-12-17T20:00:31.733970+00:00",
@@ -33703,6 +33739,7 @@
     "jtroyer76/esp32_winkeyer": "esp32-winkeyer",
     "juanpabloaj/lolin_d32_waveshare": "repo-note:juanpabloaj/lolin_d32_waveshare",
     "judasgutenberg/esp8266_remotecontrol": "repo-note:judasgutenberg/esp8266_remotecontrol",
+    "juemian-deng/engram": "repo-note:juemian-deng/engram",
     "juicecultus/crosspoint-reader-papers3": "crosspoint-reader-papers3",
     "juicecultus/epub-m5stack-paper-s3": "epub-m5stack-paper-s3",
     "juliannojungle/gc9a01-overlay": "repo-note:juliannojungle/gc9a01-overlay",
@@ -34956,6 +34993,7 @@
     "mhrsntrk/ask-master": "ask-master",
     "mhwlng/arduino-albumcover": "repo-note:mhwlng/arduino-albumcover",
     "mi-bee-studio/seeed-xiao-esp32c5": "seeed-xiao-esp32c5",
+    "miaokingsoft/touchbot-esp32": "repo-note:miaokingsoft/touchbot-esp32",
     "michaelrizn/hi5stack-m5stack-papsers3-m5papers3": "hi5stack-m5stack-papsers3-m5papers3",
     "michtronics/axloratnc": "repo-note:michtronics/axloratnc",
     "micokonsep/flipcard-papers3": "flipcard-papers3",
@@ -35315,6 +35353,7 @@
     "quietsystems5171/waves-renaissance-bass": "repo-note:quietsystems5171/waves-renaissance-bass",
     "quixotesystems/nostrastic": "repo-note:quixotesystems/nostrastic",
     "qwertyuu/cardputer-adv-tracker": "cardputer-adv-tracker",
+    "qyhhhh/bleremotebrideg": "repo-note:qyhhhh/bleremotebrideg",
     "r0sin/alpha-buddy": "alpha-buddy",
     "r3dfish/heavenlypointer": "heavenlypointer",
     "r3dfish/m5cores3bluebox": "m5cores3bluebox",
@@ -35504,6 +35543,7 @@
     "serginator/cardputer-mouse-jiggler": "cardputer-mouse-jiggler",
     "serial-studio/serial-studio": "repo-note:serial-studio/serial-studio",
     "serialgeist/esp32marauder": "esp32marauder",
+    "serialx/eink-qemu": "repo-note:serialx/eink-qemu",
     "servantos/vrsticks3": "vrsticks3",
     "sfeli/esp32pro_sht30_epaper": "repo-note:sfeli/esp32pro_sht30_epaper",
     "sfoulad/midad-by-foulad": "repo-note:sfoulad/midad-by-foulad",
