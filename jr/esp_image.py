@@ -27,6 +27,7 @@ import hashlib
 import struct
 
 ESP_TARGET = "esp_target"
+MERGED_TARGET = "merged_target"
 NEEDS_REVIEW = "needs_review"
 PINNED_ESPTOOL = "5.6.0"        # keep in step with jr/requirements-image.txt
 
@@ -98,6 +99,94 @@ def _validate(data: bytes) -> dict:
     digest = "SHA-256 verified" if _hash_appended(data) else "no SHA-256 appended"
     return {"status": ESP_TARGET, "chip": chip,
             "reasons": [f"{chip} image: {len(segments)} segments walked, checksum {data[checksum_at]:#04x} verified, {digest}"]}
+
+
+# --- merged flash images (jr/lab, 2026-11-30) -------------------------------------------------------------------
+# What the hardware lab writes at 0x0: the 2nd-stage bootloader at the chip's offset (0x1000 on ESP32/ESP32-S2, 0x0 on
+# every later chip: ESP-IDF's CONFIG_BOOTLOADER_OFFSET_IN_FLASH), the partition table at 0x8000 (esp_partition_info_t,
+# 32 bytes each, magic 0xAA50; an optional MD5 entry 0xEBEB + 14 x 0xFF + MD5 of the entries before it), and the app at
+# its partition's offset. 0xFF (erased flash) everywhere else, and after the app.
+PARTITION_ENTRY_LEN = 32
+PARTITION_TABLE_MAX = 0xC00
+PARTITION_MD5_MAGIC = b"\xeb\xeb"
+PARTITION_TYPE_APP = 0x00
+BOOTLOADER_AT_0x1000 = ("esp32", "esp32s2")
+
+
+def validate_merged(data, *, chip: str, flash_bytes: int) -> dict:
+    """{"status": MERGED_TARGET | NEEDS_REVIEW, "chip", "app_offset", "table_end", "reasons"} for a merged flash image
+    meant for a board with `chip` ("esp32s3") and `flash_bytes` of flash. MERGED_TARGET only when the bootloader and
+    the first app partition's image are each an intact ESP image for `chip` (validate(), checksums and SHA-256
+    recomputed), the table parses (and its MD5 entry, when present, matches), the table fits the flash, and nothing
+    but erased flash follows the app. Pure: bytes in, verdict out."""
+    def review(*reasons):
+        return {"status": NEEDS_REVIEW, "chip": None, "app_offset": None, "table_end": None, "reasons": list(reasons)}
+    if not isinstance(data, (bytes, bytearray)) or not data:
+        return review("not a merged image: empty or not bytes")
+    data = bytes(data)
+    try:
+        known = set(chip_names(_pinned_parser()).values())
+    except _Review as r:
+        return review(str(r))
+    if chip not in known:
+        return review(f"unknown board chip {chip!r}")
+    boot_at = MERGED_BOOTLOADER_OFFSET if chip in BOOTLOADER_AT_0x1000 else 0
+    boot = _image_at(data, boot_at)
+    if boot is None:
+        other_at = 0 if boot_at else MERGED_BOOTLOADER_OFFSET
+        other = _image_at(data, other_at)
+        if other is not None and other.get("chip"):
+            return review(f"the image's bootloader is for {other['chip']} (at {other_at:#x}); the board is {chip}")
+        return review(f"no bootloader image at {boot_at:#x}: not a merged image for {chip}")
+    if boot["status"] != ESP_TARGET or boot["chip"] != chip:
+        return review(f"bootloader at {boot_at:#x}: {boot['chip'] or 'not an intact image'} for a {chip} board "
+                      f"({'; '.join(boot['reasons'])[:200]})")
+    table = data[PARTITION_TABLE_OFFSET:PARTITION_TABLE_OFFSET + PARTITION_TABLE_MAX]
+    if table[:2] != PARTITION_MAGIC:
+        return review(f"no partition table at {PARTITION_TABLE_OFFSET:#x} (magic {table[:2].hex() or 'missing'})")
+    entries, apps, i = [], [], 0
+    while i + PARTITION_ENTRY_LEN <= len(table) and table[i:i + 2] == PARTITION_MAGIC:
+        e = table[i:i + PARTITION_ENTRY_LEN]
+        entries.append(e)
+        off, size = int.from_bytes(e[4:8], "little"), int.from_bytes(e[8:12], "little")
+        if e[2] == PARTITION_TYPE_APP:
+            apps.append((off, size, e[12:28].rstrip(b"\x00").decode("ascii", "replace")))
+        i += PARTITION_ENTRY_LEN
+    md5 = table[i:i + PARTITION_ENTRY_LEN]
+    if md5[:2] == PARTITION_MD5_MAGIC and hashlib.md5(b"".join(entries)).digest() != md5[16:32]:
+        return review("partition table MD5 entry does not match its entries")
+    table_end = max(int.from_bytes(e[4:8], "little") + int.from_bytes(e[8:12], "little") for e in entries)
+    if table_end > flash_bytes:
+        return review(f"the partition table ends at {table_end:#x}, past the board's {flash_bytes:#x} bytes of flash")
+    if not apps:
+        return review("the partition table has no app partition")
+    app_off, app_size, app_name = min(apps)
+    app = _image_at(data, app_off)
+    if app is None or app["status"] != ESP_TARGET or app["chip"] != chip:
+        why = "; ".join(app["reasons"])[:200] if app else f"no image at {app_off:#x}"
+        return review(f"app {app_name!r} at {app_off:#x}: not an intact {chip} image ({why})")
+    if data[app_off + app["length"]:].strip(bytes([FLASH_FILL])):
+        return review(f"bytes after the app (from {app_off + app['length']:#x}) are not erased flash")
+    return {"status": MERGED_TARGET, "chip": chip, "app_offset": app_off, "table_end": table_end,
+            "reasons": [f"bootloader at {boot_at:#x}: {boot['reasons'][0]}",
+                        f"partition table: {len(entries)} entries{', MD5 verified' if md5[:2] == PARTITION_MD5_MAGIC else ''}, ends {table_end:#x} <= flash {flash_bytes:#x}",
+                        f"app {app_name!r} at {app_off:#x}: {app['reasons'][0]}"]}
+
+
+def _image_at(data: bytes, offset: int) -> dict | None:
+    """validate() of the one ESP image starting at `offset` (its own length, walked from its header), with
+    "length"; None when there is no image header there."""
+    if offset >= len(data) or data[offset] != IMAGE_MAGIC:
+        return None
+    rest = data[offset:]
+    try:
+        _segments, end = _walk(rest)
+    except _Review as r:
+        return {"status": NEEDS_REVIEW, "chip": None, "reasons": [str(r)], "length": len(rest)}
+    except Exception as e:  # noqa: BLE001 — any structural surprise is a review
+        return {"status": NEEDS_REVIEW, "chip": None, "reasons": [f"{type(e).__name__}: {e}"[:200]], "length": len(rest)}
+    length = end + (15 - end % 16) + 1 + (DIGEST_LEN if len(rest) > 23 and _hash_appended(rest) else 0)
+    return {**validate(rest[:length]), "length": length}
 
 
 def _pinned_parser():
