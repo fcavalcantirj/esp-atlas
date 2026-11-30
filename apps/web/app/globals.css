@@ -3025,8 +3025,10 @@ html { scroll-behavior: smooth; }
   overflow: hidden;
   border-radius: calc(var(--radius) * 0.75);
 }
-/* A logo is scaled to fit, never cropped (a banner stays whole). */
-.home-card-img { object-fit: contain; }
+/* A logo is scaled to fit, never cropped (a banner stays whole), on a light tile in both themes: projects draw
+   their marks for light backgrounds (Tasmota's dark wordmark vanished on the dark theme, 2026-11-30). */
+.home-card-mark--image { background: #fff; border: 1px solid var(--border); }
+.home-card-img { object-fit: contain; padding: 3px; }
 .home-card-mark--emoji { font-size: 1.6rem; line-height: 1; }
 .home-card-mark--monogram {
   background: var(--accent-soft);
@@ -3048,7 +3050,6 @@ html { scroll-behavior: smooth; }
 }
 .home-card-line { grid-area: line; font-family: var(--font-data); font-size: var(--t-xs); color: var(--muted); }
 .home-card .popularity-glance { grid-area: glance; font-size: var(--t-xs); }
-.home-card .popularity-glance-scope { display: none; }
 .home-grid-more { margin-top: 0.6rem; text-align: right; }
 
 .intent-prompt--compact { gap: 0; margin-top: clamp(1rem, 2.5vw, 1.75rem); }

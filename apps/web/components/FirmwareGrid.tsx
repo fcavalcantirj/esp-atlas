@@ -16,7 +16,7 @@ function Mark({ name, card }: { name: string; card: HomeCard }) {
   const mark = firmwareMark(name, card.example.logo);
   if (mark.type === "image") {
     return (
-      <span className="home-card-mark">
+      <span className="home-card-mark home-card-mark--image">
         <Image src={mark.src} alt={mark.alt} fill sizes="48px" unoptimized={mark.unoptimized} className="home-card-img" />
       </span>
     );
