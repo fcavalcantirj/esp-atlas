@@ -615,6 +615,7 @@ REPO_LOGO = {"kind": "readme-image", "sha": LOGO_SHA,
 def _with_logo(fm, logo, source_url="https://github.com/BruceDevices/firmware/blob/" + LOGO_SHA + "/README.md"):
     fm = copy.deepcopy(fm)
     fm["logo"] = logo
+    fm["sources"] = [s for s in fm["sources"] if s.get("field") != "logo"]       # the real record may cite one already
     if source_url:
         fm["sources"] = fm["sources"] + [{"field": "logo", "url": source_url, "verified": "2026-11-29"}]
     return fm

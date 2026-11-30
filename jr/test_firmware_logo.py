@@ -172,7 +172,9 @@ def test_writing_a_real_record_only_inserts_lines_and_round_trips():
     """No other line moves: the first full run's YAML re-dump re-wrapped `summary` and re-escaped `seo_title`."""
     import difflib
     from pathlib import Path
-    real = (Path(__file__).resolve().parent.parent / "data" / "firmware" / "bruce" / "firmware.md").read_text(encoding="utf-8")
+    on_disk = (Path(__file__).resolve().parent.parent / "data" / "firmware" / "bruce" / "firmware.md").read_text(encoding="utf-8")
+    real = fl.apply(on_disk, None, REPO, "README.md", "2026-11-29")             # the record as it was before any logo
+    assert "logo" not in fl._split(real)[0]
     site = {"kind": "site", "url": "https://bruce.computer/img/bruce.png", "page": "https://bruce.computer"}
     out = fl.apply(real, site, REPO, "README.md", "2026-11-29", sha256="a" * 64)
     ops = {tag for tag, *_ in difflib.SequenceMatcher(None, real.splitlines(), out.splitlines()).get_opcodes()}
