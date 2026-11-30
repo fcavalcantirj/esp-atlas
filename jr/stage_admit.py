@@ -684,6 +684,8 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
         if repo_id is not None and memory.lookup(led, repo_id=repo_id) is not held and (
                 memory.is_blocked(led, repo_id=repo_id, now=ctx.now) or memory.is_seen(led, repo_id=repo_id, now=ctx.now)):
             decided += 1
+            if not ctx.dry_run:                      # the fetch proved the identity: the queue decides it free next tick
+                led = memory.alias_path(owner_repo, repo_id, path=ctx.ledger_path)
             continue
         if held:                                     # new evidence: reconsidered as if new, never its own duplicate
             cat_ids = {k: v for k, v in cat_ids.items() if v != held.get("id")}
