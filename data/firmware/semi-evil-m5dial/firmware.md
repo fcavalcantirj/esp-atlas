@@ -6,6 +6,10 @@ url: https://github.com/dagnazty/Semi-Evil-M5Dial
 category: badusb
 socs:
 - esp32-s3
+logo:
+  kind: "file"
+  url: "https://raw.githubusercontent.com/dagnazty/Semi-Evil-M5Dial/adee2dd9d355bd7878c568f3be3d2f0cb8d01b7f/logo.png"
+  sha: "adee2dd9d355bd7878c568f3be3d2f0cb8d01b7f"
 sources:
 - field: '*'
   url: https://github.com/dagnazty/Semi-Evil-M5Dial
@@ -28,6 +32,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/dagnazty/Semi-Evil-M5Dial
   verified: '2026-11-07'
+- field: logo
+  url: "https://github.com/dagnazty/Semi-Evil-M5Dial/blob/adee2dd9d355bd7878c568f3be3d2f0cb8d01b7f/logo.png"
+  verified: '2026-11-30'
 maintainer: dagnazty
 capabilities:
 - badusb

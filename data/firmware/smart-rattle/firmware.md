@@ -6,6 +6,10 @@ url: https://github.com/abdrakhmanov/smart-rattle
 category: multi
 socs:
 - esp32
+logo:
+  kind: "emoji"
+  emoji: "🪇"
+  sha: "6f5ab5b8fe41740c92e7df15f5139e2e5d0bcbda"
 sources:
 - field: '*'
   url: https://github.com/abdrakhmanov/smart-rattle
@@ -13,6 +17,9 @@ sources:
 - field: popularity
   url: https://github.com/abdrakhmanov/smart-rattle
   verified: '2026-11-15'
+- field: logo
+  url: "https://github.com/abdrakhmanov/smart-rattle/blob/6f5ab5b8fe41740c92e7df15f5139e2e5d0bcbda/README.md"
+  verified: '2026-11-30'
 maintainer: abdrakhmanov
 popularity:
   stars: 0

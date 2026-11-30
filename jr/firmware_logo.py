@@ -9,8 +9,8 @@ plus two refinements measured on the 12 most-demanded firmware the same day):
    PR): the first `<img>` whose alt says "logo" AND names the project, served from an allowlisted host. Marauder's
    homepage is the maintainer's shop, whose first alt-"logo" image is a merch "Logo Patch".
 3. **readme-image** — an image in the README's title block (before the H1, or between it and the next heading),
-   from this repository at the pinned commit (never a badge host), whose file name or alt says banner, logo or
-   the firmware id. Bruce's banner; CatHack's logo right under its H1.
+   from this repository at the pinned commit (never a badge host), that the project calls a logo or banner: in
+   its file name, or in an alt of at most five words. Bruce's banner; CatHack's logo right under its H1.
 4. **emoji** — the Unicode emoji, or GitHub shortcode (`:shark:`, read through GitHub's own /emojis list), that
    opens the README's H1.
 5. nothing — the card draws a monogram of the name; no claim.
@@ -52,6 +52,15 @@ HEADING = re.compile(r"^(#{1,6}\s|<h[1-6][\s>])", re.I | re.M)
 MD_IMG = re.compile(r"!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 HTML_IMG = re.compile(r"<img\b([^>]*)>", re.I)
 ATTR = re.compile(r"""(\w+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
+# The project calls it a logo or banner: in the file name, or in a short alt (a long alt describes a picture:
+# "NomadNet browser rendering a node page with block-glyph banners"). An id in a file name named photos and
+# screenshots on 2026-11-30 (aciddrop2.png, m5stamp_c3dev_01.jpg, bgNerdMinerV2.png, seeed-xiao-esp32c5.jpg).
+MARK_WORD = re.compile(r"(?:^|[^a-z])(logo|banner)", re.I)
+
+
+def _says_mark(text: str) -> bool:
+    """"logo"/"banner" starting a word, camelCase split first (NightDriverLogo-small, SDLogo)."""
+    return bool(MARK_WORD.search(re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", " ", text or "")))
 SHORTCODE = re.compile(r"^:([a-z0-9_+-]+):")
 UNICODE_PNG = re.compile(r"/unicode/([0-9a-f]+(?:-[0-9a-f]+)*)\.png")
 EMOJI_START = re.compile(r"^([\U0001F000-\U0001FAFF☀-➿⬀-⯿][️‍\U0001F000-\U0001FAFF☀-➿]*)")
@@ -188,9 +197,8 @@ def readme_image(readme: str, readme_path: str, tree: list[str], fid: str, name:
         path = _repo_path(src, readme_path, repo)
         if not path or path not in tree_set or not IMAGE_EXT.search(path) or path.lower().endswith(".gif"):
             continue
-        label = (PurePosixPath(path).name + " " + alt).lower()
-        if "banner" in label or "logo" in label or _squash(fid) in _squash(PurePosixPath(path).stem):
-            return path              # the id only in the file name: alts like "ClawPuter on M5Stack Cardputer" describe photos
+        if _says_mark(PurePosixPath(path).stem) or (len(alt.split()) <= 5 and _says_mark(alt)):
+            return path
     return None
 
 

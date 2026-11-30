@@ -18,6 +18,10 @@ popularity:
   stars: 768
   forks: 37
   as_of: '2026-09-20'
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/Stachugit/CatHack/3b08d09e14833978c1871bd0287394213a3d30ec/images/cathack.png"
+  sha: "3b08d09e14833978c1871bd0287394213a3d30ec"
 sources:
 - field: category
   url: https://github.com/Stachugit/CatHack
@@ -37,6 +41,9 @@ sources:
 - field: summary
   url: https://github.com/Stachugit/CatHack
   verified: '2026-09-20'
+- field: logo
+  url: "https://github.com/Stachugit/CatHack/blob/3b08d09e14833978c1871bd0287394213a3d30ec/README.md"
+  verified: '2026-11-30'
 summary: "CatHack is a multi\u2011tool firmware for the M5StickC\u2011Plus2 that provides\
   \ infrared remote control (including TVBGone and a universal TV remote), Sub\u2011\
   GHz signal transmission and analysis, Wi\u2011Fi and Bluetooth testing utilities,\

@@ -16,6 +16,10 @@ popularity:
   github_as_of: '2026-11-07T12:00:55Z'
 socs:
 - esp32-s3
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/laserir/MCLite/1a6a503fcc7c48d0d043a70dbb1651fd97d0d106/docs/images/mclite-banner.png"
+  sha: "1a6a503fcc7c48d0d043a70dbb1651fd97d0d106"
 sources:
 - field: '*'
   url: https://github.com/laserir/MCLite
@@ -38,6 +42,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/laserir/MCLite
   verified: '2026-11-07'
+- field: logo
+  url: "https://github.com/laserir/MCLite/blob/1a6a503fcc7c48d0d043a70dbb1651fd97d0d106/README.md"
+  verified: '2026-11-30'
 summary: "MCLite is a lightweight off\u2011grid messaging firmware for the LilyGo\
   \ T\u2011Deck\u202FPlus and T\u2011Watch\u202FUltra that uses the MeshCore LoRa\
   \ mesh to enable encrypted direct and group chats, GPS sharing, and basic safety\

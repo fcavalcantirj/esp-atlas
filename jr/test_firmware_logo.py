@@ -149,8 +149,21 @@ def test_measured_junk_from_the_full_run_is_refused():
              ("microgroove", "# Microgroove\n![Microgroove \u2014 a pocket groovebox](docs/hero.jpg)\n", ["docs/hero.jpg"])]
     for fid, readme, tree in shots:
         assert fl.readme_image(readme, "README.md", tree, fid, fid, REPO, SHA) is None, fid
-    named = "# BadCard\n![](https://github.com/%s/blob/main/BADCARD.png)\n" % REPO
-    assert fl.readme_image(named, "README.md", ["BADCARD.png"], "badcard", "BadCard", REPO, SHA) == "BADCARD.png"
+    nameonly = [("acid-drop", "# acid-drop\n![](.screens/aciddrop2.png)\n", [".screens/aciddrop2.png"]),
+                ("m5stamp-c3dev", "# m5stamp-c3dev\n![Main Board](docs/images/m5stamp_c3dev_01.jpg)\n", ["docs/images/m5stamp_c3dev_01.jpg"]),
+                ("nerdminer-v2", "# NerdSoloMiner\n![image](images/bgNerdMinerV2.png)\n", ["images/bgNerdMinerV2.png"]),
+                ("seeed-xiao-esp32c5", "# XIAO\n![Seeed XIAO ESP32-C5](docs/images/seeed-xiao-esp32c5.jpg)\n", ["docs/images/seeed-xiao-esp32c5.jpg"]),
+                ("badcard", "# BadCard\n![](https://github.com/%s/blob/main/BADCARD.png)\n" % REPO, ["BADCARD.png"]),
+                ("reticulum-tdeck", "# R\n![NomadNet browser rendering a node page with block-glyph banners](images/nomadnet-reader.jpeg)\n",
+                 ["images/nomadnet-reader.jpeg"])]
+    for fid, readme, tree in nameonly:                       # a photo or screenshot named after the project: no mark
+        assert fl.readme_image(readme, "README.md", tree, fid, fid, REPO, SHA) is None, fid
+    nightdriver = "# NightDriver\n![NightDriver](assets/NightDriverLogo-small.png)\n"
+    assert fl.readme_image(nightdriver, "README.md", ["assets/NightDriverLogo-small.png"], "nightdriverstrip", "NightDriverStrip",
+                           REPO, SHA) == "assets/NightDriverLogo-small.png"
+    egs = "# EGS\n![SDLogo](img/EGS-ImagemPrincipal.png)\n"
+    assert fl.readme_image(egs, "README.md", ["img/EGS-ImagemPrincipal.png"], "esp-game-server", "ESP Game Server",
+                           REPO, SHA) == "img/EGS-ImagemPrincipal.png"
     nemo = "# Nemo\n![M5-Nemo Matrix Logo](NEMOMatrix.png)\n"
     assert fl.readme_image(nemo, "README.md", ["NEMOMatrix.png"], "m5stick-nemo", "M5Stick NEMO", REPO, SHA) == "NEMOMatrix.png"
 

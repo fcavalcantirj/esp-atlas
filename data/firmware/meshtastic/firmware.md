@@ -43,6 +43,10 @@ popularity:
   as_of: '2026-11-08'
   github_repo_id: 237647258
   github_as_of: '2026-11-08T00:00:55Z'
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/meshtastic/firmware/3447d5016c55b9e53a1bf4c029d33b3b2eeb14df/.github/meshtastic_logo.png"
+  sha: "3447d5016c55b9e53a1bf4c029d33b3b2eeb14df"
 sources:
 - field: '*'
   url: https://github.com/meshtastic/firmware
@@ -74,6 +78,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/meshtastic/firmware
   verified: '2026-11-08'
+- field: logo
+  url: "https://github.com/meshtastic/firmware/blob/3447d5016c55b9e53a1bf4c029d33b3b2eeb14df/README.md"
+  verified: '2026-11-30'
 summary: "Meshtastic Firmware is the official open\u2011source firmware for devices\
   \ that form a LoRa\u2011based mesh network, providing low\u2011power, long\u2011\
   range text messaging, location sharing, and telemetry without relying on internet\

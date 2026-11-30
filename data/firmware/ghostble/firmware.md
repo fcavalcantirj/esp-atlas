@@ -6,6 +6,10 @@ url: https://github.com/SmonSE/GhostBLE
 category: pentest
 socs:
 - esp32-s3
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/SmonSE/GhostBLE/af222871278e9d3f53cce0bc13ceb37ed2504f99/logoConverter/GhostBLE_V2_banner.png"
+  sha: "af222871278e9d3f53cce0bc13ceb37ed2504f99"
 sources:
 - field: '*'
   url: https://github.com/SmonSE/GhostBLE
@@ -28,6 +32,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/SmonSE/GhostBLE
   verified: '2026-11-08'
+- field: logo
+  url: "https://github.com/SmonSE/GhostBLE/blob/af222871278e9d3f53cce0bc13ceb37ed2504f99/README.md"
+  verified: '2026-11-30'
 maintainer: smonse
 capabilities:
 - ble
