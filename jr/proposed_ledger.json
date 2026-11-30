@@ -15489,7 +15489,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-11-30T13:00:33.727910+00:00"
+      "timestamp": "2026-11-30T14:00:33.724007+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -20198,6 +20198,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T14:00:31.448865+00:00"
     },
+    "repo-note:asutoshpati/ani-emo-eye": {
+      "expires": "2026-12-30T14:00:33.724007+00:00",
+      "id": "repo-note:asutoshpati/ani-emo-eye",
+      "pr_ref": null,
+      "reason": "stopword_name: 'Ani-Emo-Eye' names a radio, not a firmware",
+      "repo": "asutoshpati/ani-emo-eye",
+      "status": "rejected",
+      "timestamp": "2026-11-30T14:00:33.724007+00:00"
+    },
     "repo-note:at0m-b0mb/specter-flipperzero": {
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:at0m-b0mb/specter-flipperzero",
@@ -20548,6 +20557,15 @@
       "repo": "bilogic/logitech-unifying-device",
       "status": "rejected",
       "timestamp": "2026-11-30T04:00:33.571466+00:00"
+    },
+    "repo-note:binaryworlds/thermalprinter": {
+      "expires": "2026-12-30T14:00:33.724007+00:00",
+      "id": "repo-note:binaryworlds/thermalprinter",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "binaryworlds/thermalprinter",
+      "status": "rejected",
+      "timestamp": "2026-11-30T14:00:33.724007+00:00"
     },
     "repo-note:biofieldua/esp-coordinator": {
       "expires": "2026-12-18T02:00:31.876893+00:00",
@@ -21449,6 +21467,24 @@
       "status": "rejected",
       "timestamp": "2026-11-19T18:00:33.048349+00:00"
     },
+    "repo-note:deckerego/macropad_4chord_midi": {
+      "expires": "2026-12-30T14:00:33.724007+00:00",
+      "id": "repo-note:deckerego/macropad_4chord_midi",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "deckerego/macropad_4chord_midi",
+      "status": "rejected",
+      "timestamp": "2026-11-30T14:00:33.724007+00:00"
+    },
+    "repo-note:deckerego/macropad_hotkeys": {
+      "expires": "2026-12-30T14:00:33.724007+00:00",
+      "id": "repo-note:deckerego/macropad_hotkeys",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "deckerego/macropad_hotkeys",
+      "status": "rejected",
+      "timestamp": "2026-11-30T14:00:33.724007+00:00"
+    },
     "repo-note:dekiengine/deki-editor": {
       "expires": "2026-12-17T08:00:31.747262+00:00",
       "id": "repo-note:dekiengine/deki-editor",
@@ -21871,6 +21907,15 @@
       "repo": "erfandl/esp_ota_dashboard",
       "status": "rejected",
       "timestamp": "2026-11-29T19:00:33.961829+00:00"
+    },
+    "repo-note:ericjohnson00456-afk/xiaoling-esp32": {
+      "expires": "2026-12-30T14:00:33.724007+00:00",
+      "id": "repo-note:ericjohnson00456-afk/xiaoling-esp32",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ericjohnson00456-afk/xiaoling-esp32",
+      "status": "rejected",
+      "timestamp": "2026-11-30T14:00:33.724007+00:00"
     },
     "repo-note:eried/flipperzero-mayhem": {
       "expires": "2026-12-17T13:00:31.835731+00:00",
@@ -22456,6 +22501,15 @@
       "repo": "gdex1974/airsensorinternalesp32",
       "status": "rejected",
       "timestamp": "2026-11-22T04:00:33.436471+00:00"
+    },
+    "repo-note:gdsports/ble-usb-devices": {
+      "expires": "2026-12-30T14:00:33.724007+00:00",
+      "id": "repo-note:gdsports/ble-usb-devices",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "gdsports/ble-usb-devices",
+      "status": "rejected",
+      "timestamp": "2026-11-30T14:00:33.724007+00:00"
     },
     "repo-note:gdsports/nsgadget_pi": {
       "expires": "2026-12-29T14:00:34.255012+00:00",
@@ -24454,6 +24508,15 @@
       "repo": "kritishmohapatra/100_days_100_iot_projects",
       "status": "rejected",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
+    },
+    "repo-note:kritishmohapatra/micropidash": {
+      "expires": "2026-12-30T14:00:33.724007+00:00",
+      "id": "repo-note:kritishmohapatra/micropidash",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'library'",
+      "repo": "kritishmohapatra/micropidash",
+      "status": "rejected",
+      "timestamp": "2026-11-30T14:00:33.724007+00:00"
     },
     "repo-note:ktibow/infinity-mirror": {
       "expires": "2027-02-19T09:00:32.125358+00:00",
@@ -28892,6 +28955,15 @@
       "status": "rejected",
       "timestamp": "2026-11-28T13:00:33.136329+00:00"
     },
+    "repo-note:survivorgrim/pipboy-pi5": {
+      "expires": "2026-12-30T14:00:33.724007+00:00",
+      "id": "repo-note:survivorgrim/pipboy-pi5",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "survivorgrim/pipboy-pi5",
+      "status": "rejected",
+      "timestamp": "2026-11-30T14:00:33.724007+00:00"
+    },
     "repo-note:takkao/openfontrender": {
       "expires": "2026-12-17T21:00:31.805157+00:00",
       "id": "repo-note:takkao/openfontrender",
@@ -29170,6 +29242,24 @@
       "repo": "tinygo-org/espflasher",
       "status": "rejected",
       "timestamp": "2026-11-18T01:00:32.420498+00:00"
+    },
+    "repo-note:tinygo-org/gobadge": {
+      "expires": "2026-12-30T14:00:33.724007+00:00",
+      "id": "repo-note:tinygo-org/gobadge",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "tinygo-org/gobadge",
+      "status": "rejected",
+      "timestamp": "2026-11-30T14:00:33.724007+00:00"
+    },
+    "repo-note:tinygo-org/tinydraw": {
+      "expires": "2026-12-30T14:00:33.724007+00:00",
+      "id": "repo-note:tinygo-org/tinydraw",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "tinygo-org/tinydraw",
+      "status": "rejected",
+      "timestamp": "2026-11-30T14:00:33.724007+00:00"
     },
     "repo-note:tinygo-org/tinyfont": {
       "expires": "2026-12-29T14:00:34.255012+00:00",
@@ -33535,6 +33625,7 @@
     "aspikray/solotputer": "solotputer",
     "assada/tdisplay-menu": "tdisplay-menu",
     "asuka02eva/esp-aichat": "repo-note:asuka02eva/esp-aichat",
+    "asutoshpati/ani-emo-eye": "repo-note:asutoshpati/ani-emo-eye",
     "at0m-b0mb/specter-flipperzero": "repo-note:at0m-b0mb/specter-flipperzero",
     "at0m-b0mb/wraith-flipperzero": "repo-note:at0m-b0mb/wraith-flipperzero",
     "atomdreams/cardputersmagps": "cardputersmagps",
@@ -33603,6 +33694,7 @@
     "billybag2/m5tab5-userdemo-docker": "m5tab5-userdemo-docker",
     "billybag2/tab5-burner": "tab5-burner",
     "bilogic/logitech-unifying-device": "repo-note:bilogic/logitech-unifying-device",
+    "binaryworlds/thermalprinter": "repo-note:binaryworlds/thermalprinter",
     "biofieldua/esp-coordinator": "repo-note:biofieldua/esp-coordinator",
     "biohzrdmx/board-arena": "repo-note:biohzrdmx/board-arena",
     "bitenginetech/bitengine-hub-firmware": "repo-note:bitenginetech/bitengine-hub-firmware",
@@ -33891,6 +33983,8 @@
     "dckiller51/bodymiscale": "repo-note:dckiller51/bodymiscale",
     "ddd": "ddd",
     "deckerego/ampule": "repo-note:deckerego/ampule",
+    "deckerego/macropad_4chord_midi": "repo-note:deckerego/macropad_4chord_midi",
+    "deckerego/macropad_hotkeys": "repo-note:deckerego/macropad_hotkeys",
     "dekiengine/deki-editor": "repo-note:dekiengine/deki-editor",
     "dekiengine/deki-elecrow-boards": "repo-note:dekiengine/deki-elecrow-boards",
     "dekiengine/deki-lilygo-boards": "deki-lilygo-boards",
@@ -34002,6 +34096,7 @@
     "eno0419/ai-passport-study-pet": "repo-note:eno0419/ai-passport-study-pet",
     "enricoporcine154/esp32-c3-laser-engraver": "repo-note:enricoporcine154/esp32-c3-laser-engraver",
     "erfandl/esp_ota_dashboard": "repo-note:erfandl/esp_ota_dashboard",
+    "ericjohnson00456-afk/xiaoling-esp32": "repo-note:ericjohnson00456-afk/xiaoling-esp32",
     "ericliberda7/oddlings": "oddlings",
     "eried/flipperzero-mayhem": "repo-note:eried/flipperzero-mayhem",
     "eriktaveras/pana-companion": "repo-note:eriktaveras/pana-companion",
@@ -34134,6 +34229,7 @@
     "gdantas04/cardputer-system-monitor": "cardputer-system-monitor",
     "gdex1974/airsensorexternalesp32": "repo-note:gdex1974/airsensorexternalesp32",
     "gdex1974/airsensorinternalesp32": "repo-note:gdex1974/airsensorinternalesp32",
+    "gdsports/ble-usb-devices": "repo-note:gdsports/ble-usb-devices",
     "gdsports/nsgadget_pi": "repo-note:gdsports/nsgadget_pi",
     "gdsports/usb_host_library_samd": "repo-note:gdsports/usb_host_library_samd",
     "gebeto/macroreader-paper-s3": "macroreader-paper-s3",
@@ -34595,6 +34691,7 @@
     "kpetremann/mqtt-exporter": "repo-note:kpetremann/mqtt-exporter",
     "kreaxv/pc-monitor-wol-stickc-plus2": "pc-monitor-wol-stickc-plus2",
     "kritishmohapatra/100_days_100_iot_projects": "repo-note:kritishmohapatra/100_days_100_iot_projects",
+    "kritishmohapatra/micropidash": "repo-note:kritishmohapatra/micropidash",
     "kt-qvq/paperdiy_imagepush_web_idf": "paperdiy-imagepush-web-idf",
     "ktibow/infinity-mirror": "repo-note:ktibow/infinity-mirror",
     "kubiklego/pocketmo_m5": "pocketmo-m5",
@@ -36482,6 +36579,7 @@
     "sunshinexk/bruce-cardputer-zh": "bruce-cardputer-zh",
     "sunwoods": "sunwoods",
     "superjakov/badusb": "repo-note:superjakov/badusb",
+    "survivorgrim/pipboy-pi5": "repo-note:survivorgrim/pipboy-pi5",
     "sushiware-online/cpv-tools": "cpv-tools",
     "sushiware-online/pdp-8-m5cardputer": "pdp-8-m5cardputer",
     "svenvu666/flappy-for-m5stickc-plus2": "flappy-for-m5stickc-plus2",
@@ -36553,6 +36651,8 @@
     "timmbogner/farm-data-relay-system": "repo-note:timmbogner/farm-data-relay-system",
     "tinygo-org/bluetooth": "repo-note:tinygo-org/bluetooth",
     "tinygo-org/espflasher": "repo-note:tinygo-org/espflasher",
+    "tinygo-org/gobadge": "repo-note:tinygo-org/gobadge",
+    "tinygo-org/tinydraw": "repo-note:tinygo-org/tinydraw",
     "tinygo-org/tinyfont": "repo-note:tinygo-org/tinyfont",
     "tinygo-org/tinygo": "repo-note:tinygo-org/tinygo",
     "tjhorner/upsy-desky": "repo-note:tjhorner/upsy-desky",
