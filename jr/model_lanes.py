@@ -266,6 +266,7 @@ def openai_review(entry: dict, prompt: str, workdir: str, env: dict, context: di
 
 
 # --- the OpenAI coding loop: confined tools -------------------------------------------------------------------------
+MODEL_PYTHON_NAMES = frozenset({"python", "python3"})
 GIT_SUBCOMMANDS = {"status", "diff", "log", "show", "add", "commit", "rev-parse", "ls-files"}
 GIT_REFUSED_PREFIXES = ("--output", "--ext-diff", "--textconv", "--exec", "--upload-pack", "--receive-pack",
                         "--git-dir", "--work-tree", "--namespace", "--config", "--super-prefix", "--no-index", "--file",
@@ -345,7 +346,7 @@ class Workspace:
         a0, rest = argv[0], argv[1:]
         if a0 == "pytest":
             return [self.python, "-m", "pytest", *rest]
-        if a0 in ("python", "python3", self.python):
+        if a0 in MODEL_PYTHON_NAMES or a0 == self.python:     # the names a model types; we always run self.python
             if rest[:2] == ["-m", "pytest"]:
                 return [self.python, "-m", "pytest", *rest[2:]]
             if rest[:2] == ["-I", "scripts/validate.py"] or rest[:1] == ["scripts/validate.py"]:
