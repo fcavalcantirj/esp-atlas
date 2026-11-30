@@ -15489,7 +15489,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-11-30T12:00:33.496996+00:00"
+      "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -19784,6 +19784,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
+    "repo-note:alexlynd/esp8266-warshipping": {
+      "expires": "2026-12-30T13:00:33.727910+00:00",
+      "id": "repo-note:alexlynd/esp8266-warshipping",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "alexlynd/esp8266-warshipping",
+      "status": "rejected",
+      "timestamp": "2026-11-30T13:00:33.727910+00:00"
+    },
     "repo-note:alexsantini10/rilevazioni-temperatura-multisistema": {
       "expires": "2026-12-22T20:00:33.232813+00:00",
       "id": "repo-note:alexsantini10/rilevazioni-temperatura-multisistema",
@@ -20828,6 +20837,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T11:00:33.348608+00:00"
     },
+    "repo-note:buybitart/cyclepatrol": {
+      "expires": "2026-12-30T13:00:33.727910+00:00",
+      "id": "repo-note:buybitart/cyclepatrol",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "buybitart/cyclepatrol",
+      "status": "rejected",
+      "timestamp": "2026-11-30T13:00:33.727910+00:00"
+    },
     "repo-note:byjaps/esp32-max35-tv": {
       "expires": "2026-12-18T14:00:31.448865+00:00",
       "id": "repo-note:byjaps/esp32-max35-tv",
@@ -21350,6 +21368,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
+    "repo-note:datapartyjs/rfparty-xyz": {
+      "expires": "2026-12-30T13:00:33.727910+00:00",
+      "id": "repo-note:datapartyjs/rfparty-xyz",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "datapartyjs/rfparty-xyz",
+      "status": "rejected",
+      "timestamp": "2026-11-30T13:00:33.727910+00:00"
+    },
     "repo-note:datasith/ai_demos_esp32": {
       "expires": "2026-12-17T04:00:31.831476+00:00",
       "id": "repo-note:datasith/ai_demos_esp32",
@@ -21448,6 +21475,24 @@
       "repo": "derpyspike/jentastic",
       "status": "rejected",
       "timestamp": "2026-11-18T10:00:31.757324+00:00"
+    },
+    "repo-note:designer2k2/warpi": {
+      "expires": "2026-12-30T13:00:33.727910+00:00",
+      "id": "repo-note:designer2k2/warpi",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "designer2k2/warpi",
+      "status": "rejected",
+      "timestamp": "2026-11-30T13:00:33.727910+00:00"
+    },
+    "repo-note:devkitty-io/wardriver": {
+      "expires": "2026-12-30T13:00:33.727910+00:00",
+      "id": "repo-note:devkitty-io/wardriver",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "devkitty-io/wardriver",
+      "status": "rejected",
+      "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:devmicrocore/fos": {
       "expires": "2026-12-18T16:00:32.097075+00:00",
@@ -21718,6 +21763,15 @@
       "repo": "eberhart441/shadowcast",
       "status": "rejected",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
+    },
+    "repo-note:ecoapm/wifisurveyor": {
+      "expires": "2026-12-30T13:00:33.727910+00:00",
+      "id": "repo-note:ecoapm/wifisurveyor",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ecoapm/wifisurveyor",
+      "status": "rejected",
+      "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:eddieoz/btcmesh": {
       "expires": "2026-12-27T09:00:33.423338+00:00",
@@ -26579,6 +26633,15 @@
       "status": "rejected",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
+    "repo-note:ph4r05/kismet-deauth-wpa2-handshake-plugin": {
+      "expires": "2026-12-30T13:00:33.727910+00:00",
+      "id": "repo-note:ph4r05/kismet-deauth-wpa2-handshake-plugin",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ph4r05/kismet-deauth-wpa2-handshake-plugin",
+      "status": "rejected",
+      "timestamp": "2026-11-30T13:00:33.727910+00:00"
+    },
     "repo-note:pham-tuan-binh/radio-llm": {
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "repo-note:pham-tuan-binh/radio-llm",
@@ -27127,6 +27190,15 @@
       "repo": "reyesdiego89/waves-cobalt-saphira",
       "status": "rejected",
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
+    },
+    "repo-note:reynico/arduino-wardriving": {
+      "expires": "2026-12-30T13:00:33.727910+00:00",
+      "id": "repo-note:reynico/arduino-wardriving",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "reynico/arduino-wardriving",
+      "status": "rejected",
+      "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:rhaidiz/dribble": {
       "expires": "2026-12-29T13:00:34.375328+00:00",
@@ -30187,6 +30259,15 @@
       "repo": "zinggjm/gxepd2",
       "status": "rejected",
       "timestamp": "2026-11-29T15:00:33.913167+00:00"
+    },
+    "repo-note:znerox/wifimap": {
+      "expires": "2026-12-30T13:00:33.727910+00:00",
+      "id": "repo-note:znerox/wifimap",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "znerox/wifimap",
+      "status": "rejected",
+      "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:zoerlyx/iot-based-inclined-plane-velocity-analyzer": {
       "expires": "2026-12-27T04:00:33.280906+00:00",
@@ -33333,6 +33414,7 @@
     "alexkid77/esp32_quake2": "repo-note:alexkid77/esp32_quake2",
     "alexkid77/openlara_esp32p4": "repo-note:alexkid77/openlara_esp32p4",
     "alexlynd/esp8266-wardriving": "repo-note:alexlynd/esp8266-wardriving",
+    "alexlynd/esp8266-warshipping": "repo-note:alexlynd/esp8266-warshipping",
     "alexsantini10/rilevazioni-temperatura-multisistema": "repo-note:alexsantini10/rilevazioni-temperatura-multisistema",
     "aliakrami1375/esp32-hdwallet": "repo-note:aliakrami1375/esp32-hdwallet",
     "alienatedsec/solis-ha-modbus-cloud": "repo-note:alienatedsec/solis-ha-modbus-cloud",
@@ -33585,6 +33667,7 @@
     "bubbergamesites/cardui": "cardui",
     "bumpynux/esp1312": "esp1312",
     "burnshomeautomation/homeassistant-config": "repo-note:burnshomeautomation/homeassistant-config",
+    "buybitart/cyclepatrol": "repo-note:buybitart/cyclepatrol",
     "byjaps/esp32-max35-tv": "repo-note:byjaps/esp32-max35-tv",
     "bytehub-1337/signalrf": "signalrf",
     "c5lab/m5monsterc5-cardputeradv": "m5monsterc5-cardputeradv",
@@ -33791,6 +33874,7 @@
     "datanoisetv/usbip-esp32p4": "repo-note:datanoisetv/usbip-esp32p4",
     "datapartyjs/meshmarauder": "repo-note:datapartyjs/meshmarauder",
     "datapartyjs/rfparty-monitor": "repo-note:datapartyjs/rfparty-monitor",
+    "datapartyjs/rfparty-xyz": "repo-note:datapartyjs/rfparty-xyz",
     "datasith/ai_demos_esp32": "repo-note:datasith/ai_demos_esp32",
     "datjan/m5stack_examples": "m5stack-examples",
     "davervw/cardputer-game-station-emulators": "cardputer-game-station-emulators",
@@ -33813,10 +33897,12 @@
     "demonkingfukai/m5stickc-plus-mouse-jiggler": "m5stickc-plus-mouse-jiggler",
     "derpyspike/jentastic": "repo-note:derpyspike/jentastic",
     "derunix/m5stack-stick-s3-animation": "m5stack-stick-s3-animation",
+    "designer2k2/warpi": "repo-note:designer2k2/warpi",
     "designer2k2/xmas-tree": "xmas-tree",
     "destillegast/m5cardputer-hid-tools": "m5cardputer-hid-tools",
     "devedale/marauder_csi_stickc_plus2": "marauder-csi-stickc-plus2",
     "devinwatson/cardputer-adv-gps-info": "cardputer-adv-gps-info",
+    "devkitty-io/wardriver": "repo-note:devkitty-io/wardriver",
     "devmicrocore/fos": "repo-note:devmicrocore/fos",
     "devsur11/klipper-printercontroller-for-m5sticks3": "klipper-printercontroller-for-m5sticks3",
     "devsur11/m5gotchi": "m5gotchi",
@@ -33877,6 +33963,7 @@
     "ebicochineal/e512w3d": "e512w3d",
     "echo-lalia/cardputer-microhydra": "cardputer-microhydra",
     "echo-lalia/microhydra": "cardputer-microhydra",
+    "ecoapm/wifisurveyor": "repo-note:ecoapm/wifisurveyor",
     "eddieoz/btcmesh": "repo-note:eddieoz/btcmesh",
     "eduardez/m5-pomodoro": "m5-pomodoro",
     "edwardtfn/nspanel-easy": "repo-note:edwardtfn/nspanel-easy",
@@ -35955,6 +36042,7 @@
     "pfefferle/m5-atoms3-palnagotchi": "m5-atoms3-palnagotchi",
     "pfrankov/codex-microputer-adv": "codex-microputer-adv",
     "pgodlews/ihandclaw": "repo-note:pgodlews/ihandclaw",
+    "ph4r05/kismet-deauth-wpa2-handshake-plugin": "repo-note:ph4r05/kismet-deauth-wpa2-handshake-plugin",
     "pham-tuan-binh/radio-llm": "repo-note:pham-tuan-binh/radio-llm",
     "phancak/esp32p4c5_board": "repo-note:phancak/esp32p4c5_board",
     "phfbertoleti/placa_lorawan": "repo-note:phfbertoleti/placa_lorawan",
@@ -36077,6 +36165,7 @@
     "revolution81/lukewarmcard-adv": "lukewarmcard-adv",
     "reydeargentina/cardtastic": "cardtastic",
     "reyesdiego89/waves-cobalt-saphira": "repo-note:reyesdiego89/waves-cobalt-saphira",
+    "reynico/arduino-wardriving": "repo-note:reynico/arduino-wardriving",
     "reytian/pocketpedia": "pocketpedia",
     "rhaidiz/dribble": "repo-note:rhaidiz/dribble",
     "rhuaneverton/gpsdata-m5cardputer": "gpsdata-m5cardputer",
@@ -36746,6 +36835,7 @@
     "zmactep/m5stickc_morse": "m5stickc-morse",
     "zmattmanz/claude-usage": "claude-usage",
     "zmattmanz/plume": "plume",
+    "znerox/wifimap": "repo-note:znerox/wifimap",
     "zoerlyx/iot-based-inclined-plane-velocity-analyzer": "repo-note:zoerlyx/iot-based-inclined-plane-velocity-analyzer",
     "zolibot/uarterm": "uarterm",
     "zorikos3/i.r.s.": "i-r-s",
