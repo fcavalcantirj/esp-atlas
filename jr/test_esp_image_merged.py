@@ -93,3 +93,26 @@ REAL = os.environ.get("JR_LAB_REAL_ASSETS")                     # a local dir of
 def test_the_real_cardputer_assets_are_merged_targets(name, app_end_is_asset_end):
     res = esp_image.validate_merged((Path(REAL) / name).read_bytes(), chip="esp32s3", flash_bytes=MB8)
     assert res["status"] == esp_image.MERGED_TARGET and res["app_offset"] == 0x10000, res
+
+
+# --- a multi-partition release (Tasmota's factory image, measured 2026-11-30) ----------------------------------------
+def test_two_intact_apps_and_data_partitions_are_a_merged_target():
+    res = esp_image.validate_merged(fx("merged_esp32_two_apps.bin"), chip="esp32", flash_bytes=MB8)
+    assert res["status"] == esp_image.MERGED_TARGET and res["app_offset"] == 0x10000, res
+    assert any("2 app" in r for r in res["reasons"])
+
+
+def test_a_broken_second_app_is_refused():
+    _review(esp_image.validate_merged(fx("merged_esp32_bad_second_app.bin"), chip="esp32", flash_bytes=MB8), "app0")
+
+
+@pytest.mark.parametrize("name", ["merged_esp32_outside_partitions.bin", "merged_esp32_gap_bytes.bin"])
+def test_bytes_outside_every_partition_are_refused(name):
+    _review(esp_image.validate_merged(fx(name), chip="esp32", flash_bytes=MB8), "outside")
+
+
+@pytest.mark.skipif(not REAL, reason="JR_LAB_REAL_ASSETS not set")
+def test_the_real_tasmota_factory_image_is_a_merged_target():
+    res = esp_image.validate_merged((Path(REAL) / "tasmota32.factory-16.0.0.bin").read_bytes(), chip="esp32",
+                                    flash_bytes=4 * 1024 * 1024)
+    assert res["status"] == esp_image.MERGED_TARGET and res["app_offset"] == 0x10000, res

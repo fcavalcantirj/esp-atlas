@@ -83,6 +83,20 @@ def _partition_table_md5(*, bad: bool = False) -> bytes:
     return entry + md5 + b"\xff" * (0xC00 - len(entry) - len(md5))
 
 
+def _table(entries, *, md5: bool = True) -> bytes:
+    """esp_partition_info_t entries (type, subtype, offset, size, name), then the MD5 entry, 0xFF after."""
+    raw = b"".join(b"\xaa\x50" + bytes([t, s]) + o.to_bytes(4, "little") + z.to_bytes(4, "little")
+                   + n.encode().ljust(16, b"\x00") + bytes(4) for t, s, o, z, n in entries)
+    tail = (b"\xeb\xeb" + b"\xff" * 14 + hashlib.md5(raw).digest()) if md5 else b""
+    return raw + tail + b"\xff" * (0xC00 - len(raw) - len(tail))
+
+
+# a Tasmota-like layout (measured on tasmota32.factory.bin v16.0.0, 2026-11-30): otadata with a few bytes, a
+# `safeboot` factory app at 0x10000, an `app0` ota_0 app after it, a data partition
+TWO_APPS = [(1, 0x02, 0x9000, 0x5000, "nvs"), (1, 0x00, 0xE000, 0x2000, "otadata"), (0, 0x00, 0x10000, 0x10000, "safeboot"),
+            (0, 0x10, 0x20000, 0x10000, "app0"), (1, 0x82, 0x30000, 0x10000, "spiffs")]
+
+
 def build_all() -> dict[str, bytes]:
     app_sections = [(".dram0.data", 0x3FC90000, _words(b"DR", 15)), (".iram0.text", 0x40378000, _words(b"IR", 7))]
     app = _image(ESP32S3FirmwareImage, app_sections)
@@ -128,6 +142,15 @@ def build_all() -> dict[str, bytes]:
                                         (APP_OFFSET, _reseal(_patched(app, checksum_at, app[checksum_at] ^ 0x01)))),
         "merged_s3_trailing.bin": _flash((0, s3_boot), (PARTITION_TABLE_OFFSET, _partition_table_md5()),
                                          (APP_OFFSET, app + b"JUNK")),
+        "merged_esp32_two_apps.bin": _flash((0x1000, esp32_boot), (PARTITION_TABLE_OFFSET, _table(TWO_APPS)),
+                                            (0xE000, b"\x01\x00\x00\x00"), (0x10000, esp32_app), (0x20000, esp32_app),
+                                            (0x30000, b"littlefs data any bytes")),
+        "merged_esp32_bad_second_app.bin": _flash((0x1000, esp32_boot), (PARTITION_TABLE_OFFSET, _table(TWO_APPS)),
+                                                  (0x10000, esp32_app), (0x20000, b"\xe9" + esp32_app[1:20] + b"BROKEN")),
+        "merged_esp32_outside_partitions.bin": _flash((0x1000, esp32_boot), (PARTITION_TABLE_OFFSET, _table(TWO_APPS)),
+                                                      (0x10000, esp32_app), (0x40000, b"stray bytes past every partition")),
+        "merged_esp32_gap_bytes.bin": _flash((0x1000, esp32_boot), (PARTITION_TABLE_OFFSET, _table(TWO_APPS)),
+                                             (0x8E00, b"stray bytes between the table and nvs"), (0x10000, esp32_app)),
         "not_esp.bin": b"\x7fELF\x01\x01\x01\x00" + bytes(8) + b"#!/bin/sh\necho not an ESP image\n",
     }
 

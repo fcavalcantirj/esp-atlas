@@ -160,17 +160,35 @@ def validate_merged(data, *, chip: str, flash_bytes: int) -> dict:
         return review(f"the partition table ends at {table_end:#x}, past the board's {flash_bytes:#x} bytes of flash")
     if not apps:
         return review("the partition table has no app partition")
-    app_off, app_size, app_name = min(apps)
-    app = _image_at(data, app_off)
-    if app is None or app["status"] != ESP_TARGET or app["chip"] != chip:
-        why = "; ".join(app["reasons"])[:200] if app else f"no image at {app_off:#x}"
-        return review(f"app {app_name!r} at {app_off:#x}: not an intact {chip} image ({why})")
-    if data[app_off + app["length"]:].strip(bytes([FLASH_FILL])):
-        return review(f"bytes after the app (from {app_off + app['length']:#x}) are not erased flash")
+    # Every byte past the table is accounted for by a declared partition, or is erased flash. An app partition that
+    # holds bytes starts with an intact image for the chip, erased flash after it; a data partition (nvs, otadata,
+    # spiffs, ...) may hold anything. A release can ship several apps (Tasmota's factory image: `safeboot` + `app0`).
+    spans = sorted((int.from_bytes(e[4:8], "little"), int.from_bytes(e[8:12], "little"), e[2],
+                    e[12:28].rstrip(b"\x00").decode("ascii", "replace")) for e in entries)
+    cursor, imaged = PARTITION_TABLE_OFFSET + PARTITION_TABLE_MAX, []
+    for off, size, kind, name in spans:
+        if data[cursor:off].strip(bytes([FLASH_FILL])):
+            return review(f"bytes outside every partition between {cursor:#x} and {off:#x} are not erased flash")
+        region = data[off:off + size]
+        cursor = max(cursor, off + size)
+        if kind != PARTITION_TYPE_APP or not region.strip(bytes([FLASH_FILL])):
+            continue
+        img = _image_at(data, off)
+        if img is None or img["status"] != ESP_TARGET or img["chip"] != chip:
+            why = "; ".join(img["reasons"])[:200] if img else f"no image header at {off:#x}"
+            return review(f"app {name!r} at {off:#x}: not an intact {chip} image ({why})")
+        if region[img["length"]:].strip(bytes([FLASH_FILL])):
+            return review(f"app {name!r}: bytes after the app (from {off + img['length']:#x}) are not erased flash")
+        imaged.append((off, name, img))
+    if data[cursor:].strip(bytes([FLASH_FILL])):
+        return review(f"bytes outside every partition from {cursor:#x} are not erased flash")
+    if not imaged:
+        return review("no app partition holds an image")
+    app_off, app_name, app = imaged[0]
     return {"status": MERGED_TARGET, "chip": chip, "app_offset": app_off, "table_end": table_end,
             "reasons": [f"bootloader at {boot_at:#x}: {boot['reasons'][0]}",
                         f"partition table: {len(entries)} entries{', MD5 verified' if md5[:2] == PARTITION_MD5_MAGIC else ''}, ends {table_end:#x} <= flash {flash_bytes:#x}",
-                        f"app {app_name!r} at {app_off:#x}: {app['reasons'][0]}"]}
+                        f"{len(imaged)} app image(s): " + "; ".join(f"{n!r} at {o:#x} ({i['reasons'][0]})" for o, n, i in imaged)]}
 
 
 def _image_at(data: bytes, offset: int) -> dict | None:
