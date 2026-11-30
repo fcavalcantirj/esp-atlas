@@ -479,6 +479,8 @@ def _citations(firmware, recipes):
     seen = set()
     urls = []
     for src in (firmware.get("sources") or []) + [s for r in recipes for s in (r.get("sources") or [])]:
+        if src.get("field") == "logo":      # the card's mark (jr/firmware_logo.py), not a claim this guide makes
+            continue
         url = src.get("url")
         if url and url not in seen:
             seen.add(url)

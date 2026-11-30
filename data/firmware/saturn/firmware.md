@@ -14,6 +14,10 @@ popularity:
   github_as_of: '2026-11-07T15:00:55Z'
 socs:
 - esp32-s3
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/henriquesebastiao/saturn/814c2230b183d9d4557c3fd8fb2d93cdfaaff43a/img/logo.png"
+  sha: "814c2230b183d9d4557c3fd8fb2d93cdfaaff43a"
 sources:
 - field: '*'
   url: https://github.com/henriquesebastiao/saturn
@@ -33,6 +37,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/henriquesebastiao/saturn
   verified: '2026-11-07'
+- field: logo
+  url: "https://github.com/henriquesebastiao/saturn/blob/814c2230b183d9d4557c3fd8fb2d93cdfaaff43a/README.md"
+  verified: '2026-11-30'
 ---
 
 Firmware to do cool things with Cardputer

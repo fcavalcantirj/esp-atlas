@@ -17,6 +17,10 @@ popularity:
   github_as_of: '2026-11-07T11:00:55Z'
 socs:
 - esp32-s3
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/KyleBing/m5stack-cardputer-sparks/31c3ee3536d05f028e6fa1d3f35d7c4b72c7f67a/design/logo_no_padding.png"
+  sha: "31c3ee3536d05f028e6fa1d3f35d7c4b72c7f67a"
 sources:
 - field: '*'
   url: https://github.com/KyleBing/m5stack-cardputer-sparks
@@ -36,6 +40,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/KyleBing/m5stack-cardputer-sparks
   verified: '2026-11-07'
+- field: logo
+  url: "https://github.com/KyleBing/m5stack-cardputer-sparks/blob/31c3ee3536d05f028e6fa1d3f35d7c4b72c7f67a/README.md"
+  verified: '2026-11-30'
 ---
 
 custom firmware for M5Stack‑Cardputer‑ADV

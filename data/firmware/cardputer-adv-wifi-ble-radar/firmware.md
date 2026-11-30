@@ -16,6 +16,10 @@ popularity:
   as_of: '2026-11-08'
   github_repo_id: 1185965185
   github_as_of: '2026-11-08T00:00:55Z'
+logo:
+  kind: "emoji"
+  emoji: "📡"
+  sha: "95dab77d480fabe3a5e3d6b6c934c7d0584a638e"
 sources:
 - field: '*'
   url: https://github.com/Zeloksa/Cardputer-ADV-WiFi-BLE-Radar
@@ -38,6 +42,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/Zeloksa/Cardputer-ADV-WiFi-BLE-Radar
   verified: '2026-11-08'
+- field: logo
+  url: "https://github.com/Zeloksa/Cardputer-ADV-WiFi-BLE-Radar/blob/95dab77d480fabe3a5e3d6b6c934c7d0584a638e/README.md"
+  verified: '2026-11-30'
 summary: "Wi\u2011Fi & BLE Radar ADV (V3.1) is a proprietary firmware for the M5Stack\
   \ Cardputer ADV that turns the device into a high\u2011speed Wi\u2011Fi channel\
   \ scanner and BLE tracker, offering real\u2011time 2.4\u202FGHz spectrum analysis,\

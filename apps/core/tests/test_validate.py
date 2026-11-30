@@ -603,3 +603,53 @@ def test_validate_markdown_recipe_part_without_source_fails(parts_recipe_fm):
 
 def test_validate_file_doutor_vpd_recipe_passes():
     assert validate_file(DOUTOR_VPD_RECIPE_PATH) == {"ok": True, "errors": [], "kind": "recipe"}
+
+
+# --- firmware `logo` (site-360 leftovers S2a, 2026-11-29): cite-or-omit, pinned repository images,
+#     website images only from schema/logo-hosts.json --------------------------------------------------------------
+LOGO_SHA = "2b6ba4d" + "0" * 33
+REPO_LOGO = {"kind": "readme-image", "sha": LOGO_SHA,
+             "url": f"https://raw.githubusercontent.com/BruceDevices/firmware/{LOGO_SHA}/media/pictures/bruce_banner.jpg"}
+
+
+def _with_logo(fm, logo, source_url="https://github.com/BruceDevices/firmware/blob/" + LOGO_SHA + "/README.md"):
+    fm = copy.deepcopy(fm)
+    fm["logo"] = logo
+    fm["sources"] = [s for s in fm["sources"] if s.get("field") != "logo"]       # the real record may cite one already
+    if source_url:
+        fm["sources"] = fm["sources"] + [{"field": "logo", "url": source_url, "verified": "2026-11-29"}]
+    return fm
+
+
+def test_a_cited_pinned_repository_logo_passes(firmware_fm):
+    assert validate_frontmatter(_with_logo(firmware_fm, REPO_LOGO), kind="firmware")["ok"]
+
+
+def test_a_logo_without_its_source_row_fails(firmware_fm):
+    result = validate_frontmatter(_with_logo(firmware_fm, REPO_LOGO, source_url=None), kind="firmware")
+    assert not result["ok"] and any("logo has no source" in e for e in result["errors"])
+
+
+def test_a_repository_logo_on_a_branch_or_another_commit_fails(firmware_fm):
+    branch = dict(REPO_LOGO, url="https://raw.githubusercontent.com/BruceDevices/firmware/main/media/x.jpg")
+    assert not validate_frontmatter(_with_logo(firmware_fm, branch), kind="firmware")["ok"]
+    other = dict(REPO_LOGO, url=REPO_LOGO["url"].replace(LOGO_SHA, "f" * 40))
+    result = validate_frontmatter(_with_logo(firmware_fm, other), kind="firmware")
+    assert not result["ok"] and any("pinned commit" in e for e in result["errors"])
+
+
+def test_a_site_logo_must_be_on_an_allowlisted_host_with_its_digest(firmware_fm):
+    site = {"kind": "site", "url": "https://bruce.computer/img/bruce.png", "sha256": "a" * 64, "fetched": "2026-11-29"}
+    assert validate_frontmatter(_with_logo(firmware_fm, site, "https://bruce.computer"), kind="firmware")["ok"]
+    shop = dict(site, url="https://justcallmekokollc.com/cdn/shop/files/DSC02934-Edit.jpg")
+    result = validate_frontmatter(_with_logo(firmware_fm, shop, "https://justcallmekokollc.com"), kind="firmware")
+    assert not result["ok"] and any("logo-hosts.json" in e for e in result["errors"])
+    no_digest = {k: v for k, v in site.items() if k != "sha256"}
+    assert not validate_frontmatter(_with_logo(firmware_fm, no_digest, "https://bruce.computer"), kind="firmware")["ok"]
+
+
+def test_an_emoji_logo_needs_its_commit_and_a_short_emoji(firmware_fm):
+    emoji = {"kind": "emoji", "emoji": "\U0001F988", "sha": LOGO_SHA}
+    assert validate_frontmatter(_with_logo(firmware_fm, emoji), kind="firmware")["ok"]
+    assert not validate_frontmatter(_with_logo(firmware_fm, dict(emoji, emoji="x" * 20)), kind="firmware")["ok"]
+    assert not validate_frontmatter(_with_logo(firmware_fm, {"kind": "emoji", "emoji": "\U0001F988"}), kind="firmware")["ok"]

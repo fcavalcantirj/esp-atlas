@@ -4,54 +4,158 @@
   "title": "ESP Atlas Firmware",
   "description": "A flashable ESP32 firmware project. First-class entity like `brand`: never indexed into the queryable parts table, never a /search or /wizard result. See SPEC-wizard.md.",
   "type": "object",
-  "required": ["id", "type", "name", "url", "category", "socs", "sources"],
+  "required": [
+    "id",
+    "type",
+    "name",
+    "url",
+    "category",
+    "socs",
+    "sources"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "matches the data/firmware/<id>/ folder" },
-    "type": { "const": "firmware" },
-    "name": { "type": "string" },
-    "url": { "type": "string", "format": "uri", "description": "project repo" },
-    "category": { "enum": ["pentest", "mesh", "badusb", "display", "home", "multi"] },
-    "maintainer": { "type": "string" },
-    "license": { "type": "string", "description": "SPDX identifier" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "matches the data/firmware/<id>/ folder"
+    },
+    "type": {
+      "const": "firmware"
+    },
+    "name": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "project repo"
+    },
+    "category": {
+      "enum": [
+        "pentest",
+        "mesh",
+        "badusb",
+        "display",
+        "home",
+        "multi"
+      ]
+    },
+    "maintainer": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX identifier"
+    },
     "distribution": {
       "type": "array",
-      "items": { "enum": ["m5burner", "releases", "web-flasher", "esp-web-tools"] }
+      "items": {
+        "enum": [
+          "m5burner",
+          "releases",
+          "web-flasher",
+          "esp-web-tools"
+        ]
+      }
     },
-    "manifest_url": { "type": "string", "format": "uri" },
-    "capabilities": { "type": "array", "items": { "type": "string" } },
+    "manifest_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "popularity": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "stars": { "type": "integer" },
-        "forks": { "type": "integer" },
-        "downloads": { "type": "integer" },
-        "editorial_home": { "type": "string", "format": "uri" },
-        "github_repo_id": { "type": "integer", "minimum": 1 },
-        "github_as_of": { "type": "string", "anyOf": [{ "format": "date" }, { "format": "date-time" }] },
-        "downloads_as_of": { "type": "string", "format": "date" },
-        "editorial_home_as_of": { "type": "string", "format": "date" },
-        "as_of": { "type": "string", "format": "date" }
+        "stars": {
+          "type": "integer"
+        },
+        "forks": {
+          "type": "integer"
+        },
+        "downloads": {
+          "type": "integer"
+        },
+        "editorial_home": {
+          "type": "string",
+          "format": "uri"
+        },
+        "github_repo_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "github_as_of": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        "downloads_as_of": {
+          "type": "string",
+          "format": "date"
+        },
+        "editorial_home_as_of": {
+          "type": "string",
+          "format": "date"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date"
+        }
       },
       "description": "OPTIONAL dated popularity snapshot (SPEC-firmware-floor.md): GitHub `stars` + `forks`, plus `downloads` (a launcher/M5Burner install count) at author time, plus `editorial_home` (the independent, non-github.com/*.github.io homepage URL that cleared the third floor signal at admission, if that signal is what admitted this record), plus the `as_of` YYYY-MM-DD snapshot date. Stored so the CI floor gate (scripts/firmware_floor_audit.py --ci) and the live PR/G2 guards can enforce the popularity floor without a live fetch (clears on stars OR forks OR an independent editorial home OR downloads >= DOWNLOAD_FLOOR). Dated because popularity drifts and is refreshable. `downloads` was REMOVED 2026-09-04 (self-reported by a third-party catalog, not citable) and RESTORED 2026-10-06 as a qualifying fourth signal: a high launcher/M5Burner download count is proof of real community use that a stars-only bar misses (the M5Launcher/Evil-Cardputer/Doom-for-Cardputer class — tens of thousands of installs, 1 GitHub star), and the 2000-download threshold resists trivial gaming. `editorial_home` was ADDED 2026-10-08: the admit path (jr/drain.py, jr/stage_admit.py) always checked a live homepage, but the offline audit could not see it (not in this schema), so an editorial-home-only admission reliably failed the next offline gate and was discarded forever — stamping the URL here closes that drift. additionalProperties is false here, so any OTHER field reintroduced fails validation rather than drifting back."
     },
     "benefits_from": {
       "type": "array",
-      "items": { "enum": ["display", "storage", "battery", "usb-native", "gps"] },
+      "items": {
+        "enum": [
+          "display",
+          "storage",
+          "battery",
+          "usb-native",
+          "gps"
+        ]
+      },
       "description": "OPTIONAL soft/UX capabilities the firmware benefits from beyond its hard `capabilities` -- a closed vocab of things a board's own structured fields can prove: an onboard `display`, a microSD in `extras` (`storage`), `power.battery_connector`, native `usb`, or a `gps` module in `extras`. Never a hard requirement; run_guide reasons about presence/absence to teach fit, never to gate it."
     },
     "requires": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["capability", "board_signal"],
+        "required": [
+          "capability",
+          "board_signal"
+        ],
         "additionalProperties": false,
         "properties": {
-          "capability": { "type": "string" },
-          "why": { "type": "string" },
+          "capability": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
           "board_signal": {
-            "enum": ["radio-wifi", "radio-ble", "native-usb", "display", "storage", "lora", "gps", null]
+            "enum": [
+              "radio-wifi",
+              "radio-ble",
+              "native-usb",
+              "display",
+              "storage",
+              "lora",
+              "gps",
+              null
+            ]
           }
         }
       },
@@ -61,17 +165,27 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["capability"],
+        "required": [
+          "capability"
+        ],
         "additionalProperties": false,
         "properties": {
-          "capability": { "type": "string" },
-          "why": { "type": "string" }
+          "capability": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
         }
       },
       "description": "OPTIONAL, grounded rationale for a capability this firmware explicitly does NOT need (e.g. PSRAM) -- authored verbatim, never a gate, only a teaching point run_guide surfaces regardless of what a given board happens to carry."
     },
     "socs": {
-      "type": "array", "minItems": 1, "items": { "type": "string" },
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
       "description": "SoC families the project builds for"
     },
     "summary": {
@@ -83,21 +197,138 @@
       "description": "OPTIONAL per-record override of the SERP <title> (apps/web/lib/format.ts firmwareMetaTitle()), for the rare high-demand page where the generic 'flash guide' formula buries the identity people actually search for. Authored editorial copy, not grounded from a source -- no sources[] entry required. Render-time clamps to TITLE_MAX (60 chars) at a word boundary if the author's string overflows."
     },
     "readme_lang": {
-      "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)?$",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)?$",
       "description": "OPTIONAL ISO 639-1 (or 639-2) language code of the fetched README -- 'en' when it is already English. Accompanies `summary`."
     },
     "readme_sha": {
-      "type": "string", "pattern": "^[0-9a-f]{64}$",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
       "description": "OPTIONAL sha256 hex digest of the README text last enriched -- lets jr/backfill_summary.py skip a re-run's Groq call when the README is unchanged. When `readme_lang` isn't 'en', data/firmware/<id>/readme.en.md carries the cached English translation."
     },
+    "logo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "description": "The project's own mark for its home card (jr/firmware_logo.py, site-360 leftovers S2a). Cite-or-omit: needs a sources[] entry with field 'logo'. Repository kinds are pinned to a commit; a 'site' image is on a host in schema/logo-hosts.json with its sha256 and fetch date. Absent = the card draws a monogram (no claim).",
+      "properties": {
+        "kind": {
+          "enum": [
+            "file",
+            "site",
+            "readme-image",
+            "emoji"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "emoji": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "fetched": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "file",
+                  "readme-image"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "url",
+              "sha"
+            ],
+            "properties": {
+              "url": {
+                "pattern": "^https://raw\\.githubusercontent\\.com/[^/]+/[^/]+/[0-9a-f]{40}/"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "site"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "url",
+              "sha256",
+              "fetched"
+            ],
+            "properties": {
+              "url": {
+                "pattern": "^https://"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "emoji"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "emoji",
+              "sha"
+            ]
+          }
+        }
+      ]
+    },
     "sources": {
-      "type": "array", "minItems": 1,
+      "type": "array",
+      "minItems": 1,
       "items": {
-        "type": "object", "required": ["field", "url", "verified"], "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "field",
+          "url",
+          "verified"
+        ],
+        "additionalProperties": false,
         "properties": {
-          "field": { "type": "string" },
-          "url": { "type": "string", "format": "uri" },
-          "verified": { "type": "string", "format": "date" }
+          "field": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "verified": {
+            "type": "string",
+            "format": "date"
+          }
         }
       }
     }

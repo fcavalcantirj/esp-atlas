@@ -13,6 +13,10 @@ popularity:
   github_as_of: '2026-11-08T00:00:55Z'
 socs:
 - esp32-s3
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/bradmcnally/bitmap16dx/692ecde0662bcae678a757eddbf1f9fc5e6952d1/docs/images/bitmap16dx.png"
+  sha: "692ecde0662bcae678a757eddbf1f9fc5e6952d1"
 sources:
 - field: '*'
   url: https://github.com/bradmcnally/bitmap16dx
@@ -35,6 +39,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/bradmcnally/bitmap16dx
   verified: '2026-11-08'
+- field: logo
+  url: "https://github.com/bradmcnally/bitmap16dx/blob/692ecde0662bcae678a757eddbf1f9fc5e6952d1/README.md"
+  verified: '2026-11-30'
 summary: "BitMap16 DX is a lightweight pixel\u2011art sketchbook firmware for the\
   \ M5Stack Cardputer ADV that lets users draw, edit, and manage 8\xD78, 16\xD716,\
   \ and 32\xD732 pixel canvases, use built\u2011in or custom palettes, and export\

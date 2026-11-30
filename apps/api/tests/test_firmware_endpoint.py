@@ -370,3 +370,22 @@ def test_a_search_does_not_parse_the_catalog_again(client, monkeypatch):
     assert client.get("/firmware", params={"q": "marauder", "board": "m5cardputer"}).status_code == 200
     assert client.get("/firmware/facets").status_code == 200
     assert parses == []
+
+
+def test_a_firmware_logo_rides_the_record_and_the_home_example(client, monkeypatch):
+    """site-360 leftovers S2a: the cited `logo` reaches /firmware/<id> and the home's /examples card unchanged."""
+    from esp_atlas_core import firmware as core_firmware
+    logo = {"kind": "emoji", "emoji": "\U0001F988", "sha": "2b6ba4d" + "0" * 33}
+    real = core_firmware._records
+
+    def with_logo(kind):
+        rows = real(kind)
+        return [dict(r, logo=logo) if kind == "firmware" and r.get("id") == "esp32marauder" else r for r in rows]
+
+    monkeypatch.setattr(core_firmware, "_records", with_logo)
+    r = client.get("/firmware/esp32marauder")
+    assert r.status_code == 200
+    assert {k: v for k, v in r.json()["logo"].items() if v is not None} == logo      # unset keys are null, like seo_title
+    from esp_atlas_core import examples as core_examples
+    ex = [e for e in core_examples._firmware_examples() if e["firmware"] == "esp32marauder"]
+    assert ex and ex[0]["logo"] == logo

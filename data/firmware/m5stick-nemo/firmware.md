@@ -29,6 +29,10 @@ popularity:
   stars: 1306
   forks: 206
   as_of: '2026-09-20'
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/n0xa/m5stick-nemo/0b8c5c73d5ccf69355be865b07831d47098dbff4/NEMOMatrix.png"
+  sha: "0b8c5c73d5ccf69355be865b07831d47098dbff4"
 sources:
 - field: '*'
   url: https://github.com/n0xa/m5stick-nemo
@@ -39,6 +43,9 @@ sources:
 - field: summary
   url: https://github.com/n0xa/m5stick-nemo
   verified: '2026-09-20'
+- field: logo
+  url: "https://github.com/n0xa/m5stick-nemo/blob/0b8c5c73d5ccf69355be865b07831d47098dbff4/README.md"
+  verified: '2026-11-30'
 summary: "M5Stick\u2011NEMO is firmware for M5Stack ESP32 devices (M5Stick\u2011C,\
   \ Stick\u2011C\u2011Plus, Cardputer) that provides a menu\u2011driven suite of prank\
   \ and security\u2011testing tools\u2014including BadUSB detection, BLE/Wi\u2011\

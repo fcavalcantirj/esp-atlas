@@ -40,6 +40,10 @@ popularity:
   stars: 18691
   forks: 4357
   as_of: '2026-09-20'
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/wled/WLED/59e46f915304637a1a63438cb9c91c4dcd1666bd/images/wled_logo_akemi.png"
+  sha: "59e46f915304637a1a63438cb9c91c4dcd1666bd"
 sources:
 - field: '*'
   url: https://github.com/wled/WLED
@@ -62,6 +66,9 @@ sources:
 - field: summary
   url: https://github.com/wled/WLED
   verified: '2026-10-06'
+- field: logo
+  url: "https://github.com/wled/WLED/blob/59e46f915304637a1a63438cb9c91c4dcd1666bd/readme.md"
+  verified: '2026-11-30'
 summary: "WLED is a fast, feature\u2011rich firmware for ESP32 microcontrollers that\
   \ controls addressable LEDs\u2014from simple strips to large 2D matrices and HUB75\
   \ panels\u2014offering hundreds of built\u2011in effects, segment control, and extensive\

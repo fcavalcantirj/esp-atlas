@@ -6,6 +6,10 @@ url: https://github.com/Isonimus/adversary
 category: pentest
 socs:
 - esp32-s3
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/Isonimus/adversary/d699b77f83688f39aa830671b431ff8cbfa9e285/docs/screenshots/logo.png"
+  sha: "d699b77f83688f39aa830671b431ff8cbfa9e285"
 sources:
 - field: '*'
   url: https://github.com/Isonimus/adversary
@@ -13,6 +17,9 @@ sources:
 - field: popularity
   url: https://github.com/Isonimus/adversary
   verified: '2026-11-11'
+- field: logo
+  url: "https://github.com/Isonimus/adversary/blob/d699b77f83688f39aa830671b431ff8cbfa9e285/README.md"
+  verified: '2026-11-30'
 maintainer: isonimus
 capabilities:
 - rfid-nfc

@@ -13,6 +13,10 @@ popularity:
   as_of: '2026-11-07'
   github_repo_id: 1103740185
   github_as_of: '2026-11-07T12:00:55Z'
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/d4rkmen/M5Apps/e35868a3ae9d5799f95531031b7e5bb5fa9b37b4/pics/boot_logo.png"
+  sha: "e35868a3ae9d5799f95531031b7e5bb5fa9b37b4"
 sources:
 - field: '*'
   url: https://github.com/d4rkmen/M5Apps
@@ -35,6 +39,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/d4rkmen/M5Apps
   verified: '2026-11-07'
+- field: logo
+  url: "https://github.com/d4rkmen/M5Apps/blob/e35868a3ae9d5799f95531031b7e5bb5fa9b37b4/README.md"
+  verified: '2026-11-30'
 summary: "M5Apps is a full\u2011featured firmware bundle for the M5 CardPuter that\
   \ provides a multi\u2011application launcher, enabling installation, management,\
   \ and execution of up to 16 apps from remote repositories, SD cards, or USB drives,\

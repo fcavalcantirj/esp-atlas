@@ -11,6 +11,7 @@ resolving to a real record.
 """
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import jsonschema
 import yaml
@@ -167,6 +168,30 @@ def _check_platformio_definitions_cited(fm):
             "pointing at each definition's manifest at its pinned platform version)"]
 
 
+LOGO_HOSTS_PATH = SCHEMA_DIR / "logo-hosts.json"
+
+
+def _check_logo_cited(fm):
+    """Cite-or-omit for a firmware's `logo` (site-360 leftovers S2a, 2026-11-29): a `field: logo` source row; a
+    repository image pinned to the commit the record names; a website image only from schema/logo-hosts.json."""
+    logo = fm.get("logo")
+    if not isinstance(logo, dict):
+        return []
+    errors = []
+    if not any(isinstance(s, dict) and s.get("field") == "logo" for s in fm.get("sources") or []):
+        errors.append("logo has no source (add a sources[] entry with field 'logo': the file or README at the "
+                      "pinned commit, or the website page)")
+    url = logo.get("url") or ""
+    if logo.get("kind") in ("file", "readme-image") and logo.get("sha") and f"/{logo['sha']}/" not in url:
+        errors.append(f"logo url is not at the record's pinned commit {logo['sha']}")
+    if logo.get("kind") == "site":
+        hosts = set(json.loads(LOGO_HOSTS_PATH.read_text(encoding="utf-8")).get("hosts") or [])
+        host = (urlsplit(url).hostname or "").lower()
+        if host not in hosts:
+            errors.append(f"logo host {host!r} is not in schema/logo-hosts.json (a host joins by reviewed PR)")
+    return errors
+
+
 def validate_frontmatter(fm, kind, ids=None):
     """Validate one record's frontmatter dict against schema/<kind>.schema.json and
     inheritance references. There is no folder here, so id/brand-vs-folder is not checked
@@ -190,6 +215,8 @@ def validate_frontmatter(fm, kind, ids=None):
         errors.extend(_check_recipe_part_sources(fm))
     if kind == "board":
         errors.extend(_check_platformio_definitions_cited(fm))
+    if kind == "firmware":
+        errors.extend(_check_logo_cited(fm))
     return {"ok": not errors, "errors": errors}
 
 
