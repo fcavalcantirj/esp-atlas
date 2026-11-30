@@ -56,6 +56,7 @@ _REDACT = (re.compile(rf'("[A-Za-z0-9_]*{SECRET_KEY}"\s*:\s*")([^"]*)(")', re.I)
 TRUNCATED = b"\n[truncated by the lab at 64 KiB]\n"
 FLASH_TIMEOUT = 300
 PORT_WAIT_SECONDS = 10
+CAPTURE_POLL = 0.5
 
 
 @dataclass
@@ -96,25 +97,34 @@ class Lab:
         return got.data, ""
 
     # --- the board -------------------------------------------------------------------------------------------------
-    def _boot(self) -> str | None:
-        """Reset through the ladder and capture; None when the port never came back."""
+    def _boot(self) -> tuple[str | None, str]:
+        """Reset through the ladder and capture: (text, "") or (None, the step that failed)."""
         for how in self.b["reset_ladder"]:
             if self.fx.reset(self.port, how):
-                return self.fx.capture(self.port, self.b["capture_seconds"], self.b["baud"])
-        return None
+                return self.fx.capture(self.port, self.b["capture_seconds"], self.b["baud"]), ""
+        return None, f"reset: the board did not come back after {' -> '.join(self.b['reset_ladder'])}"
 
-    def _flash_and_capture(self, path: Path) -> str | None:
+    def _flash_and_capture(self, path: Path) -> tuple[str | None, str]:
         rc, out = self.fx.flash(self.port, "0x0", str(path))
         if rc != 0:
-            return None
+            return None, f"flash: esptool exit {rc}: {str(out).strip()[-160:]}"
         if not self.fx.port_present(self.port):
             return self._boot()
-        return self.fx.capture(self.port, self.b["capture_seconds"], self.b["baud"])
+        return self.fx.capture(self.port, self.b["capture_seconds"], self.b["baud"]), ""
 
-    def _canary(self, text: str | None) -> bool:
+    def _canary(self, text: str | None, why: str = "") -> tuple[bool, str]:
+        """(the parking image booted, why not): the step that failed, named."""
+        if text is None:
+            return False, why or "reset: no capture"
+        if not text.strip():
+            return False, f"capture: 0 chars in {self.b['capture_seconds']} s (is the port held in reset?)"
         p = self.b["parking"]
-        return text is not None and verdict.judge(text, boot_marker=p.get("boot_marker"),
-                                                  require_marker=bool(p.get("boot_marker")))["verdict"] == verdict.BOOTS
+        v = verdict.judge(text, boot_marker=p.get("boot_marker"), require_marker=bool(p.get("boot_marker")))
+        if v["verdict"] == verdict.BOOTS:
+            return True, ""
+        if v["verdict"] == verdict.BROKEN_SIGNAL:
+            return False, f"parking image broken: {'; '.join(v['reasons'])[:160]}"
+        return False, f"{'; '.join(v['reasons'])[:160]} ({len(text)} chars captured)"
 
     # --- one item -----------------------------------------------------------------------------------------------------
     def run_item(self, item: dict, *, run_id: str) -> dict:
@@ -142,29 +152,30 @@ class Lab:
             park_p.write_bytes(park)
             del cand, park
 
-            if not self._canary(self._boot()):
-                return done("needs_operator", "the parking image did not boot before the run (canary before)")
-            first = self._flash_and_capture(cand_p)
-            after = self._flash_and_capture(park_p)
+            ok, why = self._canary(*self._boot())
+            if not ok:
+                return done("needs_operator", f"canary before: {why}")
+            first, why_first = self._flash_and_capture(cand_p)
+            after, why_after = self._flash_and_capture(park_p)
             if first is None:
-                return done("needs_operator", "the board did not come back after the candidate flash")
+                return done("needs_operator", f"candidate: {why_first}")
             v1 = verdict.judge(first)
-            canary_after = self._canary(after)
+            canary_after, why_after = self._canary(after, why_after)
             logs = [first]
             if v1["verdict"] == verdict.BOOTS:
                 status = "boots"
             elif v1["verdict"] == verdict.BROKEN_SIGNAL and canary_after:
-                second = self._flash_and_capture(cand_p)
-                after2 = self._flash_and_capture(park_p)
+                second, _ = self._flash_and_capture(cand_p)
+                after2, why2 = self._flash_and_capture(park_p)
                 v2 = verdict.judge(second or "")
                 logs.append(second or "")
-                status = "broken" if v2["verdict"] == verdict.BROKEN_SIGNAL and self._canary(after2) else "inconclusive"
-                canary_after = self._canary(after2)
+                canary_after, why_after = self._canary(after2, why2)
+                status = "broken" if v2["verdict"] == verdict.BROKEN_SIGNAL and canary_after else "inconclusive"
             else:
                 status = "inconclusive"
             result = self._write(item, run_id, status, v1, logs)
             if not canary_after:
-                result["operator"] = "the parking image did not boot after the run"
+                result["operator"] = f"canary after: {why_after}"
             return done(status, "; ".join(v1["reasons"]), resets=v1["resets"], result=result)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)                  # never keep a .bin
@@ -193,10 +204,12 @@ class Lab:
 class RealEffects:
     """The runner's effects. Paths come from the environment, never from the repo."""
 
-    def __init__(self, env: dict):
+    def __init__(self, env: dict, *, chip: str):
+        if not chip:
+            raise ValueError("RealEffects needs the board's esptool chip name (boards.chip_name(entry))")
         self.serial_dir = Path(env.get("JR_LAB_SERIAL_DIR") or "/dev/serial/by-id")
         self.backup_dir = Path(env["JR_LAB_BACKUP_DIR"]) if env.get("JR_LAB_BACKUP_DIR") else None
-        self.chip = env.get("JR_LAB_CHIP", "")
+        self.chip = chip
 
     def _dev(self, port: str) -> str:
         return str(self.serial_dir / port)
@@ -234,8 +247,9 @@ class RealEffects:
 
     def reset(self, port: str, how: str) -> bool:
         if how == "esptool_hard_reset":
-            if self.port_present(port):
-                self._esptool(port, "--after", "hard-reset", "chip-id")
+            # an esptool call that failed is not a reset (first live run, 2026-11-30: rc 2 was read as success)
+            if not self.port_present(port) or self._esptool(port, "--after", "hard-reset", "chip-id") != 0:
+                return False
         elif how == "touch_1200":
             try:
                 import serial
@@ -250,11 +264,21 @@ class RealEffects:
         end, buf = time.monotonic() + seconds, bytearray()
         while time.monotonic() < end:
             try:
-                with serial.Serial(self._dev(port), baud, timeout=0.5) as s:
+                # DTR and RTS released BEFORE open: pyserial asserts both by default, and on the ESP32-S3's
+                # USB-serial-JTAG that holds the chip in reset (first live run, 2026-11-30: 0 chars captured while the
+                # board printed its marker 11 times in 15 s)
+                s = serial.Serial()
+                s.port, s.baudrate, s.timeout = self._dev(port), baud, CAPTURE_POLL or 0.01
+                s.dtr = False
+                s.rts = False
+                s.open()
+                try:
                     while time.monotonic() < end:
                         buf += s.read(4096)
+                finally:
+                    s.close()
             except Exception:  # noqa: BLE001 — USB-serial-JTAG re-enumerates on reset: reopen until the window ends
-                time.sleep(0.3)
+                time.sleep(CAPTURE_POLL)
         return buf.decode("utf-8", "replace")
 
 
@@ -293,7 +317,7 @@ def main(argv=None, env=None) -> int:
               f"docs/lab/{entry['board']}/{a.recipe}/<run>.log + result.json")
         print(f"ladder  {' -> '.join(entry['reset_ladder'])} -> needs_operator")
         return 0
-    fx = RealEffects({**env, "JR_LAB_CHIP": boards.chip_name(entry)})
+    fx = RealEffects(env, chip=boards.chip_name(entry))
     work = a.work or Path(tempfile.gettempdir()) / "jr-lab"
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     res = Lab(entry, effects=fx, out=a.out, work=work, env=env).run_item(item, run_id=run_id)
