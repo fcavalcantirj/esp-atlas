@@ -513,3 +513,10 @@ def test_a_quarantine_pr_already_labelled_is_not_re_decided_every_sweep(autonomy
                    "files": ["data/quarantine.json"]}})
     results = sweep(gh, autonomy())
     assert results == {7: "no_machine_path_known"} and gh.merges() == [] and gh.labelled() == []
+
+
+def test_the_switch_file_is_main_s_when_a_state_root_is_given(tmp_path):
+    """Jr autonomy slice 4 (2026-11-30): the canary's code runs from the jr-trusted tag, its switch from main/."""
+    import demand_canary
+    assert cc.autonomy_path_for(None) == demand_canary.AUTONOMY
+    assert cc.autonomy_path_for(tmp_path) == tmp_path / "jr" / "autonomy.json"

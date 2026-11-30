@@ -37,6 +37,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(REPO / "jr"))
+# Jr autonomy slice 4 (2026-11-30): in CI this file runs from the `jr-trusted` tag; the switches and the catalog it
+# judges against are main's, read from --state-root (main's checkout). Without it: this checkout (local runs, tests).
+STATE = REPO
 
 import demand_canary  # noqa: E402
 import kinds  # noqa: E402  (jr/kinds.py: the kinds, their owner labels, switches and timeouts; human-only)
@@ -254,6 +257,26 @@ def gather(gh, slug: str, pr: dict, repo: Path = REPO) -> dict:
     return out
 
 
+_SKEW: dict = {}
+
+
+def _skew() -> dict | None:
+    """check_claims' closure here (the tag, in CI) against main's (--state-root): a FAIL while they differ is
+    INCONCLUSIVE (a held PR times out as jr-timeout and is regenerated after the tag moves; never a veto). Without a
+    state root this code IS main's, so there is no skew to measure. Computed once per run."""
+    if "v" not in _SKEW:
+        import trusted_closure
+        _SKEW["v"] = None if STATE == REPO else \
+            trusted_closure.verdict_skew("scripts/check_claims.py", REPO, trusted_closure.read_dir(STATE))
+    return _SKEW["v"]
+
+
+def load_switches(state_root: Path, environ) -> dict:
+    """The switches: main's jr/autonomy.json (from the state root) and the JR_* kill variables."""
+    autonomy = json.loads((state_root / "jr" / "autonomy.json").read_text(encoding="utf-8"))
+    return {"autonomy": autonomy, "env": {k.kill_variable: environ.get(k.kill_variable, "") for k in kinds.KINDS.values()}}
+
+
 def _recheck(files: list, show, n: int) -> dict:
     """Every build-target recipe the PR adds, judged by main's checker (this checkout) against main's catalog,
     the firmware record read from the PR (a new firmware rides in it) or main."""
@@ -264,8 +287,8 @@ def _recheck(files: list, show, n: int) -> dict:
     added = [f["path"] for f in files if _RECIPE.match(f["path"]) and f["status"] == "added"]
     if not added:
         return res
-    boards, _ = check_claims._catalog(REPO / "data")
-    names = src.product_names(REPO / "data")
+    boards, _ = check_claims._catalog(STATE / "data")
+    names = src.product_names(STATE / "data")
     http = src.Http()
     index = src.PlatformIndex(http)
     for path in added:
@@ -277,7 +300,7 @@ def _recheck(files: list, show, n: int) -> dict:
         fw_path = f"data/firmware/{fm.get('firmware')}/firmware.md"
         fw_text = show(f"pr/{n}", fw_path) or show("origin/main", fw_path)
         fw = parse_frontmatter_text(fw_text)[0] if fw_text else {}
-        r = check_claims.check_recipe(fm, fw or {}, boards, http, index, names=names)
+        r = check_claims.apply_skew([check_claims.check_recipe(fm, fw or {}, boards, http, index, names=names)], _skew())[0]
         if r["verdict"] == check_claims.PASS:
             res["pass"] += 1
         else:
@@ -295,8 +318,10 @@ def _rederive(files: list, show, n: int, today: str) -> dict:
             continue
         res["boards"] += 1
         base, head = show("origin/main", f["path"]), show(f"pr/{n}", f["path"])
-        r = check_claims.check_board_backfill(base or "", head or "", REPO / "data", board_backfill.default_fetch, today) \
+        r = check_claims.check_board_backfill(base or "", head or "", STATE / "data", board_backfill.default_fetch, today) \
             if base and head else {"verdict": "INCONCLUSIVE", "id": f["path"], "reasons": ["unreadable at a ref"]}
+        if r is not None:
+            r = check_claims.apply_skew([r], _skew())[0]
         if r is None:
             res["problems"].append(f"{f['path']}: no backfilled field")
             continue
@@ -434,10 +459,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--apply", action="store_true", help="act; without it, only print the decisions")
     ap.add_argument("--repo-slug", default=os.environ.get("GITHUB_REPOSITORY", "fcavalcantirj/esp-atlas"))
+    ap.add_argument("--state-root", default=None, help="main's checkout: the switches and the catalog (CI: main/)")
     args = ap.parse_args(argv)
+    global STATE
+    STATE = Path(args.state_root).resolve() if args.state_root else REPO
     gh = demand_canary.default_gh
-    autonomy = json.loads((REPO / "jr" / "autonomy.json").read_text(encoding="utf-8"))
-    switches = {"autonomy": autonomy, "env": {k.kill_variable: os.environ.get(k.kill_variable, "") for k in kinds.KINDS.values()}}
+    switches = load_switches(STATE, os.environ)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     prs = _gh_json(gh, "pr", "list", "--repo", args.repo_slug, "--state", "open", "--limit", "100", "--json",
                    "number,headRefName,headRefOid,baseRefName,author,isCrossRepository,labels,createdAt,isDraft,"
