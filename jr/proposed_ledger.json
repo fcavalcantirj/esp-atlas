@@ -15489,7 +15489,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-11-30T10:00:33.509802+00:00"
+      "timestamp": "2026-11-30T11:00:33.466797+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -19748,6 +19748,15 @@
       "status": "rejected",
       "timestamp": "2026-11-28T09:00:39.811039+00:00"
     },
+    "repo-note:alexdelprete/ha-neopool-mqtt-package": {
+      "expires": "2027-02-28T11:00:33.466797+00:00",
+      "id": "repo-note:alexdelprete/ha-neopool-mqtt-package",
+      "pr_ref": null,
+      "reason": "archived: alexdelprete/ha-neopool-mqtt-package is archived",
+      "repo": "alexdelprete/ha-neopool-mqtt-package",
+      "status": "rejected",
+      "timestamp": "2026-11-30T11:00:33.466797+00:00"
+    },
     "repo-note:alexkid77/esp32_quake2": {
       "expires": "2026-12-26T03:00:32.957094+00:00",
       "id": "repo-note:alexkid77/esp32_quake2",
@@ -20971,6 +20980,15 @@
       "repo": "chrismyers2000/meshadv-pi-hat",
       "status": "rejected",
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
+    },
+    "repo-note:chronoswing/buddydash": {
+      "expires": "2026-12-30T11:00:33.466797+00:00",
+      "id": "repo-note:chronoswing/buddydash",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "chronoswing/buddydash",
+      "status": "rejected",
+      "timestamp": "2026-11-30T11:00:33.466797+00:00"
     },
     "repo-note:chunhuajiang/esp-idf-zh": {
       "expires": "2026-12-27T19:00:35.650716+00:00",
@@ -22475,6 +22493,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T15:00:33.111992+00:00"
     },
+    "repo-note:gifford47/tasmohab": {
+      "expires": "2026-12-30T11:00:33.466797+00:00",
+      "id": "repo-note:gifford47/tasmohab",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "gifford47/tasmohab",
+      "status": "rejected",
+      "timestamp": "2026-11-30T11:00:33.466797+00:00"
+    },
     "repo-note:gin66/fastaccelstepper": {
       "expires": "2026-12-29T04:00:33.498795+00:00",
       "id": "repo-note:gin66/fastaccelstepper",
@@ -22699,6 +22726,15 @@
       "repo": "h4d35x0/argus",
       "status": "rejected",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
+    },
+    "repo-note:hallard/denky-d4": {
+      "expires": "2026-12-30T11:00:33.466797+00:00",
+      "id": "repo-note:hallard/denky-d4",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "hallard/denky-d4",
+      "status": "rejected",
+      "timestamp": "2026-11-30T11:00:33.466797+00:00"
     },
     "repo-note:hallard/wemos-matrix-shield-dma": {
       "expires": "2026-12-17T20:00:31.733970+00:00",
@@ -23276,6 +23312,15 @@
       "status": "rejected",
       "timestamp": "2026-11-19T13:00:31.983678+00:00"
     },
+    "repo-note:iobroker/iobroker.sonoff": {
+      "expires": "2026-12-30T11:00:33.466797+00:00",
+      "id": "repo-note:iobroker/iobroker.sonoff",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "iobroker/iobroker.sonoff",
+      "status": "rejected",
+      "timestamp": "2026-11-30T11:00:33.466797+00:00"
+    },
     "repo-note:iodn/android-ir-blaster": {
       "expires": "2026-12-18T13:00:31.999065+00:00",
       "id": "repo-note:iodn/android-ir-blaster",
@@ -23482,6 +23527,15 @@
       "repo": "joaogpd/esp8684-cc1101",
       "status": "rejected",
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
+    },
+    "repo-note:joba-1/tasmoticz": {
+      "expires": "2026-12-30T11:00:33.466797+00:00",
+      "id": "repo-note:joba-1/tasmoticz",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "joba-1/tasmoticz",
+      "status": "rejected",
+      "timestamp": "2026-11-30T11:00:33.466797+00:00"
     },
     "repo-note:jobr99/nspanel-lovelace-ui": {
       "expires": "2026-12-27T11:00:32.872945+00:00",
@@ -25805,6 +25859,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T11:00:33.348608+00:00"
     },
+    "repo-note:nikito7/han-dev": {
+      "expires": "2026-12-30T11:00:33.466797+00:00",
+      "id": "repo-note:nikito7/han-dev",
+      "pr_ref": null,
+      "reason": "stopword_name: 'han-dev' names a radio, not a firmware",
+      "repo": "nikito7/han-dev",
+      "status": "rejected",
+      "timestamp": "2026-11-30T11:00:33.466797+00:00"
+    },
     "repo-note:ninedter/defcon-defense": {
       "expires": "2026-12-17T12:00:31.695549+00:00",
       "id": "repo-note:ninedter/defcon-defense",
@@ -27784,6 +27847,15 @@
       "repo": "sfoulad/midad-by-foulad",
       "status": "rejected",
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
+    },
+    "repo-note:sgupta999/mqtt-bridge-smartthings": {
+      "expires": "2026-12-30T11:00:33.466797+00:00",
+      "id": "repo-note:sgupta999/mqtt-bridge-smartthings",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sgupta999/mqtt-bridge-smartthings",
+      "status": "rejected",
+      "timestamp": "2026-11-30T11:00:33.466797+00:00"
     },
     "repo-note:shlkofthera/scarab-osd": {
       "expires": "2026-12-29T15:00:33.913167+00:00",
@@ -33256,6 +33328,7 @@
     "aleksm2137/mini-mp3player_cardputer-adv": "mini-mp3player-cardputer-adv",
     "alex-wei-hz/distributionresources": "distributionresources",
     "alexbegoon/meshimi": "repo-note:alexbegoon/meshimi",
+    "alexdelprete/ha-neopool-mqtt-package": "repo-note:alexdelprete/ha-neopool-mqtt-package",
     "alexdelprete/ha-sugar-valley-neopool": "ha-sugar-valley-neopool",
     "alexkid77/esp32_quake2": "repo-note:alexkid77/esp32_quake2",
     "alexkid77/openlara_esp32p4": "repo-note:alexkid77/openlara_esp32p4",
@@ -33562,6 +33635,7 @@
     "chrisdiana/breezybox-cardputer": "breezybox-cardputer",
     "chrisdiana/thumbycraft": "thumbycraft",
     "chrismyers2000/meshadv-pi-hat": "repo-note:chrismyers2000/meshadv-pi-hat",
+    "chronoswing/buddydash": "repo-note:chronoswing/buddydash",
     "chunhuajiang/esp-idf-zh": "repo-note:chunhuajiang/esp-idf-zh",
     "cifertech/esp32-div": "repo-note:cifertech/esp32-div",
     "cifertech/nrfbox": "repo-note:cifertech/nrfbox",
@@ -34007,6 +34081,7 @@
     "ggerganov/ggwave": "repo-note:ggerganov/ggwave",
     "ghost-esp": "ghost-esp",
     "ghostesp-revival/ghostesp": "ghostesp",
+    "gifford47/tasmohab": "repo-note:gifford47/tasmohab",
     "gin66/fastaccelstepper": "repo-note:gin66/fastaccelstepper",
     "gioblu/pjon": "repo-note:gioblu/pjon",
     "girs1982/cardputer-cc1101-manufactured-": "cardputer-cc1101-manufactured",
@@ -34074,6 +34149,7 @@
     "hagalaz27/hamsterm": "hamsterm",
     "halbeshuhn/cardputer-radiopod": "cardputer-radiopod",
     "halbeshuhn/cardputer-webradio": "cardputer-webradio",
+    "hallard/denky-d4": "repo-note:hallard/denky-d4",
     "hallard/wemos-matrix-shield-dma": "repo-note:hallard/wemos-matrix-shield-dma",
     "hallard/wemos-tic": "repo-note:hallard/wemos-tic",
     "hamzayslmn/esp-ps5": "repo-note:hamzayslmn/esp-ps5",
@@ -34204,6 +34280,7 @@
     "inkone/sticky-lotus": "sticky-lotus",
     "integerquant/baitnswitch": "baitnswitch",
     "io-nji/lab_mini_os": "lab-mini-os",
+    "iobroker/iobroker.sonoff": "repo-note:iobroker/iobroker.sonoff",
     "iodn/android-ir-blaster": "repo-note:iodn/android-ir-blaster",
     "iotreboot/tasui": "repo-note:iotreboot/tasui",
     "irisihrz": "irisihrz",
@@ -34272,6 +34349,7 @@
     "jl1nie/wifikey2": "wifikey2",
     "jmdmahdi/esp32-usb-to-ble": "repo-note:jmdmahdi/esp32-usb-to-ble",
     "joaogpd/esp8684-cc1101": "repo-note:joaogpd/esp8684-cc1101",
+    "joba-1/tasmoticz": "repo-note:joba-1/tasmoticz",
     "jobr99/nspanel-lovelace-ui": "repo-note:jobr99/nspanel-lovelace-ui",
     "joe-scotto/scottokeebs": "repo-note:joe-scotto/scottokeebs",
     "joejee90/cardputer-camera-companion": "cardputer-camera-companion",
@@ -35717,6 +35795,7 @@
     "nickrehm/drehmflight": "repo-note:nickrehm/drehmflight",
     "nicolaschicunque/stackchan": "stackchan",
     "nikito7/easyhan": "repo-note:nikito7/easyhan",
+    "nikito7/han-dev": "repo-note:nikito7/han-dev",
     "nikoniko78/paperweathermain": "paperweathermain",
     "nilutpolkashyap/esp32_microros_joystick": "esp32-microros-joystick",
     "ninedter/defcon-defense": "repo-note:ninedter/defcon-defense",
@@ -36145,6 +36224,7 @@
     "servantos/vrsticks3": "vrsticks3",
     "sfeli/esp32pro_sht30_epaper": "repo-note:sfeli/esp32pro_sht30_epaper",
     "sfoulad/midad-by-foulad": "repo-note:sfoulad/midad-by-foulad",
+    "sgupta999/mqtt-bridge-smartthings": "repo-note:sgupta999/mqtt-bridge-smartthings",
     "shajanjp/morse-up": "morse-up",
     "shapoco/devour-sphere": "devour-sphere",
     "shapoco/lcdtap": "lcdtap",
