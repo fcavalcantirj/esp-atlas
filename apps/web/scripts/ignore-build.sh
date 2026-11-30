@@ -11,8 +11,9 @@
 # The rule: skip only when nothing the site is built from changed since the LAST SUCCESSFUL deployment of
 # this branch (VERCEL_GIT_PREVIOUS_SHA, so a failed or skipped content change is never lost). The site is
 # built from apps/web (the project's Root Directory) plus what its `vercel-build` script copies into the API
-# bundle: data/, schema/, apps/core/src, apps/api/src; and the root llms.txt its /llms.txt route reads at build
-# time. Every doubt builds.
+# bundle: data/, schema/, apps/core/src, apps/api/src; the root llms.txt its /llms.txt route reads at build
+# time; and docs/telemetry/home-order.json, the home's card order its `vercel-build` copies (scripts/home-order.mjs,
+# written weekly by the tick). Every doubt builds.
 set -u
 top=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "ignore-build: not a git checkout: build"; exit 1; }
 cd "$top" || exit 1
@@ -29,7 +30,7 @@ if ! git cat-file -e "${prev}^{commit}" 2>/dev/null; then
   echo "ignore-build: cannot read the last deployed commit $prev: build"
   exit 1
 fi
-if git diff --quiet "$prev" HEAD -- apps/web data schema apps/core/src apps/api/src llms.txt; then
+if git diff --quiet "$prev" HEAD -- apps/web data schema apps/core/src apps/api/src llms.txt docs/telemetry/home-order.json; then
   echo "ignore-build: nothing the site is built from changed since $prev: skip"
   exit 0
 fi
