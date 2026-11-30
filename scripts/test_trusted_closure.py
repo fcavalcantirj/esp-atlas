@@ -16,7 +16,9 @@ REPO = Path(__file__).resolve().parent.parent
 
 def test_every_gate_module_is_human_only_or_tag_pinned_and_nothing_listed_is_stale():
     closure = set(tc.gate_closure(REPO))
-    listed_py = {p for p in cc.HUMAN_ONLY + cc.TAG_PINNED if p.endswith(".py")}
+    listed_py = {p for p in cc.HUMAN_ONLY + cc.TAG_PINNED if p.endswith(".py")} - set(cc.HUMAN_ONLY_NOT_IMPORTED)
+    assert not closure & set(cc.HUMAN_ONLY_NOT_IMPORTED)       # one that a gate imports belongs in the check above
+    assert set(cc.HUMAN_ONLY_NOT_IMPORTED) <= set(cc.HUMAN_ONLY)
     assert sorted(closure - listed_py) == []                  # uncovered: a gate imports something no list names
     assert sorted(listed_py - closure) == []                  # stale: listed, but no gate imports it any more
     assert not set(cc.HUMAN_ONLY) & set(cc.TAG_PINNED)
