@@ -54,7 +54,7 @@ HUMAN_ONLY = ("jr/autonomy.json", "jr/kinds.py", ".github/", "scripts/code_canar
               "scripts/check_quotes.py", "scripts/g2_guard.py", "scripts/firmware_floor_audit.py", "jr/autoreview.py",
               "scripts/trusted_closure.py",
               # the hardware lab writes to real boards; the board list says which (docs/handovers/2026-11-30-jr-hardware-lab)
-              "jr/lab/", "jr/lab_boards.json")
+              "jr/lab/", "jr/lab_boards.json", "scripts/check_lab.py")
 # Modules the gates import that Jr also uses and fixes (self-heal keeps its reach): agents edit them on main, and the
 # gates run them from the `jr-trusted` tag, so a change reaches a gate only when a person moves the tag after reading
 # `scripts/trusted_closure.py --diff jr-trusted origin/main` (DEPLOY.md "Moving jr-trusted"). Not merge-blocking;
@@ -65,7 +65,9 @@ TAG_PINNED = ("apps/core/src/esp_atlas_core/__init__.py", "apps/core/src/esp_atl
               "jr/board_doc_resolvers.py", "jr/board_image_extractors.py", "jr/board_manifest.py", "jr/claims_pio.py",
               "jr/claims_pio_sources.py", "jr/ledger.py", "jr/memory.py", "jr/normalize.py", "jr/notify.py",
               "jr/pam_leads.py", "jr/pending_prs.py", "jr/publish.py", "jr/research_queue.py", "jr/research_work.py",
-              "jr/review_routing.py", "jr/tools.py")
+              "jr/review_routing.py", "jr/tools.py",
+              # scripts/check_lab.py's (the hardware lab, 2026-11-30): the image validator and the capped fetch
+              "jr/esp_image.py", "jr/safe_fetch.py")
 
 
 def autonomy_path_for(state_root: Path | None) -> Path:
