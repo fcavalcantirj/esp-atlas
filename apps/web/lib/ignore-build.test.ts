@@ -29,7 +29,7 @@ function repo(): { root: string; base: string } {
   for (const rel of ["apps/web/app/page.tsx", "data/firmware/x/firmware.md", "schema/board.schema.json",
                      "apps/core/src/esp_atlas_core/x.py", "apps/api/src/esp_atlas_api/x.py",
                      "jr/proposed_ledger.json", "docs/telemetry/data-trend.jsonl", "docs/telemetry/home-order.json",
-                     "jr/tick.py", "SPEC.md", "llms.txt"]) {
+                     "jr/tick.py", "SPEC.md", "llms.txt", ".github/FUNDING.yml"]) {
     put(root, rel, "v1\n");
   }
   git(root, "add", "-A");
@@ -59,7 +59,8 @@ test("a merge that only touches Jr's bookkeeping, Jr's code or the docs skips th
 
 test("a change to anything the site is built from deploys", () => {
   for (const rel of ["apps/web/app/page.tsx", "data/firmware/x/firmware.md", "schema/board.schema.json",
-                     "apps/core/src/esp_atlas_core/x.py", "apps/api/src/esp_atlas_api/x.py", "llms.txt"]) {
+                     "apps/core/src/esp_atlas_core/x.py", "apps/api/src/esp_atlas_api/x.py", "llms.txt",
+                     ".github/FUNDING.yml"]) {   // next.config.ts reads the donation handles from it (SPEC-monetization.md §3)
     assert.equal(change(rel), 1, rel);
   }
 });

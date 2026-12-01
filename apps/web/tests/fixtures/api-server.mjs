@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { firmware, orderedFirmware, board, guide, intent, build, boardDetail, flashRecipe, flashManifest, boardLonely, boardAlone, boardWithGuide, boardUncitedGuide } from "./catalog.mjs";
+import { firmware, orderedFirmware, board, guide, intent, build, boardDetail, flashRecipe, flashManifest, boardLonely, boardAlone, boardWithGuide, boardUncitedGuide, buyFixtureBoard } from "./catalog.mjs";
 // Home card marks (site-360 leftovers S2b): a pinned repository SVG (the browser test serves its bytes) and an emoji.
 // A logo the API would refuse (no source row) never reaches /examples, so the fixture has none of those.
 const EXAMPLE_LOGOS = {
@@ -26,7 +26,10 @@ createServer((req, res) => {
     : path === "/parts/fixture-board-guide" ? boardWithGuide
     : path === "/parts/fixture-board-uncited" ? boardUncitedGuide
     : path === "/recipes" && url.searchParams.get("board") === "fixture-board" ? { results: [flashRecipe] }
+    : path === "/recipes" && url.searchParams.get("firmware") === flashRecipe.firmware ? { results: [flashRecipe] }
     : path === `/manifest/${flashRecipe.id}.json` ? flashManifest
+    : path === "/buy/fixture-board" ? buyFixtureBoard
+    : path.startsWith("/buy/") ? { board: path.split("/").pop(), entries: [] }
     : path === "/status" ? { status: "operational" } : { results: [] };
   res.end(JSON.stringify(payload ?? {}));
 }).listen(8766, "127.0.0.1");

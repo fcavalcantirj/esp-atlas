@@ -13,6 +13,9 @@ import SourcesList from "@/components/part/SourcesList";
 import SpecGroups from "@/components/part/SpecGroups";
 import type { RecipeRow } from "@/components/RecipeGroupList";
 import TrackedLink from "@/components/TrackedLink";
+import WhereToBuy from "@/components/part/WhereToBuy";
+import type { BuyLink } from "@/lib/buy";
+import NewsletterSignup, { type SignupBoard } from "@/components/NewsletterSignup";
 import { citedGettingStarted } from "@/lib/getting-started";
 import VerifyBoard from "@/components/verify/VerifyBoard";
 import type { Firmware, PartDetail } from "@/lib/api";
@@ -29,12 +32,18 @@ export default function PartDetailView({
   boardFirmwareRows = null,
   siblings = [],
   chipFirmware = [],
+  buyLinks = [],
+  newsletter = [],
 }: {
   part: PartDetail;
   boardFirmwareRows?: RecipeRow[] | null;
   /** Same-chip boards with recipes, for a board with none (lib/sibling-boards.ts); navigation only. */
   siblings?: Sibling[];
   chipFirmware?: Firmware[];
+  /** Where to buy (SPEC-monetization.md §2), resolved server-side with the owner's affiliate env applied. */
+  buyLinks?: BuyLink[];
+  /** The newsletter signup's board, signed server-side; [] when the newsletter is off (SPEC-monetization.md §4). */
+  newsletter?: SignupBoard[];
 }) {
   const notes = asStringArray(part.frontmatter.notes);
   // Cited first-flash gotchas (schema `first_flash_notes`): the one kind of note
@@ -107,6 +116,7 @@ export default function PartDetailView({
             )}
           </div>
         )}
+        {part.type === "board" && <NewsletterSignup boards={newsletter} surface="board" />}
       </div>
       <aside className="part-aside" aria-label="Sources and related parts">
         <div className="aside-card">
@@ -145,6 +155,7 @@ export default function PartDetailView({
             <RelatedParts part={part} />
           )}
         </div>
+        {part.type === "board" && <WhereToBuy boardId={part.id} links={buyLinks} />}
       </aside>
     </div>
   );

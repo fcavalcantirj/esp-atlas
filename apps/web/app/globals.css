@@ -1974,6 +1974,23 @@ input[type="checkbox"]:checked::after {
   color: var(--accent);
 }
 
+/* Where to buy (SPEC-monetization.md §2): the affiliate disclosure sits next to its link. */
+.buy-affiliate {
+  margin-left: 0.5rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.buy-note {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 .sources-list {
   list-style: none;
   display: flex;
@@ -3096,4 +3113,78 @@ html { scroll-behavior: smooth; }
     border: 1px solid var(--border-strong);
   }
   .site-menu-nav .nav-link { justify-content: flex-start; }
+}
+
+/* Donations (SPEC-monetization.md §3): the firmware page's closing line. */
+.donate-inline {
+  margin-top: 2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.donate-inline .donate-link {
+  color: var(--fg);
+}
+
+/* Newsletter "new firmware for your board" (SPEC-monetization.md §4). */
+.newsletter {
+  margin-top: 2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  max-width: 34rem;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.newsletter-what,
+.newsletter-done {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.newsletter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.newsletter-field input,
+.newsletter-field select {
+  font: inherit;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.newsletter-consent {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-size: 0.85rem;
+}
+
+.newsletter-form button {
+  align-self: flex-start;
+}
+
+.newsletter-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.newsletter-error {
+  color: var(--danger, #b42318);
+  font-size: 0.85rem;
 }

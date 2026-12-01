@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import FirmwareReadme from "@/components/firmware/FirmwareReadme";
 import FirmwareDetailView from "@/components/firmware/FirmwareDetailView";
+import { signupBoards } from "@/lib/newsletter/server";
 import type { Firmware } from "@/lib/api";
 import { dataOrThrow, fetchAllPartsResult, fetchFirmware, fetchRecipesForFirmware } from "@/lib/api-server";
 import { detailRobots } from "@/lib/detail-robots";
@@ -51,6 +52,14 @@ export async function generateMetadata({ params }: PageProps<"/firmware/[id]">):
   };
 }
 
+// The boards this firmware has a recipe for, by name: the newsletter signup's choices (SPEC-monetization.md §4).
+function recipeBoards(recipes: { board: string }[], parts: { id: string; name: string; type: string }[]) {
+  const ids = new Set(recipes.map((r) => r.board));
+  return parts.filter((p) => p.type === "board" && ids.has(p.id))
+    .map((p) => ({ id: p.id, name: p.name }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
 export default async function FirmwarePage({ params }: PageProps<"/firmware/[id]">) {
   const { id } = await params;
   const result = await fetchFirmware(id);
@@ -73,6 +82,7 @@ export default async function FirmwarePage({ params }: PageProps<"/firmware/[id]
       firmware={firmware}
       recipes={recipes}
       parts={parts}
+      newsletterBoards={signupBoards(recipeBoards(recipes, parts))}
       readmeSection={
         <Suspense fallback={null}>
           <DeferredReadme firmware={firmware} readmePromise={readmePromise} />

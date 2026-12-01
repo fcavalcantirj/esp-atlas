@@ -1,0 +1,93 @@
+# SPEC — monetization: where to buy, newsletter, donations, and the guard that keeps them away from facts
+
+Status: M1 (where to buy) and M4 (guard) built in the first PR; M3 (donations) and M2 (newsletter) follow in their own PRs.
+Owner's plan started 2026-11-27. Owner's rule, verbatim: **"payment buys speed or placement, never a compatibility verdict."**
+
+## 1. What money may never touch
+
+No monetization change edits a record under `data/` (boards, firmware, recipes, socs, modules, brands), a fact field in
+`schema/`, a recipe `status`, tier copy, ranking, search order, the first-screen card order, or SEO titles/descriptions.
+The only data file a monetization change may write is `data/buy.json`. Two mechanisms hold this:
+
+- **Separation by construction.** `data/buy.json` sits outside `frontmatter.DATA_PATTERNS`, so the index, search, ranking,
+  the wizard and Jr never read it. A core test proves the built index is byte-identical with and without it.
+- **The guard** (`scripts/monetization_guard.py`, CI job `monetization-guard`), §5.
+
+## 2. M1 — where to buy (`data/buy.json`, `schema/buy.schema.json`)
+
+A board's "where to buy" entry is an identity claim: it must land on the exact product the record describes. Entries are
+produced by a deterministic resolver (`scripts/buy_resolver.py`, stdlib only, no LLM) from the pages the record already
+cites. Nobody types an entry by hand.
+
+**Allowed host.** The URL's registrable domain equals the registrable domain of the brand record's `url`
+(e.g. `shop.m5stack.com` for brand url `https://m5stack.com`).
+**Product page.** The fetched page carries schema.org `Product` (or `ProductGroup`) JSON-LD.
+
+The resolver tries three proofs, in order, and keeps the first that yields **exactly one** product page:
+
+| Proof | Rule |
+|---|---|
+| `cited-product-page` | A URL the record cites (`sources[].url`, `getting_started`) is itself a product page on an allowed host. |
+| `doc-table-column` | A cited page has a table whose header cell, reduced to letters and digits, equals the record `name` reduced the same way, and that column holds exactly one allowed-host link that is a product page. |
+| `doc-sku` | A cited page states exactly one `SKU:<code>`; a store host it links (allowed host) answers Shopify's documented predictive search `/search/suggest.json?q=<code>`; exactly one candidate's `/products/<handle>.js` has a variant whose `sku` equals `<code>` exactly. |
+
+**Refusals** (kept in `refusals{board_id: reason}` so a reviewer sees why a board has no link): `no-proof`,
+`ambiguous` (more than one candidate), `eol` (the maker's product title carries `[EOL]`), `fetch-failed`.
+Marketplace searches (AliExpress/Amazon "search for X") are never produced. `kind: distributor` is in the schema for a
+later proof with a fixture; v1 resolves maker stores only (spike 2026-11-30: 0 of 5 boards had a vendor-linked distributor
+product page).
+
+**Entry:** `{vendor, url, kind, proof, evidence: {cited_url, sku?, column?}, verified}`. Affiliate tags are not data:
+they are the owner's accounts (§6) and are applied at render.
+
+**Serving.** `GET /buy/{board_id}` answers `{board, entries}` (empty list when none). The part page fetches it; an error or
+an empty list renders nothing (the buy card is optional and never takes the page down).
+
+**Render.** `components/part/WhereToBuy.tsx`, appended as the last aside card (no existing card moves). Each link opens the
+maker's page in a new tab, `rel="sponsored noopener"` only when an affiliate tag was applied (`noreferrer` otherwise, like
+every outbound link), and an "affiliate link" label sits next to any tagged link. Event `buy_click {part_id, host,
+vendor, kind, affiliate}`; it does not also fire `outbound_click`. GA4 already holds 47 of its 50 event-scoped custom
+dimensions, so every event here reuses registered names where one fits (`part_id`, `host`, `link_type`, `surface`).
+
+**Affiliate tags** (`lib/buy.ts`). Server env named after the store's registrable domain: `AFFILIATE_ADAFRUIT_COM`,
+`AFFILIATE_M5STACK_COM`, `AFFILIATE_SEEEDSTUDIO_COM`, `AFFILIATE_LILYGO_CC`. A value containing `{url}` is a wrapper template (the product URL is URL-encoded into it); any other value is a query string appended
+to the product URL. No variable, or a value that does not parse: the plain link and no label.
+
+**Measure.** Baseline (GA4, 2026-11-02..29): `outbound_click` on `/parts/` pages = 40 events / 16 users. The +28-day read is
+the weekly Feature usage report (`jr/features.json` row `where_to_buy`).
+
+## 3. M3 — donations
+
+Links to GitHub Sponsors and Ko-fi in the site footer and the firmware page. Source of truth: `.github/FUNDING.yml`
+(GitHub's own file); the site derives `https://github.com/sponsors/<handle>` / `https://ko-fi.com/<handle>`; an absent key
+renders no link. CI fails when FUNDING.yml and the repo variables `SPONSORS_URL` / `KOFI_URL` disagree. (A Vercel build
+cannot read Actions variables.) A FUNDING.yml change redeploys the site (`apps/web/scripts/ignore-build.sh`). Event
+`donate_click {link_type: github_sponsors|kofi, surface: footer|firmware}`. Feature row `donate`.
+
+## 4. M2 — newsletter "new firmware for your board"
+
+Double opt-in, one-click unsubscribe, a signup that says what is sent and how often; no third-party script or cookie (a
+server route calls the provider); explicit consent checkbox in EEA/UK/CH; no email in the repo, logs or GA4. Provider:
+**Resend** (owner's pick, 2026-11-30), behind an adapter: one segment for every subscriber plus one Topic per board; our
+own HMAC-signed confirmation link (Resend has no built-in double opt-in); one Broadcast per board scoped by `topic_id`,
+which carries Resend's one-click unsubscribe headers. A refused Topic sends nothing (fail closed). The weekly content is
+generated deterministically from the catalog diff (recipes added that week, per board). Events `newsletter_shown`,
+`newsletter_signup`, `newsletter_confirmed`, each with `part_id`. Baseline: 76 returning users (GA4 `newVsReturning`,
+2026-11-02..29). Feature row `newsletter`.
+
+## 5. M4 — the guard (`scripts/monetization_guard.py`)
+
+Runs on every PR (base `origin/$GITHUB_BASE_REF`, else `origin/main`), offline, exit 1 with `::error::` lines:
+
+1. A diff that touches a **monetization path** may change no `data/**` path except `data/buy.json`, no recipe, no
+   **ranking/search path**, and no schema except `schema/buy.schema.json`.
+2. A diff that touches `data/buy.json` changes no other `data/**` path (a buy change never rides with a fact change).
+3. Every monetization source module imports only from its allow-list (no ranking, search, tier or recipe-status code).
+
+The monetization paths, ranking/search paths and allow-lists live in the guard itself; changing them is a reviewed edit of
+the guard.
+
+## 6. What the owner holds
+
+Affiliate program membership and tags, the newsletter provider account and sending domain, Sponsors/Ko-fi handles, and every
+public string. Each PR body lists exactly what to create and where to paste it.
