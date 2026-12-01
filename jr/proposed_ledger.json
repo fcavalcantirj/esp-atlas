@@ -15497,7 +15497,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-11-30T20:00:35.056500+00:00"
+      "timestamp": "2026-11-30T23:00:33.877260+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -19891,6 +19891,15 @@
       "status": "rejected",
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
+    "repo-note:amrithvenkat/gc9a01a_zephyr_driver": {
+      "expires": "2026-12-30T23:00:33.877260+00:00",
+      "id": "repo-note:amrithvenkat/gc9a01a_zephyr_driver",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: GitHub topics match ['driver']",
+      "repo": "amrithvenkat/gc9a01a_zephyr_driver",
+      "status": "rejected",
+      "timestamp": "2026-11-30T23:00:33.877260+00:00"
+    },
     "repo-note:andreafuzz/ble_presskey": {
       "expires": "2026-12-21T04:00:32.449949+00:00",
       "id": "repo-note:andreafuzz/ble_presskey",
@@ -21943,6 +21952,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T14:00:31.448865+00:00"
     },
+    "repo-note:erdemerciyas/esp32-s3-obd2": {
+      "expires": "2026-12-30T23:00:33.877260+00:00",
+      "id": "repo-note:erdemerciyas/esp32-s3-obd2",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "erdemerciyas/esp32-s3-obd2",
+      "status": "rejected",
+      "timestamp": "2026-11-30T23:00:33.877260+00:00"
+    },
     "repo-note:erfandl/esp_ota_dashboard": {
       "expires": "2026-12-29T19:00:33.961829+00:00",
       "id": "repo-note:erfandl/esp_ota_dashboard",
@@ -22167,6 +22185,15 @@
       "repo": "fabkury/p3a",
       "status": "rejected",
       "timestamp": "2026-11-17T03:00:31.684665+00:00"
+    },
+    "repo-note:fabkury/p64": {
+      "expires": "2026-12-30T23:00:33.877260+00:00",
+      "id": "repo-note:fabkury/p64",
+      "pr_ref": null,
+      "reason": "stopword_name: 'p64' names a radio, not a firmware",
+      "repo": "fabkury/p64",
+      "status": "rejected",
+      "timestamp": "2026-11-30T23:00:33.877260+00:00"
     },
     "repo-note:falakyn/ehtmesh": {
       "expires": "2026-12-25T09:00:33.578012+00:00",
@@ -25156,6 +25183,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T03:00:33.620784+00:00"
     },
+    "repo-note:madebybye/esp32-mac": {
+      "expires": "2026-12-30T23:00:33.877260+00:00",
+      "id": "repo-note:madebybye/esp32-mac",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "madebybye/esp32-mac",
+      "status": "rejected",
+      "timestamp": "2026-11-30T23:00:33.877260+00:00"
+    },
     "repo-note:maehw/serialhex2flipperzeroinfrared": {
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:maehw/serialhex2flipperzeroinfrared",
@@ -26317,6 +26353,15 @@
       "status": "rejected",
       "timestamp": "2026-11-19T15:00:33.556715+00:00"
     },
+    "repo-note:nsagot/epaperlibrary": {
+      "expires": "2026-12-30T23:00:33.877260+00:00",
+      "id": "repo-note:nsagot/epaperlibrary",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: GitHub topics match ['library']",
+      "repo": "nsagot/epaperlibrary",
+      "status": "rejected",
+      "timestamp": "2026-11-30T23:00:33.877260+00:00"
+    },
     "repo-note:ntalekt/homeassistant": {
       "expires": "2026-12-28T11:00:32.872748+00:00",
       "id": "repo-note:ntalekt/homeassistant",
@@ -26919,6 +26964,15 @@
       "repo": "philippe44/squeezelite-esp32",
       "status": "rejected",
       "timestamp": "2026-11-28T19:00:38.217334+00:00"
+    },
+    "repo-note:philippmolitor/waveshare-rp2040-roundlcd-boilerplate": {
+      "expires": "2026-12-30T23:00:33.877260+00:00",
+      "id": "repo-note:philippmolitor/waveshare-rp2040-roundlcd-boilerplate",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
+      "repo": "philippmolitor/waveshare-rp2040-roundlcd-boilerplate",
+      "status": "rejected",
+      "timestamp": "2026-11-30T23:00:33.877260+00:00"
     },
     "repo-note:phodara/lilygotdisplayc5": {
       "expires": "2026-12-19T02:00:32.224989+00:00",
@@ -28279,6 +28333,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
+    "repo-note:siliconlabssoftware/platform_hardware_drivers": {
+      "expires": "2027-02-28T22:00:34.028492+00:00",
+      "id": "repo-note:siliconlabssoftware/platform_hardware_drivers",
+      "pr_ref": null,
+      "reason": "archived: siliconlabssoftware/platform_hardware_drivers is archived",
+      "repo": "siliconlabssoftware/platform_hardware_drivers",
+      "status": "rejected",
+      "timestamp": "2026-11-30T22:00:34.028492+00:00"
+    },
     "repo-note:silvainobsolete395/ant-card": {
       "expires": "2026-12-17T06:00:32.296687+00:00",
       "id": "repo-note:silvainobsolete395/ant-card",
@@ -28558,6 +28621,15 @@
       "status": "rejected",
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
+    "repo-note:sparkfun/blackberry_trackballer_breakout": {
+      "expires": "2027-02-28T22:00:34.028492+00:00",
+      "id": "repo-note:sparkfun/blackberry_trackballer_breakout",
+      "pr_ref": null,
+      "reason": "archived: sparkfun/blackberry_trackballer_breakout is archived",
+      "repo": "sparkfun/blackberry_trackballer_breakout",
+      "status": "rejected",
+      "timestamp": "2026-11-30T22:00:34.028492+00:00"
+    },
     "repo-note:sparkfun/bmp180_breakout_arduino_library": {
       "expires": "2027-02-27T22:00:33.377527+00:00",
       "id": "repo-note:sparkfun/bmp180_breakout_arduino_library",
@@ -28584,6 +28656,15 @@
       "repo": "sparkfun/cherry_mx_switch_breakout",
       "status": "rejected",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
+    },
+    "repo-note:sparkfun/easy_driver": {
+      "expires": "2026-12-30T22:00:34.028492+00:00",
+      "id": "repo-note:sparkfun/easy_driver",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
+      "repo": "sparkfun/easy_driver",
+      "status": "rejected",
+      "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/esp8266_thing": {
       "expires": "2026-12-28T22:00:33.876896+00:00",
@@ -28639,6 +28720,15 @@
       "status": "rejected",
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
+    "repo-note:sparkfun/midi-ble-adapter": {
+      "expires": "2026-12-30T22:00:34.028492+00:00",
+      "id": "repo-note:sparkfun/midi-ble-adapter",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sparkfun/midi-ble-adapter",
+      "status": "rejected",
+      "timestamp": "2026-11-30T22:00:34.028492+00:00"
+    },
     "repo-note:sparkfun/midi_shield": {
       "expires": "2026-12-28T22:00:33.876896+00:00",
       "id": "repo-note:sparkfun/midi_shield",
@@ -28656,6 +28746,24 @@
       "repo": "sparkfun/mma8452_accelerometer",
       "status": "rejected",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
+    },
+    "repo-note:sparkfun/motor_driver-dual_tb6612fng": {
+      "expires": "2026-12-30T22:00:34.028492+00:00",
+      "id": "repo-note:sparkfun/motor_driver-dual_tb6612fng",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
+      "repo": "sparkfun/motor_driver-dual_tb6612fng",
+      "status": "rejected",
+      "timestamp": "2026-11-30T22:00:34.028492+00:00"
+    },
+    "repo-note:sparkfun/nrf52840_breakout_mdbt50q": {
+      "expires": "2026-12-30T22:00:34.028492+00:00",
+      "id": "repo-note:sparkfun/nrf52840_breakout_mdbt50q",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sparkfun/nrf52840_breakout_mdbt50q",
+      "status": "rejected",
+      "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/obd-ii_uart": {
       "expires": "2026-12-25T22:00:33.430398+00:00",
@@ -28693,6 +28801,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
+    "repo-note:sparkfun/qwiic_i2c_py": {
+      "expires": "2026-12-30T22:00:34.028492+00:00",
+      "id": "repo-note:sparkfun/qwiic_i2c_py",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sparkfun/qwiic_i2c_py",
+      "status": "rejected",
+      "timestamp": "2026-11-30T22:00:34.028492+00:00"
+    },
     "repo-note:sparkfun/qwiic_imu_bno080": {
       "expires": "2026-12-29T22:00:33.377527+00:00",
       "id": "repo-note:sparkfun/qwiic_imu_bno080",
@@ -28719,6 +28836,15 @@
       "repo": "sparkfun/qwiic_spectral_sensor_as7265x",
       "status": "rejected",
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
+    },
+    "repo-note:sparkfun/qwiic_spectral_sensor_as726x": {
+      "expires": "2026-12-30T22:00:34.028492+00:00",
+      "id": "repo-note:sparkfun/qwiic_spectral_sensor_as726x",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sparkfun/qwiic_spectral_sensor_as726x",
+      "status": "rejected",
+      "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/qwiic_ublox_gps_py": {
       "expires": "2026-12-25T22:00:33.430398+00:00",
@@ -28800,6 +28926,15 @@
       "repo": "sparkfun/sparkfun_ateccx08a_arduino_library",
       "status": "rejected",
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
+    },
+    "repo-note:sparkfun/sparkfun_bio_sensor_hub_library": {
+      "expires": "2026-12-30T22:00:34.028492+00:00",
+      "id": "repo-note:sparkfun/sparkfun_bio_sensor_hub_library",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "sparkfun/sparkfun_bio_sensor_hub_library",
+      "status": "rejected",
+      "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/sparkfun_can-bus_arduino_library": {
       "expires": "2026-12-17T22:00:32.010942+00:00",
@@ -28899,6 +29034,15 @@
       "repo": "sparkfun/sparkfun_vl53l1x_arduino_library",
       "status": "rejected",
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
+    },
+    "repo-note:sparkfun/sparkfundmx": {
+      "expires": "2026-12-30T22:00:34.028492+00:00",
+      "id": "repo-note:sparkfun/sparkfundmx",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "sparkfun/sparkfundmx",
+      "status": "rejected",
+      "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/sunnybuddy": {
       "expires": "2026-12-29T22:00:33.377527+00:00",
@@ -29530,6 +29674,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
+    "repo-note:tobiasvandyk/wolfson-wm8960-arduino-teensy-driver": {
+      "expires": "2026-12-30T23:00:33.877260+00:00",
+      "id": "repo-note:tobiasvandyk/wolfson-wm8960-arduino-teensy-driver",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
+      "repo": "tobiasvandyk/wolfson-wm8960-arduino-teensy-driver",
+      "status": "rejected",
+      "timestamp": "2026-11-30T23:00:33.877260+00:00"
+    },
     "repo-note:tobleminer/blinkekatze-firmware": {
       "expires": "2026-12-29T01:00:33.476885+00:00",
       "id": "repo-note:tobleminer/blinkekatze-firmware",
@@ -29664,6 +29817,15 @@
       "repo": "trueyuanying/sparkbot-xiaobai",
       "status": "rejected",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
+    },
+    "repo-note:tsbarnes/epdtext": {
+      "expires": "2026-12-30T23:00:33.877260+00:00",
+      "id": "repo-note:tsbarnes/epdtext",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "tsbarnes/epdtext",
+      "status": "rejected",
+      "timestamp": "2026-11-30T23:00:33.877260+00:00"
     },
     "repo-note:tttapa/control-surface": {
       "expires": "2026-12-28T15:00:33.623392+00:00",
@@ -33769,6 +33931,7 @@
     "amirbawab/avr-cheat-sheet": "repo-note:amirbawab/avr-cheat-sheet",
     "ammarjmahmood/rebot-phone-teleop": "repo-note:ammarjmahmood/rebot-phone-teleop",
     "ampixa/sanotts": "sanotts",
+    "amrithvenkat/gc9a01a_zephyr_driver": "repo-note:amrithvenkat/gc9a01a_zephyr_driver",
     "andgohq/seed-phrase-checker": "seed-phrase-checker",
     "andjiang0083/cardputer-charge-station": "cardputer-charge-station",
     "andjiang0083/cyber-clock": "cyber-clock",
@@ -34338,6 +34501,7 @@
     "engneer-hamachan/area512": "area512",
     "eno0419/ai-passport-study-pet": "repo-note:eno0419/ai-passport-study-pet",
     "enricoporcine154/esp32-c3-laser-engraver": "repo-note:enricoporcine154/esp32-c3-laser-engraver",
+    "erdemerciyas/esp32-s3-obd2": "repo-note:erdemerciyas/esp32-s3-obd2",
     "erfandl/esp_ota_dashboard": "repo-note:erfandl/esp_ota_dashboard",
     "ericjohnson00456-afk/xiaoling-esp32": "repo-note:ericjohnson00456-afk/xiaoling-esp32",
     "ericliberda7/oddlings": "oddlings",
@@ -34379,6 +34543,7 @@
     "expresslrs/expresslrs": "repo-note:expresslrs/expresslrs",
     "eyeofbri/demonym": "demonym",
     "fabkury/p3a": "repo-note:fabkury/p3a",
+    "fabkury/p64": "repo-note:fabkury/p64",
     "facelesstech/dht11_and_dht22_m5stick": "dht11-and-dht22-m5stick",
     "failpowers/dualmesh-cardputer": "dualmesh-cardputer",
     "falakyn/ehtmesh": "repo-note:falakyn/ehtmesh",
@@ -35993,6 +36158,7 @@
     "maceq687/m5stack-osc": "m5stack-osc",
     "machmind-dev/drone-swarm-challenge-2026": "repo-note:machmind-dev/drone-swarm-challenge-2026",
     "madboy134/saldotransporte": "saldotransporte",
+    "madebybye/esp32-mac": "repo-note:madebybye/esp32-mac",
     "maehw/serialhex2flipperzeroinfrared": "repo-note:maehw/serialhex2flipperzeroinfrared",
     "magikh0e/flipperzero_stuff": "flipperzero-stuff",
     "mahdy-gribkov/vanguard": "vanguard",
@@ -36286,6 +36452,7 @@
     "nouled-studio/noupix": "repo-note:nouled-studio/noupix",
     "nrf24/rf24": "repo-note:nrf24/rf24",
     "ns96/cardputermictalk": "cardputermictalk",
+    "nsagot/epaperlibrary": "repo-note:nsagot/epaperlibrary",
     "ntalekt/homeassistant": "repo-note:ntalekt/homeassistant",
     "nu31hackerspace/prismo": "repo-note:nu31hackerspace/prismo",
     "nullbeing/magpie-buddy": "magpie-buddy",
@@ -36404,6 +36571,7 @@
     "phancak/esp32p4c5_board": "repo-note:phancak/esp32p4c5_board",
     "phfbertoleti/placa_lorawan": "repo-note:phfbertoleti/placa_lorawan",
     "philippe44/squeezelite-esp32": "repo-note:philippe44/squeezelite-esp32",
+    "philippmolitor/waveshare-rp2040-roundlcd-boilerplate": "repo-note:philippmolitor/waveshare-rp2040-roundlcd-boilerplate",
     "phillowcompiler/2048_m5stack": "2048-m5stack",
     "philmo6/meshpunk": "meshpunk",
     "philmo6/meshpunk-dev": "meshpunk-dev",
@@ -36696,6 +36864,7 @@
     "sijan246/cyd-gb-emulator": "cyd-gb-emulator",
     "silent-brad/gol_esp32_nim": "repo-note:silent-brad/gol_esp32_nim",
     "siliconlabssoftware/arduino": "repo-note:siliconlabssoftware/arduino",
+    "siliconlabssoftware/platform_hardware_drivers": "repo-note:siliconlabssoftware/platform_hardware_drivers",
     "silvainobsolete395/ant-card": "repo-note:silvainobsolete395/ant-card",
     "silver2row/motorbridge": "repo-note:silver2row/motorbridge",
     "simisimis/blinkmeter": "repo-note:simisimis/blinkmeter",
@@ -36756,24 +36925,31 @@
     "spacehuhntech/esp8266_deauther": "repo-note:spacehuhntech/esp8266_deauther",
     "spacehuhntech/wifiduck": "repo-note:spacehuhntech/wifiduck",
     "sparkfun/arduino_apollo3": "repo-note:sparkfun/arduino_apollo3",
+    "sparkfun/blackberry_trackballer_breakout": "repo-note:sparkfun/blackberry_trackballer_breakout",
     "sparkfun/bmp180_breakout_arduino_library": "repo-note:sparkfun/bmp180_breakout_arduino_library",
     "sparkfun/bmptoarray": "repo-note:sparkfun/bmptoarray",
     "sparkfun/cherry_mx_switch_breakout": "repo-note:sparkfun/cherry_mx_switch_breakout",
+    "sparkfun/easy_driver": "repo-note:sparkfun/easy_driver",
     "sparkfun/esp8266_thing": "repo-note:sparkfun/esp8266_thing",
     "sparkfun/github_tutorial": "repo-note:sparkfun/github_tutorial",
     "sparkfun/graphiclcd_nokia_5110": "repo-note:sparkfun/graphiclcd_nokia_5110",
     "sparkfun/hc-sr04_ultrasonicsensor": "repo-note:sparkfun/hc-sr04_ultrasonicsensor",
     "sparkfun/hx711-load-cell-amplifier": "repo-note:sparkfun/hx711-load-cell-amplifier",
     "sparkfun/logic_level_bidirectional": "repo-note:sparkfun/logic_level_bidirectional",
+    "sparkfun/midi-ble-adapter": "repo-note:sparkfun/midi-ble-adapter",
     "sparkfun/midi_shield": "repo-note:sparkfun/midi_shield",
     "sparkfun/mma8452_accelerometer": "repo-note:sparkfun/mma8452_accelerometer",
+    "sparkfun/motor_driver-dual_tb6612fng": "repo-note:sparkfun/motor_driver-dual_tb6612fng",
+    "sparkfun/nrf52840_breakout_mdbt50q": "repo-note:sparkfun/nrf52840_breakout_mdbt50q",
     "sparkfun/obd-ii_uart": "repo-note:sparkfun/obd-ii_uart",
     "sparkfun/openlcd": "repo-note:sparkfun/openlcd",
     "sparkfun/qwiic_9dof_imu_icm20948_py": "repo-note:sparkfun/qwiic_9dof_imu_icm20948_py",
     "sparkfun/qwiic_gps-rtk2": "repo-note:sparkfun/qwiic_gps-rtk2",
+    "sparkfun/qwiic_i2c_py": "repo-note:sparkfun/qwiic_i2c_py",
     "sparkfun/qwiic_imu_bno080": "repo-note:sparkfun/qwiic_imu_bno080",
     "sparkfun/qwiic_py": "repo-note:sparkfun/qwiic_py",
     "sparkfun/qwiic_spectral_sensor_as7265x": "repo-note:sparkfun/qwiic_spectral_sensor_as7265x",
+    "sparkfun/qwiic_spectral_sensor_as726x": "repo-note:sparkfun/qwiic_spectral_sensor_as726x",
     "sparkfun/qwiic_ublox_gps_py": "repo-note:sparkfun/qwiic_ublox_gps_py",
     "sparkfun/rf_links": "repo-note:sparkfun/rf_links",
     "sparkfun/rogue_router": "repo-note:sparkfun/rogue_router",
@@ -36783,6 +36959,7 @@
     "sparkfun/sparkfun_as3935_lightning_detector_arduino_library": "repo-note:sparkfun/sparkfun_as3935_lightning_detector_arduino_library",
     "sparkfun/sparkfun_as7265x_arduino_library": "repo-note:sparkfun/sparkfun_as7265x_arduino_library",
     "sparkfun/sparkfun_ateccx08a_arduino_library": "repo-note:sparkfun/sparkfun_ateccx08a_arduino_library",
+    "sparkfun/sparkfun_bio_sensor_hub_library": "repo-note:sparkfun/sparkfun_bio_sensor_hub_library",
     "sparkfun/sparkfun_can-bus_arduino_library": "repo-note:sparkfun/sparkfun_can-bus_arduino_library",
     "sparkfun/sparkfun_ccs811_arduino_library": "repo-note:sparkfun/sparkfun_ccs811_arduino_library",
     "sparkfun/sparkfun_eagle_settings": "repo-note:sparkfun/sparkfun_eagle_settings",
@@ -36794,6 +36971,7 @@
     "sparkfun/sparkfun_tb6612fng_arduino_library": "repo-note:sparkfun/sparkfun_tb6612fng_arduino_library",
     "sparkfun/sparkfun_ublox_arduino_library": "repo-note:sparkfun/sparkfun_ublox_arduino_library",
     "sparkfun/sparkfun_vl53l1x_arduino_library": "repo-note:sparkfun/sparkfun_vl53l1x_arduino_library",
+    "sparkfun/sparkfundmx": "repo-note:sparkfun/sparkfundmx",
     "sparkfun/sunnybuddy": "repo-note:sparkfun/sunnybuddy",
     "sparkfun/thermal_printer": "repo-note:sparkfun/thermal_printer",
     "spencekonde/attinycore": "attinycore",
@@ -36926,6 +37104,7 @@
     "tlack/babytalk": "repo-note:tlack/babytalk",
     "to4ko/myconfig": "repo-note:to4ko/myconfig",
     "tobenna36/waves-abbey-road": "repo-note:tobenna36/waves-abbey-road",
+    "tobiasvandyk/wolfson-wm8960-arduino-teensy-driver": "repo-note:tobiasvandyk/wolfson-wm8960-arduino-teensy-driver",
     "tobleminer/blinkekatze-firmware": "repo-note:tobleminer/blinkekatze-firmware",
     "tobozo/esp32-hector": "esp32-hector",
     "tobozo/m5core2-soundbouncer": "m5core2-soundbouncer",
@@ -36962,6 +37141,7 @@
     "trueyuanying/sparkbot-xiaobai": "repo-note:trueyuanying/sparkbot-xiaobai",
     "truonglangquan/idk-firmware": "idk-firmware",
     "truonglangquan/idk-test": "idk-test",
+    "tsbarnes/epdtext": "repo-note:tsbarnes/epdtext",
     "tsssu27/m5stack-cardcomputer-mu": "m5stack-cardcomputer-mu",
     "tttapa/control-surface": "repo-note:tttapa/control-surface",
     "tttym35/hrvflower-esp32": "hrvflower-esp32",
