@@ -75,6 +75,16 @@ generated deterministically from the catalog diff (recipes added that week, per 
 `newsletter_signup`, `newsletter_confirmed`, each with `part_id`. Baseline: 76 returning users (GA4 `newVsReturning`,
 2026-11-02..29). Feature row `newsletter`.
 
+**Top call to action (owner, 2026-12-01: "ONLY on bottom? … on top").** Wherever the form renders (board pages, and the
+firmware page when it offers boards), a one-line CTA sits near the top: on a board page right under the header and the
+flash CTA, above the picture and Specifications; on a firmware page right under the lead line. It is in the page flow
+(never fixed or sticky, so it never covers content) and must sit above the fold at 390×844. Its link is a real anchor to
+`#newsletter` (works without JS); with JS a click scrolls to the form (smoothly, or instantly under
+`prefers-reduced-motion: reduce`) and moves focus to the first field still to fill (the board select when one must be
+chosen, else the email field), and fires `newsletter_cta_click` with `part_id` (when the board is known) and `surface`.
+The button glows like the lab badge (a soft accent halo that pulses; static under reduced motion), no banner. Feature row
+`newsletter_cta`. Copy is a proposal for the owner, like the form's.
+
 ## 5. M4 — the guard (`scripts/monetization_guard.py`)
 
 Runs on every PR (base `origin/$GITHUB_BASE_REF`, else `origin/main`), offline, exit 1 with `::error::` lines:
