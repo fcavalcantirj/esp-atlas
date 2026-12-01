@@ -1,12 +1,15 @@
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
+import { subscriberId } from "../../lib/newsletter/store";
+import { signUnsubscribeToken } from "../../lib/newsletter/token";
 
-// The newsletter (SPEC-monetization.md §4) end to end against a fake Resend (tests/fixtures/newsletter-provider.mjs on
-// :8767): the form shows, a submit mails one confirmation link and stores nothing, the link subscribes the address to
-// its board's topic and lands on the confirmed page, and a refused topic subscribes nobody. SHOTS_DIR saves screenshots.
+// The newsletter (SPEC-monetization.md §4) end to end against a fake Resend and a fake Upstash store
+// (tests/fixtures/newsletter-provider.mjs on :8767): the form shows, a submit mails one confirmation link and stores
+// nothing, the link stores the subscriber (sealed, under an HMAC id) and lands on the confirmed page, and the
+// unsubscribe page's one button removes that board. SHOTS_DIR saves screenshots.
 
 const FAKE = "http://127.0.0.1:8767/__state";
-type FakeState = { emails: { to: string[]; text: string }[]; contacts: { email: string; topics: { id: string; subscription: string }[] }[];
-  topics: { id: string; name: string }[] };
+const SECRET = "playwright-only-secret-0123456789";       // playwright.config.ts NEWSLETTER_SIGNING_SECRET
+type FakeState = { emails: { to: string[]; text: string }[]; strings: Record<string, string>; sets: Record<string, string[]> };
 
 function analytics(page: Page): string[] {
   const seen: string[] = [];
@@ -53,15 +56,17 @@ test("board page: sign up, confirm by the emailed link, land subscribed", async 
       await section.screenshot({ path: `${process.env.SHOTS_DIR}/m2-signup-${info.project.name}-${scheme}.png` });
     }
   }
+  const id = subscriberId(email, SECRET);
   await signUp(page, email);
-  expect((await state(page)).contacts.some((c) => c.email === email)).toBe(false);   // nothing stored before confirmation
+  expect((await state(page)).sets["nl:b:fixture-board"] ?? []).not.toContain(id);   // nothing stored before confirmation
 
   await page.goto(await linkFor(page, email));
   await expect(page).toHaveURL(/\/newsletter\/confirmed\?board=fixture-board&status=ok$/);
   await expect(page.getByRole("heading", { name: "Subscribed" })).toBeVisible();
   const s = await state(page);
-  const topic = s.topics.find((t) => t.name === "board:fixture-board")!;
-  expect(s.contacts.find((c) => c.email === email)?.topics).toEqual([{ id: topic.id, subscription: "opt_in" }]);
+  expect(s.sets["nl:b:fixture-board"]).toContain(id);
+  expect(s.strings[`nl:e:${id}`]).toBeTruthy();
+  expect(Object.values(s.strings).some((v) => v.includes(email))).toBe(false);
   await expect.poll(() => seen).toEqual([
     "[analytics] newsletter_shown {part_id: fixture-board, surface: board}",
     "[analytics] newsletter_signup {part_id: fixture-board, surface: board}",
@@ -84,16 +89,34 @@ test("firmware page: the signup offers that firmware's board", async ({ page }, 
   ]);
 });
 
-test("a topic the provider refuses subscribes nobody and the page says so", async ({ page }, info) => {
-  const email = `lonely-${info.project.name}@example.com`;
-  const seen = analytics(page);
-  await page.goto("/parts/fixture-board-lonely");
+test("the unsubscribe link opens a one-button page; only the button unsubscribes", async ({ page }, info) => {
+  const email = `leave-${info.project.name}@example.com`;
+  const id = subscriberId(email, SECRET);
+  await page.goto("/parts/fixture-board");
   await signUp(page, email);
   await page.goto(await linkFor(page, email));
-  await expect(page).toHaveURL(/\/newsletter\/confirmed\?board=fixture-board-lonely&status=error$/);
-  await expect(page.locator("main p[data-status='error']")).toContainText("nothing was stored");
-  expect((await state(page)).contacts.some((c) => c.email === email)).toBe(false);
-  expect(seen.some((e) => e.startsWith("[analytics] newsletter_confirmed"))).toBe(false);
+  await expect(page).toHaveURL(/status=ok$/);
+  const token = signUnsubscribeToken({ id, board: "fixture-board" }, SECRET);
+
+  await page.goto(`/api/newsletter/unsubscribe?t=${token}`);                 // a GET (a link scanner) changes nothing
+  await expect(page).toHaveURL(/\/newsletter\/unsubscribe\?t=/);
+  expect((await state(page)).sets["nl:b:fixture-board"]).toContain(id);
+  if (process.env.SHOTS_DIR) await page.screenshot({ path: `${process.env.SHOTS_DIR}/m2-unsubscribe-${info.project.name}.png` });
+
+  await page.getByRole("button", { name: "Unsubscribe" }).click();
+  await expect(page).toHaveURL(/\/newsletter\/confirmed\?board=fixture-board&status=unsubscribed$/);
+  await expect(page.getByRole("heading", { name: "Unsubscribed" })).toBeVisible();
+  const s = await state(page);
+  expect(s.sets["nl:b:fixture-board"] ?? []).not.toContain(id);
+  expect(s.strings[`nl:e:${id}`]).toBeUndefined();
+});
+
+test("a forged unsubscribe token removes nobody", async ({ page }) => {
+  const before = await state(page);
+  await page.goto("/newsletter/unsubscribe?t=forged.token");
+  await page.getByRole("button", { name: "Unsubscribe" }).click();
+  await expect(page).toHaveURL(/\/newsletter\/confirmed\?status=invalid$/);
+  expect((await state(page)).sets).toEqual(before.sets);
 });
 
 // The top call to action (SPEC-monetization.md §4, owner 2026-12-01): in the page flow and above the fold at 390x844 and

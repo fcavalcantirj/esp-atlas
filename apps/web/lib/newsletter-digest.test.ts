@@ -2,15 +2,18 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildDigests, composeDigest, digestWeek, handleDigest, parseSeen, type DigestCatalog } from "./newsletter/digest.ts";
-import { createFakeResend, FAKE_KEY } from "../tests/fixtures/newsletter-provider.mjs";
+import { createStore, subscriberId } from "./newsletter/store.ts";
+import { verifyUnsubscribeToken } from "./newsletter/token.ts";
+import { createFakeResend, FAKE_KEY, FAKE_KV_TOKEN } from "../tests/fixtures/newsletter-provider.mjs";
 
 // SPEC-monetization.md §7: the weekly digest runs on Vercel (one key), from docs/telemetry/recipes-seen.json, gated to
-// production + CRON_SECRET, idempotent per week by a Resend-side marker (the Broadcast's name), with a dry run.
+// production + CRON_SECRET, one email per confirmed subscriber (the key is send-only: POST /emails/batch), never twice in
+// a week (a marker per week, board and subscriber in our store), with a dry run.
 
 const SECRET = "cron-secret-0123456789";
 const ENV = { VERCEL_ENV: "production", CRON_SECRET: SECRET, RESEND_API_KEY: FAKE_KEY, RESEND_API_BASE: "http://fake",
   NEWSLETTER_SIGNING_SECRET: "test-secret-0123456789abcdef", NEWSLETTER_FROM: "esp-atlas <news@example.com>",
-  NEWSLETTER_REPLY_TO: "hello@example.com" };
+  NEWSLETTER_REPLY_TO: "hello@example.com", NEWSLETTER_SITE_URL: "https://esp-atlas.test", KV_REST_API_URL: "http://fake/kv", KV_REST_API_TOKEN: FAKE_KV_TOKEN };
 const MONDAY = new Date("2026-11-30T12:05:00Z");
 
 const SEEN = {
@@ -38,10 +41,11 @@ const CATALOG: DigestCatalog = {
     { id: "fw-4", name: "Delta" }, { id: "fw-5", name: "Epsilon" }, { id: "fw-late", name: "Late" }],
 };
 
-function fakeWithSubscribers(boards = ["board-a", "board-b"]) {
+async function fakeWithSubscribers(subs: [string, string][] = [["a@example.com", "board-a"], ["b@example.com", "board-a"],
+  ["c@example.com", "board-b"]]) {
   const fake = createFakeResend();
-  fake.state.segments.push({ id: "seg_1", name: "esp-atlas newsletter" });
-  for (const b of boards) fake.state.topics.push({ id: `topic_${b}`, name: `board:${b}` });
+  const store = createStore({ url: ENV.KV_REST_API_URL, token: FAKE_KV_TOKEN, secret: ENV.NEWSLETTER_SIGNING_SECRET, fetch: fake.fetch });
+  for (const [email, board] of subs) await store.subscribe(email, board);
   return fake;
 }
 
@@ -50,7 +54,9 @@ function call(fake: ReturnType<typeof createFakeResend>, over: Partial<Parameter
     loadSeen: () => SEEN, loadCatalog: async () => CATALOG, fetch: fake.fetch, ...over });
 }
 
-const sent = (fake: ReturnType<typeof createFakeResend>) => fake.state.broadcasts.filter((b: { status: string }) => b.status !== "draft");
+type Mail = { to: string[]; subject: string; text: string; html: string; from: string; reply_to?: string; headers: Record<string, string> };
+const sent = (fake: ReturnType<typeof createFakeResend>): Mail[] => fake.state.emails;
+const to = (fake: ReturnType<typeof createFakeResend>) => sent(fake).map((m) => `${m.to[0]} ${m.subject}`).sort();
 
 test("the week is the Monday of the day the run happens and the seven days before it", () => {
   assert.deepEqual(digestWeek(new Date("2026-11-30T00:00:00Z")), { key: "2026-11-30", since: "2026-11-23", until: "2026-11-30" });
@@ -83,7 +89,7 @@ test("the email is byte for byte the Python preview's (the shared fixture)", () 
 
 test("outside production the route does not exist, whatever the secret", async () => {
   for (const VERCEL_ENV of ["preview", "development", undefined]) {
-    const fake = fakeWithSubscribers();
+    const fake = await fakeWithSubscribers();
     const r = await call(fake, { env: { ...ENV, VERCEL_ENV } });
     assert.equal(r.status, 404);
     assert.equal(sent(fake).length, 0);
@@ -97,159 +103,109 @@ test("only Vercel's Bearer CRON_SECRET gets in; an unset or short secret rejects
     [{ ...ENV, CRON_SECRET: "short" }, "Bearer short"],
   ];
   for (const [env, authorization] of cases) {
-    const fake = fakeWithSubscribers();
+    const fake = await fakeWithSubscribers();
     const r = await call(fake, { env, authorization });
     assert.equal(r.status, 401, `${authorization}`);
-    assert.equal(fake.state.broadcasts.length, 0);
+    assert.equal(sent(fake).length, 0);
   }
 });
 
-test("the newsletter off (no key) is a 503, and a missing seen file is a 503: nothing sent", async () => {
-  let fake = fakeWithSubscribers();
-  assert.equal((await call(fake, { env: { ...ENV, RESEND_API_KEY: undefined } })).status, 503);
-  fake = fakeWithSubscribers();
+test("the newsletter off (no key or no store) is a 503, and a missing seen file is a 503: nothing sent", async () => {
+  for (const env of [{ ...ENV, RESEND_API_KEY: undefined }, { ...ENV, KV_REST_API_TOKEN: undefined }]) {
+    const fake = await fakeWithSubscribers();
+    assert.equal((await call(fake, { env })).status, 503);
+    assert.equal(sent(fake).length, 0);
+  }
+  const fake = await fakeWithSubscribers();
   assert.equal((await call(fake, { loadSeen: () => null })).status, 503);
-  assert.equal(fake.state.broadcasts.length, 0);
-});
-
-test("the dry run returns the plan and never writes to Resend", async () => {
-  const fake = fakeWithSubscribers();
-  const calls: string[] = [];
-  const spy = async (input: string | URL | Request, init?: RequestInit) => { calls.push(init?.method ?? "GET"); return fake.fetch(input, init); };
-  const r = await call(fake, { dryRun: true, fetch: spy as typeof fetch });
-  assert.equal(r.status, 200);
-  assert.equal(r.body.week, "2026-11-30");
-  assert.deepEqual(r.body.plan.map((p: { board: string; topic: boolean }) => [p.board, p.topic]), [["board-a", true], ["board-b", true], ["board-c", false]]);
-  assert.equal(r.body.plan[0].subject, "New firmware for Board A: Alpha, Beta");
-  assert.deepEqual([...new Set(calls)], ["GET"]);
-  assert.equal(fake.state.broadcasts.length, 0);
-});
-
-test("one Broadcast per board with a topic, named for the week, from the one key; boards nobody follows are skipped", async () => {
-  const fake = fakeWithSubscribers();
-  const r = await call(fake);
-  assert.equal(r.status, 200);
-  const out = sent(fake);
-  assert.deepEqual(out.map((b: { name: string }) => b.name), ["digest 2026-11-30 board:board-a", "digest 2026-11-30 board:board-b"]);
-  const a = out[0];
-  assert.equal(a.segment_id, "seg_1");
-  assert.equal(a.topic_id, "topic_board-a");
-  assert.equal(a.from, "esp-atlas <news@example.com>");
-  assert.deepEqual(a.reply_to, ["hello@example.com"]);
-  assert.equal(a.subject, "New firmware for Board A: Alpha, Beta");
-  assert.ok(a.html.includes("{{{RESEND_UNSUBSCRIBE_URL}}}"));
-  assert.deepEqual(r.body.skipped, [{ board: "board-c", why: "no topic" }]);
-  assert.equal(fake.state.broadcasts.filter((b: { status: string }) => b.status === "draft").length, 0);
-});
-
-test("a re-run the same week (Vercel can repeat a run, and the catch-up call always comes) sends nothing", async () => {
-  const fake = fakeWithSubscribers();
-  await call(fake);
-  const r = await call(fake, { now: new Date("2026-11-30T18:10:00Z") });
-  assert.equal(r.status, 200);
-  assert.equal(sent(fake).length, 2);
-  assert.deepEqual(r.body.sent, []);
-  assert.equal(fake.state.broadcasts.filter((b: { status: string }) => b.status === "draft").length, 0);
-});
-
-test("two runs at the same moment send one Broadcast per board", async () => {
-  const fake = fakeWithSubscribers();
-  const [x, y] = await Promise.all([call(fake), call(fake)]);
-  assert.equal(x.status, 200);
-  assert.equal(y.status, 200);
-  assert.equal(sent(fake).length, 2);
-  assert.equal(fake.state.broadcasts.filter((b: { status: string }) => b.status === "draft").length, 0);
-});
-
-test("a draft a crashed run left behind is sent once, not duplicated", async () => {
-  const fake = fakeWithSubscribers(["board-a"]);
-  fake.state.broadcasts.push({ id: "broadcast_left", name: "digest 2026-11-30 board:board-a", status: "draft",
-    created_at: "2026-11-30T12:00:00.000Z", segment_id: "seg_1", topic_id: "topic_board-a", from: "x <x@example.com>", subject: "s" });
-  const r = await call(fake);
-  assert.equal(r.status, 200);
-  assert.deepEqual(sent(fake).map((b: { id: string }) => b.id), ["broadcast_left"]);
-  assert.equal(fake.state.broadcasts.length, 1);
-});
-
-test("a provider error is a 502 naming the board; the other boards still go, and a re-run finishes the job", async () => {
-  const fake = fakeWithSubscribers();
-  const failing = async (input: string | URL | Request, init?: RequestInit) => {
-    const body = init?.body ? JSON.parse(String(init.body)) : {};
-    if (init?.method === "POST" && body.topic_id === "topic_board-a") return new Response("{}", { status: 500 });
-    return fake.fetch(input, init);
-  };
-  const r = await call(fake, { fetch: failing as typeof fetch });
-  assert.equal(r.status, 502);
-  assert.deepEqual(r.body.errors.map((e: { board: string }) => e.board), ["board-a"]);
-  assert.deepEqual(sent(fake).map((b: { name: string }) => b.name), ["digest 2026-11-30 board:board-b"]);
-  const again = await call(fake);
-  assert.equal(again.status, 200);
-  assert.deepEqual(sent(fake).map((b: { name: string }) => b.name).sort(), ["digest 2026-11-30 board:board-a", "digest 2026-11-30 board:board-b"]);
-});
-
-// A Resend error body, as the live API answers (probed 2026-12-01: {"statusCode":401,"message":"Missing API Key",
-// "name":"missing_api_key"}). The first production dry run said only "resend: segments": the cause was invisible.
-const refusal = (status: number, name: string, message = "a message that may echo input") =>
-  new Response(JSON.stringify({ statusCode: status, message, name }), { status, headers: { "content-type": "application/json" } });
-
-function failingOn(fake: ReturnType<typeof createFakeResend>, when: (method: string, path: string, body: Record<string, unknown>) => Response | "throw" | null) {
-  return (async (input: string | URL | Request, init?: RequestInit) => {
-    const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
-    const body = init?.body ? JSON.parse(String(init.body)) : {};
-    const hit = when(init?.method ?? "GET", url.pathname, body);
-    if (hit === "throw") throw new TypeError("fetch failed");
-    return hit ?? fake.fetch(input as string, init);
-  }) as typeof fetch;
-}
-
-test("a Resend refusal names its HTTP status and Resend's error name, never its message or the key", async () => {
-  const fake = fakeWithSubscribers();
-  const fetch = failingOn(fake, (m, p) => (m === "GET" && p === "/segments"
-    ? refusal(401, "restricted_api_key", "This API key is restricted to only send emails.") : null));
-  const r = await call(fake, { fetch, dryRun: true });
-  assert.equal(r.status, 502);
-  assert.equal(r.body.error, "resend: segments (HTTP 401 restricted_api_key)");
-  assert.ok(!JSON.stringify(r.body).includes("restricted to only send"));
-  assert.ok(!JSON.stringify(r.body).includes(FAKE_KEY));
-});
-
-test("an error name that is not a plain code is left out: nothing else from the body reaches the reply", async () => {
-  const fake = fakeWithSubscribers();
-  const fetch = failingOn(fake, (m, p) => (m === "GET" && p === "/topics" ? refusal(403, `<b>x</b> ${FAKE_KEY}`) : null));
-  const r = await call(fake, { fetch, dryRun: true });
-  assert.equal(r.status, 502);
-  assert.equal(r.body.error, "resend: topics (HTTP 403)");
-});
-
-test("a network failure, and a 2xx that is not a list, each say so", async () => {
-  const down = fakeWithSubscribers();
-  const r1 = await call(down, { dryRun: true, fetch: failingOn(down, (_m, p) => (p === "/broadcasts" ? "throw" : null)) });
-  assert.equal(r1.body.error, "resend: broadcasts (network error or timeout)");
-  const odd = fakeWithSubscribers();
-  const r2 = await call(odd, { dryRun: true, fetch: failingOn(odd, (_m, p) => (p === "/segments"
-    ? new Response(JSON.stringify({ object: "list" }), { status: 200 }) : null)) });
-  assert.equal(r2.body.error, "resend: segments (HTTP 200, unexpected body)");
-});
-
-test("a refused draft or send names the status and Resend's error name, per board", async () => {
-  const fake = fakeWithSubscribers();
-  const fetch = failingOn(fake, (m, p, body) => {
-    if (m === "POST" && p === "/broadcasts" && body.topic_id === "topic_board-a") return refusal(422, "validation_error");
-    if (m === "POST" && p.endsWith("/send")) return refusal(429, "rate_limit_exceeded");
-    return null;
-  });
-  const r = await call(fake, { fetch });
-  assert.equal(r.status, 502);
-  assert.deepEqual(r.body.errors, [
-    { board: "board-a", error: "resend: create (HTTP 422 validation_error)" },
-    { board: "board-b", error: "resend: send refused for digest 2026-11-30 board:board-b (HTTP 429 rate_limit_exceeded)" },
-  ]);
   assert.equal(sent(fake).length, 0);
 });
 
-test("no segment yet (nobody ever confirmed): nothing to send", async () => {
-  const fake = createFakeResend();
+test("the dry run returns the plan with subscriber counts, sends nothing and claims nothing", async () => {
+  const fake = await fakeWithSubscribers();
+  const before = JSON.stringify(fake.state.strings);
+  const r = await call(fake, { dryRun: true });
+  assert.equal(r.status, 200);
+  assert.equal(r.body.week, "2026-11-30");
+  assert.deepEqual(r.body.plan.map((p: { board: string; subscribers: number; already_sent: number }) =>
+    [p.board, p.subscribers, p.already_sent]), [["board-a", 2, 0], ["board-b", 1, 0], ["board-c", 0, 0]]);
+  assert.equal(r.body.plan[0].subject, "New firmware for Board A: Alpha, Beta");
+  assert.equal(sent(fake).length, 0);
+  assert.equal(JSON.stringify(fake.state.strings), before);
+});
+
+test("one email per confirmed subscriber of each board with new firmware, with its own one-click unsubscribe", async () => {
+  const fake = await fakeWithSubscribers();
   const r = await call(fake);
   assert.equal(r.status, 200);
-  assert.equal(fake.state.broadcasts.length, 0);
+  assert.deepEqual(to(fake), ["a@example.com New firmware for Board A: Alpha, Beta", "b@example.com New firmware for Board A: Alpha, Beta",
+    "c@example.com New firmware for Board B: Delta"]);
+  assert.deepEqual(r.body.sent, [{ board: "board-a", recipients: 2 }, { board: "board-b", recipients: 1 }]);
+  assert.deepEqual(r.body.skipped, [{ board: "board-c", why: "no subscribers" }]);
+  assert.deepEqual(fake.state.batches.map((b: { size: number }) => b.size), [2, 1]);
+  const m = sent(fake).find((x) => x.to[0] === "a@example.com")!;
+  assert.equal(m.from, "esp-atlas <news@example.com>");
+  assert.equal(m.reply_to, "hello@example.com");
+  assert.equal(m.headers["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
+  const header = /^<https:\/\/esp-atlas\.test\/api\/newsletter\/unsubscribe\?t=([\w.-]+)>$/.exec(m.headers["List-Unsubscribe"]);
+  assert.ok(header, m.headers["List-Unsubscribe"]);
+  assert.deepEqual(verifyUnsubscribeToken(header[1], ENV.NEWSLETTER_SIGNING_SECRET),
+    { ok: true, id: subscriberId("a@example.com", ENV.NEWSLETTER_SIGNING_SECRET), board: "board-a" });
+  const page = `https://esp-atlas.test/newsletter/unsubscribe?t=${header[1]}`;
+  assert.ok(m.text.includes(`One click to stop: ${page}`));
+  assert.ok(m.html.includes(`<a href="${page}">Unsubscribe</a>`));
+  assert.ok(!m.text.includes("RESEND_UNSUBSCRIBE_URL") && !m.html.includes("RESEND_UNSUBSCRIBE_URL"));
+});
+
+test("a re-run the same week (Vercel can repeat a run, and the catch-up call always comes) sends nothing", async () => {
+  const fake = await fakeWithSubscribers();
+  await call(fake);
+  const r = await call(fake, { now: new Date("2026-11-30T18:10:00Z") });
+  assert.equal(r.status, 200);
+  assert.equal(sent(fake).length, 3);
+  assert.deepEqual(r.body.sent, []);
+  assert.deepEqual(r.body.skipped, [{ board: "board-a", why: "already sent this week" }, { board: "board-b", why: "already sent this week" },
+    { board: "board-c", why: "no subscribers" }]);
+});
+
+test("two runs at the same moment send each subscriber one email", async () => {
+  const fake = await fakeWithSubscribers();
+  const [x, y] = await Promise.all([call(fake), call(fake)]);
+  assert.equal(x.status, 200);
+  assert.equal(y.status, 200);
+  assert.equal(sent(fake).length, 3);
+});
+
+test("a refused batch names Resend's status, sends nothing for that board, and a re-run finishes the job", async () => {
+  const fake = await fakeWithSubscribers();
+  const failing = (async (input: string | URL | Request, init?: RequestInit) => {
+    const body = init?.body ? JSON.parse(String(init.body)) : null;
+    if (Array.isArray(body) && body[0]?.subject?.includes("Board A")) {
+      return new Response(JSON.stringify({ statusCode: 429, message: "x", name: "daily_quota_exceeded" }), { status: 429 });
+    }
+    return fake.fetch(input as string, init);
+  }) as typeof fetch;
+  const r = await call(fake, { fetch: failing });
+  assert.equal(r.status, 502);
+  assert.deepEqual(r.body.errors, [{ board: "board-a", error: "resend: batch (HTTP 429 daily_quota_exceeded)" }]);
+  assert.deepEqual(to(fake), ["c@example.com New firmware for Board B: Delta"]);
+  const again = await call(fake);
+  assert.equal(again.status, 200);
+  assert.equal(sent(fake).length, 3);
+});
+
+test("a store that refuses is a 502 naming the command and status: nothing sent", async () => {
+  const fake = await fakeWithSubscribers();
+  const r = await call(fake, { env: { ...ENV, KV_REST_API_TOKEN: "wrong" } });
+  assert.equal(r.status, 502);
+  assert.equal(r.body.error, "store: SMEMBERS (HTTP 401)");
+  assert.equal(sent(fake).length, 0);
+});
+
+test("a subscriber who left between the list and the send is skipped, never mailed", async () => {
+  const fake = await fakeWithSubscribers([["a@example.com", "board-a"]]);
+  delete fake.state.strings[`nl:e:${subscriberId("a@example.com", ENV.NEWSLETTER_SIGNING_SECRET)}`];
+  const r = await call(fake);
+  assert.equal(r.status, 200);
+  assert.equal(sent(fake).length, 0);
 });
