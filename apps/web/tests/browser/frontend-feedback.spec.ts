@@ -236,7 +236,13 @@ test("home shelf renders only the revealed cards and moves focus to the first ne
 test("all five sorts preserve the complete API order, reset the cap and preserve focus on final reveal", async ({ page, request }) => {
   await page.goto("/firmware");
   for (const option of SORT_OPTIONS) {
-    if (option.value !== "popularity") await page.getByRole("navigation", { name: "Sort firmware" }).getByRole("link", { name: option.label, exact: true }).click();
+    // the firmware search (89e41c93) moved sorting into the filters' "Order by" select, submitted on a pointer change
+    if (option.value !== "popularity") {
+      const order = page.locator('.firmware-filters select[name="sort"]');
+      await order.click();
+      await order.selectOption(option.value);
+      await page.waitForURL(new RegExp(`[?&]sort=${option.value}(&|$)`));
+    }
     const data = await (await request.get(`http://127.0.0.1:8766/firmware?sort=${option.value}`)).json();
     const cards = page.locator(".results-list > .part-card");
     await expect(cards).toHaveCount(data.results.length);

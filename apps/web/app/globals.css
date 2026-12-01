@@ -1974,6 +1974,23 @@ input[type="checkbox"]:checked::after {
   color: var(--accent);
 }
 
+/* Where to buy (SPEC-monetization.md §2): the affiliate disclosure sits next to its link. */
+.buy-affiliate {
+  margin-left: 0.5rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.buy-note {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 .sources-list {
   list-style: none;
   display: flex;
@@ -2999,9 +3016,10 @@ html { scroll-behavior: smooth; }
 @media (min-width: 1200px) { .home-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
 .home-card {
+  position: relative;               /* the corner chevron (.home-card::after) */
   display: grid;
   grid-template-columns: 2.5rem minmax(0, 1fr);
-  grid-template-areas: "mark name" "mark line" "glance glance";
+  grid-template-areas: "mark name" "mark desc" "mark line" "glance glance";
   align-items: center;
   gap: 0.15rem 0.6rem;
   height: 100%;
@@ -3047,8 +3065,37 @@ html { scroll-behavior: smooth; }
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  padding-right: 0.9rem;           /* room for the corner chevron, beside the name only */
 }
-.home-card-line { grid-area: line; font-family: var(--font-data); font-size: var(--t-xs); color: var(--muted); }
+/* The count line and a corner chevron carry the accent, as on the "Run a firmware" shelf below (.example-card-reason,
+   .example-card::after; owner, 2026-11-30: "where's the orange details?"). On the hover tile (--accent-soft) the line
+   mixes 15% toward --fg so it stays AA in both themes: light 4.92:1, dark 6.51:1 (at rest 5.02 / 6.99 on --surface).
+   lib/home-card-accent.test.ts recomputes both from the tokens. */
+.home-card-line { grid-area: line; font-family: var(--font-data); font-size: var(--t-xs); color: var(--accent); }
+/* the shelf's one-line description under the name (.example-card-desc), clamped to one line */
+.home-card-desc {
+  grid-area: desc;
+  font-size: var(--t-xs);
+  line-height: var(--lead-snug);
+  color: var(--muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.home-card-count { white-space: nowrap; }      /* a narrow card breaks after the dot, never inside "N boards" */
+.home-card:hover .home-card-line,
+.home-card:focus-visible .home-card-line { color: color-mix(in srgb, var(--accent) 85%, var(--fg)); }
+.home-card::after {
+  content: "›";
+  position: absolute;
+  top: 0.45rem;
+  right: 0.65rem;
+  font-family: var(--font-data);
+  font-size: var(--t-body);
+  color: var(--muted);
+}
+.home-card:hover::after,
+.home-card:focus-visible::after { color: var(--accent); }
 .home-card .popularity-glance { grid-area: glance; font-size: var(--t-xs); }
 .home-grid-more { margin-top: 0.6rem; text-align: right; }
 
@@ -3096,4 +3143,127 @@ html { scroll-behavior: smooth; }
     border: 1px solid var(--border-strong);
   }
   .site-menu-nav .nav-link { justify-content: flex-start; }
+}
+
+/* Donations (SPEC-monetization.md §3): the firmware page's closing line. */
+.donate-inline {
+  margin-top: 2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.donate-inline .donate-link {
+  color: var(--fg);
+}
+
+/* Newsletter "new firmware for your board" (SPEC-monetization.md §4). */
+.newsletter {
+  margin-top: 2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  max-width: 34rem;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.newsletter-what,
+.newsletter-done {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.newsletter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.newsletter-field input,
+.newsletter-field select {
+  font: inherit;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.newsletter-consent {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-size: 0.85rem;
+}
+
+.newsletter-form button {
+  align-self: flex-start;
+}
+
+.newsletter-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.newsletter-error {
+  color: var(--danger, #b42318);
+  font-size: 0.85rem;
+}
+
+/* The newsletter's top CTA (NewsletterCta, owner 2026-12-01): one line in the page flow (never fixed, so it covers
+   nothing), its button glowing like the lab badge: a soft accent halo that pulses, static under reduced motion.
+   Accent token only, no banner. Ink on --accent-soft as .flash-action-summary (AA in both themes). */
+.newsletter-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.newsletter-cta .newsletter-cta-btn {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: color-mix(in srgb, var(--accent) 80%, var(--fg));
+  font-weight: 600;
+  box-shadow: 0 0 0.3rem color-mix(in srgb, var(--accent) 40%, transparent), 0 0 0.7rem color-mix(in srgb, var(--accent) 30%, transparent);
+  animation: newsletter-cta-glow 2.6s ease-in-out infinite;
+}
+
+.newsletter-cta .newsletter-cta-btn:hover,
+.newsletter-cta .newsletter-cta-btn:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.newsletter-cta .newsletter-cta-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes newsletter-cta-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0.3rem color-mix(in srgb, var(--accent) 40%, transparent), 0 0 0.7rem color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0.5rem color-mix(in srgb, var(--accent) 45%, transparent), 0 0 1.4rem color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-cta .newsletter-cta-btn {
+    animation: none;
+  }
 }

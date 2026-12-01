@@ -96,14 +96,26 @@ def default_gh(*args: str) -> str:
     return subprocess.run(["gh", *args], capture_output=True, text=True, check=True).stdout
 
 
+LANES = Path(__file__).resolve().parent / "model_lanes.py"
+
+
+def delegate_argv(env: dict, clone: Path, branch: str, today: str, key: str, task: str) -> list[str]:
+    """The coding delegate through jr/model_lanes.py: OpenAI first, the Claude delegate (JR_DELEGATE) with these exact
+    arguments on a provider failure (SPEC-model-providers.md, amendment 2026-11-30). JR_LANES_PYTHON is the
+    interpreter that has jr/requirements-agents.txt; without it, the delegate's own."""
+    py = env.get("JR_LANES_PYTHON") or env["JR_DELEGATE_PYTHON"]
+    return [py, str(LANES), "delegate", "--fallback-python", env["JR_DELEGATE_PYTHON"],
+            "--fallback-delegate", env["JR_DELEGATE"], "--",
+            "--repo", str(clone), "--branch", branch, "--background", "--message", f"jr-daily executor {today} {key}",
+            "--task", task]
+
+
 def run_one(clone: Path, key: str, branch: str, today: str, env: dict) -> dict:
     """The delegate on one item, waited for; then the relay. Both from main's code."""
     _git(clone, "checkout", "-q", "--detach", "origin/main")
     task = _git(clone, "show", f"origin/main:{PROMPT}").stdout + f"\n\n## This run\nWORK_KEY={key}\nBRANCH={branch}\nTODAY={today}"
     denv = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "ANTHROPIC_API_KEY")}
-    p = subprocess.run([env["JR_DELEGATE_PYTHON"], env["JR_DELEGATE"], "--repo", str(clone), "--branch", branch,
-                        "--background", "--message", f"jr-daily executor {today} {key}", "--task", task],
-                       capture_output=True, text=True, env=denv)
+    p = subprocess.run(delegate_argv(env, clone, branch, today, key, task), capture_output=True, text=True, env=denv)
     try:
         launched = json.loads(p.stdout)
     except ValueError:

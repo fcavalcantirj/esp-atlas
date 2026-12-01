@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import DonateLink from "@/components/DonateLink";
 import FirmwareReadme from "@/components/firmware/FirmwareReadme";
 import FirmwareViewTracker from "@/components/firmware/FirmwareViewTracker";
 import JsonLd from "@/components/JsonLd";
+import NewsletterSignup, { NewsletterCta, type SignupBoard } from "@/components/NewsletterSignup";
 import RecipeGroupList from "@/components/RecipeGroupList";
 import TrackedLink from "@/components/TrackedLink";
 import type { Firmware, PartRecord, Recipe } from "@/lib/api";
@@ -34,6 +36,7 @@ export default function FirmwareDetailView({
   parts,
   readme = null,
   readmeSection,
+  newsletterBoards = [],
 }: {
   firmware: Firmware;
   recipes: Recipe[];
@@ -44,6 +47,8 @@ export default function FirmwareDetailView({
   readme?: RepoReadme | null;
   /** Server pages stream this optional section after core identity and recipes. */
   readmeSection?: ReactNode;
+  /** The newsletter signup's board choices, signed server-side; [] when the newsletter is off (SPEC-monetization.md §4). */
+  newsletterBoards?: SignupBoard[];
 }) {
   const rows = firmwareBoardRows(recipes, parts, firmware);
   const dek = firmware.summary;
@@ -73,6 +78,7 @@ export default function FirmwareDetailView({
           View the repo
         </TrackedLink>
       </p>
+      <NewsletterCta boards={newsletterBoards} surface="firmware" />
       {dek && dek.length > 0 && (
         <>
           <p className="firmware-dek">{dek}</p>
@@ -108,6 +114,8 @@ export default function FirmwareDetailView({
         {rows.length === 0 ? <p className="muted">No boards recorded for this firmware yet.</p> : <RecipeGroupList rows={rows} />}
       </section>
       {readmeSection ?? <FirmwareReadme firmware={firmware} readme={readme} />}
+      <NewsletterSignup boards={newsletterBoards} surface="firmware" />
+      <DonateLink placement="firmware" variant="inline" />
     </main>
   );
 }

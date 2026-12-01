@@ -257,6 +257,12 @@ def default_home_order(root: Path, today_str: str) -> str | None:
     return home_order.maybe_write(root, today_str)
 
 
+def default_recipes_seen(root: Path, today_str: str) -> str | None:
+    """The recipes' first-seen dates for the newsletter digest (jr/recipes_seen.py); the written path, or None."""
+    import recipes_seen  # noqa: E402  (jr/ is already on sys.path)
+    return recipes_seen.update(root, today_str)
+
+
 def default_demand(root: Path, today_str: str) -> dict | None:
     """Read the latest committed demand snapshot from the worktree's docs/demand/
     (SPEC-demand-steering.md). READ-ONLY: the tick never runs demand.py (that needs the composio
@@ -759,6 +765,7 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
              now: datetime | None = None, env: dict | None = None, stages: list | None = None,
              gauge=default_gauge, guard=default_guard, notifier=default_notifier,
              snapshot=default_snapshot, demand=default_demand, home_order: Callable | None = None,
+             recipes_seen: Callable | None = None,
              pr_state=None, revalidate=publish.revalidate_catalog, budget: Budget | None = None,
              repo_slug: str | None = None, min_rate_limit: int = MIN_RATE_LIMIT,
              stale_pr_hours: float = STALE_PR_HOURS, telegram: bool = True,
@@ -960,6 +967,17 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
                     r.extra_paths.append(written)
             except Exception as e:  # noqa: BLE001 — a report step must never abort the tick
                 r.warnings.append(f"home order failed: {type(e).__name__}: {e}")
+
+        # 4d. the recipes' first-seen dates (jr/recipes_seen.py, SPEC-monetization.md §7): every recipe on main the file
+        #     lacks gets today's date, append-only; the weekly newsletter digest (a Vercel cron) reads it. A bookkeeping
+        #     path under docs/telemetry/ that rides this commit like the home order. Best-effort: never aborts the tick.
+        if recipes_seen is not None and not dry_run:
+            try:
+                written = recipes_seen(root, now.strftime("%Y-%m-%d"))
+                if written and written not in r.extra_paths:
+                    r.extra_paths.append(written)
+            except Exception as e:  # noqa: BLE001 — a report step must never abort the tick
+                r.warnings.append(f"recipes seen failed: {type(e).__name__}: {e}")
 
         # 5. allocation — hourly: the gauge-driven A/B split, TILTED by demand; manual (--track):
         #    the override text. The demand steer (SPEC-demand-steering.md) is best-effort like the
@@ -1254,7 +1272,8 @@ def main(argv=None) -> int:
                  ci_watcher=default_ci_watcher, stall_watcher=default_stall_watcher, admit_watcher=default_admit_watcher,
                  abort_watcher=default_abort_watcher, refresher=review_refresh.refresh,
                  backfill_publisher=default_backfill_publisher,
-                 chores_runner=default_chores_runner, home_order=default_home_order)
+                 chores_runner=default_chores_runner, home_order=default_home_order,
+                 recipes_seen=default_recipes_seen)
     return 1 if r.aborted else 0
 
 

@@ -475,6 +475,17 @@ def relay_result(
     return 0
 
 
+def delegate_cmd(manifest: Mapping, inc_id: str, task: str) -> list[str]:
+    """The coding delegate through jr/model_lanes.py: OpenAI first, the Claude delegate with these exact arguments on a
+    provider failure (SPEC-model-providers.md, amendment 2026-11-30). `lanes_python` (JR_LANES_PYTHON) has
+    jr/requirements-agents.txt; without it, the delegate's own interpreter."""
+    py = str(manifest.get("lanes_python") or manifest["delegate_python"])
+    return [py, str(Path(__file__).resolve().parent / "model_lanes.py"), "delegate",
+            "--fallback-python", str(manifest["delegate_python"]), "--fallback-delegate", str(manifest["delegate"]), "--",
+            "--repo", str(manifest["clone"]), "--no-merge", "--background", "--message", f"jr-heal incident {inc_id}",
+            "--task", task]
+
+
 def supervise_run(
     manifest: dict, *, delegate_launcher=None, wait_fn=None, gh=None, room_poster=None,
     env: Mapping[str, str] | None = None, now: datetime | None = None, out=None,
@@ -518,11 +529,7 @@ def supervise_run(
     )
     moment = (datetime.now(timezone.utc) if now is None else now).astimezone(timezone.utc)
     say(f"-- launch delegate for {inc_id} {moment.strftime('%H:%M:%SZ')}")
-    cmd = [
-        str(manifest["delegate_python"]), str(manifest["delegate"]), "--repo", str(clone),
-        "--no-merge", "--background", "--message", f"jr-heal incident {inc_id}", "--task", task,
-    ]
-    res = launch(cmd, env=child_env)
+    res = launch(delegate_cmd(manifest, inc_id, task), env=child_env)
     raw_out = (getattr(res, "stdout", "") or "").strip()
     if raw_out:
         say(raw_out)
@@ -778,6 +785,7 @@ def run(
         log_path = state_dir / f"{moment.strftime('%Y-%m-%d')}.log"
         manifest = {
             "clone": str(clone), "delegate": delegate_raw, "delegate_python": dpy, "review_python": rpy,
+            "lanes_python": str(cfg.get("JR_LANES_PYTHON") or "").strip(),
             "python": jpy, "slug": slug, "run_dir": str(run_dir), "id": inc_id, "hbr": hbr, "main": main_sha,
             "prn": prn, "tgt": tgt, "start": start, "incident_path": str(inc_path), "poll_interval": poll_interval,
         }

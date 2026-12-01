@@ -113,7 +113,12 @@ def test_secrets_a_firmware_prints_are_redacted_before_the_log_is_written(tmp_pa
 
 @pytest.mark.parametrize("line,out", [('"password":"hunter2"', '"password":"[redacted]"'),
                                       ('"wigleBasicToken": "abc"', '"wigleBasicToken": "[redacted]"'),
-                                      ("psk=s3cret", "psk=[redacted]"), ("Free heap: 1234", "Free heap: 1234")])
+                                      ("psk=s3cret", "psk=[redacted]"), ("Free heap: 1234", "Free heap: 1234"),
+                                      # #2297 review: the unquoted colon form, the value up to the end of the line
+                                      ("wifi password: hunter2", "wifi password: [redacted]"),
+                                      ("pass: x", "pass: [redacted]"), ("PSK:  two words", "PSK:  [redacted]"),
+                                      ("I (312) app: password: a b\nnext: ok", "I (312) app: password: [redacted]\nnext: ok"),
+                                      ("Boot count: 3", "Boot count: 3")])
 def test_the_redaction_rule(line, out):
     assert run.redact(line) == out
 
