@@ -1,38 +1,44 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { confirm, newsletterConfig, signup } from "./newsletter/handlers.ts";
+import { confirm, newsletterConfig, signup, unsubscribe } from "./newsletter/handlers.ts";
 import { createResend } from "./newsletter/resend.ts";
-import { signBoard } from "./newsletter/token.ts";
-import { createFakeResend, FAKE_KEY } from "../tests/fixtures/newsletter-provider.mjs";
+import { createStore, subscriberId } from "./newsletter/store.ts";
+import { signBoard, signUnsubscribeToken } from "./newsletter/token.ts";
+import { createFakeResend, FAKE_KEY, FAKE_KV_TOKEN } from "../tests/fixtures/newsletter-provider.mjs";
 
-// SPEC-monetization.md §4: the signup route sends only a confirmation email (nothing stored); the confirm route
-// subscribes; every refusal is explicit, nothing about the address is logged.
+// SPEC-monetization.md §4: the signup route sends only a confirmation email (nothing stored); the confirm route stores
+// the subscriber in our own store (the Resend key is send-only); unsubscribe removes it; every refusal is explicit,
+// nothing about the address is logged.
 const ENV = { RESEND_API_KEY: FAKE_KEY, NEWSLETTER_SIGNING_SECRET: "test-secret-0123456789abcdef",
-  NEWSLETTER_FROM: "esp-atlas <news@example.com>", NEWSLETTER_SITE_URL: "https://esp-atlas.test" };
+  NEWSLETTER_FROM: "esp-atlas <news@example.com>", NEWSLETTER_SITE_URL: "https://esp-atlas.test",
+  KV_REST_API_URL: "https://fake.kv/kv", KV_REST_API_TOKEN: FAKE_KV_TOKEN };
 const BOARD = { id: "m5stick-s3", name: "M5StickS3" };
 
-function setup() {
+function setup(kvToken = FAKE_KV_TOKEN) {
   const cfg = newsletterConfig(ENV)!;
   const fake = createFakeResend();
   const resend = createResend({ apiKey: cfg.apiKey, from: cfg.from, base: "https://fake.resend", fetch: fake.fetch });
+  const store = createStore({ url: cfg.store.url, token: kvToken, secret: cfg.secret, fetch: fake.fetch });
   const body = (over: Record<string, unknown> = {}) => ({ email: "a@example.com", board: BOARD.id, board_name: BOARD.name,
     board_sig: signBoard(BOARD, cfg.secret), consent: true, website: "", ...over });
-  return { cfg, fake, resend, body };
+  return { cfg, fake, resend, store, body };
 }
 
-test("the feature is off unless the key, a 16+ character secret and a sender are all set", () => {
+test("the feature is off unless the key, a 16+ character secret, a sender and the store are all set", () => {
   assert.ok(newsletterConfig(ENV));
-  for (const missing of ["RESEND_API_KEY", "NEWSLETTER_SIGNING_SECRET", "NEWSLETTER_FROM"]) {
+  for (const missing of ["RESEND_API_KEY", "NEWSLETTER_SIGNING_SECRET", "NEWSLETTER_FROM", "KV_REST_API_URL", "KV_REST_API_TOKEN"]) {
     assert.equal(newsletterConfig({ ...ENV, [missing]: "" }), null, missing);
   }
   assert.equal(newsletterConfig({ ...ENV, NEWSLETTER_SIGNING_SECRET: "short" }), null);
+  assert.equal(newsletterConfig({ ...ENV, KV_REST_API_URL: "not a url" }), null);
 });
 
 test("a valid signup mails one confirmation link and stores nothing", async () => {
   const { cfg, fake, resend, body } = setup();
   assert.deepEqual(await signup(body(), cfg, resend), { status: 202, body: { status: "check_inbox" } });
   assert.equal(fake.state.emails.length, 1);
-  assert.equal(fake.state.contacts.length, 0);
+  assert.deepEqual(fake.state.strings, {});
+  assert.deepEqual(fake.state.sets, {});
   assert.match(fake.state.emails[0].text, /https:\/\/esp-atlas\.test\/api\/newsletter\/confirm\?t=[\w-]+\.[\w-]+/);
 });
 
@@ -52,23 +58,34 @@ test("a filled honeypot looks like success and sends nothing", async () => {
   assert.equal(fake.state.emails.length, 0);
 });
 
-test("the emailed link subscribes on confirm and lands on the confirmed page", async () => {
-  const { cfg, fake, resend, body } = setup();
+test("the emailed link stores the subscriber on confirm and lands on the confirmed page", async () => {
+  const { cfg, fake, resend, store, body } = setup();
   await signup(body(), cfg, resend);
   const token = /confirm\?t=([\w.-]+)/.exec(fake.state.emails[0].text)![1];
-  assert.equal(await confirm(token, cfg, resend), "/newsletter/confirmed?board=m5stick-s3&status=ok");
-  assert.equal(fake.state.contacts.length, 1);
-  assert.equal(await confirm("forged.token", cfg, resend), "/newsletter/confirmed?status=invalid");
+  assert.equal(await confirm(token, cfg, store), "/newsletter/confirmed?board=m5stick-s3&status=ok");
+  assert.deepEqual(await store.subscribers(BOARD.id), [subscriberId("a@example.com", cfg.secret)]);
+  assert.equal(await confirm("forged.token", cfg, store), "/newsletter/confirmed?status=invalid");
 });
 
-test("a refused topic confirms nobody and says so", async () => {
-  const { cfg, fake, resend } = setup();
-  const lonely = { id: "fixture-board-lonely", name: "Lonely" };
-  await signup({ email: "a@example.com", board: lonely.id, board_name: lonely.name, board_sig: signBoard(lonely, cfg.secret),
-    consent: true, website: "" }, cfg, resend);
+test("a store that refuses confirms nobody and says so", async () => {
+  const { cfg, fake, resend, body } = setup();
+  const broken = setup("wrong-token").store;
+  await signup(body(), cfg, resend);
   const token = /confirm\?t=([\w.-]+)/.exec(fake.state.emails[0].text)![1];
-  assert.equal(await confirm(token, cfg, resend), "/newsletter/confirmed?board=fixture-board-lonely&status=error");
-  assert.equal(fake.state.contacts.length, 0);
+  assert.equal(await confirm(token, cfg, broken), "/newsletter/confirmed?board=m5stick-s3&status=error");
+  assert.deepEqual(fake.state.sets, {});
+});
+
+test("an unsubscribe link removes that board only, and a forged one removes nothing", async () => {
+  const { cfg, store } = setup();
+  await store.subscribe("a@example.com", BOARD.id);
+  await store.subscribe("a@example.com", "other-board");
+  const id = subscriberId("a@example.com", cfg.secret);
+  assert.equal(await unsubscribe("forged.token", cfg, store), "/newsletter/confirmed?status=invalid");
+  assert.equal(await unsubscribe(signUnsubscribeToken({ id, board: BOARD.id }, cfg.secret), cfg, store),
+    "/newsletter/confirmed?board=m5stick-s3&status=unsubscribed");
+  assert.deepEqual(await store.subscribers(BOARD.id), []);
+  assert.deepEqual(await store.subscribers("other-board"), [id]);
 });
 
 test("on Vercel the newsletter runs only in Production: a preview never sends", () => {

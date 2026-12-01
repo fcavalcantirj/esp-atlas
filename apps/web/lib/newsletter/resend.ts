@@ -1,11 +1,9 @@
-// The newsletter's provider adapter: Resend (owner's pick, 2026-11-30; SPEC-monetization.md §4). Shapes follow Resend's
-// published OpenAPI (https://resend.com/openapi.json). One segment holds every subscriber (Resend Free allows 3), one
-// Topic per board scopes the weekly Broadcast, and a Topic Resend refuses (its Free-plan Topic limit is unpublished)
-// subscribes nobody: fail closed. The API key is a server-only Vercel env secret; nothing here runs in the browser and
-// no email address is ever logged.
+// The newsletter's mail adapter: Resend (owner's pick, 2026-11-30; SPEC-monetization.md §4). The key Vercel's Resend
+// integration made is send-only (2026-12-01: GET /segments answered 401 restricted_api_key), so this adapter only sends:
+// the double opt-in email (POST /emails) and the weekly digest (POST /emails/batch). Subscribers live in our own store
+// (lib/newsletter/store.ts). The API key is a server-only Vercel env secret; nothing here runs in the browser and no
+// email address is ever logged.
 
-export const SEGMENT_NAME = "esp-atlas newsletter";
-export const TOPIC_PREFIX = "board:";
 const DEFAULT_BASE = "https://api.resend.com";
 
 export interface ResendConfig {
@@ -19,42 +17,27 @@ export interface ResendConfig {
   paceMs?: number;
 }
 
-export type SubscribeResult = { ok: true } | { ok: false; reason: "topic_refused" | "provider_error" };
-
-interface Named {
-  id: string;
-  name: string;
-}
-
-/** A Broadcast as Resend lists it (GET /broadcasts). */
-export interface BroadcastSummary {
-  id: string;
-  name?: string;
-  status?: string;
-  created_at?: string;
-}
-
-export interface DraftBroadcast {
-  name: string;
-  segment_id: string;
-  topic_id: string;
+/** One email of a batch (Resend's POST /emails/batch item). */
+export interface OutgoingEmail {
   from: string;
+  to: string[];
   subject: string;
   text: string;
   html: string;
-  reply_to?: string[];
+  reply_to?: string;
+  headers?: Record<string, string>;
 }
 
 export function createResend(cfg: ResendConfig) {
   const base = (cfg.base ?? DEFAULT_BASE).replace(/\/+$/, "");
   const doFetch = cfg.fetch ?? fetch;
 
-  async function call(method: string, path: string, body?: unknown): Promise<{ status: number; data: unknown }> {
+  async function call(method: string, path: string, body?: unknown, extra: Record<string, string> = {}): Promise<{ status: number; data: unknown }> {
     if (cfg.paceMs) await new Promise((r) => setTimeout(r, cfg.paceMs));
     try {
       const res = await doFetch(`${base}${path}`, {
         method,
-        headers: { authorization: `Bearer ${cfg.apiKey}`, "content-type": "application/json" },
+        headers: { authorization: `Bearer ${cfg.apiKey}`, "content-type": "application/json", ...extra },
         body: body === undefined ? undefined : JSON.stringify(body),
         signal: AbortSignal.timeout(10_000),
       });
@@ -70,64 +53,7 @@ export function createResend(cfg: ResendConfig) {
     }
   }
 
-  /** Every item of a Resend list endpoint, following `has_more` / `after`; on failure, what failed (`failure`). */
-  async function list<T extends { id: string } = Named>(path: string): Promise<T[] | string> {
-    const out: T[] = [];
-    let after = "";
-    for (let page = 0; page < 50; page++) {
-      const r = await call("GET", `${path}?limit=100${after ? `&after=${encodeURIComponent(after)}` : ""}`);
-      const d = r.data as { data?: T[]; has_more?: boolean } | null;
-      if (!ok(r.status) || !d || !Array.isArray(d.data)) return failure(r);
-      out.push(...d.data);
-      if (!d.has_more || d.data.length === 0) return out;
-      after = d.data[d.data.length - 1].id;
-    }
-    return "more than 50 pages";
-  }
-
-  /** `list`, null on any failure (the signup path answers a plain provider_error). */
-  async function listAll<T extends { id: string } = Named>(path: string): Promise<T[] | null> {
-    const items = await list<T>(path);
-    return typeof items === "string" ? null : items;
-  }
-
-  async function findOrCreate(path: string, name: string, create: Record<string, unknown>): Promise<{ id?: string; refused?: boolean }> {
-    const items = await listAll<Named>(path);
-    if (items === null) return {};
-    const found = items.find((x) => x.name === name);
-    if (found) return { id: found.id };
-    const r = await call("POST", path, { name, ...create });
-    const id = (r.data as { id?: string } | null)?.id;
-    if (ok(r.status) && id) return { id };
-    return { refused: r.status >= 400 && r.status < 500 && r.status !== 401 && r.status !== 403 };
-  }
-
   return {
-    /** Add a confirmed subscriber to the board's topic (creating segment and topic on first use). */
-    async subscribe(email: string, board: string): Promise<SubscribeResult> {
-      const seg = await findOrCreate("/segments", SEGMENT_NAME, {});
-      if (!seg.id) return { ok: false, reason: "provider_error" };
-      const topic = await findOrCreate("/topics", `${TOPIC_PREFIX}${board}`, {
-        default_subscription: "opt_out",
-        visibility: "public",
-        description: `New firmware for ${board} on esp-atlas.com`,
-      });
-      if (!topic.id) return { ok: false, reason: topic.refused ? "topic_refused" : "provider_error" };
-      const optIn = [{ id: topic.id, subscription: "opt_in" }];
-      const created = await call("POST", "/contacts", { email, unsubscribed: false, segments: [seg.id], topics: optIn });
-      if (ok(created.status)) return { ok: true };
-      // Already a contact (Resend addresses contacts by id or email): re-subscribe them, add the segment and the topic.
-      const who = encodeURIComponent(email);
-      const existing = await call("GET", `/contacts/${who}`);
-      if (!ok(existing.status)) return { ok: false, reason: "provider_error" };
-      const steps = [
-        await call("PATCH", `/contacts/${who}`, { unsubscribed: false }),
-        await call("POST", `/contacts/${who}/segments/${encodeURIComponent(seg.id)}`),
-        await call("PATCH", `/contacts/${who}/topics`, { topics: optIn }),
-      ];
-      return steps.every((s) => ok(s.status)) ? { ok: true } : { ok: false, reason: "provider_error" };
-    },
-
     /** The double opt-in email (transactional; Resend Free allows 100 a day). True when Resend accepted it. */
     async sendConfirmation(email: string, board: string, boardName: string, link: string): Promise<boolean> {
       const text = [
@@ -155,36 +81,11 @@ export function createResend(cfg: ResendConfig) {
       return ok(r.status);
     },
 
-    // The weekly digest (SPEC-monetization.md §7). It only reads segments and topics (a board nobody confirmed has no
-    // topic and gets no email) and writes Broadcasts. A provider failure throws ProviderError.
-    async segmentId(): Promise<string | null> {
-      const items = await list<Named>("/segments");
-      if (typeof items === "string") throw new ProviderError("segments", items);
-      return items.find((x) => x.name === SEGMENT_NAME)?.id ?? null;
-    },
-    async topicIds(): Promise<Map<string, string>> {
-      const items = await list<Named>("/topics");
-      if (typeof items === "string") throw new ProviderError("topics", items);
-      return new Map(items.filter((t) => t.name?.startsWith(TOPIC_PREFIX)).map((t) => [t.name.slice(TOPIC_PREFIX.length), t.id]));
-    },
-    async broadcasts(): Promise<BroadcastSummary[]> {
-      const items = await list<BroadcastSummary>("/broadcasts");
-      if (typeof items === "string") throw new ProviderError("broadcasts", items);
-      return items;
-    },
-    async createDraft(b: DraftBroadcast): Promise<string> {
-      const r = await call("POST", "/broadcasts", { ...b, send: false });
-      const id = (r.data as { id?: string } | null)?.id;
-      if (!ok(r.status) || !id) throw new ProviderError("create", failure(r));
-      return id;
-    },
-    /** True when Resend accepted the send; otherwise what it answered (`failure`): another run may have sent it. */
-    async sendBroadcast(id: string): Promise<true | string> {
-      const r = await call("POST", `/broadcasts/${encodeURIComponent(id)}/send`, {});
+    /** The weekly digest's emails, up to 100 in one call (SPEC-monetization.md §7). The idempotency key makes Resend
+     *  ignore a repeat of the same batch within 24 hours. True when Resend accepted it; otherwise why (`failure`). */
+    async sendBatch(emails: OutgoingEmail[], idempotencyKey: string): Promise<true | string> {
+      const r = await call("POST", "/emails/batch", emails, { "Idempotency-Key": idempotencyKey });
       return ok(r.status) ? true : failure(r);
-    },
-    async removeDraft(id: string): Promise<boolean> {
-      return ok((await call("DELETE", `/broadcasts/${encodeURIComponent(id)}`)).status);
     },
   };
 }

@@ -1,18 +1,25 @@
 // The weekly "new firmware for your board" digest, sent from Vercel with the site's one Resend key (SPEC-monetization.md
-// §7; owner, 2026-12-01: "no second Resend key, ever"). A Vercel Cron calls app/api/cron/newsletter-digest/route.ts,
-// which wires this module to the deployed recipes-seen file and the served catalog. Deterministic, no LLM: the same
-// week gives the same emails, byte for byte the Python preview's (scripts/newsletter_digest.py).
-import { timingSafeEqual } from "node:crypto";
-import { newsletterConfig } from "./handlers.ts";
-import { createResend, ProviderError, TOPIC_PREFIX, type BroadcastSummary, type DraftBroadcast } from "./resend.ts";
+// §7; owner, 2026-12-01: "no second Resend key, ever"; that key is send-only). A Vercel Cron calls
+// app/api/cron/newsletter-digest/route.ts, which wires this module to the deployed recipes-seen file and the served
+// catalog. Each confirmed subscriber of a board with new firmware gets one email (POST /emails/batch) with its own
+// one-click unsubscribe; our store's marker per week, board and subscriber means never twice. Deterministic, no LLM:
+// the same week gives the same emails, byte for byte the Python preview's (scripts/newsletter_digest.py) but for the
+// unsubscribe link each recipient gets in place of the placeholder.
+import { createHash, timingSafeEqual } from "node:crypto";
+import { newsletterConfig, type NewsletterConfig } from "./handlers.ts";
+import { createResend, type OutgoingEmail } from "./resend.ts";
+import { createStore, StoreError, type SubscriberStore } from "./store.ts";
+import { signUnsubscribeToken } from "./token.ts";
 
 export const DIGEST_SITE = "https://esp-atlas.com";
+// The placeholder compose() leaves for each recipient's own unsubscribe link (the Python preview's, kept for byte parity).
 const UNSUBSCRIBE = "{{{RESEND_UNSUBSCRIBE_URL}}}";
+const BATCH = 100;               // Resend's POST /emails/batch limit
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const DAY_MS = 86_400_000;
 
 export interface Week {
-  /** The Monday (UTC) of the run's week: the marker in every Broadcast's name. */
+  /** The Monday (UTC) of the run's week: the key of every marker in the store. */
   key: string;
   /** First-seen dates in [since, until) are this week's. */
   since: string;
@@ -95,10 +102,6 @@ export function composeDigest(board: string, digest: Digest): { subject: string;
   return { subject: `New firmware for ${name}: ${shown}`, text: lines.join("\n"), html };
 }
 
-export function broadcastName(week: Week, board: string): string {
-  return `digest ${week.key} ${TOPIC_PREFIX}${board}`;
-}
-
 /** Vercel's way: the cron request carries `Authorization: Bearer <CRON_SECRET>`. Unset or short secret: nobody. */
 export function cronAuthorized(env: Record<string, string | undefined>, authorization: string | null): boolean {
   const secret = env.CRON_SECRET;
@@ -110,28 +113,56 @@ export function cronAuthorized(env: Record<string, string | undefined>, authoriz
 
 type Resend = ReturnType<typeof createResend>;
 
-function earliest(items: BroadcastSummary[]): BroadcastSummary {
-  return [...items].sort((a, b) => byCodePoint(a.created_at ?? "", b.created_at ?? "") || byCodePoint(a.id, b.id))[0];
+/** One recipient's email: the board's digest with that recipient's unsubscribe link, in the body and in the RFC 8058
+ *  headers (a mail client's one-click POST goes to the API route; the body link opens a one-button page). */
+function personal(cfg: NewsletterConfig, mail: { subject: string; text: string; html: string }, to: string, token: string): OutgoingEmail {
+  const page = `${cfg.siteUrl}/newsletter/unsubscribe?t=${token}`;
+  return {
+    from: cfg.from, to: [to], subject: mail.subject,
+    text: mail.text.split(UNSUBSCRIBE).join(page),
+    html: mail.html.split(UNSUBSCRIBE).join(escape(page)),
+    ...(cfg.replyTo ? { reply_to: cfg.replyTo } : {}),
+    headers: { "List-Unsubscribe": `<${cfg.siteUrl}/api/newsletter/unsubscribe?t=${token}>`,
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+  };
 }
 
-/** Send this week's Broadcast for one board at most once. The name is the marker: a non-draft with it means sent;
- *  otherwise every run makes a draft, and all runs send the earliest-created draft of that name, which Resend sends
- *  once (a non-draft refuses another send); a run's own draft that is not the earliest is deleted. */
-async function sendOnce(resend: Resend, draft: DraftBroadcast): Promise<"sent" | "already"> {
-  const named = async () => (await resend.broadcasts()).filter((b) => b.name === draft.name);
-  if ((await named()).some((b) => b.status !== "draft")) return "already";
-  const mine = await resend.createDraft(draft);
-  const same = await named();
-  if (same.some((b) => b.status !== "draft")) {
-    await resend.removeDraft(mine);
-    return "already";
+/** This week's emails for one board: claim each subscriber (a run that loses the claim skips them), send in batches,
+ *  give back the claims of a refused batch so a later run sends them. */
+async function sendBoard(cfg: NewsletterConfig, store: SubscriberStore, resend: Resend, week: Week, board: string, digest: Digest):
+    Promise<{ recipients: number; skip?: string; failed?: string }> {
+  const ids = await store.subscribers(board);
+  if (ids.length === 0) return { recipients: 0, skip: "no subscribers" };
+  const mine: string[] = [];
+  for (const id of ids) if (await store.claim(week.key, board, id)) mine.push(id);
+  if (mine.length === 0) return { recipients: 0, skip: "already sent this week" };
+  let emails: Map<string, string>;
+  try {
+    emails = await store.emails(mine);
+  } catch (e) {
+    await store.release(week.key, board, mine).catch(() => undefined);
+    throw e;
   }
-  const canonical = same.length > 0 ? earliest(same).id : mine;
-  if (canonical !== mine) await resend.removeDraft(mine);
-  const send = await resend.sendBroadcast(canonical);
-  if (send === true) return "sent";
-  if ((await named()).some((b) => b.status !== "draft")) return "already";     // another run sent it first
-  throw new ProviderError(`send refused for ${draft.name}`, send);
+  const gone = mine.filter((id) => !emails.has(id));                 // unsubscribed between the list and now
+  if (gone.length > 0) await store.release(week.key, board, gone);
+  const ready = mine.filter((id) => emails.has(id));
+  if (ready.length === 0) return { recipients: 0, skip: "no subscribers" };
+  const mail = composeDigest(board, digest);
+  let recipients = 0;
+  let failed: string | undefined;
+  for (let i = 0; i < ready.length; i += BATCH) {
+    const chunk = ready.slice(i, i + BATCH);
+    const batch = chunk.map((id) => personal(cfg, mail, emails.get(id)!, signUnsubscribeToken({ id, board }, cfg.secret)));
+    const key = `digest-${week.key}-${board}-${createHash("sha256").update(chunk.join(",")).digest("hex").slice(0, 32)}`;
+    const r = await resend.sendBatch(batch, key);
+    if (r === true) {
+      recipients += chunk.length;
+    } else {
+      await store.release(week.key, board, chunk);
+      failed = r;
+    }
+  }
+  return { recipients, failed };
 }
 
 export interface DigestRequest {
@@ -165,43 +196,31 @@ export async function handleDigest(req: DigestRequest): Promise<DigestReply> {
 
   const week = digestWeek(req.now);
   const digests = buildDigests(seen, catalog, week);
+  const boards = Object.keys(digests);
   const resend = createResend({ apiKey: cfg.apiKey, from: cfg.from, base: cfg.base, fetch: req.fetch, paceMs: req.paceMs ?? 120 });
+  const store = createStore({ url: cfg.store.url, token: cfg.store.token, secret: cfg.secret, fetch: req.fetch });
   try {
-    const segment = await resend.segmentId();
-    const topics = await resend.topicIds();
-    const boards = Object.keys(digests);
     if (req.dryRun) {
-      const sentNames = new Set((await resend.broadcasts()).filter((b) => b.status !== "draft").map((b) => b.name));
-      const plan = boards.map((board) => ({ board, subject: composeDigest(board, digests[board]).subject,
-        firmware: digests[board].firmware.map((f) => f.id), topic: topics.has(board), already_sent: sentNames.has(broadcastName(week, board)) }));
-      return { status: 200, body: { week: week.key, since: week.since, until: week.until, segment: Boolean(segment), plan } };
+      const plan = [];
+      for (const board of boards) {
+        const ids = await store.subscribers(board);
+        plan.push({ board, subject: composeDigest(board, digests[board]).subject, firmware: digests[board].firmware.map((f) => f.id),
+          subscribers: ids.length, already_sent: await store.claimed(week.key, board, ids) });
+      }
+      return { status: 200, body: { week: week.key, since: week.since, until: week.until, plan } };
     }
-    const sent: string[] = [];
+    const sent: { board: string; recipients: number }[] = [];
     const skipped: { board: string; why: string }[] = [];
     const errors: { board: string; error: string }[] = [];
-    if (!segment) {
-      return { status: 200, body: { week: week.key, sent, skipped: boards.map((board) => ({ board, why: "no segment" })), errors } };
-    }
     for (const board of boards) {
-      const topic = topics.get(board);
-      if (!topic) {
-        skipped.push({ board, why: "no topic" });
-        continue;
-      }
-      const mail = composeDigest(board, digests[board]);
-      const draft: DraftBroadcast = { name: broadcastName(week, board), segment_id: segment, topic_id: topic, from: cfg.from,
-        subject: mail.subject, text: mail.text, html: mail.html, ...(cfg.replyTo ? { reply_to: [cfg.replyTo] } : {}) };
-      try {
-        if ((await sendOnce(resend, draft)) === "sent") sent.push(board);
-        else skipped.push({ board, why: "already sent this week" });
-      } catch (e) {
-        if (!(e instanceof ProviderError)) throw e;
-        errors.push({ board, error: e.message });
-      }
+      const r = await sendBoard(cfg, store, resend, week, board, digests[board]);
+      if (r.recipients > 0) sent.push({ board, recipients: r.recipients });
+      if (r.failed) errors.push({ board, error: `resend: batch (${r.failed})` });
+      else if (r.skip) skipped.push({ board, why: r.skip });
     }
     return { status: errors.length > 0 ? 502 : 200, body: { week: week.key, sent, skipped, errors } };
   } catch (e) {
-    if (e instanceof ProviderError) return { status: 502, body: { week: week.key, error: e.message } };
+    if (e instanceof StoreError) return { status: 502, body: { week: week.key, error: e.message } };
     throw e;
   }
 }

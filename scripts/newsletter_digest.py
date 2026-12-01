@@ -29,7 +29,7 @@ sys.path.insert(0, str(REPO / "apps" / "core" / "src"))
 from esp_atlas_core.frontmatter import parse_frontmatter  # noqa: E402
 
 SITE = "https://esp-atlas.com"
-TOPIC_PREFIX = "board:"                         # apps/web/lib/newsletter/resend.ts TOPIC_PREFIX
+TOPIC_PREFIX = "board:"                         # a label in the printed plan only
 UNSUBSCRIBE = "{{{RESEND_UNSUBSCRIBE_URL}}}"
 SEEN = "docs/telemetry/recipes-seen.json"       # jr/recipes_seen.py RELPATH
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")

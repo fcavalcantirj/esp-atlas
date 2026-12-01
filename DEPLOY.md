@@ -81,8 +81,9 @@ fallback (server-to-server fetches get a 401) — expected.
 | `GROQ_API_KEY` | No (future) | Groq API key for the grounded `ask()` chat layer (`esp_atlas_core.llm`). Not used by any current route. |
 | `ESP_ATLAS_REPO_ROOT` | Set by `api/index.py` | Where `esp_atlas_core` looks for `data/`, `schema/`, `prompts/`. Only needed manually for non-standard layouts. |
 | `ESP_ATLAS_DB_PATH` | No | Overrides where `esp-atlas.db` gets built/read. Defaults to `/tmp/esp-atlas.db` on Vercel. |
-| `RESEND_API_KEY` | No (newsletter) | Resend API key with **Full access** (a Sending-access key cannot create contacts or segments), **Sensitive**, **Production only**. With the two below it turns the newsletter on (see "Newsletter"); without all three no signup form renders. |
-| `NEWSLETTER_SIGNING_SECRET` | No (newsletter) | 16+ random characters, **Sensitive**: signs the double opt-in links and the board ids a form may submit. Rotating it voids unconfirmed links only. |
+| `RESEND_API_KEY` | No (newsletter) | Resend API key; **Sending access is enough** (the newsletter only sends), **Sensitive**, **Production only**. With the two below and the store it turns the newsletter on (see "Newsletter"); without all of them no signup form renders. |
+| `NEWSLETTER_SIGNING_SECRET` | No (newsletter) | 16+ random characters, **Sensitive**: signs the double opt-in and unsubscribe links and the board ids a form may submit, and keys the store's ids and address seal. Rotating it orphans every subscriber (they must sign up again) and voids every link. |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | No (newsletter) | The subscriber store, set by Vercel's **Upstash for Redis** integration (see "Newsletter"). Server-side only. |
 | `NEWSLETTER_FROM` | No (newsletter) | Sender on the verified root domain: `esp-atlas <news@esp-atlas.com>`. |
 | `NEWSLETTER_REPLY_TO` | No | A mailbox the owner reads; replies to the confirmation email and the digests go there. |
 | `CRON_SECRET` | No (newsletter digest) | 16+ random letters and digits, **Sensitive**, **Production only**. Vercel sends it as `Authorization: Bearer …` to the weekly digest cron, which rejects every other request (and every request while it is unset). A change takes effect at the next deployment. |
@@ -90,42 +91,42 @@ fallback (server-to-server fetches get a 401) — expected.
 Never commit `GROQ_API_KEY` or any secret — set it in the Vercel project's
 Environment Variables settings.
 
-## Newsletter (Resend, owner's pick 2026-11-30; SPEC-monetization.md §4)
+## Newsletter (Resend send-only + Upstash store; SPEC-monetization.md §4, §7)
 
-"New firmware for your board": a signup on board pages and firmware pages, a double opt-in link we sign ourselves (Resend
-has no built-in double opt-in), and a weekly digest that a Vercel Cron sends as one Broadcast per board topic (SPEC-monetization.md
-§7). One Resend segment holds every subscriber; one Topic per board (`board:<id>`) scopes each send, and Resend adds the
-one-click unsubscribe headers to Broadcasts.
+"New firmware for your board": a signup on board pages and firmware pages, a double opt-in link we sign ourselves, and a
+weekly digest that a Vercel Cron sends as one email per subscriber. The Resend key only sends (2026-12-01: the key
+Vercel's Resend integration made is send-only, and the owner cannot make a Full-access one). Subscribers live in our own
+**Upstash Redis** (Free), sealed under HMAC ids. The one-click unsubscribe is ours (RFC 8058 headers on every digest email).
 
-**Resend Free's two conditions (read 2026-11-30 from resend.com):**
-1. **3 segments.** That is why every subscriber sits in one segment and boards are Topics. The Free plan's Topic limit is
-   not published; a Topic Resend refuses subscribes nobody and the confirmed page says so (fail closed).
-2. **1,000 contacts.** From the 1,001st contact every Broadcast stops until the plan is Marketing Pro ($40/month). The
-   confirmation emails are transactional: 100 a day, 3,000 a month on Free.
+**The store (owner, one step):** in Vercel, the esp-atlas project, **Storage**, **Create Database**, **Upstash for Redis**,
+plan **Free**, connect it to **Production**. Or from a linked checkout: `vercel integration add upstash/upstash-kv`
+(it asks for the plan and Upstash's terms). Either way it adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Then
+redeploy production. Until both exist the newsletter is off: no form, and the routes answer 503.
+
+**Resend Free's limits (read 2026-12-01 from resend.com):** 100 transactional emails a day and 3,000 a month. The
+confirmation emails and every digest email count. A refused batch (`429 daily_quota_exceeded`) is not queued by Resend:
+the digest gives its claims back and the 18:00 catch-up tries again, which fails too while that day's quota is spent.
+So above about 100 recipients a week on Free, the rest of that week's digest does not go out. Not handled further (one
+subscriber on 2026-12-01).
 
 **Sending domain (owner's dashboard, 2026-11-30):** the root domain `esp-atlas.com`, region sa-east-1, DKIM and SPF
 verified, DMARC `p=none` being added.
 
-**One key, in Vercel only (owner, 2026-12-01: "no second Resend key, ever").** `RESEND_API_KEY`, Full access (Resend's
-docs: "sending_access: Can only send emails" and it "can't create contacts or update segments"; creating a Broadcast also
-needs full access), Production only, Sensitive. The confirm route creates the contact with it and the digest cron sends
-with it. No key lives on the runner or in CI.
+**One key, in Vercel only (owner, 2026-12-01: "no second Resend key, ever").** `RESEND_API_KEY`, Production only,
+Sensitive. No key lives on the runner or in CI.
 
 **Where it may send:** Production only. `newsletterConfig` turns the feature off whenever `VERCEL_ENV` is set and is
 not `production`, so a preview never sends; the digest route answers 404 outside production.
 
 **The weekly digest (SPEC-monetization.md §7).** `apps/web/vercel.json` `crons` calls `GET /api/cron/newsletter-digest`
-on Mondays at 12:00 UTC and again at 18:00 UTC (Vercel may miss or repeat a run; Hobby timing is within the hour). The
-route needs `CRON_SECRET` (above) and reads `docs/telemetry/recipes-seen.json` from the deployment (Jr's tick appends
-each recipe's first-seen date; a change to that file deploys). It is idempotent per week: each Broadcast is named
-`digest <monday> board:<id>`, and a name already sent is never sent again.
+on Mondays at 12:00 UTC and again at 18:00 UTC (Vercel may miss or repeat a run). The route needs `CRON_SECRET` (above)
+and reads `docs/telemetry/recipes-seen.json` from the deployment (Jr's tick appends each recipe's first-seen date; a
+change to that file deploys). A marker per week, board and subscriber in the store means never twice.
 - Preview offline: `python3 scripts/newsletter_digest.py --week <any day>` (the same plan and bytes; it cannot send).
-- Preview live, sending nothing: `curl -H "Authorization: Bearer $CRON_SECRET" "https://esp-atlas.com/api/cron/newsletter-digest?dry_run=1"`.
+- Preview live, sending nothing: `curl -H "Authorization: Bearer $CRON_SECRET" "https://esp-atlas.com/api/cron/newsletter-digest?dry_run=1"`
+  (per board: subscribers, and how many already got this week's email).
 - Stop: the project's **Cron Jobs** tab, **Disable Cron Jobs** (it persists across deployments), or remove `crons` from
   `vercel.json`.
-
-**Before launch (owner):** set the variables above in Vercel (Production, Sensitive), `CRON_SECRET` included; then **probe
-the Topic limit** by creating ten Topics by hand in the Resend dashboard (and deleting them) before the form goes live.
 
 ## Deploying
 

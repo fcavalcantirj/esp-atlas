@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { signConfirmToken, verifyConfirmToken } from "./newsletter/token.ts";
+import { signConfirmToken, signUnsubscribeToken, verifyConfirmToken, verifyUnsubscribeToken } from "./newsletter/token.ts";
 
 // SPEC-monetization.md §4: Resend has no built-in double opt-in, so our signup route mails a signed confirmation link and
 // only the confirm route (with a valid, unexpired signature) creates the contact.
@@ -43,4 +43,25 @@ test("a board signed at render verifies; a forged id, a changed name or another 
   assert.equal(verifyBoard(b, `${sig}x`, SECRET), false);
   assert.equal(verifyBoard(b, sig, "another-secret-0123456789"), false);
   assert.equal(verifyBoard({ id: "../x", name: "x" }, sig, SECRET), false);
+});
+
+// The unsubscribe link (owner 2026-12-01: our own one-click unsubscribe). It names the subscriber by its store id, never
+// the address, never expires, and is signed apart from the confirm link so neither token stands in for the other.
+const ID = "a".repeat(64);
+
+test("an unsubscribe token verifies back to its subscriber id and board, and never expires", () => {
+  const t = signUnsubscribeToken({ id: ID, board: "m5stick-s3" }, SECRET);
+  assert.ok(!t.includes("example"));
+  assert.deepEqual(verifyUnsubscribeToken(t, SECRET), { ok: true, id: ID, board: "m5stick-s3" });
+});
+
+test("an unsubscribe token refuses a tampered payload, another secret, and a confirm token", () => {
+  const t = signUnsubscribeToken({ id: ID, board: "m5stick-s3" }, SECRET);
+  const [payload, sig] = t.split(".");
+  const other = Buffer.from(JSON.stringify({ i: ID, b: "xiao-esp32s3" })).toString("base64url");
+  assert.deepEqual(verifyUnsubscribeToken(`${other}.${sig}`, SECRET), { ok: false });
+  assert.deepEqual(verifyUnsubscribeToken(`${payload}.${sig}`, "another-secret-0123456789"), { ok: false });
+  const confirmToken = signConfirmToken({ email: "a@example.com", board: "m5stick-s3" }, SECRET, NOW);
+  assert.deepEqual(verifyUnsubscribeToken(confirmToken, SECRET), { ok: false });
+  assert.equal(verifyConfirmToken(t, SECRET, NOW).ok, false);
 });
