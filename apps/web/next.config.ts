@@ -1,6 +1,18 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
+import { parseFunding } from "./lib/donate";
+
+// Donation handles (SPEC-monetization.md §3): .github/FUNDING.yml is the single source; it is read here, at build,
+// because a Vercel build cannot read GitHub Actions variables. No file, or a key that is not a plain handle: no link.
+function fundingFile(): string | null {
+  try {
+    return readFileSync(join(process.cwd(), "..", "..", ".github", "FUNDING.yml"), "utf8");
+  } catch {
+    return null;
+  }
+}
+const funding = parseFunding(fundingFile());
 
 // Firmware logos (jr/firmware_logo.py): repository images pinned to a commit on raw.githubusercontent.com, and website
 // images only from the hosts in schema/logo-hosts.json (a host joins by reviewed PR). Nothing else is optimized.
@@ -8,6 +20,7 @@ const logoHosts: string[] = JSON.parse(readFileSync(join(process.cwd(), "..", ".
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  env: { NEXT_PUBLIC_FUNDING_GITHUB: funding.github ?? "", NEXT_PUBLIC_FUNDING_KOFI: funding.ko_fi ?? "" },
   // Inline the CSS into each HTML response instead of a render-blocking stylesheet request (2026-11-18).
   // Lighthouse mobile, real throttling, local production build, 3 interleaved runs: first paint / LCP
   // home 1620 -> 876 ms, /parts/esp32-c6 1639 -> 987 ms. Cost: ~30 KB more compressed HTML per full page
