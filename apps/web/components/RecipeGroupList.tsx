@@ -1,5 +1,6 @@
 import Link from "next/link";
 import FlashAction from "@/components/flash/FlashAction";
+import LabTestedBadge from "@/components/LabTestedBadge";
 import TrustTierBadge from "@/components/TrustTierBadge";
 import type { Recipe } from "@/lib/api";
 import { UNKNOWN_HANDOFF, type FlashHandoff } from "@/lib/esp-web-tools";
@@ -50,6 +51,7 @@ export default function RecipeGroupList({ rows }: { rows: RecipeRow[] }) {
                     {name}
                   </Link>
                   <TrustTierBadge status={recipe.status} />
+                  <LabTestedBadge recipe={recipe} boardName={boardName} />
                   {meta && <span className="recipe-row-meta">{meta}</span>}
                   {flash && (
                     <span className="recipe-row-flash" title="How this firmware is distributed">
