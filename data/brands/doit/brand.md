@@ -11,4 +11,4 @@ sources:
 
 # DOIT
 
-DOIT (Shenzhen Doctors of Intelligence & Technology) makes the ESP32 DEVKIT V1, the 30-pin ESP32 development board that PlatformIO ships as `esp32doit-devkit-v1`.
+DOIT is the maker of the ESP32 DEVKIT V1, which PlatformIO ships as the board `esp32doit-devkit-v1`.
