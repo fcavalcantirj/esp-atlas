@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "complete": true,
  "records": [
   {
@@ -59,6 +59,64 @@
     "8 MB Flash, 8 MB PSRAM",
     "BAT interface (SH1.0-2P connector)",
     "elecrow_crowpanel_579"
+   ]
+  },
+  {
+   "record": "data/boards/freenove/freenove-fnk0104a/board.md",
+   "id": "freenove-fnk0104a",
+   "urls": [
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
+    "https://store.freenove.com/products/fnk0104",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104A_Bottom.png"
+   ],
+   "quotes": [
+    "freenove_fnk0104a"
+   ]
+  },
+  {
+   "record": "data/boards/freenove/freenove-fnk0104b/board.md",
+   "id": "freenove-fnk0104b",
+   "urls": [
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
+    "https://store.freenove.com/products/fnk0104",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104B_Bottom.png"
+   ],
+   "quotes": [
+    "freenove_fnk0104b"
+   ]
+  },
+  {
+   "record": "data/boards/freenove/freenove-fnk0104s/board.md",
+   "id": "freenove-fnk0104s",
+   "urls": [
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/Freenove_ESP32S3_Display.html",
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display/blob/90004f874ed567b3c09d534d021172cb716e61a1/README.md#L17",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/12_TFT_Touch_Drawing.html",
+    "https://store.freenove.com/products/fnk0104",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104S_Bottom.png"
+   ],
+   "quotes": [
+    "freenove_fnk0104s"
+   ]
+  },
+  {
+   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
+   "id": "lilygo-t5-epaper-s3-pro",
+   "urls": [
+    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://lilygo.cc/products/t5-e-paper-s3-pro",
+    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
+   ],
+   "quotes": [
+    "lilygo_t5_epd_s3_pro"
    ]
   },
   {
@@ -284,54 +342,6 @@
    ]
   },
   {
-   "record": "data/boards/freenove/freenove-fnk0104a/board.md",
-   "id": "freenove-fnk0104a",
-   "urls": [
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
-    "https://store.freenove.com/products/fnk0104",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/",
-    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104A_Bottom.png"
-   ],
-   "quotes": [
-    "Freenove ESP32 Touch Display ESP32-S3 CYD Wi-Fi Bluetooth, 2.8 3.5 4.0 Inch IPS Touch Screen, Dual-core 32-bit 240 MHz",
-    "freenove_fnk0104a"
-   ]
-  },
-  {
-   "record": "data/boards/freenove/freenove-fnk0104b/board.md",
-   "id": "freenove-fnk0104b",
-   "urls": [
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
-    "https://store.freenove.com/products/fnk0104",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/",
-    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104B_Bottom.png"
-   ],
-   "quotes": [
-    "Freenove ESP32 Touch Display ESP32-S3 CYD Wi-Fi Bluetooth, 2.8 3.5 4.0 Inch IPS Touch Screen, Dual-core 32-bit 240 MHz",
-    "freenove_fnk0104b"
-   ]
-  },
-  {
-   "record": "data/boards/freenove/freenove-fnk0104s/board.md",
-   "id": "freenove-fnk0104s",
-   "urls": [
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/Freenove_ESP32S3_Display.html",
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display/blob/90004f874ed567b3c09d534d021172cb716e61a1/README.md#L17",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/12_TFT_Touch_Drawing.html",
-    "https://store.freenove.com/products/fnk0104",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/",
-    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104S_Bottom.png"
-   ],
-   "quotes": [
-    "Freenove ESP32 Touch Display ESP32-S3 CYD Wi-Fi Bluetooth, 2.8 3.5 4.0 Inch IPS Touch Screen, Dual-core 32-bit 240 MHz",
-    "freenove_fnk0104s"
-   ]
-  },
-  {
    "record": "data/boards/heltec/heltec-wifi-lora-32-v4/board.md",
    "id": "heltec-wifi-lora-32-v4",
    "urls": [
@@ -423,19 +433,6 @@
    ]
   },
   {
-   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
-   "id": "lilygo-t5-epaper-s3-pro",
-   "urls": [
-    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://lilygo.cc/products/t5-e-paper-s3-pro",
-    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
-   ],
-   "quotes": [
-    "lilygo_t5_epd_s3_pro"
-   ]
-  },
-  {
    "record": "data/boards/m5stack/m5atom-lite/board.md",
    "id": "m5atom-lite",
    "urls": [
@@ -496,9 +493,9 @@
  "counts": {
   "with_quotes": 90,
   "judged": 90,
-  "fail": 17,
-  "inconclusive": 18,
+  "fail": 21,
+  "inconclusive": 14,
   "pages": 368,
-  "pages_read": 329
+  "pages_read": 333
  }
 }
