@@ -142,7 +142,13 @@ def verify_tested(head: dict, *, boards: dict, fetch) -> dict:
         return {"id": rid, "result": INCONCLUSIVE, "problems": [f"asset fetch failed: {e}"]}
     if hashlib.sha256(data).hexdigest() != t["sha256"]:
         return {"id": rid, "result": FAIL, "problems": ["asset: its sha256 is not tested.sha256"]}
-    v = esp_image.validate_merged(data, chip=entry["soc"].replace("-", ""), flash_bytes=entry["flash_mb"] * 1024 * 1024)
+    try:
+        v = esp_image.validate_merged(data, chip=entry["soc"].replace("-", ""), flash_bytes=entry["flash_mb"] * 1024 * 1024)
+    except ImportError as e:
+        # the pinned parser is not installed where this runs: a setup failure, never a verdict (#2298 review). Escaping,
+        # it made data_merge skip the PR as "state unreadable" on every run, so it never merged and never timed out
+        return {"id": rid, "result": INCONCLUSIVE,
+                "problems": [f"image parser unavailable (install jr/requirements-image.txt): {e}"[:240]]}
     if v["status"] != esp_image.MERGED_TARGET:
         return {"id": rid, "result": FAIL, "problems": ["asset: " + "; ".join(v["reasons"])[:240]]}
     try:
@@ -194,7 +200,7 @@ def main(argv=None) -> int:
         if r["result"] == FAIL:
             rc = 1
         elif r["result"] == INCONCLUSIVE:
-            print(f"::warning::check_lab {r['id']}: INCONCLUSIVE (a fetch failed); data_merge re-checks before any merge")
+            print(f"::warning::check_lab {r['id']}: INCONCLUSIVE ({'; '.join(r['problems'])[:160]}); data_merge re-checks before any merge")
     print(f"check_lab: {n} changed tested fact(s)")
     return rc
 

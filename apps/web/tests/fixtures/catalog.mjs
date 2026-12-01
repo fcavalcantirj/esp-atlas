@@ -56,3 +56,13 @@ export const labRecipe = { ...flashRecipe, id: "fixture-board-lab__fixture-00", 
             offset: "0x0", board_serial: "70:AF:09:DF:B4:FC", log_url: LAB_LOG, capture_seconds: 30, resets: 1 },
   sources: [{ field: "tested.asset_url", url: LAB_ASSET, verified: "2026-12-01" },
             { field: "tested.log_url", url: LAB_LOG, verified: "2026-12-01" }] };
+
+// Where to buy (SPEC-monetization.md §2), synthetic: one store with an affiliate variable set by the Playwright config
+// (AFFILIATE_EXAMPLE_COM) and one without, so both the labelled and the plain link render.
+export const buyFixtureBoard = { board: "fixture-board", entries: [
+  { vendor: "Fixture Maker", url: "https://shop.example.com/products/fixture-board", kind: "maker-store",
+    proof: "cited-product-page", evidence: { cited_url: "https://shop.example.com/products/fixture-board" }, verified: "2026-11-30" },
+  { vendor: "Other Maker", url: "https://store.example.org/p/fixture-board", kind: "maker-store",
+    proof: "doc-sku", evidence: { cited_url: "https://docs.example.org/fixture-board", sku: "FX1" }, verified: "2026-11-30" },
+] };
+

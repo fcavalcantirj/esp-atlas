@@ -141,3 +141,31 @@ def test_once_the_tag_holds_check_lab_its_answer_is_the_jobs(tmp_path, code, rc)
     (tmp_path / "trusted" / "scripts" / "check_lab.py").write_text(code + "\n")
     r = subprocess.run(["bash", "-c", _job_step()], cwd=tmp_path, capture_output=True, text=True)
     assert r.returncode == rc and "::warning::" not in r.stdout
+
+
+# --- #2298 review: a missing image parser is INCONCLUSIVE, never an exception that skips the PR forever ---------------
+
+def test_a_missing_image_parser_is_inconclusive_with_its_reason(monkeypatch):
+    import sys
+    monkeypatch.setitem(sys.modules, "esptool", None)          # `import esptool` raises ImportError
+    r = check()
+    assert r["result"] == check_lab.INCONCLUSIVE, r
+    assert "jr/requirements-image.txt" in r["problems"][0], r
+
+
+def test_data_merge_s_lab_check_counts_a_missing_parser_as_inconclusive(monkeypatch, tmp_path):
+    """The reviewer's path: data_merge._lab_check on a lab PR whose board is listed and whose sha matches, with no
+    esptool importable. Before the fix the ImportError escaped gather() and main() skipped the PR as 'state unreadable'
+    on every run (never merged, never timed out); now it is one INCONCLUSIVE recipe, which waits then times out."""
+    import sys
+    import data_merge as dm
+    (tmp_path / "jr").mkdir()
+    (tmp_path / "jr" / "lab_boards.json").write_text(json.dumps(BOARDS))
+    monkeypatch.setattr(dm, "STATE", tmp_path)
+    monkeypatch.setattr(check_lab, "default_fetch", fetch_from({ASSET: IMAGE, LOGURL: log_text()}))
+    monkeypatch.setitem(sys.modules, "esptool", None)
+    path = "data/recipes/m5cardputer-adv__unigeek/recipe.md"
+    res = dm._lab_check([{"path": path, "status": "modified"}],
+                        lambda ref, p: BASE if ref == "origin/main" else HEAD, 7)
+    assert res["recipes"] == 1 and res["pass"] == 0 and res["inconclusive"] == 1, res
+    assert "jr/requirements-image.txt" in res["problems"][0], res

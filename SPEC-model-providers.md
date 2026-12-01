@@ -138,3 +138,43 @@ OpenAI is used nowhere today. The Anthropic load is every review and every codin
    - one week of reviews where the verdict JSON shows `provider: openai` for at least 90% of runs, with Anthropic
      used only on recorded OpenAI failures;
    - review quality held: every BLOCK in that week independently checked by the author.
+
+## Amendment 2026-11-30: the plain OpenAI API, not the Codex CLI
+
+Spiked on 2026-11-30 (maintainer's machine, scratch directories deleted afterwards):
+- **Codex is refused for this organisation.** `codex exec` 0.172.0 through a key proxy answered
+  `codex_byok_restricted_by_api_credit_promo`: "This organization cannot be used for Codex usage because it is enrolled
+  in the monthly API Credits benefit with ChatGPT subscriptions". The owner keeps that benefit, so rule 3's Codex
+  mechanics are withdrawn.
+- **The plain Responses API works through the same keyless proxy.** A review: one `POST /v1/responses` with a JSON
+  verdict schema, 33 s. A coding run: the OpenAI Agents SDK (`openai-agents` 0.26.0, `openai` 3.60.0) with tools
+  confined to the worktree fixed a failing fixture in 16 s, and the agent's process held no key.
+
+What changes (every other rule stands):
+- **Rule 3, replaced.** The `openai` provider is the OpenAI API through `jr/key_proxy.py` (`JR_OPENAI_BASE_URL`, a
+  loopback URL, with a dummy key):
+  - **review:** one Responses call with no tools. Its input is `docs/REVIEW-CONTRACT.md`, the PR body, the diff and
+    the output of a test run that held no key. Its answer is the verdict JSON under a strict schema, and `head` must
+    equal the reviewed head;
+  - **coding:** an Agents SDK loop with `max_turns` 40, a 40-minute total cap and a 300 s cap per command. Its tools:
+    - `read_file`, `write_file`, `list_files` and `grep`. They reach the worktree (never `.git/`) plus the files the
+      task names (`BODY=`, `PR_DESCRIPTION=`);
+    - `run_command`, limited to an argv allowlist with no shell: `pytest`, `python3 -m pytest`, `python3
+      [-I] scripts/validate.py`, and `git status|diff|log|show|add|commit|rev-parse|ls-files` without
+      output-redirecting or config options. The environment is reduced to PATH, HOME, locale, PYTHONPATH and the git
+      identity, so it holds no credential. There is no network tool and no push.
+
+    Running out of turns or time is a real FAIL. A transport error, or an answer without `DONE:`/`FAILED:`, is a
+    provider failure: the worktree is reset to its start and the next provider runs.
+- **Rule 4, renamed.** The adapter is `jr/model_lanes.py`, not `jr/agents.py`. The SDK's import name is `agents`,
+  and every Jr script puts `jr/` first on `sys.path`, so a `jr/agents.py` would shadow the SDK. Its `delegate`
+  command keeps the runner delegate's CLI contract, so the launcher and the heal supervisor change one argv:
+  - flags `--repo --branch --task --message --background --no-ship --no-merge`;
+  - `LAUNCHED` JSON with `pid` and `log`;
+  - the last line is a JSON verdict, now with `provider`, `model` and `failures`;
+  - on a provider failure it runs the Claude delegate with the caller's exact arguments.
+- **Rule 1.** `jr/model_lanes.py` is human-only too: it holds the order, the no-shopping rule and the scrub. The SDK
+  versions are pinned in `jr/requirements-agents.txt`.
+- **Rule 6, on Actions.** Every run is a fresh machine, so the proxy's day cap lasts one job there. The Actions
+  lane's daily bound stays `FALLBACK_PER_DAY` labels, and the day caps apply on the runner. A corrupt cap state
+  refuses every attempt, never resets.

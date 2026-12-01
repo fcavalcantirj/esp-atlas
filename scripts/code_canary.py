@@ -54,7 +54,16 @@ HUMAN_ONLY = ("jr/autonomy.json", "jr/kinds.py", ".github/", "scripts/code_canar
               "scripts/check_quotes.py", "scripts/g2_guard.py", "scripts/firmware_floor_audit.py", "jr/autoreview.py",
               "scripts/trusted_closure.py",
               # the hardware lab writes to real boards; the board list says which (docs/handovers/2026-11-30-jr-hardware-lab)
-              "jr/lab/", "jr/lab_boards.json", "scripts/check_lab.py")
+              "jr/lab/", "jr/lab_boards.json", "scripts/check_lab.py",
+              # the model providers (SPEC-model-providers.md): the order, the no-shopping rule, the scrub, the key proxy
+              "jr/providers.json", "jr/model_lanes.py", "jr/key_proxy.py",
+              # SPEC-monetization.md §5: the guard that keeps money off facts is itself a trusted gate
+              "scripts/monetization_guard.py",
+              # SPEC-monetization.md §3: FUNDING.yml agrees with the owner's repo variables
+              "scripts/funding_check.py")
+# Human-only modules that no gate imports (each runs as its own process); the trusted-closure drift test keeps them out
+# of its "stale" check and fails if one of them ever enters a gate's import closure (then it belongs in the check).
+HUMAN_ONLY_NOT_IMPORTED = ("jr/key_proxy.py",)              # model_lanes: agent_review imports it
 # Modules the gates import that Jr also uses and fixes (self-heal keeps its reach): agents edit them on main, and the
 # gates run them from the `jr-trusted` tag, so a change reaches a gate only when a person moves the tag after reading
 # `scripts/trusted_closure.py --diff jr-trusted origin/main` (DEPLOY.md "Moving jr-trusted"). Not merge-blocking;
@@ -199,6 +208,11 @@ def decide(*, pr: int, head: str, verdict_json: str | None, repo_slug: str, now:
         if not dry_run:
             gh("pr", "edit", str(pr), "--repo", repo_slug, "--add-label", HUMAN_LABEL)
         return "no_machine_path"
+    if branch_kind and kinds.KINDS[branch_kind].owner_label == kinds.DATA_LABEL:
+        # #2298 review: a jr-data kind (bf, bt, lab) has its own switch, kill and checks in scripts/data_merge.py; a PASS
+        # here would merge it under code_automerge instead. No merge, no label: data_merge decides it
+        say(f"C3c {branch} is a {branch_kind} PR: scripts/data_merge.py owns it; the code canary never merges it")
+        return "data_merge_owns"
     held = human_only_paths(gh, repo_slug, pr)
     if held is None or held:
         say("C3b " + ("the changed files cannot be listed whole" if held is None else

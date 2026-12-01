@@ -52,6 +52,8 @@ LOG_CAP = 64 * 1024
 SECRET_KEY = r"(?:pwd|pass|passwd|password|psk|secret|token|apikey|api_key|key)"
 _REDACT = (re.compile(rf'("[A-Za-z0-9_]*{SECRET_KEY}"\s*:\s*")([^"]*)(")', re.I),
            re.compile(rf'(\b[A-Za-z0-9_]*{SECRET_KEY}\s*=\s*)(\S+)', re.I),
+           # unquoted `Password: value` / `PSK: value`: the rest of the line (a value may hold spaces)
+           re.compile(rf'(\b[A-Za-z0-9_]*{SECRET_KEY}[ \t]*:[ \t]*)([^\s][^\n]*)', re.I),
            re.compile(r'(WIFI:[^\n]*?\bP:)([^;]*)(;)'))
 TRUNCATED = b"\n[truncated by the lab at 64 KiB]\n"
 FLASH_TIMEOUT = 300

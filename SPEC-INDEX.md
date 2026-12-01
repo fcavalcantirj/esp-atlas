@@ -36,6 +36,7 @@
 | `SPEC-pam-discovery.md` | **PAM discovery leads**: bounded conditional feed reads, minimal unverified metadata/provenance, exact identity hints, last-good atomic persistence, the existing daily demand CLI hook and typed feed intake under the shared work budget/recovery policy. No third-party fact import, new schedule or catalog authority. Publication still follows primary-source and consumer review gates. |
 | `SPEC-jr-review-routing.md` | **Jr risk-based review routing**: the `jr-review` classifier (review vs auto), publish's label + withheld auto-merge, tick triage that never aborts on a labelled PR, the open-review cap. |
 | `SPEC-jr-self-heal.md` | **Jr self-heal**: deterministic detection of a red required check (`jr/ci_watch.py`, fingerprint, incident record), the known-cause table (rerun, ignore), dispatch of the operator's coding delegate for an unknown cause on `jr/heal-<fp>`, the relay's hard limits, the `jr-heal` label and the dispatch budget. Never merges; the review gate is unchanged. |
+| `SPEC-monetization.md` | **Monetization**: where-to-buy (`data/buy.json`, the deterministic `scripts/buy_resolver.py`, `GET /buy/{board_id}`, the part-page card, affiliate tags from env), donations (`.github/FUNDING.yml`), the newsletter, and `scripts/monetization_guard.py` (money never touches a record, a recipe `status`, ranking or search). |
 
 ## 2. Canonical glossary (fixed names — use these, nothing else)
 - **Board Wizard** — the deterministic board-picker (`SPEC.md`/`INTERFACE-SPEC.md`).
