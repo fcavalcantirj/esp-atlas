@@ -82,6 +82,8 @@ jobs:
         run: pip install -r jr/requirements-image.txt
       - name: Install the pinned PlatformIO (jr/claims_pio.py resolves envs with PlatformIO's own ProjectConfig)
         run: pip install -r jr/requirements-claims.txt
+      - name: Install the pinned OpenAI SDK (jr/model_lanes.py's coding loop; its tests drive the real SDK offline)
+        run: pip install -r jr/requirements-agents.txt
       - name: Install core (jr and scripts import esp_atlas_core)
         run: pip install -e apps/core
       - name: Can this runner build the image sandbox? (bwrap + unprivileged user namespaces)

@@ -54,7 +54,12 @@ HUMAN_ONLY = ("jr/autonomy.json", "jr/kinds.py", ".github/", "scripts/code_canar
               "scripts/check_quotes.py", "scripts/g2_guard.py", "scripts/firmware_floor_audit.py", "jr/autoreview.py",
               "scripts/trusted_closure.py",
               # the hardware lab writes to real boards; the board list says which (docs/handovers/2026-11-30-jr-hardware-lab)
-              "jr/lab/", "jr/lab_boards.json", "scripts/check_lab.py")
+              "jr/lab/", "jr/lab_boards.json", "scripts/check_lab.py",
+              # the model providers (SPEC-model-providers.md): the order, the no-shopping rule, the scrub, the key proxy
+              "jr/providers.json", "jr/model_lanes.py", "jr/key_proxy.py")
+# Human-only modules that no gate imports (each runs as its own process); the trusted-closure drift test keeps them out
+# of its "stale" check and fails if one of them ever enters a gate's import closure (then it belongs in the check).
+HUMAN_ONLY_NOT_IMPORTED = ("jr/key_proxy.py", "jr/model_lanes.py")
 # Modules the gates import that Jr also uses and fixes (self-heal keeps its reach): agents edit them on main, and the
 # gates run them from the `jr-trusted` tag, so a change reaches a gate only when a person moves the tag after reading
 # `scripts/trusted_closure.py --diff jr-trusted origin/main` (DEPLOY.md "Moving jr-trusted"). Not merge-blocking;
