@@ -12,9 +12,7 @@ flash:
   method: release-bin
   bin_url: https://github.com/bmorcelli/Launcher/releases/download/2.8.0/Launcher-m5stack-cardputer.bin
   offset: '0x0'
-notes:
-- Launcher names the ADV as supported hardware in its README changelog ("Fixed M5Stack Cardputer ADV keyboard not adding '*' and '('"; "Fixed Longpress on Cardputer ADV"); the Cardputer and the Cardputer ADV share the m5stack-cardputer asset
-- Flashed on a real Cardputer-ADV on 2026-11-30 (esp-atlas lab, operator-run): wrote the 2.8.0 asset at 0x0, booted with "Press the button to enter the Launcher!", 1 reset, 0 panics
+notes: "Launcher names the ADV as supported hardware in its README changelog (\"Fixed M5Stack Cardputer ADV keyboard not adding '*' and '('\"; \"Fixed Longpress on Cardputer ADV\"); the Cardputer and the Cardputer ADV share the m5stack-cardputer asset. Flashed on a real Cardputer-ADV on 2026-11-30 in the esp-atlas lab (operator-run): wrote the 2.8.0 asset at 0x0; it booted with \"Press the button to enter the Launcher!\", 1 reset, 0 panics."
 sources:
 - field: 'flash.bin_url'
   url: https://github.com/bmorcelli/Launcher/releases/download/2.8.0/Launcher-m5stack-cardputer.bin
