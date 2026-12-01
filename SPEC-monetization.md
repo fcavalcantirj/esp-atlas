@@ -70,8 +70,8 @@ Double opt-in, one-click unsubscribe, a signup that says what is sent and how of
 server route calls the provider); explicit consent checkbox in EEA/UK/CH; no email in the repo, logs or GA4. Provider:
 **Resend** (owner's pick, 2026-11-30), behind an adapter: one segment for every subscriber plus one Topic per board; our
 own HMAC-signed confirmation link (Resend has no built-in double opt-in); one Broadcast per board scoped by `topic_id`,
-which carries Resend's one-click unsubscribe headers. A refused Topic sends nothing (fail closed). The weekly content is
-generated deterministically from the catalog diff (recipes added that week, per board). Events `newsletter_shown`,
+which carries Resend's one-click unsubscribe headers. A refused Topic sends nothing (fail closed). The weekly digest is
+§7 (on Vercel, deterministic, from the recipes first seen that week). Events `newsletter_shown`,
 `newsletter_signup`, `newsletter_confirmed`, each with `part_id`. Baseline: 76 returning users (GA4 `newVsReturning`,
 2026-11-02..29). Feature row `newsletter`.
 
@@ -101,3 +101,36 @@ the guard.
 
 Affiliate program membership and tags, the newsletter provider account and sending domain, Sponsors/Ko-fi handles, and every
 public string. Each PR body lists exactly what to create and where to paste it.
+
+## 7. The weekly digest (owner, 2026-12-01: "no second Resend key, ever")
+
+The digest runs where the one key already is: a **Vercel Cron** in `apps/web/vercel.json` calls
+`GET /api/cron/newsletter-digest` on Mondays at 12:00 UTC, plus a catch-up call at 18:00 UTC (Vercel can miss or repeat
+a run; the second call only finishes what the first did not). Nothing runs on the runner and nothing sends from CI.
+
+- **Gate.** The route answers 404 unless `VERCEL_ENV` is `production`, and 401 unless the `Authorization` header is
+  exactly `Bearer <CRON_SECRET>`; an unset or shorter-than-16 `CRON_SECRET` rejects everything. The newsletter's own
+  config must also be on (`RESEND_API_KEY`, `NEWSLETTER_SIGNING_SECRET`, `NEWSLETTER_FROM`), else 503.
+- **Input.** `docs/telemetry/recipes-seen.json` (`{"version": 1, "recipes": {recipe_id: first_seen_date}}`), written by
+  Jr's tick (`jr/recipes_seen.py`): append-only, every recipe directory on main that the file lacks gets the tick's UTC
+  date; nothing is ever removed or redated. It rides the hourly tick commit as a `docs/telemetry/` bookkeeping path
+  (like `home-order.json`), the build copies it (`scripts/recipes-seen.mjs`), and a change to it deploys the site
+  (`scripts/ignore-build.sh`) so the cron reads the current file. The first file was seeded from main's first-parent
+  history (`python3 jr/recipes_seen.py --seed`: the UTC date of the commit that added each `recipe.md`).
+- **The week.** The run's week is the Monday (UTC) of the day it runs; it covers recipes first seen in
+  `[that Monday − 7 days, that Monday)`. A recipe counts when the site serves it (the API's `/recipes`, so quarantined
+  ones are out) and its status is not `build-target`. Grouped by board, firmware ordered by name.
+- **Output.** One Broadcast per board whose Topic `board:<id>` exists (someone confirmed), segment "esp-atlas newsletter",
+  `from` `NEWSLETTER_FROM`, `reply_to` `NEWSLETTER_REPLY_TO` if set, named `digest <monday> board:<id>`. Same digest, same
+  bytes: the subject, text and HTML match `scripts/fixtures/newsletter/digest-expected.json` in both the TS route and the
+  Python preview.
+- **Idempotent per week (a Resend-side marker).** The Broadcast name is the marker. Per board: if a Broadcast with that
+  name exists and is not a draft, skip; otherwise create a draft with that name, list again, and send the earliest-created
+  draft of that name (deleting our own draft when it is not that one). Two concurrent runs therefore send one Broadcast,
+  and a re-run sends nothing.
+- **Dry run.** `?dry_run=1` (same gate) returns the week, the plan per board and whether its Topic exists; it never
+  creates, sends or deletes.
+- **Preview offline.** `python3 scripts/newsletter_digest.py [--week YYYY-MM-DD]` prints the same plan from the
+  committed files (dry run only; it has no `--send`).
+- **Residual.** A recipe whose seen entry reaches the deployed site only after Monday's runs (a tick outage longer than
+  the ~12 h between Sunday and the Monday run) is never announced; it is never announced twice either.

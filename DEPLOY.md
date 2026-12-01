@@ -85,6 +85,7 @@ fallback (server-to-server fetches get a 401) — expected.
 | `NEWSLETTER_SIGNING_SECRET` | No (newsletter) | 16+ random characters, **Sensitive**: signs the double opt-in links and the board ids a form may submit. Rotating it voids unconfirmed links only. |
 | `NEWSLETTER_FROM` | No (newsletter) | Sender on the verified root domain: `esp-atlas <news@esp-atlas.com>`. |
 | `NEWSLETTER_REPLY_TO` | No | A mailbox the owner reads; replies to the confirmation email and the digests go there. |
+| `CRON_SECRET` | No (newsletter digest) | 16+ random letters and digits, **Sensitive**, **Production only**. Vercel sends it as `Authorization: Bearer …` to the weekly digest cron, which rejects every other request (and every request while it is unset). A change takes effect at the next deployment. |
 
 Never commit `GROQ_API_KEY` or any secret — set it in the Vercel project's
 Environment Variables settings.
@@ -92,9 +93,9 @@ Environment Variables settings.
 ## Newsletter (Resend, owner's pick 2026-11-30; SPEC-monetization.md §4)
 
 "New firmware for your board": a signup on board pages and firmware pages, a double opt-in link we sign ourselves (Resend
-has no built-in double opt-in), and `scripts/newsletter_digest.py`, which sends one Broadcast per board topic from the
-week's catalog diff. One Resend segment holds every subscriber; one Topic per board (`board:<id>`) scopes each send, and
-Resend adds the one-click unsubscribe headers to Broadcasts.
+has no built-in double opt-in), and a weekly digest that a Vercel Cron sends as one Broadcast per board topic (SPEC-monetization.md
+§7). One Resend segment holds every subscriber; one Topic per board (`board:<id>`) scopes each send, and Resend adds the
+one-click unsubscribe headers to Broadcasts.
 
 **Resend Free's two conditions (read 2026-11-30 from resend.com):**
 1. **3 segments.** That is why every subscriber sits in one segment and boards are Topics. The Free plan's Topic limit is
@@ -105,18 +106,26 @@ Resend adds the one-click unsubscribe headers to Broadcasts.
 **Sending domain (owner's dashboard, 2026-11-30):** the root domain `esp-atlas.com`, region sa-east-1, DKIM and SPF
 verified, DMARC `p=none` being added.
 
-**Keys: two Full-access keys, each revocable alone.** Resend's docs: "sending_access: Can only send emails" and it
-"can't create contacts or update segments"; creating a Broadcast also needs full access. One key lives in Vercel
-(`RESEND_API_KEY`, Production only, Sensitive): the confirm route creates the contact. The other lives only in the
-digest runner's environment, outside the repo.
+**One key, in Vercel only (owner, 2026-12-01: "no second Resend key, ever").** `RESEND_API_KEY`, Full access (Resend's
+docs: "sending_access: Can only send emails" and it "can't create contacts or update segments"; creating a Broadcast also
+needs full access), Production only, Sensitive. The confirm route creates the contact with it and the digest cron sends
+with it. No key lives on the runner or in CI.
 
 **Where it may send:** Production only. `newsletterConfig` turns the feature off whenever `VERCEL_ENV` is set and is
-not `production`, so a preview never sends, and `newsletter_digest.py --send` refuses to run under `CI=true`.
+not `production`, so a preview never sends; the digest route answers 404 outside production.
 
-**Before launch (owner):** set the variables above in Vercel (Production, Sensitive); then **probe the Topic limit** by
-creating ten Topics by hand in the Resend dashboard (and deleting them) before the form goes live. The digest runs
-`python3 scripts/newsletter_digest.py` (dry run) and `--send` with `RESEND_API_KEY`, `NEWSLETTER_FROM` and optionally
-`NEWSLETTER_REPLY_TO` in its environment; who runs it weekly (the owner, or Jr's tick) is the owner's decision.
+**The weekly digest (SPEC-monetization.md §7).** `apps/web/vercel.json` `crons` calls `GET /api/cron/newsletter-digest`
+on Mondays at 12:00 UTC and again at 18:00 UTC (Vercel may miss or repeat a run; Hobby timing is within the hour). The
+route needs `CRON_SECRET` (above) and reads `docs/telemetry/recipes-seen.json` from the deployment (Jr's tick appends
+each recipe's first-seen date; a change to that file deploys). It is idempotent per week: each Broadcast is named
+`digest <monday> board:<id>`, and a name already sent is never sent again.
+- Preview offline: `python3 scripts/newsletter_digest.py --week <any day>` (the same plan and bytes; it cannot send).
+- Preview live, sending nothing: `curl -H "Authorization: Bearer $CRON_SECRET" "https://esp-atlas.com/api/cron/newsletter-digest?dry_run=1"`.
+- Stop: the project's **Cron Jobs** tab, **Disable Cron Jobs** (it persists across deployments), or remove `crons` from
+  `vercel.json`.
+
+**Before launch (owner):** set the variables above in Vercel (Production, Sensitive), `CRON_SECRET` included; then **probe
+the Topic limit** by creating ten Topics by hand in the Resend dashboard (and deleting them) before the form goes live.
 
 ## Deploying
 

@@ -69,10 +69,30 @@ export function createFakeResend({ refuseTopics = ["board:fixture-board-lonely"]
       state.emails.push(body);
       return [200, { id: id("email") }];
     }
+    // Broadcasts: a draft (send false) can be sent once or deleted; anything else is refused, as Resend documents
+    // ("Remove an existing broadcast that is in the draft status"). Listed oldest first with their status and time.
+    if (p === "/broadcasts" && method === "GET") return list(state.broadcasts, url);
     if (p === "/broadcasts" && method === "POST") {
       if (!body.segment_id || !body.from || !body.subject) return [422, { message: "missing required field" }];
-      state.broadcasts.push(body);
-      return [200, { id: id("broadcast") }];
+      const b = { ...body, id: id("broadcast"), status: body.send ? "queued" : "draft",
+                  created_at: new Date(Date.UTC(2026, 10, 30, 12, 0, 0, state.seq)).toISOString() };
+      delete b.send;
+      state.broadcasts.push(b);
+      return [200, { id: b.id }];
+    }
+    if ((m = /^\/broadcasts\/([^/]+)\/send$/.exec(p)) && method === "POST") {
+      const b = state.broadcasts.find((x) => x.id === m[1]);
+      if (!b) return [404, { message: "broadcast not found" }];
+      if (b.status !== "draft") return [422, { message: "broadcast already sent" }];
+      b.status = "queued";
+      return [200, { id: b.id }];
+    }
+    if ((m = /^\/broadcasts\/([^/]+)$/.exec(p)) && method === "DELETE") {
+      const i = state.broadcasts.findIndex((x) => x.id === m[1]);
+      if (i < 0) return [404, { message: "broadcast not found" }];
+      if (state.broadcasts[i].status !== "draft") return [422, { message: "only drafts can be removed" }];
+      state.broadcasts.splice(i, 1);
+      return [200, { id: m[1], deleted: true }];
     }
     return [404, { message: `no route ${method} ${p}` }];
   }
