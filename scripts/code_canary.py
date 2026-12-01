@@ -53,6 +53,8 @@ HUMAN_ONLY = ("jr/autonomy.json", "jr/kinds.py", ".github/", "scripts/code_canar
               # Jr autonomy slice 4 (2026-11-30): the modules only the gates use (scripts/trusted_closure.py measures it)
               "scripts/check_quotes.py", "scripts/g2_guard.py", "scripts/firmware_floor_audit.py", "jr/autoreview.py",
               "scripts/trusted_closure.py",
+              # the hardware lab writes to real boards; the board list says which (docs/handovers/2026-11-30-jr-hardware-lab)
+              "jr/lab/", "jr/lab_boards.json",
               # the model providers (SPEC-model-providers.md): the order, the no-shopping rule, the scrub, the key proxy
               "jr/providers.json", "jr/model_lanes.py", "jr/key_proxy.py",
               # SPEC-monetization.md §5: the guard that keeps money off facts is itself a trusted gate
