@@ -128,9 +128,10 @@ async function sendOnce(resend: Resend, draft: DraftBroadcast): Promise<"sent" |
   }
   const canonical = same.length > 0 ? earliest(same).id : mine;
   if (canonical !== mine) await resend.removeDraft(mine);
-  if (await resend.sendBroadcast(canonical)) return "sent";
+  const send = await resend.sendBroadcast(canonical);
+  if (send === true) return "sent";
   if ((await named()).some((b) => b.status !== "draft")) return "already";     // another run sent it first
-  throw new ProviderError(`send refused for ${draft.name}`);
+  throw new ProviderError(`send refused for ${draft.name}`, send);
 }
 
 export interface DigestRequest {

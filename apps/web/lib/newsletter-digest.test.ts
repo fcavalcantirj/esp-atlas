@@ -187,6 +187,66 @@ test("a provider error is a 502 naming the board; the other boards still go, and
   assert.deepEqual(sent(fake).map((b: { name: string }) => b.name).sort(), ["digest 2026-11-30 board:board-a", "digest 2026-11-30 board:board-b"]);
 });
 
+// A Resend error body, as the live API answers (probed 2026-12-01: {"statusCode":401,"message":"Missing API Key",
+// "name":"missing_api_key"}). The first production dry run said only "resend: segments": the cause was invisible.
+const refusal = (status: number, name: string, message = "a message that may echo input") =>
+  new Response(JSON.stringify({ statusCode: status, message, name }), { status, headers: { "content-type": "application/json" } });
+
+function failingOn(fake: ReturnType<typeof createFakeResend>, when: (method: string, path: string, body: Record<string, unknown>) => Response | "throw" | null) {
+  return (async (input: string | URL | Request, init?: RequestInit) => {
+    const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
+    const body = init?.body ? JSON.parse(String(init.body)) : {};
+    const hit = when(init?.method ?? "GET", url.pathname, body);
+    if (hit === "throw") throw new TypeError("fetch failed");
+    return hit ?? fake.fetch(input as string, init);
+  }) as typeof fetch;
+}
+
+test("a Resend refusal names its HTTP status and Resend's error name, never its message or the key", async () => {
+  const fake = fakeWithSubscribers();
+  const fetch = failingOn(fake, (m, p) => (m === "GET" && p === "/segments"
+    ? refusal(401, "restricted_api_key", "This API key is restricted to only send emails.") : null));
+  const r = await call(fake, { fetch, dryRun: true });
+  assert.equal(r.status, 502);
+  assert.equal(r.body.error, "resend: segments (HTTP 401 restricted_api_key)");
+  assert.ok(!JSON.stringify(r.body).includes("restricted to only send"));
+  assert.ok(!JSON.stringify(r.body).includes(FAKE_KEY));
+});
+
+test("an error name that is not a plain code is left out: nothing else from the body reaches the reply", async () => {
+  const fake = fakeWithSubscribers();
+  const fetch = failingOn(fake, (m, p) => (m === "GET" && p === "/topics" ? refusal(403, `<b>x</b> ${FAKE_KEY}`) : null));
+  const r = await call(fake, { fetch, dryRun: true });
+  assert.equal(r.status, 502);
+  assert.equal(r.body.error, "resend: topics (HTTP 403)");
+});
+
+test("a network failure, and a 2xx that is not a list, each say so", async () => {
+  const down = fakeWithSubscribers();
+  const r1 = await call(down, { dryRun: true, fetch: failingOn(down, (_m, p) => (p === "/broadcasts" ? "throw" : null)) });
+  assert.equal(r1.body.error, "resend: broadcasts (network error or timeout)");
+  const odd = fakeWithSubscribers();
+  const r2 = await call(odd, { dryRun: true, fetch: failingOn(odd, (_m, p) => (p === "/segments"
+    ? new Response(JSON.stringify({ object: "list" }), { status: 200 }) : null)) });
+  assert.equal(r2.body.error, "resend: segments (HTTP 200, unexpected body)");
+});
+
+test("a refused draft or send names the status and Resend's error name, per board", async () => {
+  const fake = fakeWithSubscribers();
+  const fetch = failingOn(fake, (m, p, body) => {
+    if (m === "POST" && p === "/broadcasts" && body.topic_id === "topic_board-a") return refusal(422, "validation_error");
+    if (m === "POST" && p.endsWith("/send")) return refusal(429, "rate_limit_exceeded");
+    return null;
+  });
+  const r = await call(fake, { fetch });
+  assert.equal(r.status, 502);
+  assert.deepEqual(r.body.errors, [
+    { board: "board-a", error: "resend: create (HTTP 422 validation_error)" },
+    { board: "board-b", error: "resend: send refused for digest 2026-11-30 board:board-b (HTTP 429 rate_limit_exceeded)" },
+  ]);
+  assert.equal(sent(fake).length, 0);
+});
+
 test("no segment yet (nobody ever confirmed): nothing to send", async () => {
   const fake = createFakeResend();
   const r = await call(fake);

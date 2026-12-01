@@ -70,21 +70,25 @@ export function createResend(cfg: ResendConfig) {
     }
   }
 
-  const ok = (status: number) => status >= 200 && status < 300;
-
-  /** Every item of a Resend list endpoint, following `has_more` / `after`. Null on any failure. */
-  async function listAll<T extends { id: string } = Named>(path: string): Promise<T[] | null> {
+  /** Every item of a Resend list endpoint, following `has_more` / `after`; on failure, what failed (`failure`). */
+  async function list<T extends { id: string } = Named>(path: string): Promise<T[] | string> {
     const out: T[] = [];
     let after = "";
     for (let page = 0; page < 50; page++) {
       const r = await call("GET", `${path}?limit=100${after ? `&after=${encodeURIComponent(after)}` : ""}`);
       const d = r.data as { data?: T[]; has_more?: boolean } | null;
-      if (!ok(r.status) || !d || !Array.isArray(d.data)) return null;
+      if (!ok(r.status) || !d || !Array.isArray(d.data)) return failure(r);
       out.push(...d.data);
       if (!d.has_more || d.data.length === 0) return out;
       after = d.data[d.data.length - 1].id;
     }
-    return null;
+    return "more than 50 pages";
+  }
+
+  /** `list`, null on any failure (the signup path answers a plain provider_error). */
+  async function listAll<T extends { id: string } = Named>(path: string): Promise<T[] | null> {
+    const items = await list<T>(path);
+    return typeof items === "string" ? null : items;
   }
 
   async function findOrCreate(path: string, name: string, create: Record<string, unknown>): Promise<{ id?: string; refused?: boolean }> {
@@ -154,29 +158,30 @@ export function createResend(cfg: ResendConfig) {
     // The weekly digest (SPEC-monetization.md §7). It only reads segments and topics (a board nobody confirmed has no
     // topic and gets no email) and writes Broadcasts. A provider failure throws ProviderError.
     async segmentId(): Promise<string | null> {
-      const items = await listAll<Named>("/segments");
-      if (items === null) throw new ProviderError("segments");
+      const items = await list<Named>("/segments");
+      if (typeof items === "string") throw new ProviderError("segments", items);
       return items.find((x) => x.name === SEGMENT_NAME)?.id ?? null;
     },
     async topicIds(): Promise<Map<string, string>> {
-      const items = await listAll<Named>("/topics");
-      if (items === null) throw new ProviderError("topics");
+      const items = await list<Named>("/topics");
+      if (typeof items === "string") throw new ProviderError("topics", items);
       return new Map(items.filter((t) => t.name?.startsWith(TOPIC_PREFIX)).map((t) => [t.name.slice(TOPIC_PREFIX.length), t.id]));
     },
     async broadcasts(): Promise<BroadcastSummary[]> {
-      const items = await listAll<BroadcastSummary>("/broadcasts");
-      if (items === null) throw new ProviderError("broadcasts");
+      const items = await list<BroadcastSummary>("/broadcasts");
+      if (typeof items === "string") throw new ProviderError("broadcasts", items);
       return items;
     },
     async createDraft(b: DraftBroadcast): Promise<string> {
       const r = await call("POST", "/broadcasts", { ...b, send: false });
       const id = (r.data as { id?: string } | null)?.id;
-      if (!ok(r.status) || !id) throw new ProviderError(`create (HTTP ${r.status})`);
+      if (!ok(r.status) || !id) throw new ProviderError("create", failure(r));
       return id;
     },
-    /** True when Resend accepted the send; false when it refused (already sent by another run, say). */
-    async sendBroadcast(id: string): Promise<boolean> {
-      return ok((await call("POST", `/broadcasts/${encodeURIComponent(id)}/send`, {})).status);
+    /** True when Resend accepted the send; otherwise what it answered (`failure`): another run may have sent it. */
+    async sendBroadcast(id: string): Promise<true | string> {
+      const r = await call("POST", `/broadcasts/${encodeURIComponent(id)}/send`, {});
+      return ok(r.status) ? true : failure(r);
     },
     async removeDraft(id: string): Promise<boolean> {
       return ok((await call("DELETE", `/broadcasts/${encodeURIComponent(id)}`)).status);
@@ -184,9 +189,22 @@ export function createResend(cfg: ResendConfig) {
   };
 }
 
+const ok = (status: number) => status >= 200 && status < 300;
+const ERROR_CODE = /^[a-z_]{1,64}$/;
+
+/** Why a Resend call failed, for the cron's reply: the HTTP status and Resend's error `name` when it is a plain code
+ *  ({"statusCode":401,"message":"Missing API Key","name":"missing_api_key"}, probed 2026-12-01). Never the message or
+ *  any other body value (a message may echo input), never the key. */
+export function failure(r: { status: number; data: unknown }): string {
+  if (r.status === 0) return "network error or timeout";
+  if (ok(r.status)) return `HTTP ${r.status}, unexpected body`;
+  const name = (r.data as { name?: unknown } | null)?.name;
+  return `HTTP ${r.status}${typeof name === "string" && ERROR_CODE.test(name) ? ` ${name}` : ""}`;
+}
+
 export class ProviderError extends Error {
-  constructor(what: string) {
-    super(`resend: ${what}`);
+  constructor(what: string, detail?: string) {
+    super(`resend: ${what}${detail ? ` (${detail})` : ""}`);
   }
 }
 
