@@ -6459,13 +6459,13 @@
       "timestamp": "2026-11-25T20:00:33.782794+00:00"
     },
     "launcher-1897200000000000106": {
-      "expires": "2026-12-01T09:00:33.074536+00:00",
+      "expires": "2026-12-08T09:00:33.393200+00:00",
       "id": "launcher-1897200000000000106",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'timercamrtsp user:m5stack'",
       "repo": "launcher:1897200000000000106",
       "status": "rejected",
-      "timestamp": "2026-11-24T09:00:33.074536+00:00"
+      "timestamp": "2026-12-01T09:00:33.393200+00:00"
     },
     "launcher-1897200000000000109": {
       "expires": "2026-12-06T18:00:33.319135+00:00",
@@ -8062,13 +8062,13 @@
       "timestamp": "2026-11-29T09:00:33.401688+00:00"
     },
     "launcher-1897200000000001222": {
-      "expires": "2026-12-01T09:00:33.074536+00:00",
+      "expires": "2026-12-08T09:00:33.393200+00:00",
       "id": "launcher-1897200000000001222",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 stamplc user:m5stack'",
       "repo": "launcher:1897200000000001222",
       "status": "rejected",
-      "timestamp": "2026-11-24T09:00:33.074536+00:00"
+      "timestamp": "2026-12-01T09:00:33.393200+00:00"
     },
     "launcher-1897200000000001234": {
       "expires": "2026-12-02T23:00:35.749165+00:00",
@@ -8917,13 +8917,13 @@
       "timestamp": "2026-11-29T09:00:33.401688+00:00"
     },
     "launcher-1897200000000001806": {
-      "expires": "2026-12-01T09:00:33.074536+00:00",
+      "expires": "2026-12-08T09:00:33.393200+00:00",
       "id": "launcher-1897200000000001806",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'orb chaos classic mode user:coreymillia'",
       "repo": "launcher:1897200000000001806",
       "status": "rejected",
-      "timestamp": "2026-11-24T09:00:33.074536+00:00"
+      "timestamp": "2026-12-01T09:00:33.393200+00:00"
     },
     "launcher-1897200000000001816": {
       "expires": "2026-12-06T13:00:34.375328+00:00",
@@ -15560,7 +15560,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-01T08:00:33.309187+00:00"
+      "timestamp": "2026-12-01T09:00:33.393200+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
