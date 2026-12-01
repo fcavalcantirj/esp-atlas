@@ -1,0 +1,11 @@
+{
+ "handle": "m5sticks3-esp32s3-mini-iot-dev-kit",
+ "title": "M5StickS3 ESP32S3 Mini IoT Dev Kit",
+ "variants": [
+  {
+   "available": true,
+   "sku": "K150",
+   "title": "Default Title"
+  }
+ ]
+}

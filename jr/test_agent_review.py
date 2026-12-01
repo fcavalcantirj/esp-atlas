@@ -424,12 +424,13 @@ def test_once_json_emits_structured_stdout_and_routes_human_output_to_stderr(mon
     # Case 1: reviewed -> stdout is clean JSON without internal state, human line goes to stderr
     monkeypatch.setattr(ar, "default_gh", FakeGh([pr(5)]))
     monkeypatch.setattr(ar, "make_git", lambda _c: fake_git)
+    monkeypatch.setattr(ar, "make_model_review", lambda **_k: (lambda n, h, wt: None))   # the delegate lane alone
     monkeypatch.setattr(ar, "make_delegate", lambda _d, _p: delegate_answering({"verdict": "PASS"}, verdict("PASS")))
     rc = ar.main(["once", "--json", "--checkout", str(checkout), "--delegate", str(delegate_path), "--state", str(state_path)])
     assert rc == 0
     cap = capsys.readouterr()
     doc = json.loads(cap.out)
-    assert doc == {"outcome": "reviewed", "pr": 5, "head": HEAD, "verdict": "PASS"}
+    assert doc == {"outcome": "reviewed", "pr": 5, "head": HEAD, "verdict": "PASS", "provider": "anthropic"}
     assert "state" not in doc
     assert "posted (subscription lane)" in cap.err
 
@@ -438,7 +439,7 @@ def test_once_json_emits_structured_stdout_and_routes_human_output_to_stderr(mon
     rc = ar.main(["once", "--json", "--checkout", str(checkout), "--delegate", str(delegate_path), "--state", str(state_path)])
     assert rc == 0
     cap = capsys.readouterr()
-    assert json.loads(cap.out) == {"outcome": "noop", "pr": None, "head": None, "verdict": None}
+    assert json.loads(cap.out) == {"outcome": "noop", "pr": None, "head": None, "verdict": None, "provider": None}
     assert "nothing to review" in cap.err
 
     # Case 3: busy
@@ -447,13 +448,13 @@ def test_once_json_emits_structured_stdout_and_routes_human_output_to_stderr(mon
     rc = ar.main(["once", "--json", "--checkout", str(checkout), "--delegate", str(delegate_path), "--state", str(state_path)])
     assert rc == 0
     cap = capsys.readouterr()
-    assert json.loads(cap.out) == {"outcome": "busy", "pr": 6, "head": HEAD2, "verdict": None}
+    assert json.loads(cap.out) == {"outcome": "busy", "pr": 6, "head": HEAD2, "verdict": None, "provider": None}
     assert "busy" in cap.err
 
 
 def test_skip_prefixes_come_from_kinds_registry():
     import kinds
-    assert ar.SKIP_PREFIXES == (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.DEMAND_PREFIX)
+    assert ar.SKIP_PREFIXES == (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.DEMAND_PREFIX, kinds.LAB_PREFIX)
     # Verify agent_review actually imports kinds instead of keeping its own literals
     assert getattr(ar, "kinds", None) is kinds
 

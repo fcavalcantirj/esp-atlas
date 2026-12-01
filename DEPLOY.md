@@ -81,9 +81,51 @@ fallback (server-to-server fetches get a 401) — expected.
 | `GROQ_API_KEY` | No (future) | Groq API key for the grounded `ask()` chat layer (`esp_atlas_core.llm`). Not used by any current route. |
 | `ESP_ATLAS_REPO_ROOT` | Set by `api/index.py` | Where `esp_atlas_core` looks for `data/`, `schema/`, `prompts/`. Only needed manually for non-standard layouts. |
 | `ESP_ATLAS_DB_PATH` | No | Overrides where `esp-atlas.db` gets built/read. Defaults to `/tmp/esp-atlas.db` on Vercel. |
+| `RESEND_API_KEY` | No (newsletter) | Resend API key with **Full access** (a Sending-access key cannot create contacts or segments), **Sensitive**, **Production only**. With the two below it turns the newsletter on (see "Newsletter"); without all three no signup form renders. |
+| `NEWSLETTER_SIGNING_SECRET` | No (newsletter) | 16+ random characters, **Sensitive**: signs the double opt-in links and the board ids a form may submit. Rotating it voids unconfirmed links only. |
+| `NEWSLETTER_FROM` | No (newsletter) | Sender on the verified root domain: `esp-atlas <news@esp-atlas.com>`. |
+| `NEWSLETTER_REPLY_TO` | No | A mailbox the owner reads; replies to the confirmation email and the digests go there. |
+| `CRON_SECRET` | No (newsletter digest) | 16+ random letters and digits, **Sensitive**, **Production only**. Vercel sends it as `Authorization: Bearer …` to the weekly digest cron, which rejects every other request (and every request while it is unset). A change takes effect at the next deployment. |
 
 Never commit `GROQ_API_KEY` or any secret — set it in the Vercel project's
 Environment Variables settings.
+
+## Newsletter (Resend, owner's pick 2026-11-30; SPEC-monetization.md §4)
+
+"New firmware for your board": a signup on board pages and firmware pages, a double opt-in link we sign ourselves (Resend
+has no built-in double opt-in), and a weekly digest that a Vercel Cron sends as one Broadcast per board topic (SPEC-monetization.md
+§7). One Resend segment holds every subscriber; one Topic per board (`board:<id>`) scopes each send, and Resend adds the
+one-click unsubscribe headers to Broadcasts.
+
+**Resend Free's two conditions (read 2026-11-30 from resend.com):**
+1. **3 segments.** That is why every subscriber sits in one segment and boards are Topics. The Free plan's Topic limit is
+   not published; a Topic Resend refuses subscribes nobody and the confirmed page says so (fail closed).
+2. **1,000 contacts.** From the 1,001st contact every Broadcast stops until the plan is Marketing Pro ($40/month). The
+   confirmation emails are transactional: 100 a day, 3,000 a month on Free.
+
+**Sending domain (owner's dashboard, 2026-11-30):** the root domain `esp-atlas.com`, region sa-east-1, DKIM and SPF
+verified, DMARC `p=none` being added.
+
+**One key, in Vercel only (owner, 2026-12-01: "no second Resend key, ever").** `RESEND_API_KEY`, Full access (Resend's
+docs: "sending_access: Can only send emails" and it "can't create contacts or update segments"; creating a Broadcast also
+needs full access), Production only, Sensitive. The confirm route creates the contact with it and the digest cron sends
+with it. No key lives on the runner or in CI.
+
+**Where it may send:** Production only. `newsletterConfig` turns the feature off whenever `VERCEL_ENV` is set and is
+not `production`, so a preview never sends; the digest route answers 404 outside production.
+
+**The weekly digest (SPEC-monetization.md §7).** `apps/web/vercel.json` `crons` calls `GET /api/cron/newsletter-digest`
+on Mondays at 12:00 UTC and again at 18:00 UTC (Vercel may miss or repeat a run; Hobby timing is within the hour). The
+route needs `CRON_SECRET` (above) and reads `docs/telemetry/recipes-seen.json` from the deployment (Jr's tick appends
+each recipe's first-seen date; a change to that file deploys). It is idempotent per week: each Broadcast is named
+`digest <monday> board:<id>`, and a name already sent is never sent again.
+- Preview offline: `python3 scripts/newsletter_digest.py --week <any day>` (the same plan and bytes; it cannot send).
+- Preview live, sending nothing: `curl -H "Authorization: Bearer $CRON_SECRET" "https://esp-atlas.com/api/cron/newsletter-digest?dry_run=1"`.
+- Stop: the project's **Cron Jobs** tab, **Disable Cron Jobs** (it persists across deployments), or remove `crons` from
+  `vercel.json`.
+
+**Before launch (owner):** set the variables above in Vercel (Production, Sensitive), `CRON_SECRET` included; then **probe
+the Topic limit** by creating ten Topics by hand in the Resend dashboard (and deleting them) before the form goes live.
 
 ## Deploying
 
@@ -170,7 +212,8 @@ them on main; a gate sees the change only when the tag moves) in `scripts/code_c
 `apps/web/vercel.json` sets `ignoreCommand: bash scripts/ignore-build.sh` (Vercel's Ignored Build Step: exit 0
 skips the deployment, exit 1 builds). The script skips a deployment only when nothing the site is built from
 changed since the last successful deployment of the branch (`VERCEL_GIT_PREVIOUS_SHA`): `apps/web/`,
-`data/`, `schema/`, `apps/core/src/`, `apps/api/src/` and the root `llms.txt`. Every doubt builds.
+`data/`, `schema/`, `apps/core/src/`, `apps/api/src/`, the root `llms.txt`, and `docs/telemetry/home-order.json` (the
+home's card order, which the tick writes weekly and the build copies). Every doubt builds.
 
 Why: each new deployment starts with an empty page cache (Vercel's ISR documentation), and Jr's hourly
 bookkeeping merges were deploying production about 40 times a day. Uncached pages answer in 2-4 s, and Google
@@ -230,3 +273,25 @@ Every run's name says who asked for it: `counts (host-timer)` is automation,
 label. Publication also requires the repository Actions variable
 `POPULARITY_RUNTIME_ENABLED=1`; setting it to `0` skips publish requests while the
 timer keeps running, which is the GitHub-side stop.
+
+## Model providers on the runner: OpenAI first, Anthropic second (2026-11-30)
+
+`SPEC-model-providers.md` (and its 2026-11-30 amendment) sets the order: the OpenAI API answers first and the Claude
+delegate runs only after a recorded OpenAI failure. On the runner, three environment variables switch it on. None of
+them is a secret:
+- `JR_OPENAI_BASE_URL=http://127.0.0.1:<port>/v1` is the loopback address of `jr/key_proxy.py`. That proxy runs from
+  main's code as a separate key user, the only account that can read the key. No user running Jr, a delegate or a
+  test ever holds the key. Without this variable every OpenAI attempt is recorded as `not_configured` and the
+  delegate reviews or codes, as before.
+- `JR_LANES_PYTHON` is the interpreter that has `jr/requirements-agents.txt` (the coding lane's SDK). Without it the
+  delegate's interpreter is used.
+- `JR_PROVIDER_OPENAI=0` / `JR_PROVIDER_ANTHROPIC=0` are the instant kills: each drops that provider from every lane.
+
+Where each lane runs:
+- **Reviews:** `jr/agent_review.py once` runs the PR's touched Python tests with no credential, then makes one
+  OpenAI call. Its verdict is posted on the `runner` lane and is final. After an OpenAI failure the Claude delegate
+  reviews on the `subscription` lane, and its comment names that failure.
+- **Coding:** `jr/launcher.py` and `jr/heal_supervisor.py` start `jr/model_lanes.py delegate`. It keeps the
+  delegate's own CLI contract, so the Claude delegate receives exactly the same arguments after a provider failure.
+- **Day caps:** `jr/providers.json` (`max_runs_per_day`, `max_proxy_requests_per_day`) sets them. The counts live
+  in the state directory. A corrupt count refuses every attempt rather than resetting.

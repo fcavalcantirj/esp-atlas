@@ -647,3 +647,26 @@ class RunGuideResponse(BaseModel):
     grounded: bool
     constraint: Optional[RunGuideConstraint] = None
     excluded_boards: list[RunGuideExcludedBoard] = []
+
+
+class BuyEvidence(BaseModel):
+    """How the resolver proved the store page is this exact product (SPEC-monetization.md §2)."""
+    cited_url: str
+    sku: Optional[str] = None
+    column: Optional[str] = None
+
+
+class BuyEntry(BaseModel):
+    """One where-to-buy link: the maker's own store page for exactly this board (data/buy.json)."""
+    vendor: str
+    url: str
+    kind: Literal["maker-store", "distributor"]
+    proof: Literal["cited-product-page", "doc-table-column", "doc-sku"]
+    evidence: BuyEvidence
+    verified: str
+
+
+class BuyResponse(BaseModel):
+    board: str
+    entries: list[BuyEntry] = []
+
