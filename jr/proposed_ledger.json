@@ -15560,7 +15560,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-01T16:00:33.439966+00:00"
+      "timestamp": "2026-12-01T17:00:33.543494+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -21212,6 +21212,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T02:00:33.971324+00:00"
     },
+    "repo-note:chrismettal/esp-hiro": {
+      "expires": "2026-12-31T17:00:33.543494+00:00",
+      "id": "repo-note:chrismettal/esp-hiro",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "chrismettal/esp-hiro",
+      "status": "rejected",
+      "timestamp": "2026-12-01T17:00:33.543494+00:00"
+    },
     "repo-note:chrismyers2000/meshadv-pi-hat": {
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "repo-note:chrismyers2000/meshadv-pi-hat",
@@ -23822,6 +23831,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T13:00:31.999065+00:00"
     },
+    "repo-note:iotdevicesdev/diy-geiger-counter-module-ggreg20_v3": {
+      "expires": "2026-12-31T17:00:33.543494+00:00",
+      "id": "repo-note:iotdevicesdev/diy-geiger-counter-module-ggreg20_v3",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "iotdevicesdev/diy-geiger-counter-module-ggreg20_v3",
+      "status": "rejected",
+      "timestamp": "2026-12-01T17:00:33.543494+00:00"
+    },
     "repo-note:iotreboot/tasui": {
       "expires": "2026-12-29T11:00:33.348608+00:00",
       "id": "repo-note:iotreboot/tasui",
@@ -24307,6 +24325,15 @@
       "repo": "junkfix/tcl-electriq-split-ac",
       "status": "rejected",
       "timestamp": "2026-12-01T11:00:33.268916+00:00"
+    },
+    "repo-note:jvyoralek/homeassistant-config": {
+      "expires": "2026-12-31T17:00:33.543494+00:00",
+      "id": "repo-note:jvyoralek/homeassistant-config",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "jvyoralek/homeassistant-config",
+      "status": "rejected",
+      "timestamp": "2026-12-01T17:00:33.543494+00:00"
     },
     "repo-note:jyjblrd/low-cost-mocap": {
       "expires": "2026-12-26T00:00:33.415656+00:00",
@@ -27458,6 +27485,15 @@
       "status": "rejected",
       "timestamp": "2026-12-01T02:00:34.721518+00:00"
     },
+    "repo-note:plam40/feyree-ev-charger": {
+      "expires": "2026-12-31T17:00:33.543494+00:00",
+      "id": "repo-note:plam40/feyree-ev-charger",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "plam40/feyree-ev-charger",
+      "status": "rejected",
+      "timestamp": "2026-12-01T17:00:33.543494+00:00"
+    },
     "repo-note:plantineers/edge": {
       "expires": "2026-12-31T01:00:35.181132+00:00",
       "id": "repo-note:plantineers/edge",
@@ -28889,6 +28925,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T02:00:33.971324+00:00"
     },
+    "repo-note:slimcdk/wisweep": {
+      "expires": "2026-12-31T17:00:33.543494+00:00",
+      "id": "repo-note:slimcdk/wisweep",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "slimcdk/wisweep",
+      "status": "rejected",
+      "timestamp": "2026-12-01T17:00:33.543494+00:00"
+    },
     "repo-note:smaho-engineering/esptouch_flutter": {
       "expires": "2026-12-28T19:00:38.217334+00:00",
       "id": "repo-note:smaho-engineering/esptouch_flutter",
@@ -29843,6 +29888,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
+    "repo-note:tasmota/autoconf": {
+      "expires": "2026-12-31T17:00:33.543494+00:00",
+      "id": "repo-note:tasmota/autoconf",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "tasmota/autoconf",
+      "status": "rejected",
+      "timestamp": "2026-12-01T17:00:33.543494+00:00"
+    },
     "repo-note:tasmota/decode-config": {
       "expires": "2026-12-28T11:00:32.872748+00:00",
       "id": "repo-note:tasmota/decode-config",
@@ -30220,6 +30274,15 @@
       "repo": "tom-23/tasmomanager",
       "status": "rejected",
       "timestamp": "2026-11-29T11:00:33.348608+00:00"
+    },
+    "repo-note:tombrk/promqtt": {
+      "expires": "2026-12-31T17:00:33.543494+00:00",
+      "id": "repo-note:tombrk/promqtt",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "tombrk/promqtt",
+      "status": "rejected",
+      "timestamp": "2026-12-01T17:00:33.543494+00:00"
     },
     "repo-note:tomtombombadil/cyd-goldboxgameengine": {
       "expires": "2026-12-19T02:00:32.224989+00:00",
@@ -31021,6 +31084,15 @@
       "repo": "xmasterx/all-the-plugins",
       "status": "rejected",
       "timestamp": "2026-11-17T13:00:31.835731+00:00"
+    },
+    "repo-note:xoma163/yandex2mqtt": {
+      "expires": "2027-03-01T17:00:33.543494+00:00",
+      "id": "repo-note:xoma163/yandex2mqtt",
+      "pr_ref": null,
+      "reason": "archived: xoma163/yandex2mqtt is archived",
+      "repo": "xoma163/yandex2mqtt",
+      "status": "rejected",
+      "timestamp": "2026-12-01T17:00:33.543494+00:00"
     },
     "repo-note:xorlent/esp32p4_ulp": {
       "expires": "2026-12-27T03:00:33.160697+00:00",
@@ -34797,6 +34869,7 @@
     "chrisdacrunk/little-devhelper": "little-devhelper",
     "chrisdiana/breezybox-cardputer": "breezybox-cardputer",
     "chrisdiana/thumbycraft": "thumbycraft",
+    "chrismettal/esp-hiro": "repo-note:chrismettal/esp-hiro",
     "chrismyers2000/meshadv-pi-hat": "repo-note:chrismyers2000/meshadv-pi-hat",
     "chronoswing/buddydash": "repo-note:chronoswing/buddydash",
     "chunhuajiang/esp-idf-zh": "repo-note:chunhuajiang/esp-idf-zh",
@@ -35477,6 +35550,7 @@
     "io-nji/lab_mini_os": "lab-mini-os",
     "iobroker/iobroker.sonoff": "repo-note:iobroker/iobroker.sonoff",
     "iodn/android-ir-blaster": "repo-note:iodn/android-ir-blaster",
+    "iotdevicesdev/diy-geiger-counter-module-ggreg20_v3": "repo-note:iotdevicesdev/diy-geiger-counter-module-ggreg20_v3",
     "iotreboot/tasui": "repo-note:iotreboot/tasui",
     "irisihrz": "irisihrz",
     "irongiu/meshstation": "repo-note:irongiu/meshstation",
@@ -35598,6 +35672,7 @@
     "junkfix/tcl-electriq-split-ac": "repo-note:junkfix/tcl-electriq-split-ac",
     "justcallmekoko/esp32marauder": "esp32marauder",
     "justinknight93/doolittle": "doolittle",
+    "jvyoralek/homeassistant-config": "repo-note:jvyoralek/homeassistant-config",
     "jyjblrd/low-cost-mocap": "repo-note:jyjblrd/low-cost-mocap",
     "jymmm/rhesus-radio": "rhesus-radio",
     "jziolkowski/tdm": "repo-note:jziolkowski/tdm",
@@ -37208,6 +37283,7 @@
     "pitiworks/heltec-ai-usage-dashboard": "heltec-ai-usage-dashboard",
     "pjpmarques/t-dongle-s3-stockmarket": "t-dongle-s3-stockmarket",
     "pkolbas/m5-guitartuner": "m5-guitartuner",
+    "plam40/feyree-ev-charger": "repo-note:plam40/feyree-ev-charger",
     "plantineers/edge": "repo-note:plantineers/edge",
     "platformio/platform-espressif32": "repo-note:platformio/platform-espressif32",
     "platformio/platform-espressif8266": "repo-note:platformio/platform-espressif8266",
@@ -37506,6 +37582,7 @@
     "skyper02/evil-m5project": "evil-m5project",
     "skythinker616/foc-wheel-legged-robot": "repo-note:skythinker616/foc-wheel-legged-robot",
     "slickrick773/esp32-c5-bsp": "repo-note:slickrick773/esp32-c5-bsp",
+    "slimcdk/wisweep": "repo-note:slimcdk/wisweep",
     "slowlane112/cardputer_8_bit_tape_loader": "cardputer-8-bit-tape-loader",
     "slsafenull-dev/galaga-cardputer": "galaga-cardputer",
     "slsafenull-dev/space-invaders-cardputer": "space-invaders-cardputer",
@@ -37668,6 +37745,7 @@
     "taraskad3o/m5stack-atoms3-ble-remote-for-canon": "m5stack-atoms3-ble-remote-for-canon",
     "taraskad3o/sticks3-canonremote": "sticks3-canonremote",
     "tasmoadmin/tasmoadmin": "repo-note:tasmoadmin/tasmoadmin",
+    "tasmota/autoconf": "repo-note:tasmota/autoconf",
     "tasmota/decode-config": "repo-note:tasmota/decode-config",
     "tasmota/docs": "repo-note:tasmota/docs",
     "tasmota/install": "repo-note:tasmota/install",
@@ -37744,6 +37822,7 @@
     "todd-herbert/heltec-eink-modules": "repo-note:todd-herbert/heltec-eink-modules",
     "toitlang/toit": "repo-note:toitlang/toit",
     "tom-23/tasmomanager": "repo-note:tom-23/tasmomanager",
+    "tombrk/promqtt": "repo-note:tombrk/promqtt",
     "tombueng/luxdmx": "luxdmx",
     "tomcasa/m5cardputer-webradio-fr": "m5cardputer-webradio-fr",
     "tommycng/m5faces-rpn-calculator": "m5faces-rpn-calculator",
@@ -37939,6 +38018,7 @@
     "xinyuan-lilygo/t-embed": "t-embed",
     "xlyric/lilygo-t5-4.7-meteo-and-domoticz-": "repo-note:xlyric/lilygo-t5-4.7-meteo-and-domoticz-",
     "xmasterx/all-the-plugins": "repo-note:xmasterx/all-the-plugins",
+    "xoma163/yandex2mqtt": "repo-note:xoma163/yandex2mqtt",
     "xorlent/esp32p4_ulp": "repo-note:xorlent/esp32p4_ulp",
     "xorlent/poesp32-snmp-environmental-monitor": "repo-note:xorlent/poesp32-snmp-environmental-monitor",
     "xpy-us/commercial-firmesp32": "commercial-firmesp32",
