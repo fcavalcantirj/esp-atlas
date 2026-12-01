@@ -186,3 +186,43 @@ def test_the_default_step_is_off_when_openai_is_not_first_in_the_policy(wt, tmp_
                                 lanes_run=lambda *a, **k: pytest.fail("called"),
                                 policy={"lanes": {"review": [{"provider": "anthropic"}, {"provider": "openai"}]}})
     assert step(5, HEAD, wt) is None
+
+
+# --- nothing from the OpenAI step may escape run_once (#2293's second BLOCK, 2026-11-30) ------------------------------
+# A gh failure in the step (HTTP 406 on a diff over 20,000 lines, a transient error) used to raise out of run_once: no
+# verdict, the delegate never ran, and the deterministic candidates() order crashed on the same PR every hour.
+class DiffFails(FakeGh):
+    def __init__(self, prs, fail_on):
+        super().__init__(prs)
+        self.fail_on = fail_on
+
+    def __call__(self, *args):
+        if args[:2] == ("pr", self.fail_on[1]) and (len(self.fail_on) < 3 or self.fail_on[2] in args):
+            self.calls.append(args)
+            raise RuntimeError(f"gh {' '.join(args[:3])}: HTTP 406: Sorry, the diff exceeded the maximum number of lines (20000)")
+        return super().__call__(*args)
+
+
+@pytest.mark.parametrize("fail_on", [("pr", "diff", "--name-only"), ("pr", "diff"), ("pr", "view")])
+def test_a_gh_failure_in_the_openai_step_falls_through_to_the_delegate(fail_on, tmp_path):
+    gh = DiffFails([pr(5)], fail_on)
+    step = ar.make_model_review(gh=gh, slug="o/r", python=sys.executable, contract="C", env={},
+                                lanes_run=lambda *a, **k: pytest.fail("the model must not be called"),
+                                policy={"lanes": {"review": [{"provider": "openai"}, {"provider": "anthropic"}]}})
+    fake_git.calls = []
+    rep = ar.run_once(gh=gh, git=fake_git, delegate=delegate_answering({"verdict": "PASS"}, verdict("PASS")), slug="o/r",
+                      now=NOW, state={}, prompt="REVIEW TASK", model_review=step)
+    assert rep["outcome"] == "reviewed" and rep["provider"] == "anthropic"
+    doc = _json_of(next(c for c in gh.writes() if c[:2] == ("pr", "comment"))[-1])
+    assert doc["failures"] == [{"provider": "openai", "kind": "input_unreadable"}]
+
+
+def test_an_unexpected_error_in_the_openai_step_is_recorded_and_the_delegate_reviews():
+    gh = FakeGh([pr(5)])
+
+    def broken(number, head, wt):
+        raise KeyError("a bug in the OpenAI step")
+    rep = run(gh, delegate_answering({"verdict": "PASS"}, verdict("PASS")), broken)
+    assert rep["outcome"] == "reviewed" and rep["provider"] == "anthropic"
+    doc = _json_of(next(c for c in gh.writes() if c[:2] == ("pr", "comment"))[-1])
+    assert doc["failures"] == [{"provider": "openai", "kind": "provider_error"}]

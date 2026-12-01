@@ -42,7 +42,10 @@ PROVIDERS = ("openai", "anthropic")
 LANES = ("review", "coding")
 EFFORTS = ("low", "medium", "high")
 FAILURE_KINDS = frozenset({"not_configured", "auth", "rate_limit", "server", "client_error", "timeout", "connection",
-                           "no_verdict", "too_large"})
+                           "no_verdict", "too_large",
+                           # the caller could not assemble the provider's input (a gh/git/test-run failure), and any other
+                           # error a provider step raised: both fall through to the next provider (#2293, 2026-11-30)
+                           "input_unreadable", "provider_error"})
 DEFAULT_STATE_DIR = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "espatlas-jr"
 KEY_RE = re.compile(r"sk-[A-Za-z0-9_\-]{20,}")
 LOOPBACK = ("127.0.0.1", "localhost", "::1")

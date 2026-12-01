@@ -303,6 +303,11 @@ def run_once(*, gh, git, delegate, slug: str, now: datetime, state: dict, dry_ru
                 except model_lanes.ScrubRefused as e:
                     say(f"agent-review: #{number}: {e}; nothing posted, not retried elsewhere")
                     return {"outcome": "scrub_refused", "pr": number, "head": head, "state": state}
+                except Exception as e:  # noqa: BLE001 — nothing from a provider escapes the hourly pass (#2293)
+                    say(f"agent-review: #{number}: the OpenAI step failed ({type(e).__name__}: {str(e)[:160]}); "
+                        "the Claude delegate reviews")
+                    first = {"verdict": None, "failures": [{"provider": "openai", "kind": "provider_error",
+                                                             "detail": f"{type(e).__name__}: {e}"[:300]}]}
             if first and isinstance(first.get("verdict"), dict):
                 v = read_verdict(first["verdict"])
                 if v is None or v["head"] != head:
@@ -424,17 +429,25 @@ def make_model_review(*, gh, slug: str, python: str, contract: str, env: dict, l
     run_ = lanes_run or model_lanes.run
 
     def step(number: int, head: str, wt: Path) -> dict:
-        names = [n.strip() for n in gh("pr", "diff", str(number), "--repo", slug, "--name-only").splitlines() if n.strip()]
-        tests = [n for n in names if TEST_FILE.search(n) and (Path(wt) / n).is_file()]
-        out = keyless_tests(python, Path(wt), tests, env)
+        # Assembling the input reads the PR through gh and runs its tests. Any failure there (gh's HTTP 406 on a diff over
+        # 20,000 lines, a transient error, a missing interpreter) is this provider's failure, never run_once's: the
+        # Claude delegate then reviews (it says BLOCK "cannot read the diff" itself when that is the truth).
         try:
-            checks = gh("pr", "checks", str(number), "--repo", slug)
-        except Exception as e:  # noqa: BLE001 — pending checks exit non-zero; the text is still useful
-            checks = f"(gh pr checks unavailable: {str(e)[:200]})"
-        prompt = model_lanes.review_prompt(
-            contract=contract, pr_body=gh("pr", "view", str(number), "--repo", slug, "--json", "body", "--jq", ".body"),
-            diff=gh("pr", "diff", str(number), "--repo", slug), test_output=f"{out}\n\n## gh pr checks\n{checks}",
-            head=head, repo=slug, pr=number)
+            names = [n.strip() for n in gh("pr", "diff", str(number), "--repo", slug, "--name-only").splitlines() if n.strip()]
+            tests = [n for n in names if TEST_FILE.search(n) and (Path(wt) / n).is_file()]
+            out = keyless_tests(python, Path(wt), tests, env)
+            try:
+                checks = gh("pr", "checks", str(number), "--repo", slug)
+            except Exception as e:  # noqa: BLE001 — pending checks exit non-zero; the text is still useful
+                checks = f"(gh pr checks unavailable: {str(e)[:200]})"
+            prompt = model_lanes.review_prompt(
+                contract=contract, pr_body=gh("pr", "view", str(number), "--repo", slug, "--json", "body", "--jq", ".body"),
+                diff=gh("pr", "diff", str(number), "--repo", slug), test_output=f"{out}\n\n## gh pr checks\n{checks}",
+                head=head, repo=slug, pr=number)
+        except Exception as e:  # noqa: BLE001
+            return {"verdict": None, "provider": None, "model": None, "output": "",
+                    "failures": [{"provider": "openai", "model": review[0].get("model"), "kind": "input_unreadable",
+                                  "detail": f"{type(e).__name__}: {e}"[:300]}]}
         r = run_("review", prompt, str(wt), env=env, context={"head": head}, providers={}, policy=only_openai)
         return {**r, "failures": [f for f in r.get("failures") or [] if f.get("provider") == "openai"]}
     return step
