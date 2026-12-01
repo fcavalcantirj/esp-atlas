@@ -217,3 +217,28 @@ def test_a_stranded_board_is_unstranded_only_when_its_parking_image_really_boots
     gone = run.Lab(board_entry(), effects=Rig(tmp_path, [CLEAN], port_back=False), out=tmp_path / "o",
                    work=tmp_path / "w", env={})
     assert service.canary_ok(gone) is False
+
+
+# --- #2301 review: a merged result retires its item before the next 05Z feeder run --------------------------------------
+def test_an_item_already_done_on_main_is_never_run_again():
+    st = {"stranded": {}, "parked": {}}
+    done = {("a__x", "1" * 64)}
+    pick = service.next_item(Q, LISTED, present={"s1", "s2"}, in_flight=set(), state=st, done=done)
+    assert pick[0]["recipe"] == "a__y"
+    newer = [{**Q[0], "sha256": "9" * 64}] + Q[1:]                 # new bytes for the same recipe: a new test
+    assert service.next_item(newer, LISTED, present={"s1"}, in_flight=set(), state=st, done=done)[0]["recipe"] == "a__x"
+
+
+def test_done_reads_main_s_results_and_tested_facts(tmp_path):
+    """A result.json under docs/lab/ or a recipe whose tested.sha256 equals the bytes: both count, read from the
+    freshly pulled clone (the queue on main is only rewritten at 05Z)."""
+    from lab import feeder
+    rd = tmp_path / "docs" / "lab" / "m5cardputer-adv" / "m5cardputer-adv__unigeek"
+    rd.mkdir(parents=True)
+    (rd / "result.json").write_text(json.dumps({"recipe": "m5cardputer-adv__unigeek", "sha256": "1" * 64}))
+    rec = tmp_path / "data" / "recipes" / "b__y"
+    rec.mkdir(parents=True)
+    (rec / "recipe.md").write_text("---\nid: b__y\nboard: b\nfirmware: y\ntested:\n  sha256: '" + "2" * 64 + "'\n---\n")
+    (tmp_path / "data" / "recipes" / "c__z").mkdir()
+    (tmp_path / "data" / "recipes" / "c__z" / "recipe.md").write_text("---\nid: c__z\nboard: c\nfirmware: z\n---\n")
+    assert feeder.done_on(tmp_path) == {("m5cardputer-adv__unigeek", "1" * 64), ("b__y", "2" * 64)}

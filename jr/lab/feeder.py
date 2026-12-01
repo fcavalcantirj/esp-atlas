@@ -177,6 +177,14 @@ def _inputs(root: Path) -> dict:
     return {"recipes": recipes, "repos": repos, "stars": stars, "results": results, "order": order}
 
 
+def done_on(root: Path) -> set:
+    """(recipe, sha256) pairs main already holds: a lab result under docs/lab/, or a recipe's own tested.sha256. The
+    service reads them from its freshly pulled clone, so a merged result retires its item before the next feed."""
+    i = _inputs(Path(root))
+    return set(i["results"]) | {(r["id"], r["tested"]["sha256"]) for r in i["recipes"]
+                                if isinstance(r.get("tested"), dict) and r["tested"].get("sha256")}
+
+
 def maybe_write(root: Path, now: datetime, *, dry_run: bool = False, releases=None, probe=None) -> bool:
     path = Path(root) / RELPATH
     if path.exists() and now.astimezone(timezone.utc).hour != FEED_HOUR:

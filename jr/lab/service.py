@@ -32,13 +32,16 @@ PARK_AFTER = 2
 DEFAULT_STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "espatlas-jr" / "lab.json"
 
 
-def next_item(queue: list, boards: dict, *, present: set, in_flight: set, state: dict):
-    """(item, board entry) for the first queue item the lab can run now, or None."""
+def next_item(queue: list, boards: dict, *, present: set, in_flight: set, state: dict, done: set = frozenset()):
+    """(item, board entry) for the first queue item the lab can run now, or None. `done`: (recipe, sha256) pairs main
+    already holds (feeder.done_on); the queue is only rewritten at 05Z, so a merged result must not run again (#2301)."""
     by_board = {b["board"]: b for b in boards.get("boards") or []}
     stranded, parked = state.get("stranded") or {}, state.get("parked") or {}
     for item in queue:
         b = by_board.get(item.get("board"))
         if b is None or b["serial"] not in present or b["serial"] in stranded:
+            continue
+        if (item["recipe"], item["sha256"]) in done:
             continue
         if item["recipe"] in in_flight or parked.get(item["recipe"]) == item["sha256"]:
             continue
@@ -95,7 +98,7 @@ def in_flight_recipes(gh=_gh) -> set:
 
 
 def one_pass(clone: Path, state: dict, env: dict, *, now: datetime) -> str:
-    from lab import publish, run
+    from lab import feeder, publish, run
     if str(env.get("JR_LAB", "")).strip() == "0":
         return "off"
     subprocess.run(["git", "-C", str(clone), "pull", "-q", "--ff-only"], capture_output=True, text=True, check=True)
@@ -111,7 +114,7 @@ def one_pass(clone: Path, state: dict, env: dict, *, now: datetime) -> str:
                           work=work, env=env)
             if canary_ok(lab):
                 unstrand(state, b["serial"])
-    pick = next_item(queue, doc, present=present, in_flight=in_flight_recipes(), state=state)
+    pick = next_item(queue, doc, present=present, in_flight=in_flight_recipes(), state=state, done=feeder.done_on(clone))
     if pick is None:
         return "idle"
     item, b = pick
