@@ -26,6 +26,7 @@ createServer((req, res) => {
     : path === "/parts/fixture-board-guide" ? boardWithGuide
     : path === "/parts/fixture-board-uncited" ? boardUncitedGuide
     : path === "/recipes" && url.searchParams.get("board") === "fixture-board" ? { results: [flashRecipe] }
+    : path === "/recipes" && url.searchParams.get("firmware") === flashRecipe.firmware ? { results: [flashRecipe] }
     : path === `/manifest/${flashRecipe.id}.json` ? flashManifest
     : path === "/buy/fixture-board" ? buyFixtureBoard
     : path.startsWith("/buy/") ? { board: path.split("/").pop(), entries: [] }
