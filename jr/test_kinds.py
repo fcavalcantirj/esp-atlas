@@ -33,9 +33,11 @@ def test_an_unknown_shape_is_no_kind(branch):
     assert kinds.kind_of(branch) is None
 
 
-def test_the_seven_kinds_and_their_policies_are_todays():
+def test_the_eight_kinds_and_their_policies_are_todays():
     k = kinds.KINDS
-    assert sorted(k) == ["bf", "bt", "demand", "heal", "quarantine", "research", "tick"]
+    assert sorted(k) == ["bf", "bt", "demand", "heal", "lab", "quarantine", "research", "tick"]
+    assert (k["lab"].owner_label, k["lab"].switch_flag, k["lab"].kill_variable, k["lab"].timeout_hours) == \
+        ("jr-data", "lab_automerge", "JR_LAB", 6)            # the hardware lab (2026-11-30)
     assert (k["bf"].owner_label, k["bf"].switch_flag, k["bf"].kill_variable, k["bf"].timeout_hours) == \
         ("jr-data", "backfill_automerge", "JR_TICK_AUTOMERGE", 6)
     assert (k["bt"].owner_label, k["bt"].switch_flag, k["bt"].kill_variable, k["bt"].timeout_hours) == \

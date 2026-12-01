@@ -42,6 +42,7 @@ jobs:
       !startsWith(github.head_ref, 'jr/tick-') &&
       !startsWith(github.head_ref, 'jr/research-') &&
       !startsWith(github.head_ref, 'jr/demand-') &&
+      !startsWith(github.head_ref, 'jr/lab-') &&
       github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     permissions:
@@ -206,6 +207,7 @@ jobs:
       !startsWith(github.head_ref, 'jr/tick-') &&
       !startsWith(github.head_ref, 'jr/research-') &&
       !startsWith(github.head_ref, 'jr/demand-') &&
+      !startsWith(github.head_ref, 'jr/lab-') &&
       github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     # this job runs the PR's code (its tests, pip install): it holds NO write token; the verdict leaves only as a

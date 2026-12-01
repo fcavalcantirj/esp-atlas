@@ -54,7 +54,7 @@ HUMAN_ONLY = ("jr/autonomy.json", "jr/kinds.py", ".github/", "scripts/code_canar
               "scripts/check_quotes.py", "scripts/g2_guard.py", "scripts/firmware_floor_audit.py", "jr/autoreview.py",
               "scripts/trusted_closure.py",
               # the hardware lab writes to real boards; the board list says which (docs/handovers/2026-11-30-jr-hardware-lab)
-              "jr/lab/", "jr/lab_boards.json",
+              "jr/lab/", "jr/lab_boards.json", "scripts/check_lab.py",
               # the model providers (SPEC-model-providers.md): the order, the no-shopping rule, the scrub, the key proxy
               "jr/providers.json", "jr/model_lanes.py", "jr/key_proxy.py",
               # SPEC-monetization.md §5: the guard that keeps money off facts is itself a trusted gate
@@ -74,7 +74,9 @@ TAG_PINNED = ("apps/core/src/esp_atlas_core/__init__.py", "apps/core/src/esp_atl
               "jr/board_doc_resolvers.py", "jr/board_image_extractors.py", "jr/board_manifest.py", "jr/claims_pio.py",
               "jr/claims_pio_sources.py", "jr/ledger.py", "jr/memory.py", "jr/normalize.py", "jr/notify.py",
               "jr/pam_leads.py", "jr/pending_prs.py", "jr/publish.py", "jr/research_queue.py", "jr/research_work.py",
-              "jr/review_routing.py", "jr/tools.py")
+              "jr/review_routing.py", "jr/tools.py",
+              # scripts/check_lab.py's (the hardware lab, 2026-11-30): the image validator and the capped fetch
+              "jr/esp_image.py", "jr/safe_fetch.py")
 
 
 def autonomy_path_for(state_root: Path | None) -> Path:
@@ -206,6 +208,11 @@ def decide(*, pr: int, head: str, verdict_json: str | None, repo_slug: str, now:
         if not dry_run:
             gh("pr", "edit", str(pr), "--repo", repo_slug, "--add-label", HUMAN_LABEL)
         return "no_machine_path"
+    if branch_kind and kinds.KINDS[branch_kind].owner_label == kinds.DATA_LABEL:
+        # #2298 review: a jr-data kind (bf, bt, lab) has its own switch, kill and checks in scripts/data_merge.py; a PASS
+        # here would merge it under code_automerge instead. No merge, no label: data_merge decides it
+        say(f"C3c {branch} is a {branch_kind} PR: scripts/data_merge.py owns it; the code canary never merges it")
+        return "data_merge_owns"
     held = human_only_paths(gh, repo_slug, pr)
     if held is None or held:
         say("C3b " + ("the changed files cannot be listed whole" if held is None else

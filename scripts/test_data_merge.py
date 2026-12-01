@@ -5,6 +5,7 @@ import json
 import pytest
 
 import data_merge as dm
+import kinds
 
 NOW = "2026-11-22T18:00:00Z"
 ON = {"autonomy": {"build_target_automerge": True}, "env": {}}
@@ -141,6 +142,31 @@ def test_the_workflow_installs_what_the_script_imports():
     installs = " ".join(str(s.get("run", "")) for s in steps[:run_at])
     for need in ("pyyaml", "jsonschema", "-e trusted/apps/core"):     # slice 4: core comes from the jr-trusted tag
         assert need in installs, need
+
+
+def test_the_workflow_installs_the_image_parser_the_lab_check_needs():
+    """#2298 review: the lab path (check_lab -> esp_image.validate_merged) imports the pinned esptool. Installed from the
+    tag (trusted form), like core, before data_merge runs."""
+    import yaml
+    from pathlib import Path
+    wf = yaml.safe_load((Path(__file__).resolve().parent.parent / ".github" / "workflows" / "jr-data-merge.yml").read_text())
+    steps = wf["jobs"]["decide"]["steps"]
+    run_at = next(i for i, s in enumerate(steps) if "scripts/data_merge.py" in str(s.get("run", "")))
+    installs = " ".join(str(s.get("run", "")) for s in steps[:run_at])
+    assert "-r trusted/jr/requirements-image.txt" in installs
+
+
+def test_every_kill_variable_of_the_kinds_data_merge_merges_reaches_its_step():
+    """#2298 review: load_switches reads each kind's kill variable from the environment; a variable the step does not
+    export is always '' there, so `JR_LAB=0` would not stop lab merges."""
+    import yaml
+    from pathlib import Path
+    wf = yaml.safe_load((Path(__file__).resolve().parent.parent / ".github" / "workflows" / "jr-data-merge.yml").read_text())
+    step = next(s for s in wf["jobs"]["decide"]["steps"] if "scripts/data_merge.py" in str(s.get("run", "")))
+    merged = [k for k in kinds.KINDS.values() if k.owner_label in (kinds.DATA_LABEL, kinds.QUARANTINE_LABEL)]
+    assert {k.name for k in merged} >= {"bf", "bt", "lab", "quarantine"}
+    for k in merged:
+        assert step["env"].get(k.kill_variable) == f"${{{{ vars.{k.kill_variable} }}}}", k.name
 
 
 # --- backfill PRs (root-cause plan, 2026-11-26): own switch, board-only scope, re-derived, fields counted ------------

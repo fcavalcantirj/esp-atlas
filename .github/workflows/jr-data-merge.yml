@@ -42,10 +42,13 @@ jobs:
           python-version: "3.12"
       # data_merge imports demand_canary, which reads frontmatter through esp_atlas_core (yaml, jsonschema).
       # 2026-11-23: without this step every run since #2007 failed (ModuleNotFoundError: No module named 'yaml').
+      # The lab path (check_lab -> jr/esp_image.py) needs the pinned image parser, from the tag like core (#2298 review).
       - name: Install what scripts/data_merge.py imports
-        run: pip install pyyaml jsonschema httpx pypdf && pip install -e trusted/apps/core
+        run: pip install pyyaml jsonschema httpx pypdf && pip install -e trusted/apps/core && pip install -r trusted/jr/requirements-image.txt
+      # Every kill variable of the kinds this merger handles (jr/kinds.py): one missing here reads as '' and cannot kill.
       - name: Decide and act on every labelled data PR
         env:
           GH_TOKEN: ${{ github.token }}
           JR_TICK_AUTOMERGE: ${{ vars.JR_TICK_AUTOMERGE }}
+          JR_LAB: ${{ vars.JR_LAB }}
         run: python3 -I trusted/scripts/data_merge.py --apply --state-root main

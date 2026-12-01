@@ -520,3 +520,20 @@ def test_the_switch_file_is_main_s_when_a_state_root_is_given(tmp_path):
     import demand_canary
     assert cc.autonomy_path_for(None) == demand_canary.AUTONOMY
     assert cc.autonomy_path_for(tmp_path) == tmp_path / "jr" / "autonomy.json"
+
+
+@pytest.mark.parametrize("branch", ["jr/lab-20261201-0500", "jr/tick-20261201-0500-bf", "jr/tick-20261201-0500-bt"])
+def test_a_pr_data_merge_owns_is_never_reviewed_or_merged_by_the_code_lane(autonomy, branch):
+    """#2298 review: a lab PR (machine_path=True) was an agent-review candidate and, on a PASS, a code-canary merge under
+    code_automerge, bypassing lab_automerge, JR_LAB and data_merge's check_lab. data_merge alone owns jr-data kinds."""
+    import agent_review
+    import kinds
+    assert kinds.KINDS[kinds.kind_of(branch)].owner_label == kinds.DATA_LABEL
+    pr = {"number": 7, "headRefName": branch, "headRefOid": "a" * 40, "baseRefName": "main", "isDraft": False,
+          "author": {"login": "espatlas-jr"}, "isCrossRepository": False, "labels": [{"name": kinds.DATA_LABEL}],
+          "createdAt": "2026-12-01T05:00:00Z", "updatedAt": "2026-12-01T05:00:00Z"}
+    assert agent_review.candidates([pr], {}) == []
+    gh = FakeGh(files=("data/recipes/m5cardputer-adv__unigeek/recipe.md",))
+    gh.branch = branch
+    assert run(autonomy(), gh, verdict()) == "data_merge_owns"
+    assert gh.writes() == []                                    # no merge, no label: data_merge decides it

@@ -31,7 +31,7 @@ GATES = ("scripts/check_claims.py", "scripts/check_quotes.py", "scripts/demand_g
          "scripts/receipt_guard.py", "scripts/tick_canary.py", "scripts/g2_guard.py", "scripts/ledger_guard.py",
          "scripts/jr_pr_guard.py", "scripts/validate_main.py", "scripts/code_canary.py", "scripts/data_merge.py",
          "jr/agent_review.py", "scripts/monetization_guard.py",
-         "scripts/funding_check.py")
+         "scripts/funding_check.py", "scripts/check_lab.py")
 
 
 def _resolve(root: Path, name: str) -> Path | None:

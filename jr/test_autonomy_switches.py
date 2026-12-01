@@ -29,7 +29,9 @@ def test_the_committed_switch_file_is_the_reviewed_autonomy_state():
         # (#2140) made the trusted check FAIL m5stamp-s3__cardputer-ai (the class removed on 2026-11-11)
         "build_target_shadow": True, "build_target_automerge": True,
         # 2026-11-26 night, owner: "WERE A MONTH IN THIS" — backfill merges ON; every board still needs the trusted re-derivation PASS
-        "backfill_automerge": True}
+        "backfill_automerge": True,
+        # 2026-11-30: the hardware lab's merges (jr/lab-*), OFF until the owner has read the first lab PRs
+        "lab_automerge": False}
     assert cw.stall_dispatch_allowed(REPO / "jr" / "autonomy.json", {}) is True
     assert cw.stall_dispatch_allowed(REPO / "jr" / "autonomy.json", {"JR_STALL_DISPATCH": "0"}) is False   # the kill
 

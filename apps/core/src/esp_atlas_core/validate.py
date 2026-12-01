@@ -156,6 +156,25 @@ def _check_recipe_part_sources(fm):
     return errors
 
 
+def _check_tested_cited(fm):
+    """Cite-or-omit for the hardware lab's `tested` fact (jr/lab, 2026-11-30): `tested.asset_url` and `tested.log_url`
+    each need a sources[] row with that field whose url IS that value (check_sources_live.py then proves both live)."""
+    tested = fm.get("tested")
+    if not isinstance(tested, dict):
+        return []
+    cited = {}
+    for source in fm.get("sources") or []:
+        if isinstance(source, dict) and isinstance(source.get("field"), str):
+            cited.setdefault(source["field"], set()).add(source.get("url"))
+    errors = []
+    for key in ("asset_url", "log_url"):
+        field = f"tested.{key}"
+        if tested.get(key) not in cited.get(field, set()):
+            errors.append(f"{field} has no source citing that url (add a sources[] entry with field '{field}' and "
+                          f"url {tested.get(key)!r})")
+    return errors
+
+
 def _check_platformio_definitions_cited(fm):
     """Cite-or-omit for a board's `platformio_definitions` (Jr redesign plan, 2026-11-22): the list is the only link
     from a build-target fact to the board, so it needs a sources[] entry with field 'platformio_definitions'."""
@@ -213,6 +232,7 @@ def validate_frontmatter(fm, kind, ids=None):
     errors.extend(_check_inheritance(fm, kind, known_ids() if ids is None else ids))
     if kind == "recipe":
         errors.extend(_check_recipe_part_sources(fm))
+        errors.extend(_check_tested_cited(fm))
     if kind == "board":
         errors.extend(_check_platformio_definitions_cited(fm))
     if kind == "firmware":
