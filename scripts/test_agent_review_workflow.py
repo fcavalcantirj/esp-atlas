@@ -310,3 +310,15 @@ def test_demand_snapshot_prs_are_neither_reviewed_nor_disarmed(jobs):
     assert "!startsWith(github.head_ref, 'jr/demand-')" in jobs["agent-review"]["if"]
     cond = jobs["disarm-on-push"]["if"]
     assert "!(startsWith(github.head_ref, 'jr/demand-') && !contains(github.event.pull_request.labels.*.name, 'jr-review'))" in cond
+
+
+def test_every_review_lane_skips_every_branch_the_subscription_lane_skips(jobs):
+    """#2298 review: a lab PR belongs to data_merge alone. Each Actions review job's condition excludes every prefix in
+    jr/agent_review.SKIP_PREFIXES, so no lane reviews (and no code canary merges) what another merger owns."""
+    import agent_review
+    reviewers = [n for n, j in jobs.items() if "github.event.label.name == 'review-fallback'" in str(j.get("if", ""))
+                 or "startsWith(github.head_ref, 'jr/research-')" in str(j.get("if", ""))]
+    assert len(reviewers) >= 2, reviewers
+    for name in reviewers:
+        for prefix in agent_review.SKIP_PREFIXES:
+            assert f"!startsWith(github.head_ref, '{prefix}')" in jobs[name]["if"], (name, prefix)

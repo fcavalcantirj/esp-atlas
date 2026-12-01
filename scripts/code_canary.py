@@ -208,6 +208,11 @@ def decide(*, pr: int, head: str, verdict_json: str | None, repo_slug: str, now:
         if not dry_run:
             gh("pr", "edit", str(pr), "--repo", repo_slug, "--add-label", HUMAN_LABEL)
         return "no_machine_path"
+    if branch_kind and kinds.KINDS[branch_kind].owner_label == kinds.DATA_LABEL:
+        # #2298 review: a jr-data kind (bf, bt, lab) has its own switch, kill and checks in scripts/data_merge.py; a PASS
+        # here would merge it under code_automerge instead. No merge, no label: data_merge decides it
+        say(f"C3c {branch} is a {branch_kind} PR: scripts/data_merge.py owns it; the code canary never merges it")
+        return "data_merge_owns"
     held = human_only_paths(gh, repo_slug, pr)
     if held is None or held:
         say("C3b " + ("the changed files cannot be listed whole" if held is None else

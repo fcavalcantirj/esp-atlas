@@ -454,7 +454,7 @@ def test_once_json_emits_structured_stdout_and_routes_human_output_to_stderr(mon
 
 def test_skip_prefixes_come_from_kinds_registry():
     import kinds
-    assert ar.SKIP_PREFIXES == (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.DEMAND_PREFIX)
+    assert ar.SKIP_PREFIXES == (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.DEMAND_PREFIX, kinds.LAB_PREFIX)
     # Verify agent_review actually imports kinds instead of keeping its own literals
     assert getattr(ar, "kinds", None) is kinds
 

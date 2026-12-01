@@ -43,7 +43,7 @@ FALLBACK_PER_DAY = 3
 # a heal PR is code: the agent reviews it too (§1d, 2026-11-18). A demand snapshot is bookkeeping whose owner is the
 # publisher's auto-merge: reviewing it handed it to the code canary's sweep, which disarmed it hourly (#2057,
 # 2026-11-26), so it is skipped like a tick PR
-SKIP_PREFIXES = (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.DEMAND_PREFIX)
+SKIP_PREFIXES = (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.DEMAND_PREFIX, kinds.LAB_PREFIX)   # lab: data_merge owns it
 # Only the reviewers' own accounts carry a verdict: the Jr bot (subscription lane, the runner's GH_TOKEN) and
 # GitHub Actions (API lane, the workflow token). The repo is public: a marker comment from anyone else — a
 # PR's author included — is ignored, never a PASS (review BLOCK of #1809, 2026-11-19). A fork's workflow
