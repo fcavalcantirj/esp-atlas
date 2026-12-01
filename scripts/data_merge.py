@@ -199,12 +199,12 @@ def decide(pr: dict, st: dict, *, switches: dict, now: str) -> dict:
         if lr.get("recipes") != recipes:
             return gate(f"check_lab saw {lr.get('recipes')} recipes, the PR changes {recipes}")
         if lr.get("inconclusive"):
-            # a fetch failed: a lab or network failure is never a verdict. Wait; past the kind's timeout the PR is
+            # a fetch failed or the image parser is missing: a lab, network or setup failure is never a verdict. Wait; past the kind's timeout the PR is
             # closed as jr-timeout (a re-queue, never a veto)
             hours = kinds.KINDS["lab"].timeout_hours
             if _hours(pr.get("createdAt") or now, now) > hours:
                 return out("close-timeout", "check_lab stayed INCONCLUSIVE past the timeout: " + "; ".join(lr.get("problems") or [])[:200])
-            return out("wait", "check_lab INCONCLUSIVE (a fetch failed): " + "; ".join(lr.get("problems") or [])[:200])
+            return out("wait", "check_lab INCONCLUSIVE: " + "; ".join(lr.get("problems") or [])[:200])
         if lr.get("pass") != recipes:
             return gate("check_lab does not pass every recipe: " + "; ".join(lr.get("problems") or [])[:240])
         if recipes > MAX_FACTS_PER_PR:
