@@ -15,6 +15,8 @@ export interface ResendConfig {
   replyTo?: string;
   base?: string;
   fetch?: typeof fetch;
+  /** Milliseconds between calls (the weekly digest's batch; Resend allows 10 requests/s per team). 0 = none. */
+  paceMs?: number;
 }
 
 export type SubscribeResult = { ok: true } | { ok: false; reason: "topic_refused" | "provider_error" };
@@ -24,11 +26,31 @@ interface Named {
   name: string;
 }
 
+/** A Broadcast as Resend lists it (GET /broadcasts). */
+export interface BroadcastSummary {
+  id: string;
+  name?: string;
+  status?: string;
+  created_at?: string;
+}
+
+export interface DraftBroadcast {
+  name: string;
+  segment_id: string;
+  topic_id: string;
+  from: string;
+  subject: string;
+  text: string;
+  html: string;
+  reply_to?: string[];
+}
+
 export function createResend(cfg: ResendConfig) {
   const base = (cfg.base ?? DEFAULT_BASE).replace(/\/+$/, "");
   const doFetch = cfg.fetch ?? fetch;
 
   async function call(method: string, path: string, body?: unknown): Promise<{ status: number; data: unknown }> {
+    if (cfg.paceMs) await new Promise((r) => setTimeout(r, cfg.paceMs));
     try {
       const res = await doFetch(`${base}${path}`, {
         method,
@@ -51,12 +73,12 @@ export function createResend(cfg: ResendConfig) {
   const ok = (status: number) => status >= 200 && status < 300;
 
   /** Every item of a Resend list endpoint, following `has_more` / `after`. Null on any failure. */
-  async function listAll(path: string): Promise<Named[] | null> {
-    const out: Named[] = [];
+  async function listAll<T extends { id: string } = Named>(path: string): Promise<T[] | null> {
+    const out: T[] = [];
     let after = "";
     for (let page = 0; page < 50; page++) {
       const r = await call("GET", `${path}?limit=100${after ? `&after=${encodeURIComponent(after)}` : ""}`);
-      const d = r.data as { data?: Named[]; has_more?: boolean } | null;
+      const d = r.data as { data?: T[]; has_more?: boolean } | null;
       if (!ok(r.status) || !d || !Array.isArray(d.data)) return null;
       out.push(...d.data);
       if (!d.has_more || d.data.length === 0) return out;
@@ -66,7 +88,7 @@ export function createResend(cfg: ResendConfig) {
   }
 
   async function findOrCreate(path: string, name: string, create: Record<string, unknown>): Promise<{ id?: string; refused?: boolean }> {
-    const items = await listAll(path);
+    const items = await listAll<Named>(path);
     if (items === null) return {};
     const found = items.find((x) => x.name === name);
     if (found) return { id: found.id };
@@ -128,7 +150,44 @@ export function createResend(cfg: ResendConfig) {
       });
       return ok(r.status);
     },
+
+    // The weekly digest (SPEC-monetization.md §7). It only reads segments and topics (a board nobody confirmed has no
+    // topic and gets no email) and writes Broadcasts. A provider failure throws ProviderError.
+    async segmentId(): Promise<string | null> {
+      const items = await listAll<Named>("/segments");
+      if (items === null) throw new ProviderError("segments");
+      return items.find((x) => x.name === SEGMENT_NAME)?.id ?? null;
+    },
+    async topicIds(): Promise<Map<string, string>> {
+      const items = await listAll<Named>("/topics");
+      if (items === null) throw new ProviderError("topics");
+      return new Map(items.filter((t) => t.name?.startsWith(TOPIC_PREFIX)).map((t) => [t.name.slice(TOPIC_PREFIX.length), t.id]));
+    },
+    async broadcasts(): Promise<BroadcastSummary[]> {
+      const items = await listAll<BroadcastSummary>("/broadcasts");
+      if (items === null) throw new ProviderError("broadcasts");
+      return items;
+    },
+    async createDraft(b: DraftBroadcast): Promise<string> {
+      const r = await call("POST", "/broadcasts", { ...b, send: false });
+      const id = (r.data as { id?: string } | null)?.id;
+      if (!ok(r.status) || !id) throw new ProviderError(`create (HTTP ${r.status})`);
+      return id;
+    },
+    /** True when Resend accepted the send; false when it refused (already sent by another run, say). */
+    async sendBroadcast(id: string): Promise<boolean> {
+      return ok((await call("POST", `/broadcasts/${encodeURIComponent(id)}/send`, {})).status);
+    },
+    async removeDraft(id: string): Promise<boolean> {
+      return ok((await call("DELETE", `/broadcasts/${encodeURIComponent(id)}`)).status);
+    },
   };
+}
+
+export class ProviderError extends Error {
+  constructor(what: string) {
+    super(`resend: ${what}`);
+  }
 }
 
 function escapeHtml(s: string): string {
