@@ -5,7 +5,8 @@ import PartDetailView from "@/components/part/PartDetailView";
 import PartViewTracker from "@/components/part/PartViewTracker";
 import type { RecipeRow } from "@/components/RecipeGroupList";
 import type { Firmware } from "@/lib/api";
-import { dataOrThrow, fetchAllPartsResult, fetchAllRecipes, fetchFirmwareList, fetchPartDetail, fetchRecipesForBoard } from "@/lib/api-server";
+import { dataOrThrow, fetchAllPartsResult, fetchAllRecipes, fetchBuy, fetchFirmwareList, fetchPartDetail, fetchRecipesForBoard } from "@/lib/api-server";
+import { buyLinks as resolveBuyLinks, type BuyLink } from "@/lib/buy";
 import { siblingBoards, type Sibling } from "@/lib/sibling-boards";
 import { firmwareForChip } from "@/lib/chip-firmware";
 import { detailRobots } from "@/lib/detail-robots";
@@ -44,6 +45,13 @@ async function fetchBoardFirmwareRows(
 // yields no rows, so the section simply doesn't render. A failed fetch throws (see above).
 async function fetchChipFirmware(socId: string): Promise<Firmware[]> {
   return firmwareForChip(dataOrThrow(await fetchFirmwareList(), "Firmware API").results, socId);
+}
+
+// Where to buy (SPEC-monetization.md §2). Optional by design: any failure renders no card instead of failing the page,
+// and the owner's affiliate tags are applied here, on the server, from env (never shipped to the browser as config).
+async function fetchBuyLinks(boardId: string): Promise<BuyLink[]> {
+  const result = await fetchBuy(boardId);
+  return result.status === "ok" ? resolveBuyLinks(result.data.entries, process.env) : [];
 }
 
 // The board's cited download_mode frontmatter (mode/steps/note), for the flash
@@ -95,9 +103,9 @@ export default async function PartPage({ params }: PageProps<"/parts/[id]">) {
   // The board's cited USB connector feeds the flash panel's plug-in hint; absent on many records (cite-or-omit).
   const usbConnector = asString(fmObject(result.data.frontmatter, "usb")?.connector);
   const downloadMode = downloadModeFromFrontmatter(result.data.frontmatter);
-  const boardFirmwareRows = result.data.type === "board"
-    ? await fetchBoardFirmwareRows(id, result.data.name, usbConnector, downloadMode)
-    : null;
+  const [boardFirmwareRows, buyLinks] = result.data.type === "board"
+    ? await Promise.all([fetchBoardFirmwareRows(id, result.data.name, usbConnector, downloadMode), fetchBuyLinks(id)])
+    : [null, [] as BuyLink[]];
   const chipFirmware = result.data.type === "soc" ? await fetchChipFirmware(id) : [];
   // A board with no recipe links other boards on its chip that have some, as navigation only (site-360 leftovers
   // S4). An unreadable list shows no section: the honest empty state, never a thrown page.
@@ -111,7 +119,7 @@ export default async function PartPage({ params }: PageProps<"/parts/[id]">) {
     <main id="main" className="container" tabIndex={-1}>
       <JsonLd data={partGraph(result.data)} />
       <PartViewTracker part={result.data} />
-      <PartDetailView part={result.data} boardFirmwareRows={boardFirmwareRows} chipFirmware={chipFirmware} siblings={siblings} />
+      <PartDetailView part={result.data} boardFirmwareRows={boardFirmwareRows} chipFirmware={chipFirmware} siblings={siblings} buyLinks={buyLinks} />
     </main>
   );
 }

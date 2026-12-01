@@ -1974,6 +1974,23 @@ input[type="checkbox"]:checked::after {
   color: var(--accent);
 }
 
+/* Where to buy (SPEC-monetization.md §2): the affiliate disclosure sits next to its link. */
+.buy-affiliate {
+  margin-left: 0.5rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.buy-note {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 .sources-list {
   list-style: none;
   display: flex;

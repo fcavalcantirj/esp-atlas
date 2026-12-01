@@ -59,6 +59,8 @@ export type EventName =
   // Above-the-fold board-page CTA that jumps to #board-firmware (see BoardFlashCta) --
   // distinct from flash_open (fired per-recipe by FlashAction further down the page).
   | "board_flash_cta_click"
+  // Where to buy (SPEC-monetization.md §2): a click on the maker's store link in the part page's buy card.
+  | "buy_click"
   // Verify rail (SPEC-verify.md): connect, result, and serial monitor use.
   | "verify_connect"
   | "verify_result"

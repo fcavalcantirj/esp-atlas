@@ -11,6 +11,7 @@
     "search": {"pages": ["/", "/wizard"], "page_prefixes": [], "events": ["search_submit"]},
     "wizard": {"pages": ["/wizard"], "page_prefixes": [], "events": ["wizard_submit", "relax_filter"]},
     "compare": {"pages": ["/compare"], "page_prefixes": [], "events": ["compare_add", "compare_view"]},
+    "where_to_buy": {"pages": [], "page_prefixes": ["/parts/"], "events": ["buy_click"]},
     "atlas": {"pages": ["/atlas"], "page_prefixes": [], "events": ["atlas_lens_select", "atlas_inspect", "atlas_recipe_inspect", "atlas_lookup", "atlas_search", "atlas_handoff"]}
   },
   "low_use_acting_users": 5,

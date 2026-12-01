@@ -21,7 +21,8 @@ export default defineConfig({
       command: "npm run dev -- --webpack --hostname 127.0.0.1 --port 4186",
       url: "http://127.0.0.1:4186",
       timeout: 120_000,
-      env: { API_INTERNAL_URL: "http://127.0.0.1:8766", NEXT_PUBLIC_API_URL: "http://127.0.0.1:8766", NEXT_PUBLIC_GA_ENABLED: "0" },
+      env: { API_INTERNAL_URL: "http://127.0.0.1:8766", NEXT_PUBLIC_API_URL: "http://127.0.0.1:8766", NEXT_PUBLIC_GA_ENABLED: "0",
+        AFFILIATE_EXAMPLE_COM: "ref=esp-atlas-test" },
     },
   ],
 });
