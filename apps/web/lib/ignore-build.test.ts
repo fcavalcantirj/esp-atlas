@@ -28,8 +28,8 @@ function repo(): { root: string; base: string } {
   git(root, "config", "user.name", "t");
   for (const rel of ["apps/web/app/page.tsx", "data/firmware/x/firmware.md", "schema/board.schema.json",
                      "apps/core/src/esp_atlas_core/x.py", "apps/api/src/esp_atlas_api/x.py",
-                     "jr/proposed_ledger.json", "docs/telemetry/data-trend.jsonl", "jr/tick.py", "SPEC.md", "llms.txt",
-                     ".github/FUNDING.yml", "docs/telemetry/recipes-seen.json"]) {
+                     "jr/proposed_ledger.json", "docs/telemetry/data-trend.jsonl", "docs/telemetry/home-order.json",
+                     "jr/tick.py", "SPEC.md", "llms.txt", ".github/FUNDING.yml", "docs/telemetry/recipes-seen.json"]) {
     put(root, rel, "v1\n");
   }
   git(root, "add", "-A");
@@ -64,6 +64,12 @@ test("a change to anything the site is built from deploys", () => {
                      "docs/telemetry/recipes-seen.json"]) {   // the digest cron reads it from the bundle (SPEC-monetization.md §7)
     assert.equal(change(rel), 1, rel);
   }
+});
+
+test("a new home card order deploys: the build copies docs/telemetry/home-order.json into the site", () => {
+  // site-360 S2b (2026-11-30): the tick writes the order weekly as bookkeeping; a merge that changed only this file
+  // was skipped, so the live home kept the old order until something else happened to deploy
+  assert.equal(change("docs/telemetry/home-order.json"), 1);
 });
 
 test("it compares with the last SUCCESSFUL deployment, so a skipped or failed content change is not lost", () => {

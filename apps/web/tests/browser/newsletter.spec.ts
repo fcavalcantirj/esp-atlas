@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
 // The newsletter (SPEC-monetization.md §4) end to end against a fake Resend (tests/fixtures/newsletter-provider.mjs on
 // :8767): the form shows, a submit mails one confirmation link and stores nothing, the link subscribes the address to
@@ -94,6 +94,79 @@ test("a topic the provider refuses subscribes nobody and the page says so", asyn
   await expect(page.locator("main p[data-status='error']")).toContainText("nothing was stored");
   expect((await state(page)).contacts.some((c) => c.email === email)).toBe(false);
   expect(seen.some((e) => e.startsWith("[analytics] newsletter_confirmed"))).toBe(false);
+});
+
+// The top call to action (SPEC-monetization.md §4, owner 2026-12-01): in the page flow and above the fold at 390x844 and
+// 1440x900, before Specifications; a click scrolls to the form, focuses its first field and fires newsletter_cta_click.
+async function firstScreen(page: Page, info: TestInfo) {
+  if (info.project.name === "desktop") await page.setViewportSize({ width: 1440, height: 900 });
+}
+
+async function expectAboveTheFoldInFlow(page: Page) {
+  const cta = page.locator(".newsletter-cta");
+  await expect(cta).toBeVisible();
+  const box = (await cta.boundingBox())!;
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  expect(await cta.evaluate((el) => getComputedStyle(el).position)).toBe("static");
+  return cta;
+}
+
+test("board page: the top CTA sits above the fold and jumps to the form, which still subscribes", async ({ page }, info) => {
+  await firstScreen(page, info);
+  const seen = analytics(page);
+  await page.goto("/parts/fixture-board");
+  const cta = await expectAboveTheFoldInFlow(page);
+  await expect(cta).toContainText("Get new firmware for Fixture board by email");
+  expect(await cta.evaluate((el) => {
+    const specs = document.querySelector('section[aria-label="Specifications"]');
+    return !!specs && Boolean(el.compareDocumentPosition(specs) & Node.DOCUMENT_POSITION_FOLLOWING);
+  })).toBe(true);
+  if (process.env.SHOTS_DIR) {
+    for (const scheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.screenshot({ path: `${process.env.SHOTS_DIR}/m2-cta-${info.project.name}-${scheme}.png` });
+    }
+  }
+  const link = cta.getByRole("link", { name: "Subscribe" });
+  await expect(link).toHaveAttribute("href", "#newsletter");
+  await expect(link).toHaveAccessibleDescription("Get new firmware for Fixture board by email");
+  await link.click();
+  const email = page.locator("section.newsletter").getByRole("textbox", { name: "Email" });
+  await expect(email).toBeFocused();
+  await expect(email).toBeInViewport();
+  await expect.poll(() => seen).toContain("[analytics] newsletter_cta_click {part_id: fixture-board, surface: board}");
+  await signUp(page, `cta-${info.project.name}@example.com`);
+  expect((await state(page)).emails.filter((m) => m.to.includes(`cta-${info.project.name}@example.com`))).toHaveLength(1);
+});
+
+test("the CTA's jump is instant under prefers-reduced-motion and smooth otherwise", async ({ page }, info) => {
+  await firstScreen(page, info);
+  await page.goto("/parts/fixture-board");
+  await expect(page.locator(".newsletter-cta")).toBeVisible();
+  // Read the scroll position in the same task as the click: an instant jump has already moved, a smooth one has not.
+  const jump = () => page.evaluate(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    document.querySelector<HTMLAnchorElement>(".newsletter-cta a")!.click();
+    return window.scrollY;
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await jump()).toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  expect(await jump()).toBe(0);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await expect(page.locator("section.newsletter").getByRole("textbox", { name: "Email" })).toBeFocused();
+});
+
+test("firmware page: the top CTA sits under the lead line and focuses the form", async ({ page }, info) => {
+  await firstScreen(page, info);
+  const seen = analytics(page);
+  await page.goto("/firmware/fixture-00");
+  const cta = await expectAboveTheFoldInFlow(page);
+  await expect(cta).toContainText("Get new firmware for Fixture board by email");
+  await cta.getByRole("link", { name: "Subscribe" }).click();
+  await expect(page.locator("section.newsletter").getByRole("textbox", { name: "Email" })).toBeFocused();
+  await expect.poll(() => seen).toContain("[analytics] newsletter_cta_click {part_id: fixture-board, surface: firmware}");
 });
 
 test("a forged confirmation link subscribes nobody", async ({ page }) => {

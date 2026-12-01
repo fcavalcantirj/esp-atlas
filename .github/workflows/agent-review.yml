@@ -5,7 +5,10 @@ name: agent-review
 #   - PRIMARY: the runner's coding delegate on the Claude subscription, `jr/agent_review.py once` (hourly on
 #     the runner, not in this file). It posts the verdict as ONE comment starting with the marker
 #     `<!-- agent-review verdict -->`.
-#   - FALLBACK (this file's `agent-review` job): the Claude Code CLI run directly (`claude -p`) with the
+#   - FALLBACK, OpenAI first (SPEC-model-providers.md, amended 2026-11-30): `review-tests` runs the PR's touched
+#     tests with no secret; `agent-review-openai` makes one OpenAI call from the jr-trusted tag through a key proxy
+#     (key user `jr-key`, reviewer user `jr-agent`); only on a recorded OpenAI failure does the Claude job below run.
+#   - The Claude job (`agent-review`): the Claude Code CLI run directly (`claude -p`) with the
 #     repository secret ANTHROPIC_API_KEY, ONLY for a PR the runner labelled `review-fallback` because its
 #     lane was down (no subscription token, usage limit, auth failure), at most a few a day. It posts the
 #     same comment. NEVER through `anthropics/claude-code-action`: Anthropic bills the Action as Claude Code,
@@ -29,9 +32,175 @@ permissions:
   id-token: write
 
 jobs:
-  agent-review:
-    # The API lane: only the runner's `review-fallback` label starts it, never a push.
+  review-tests:
+    # The OpenAI review's evidence (SPEC-model-providers.md rule 5): the PR's touched Python tests at its exact head,
+    # run with NO secret and a read-only token. Only their output leaves, as an artifact; the keyed job below never
+    # runs the PR's code.
     if: >-
+      github.event_name == 'pull_request' &&
+      github.event.label.name == 'review-fallback' &&
+      !startsWith(github.head_ref, 'jr/tick-') &&
+      !startsWith(github.head_ref, 'jr/research-') &&
+      !startsWith(github.head_ref, 'jr/demand-') &&
+      github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install what the touched tests import (the packages CI's tests job installs)
+        run: pip install pyyaml jsonschema requests pytest pytrends httpx pypdf && pip install -e apps/core[test] -e apps/api[test] -e apps/cli[test] && pip install -r jr/requirements-claims.txt
+      - name: Run the touched Python test files at the head (their output is the review's evidence)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/review"
+          out="$RUNNER_TEMP/review/tests.txt"
+          files="$(git diff --name-only --diff-filter=d "$BASE_SHA...$HEAD_SHA" | grep -E '(^|/)test_[^/]*\.py$' || true)"
+          if [ -z "$files" ]; then
+            echo "(no Python test file changed at this head)" > "$out"
+          else
+            set +e
+            # shellcheck disable=SC2086
+            PYTHONPATH=apps/core/src:jr:scripts timeout 900 python -m pytest -q -p no:cacheprovider $files > "$out.raw" 2>&1
+            rc=$?
+            set -e
+            { echo "\$ python -m pytest -q $(echo $files)"; echo "exit $rc"; tail -c 30000 "$out.raw"; } > "$out"
+          fi
+          tail -n 5 "$out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-tests
+          path: ${{ runner.temp }}/review/tests.txt
+          retention-days: 3
+
+  agent-review-openai:
+    # The FIRST provider (jr/providers.json): one OpenAI Responses call, no tools, from the jr-trusted tag's
+    # jr/model_lanes.py. The PR is never checked out here. Only the proxy step holds the key; it gives it to a user
+    # `jr-key` that runs the tag's key proxy, and the review runs as a user `jr-agent` that cannot sudo, cannot read
+    # jr-key's files or processes, and holds nothing. Exit 3 from the review = a recorded provider failure: the
+    # Claude job below reviews instead. A BLOCK is final.
+    needs: review-tests
+    if: always() && needs.review-tests.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      verdict: ${{ steps.review.outputs.verdict }}
+      fallback: ${{ steps.review.outputs.fallback }}
+    steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        if: needs.review-tests.result == 'success'
+        with:
+          name: review-tests
+          path: ${{ runner.temp }}/in
+      - name: The PR's diff and body (the job's read-only token)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/in"
+          [ -f "$RUNNER_TEMP/in/tests.txt" ] || echo "(the keyless test job did not finish; no test output)" > "$RUNNER_TEMP/in/tests.txt"
+          gh pr diff "$PR_NUMBER" --repo "$REPO" > "$RUNNER_TEMP/in/diff.txt"
+          gh pr view "$PR_NUMBER" --repo "$REPO" --json body --jq .body > "$RUNNER_TEMP/in/body.txt"
+      - name: Key user, agent user, and the key proxy (the only step that holds the key)
+        id: proxy
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "no OPENAI_API_KEY secret: the Claude job reviews this PR"
+            exit 0
+          fi
+          py="$(command -v python3)"
+          # two users with no sudo rights and outside the docker group
+          sudo useradd --create-home --shell /usr/sbin/nologin jr-key
+          sudo useradd --create-home --shell /usr/sbin/nologin jr-agent
+          sudo chmod 700 /home/jr-key
+          sudo install -d -m 700 -o jr-key -g jr-key /home/jr-key/proxy
+          # the TAG's proxy, never the PR's copy (a PR could edit it to leak the key)
+          sudo install -m 600 -o jr-key -g jr-key trusted/jr/key_proxy.py /home/jr-key/proxy/key_proxy.py
+          printf 'OPENAI_API_KEY=%s\n' "$OPENAI_API_KEY" | sudo -u jr-key sh -c 'umask 077; cat > /home/jr-key/openai.env'
+          sudo -u jr-key -H sh -c 'set -a; . /home/jr-key/openai.env; set +a; exec "$0" -I /home/jr-key/proxy/key_proxy.py --port 18765 --state /home/jr-key/cap.json --max-per-day 40' "$py" > /dev/null 2>&1 &
+          code=000
+          for _ in $(seq 1 40); do
+            code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18765/ || true)"
+            [ "$code" = "403" ] && break
+            sleep 0.5
+          done
+          [ "$code" = "403" ] || { echo "::error::the key proxy did not start"; exit 1; }
+          # the proofs: each line fails the job when the isolation is not real
+          if sudo -u jr-agent sudo -n true 2>/dev/null; then echo "::error::jr-agent can sudo"; exit 1; fi
+          if sudo -u jr-agent cat /home/jr-key/openai.env > /dev/null 2>&1; then echo "::error::jr-agent reads the key file"; exit 1; fi
+          pid="$(pgrep -u jr-key -f key_proxy.py | head -n1)"
+          if sudo -u jr-agent cat "/proc/$pid/environ" > /dev/null 2>&1; then echo "::error::jr-agent reads the proxy's environment"; exit 1; fi
+          if id -nG jr-agent | grep -qwE 'docker|sudo|adm'; then echo "::error::jr-agent is in a privileged group"; exit 1; fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+      - name: Stage the tag's reviewer and the inputs where jr-agent can read them
+        if: steps.proxy.outputs.configured == 'true'
+        run: |
+          sudo install -d -m 755 /opt/jr-review /opt/jr-review/jr /opt/jr-review/docs /opt/jr-review/in
+          sudo install -m 644 trusted/jr/model_lanes.py trusted/jr/providers.json /opt/jr-review/jr/
+          sudo install -m 644 trusted/docs/REVIEW-CONTRACT.md /opt/jr-review/docs/
+          sudo install -m 644 "$RUNNER_TEMP/in/diff.txt" "$RUNNER_TEMP/in/body.txt" "$RUNNER_TEMP/in/tests.txt" /opt/jr-review/in/
+      - name: The OpenAI review (jr-agent, through the proxy; this step holds no key)
+        id: review
+        env:
+          CONFIGURED: ${{ steps.proxy.outputs.configured }}
+          JR_PROVIDER_OPENAI: ${{ vars.JR_PROVIDER_OPENAI }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$CONFIGURED" != "true" ]; then
+            { echo "verdict="; echo "fallback=true"; } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          py="$(command -v python3)"
+          set +e
+          sudo -u jr-agent env -i PATH=/usr/bin:/bin HOME=/home/jr-agent JR_OPENAI_BASE_URL=http://127.0.0.1:18765/v1 \
+            JR_PROVIDER_OPENAI="$JR_PROVIDER_OPENAI" "$py" -I /opt/jr-review/jr/model_lanes.py review \
+            --repo-slug "$REPO" --pr "$PR_NUMBER" --head "$HEAD_SHA" --diff /opt/jr-review/in/diff.txt \
+            --body /opt/jr-review/in/body.txt --tests /opt/jr-review/in/tests.txt \
+            --contract /opt/jr-review/docs/REVIEW-CONTRACT.md --state-dir /home/jr-agent/state > "$RUNNER_TEMP/verdict.json"
+          rc=$?
+          set -e
+          case "$rc" in
+            0) { echo "verdict=$(head -n1 "$RUNNER_TEMP/verdict.json")"; echo "fallback=false"; } >> "$GITHUB_OUTPUT" ;;
+            3) { echo "verdict="; echo "fallback=true"; } >> "$GITHUB_OUTPUT"; echo "OpenAI did not answer: the Claude job reviews" ;;
+            *) echo "::error::the OpenAI review step failed (exit $rc): nothing is posted and nothing else reviews"; exit 1 ;;
+          esac
+
+  agent-review:
+    # The SECOND provider: only after a recorded OpenAI fallback (no key, killed, or a provider failure).
+    # The API lane: only the runner's `review-fallback` label starts it, never a push.
+    needs: agent-review-openai
+    if: >-
+      always() &&
+      needs.agent-review-openai.outputs.fallback == 'true' &&
       github.event_name == 'pull_request' &&
       github.event.label.name == 'review-fallback' &&
       !startsWith(github.head_ref, 'jr/tick-') &&
@@ -54,7 +223,10 @@ jobs:
           persist-credentials: false
       - name: Is the fallback reviewer configured?
         id: key
+        env:
+          JR_PROVIDER_ANTHROPIC: ${{ vars.JR_PROVIDER_ANTHROPIC }}
         run: |
+          if [ "$JR_PROVIDER_ANTHROPIC" = "0" ]; then echo "configured=false" >> "$GITHUB_OUTPUT"; echo "JR_PROVIDER_ANTHROPIC=0: the Claude reviewer is killed"; exit 0; fi
           if [ -z "${{ secrets.ANTHROPIC_API_KEY }}" ]; then echo "configured=false" >> "$GITHUB_OUTPUT"; echo "no ANTHROPIC_API_KEY secret: the API lane cannot review; the PR waits for the subscription lane"; else echo "configured=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
         if: steps.key.outputs.configured == 'true'
@@ -164,10 +336,11 @@ jobs:
           PY
 
   agent-review-post:
-    # posts the API lane's verdict with MAIN's code in a fresh job: no file the reviewed PR wrote or ran is here.
-    # Runs even when the review produced no verdict, to release the fallback label (else neither lane reviews the PR)
-    needs: agent-review
-    if: always() && needs.agent-review.result != 'skipped'
+    # posts the API lane's verdict (OpenAI's, or Claude's after an OpenAI fallback) with the tag's code in a fresh
+    # job: no file the reviewed PR wrote or ran is here. Runs even when no verdict came back, to release the fallback
+    # label (else neither lane reviews the PR)
+    needs: [agent-review-openai, agent-review]
+    if: always() && needs.agent-review-openai.result != 'skipped'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -186,19 +359,20 @@ jobs:
         with:
           python-version: "3.12"
       - name: No verdict came back — release the fallback label so the runner lane can pick the PR up again
-        if: needs.agent-review.outputs.verdict == ''
+        if: (needs.agent-review-openai.outputs.verdict || needs.agent-review.outputs.verdict) == ''
         env:
           GH_TOKEN: ${{ secrets.ESPATLAS_JR_TOKEN || github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
         run: gh pr edit "$PR_NUMBER" --repo "$REPO" --remove-label review-fallback
       - name: Post the verdict as the marker comment (api lane) and release the fallback label
-        if: needs.agent-review.outputs.verdict != ''
+        if: (needs.agent-review-openai.outputs.verdict || needs.agent-review.outputs.verdict) != ''
         env:
           GH_TOKEN: ${{ secrets.ESPATLAS_JR_TOKEN || github.token }}
-          VERDICT_JSON: ${{ needs.agent-review.outputs.verdict }}
+          VERDICT_JSON: ${{ needs.agent-review-openai.outputs.verdict || needs.agent-review.outputs.verdict }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: python3 -I trusted/jr/agent_review.py comment --pr "$PR_NUMBER" --lane api
+        # --provider/--model name the Claude reviewer only when the verdict names no provider (the claude -p step's)
+        run: python3 -I trusted/jr/agent_review.py comment --pr "$PR_NUMBER" --lane api --provider anthropic --model claude-opus-5-5
 
   disarm-on-push:
     # a new head is a new review: any auto-merge a canary queued for the old head is switched off and the

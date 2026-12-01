@@ -15,7 +15,7 @@ import type { RecipeRow } from "@/components/RecipeGroupList";
 import TrackedLink from "@/components/TrackedLink";
 import WhereToBuy from "@/components/part/WhereToBuy";
 import type { BuyLink } from "@/lib/buy";
-import NewsletterSignup, { type SignupBoard } from "@/components/NewsletterSignup";
+import NewsletterSignup, { NewsletterCta, type SignupBoard } from "@/components/NewsletterSignup";
 import { citedGettingStarted } from "@/lib/getting-started";
 import VerifyBoard from "@/components/verify/VerifyBoard";
 import type { Firmware, PartDetail } from "@/lib/api";
@@ -68,6 +68,8 @@ export default function PartDetailView({
             last on the page and page_view -> flash_open conversion was ~0.
             (Renders nothing itself for non-board parts or empty/null rows.) */}
         <BoardFlashCta partType={part.type} partId={part.id} rows={boardFirmwareRows} />
+        {/* The newsletter's one-line CTA (SPEC-monetization.md §4): the form itself stays at the bottom. */}
+        {part.type === "board" && <NewsletterCta boards={newsletter} surface="board" />}
         {/* Specs + the picture first — what a maker wants to see the moment they land.
             Verify (Web Serial) moved to the bottom; the header CTA jumps to it. */}
         {part.type === "board" && <BoardImage part={part} />}

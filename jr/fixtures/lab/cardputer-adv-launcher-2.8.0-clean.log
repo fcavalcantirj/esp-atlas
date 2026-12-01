@@ -1,0 +1,35 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x403cd8b5
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10e8
+load:0x403c8700,len:0xc60
+load:0x403cb700,len:0x2fb4
+entry 0x403c88bc
+[boot] Turned on because (1= POWERON_RESET or 5==ESP_RST_DEEPSLEEP) --> 21
+ensureM5StackUiFlowNVSDefaults: default UiFlow keys created
+Settings stored in NVS successfully
+DEBUG: Cardputer ADV - Initializing TCA8418 keyboard
+DEBUG: Initializing I2C with SDA=8, SCL=9
+DEBUG: Scanning I2C bus...
+DEBUG: Found I2C device at address 0x18
+DEBUG: Found I2C device at address 0x34
+DEBUG: Found I2C device at address 0x69
+DEBUG: Found 3 I2C devices
+DEBUG: Attempting to initialize TCA8418 at address 0x34
+Failed to mount SDCARD
+NVS: Finding keys in NVS...
+Press the button to enter the Launcher!
+Press the button to enter the Launcher!
+Press the button to enter the Launcher!
+Press the button to enter the Launcher!
+Press the button to enter the Launcher!
+Press the button to enter the Launcher!
+Press the button to enter the Launcher!
+Press the button to enter the Launcher!
+Press the button to enter the Launcher!
+Press the button to enter the Launcher!
+Press the button to enter the Launcher!
+Type 'help' for Serial commands.

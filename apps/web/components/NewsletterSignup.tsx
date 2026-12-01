@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
+import { NEWSLETTER_ANCHOR, newsletterCtaParams, newsletterCtaText } from "@/lib/newsletter/cta";
 
 // "New firmware for your board" (SPEC-monetization.md §4). The form posts to our own route (no third-party script or
 // cookie); the address goes nowhere until its owner clicks the emailed confirmation link. An unticked consent box is
@@ -64,7 +65,7 @@ export default function NewsletterSignup({ boards, surface }: { boards: SignupBo
   }
 
   return (
-    <section className="newsletter" aria-labelledby={`newsletter-${surface}`}>
+    <section id={NEWSLETTER_ANCHOR} className="newsletter" aria-labelledby={`newsletter-${surface}`} tabIndex={-1}>
       <h2 id={`newsletter-${surface}`}>{single ? `New firmware for ${single.name}` : "New firmware for your board"}</h2>
       {state === "check_inbox" ? (
         <p className="newsletter-done" role="status">Check your inbox: we sent a link to confirm. Nothing is stored until you click it.</p>
@@ -99,6 +100,39 @@ export default function NewsletterSignup({ boards, surface }: { boards: SignupBo
         </form>
       )}
     </section>
+  );
+}
+
+/** The one-line call to action near the top of the page (SPEC-monetization.md §4, owner 2026-12-01). A real anchor to
+ *  the form, so it works without JS; with JS it scrolls there (instantly under reduced motion: the site's
+ *  `scroll-behavior: smooth` would otherwise animate even an "auto" scroll), focuses the first field still to fill and
+ *  fires `newsletter_cta_click`. In the page flow, never fixed: it cannot cover content. */
+export function NewsletterCta({ boards, surface }: { boards: SignupBoard[]; surface: "board" | "firmware" }) {
+  const text = newsletterCtaText(boards);
+  if (!text) return null;
+  const textId = `newsletter-cta-${surface}`;
+
+  function jump(e: React.MouseEvent<HTMLAnchorElement>) {
+    const section = document.getElementById(NEWSLETTER_ANCHOR);
+    if (!section) return;
+    e.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    section.scrollIntoView({ behavior: reduce ? "instant" : "smooth", block: "start" });
+    const field =
+      section.querySelector<HTMLElement>("select:invalid") ??
+      section.querySelector<HTMLElement>("input[type=email]") ??
+      section;
+    field.focus({ preventScroll: true });
+    track("newsletter_cta_click", newsletterCtaParams(boards, surface));
+  }
+
+  return (
+    <p className="newsletter-cta">
+      <span id={textId}>{text}</span>
+      <a href={`#${NEWSLETTER_ANCHOR}`} className="btn btn--sm newsletter-cta-btn" aria-describedby={textId} onClick={jump}>
+        Subscribe
+      </a>
+    </p>
   );
 }
 

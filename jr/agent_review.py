@@ -35,6 +35,7 @@ REPO = Path(__file__).resolve().parent.parent
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kinds  # noqa: E402
+import model_lanes  # noqa: E402
 
 MARKER = "<!-- agent-review verdict -->"
 FALLBACK_LABEL = "review-fallback"
@@ -48,7 +49,7 @@ SKIP_PREFIXES = (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.DEMAND_PREFIX)
 # PR's author included — is ignored, never a PASS (review BLOCK of #1809, 2026-11-19). A fork's workflow
 # token is read-only and cannot comment.
 TRUSTED_AUTHORS = ("espatlas-jr", "github-actions[bot]")
-LANES = ("subscription", "api")
+LANES = ("subscription", "api", "runner")     # runner = the OpenAI review on the runner (model_lanes)
 DOWN_PATTERNS = re.compile(r"CLAUDE_CODE_OAUTH_TOKEN|setup-token|usage limit|rate.?limit|too many requests|"
                            r"\b(401|403|429)\b|unauthori[sz]ed|authentication|credit balance|billing", re.I)
 PROMPT_PATH = REPO / "docs" / "ops" / "REVIEW-PROMPT.md"
@@ -71,7 +72,20 @@ def read_verdict(doc) -> dict | None:
         return None
     findings = doc.get("findings") if isinstance(doc.get("findings"), list) else []
     checked = doc.get("checked") if isinstance(doc.get("checked"), list) else []
-    return {"verdict": doc["verdict"], "head": doc["head"].lower(), "findings": findings, "checked": checked}
+    out = {"verdict": doc["verdict"], "head": doc["head"].lower(), "findings": findings, "checked": checked}
+    # provenance (SPEC-model-providers.md rule 2): which provider and model answered, and which provider failures
+    # sent the review to it; only well-formed values are kept (the comment is public and parsed by the canary)
+    if doc.get("provider") in model_lanes.PROVIDERS:
+        out["provider"] = doc["provider"]
+        if isinstance(doc.get("model"), str) and re.fullmatch(r"[A-Za-z0-9._-]{1,64}", doc["model"]):
+            out["model"] = doc["model"]
+    if isinstance(doc.get("failures"), list):
+        fails = [{"provider": f["provider"], "kind": f["kind"]} for f in doc["failures"]
+                 if isinstance(f, dict) and f.get("provider") in model_lanes.PROVIDERS
+                 and f.get("kind") in model_lanes.FAILURE_KINDS | {"killed", "cap"}]
+        if fails:
+            out["failures"] = fails
+    return out
 
 
 def _defang(text: str) -> str:
@@ -84,7 +98,10 @@ def render_comment(verdict: dict, lane: str) -> str:
     v = read_verdict(verdict)
     if v is None or lane not in LANES:
         raise ValueError("not a verdict, or unknown lane")
-    lines = [MARKER, f"**Agent review** ({lane} lane): **{v['verdict']}** at head `{v['head']}`."]
+    who = f", {v['provider']} {v.get('model', '')}".rstrip() if v.get("provider") else ""
+    lines = [MARKER, f"**Agent review** ({lane} lane{who}): **{v['verdict']}** at head `{v['head']}`."]
+    if v.get("failures"):
+        lines.append("Answered after: " + ", ".join(f"{f['provider']} {f['kind']}" for f in v["failures"]) + ".")
     if v["verdict"] == "BLOCK":
         lines.append("")
         for f in v["findings"]:
@@ -240,11 +257,14 @@ def snapshot_is_stale(gh, slug: str, number: int) -> bool | None:
 
 def run_once(*, gh, git, delegate, slug: str, now: datetime, state: dict, dry_run: bool = False,
              fallback_per_day: int = FALLBACK_PER_DAY, prompt: str | None = None, out=None,
-             review_python: str | None = None, contract: str | None = None) -> dict:
+             review_python: str | None = None, contract: str | None = None, model_review=None) -> dict:
     """One hourly pass: review the next unreviewed code PR (`candidates` order) on the subscription lane; on a DOWN lane,
     hand that PR to the API lane (label) within the daily budget. Returns a small report dict.
     `gh(*args) -> str`, `git(*args) -> str`, `delegate(task, repo_path, env) -> (returncode, delegate_verdict_dict,
-    review_verdict_text_or_None)`."""
+    review_verdict_text_or_None)`.
+    `model_review(number, head, worktree) -> model_lanes result | None` is the OpenAI step that runs FIRST when the
+    policy puts OpenAI first (SPEC-model-providers.md): its verdict is posted and final; only its recorded provider
+    failures hand the PR to the delegate, whose verdict then carries them."""
     out = out or sys.stdout
     say = lambda s: print(s, file=out)  # noqa: E731
     day = now.astimezone(timezone.utc).date().isoformat()
@@ -276,6 +296,32 @@ def run_once(*, gh, git, delegate, slug: str, now: datetime, state: dict, dry_ru
         git("fetch", "origin", f"pull/{number}/head")
         git("worktree", "add", "--detach", str(wt), "FETCH_HEAD")
         try:
+            first = None
+            if model_review is not None:
+                try:
+                    first = model_review(number, head, wt)
+                except model_lanes.ScrubRefused as e:
+                    say(f"agent-review: #{number}: {e}; nothing posted, not retried elsewhere")
+                    return {"outcome": "scrub_refused", "pr": number, "head": head, "state": state}
+                except Exception as e:  # noqa: BLE001 — nothing from a provider escapes the hourly pass (#2293)
+                    say(f"agent-review: #{number}: the OpenAI step failed ({type(e).__name__}: {str(e)[:160]}); "
+                        "the Claude delegate reviews")
+                    first = {"verdict": None, "failures": [{"provider": "openai", "kind": "provider_error",
+                                                             "detail": f"{type(e).__name__}: {e}"[:300]}]}
+            if first and isinstance(first.get("verdict"), dict):
+                v = read_verdict(first["verdict"])
+                if v is None or v["head"] != head:
+                    say(f"agent-review: #{number}: the {first.get('provider')} verdict is not for {head[:8]}; nothing posted")
+                    return {"outcome": "stale_verdict", "pr": number, "head": head, "state": state}
+                gh("pr", "comment", str(number), "--repo", slug, "--body", render_comment(v, "runner"))
+                say(f"agent-review: #{number} {v['verdict']} at {head[:8]} posted (runner lane, {v.get('provider')} "
+                    f"{v.get('model', '')})")
+                return {"outcome": "reviewed", "pr": number, "head": head, "verdict": v["verdict"],
+                        "provider": v.get("provider"), "state": state}
+            openai_failures = [{"provider": f["provider"], "kind": f["kind"]} for f in (first or {}).get("failures") or []
+                               if isinstance(f, dict) and f.get("provider") == "openai"]
+            for f in openai_failures:
+                say(f"agent-review: #{number}: openai {f['kind']}; the Claude delegate reviews it")
             env = {"REPO_SLUG": slug, "PR_NUMBER": str(number), "HEAD": head, "VERDICT_FILE": str(verdict_file)}
             rc, dv, review_text = delegate(task + run_block(verdict_file, contract_file, review_python), str(wt), env)
         finally:
@@ -293,9 +339,11 @@ def run_once(*, gh, git, delegate, slug: str, now: datetime, state: dict, dry_ru
         if v["head"] != head:
             say(f"agent-review: #{number}: verdict names {v['head'][:8]}, not {head[:8]}; nothing posted")
             return {"outcome": "stale_verdict", "pr": number, "head": head, "state": state}
+        v = {**v, "provider": "anthropic", **({"failures": openai_failures} if openai_failures else {})}
         gh("pr", "comment", str(number), "--repo", slug, "--body", render_comment(v, "subscription"))
         say(f"agent-review: #{number} {v['verdict']} at {head[:8]} posted (subscription lane)")
-        return {"outcome": "reviewed", "pr": number, "head": head, "verdict": v["verdict"], "state": state}
+        return {"outcome": "reviewed", "pr": number, "head": head, "verdict": v["verdict"], "provider": "anthropic",
+                "state": state}
     if lane == "busy":
         say("agent-review: the delegate is busy (another run holds the lock); next hour")
         return {"outcome": "busy", "pr": number, "head": head, "state": state}
@@ -341,6 +389,68 @@ def run_once(*, gh, git, delegate, slug: str, now: datetime, state: dict, dry_ru
         return {"outcome": "fallback_requested", "pr": number, "head": head, "state": state}
     say(f"agent-review: delegate failed for #{number}: {(dv or {}).get('verdict')} {(dv or {}).get('reason', '')[:160]}; next hour")
     return {"outcome": "failed", "pr": number, "head": head, "state": state}
+
+
+# --- the OpenAI step on the runner (model_lanes) ---------------------------------------------------------
+
+TEST_FILE = re.compile(r"(^|/)test_[^/]*\.py$")
+KEYLESS_TEST_SECONDS = 900
+
+
+def keyless_tests(python: str, wt: Path, files: list[str], env: dict) -> str:
+    """The PR's touched Python test files at its head, with no credential in their environment (the review call
+    that follows reads this output; it runs nothing itself)."""
+    if not files:
+        return "(no Python test file changed at this head)"
+    cenv = {k: str(env[k]) for k in ("PATH", "HOME", "LANG", "LC_ALL") if env.get(k)}
+    cenv.update({"PYTHONPATH": "apps/core/src:jr:scripts", "PYTHONDONTWRITEBYTECODE": "1"})
+    head = f"$ python -m pytest -q {' '.join(files)}"
+    try:
+        p = subprocess.run([python, "-m", "pytest", "-q", "-p", "no:cacheprovider", *files], cwd=wt, env=cenv,
+                           capture_output=True, text=True, timeout=KEYLESS_TEST_SECONDS, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return f"{head}\ntimed out after {KEYLESS_TEST_SECONDS} s"
+    return f"{head}\nexit {p.returncode}\n" + (p.stdout + p.stderr)[-30000:]
+
+
+def make_model_review(*, gh, slug: str, python: str, contract: str, env: dict, lanes_run=None, policy=None):
+    """The OpenAI review step, or a step that always returns None when the policy does not put OpenAI first (the
+    delegate then goes first, as before). Only the OpenAI entries of the review lane run here: the Claude delegate
+    is run_once's own second step."""
+    try:
+        pol = policy or model_lanes.load_policy()
+        review = list(pol["lanes"]["review"])
+    except (OSError, ValueError, KeyError) as e:
+        print(f"agent-review: providers.json unreadable ({e}); the delegate reviews", file=sys.stderr)
+        return lambda number, head, wt: None
+    if not review or review[0].get("provider") != "openai":
+        return lambda number, head, wt: None
+    only_openai = {**pol, "lanes": {**pol["lanes"], "review": [e for e in review if e.get("provider") == "openai"]}}
+    run_ = lanes_run or model_lanes.run
+
+    def step(number: int, head: str, wt: Path) -> dict:
+        # Assembling the input reads the PR through gh and runs its tests. Any failure there (gh's HTTP 406 on a diff over
+        # 20,000 lines, a transient error, a missing interpreter) is this provider's failure, never run_once's: the
+        # Claude delegate then reviews (it says BLOCK "cannot read the diff" itself when that is the truth).
+        try:
+            names = [n.strip() for n in gh("pr", "diff", str(number), "--repo", slug, "--name-only").splitlines() if n.strip()]
+            tests = [n for n in names if TEST_FILE.search(n) and (Path(wt) / n).is_file()]
+            out = keyless_tests(python, Path(wt), tests, env)
+            try:
+                checks = gh("pr", "checks", str(number), "--repo", slug)
+            except Exception as e:  # noqa: BLE001 — pending checks exit non-zero; the text is still useful
+                checks = f"(gh pr checks unavailable: {str(e)[:200]})"
+            prompt = model_lanes.review_prompt(
+                contract=contract, pr_body=gh("pr", "view", str(number), "--repo", slug, "--json", "body", "--jq", ".body"),
+                diff=gh("pr", "diff", str(number), "--repo", slug), test_output=f"{out}\n\n## gh pr checks\n{checks}",
+                head=head, repo=slug, pr=number)
+        except Exception as e:  # noqa: BLE001
+            return {"verdict": None, "provider": None, "model": None, "output": "",
+                    "failures": [{"provider": "openai", "model": review[0].get("model"), "kind": "input_unreadable",
+                                  "detail": f"{type(e).__name__}: {e}"[:300]}]}
+        r = run_("review", prompt, str(wt), env=env, context={"head": head}, providers={}, policy=only_openai)
+        return {**r, "failures": [f for f in r.get("failures") or [] if f.get("provider") == "openai"]}
+    return step
 
 
 # --- defaults for the runner -----------------------------------------------------------------------------
@@ -437,9 +547,14 @@ def main(argv=None) -> int:
     com.add_argument("--slug", default=os.environ.get("GITHUB_REPOSITORY", "fcavalcantirj/esp-atlas"))
     com.add_argument("--lane", choices=LANES, required=True)
     com.add_argument("--verdict-json", default=os.environ.get("VERDICT_JSON"))
+    com.add_argument("--provider", choices=model_lanes.PROVIDERS, default=None,
+                     help="the provider that answered, when the verdict does not name one (the claude -p step)")
+    com.add_argument("--model", default=None)
     args = ap.parse_args(argv)
     if args.cmd == "comment":
         v = read_verdict(args.verdict_json)
+        if v is not None and args.provider and "provider" not in v:
+            v = read_verdict({**v, "provider": args.provider, **({"model": args.model} if args.model else {})})
         if v is None:
             print("agent-review: VERDICT_JSON is not a verdict; nothing posted", file=sys.stderr)
             return 2
@@ -449,10 +564,12 @@ def main(argv=None) -> int:
         print(f"agent-review: #{args.pr} {v['verdict']} at {v['head'][:8]} posted ({args.lane} lane)")
         return 0
     state = load_state(args.state)
+    step = make_model_review(gh=default_gh, slug=args.slug, python=args.review_python or sys.executable,
+                             contract=CONTRACT_PATH.read_text(encoding="utf-8"), env=dict(os.environ))
     rep = run_once(gh=default_gh, git=make_git(args.checkout), delegate=make_delegate(args.delegate, args.python),
                    slug=args.slug, now=datetime.now(timezone.utc), state=state, dry_run=args.dry_run,
                    fallback_per_day=args.fallback_per_day, review_python=args.review_python,
-                   out=(sys.stderr if args.json else sys.stdout))
+                   out=(sys.stderr if args.json else sys.stdout), model_review=step)
     if not args.dry_run:
         save_state(args.state, rep["state"])
     if args.json:
@@ -461,6 +578,7 @@ def main(argv=None) -> int:
             "pr": rep.get("pr"),
             "head": rep.get("head"),
             "verdict": rep.get("verdict"),
+            "provider": rep.get("provider"),
         }))
     return 0
 
