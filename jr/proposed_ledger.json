@@ -15497,7 +15497,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-11-30T23:00:33.877260+00:00"
+      "timestamp": "2026-12-01T00:00:37.608937+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -19630,6 +19630,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
     },
+    "repo-note:agamrossen/volanti": {
+      "expires": "2026-12-31T00:00:37.608937+00:00",
+      "id": "repo-note:agamrossen/volanti",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "agamrossen/volanti",
+      "status": "rejected",
+      "timestamp": "2026-12-01T00:00:37.608937+00:00"
+    },
     "repo-note:agharsallah/esp-labs-web": {
       "expires": "2026-12-30T00:00:33.581986+00:00",
       "id": "repo-note:agharsallah/esp-labs-web",
@@ -19908,6 +19917,15 @@
       "repo": "andreafuzz/ble_presskey",
       "status": "rejected",
       "timestamp": "2026-11-21T04:00:32.449949+00:00"
+    },
+    "repo-note:andrisgauracs/whistle-esp32": {
+      "expires": "2026-12-31T00:00:37.608937+00:00",
+      "id": "repo-note:andrisgauracs/whistle-esp32",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "andrisgauracs/whistle-esp32",
+      "status": "rejected",
+      "timestamp": "2026-12-01T00:00:37.608937+00:00"
     },
     "repo-note:androidcrypto/esp32_ld2410c_human_presence_sensor": {
       "expires": "2026-12-29T02:00:33.971324+00:00",
@@ -21096,6 +21114,15 @@
       "repo": "cifertech/rf-clown",
       "status": "rejected",
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
+    },
+    "repo-note:cifertech/tamafi": {
+      "expires": "2026-12-31T00:00:37.608937+00:00",
+      "id": "repo-note:cifertech/tamafi",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "cifertech/tamafi",
+      "status": "rejected",
+      "timestamp": "2026-12-01T00:00:37.608937+00:00"
     },
     "repo-note:cifertech/wardriver3000": {
       "expires": "2026-12-29T13:00:34.375328+00:00",
@@ -30106,6 +30133,15 @@
       "status": "rejected",
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
+    "repo-note:vectorgrp/xcplite": {
+      "expires": "2026-12-31T00:00:37.608937+00:00",
+      "id": "repo-note:vectorgrp/xcplite",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "vectorgrp/xcplite",
+      "status": "rejected",
+      "timestamp": "2026-12-01T00:00:37.608937+00:00"
+    },
     "repo-note:vhuynen/cubecell-ab01-lorawan-helium-mailbox-notifier": {
       "expires": "2026-12-18T09:00:32.863482+00:00",
       "id": "repo-note:vhuynen/cubecell-ab01-lorawan-helium-mailbox-notifier",
@@ -33875,6 +33911,7 @@
     "advascript/calcputer": "calcputer",
     "advascript/geminiputer": "geminiputer",
     "afetisa/pocket-wui": "pocket-wui",
+    "agamrossen/volanti": "repo-note:agamrossen/volanti",
     "agharsallah/esp-labs-web": "repo-note:agharsallah/esp-labs-web",
     "agittins/bermuda": "repo-note:agittins/bermuda",
     "agucova/awesome-esp": "repo-note:agucova/awesome-esp",
@@ -33954,6 +33991,7 @@
     "andrfuentz/dice-vessel-cardputer": "dice-vessel-cardputer",
     "andrfuentz/misedeck-cardputer": "misedeck-cardputer",
     "andriiborodin/cardputer-apollo-sim": "cardputer-apollo-sim",
+    "andrisgauracs/whistle-esp32": "repo-note:andrisgauracs/whistle-esp32",
     "androidcrypto/esp32_heltec_wireless_stick_v3_i2c_spi_interfaces": "esp32-heltec-wireless-stick-v3-i2c-spi-i",
     "androidcrypto/esp32_ld2410c_human_presence_sensor": "repo-note:androidcrypto/esp32_ld2410c_human_presence_sensor",
     "androidcrypto/esp32_transist_from_arduino_to_platformio": "repo-note:androidcrypto/esp32_transist_from_arduino_to_platformio",
@@ -34219,6 +34257,7 @@
     "cifertech/esp32-div": "repo-note:cifertech/esp32-div",
     "cifertech/nrfbox": "repo-note:cifertech/nrfbox",
     "cifertech/rf-clown": "repo-note:cifertech/rf-clown",
+    "cifertech/tamafi": "repo-note:cifertech/tamafi",
     "cifertech/wardriver3000": "repo-note:cifertech/wardriver3000",
     "ciniml/m5stack_matter_examples": "m5stack-matter-examples",
     "ciniml/openai-realtime-embedded-sdk": "openai-realtime-embedded-sdk",
@@ -37201,6 +37240,7 @@
     "vc1235-ui/vibe-cardputer": "vibe-cardputer",
     "vcxzvfe/codex-pet-bridge": "repo-note:vcxzvfe/codex-pet-bridge",
     "vdx-research/helios-engineering-model": "repo-note:vdx-research/helios-engineering-model",
+    "vectorgrp/xcplite": "repo-note:vectorgrp/xcplite",
     "vhuynen/cubecell-ab01-lorawan-helium-mailbox-notifier": "repo-note:vhuynen/cubecell-ab01-lorawan-helium-mailbox-notifier",
     "vhuynen/cubecell-ab01-lorawan-helium-rain-gauge": "repo-note:vhuynen/cubecell-ab01-lorawan-helium-rain-gauge",
     "vicky250290/esp32-arduino-core3-examples": "repo-note:vicky250290/esp32-arduino-core3-examples",
