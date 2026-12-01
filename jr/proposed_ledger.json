@@ -4479,6 +4479,14 @@
       "status": "rejected",
       "timestamp": "2026-11-14T21:00:55.045531+00:00"
     },
+    "esp32wifiphisher": {
+      "id": "esp32wifiphisher",
+      "pr_ref": null,
+      "repo": "alexxdal/esp32wifiphisher",
+      "repo_id": 889096331,
+      "status": "proposed",
+      "timestamp": "2026-12-01T03:00:34.101821+00:00"
+    },
     "espeon": {
       "expired_at": "2026-09-19T17:00:45.426940+00:00",
       "expires": "2026-09-19T17:00:10.294624+00:00",
@@ -12282,6 +12290,15 @@
       "status": "rejected",
       "timestamp": "2026-12-01T02:00:34.721518+00:00"
     },
+    "launcher-2127332428492877825": {
+      "expires": "2026-12-08T03:00:34.101821+00:00",
+      "id": "launcher-2127332428492877825",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'harpmate user:hebian'",
+      "repo": "launcher:2127332428492877825",
+      "status": "rejected",
+      "timestamp": "2026-12-01T03:00:34.101821+00:00"
+    },
     "launcher-214c554f9da22d70e6837d4db79fc793": {
       "expired_at": "2026-11-12T05:00:55.352053+00:00",
       "expires": "2026-11-12T03:01:00.115486+00:00",
@@ -15506,7 +15523,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-01T02:00:34.721518+00:00"
+      "timestamp": "2026-12-01T03:00:34.101821+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -20332,6 +20349,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T10:00:31.757324+00:00"
     },
+    "repo-note:automatous-io/shelly-1-gen4-matter-thread": {
+      "expires": "2026-12-31T03:00:34.101821+00:00",
+      "id": "repo-note:automatous-io/shelly-1-gen4-matter-thread",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "automatous-io/shelly-1-gen4-matter-thread",
+      "status": "rejected",
+      "timestamp": "2026-12-01T03:00:34.101821+00:00"
+    },
     "repo-note:autoscatto/meteo5": {
       "expires": "2026-12-22T07:00:33.373089+00:00",
       "id": "repo-note:autoscatto/meteo5",
@@ -22572,6 +22598,15 @@
       "repo": "fuckmaz/flipperui",
       "status": "rejected",
       "timestamp": "2026-11-25T13:00:33.432902+00:00"
+    },
+    "repo-note:fujinetwifi/fujinet-firmware": {
+      "expires": "2026-12-31T03:00:34.101821+00:00",
+      "id": "repo-note:fujinetwifi/fujinet-firmware",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "fujinetwifi/fujinet-firmware",
+      "status": "rejected",
+      "timestamp": "2026-12-01T03:00:34.101821+00:00"
     },
     "repo-note:funpythonec/upylora": {
       "expires": "2026-12-19T09:00:33.766355+00:00",
@@ -25030,6 +25065,15 @@
       "status": "rejected",
       "timestamp": "2026-11-19T16:00:34.301043+00:00"
     },
+    "repo-note:loramesher/loramesher": {
+      "expires": "2026-12-31T03:00:34.101821+00:00",
+      "id": "repo-note:loramesher/loramesher",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "loramesher/loramesher",
+      "status": "rejected",
+      "timestamp": "2026-12-01T03:00:34.101821+00:00"
+    },
     "repo-note:lorawahnsinn/lorakastl": {
       "expires": "2026-12-19T09:00:33.766355+00:00",
       "id": "repo-note:lorawahnsinn/lorakastl",
@@ -25317,6 +25361,15 @@
       "repo": "makuna/neopixelbus",
       "status": "rejected",
       "timestamp": "2026-11-30T15:00:36.278843+00:00"
+    },
+    "repo-note:manuelbl/ttn-esp32": {
+      "expires": "2026-12-31T03:00:34.101821+00:00",
+      "id": "repo-note:manuelbl/ttn-esp32",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "manuelbl/ttn-esp32",
+      "status": "rejected",
+      "timestamp": "2026-12-01T03:00:34.101821+00:00"
     },
     "repo-note:manujabadrajith/diy-ir-emitter": {
       "expires": "2026-12-18T12:00:31.958773+00:00",
@@ -26145,6 +26198,15 @@
       "repo": "narukara/std-training-zh-cn",
       "status": "rejected",
       "timestamp": "2026-11-18T01:00:32.420498+00:00"
+    },
+    "repo-note:natanaeljr/esp32-mpu-driver": {
+      "expires": "2026-12-31T03:00:34.101821+00:00",
+      "id": "repo-note:natanaeljr/esp32-mpu-driver",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: GitHub topics match ['library']",
+      "repo": "natanaeljr/esp32-mpu-driver",
+      "status": "rejected",
+      "timestamp": "2026-12-01T03:00:34.101821+00:00"
     },
     "repo-note:nateyo/heltec-t114-platformio-base": {
       "expires": "2026-12-24T09:00:33.074536+00:00",
@@ -27765,6 +27827,15 @@
       "repo": "roman885-85/potuzhne-radio-es3c35p",
       "status": "rejected",
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
+    },
+    "repo-note:rompass/openc6-bios": {
+      "expires": "2026-12-31T03:00:34.101821+00:00",
+      "id": "repo-note:rompass/openc6-bios",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "rompass/openc6-bios",
+      "status": "rejected",
+      "timestamp": "2026-12-01T03:00:34.101821+00:00"
     },
     "repo-note:ronibandini/contraculturamaker": {
       "expires": "2026-12-25T09:00:33.578012+00:00",
@@ -29413,6 +29484,15 @@
       "status": "rejected",
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
+    "repo-note:sukesh-ak/esp32-tux": {
+      "expires": "2026-12-31T03:00:34.101821+00:00",
+      "id": "repo-note:sukesh-ak/esp32-tux",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sukesh-ak/esp32-tux",
+      "status": "rejected",
+      "timestamp": "2026-12-01T03:00:34.101821+00:00"
+    },
     "repo-note:sukesh-ak/um-esp32-s3-samples": {
       "expires": "2026-12-16T23:00:31.827862+00:00",
       "id": "repo-note:sukesh-ak/um-esp32-s3-samples",
@@ -30357,6 +30437,15 @@
       "repo": "wadadawadada/melody_machine",
       "status": "rejected",
       "timestamp": "2026-11-18T07:00:31.406931+00:00"
+    },
+    "repo-note:walmis/blackmagic-espidf": {
+      "expires": "2026-12-31T03:00:34.101821+00:00",
+      "id": "repo-note:walmis/blackmagic-espidf",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "walmis/blackmagic-espidf",
+      "status": "rejected",
+      "timestamp": "2026-12-01T03:00:34.101821+00:00"
     },
     "repo-note:wan7up/vx-agent-access": {
       "expires": "2026-12-19T14:00:32.325670+00:00",
@@ -34071,6 +34160,7 @@
     "alexlynd/esp8266-wardriving": "repo-note:alexlynd/esp8266-wardriving",
     "alexlynd/esp8266-warshipping": "repo-note:alexlynd/esp8266-warshipping",
     "alexsantini10/rilevazioni-temperatura-multisistema": "repo-note:alexsantini10/rilevazioni-temperatura-multisistema",
+    "alexxdal/esp32wifiphisher": "esp32wifiphisher",
     "aliakrami1375/esp32-hdwallet": "repo-note:aliakrami1375/esp32-hdwallet",
     "alienatedsec/solis-ha-modbus-cloud": "repo-note:alienatedsec/solis-ha-modbus-cloud",
     "aliengreen/esp32_uart_bridge": "repo-note:aliengreen/esp32_uart_bridge",
@@ -34208,6 +34298,7 @@
     "austinmesh/bridger": "repo-note:austinmesh/bridger",
     "austinmesh/www": "repo-note:austinmesh/www",
     "autoflowdanilo-it/blipputer": "blipputer",
+    "automatous-io/shelly-1-gen4-matter-thread": "repo-note:automatous-io/shelly-1-gen4-matter-thread",
     "autoscatto/meteo5": "repo-note:autoscatto/meteo5",
     "awawa-dev/hyperhdr": "repo-note:awawa-dev/hyperhdr",
     "awawa-dev/hyperserialesp32": "repo-note:awawa-dev/hyperserialesp32",
@@ -34788,6 +34879,7 @@
     "frontendency/gallery_for_cardputeradv": "gallery-for-cardputeradv",
     "frostynova/m5stack-tab5-pal": "m5stack-tab5-pal",
     "fuckmaz/flipperui": "repo-note:fuckmaz/flipperui",
+    "fujinetwifi/fujinet-firmware": "repo-note:fujinetwifi/fujinet-firmware",
     "fujizx/sticks3-pomodoro-hourglass": "sticks3-pomodoro-hourglass",
     "funpythonec/upylora": "repo-note:funpythonec/upylora",
     "fwz233-re/m5claw": "m5claw",
@@ -36002,6 +36094,7 @@
     "launcher:2127314076978425858": "launcher-2127314076978425858",
     "launcher:2127314507444039681": "launcher-2127314507444039681",
     "launcher:2127324953232322561": "launcher-2127324953232322561",
+    "launcher:2127332428492877825": "launcher-2127332428492877825",
     "launcher:214c554f9da22d70e6837d4db79fc793": "launcher-214c554f9da22d70e6837d4db79fc793",
     "launcher:215b511e97a94512db05452db92ba0bf": "launcher-215b511e97a94512db05452db92ba0bf",
     "launcher:2548946a6457aaec0fdb7586e1eec770": "launcher-2548946a6457aaec0fdb7586e1eec770",
@@ -36221,6 +36314,7 @@
     "loiseaucreatif/datacrow": "repo-note:loiseaucreatif/datacrow",
     "lolzik-2/cardputer-adv-fw": "cardputer-adv-fw",
     "lolzik-2/medusa": "medusa",
+    "loramesher/loramesher": "repo-note:loramesher/loramesher",
     "lorawahnsinn/lorakastl": "repo-note:lorawahnsinn/lorakastl",
     "lordlexat/m5core2_simpleclock": "m5core2-simpleclock",
     "lorenzwolf/crab-puck": "repo-note:lorenzwolf/crab-puck",
@@ -36342,6 +36436,7 @@
     "manba036/m5core2_sg90_stackchan_voicetext_ataru": "m5core2-sg90-stackchan-voicetext-ataru",
     "manfredi90/cardputer-modem": "cardputer-modem",
     "mangox0567/m5stack-cardputer-ssh": "m5stack-cardputer-ssh",
+    "manuelbl/ttn-esp32": "repo-note:manuelbl/ttn-esp32",
     "manujabadrajith/diy-ir-emitter": "repo-note:manujabadrajith/diy-ir-emitter",
     "manzolo/wio-terminal-modern-tls": "repo-note:manzolo/wio-terminal-modern-tls",
     "marauder 0.13.6 for m5stickcplus2": "marauder-0-13-6-for-m5stickcplus2",
@@ -36552,6 +36647,7 @@
     "narstybits/macos-duckyscripts": "repo-note:narstybits/macos-duckyscripts",
     "narukara/std-training-zh-cn": "repo-note:narukara/std-training-zh-cn",
     "nasonliu/papers3-weread": "papers3-weread",
+    "natanaeljr/esp32-mpu-driver": "repo-note:natanaeljr/esp32-mpu-driver",
     "nateyo/heltec-t114-platformio-base": "repo-note:nateyo/heltec-t114-platformio-base",
     "ndom91/crowpanel-homelab-dashboard": "repo-note:ndom91/crowpanel-homelab-dashboard",
     "negawatt": "negawatt",
@@ -36906,6 +37002,7 @@
     "rolandbreedveld/m5cardputer_webradio_dutch": "m5cardputer-webradio-dutch",
     "romalik/m5cardputer_doom": "m5cardputer-doom",
     "roman885-85/potuzhne-radio-es3c35p": "repo-note:roman885-85/potuzhne-radio-es3c35p",
+    "rompass/openc6-bios": "repo-note:rompass/openc6-bios",
     "ronibandini/contraculturamaker": "repo-note:ronibandini/contraculturamaker",
     "ronron-gh/ai_stackchan2_devcam": "ai-stackchan2-devcam",
     "ronron-gh/ai_stackchan_ex": "ai-stackchan-ex",
@@ -37192,6 +37289,7 @@
     "sudrien/defeatist-music-player-for-m5tab5": "defeatist-music-player-for-m5tab5",
     "sudrien/lothesome-audio-analyzer-for-m5tab5": "lothesome-audio-analyzer-for-m5tab5",
     "sudrien/unprofitable-mahjong": "unprofitable-mahjong",
+    "sukesh-ak/esp32-tux": "repo-note:sukesh-ak/esp32-tux",
     "sukesh-ak/um-esp32-s3-samples": "repo-note:sukesh-ak/um-esp32-s3-samples",
     "sunshinexk/bruce-cardputer-zh": "bruce-cardputer-zh",
     "sunwoods": "sunwoods",
@@ -37413,6 +37511,7 @@
     "w35m17h/cardputer-mqtt": "cardputer-mqtt",
     "wadadawadada/blackbox_node": "repo-note:wadadawadada/blackbox_node",
     "wadadawadada/melody_machine": "repo-note:wadadawadada/melody_machine",
+    "walmis/blackmagic-espidf": "repo-note:walmis/blackmagic-espidf",
     "wan0net/thistle-os": "thistle-os",
     "wan7up/vx-agent-access": "repo-note:wan7up/vx-agent-access",
     "wangjianlin2026/zhiying-danmu": "repo-note:wangjianlin2026/zhiying-danmu",
