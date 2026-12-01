@@ -203,7 +203,8 @@ them on main; a gate sees the change only when the tag moves) in `scripts/code_c
 `apps/web/vercel.json` sets `ignoreCommand: bash scripts/ignore-build.sh` (Vercel's Ignored Build Step: exit 0
 skips the deployment, exit 1 builds). The script skips a deployment only when nothing the site is built from
 changed since the last successful deployment of the branch (`VERCEL_GIT_PREVIOUS_SHA`): `apps/web/`,
-`data/`, `schema/`, `apps/core/src/`, `apps/api/src/` and the root `llms.txt`. Every doubt builds.
+`data/`, `schema/`, `apps/core/src/`, `apps/api/src/`, the root `llms.txt`, and `docs/telemetry/home-order.json` (the
+home's card order, which the tick writes weekly and the build copies). Every doubt builds.
 
 Why: each new deployment starts with an empty page cache (Vercel's ISR documentation), and Jr's hourly
 bookkeeping merges were deploying production about 40 times a day. Uncached pages answer in 2-4 s, and Google
