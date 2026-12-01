@@ -263,3 +263,25 @@ Every run's name says who asked for it: `counts (host-timer)` is automation,
 label. Publication also requires the repository Actions variable
 `POPULARITY_RUNTIME_ENABLED=1`; setting it to `0` skips publish requests while the
 timer keeps running, which is the GitHub-side stop.
+
+## Model providers on the runner: OpenAI first, Anthropic second (2026-11-30)
+
+`SPEC-model-providers.md` (and its 2026-11-30 amendment) sets the order: the OpenAI API answers first and the Claude
+delegate runs only after a recorded OpenAI failure. On the runner, three environment variables switch it on. None of
+them is a secret:
+- `JR_OPENAI_BASE_URL=http://127.0.0.1:<port>/v1` is the loopback address of `jr/key_proxy.py`. That proxy runs from
+  main's code as a separate key user, the only account that can read the key. No user running Jr, a delegate or a
+  test ever holds the key. Without this variable every OpenAI attempt is recorded as `not_configured` and the
+  delegate reviews or codes, as before.
+- `JR_LANES_PYTHON` is the interpreter that has `jr/requirements-agents.txt` (the coding lane's SDK). Without it the
+  delegate's interpreter is used.
+- `JR_PROVIDER_OPENAI=0` / `JR_PROVIDER_ANTHROPIC=0` are the instant kills: each drops that provider from every lane.
+
+Where each lane runs:
+- **Reviews:** `jr/agent_review.py once` runs the PR's touched Python tests with no credential, then makes one
+  OpenAI call. Its verdict is posted on the `runner` lane and is final. After an OpenAI failure the Claude delegate
+  reviews on the `subscription` lane, and its comment names that failure.
+- **Coding:** `jr/launcher.py` and `jr/heal_supervisor.py` start `jr/model_lanes.py delegate`. It keeps the
+  delegate's own CLI contract, so the Claude delegate receives exactly the same arguments after a provider failure.
+- **Day caps:** `jr/providers.json` (`max_runs_per_day`, `max_proxy_requests_per_day`) sets them. The counts live
+  in the state directory. A corrupt count refuses every attempt rather than resetting.
