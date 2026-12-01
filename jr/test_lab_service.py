@@ -51,6 +51,14 @@ def test_the_written_recipe_passes_check_lab_with_its_rail_and_sources():
     assert f"bin_url: {ASSET}" in head and "- field: tested.log_url" in head
 
 
+@pytest.mark.parametrize("version", [None, "", "None"])
+def test_a_result_without_a_real_version_is_never_published(version):
+    """#2301 review: a missing version must stop the publish, never become the text 'None' in a public fact."""
+    bad = {**RESULT, "version": version}
+    with pytest.raises(ValueError):
+        publish.apply_tested(BASE, bad, publish.log_url("a" * 40, bad))
+
+
 def test_a_retest_replaces_tested_and_only_appends_sources():
     first = publish.apply_tested(BASE, RESULT, publish.log_url("a" * 40, RESULT))
     newer = {**RESULT, "version": "1.9.1", "as_of": "2026-12-08"}

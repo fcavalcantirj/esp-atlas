@@ -38,7 +38,7 @@ BRANCH_PREFIX, LABEL = "jr/tick-", "jr-review"
 # against their upstreams and are correct. Four a day drains the queue; every merge still needs every added
 # recipe's receipt to hold on the live upstream, and JR_TICK_AUTOMERGE=0 stops it.
 DAILY_CAP = 4
-TICK_SCOPE = ("data/", "jr/proposed_ledger.json", "jr/board_cooldown.json", "docs/telemetry/")
+TICK_SCOPE = ("data/", "jr/proposed_ledger.json", "jr/board_cooldown.json", "docs/telemetry/", "docs/lab/queue.json")
 Unreadable = demand_canary.Unreadable
 
 

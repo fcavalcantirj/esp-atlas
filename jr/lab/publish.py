@@ -50,6 +50,8 @@ def _block(lines: list[str], key: str) -> tuple[int, int] | None:
 
 
 def apply_tested(text: str, result: dict, url: str) -> str:
+    if str(result.get("version") or "").strip() in ("", "None"):
+        raise ValueError(f"{result.get('recipe')}: the result has no version; a public fact never says 'None' (#2301)")
     lines, rest = _split(text)
     fm = yaml.safe_load("\n".join(lines)) or {}
     asset = result["asset_url"]

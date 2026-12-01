@@ -77,7 +77,7 @@ def build_queue(*, recipes: list, boards: dict, repos: dict, stars: dict, result
         tag = rel["tag_name"]
         old = prev_items.get(r["id"])
         if old and old.get("release") == tag:
-            item, why = old, None
+            item, why = {**old, "version": tag}, None                  # an item queued before `version` existed
         elif prev_refused.get(r["id"], {}).get("release") == tag:
             item, why = None, prev_refused[r["id"]]["reason"]
         else:
@@ -85,7 +85,8 @@ def build_queue(*, recipes: list, boards: dict, repos: dict, stars: dict, result
             item = None if asset is None else {
                 "recipe": r["id"], "board": r["board"], "firmware": r["firmware"], "repo": repo, "release": tag,
                 "asset_name": asset["name"], "asset_url": asset["browser_download_url"],
-                "sha256": asset["digest"].split(":", 1)[1], "offset": "0x0", "queued_at": stamp}
+                "sha256": asset["digest"].split(":", 1)[1], "offset": "0x0", "queued_at": stamp,
+                "version": tag}                                        # jr/lab/run.py writes it into the result
         if item is None:
             refused.append({"recipe": r["id"], "release": tag, "reason": why})
             continue

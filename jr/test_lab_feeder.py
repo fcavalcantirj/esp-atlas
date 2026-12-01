@@ -71,7 +71,7 @@ def test_the_queue_holds_one_item_per_testable_recipe_on_a_listed_board_in_deman
     assert it == {"recipe": "m5cardputer-adv__unigeek", "board": "m5cardputer-adv", "firmware": "unigeek",
                   "repo": "lshaf/unigeek", "release": "1.9.0", "asset_name": "unigeek-m5_cardputer_adv.bin",
                   "asset_url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5_cardputer_adv.bin",
-                  "sha256": "2" * 64, "offset": "0x0", "queued_at": "2026-12-01T06:00:00Z"}
+                  "sha256": "2" * 64, "offset": "0x0", "queued_at": "2026-12-01T06:00:00Z", "version": "1.9.0"}
     assert q["refused"] == [{"recipe": "m5cardputer-adv__marauder", "release": "v1.21.0", "reason": "app_only"}]
     assert all(i["board"] == "m5cardputer-adv" for i in items)         # the original Cardputer is not a lab board
 
@@ -147,3 +147,13 @@ def test_the_tick_writes_the_queue_once_a_day_and_never_without_a_lab_board(tmp_
     empty = _root(tmp_path / "e", {"boards": []}) if (tmp_path / "e").mkdir() is None else None
     assert feeder.maybe_write(empty, at5, releases=releases, probe=probe) is False
     assert not (empty / feeder.RELPATH).exists()
+
+
+def test_every_item_carries_the_version_run_py_writes_into_the_result():
+    """#2301 review: jr/lab/run.py builds the result's `version` from item["version"]; an item without it published
+    `tested.version: 'None'` and a badge saying 'version None booted'. Also on an item kept from the previous queue."""
+    q = build()
+    assert all(i["version"] == i["release"] for i in q["items"])
+    legacy = [{k: v for k, v in i.items() if k != "version"} for i in q["items"]]
+    again = build(previous={**q, "items": legacy})
+    assert all(i["version"] == i["release"] for i in again["items"])
