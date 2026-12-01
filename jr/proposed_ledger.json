@@ -12273,6 +12273,15 @@
       "status": "seen",
       "timestamp": "2026-11-30T09:00:33.283308+00:00"
     },
+    "launcher-2127324953232322561": {
+      "expires": "2026-12-08T02:00:34.721518+00:00",
+      "id": "launcher-2127324953232322561",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'harmonica coach user:hebian'",
+      "repo": "launcher:2127324953232322561",
+      "status": "rejected",
+      "timestamp": "2026-12-01T02:00:34.721518+00:00"
+    },
     "launcher-214c554f9da22d70e6837d4db79fc793": {
       "expired_at": "2026-11-12T05:00:55.352053+00:00",
       "expires": "2026-11-12T03:01:00.115486+00:00",
@@ -15497,7 +15506,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-01T01:00:35.181132+00:00"
+      "timestamp": "2026-12-01T02:00:34.721518+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -19765,6 +19774,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T16:00:31.699892+00:00"
     },
+    "repo-note:alex-omk/zb_airwick": {
+      "expires": "2026-12-31T02:00:34.721518+00:00",
+      "id": "repo-note:alex-omk/zb_airwick",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "alex-omk/zb_airwick",
+      "status": "rejected",
+      "timestamp": "2026-12-01T02:00:34.721518+00:00"
+    },
     "repo-note:alexbegoon/meshimi": {
       "expires": "2026-12-28T09:00:39.811039+00:00",
       "id": "repo-note:alexbegoon/meshimi",
@@ -20934,6 +20952,15 @@
       "repo": "camm2325/microlink",
       "status": "rejected",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
+    },
+    "repo-note:canack/huesmith": {
+      "expires": "2026-12-31T02:00:34.721518+00:00",
+      "id": "repo-note:canack/huesmith",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'library'",
+      "repo": "canack/huesmith",
+      "status": "rejected",
+      "timestamp": "2026-12-01T02:00:34.721518+00:00"
     },
     "repo-note:cartufer/egbert": {
       "expires": "2026-12-27T04:00:33.280906+00:00",
@@ -22365,6 +22392,15 @@
       "repo": "flackrat/openhop-spamguard",
       "status": "rejected",
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
+    },
+    "repo-note:flavien-audinet/telecommande-unifie-esp32-c5": {
+      "expires": "2026-12-31T02:00:34.721518+00:00",
+      "id": "repo-note:flavien-audinet/telecommande-unifie-esp32-c5",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "flavien-audinet/telecommande-unifie-esp32-c5",
+      "status": "rejected",
+      "timestamp": "2026-12-01T02:00:34.721518+00:00"
     },
     "repo-note:flink2000/chatti": {
       "expires": "2026-12-18T14:00:31.448865+00:00",
@@ -27109,6 +27145,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T10:00:33.431659+00:00"
     },
+    "repo-note:pirsasha/esp32-midea-ac": {
+      "expires": "2026-12-31T02:00:34.721518+00:00",
+      "id": "repo-note:pirsasha/esp32-midea-ac",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "pirsasha/esp32-midea-ac",
+      "status": "rejected",
+      "timestamp": "2026-12-01T02:00:34.721518+00:00"
+    },
     "repo-note:plantineers/edge": {
       "expires": "2026-12-31T01:00:35.181132+00:00",
       "id": "repo-note:plantineers/edge",
@@ -27306,6 +27351,15 @@
       "repo": "pubnub/pubnub-mqtt-gate-esp32-iot",
       "status": "rejected",
       "timestamp": "2026-11-19T04:00:31.893783+00:00"
+    },
+    "repo-note:pulpyyyy/zigcreate-ota": {
+      "expires": "2026-12-31T02:00:34.721518+00:00",
+      "id": "repo-note:pulpyyyy/zigcreate-ota",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "pulpyyyy/zigcreate-ota",
+      "status": "rejected",
+      "timestamp": "2026-12-01T02:00:34.721518+00:00"
     },
     "repo-note:qian2023qian/esp32-s3-photo-painter": {
       "expires": "2026-12-18T14:00:31.448865+00:00",
@@ -27576,6 +27630,15 @@
       "repo": "rikodev/litescope",
       "status": "rejected",
       "timestamp": "2026-11-19T10:00:34.922574+00:00"
+    },
+    "repo-note:rishabh12005/minor-ii": {
+      "expires": "2026-12-31T02:00:34.721518+00:00",
+      "id": "repo-note:rishabh12005/minor-ii",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "rishabh12005/minor-ii",
+      "status": "rejected",
+      "timestamp": "2026-12-01T02:00:34.721518+00:00"
     },
     "repo-note:ritwickverma/tizenambilight": {
       "expires": "2026-12-28T10:00:33.393246+00:00",
@@ -28044,6 +28107,15 @@
       "repo": "sbstjn/noduino",
       "status": "rejected",
       "timestamp": "2026-11-30T15:00:36.278843+00:00"
+    },
+    "repo-note:scavenrage/pcie-pc-power-control-esp32-h2": {
+      "expires": "2026-12-31T02:00:34.721518+00:00",
+      "id": "repo-note:scavenrage/pcie-pc-power-control-esp32-h2",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "scavenrage/pcie-pc-power-control-esp32-h2",
+      "status": "rejected",
+      "timestamp": "2026-12-01T02:00:34.721518+00:00"
     },
     "repo-note:schluggi/aiosense": {
       "expires": "2026-12-25T11:00:33.440257+00:00",
@@ -30502,6 +30574,15 @@
       "status": "rejected",
       "timestamp": "2026-11-30T15:00:36.278843+00:00"
     },
+    "repo-note:wudi-tech/esp32-p4-c5-webrtc-doorbell": {
+      "expires": "2026-12-31T02:00:34.721518+00:00",
+      "id": "repo-note:wudi-tech/esp32-p4-c5-webrtc-doorbell",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "wudi-tech/esp32-p4-c5-webrtc-doorbell",
+      "status": "rejected",
+      "timestamp": "2026-12-01T02:00:34.721518+00:00"
+    },
     "repo-note:xiaolongba/hx_dk_for_esp32-c3": {
       "expires": "2026-12-29T01:00:33.476885+00:00",
       "id": "repo-note:xiaolongba/hx_dk_for_esp32-c3",
@@ -30753,6 +30834,15 @@
       "repo": "zcattacz/mqtt_as",
       "status": "rejected",
       "timestamp": "2026-11-28T18:00:33.698986+00:00"
+    },
+    "repo-note:zektopic/esp32-h2-supermini-kicad": {
+      "expires": "2026-12-31T02:00:34.721518+00:00",
+      "id": "repo-note:zektopic/esp32-h2-supermini-kicad",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'library'",
+      "repo": "zektopic/esp32-h2-supermini-kicad",
+      "status": "rejected",
+      "timestamp": "2026-12-01T02:00:34.721518+00:00"
     },
     "repo-note:zer0-bit/gaggiuino": {
       "expires": "2026-12-19T15:00:33.556715+00:00",
@@ -33971,6 +34061,7 @@
     "aleksalcdel/tetris-for-m5stickcplus2": "tetris-for-m5stickcplus2",
     "aleksalcdel/two-button_tetris_for_scplus2.": "two-button-tetris-for-scplus2",
     "aleksm2137/mini-mp3player_cardputer-adv": "mini-mp3player-cardputer-adv",
+    "alex-omk/zb_airwick": "repo-note:alex-omk/zb_airwick",
     "alex-wei-hz/distributionresources": "distributionresources",
     "alexbegoon/meshimi": "repo-note:alexbegoon/meshimi",
     "alexdelprete/ha-neopool-mqtt-package": "repo-note:alexdelprete/ha-neopool-mqtt-package",
@@ -34246,6 +34337,7 @@
     "calint/arduino-sketches": "arduino-sketches",
     "camemake/cm_esp_p4_c5-open-hardware-platform": "repo-note:camemake/cm_esp_p4_c5-open-hardware-platform",
     "camm2325/microlink": "repo-note:camm2325/microlink",
+    "canack/huesmith": "repo-note:canack/huesmith",
     "captainchorche/cardcaliper": "cardcaliper",
     "captgrizzly/musicplayer": "musicplayer",
     "carlosdanieldev/copyrfid": "copyrfid",
@@ -34654,6 +34746,7 @@
     "fl4p/daplink-s3": "repo-note:fl4p/daplink-s3",
     "flackrat/openhop-spamguard": "repo-note:flackrat/openhop-spamguard",
     "flashertwelve/ir_replay": "ir-replay",
+    "flavien-audinet/telecommande-unifie-esp32-c5": "repo-note:flavien-audinet/telecommande-unifie-esp32-c5",
     "flink2000/chatti": "repo-note:flink2000/chatti",
     "flipper-xfw/xtreme-firmware": "repo-note:flipper-xfw/xtreme-firmware",
     "flipper-zero-esp32-adv": "flipper-zero-esp32-adv",
@@ -35908,6 +36001,7 @@
     "launcher:2127295342490464258": "launcher-2127295342490464258",
     "launcher:2127314076978425858": "launcher-2127314076978425858",
     "launcher:2127314507444039681": "launcher-2127314507444039681",
+    "launcher:2127324953232322561": "launcher-2127324953232322561",
     "launcher:214c554f9da22d70e6837d4db79fc793": "launcher-214c554f9da22d70e6837d4db79fc793",
     "launcher:215b511e97a94512db05452db92ba0bf": "launcher-215b511e97a94512db05452db92ba0bf",
     "launcher:2548946a6457aaec0fdb7586e1eec770": "launcher-2548946a6457aaec0fdb7586e1eec770",
@@ -36666,6 +36760,7 @@
     "pinoyunknown/ghost-firmware": "ghost-firmware",
     "pinscope-dev/pinscope-esp": "repo-note:pinscope-dev/pinscope-esp",
     "pirate/led-cube-agent-monitor": "repo-note:pirate/led-cube-agent-monitor",
+    "pirsasha/esp32-midea-ac": "repo-note:pirsasha/esp32-midea-ac",
     "pitiworks/heltec-ai-usage-dashboard": "heltec-ai-usage-dashboard",
     "pjpmarques/t-dongle-s3-stockmarket": "t-dongle-s3-stockmarket",
     "pkolbas/m5-guitartuner": "m5-guitartuner",
@@ -36706,6 +36801,7 @@
     "psonnera/m5stack_xdripmon": "m5stack-xdripmon",
     "psychoplath9450/sumi": "sumi",
     "pubnub/pubnub-mqtt-gate-esp32-iot": "repo-note:pubnub/pubnub-mqtt-gate-esp32-iot",
+    "pulpyyyy/zigcreate-ota": "repo-note:pulpyyyy/zigcreate-ota",
     "purplxhazee/purplx-": "purplx",
     "qian2023qian/esp32-s3-photo-painter": "repo-note:qian2023qian/esp32-s3-photo-painter",
     "qppd/coconut-dryer": "repo-note:qppd/coconut-dryer",
@@ -36777,6 +36873,7 @@
     "rikerzhu/papercolor-assistant.git": "papercolor-assistant",
     "rikodev/litescope": "repo-note:rikodev/litescope",
     "rin-ofumi/wisun_arduino": "wisun-arduino",
+    "rishabh12005/minor-ii": "repo-note:rishabh12005/minor-ii",
     "risinek/esp32-wifi-penetration-too": "esp32-wifi-penetration-too",
     "ritwickverma/tizenambilight": "repo-note:ritwickverma/tizenambilight",
     "riverblack639/waves-cla-76": "repo-note:riverblack639/waves-cla-76",
@@ -36878,6 +36975,7 @@
     "sbrin/lopaka": "repo-note:sbrin/lopaka",
     "sbstjn/noduino": "repo-note:sbstjn/noduino",
     "sc-makers/ppltmini-atoms3": "ppltmini-atoms3",
+    "scavenrage/pcie-pc-power-control-esp32-h2": "repo-note:scavenrage/pcie-pc-power-control-esp32-h2",
     "schluggi/aiosense": "repo-note:schluggi/aiosense",
     "schnoog/joystick_esp32s2": "repo-note:schnoog/joystick_esp32s2",
     "schreibfaul1/esp32-audioi2s": "repo-note:schreibfaul1/esp32-audioi2s",
@@ -37370,6 +37468,7 @@
     "wsalmi/m5stack-nano-c6-philipshue-extender": "m5stack-nano-c6-philipshue-extender",
     "wsalmi/m5stack-nano-c6-threads-extender": "m5stack-nano-c6-threads-extender",
     "wsalmi/m5stack-nano-c6-zigbee-extender": "m5stack-nano-c6-zigbee-extender",
+    "wudi-tech/esp32-p4-c5-webrtc-doorbell": "repo-note:wudi-tech/esp32-p4-c5-webrtc-doorbell",
     "wusiu/webradio_wusiu_cardputer_adv": "webradio-wusiu-cardputer-adv",
     "wusiyu/m5cardputer-userdemo-plus": "m5cardputer-userdemo-plus",
     "wydrych/m5stack_atoms3lite_mitemperature": "m5stack-atoms3lite-mitemperature",
@@ -37436,6 +37535,7 @@
     "zbruceli/meshcore_cardputer": "meshcore-cardputer",
     "zcattacz/mqtt_as": "repo-note:zcattacz/mqtt_as",
     "zedward856-spec/breach_os": "breach-os",
+    "zektopic/esp32-h2-supermini-kicad": "repo-note:zektopic/esp32-h2-supermini-kicad",
     "zeloksa/ai-offline-chat-adv": "ai-offline-chat-adv",
     "zeloksa/cardputer-adv-csi-radar": "cardputer-adv-csi-radar",
     "zeloksa/cardputer-adv-wifi-ble-radar": "cardputer-adv-wifi-ble-radar",
