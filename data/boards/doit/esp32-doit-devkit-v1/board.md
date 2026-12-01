@@ -31,4 +31,4 @@ sources:
 
 # DOIT ESP32 DEVKIT V1
 
-The 30-pin ESP32 development board sold as "ESP32 DEVKIT V1" (PlatformIO board id `esp32doit-devkit-v1`): a classic ESP32 module on a breadboard-friendly carrier with a USB-to-UART bridge, 4 MB of flash and no native USB.
+The ESP32 development board PlatformIO lists as DOIT ESP32 DEVKIT V1 (board id `esp32doit-devkit-v1`), with 4 MB of flash. Its pin header, USB bridge and module are not stated by a source we can cite, so they are omitted here.
