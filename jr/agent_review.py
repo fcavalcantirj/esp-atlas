@@ -143,7 +143,7 @@ def _machine_path(branch: str) -> bool:
     return not kind or kinds.KINDS[kind].machine_path
 
 
-def candidates(prs: list[dict], comments_by_pr: dict) -> list[dict]:
+def candidates(prs: list[dict], comments_by_pr: dict, state: dict | None = None) -> list[dict]:
     """Open, non-draft code PRs (not Jr's tick/research/heal branches) with no verdict for their current
     head and no fallback review pending. A PR that already has a trusted verdict for an EARLIER head comes
     first (its head moved: a fix is waiting to be judged, and it is the PR closest to merging), then the
@@ -158,8 +158,11 @@ def candidates(prs: list[dict], comments_by_pr: dict) -> list[dict]:
         if not _machine_path(branch):
             continue                        # e.g. quarantine (jr/kinds.py): a person merges it, nothing reviews it
         labels = {(l.get("name") if isinstance(l, dict) else l) for l in (pr.get("labels") or [])}
-        if FALLBACK_LABEL in labels:
+        if FALLBACK_LABEL in labels and (state is None or asked_backup(state, pr["number"], pr["headRefOid"].lower())):
             continue                        # the API lane owns it until its verdict comment lands
+        # With the runner's state, the label hands a PR to the API lane only when THIS runner asked for THIS
+        # head. A label set by hand (a builder's `gh pr create --label`: GitHub started no `labeled` run) or
+        # left from an older head hid #2219 from both lanes for 36 h (2026-11-30).
         if verdict_for_head(comments_by_pr.get(pr["number"], []), pr["headRefOid"]):
             continue
         out.append(pr)
@@ -252,7 +255,7 @@ def run_once(*, gh, git, delegate, slug: str, now: datetime, state: dict, dry_ru
         if not pr.get("isDraft") and not str(pr.get("headRefName") or "").startswith(SKIP_PREFIXES):
             comments[pr["number"]] = json.loads(gh("api", f"repos/{slug}/issues/{pr['number']}/comments",
                                                    "--paginate") or "[]")
-    todo = candidates(prs, comments)
+    todo = candidates(prs, comments, state)
     if not todo:
         say("agent-review: nothing to review (every open code PR has a verdict for its head)")
         return {"outcome": "noop", "state": state}
@@ -327,6 +330,10 @@ def run_once(*, gh, git, delegate, slug: str, now: datetime, state: dict, dry_ru
                 say(f"agent-review: subscription lane DOWN; #{number}'s merge snapshot carries an older review "
                     f"workflow: merged main into it; it gets {FALLBACK_LABEL} on a later pass")
                 return {"outcome": "fallback_refresh", "pr": number, "head": head, "state": state}
+        target = next((p for p in prs if p["number"] == number), {})
+        if FALLBACK_LABEL in {(l.get("name") if isinstance(l, dict) else l) for l in (target.get("labels") or [])}:
+            # a stale label: adding it again fires no `labeled` event, so the API lane would never start
+            gh("pr", "edit", str(number), "--repo", slug, "--remove-label", FALLBACK_LABEL)
         gh("pr", "edit", str(number), "--repo", slug, "--add-label", FALLBACK_LABEL)
         state = note_fallback(state, day, number, head)
         say(f"agent-review: subscription lane DOWN ({(dv or {}).get('reason', '')[:120]}); #{number} labelled "

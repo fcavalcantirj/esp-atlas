@@ -17,6 +17,10 @@ popularity:
   github_as_of: '2026-11-07T15:00:55Z'
 socs:
 - esp32-s3
+logo:
+  kind: "file"
+  url: "https://raw.githubusercontent.com/vicliu624/trail-mate/3633c2a934dddda00abe91feb28ac3b4ef26cfce/images/logo.png"
+  sha: "3633c2a934dddda00abe91feb28ac3b4ef26cfce"
 sources:
 - field: '*'
   url: https://github.com/vicliu624/trail-mate
@@ -36,6 +40,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/vicliu624/trail-mate
   verified: '2026-11-07'
+- field: logo
+  url: "https://github.com/vicliu624/trail-mate/blob/3633c2a934dddda00abe91feb28ac3b4ef26cfce/images/logo.png"
+  verified: '2026-11-30'
 ---
 
 Trail Mate is an offline‑first handheld system for GPS navigation, LoRa communication, and real‑time team situational awareness in no‑network environments.

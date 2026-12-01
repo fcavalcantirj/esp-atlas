@@ -254,6 +254,20 @@ export interface FirmwareExample {
   forks?: number | null;
   as_of?: string | null;
   github_as_of?: string | null;
+  /** The firmware's own name (the home card's title). */
+  name?: string | null;
+  /** The firmware's cited mark (jr/firmware_logo.py); the API sends it only with its `field: logo` source row. */
+  logo?: FirmwareLogo | null;
+}
+
+/** A firmware's cited mark: a repository image pinned to a commit, an allowlisted website image, or an emoji. */
+export interface FirmwareLogo {
+  kind: "file" | "readme-image" | "site" | "emoji" | string;
+  url?: string | null;
+  emoji?: string | null;
+  sha?: string | null;
+  sha256?: string | null;
+  fetched?: string | null;
 }
 
 export interface NeedsExample {

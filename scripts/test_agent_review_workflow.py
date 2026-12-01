@@ -170,7 +170,7 @@ def test_the_api_lane_posts_from_a_fresh_job_that_never_ran_the_prs_code(jobs):
     assert any("--remove-label review-fallback" in str(s.get("run", "")) and s.get("if") == "needs.agent-review.outputs.verdict == ''"
                for s in post["steps"])                                       # no verdict: the label is released
     co = [s for s in post["steps"] if "actions/checkout" in str(s.get("uses", ""))]
-    assert len(co) == 1 and co[0]["with"]["ref"] == "${{ github.event.repository.default_branch }}"   # main's tip
+    assert len(co) == 1 and co[0]["with"]["ref"] == "refs/tags/jr-trusted" and co[0]["with"]["path"] == "trusted"  # slice 4
     step = next(s for s in post["steps"] if "agent_review.py comment" in str(s.get("run", "")))
     assert step["env"]["VERDICT_JSON"] == "${{ needs.agent-review.outputs.verdict }}"
     assert "${{" not in step["run"]                                        # nothing pasted into the shell
@@ -240,7 +240,7 @@ def test_a_dispatch_is_a_sweep_and_every_canary_run_ends_with_one(wf, jobs):
     one = next(s for s in job["steps"] if "--from-comments" in str(s.get("run", "")))
     assert one["if"] == "github.event_name == 'issue_comment'"        # a dispatch has no PR of its own
     sweep = next(s for s in job["steps"] if "--sweep" in str(s.get("run", "")))
-    assert sweep["run"].strip() == "python3 scripts/code_canary.py --sweep" and sweep["if"] == "always()"
+    assert sweep["run"].strip() == "python3 -I trusted/scripts/code_canary.py --state-root main --sweep" and sweep["if"] == "always()"
     assert sweep["env"] == one["env"]                                   # same token, same kill variable
     names = [str(s.get("run", "")) for s in job["steps"]]
     assert names.index(one["run"]) < names.index(sweep["run"]) < len(names) - 1   # then main's CI step, last

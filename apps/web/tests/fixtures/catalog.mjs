@@ -34,6 +34,10 @@ export const flashRecipe = { id: "fixture-board__fixture-00", type: "recipe", bo
   flash: { method: "release-bin", manifest_url: null, bin_url: "https://example.com/fixture.bin", offset: "0x0", env: null, partition: null } };
 export const flashManifest = { name: "Fixture firmware", version: "1.0.0", new_install_prompt_erase: false,
   builds: [{ chipFamily: "ESP32", parts: [{ path: "https://example.com/fixture.bin", offset: 0 }] }] };
+// Board pages behind the same-chip sibling test (site-360 leftovers S4): fixture-board-lonely has no recipe and shares
+// fixture-board's chip (esp32), which has one; fixture-board-alone is the only board on its chip.
+export const boardLonely = { ...boardDetail, id: "fixture-board-lonely", name: "Fixture board lonely", soc_ref: "esp32" };
+export const boardAlone = { ...boardDetail, id: "fixture-board-alone", name: "Fixture board alone", soc_ref: "esp32-h2" };
 // Board pages behind the getting-started link test (site-360 leftovers S3): one cites `getting_started`, one carries the
 // field with no source row for it (cite-or-omit: nothing renders), and fixture-board has no such field.
 export const GETTING_STARTED_URL = "https://example.com/fixture-getting-started";
@@ -42,3 +46,13 @@ export const boardWithGuide = { ...boardDetail, id: "fixture-board-guide", name:
   sources: [{ field: "getting_started", url: GETTING_STARTED_URL, verified: "2026-11-28" }] };
 export const boardUncitedGuide = { ...boardDetail, id: "fixture-board-uncited", name: "Fixture board uncited",
   frontmatter: { getting_started: GETTING_STARTED_URL }, sources: [{ field: "*", url: "https://example.com", verified: "2026-11-28" }] };
+
+// Where to buy (SPEC-monetization.md §2), synthetic: one store with an affiliate variable set by the Playwright config
+// (AFFILIATE_EXAMPLE_COM) and one without, so both the labelled and the plain link render.
+export const buyFixtureBoard = { board: "fixture-board", entries: [
+  { vendor: "Fixture Maker", url: "https://shop.example.com/products/fixture-board", kind: "maker-store",
+    proof: "cited-product-page", evidence: { cited_url: "https://shop.example.com/products/fixture-board" }, verified: "2026-11-30" },
+  { vendor: "Other Maker", url: "https://store.example.org/p/fixture-board", kind: "maker-store",
+    proof: "doc-sku", evidence: { cited_url: "https://docs.example.org/fixture-board", sku: "FX1" }, verified: "2026-11-30" },
+] };
+

@@ -82,6 +82,8 @@ jobs:
         run: pip install -r jr/requirements-image.txt
       - name: Install the pinned PlatformIO (jr/claims_pio.py resolves envs with PlatformIO's own ProjectConfig)
         run: pip install -r jr/requirements-claims.txt
+      - name: Install the pinned OpenAI SDK (jr/model_lanes.py's coding loop; its tests drive the real SDK offline)
+        run: pip install -r jr/requirements-agents.txt
       - name: Install core (jr and scripts import esp_atlas_core)
         run: pip install -e apps/core
       - name: Can this runner build the image sandbox? (bwrap + unprivileged user namespaces)
@@ -114,17 +116,26 @@ jobs:
 
   claims:
     # Jr redesign plan step 5: re-prove every build-target claim a PR adds (scripts/check_claims.py). The
-    # CHECKER and the board links come from main's tip (trusted/); the PR is only data (pr/). Report-only for
-    # now: not a required check until it is verified on real PRs, then branch protection requires it.
+    # CHECKER runs from the jr-trusted tag (trusted/, slice 4); the board catalog and the skew baseline are main's
+    # (main/); the PR is only data (pr/).
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
-          path: trusted
+          path: main
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -138,7 +149,7 @@ jobs:
       - name: Re-prove the build-target claims this PR adds (PASS / FAIL / INCONCLUSIVE)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 trusted/scripts/check_claims.py --pr-dir pr --data-dir trusted/data --base origin/${{ github.base_ref }}
+        run: python3 -I trusted/scripts/check_claims.py --pr-dir pr --state-root main --base origin/${{ github.base_ref }}
 
   quotes:
     # Every quoted span in a record this PR adds or changes must appear verbatim on a page the record
@@ -150,17 +161,28 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # diffs against the PR's merge base
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install httpx pyyaml pypdf
       - name: Install core (the check reads frontmatter with esp_atlas_core)
-        run: pip install -e apps/core
+        run: pip install -e trusted/apps/core
       - name: Quoted text appears on a cited page (changed records only)
-        run: python3 scripts/check_quotes.py
+        run: python3 -I trusted/scripts/check_quotes.py --repo pr
 
   demand-guard:
     # A jr/research-<KEY> PR (Jr's demand work) changes exactly what its work item says: the queue
@@ -171,19 +193,30 @@ jobs:
     if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'jr/research-')
     runs-on: ubuntu-latest
     steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # the diff and the commit subjects against the PR's merge base
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pyyaml
       - name: Install core (research_work reads the validation receipt)
-        run: pip install -e apps/core
+        run: pip install -e trusted/apps/core
       - name: The PR changes exactly what its work item says
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-        run: python3 scripts/demand_guard.py
+        run: python3 -I trusted/scripts/demand_guard.py --repo pr
 
   demand-canary:
     # The click a person used to make on a demand PR (scripts/demand_canary.py): when every job this one
@@ -209,12 +242,14 @@ jobs:
     steps:
       # main's code decides; the PR is only DATA in pr/ (review BLOCK of #1809, 2026-11-19: with the PR's own
       # checkout, a commit on the branch could rewrite the canary that judges it)
+      # the jr-trusted tag decides (slice 4, 2026-11-30); the switch is main's, read from pr/'s history at the base
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
       - uses: actions/checkout@v4
         with:
-          # main's TIP, not base.sha: base.sha is main as it was when the PR's head was last synchronized
-          # (measured 2026-11-19: a day old on PRs opened the day before), so "main's code decides" ran
-          # yesterday's canary on them
-          ref: ${{ github.event.repository.default_branch }}
+          ref: refs/tags/jr-trusted
           path: trusted
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -235,7 +270,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           PR_BRANCH: ${{ github.head_ref }}   # via env, never pasted into the shell (4th review of #1809)
-        run: python3 trusted/scripts/demand_canary.py --repo pr --pr "$PR_NUMBER" --head "$PR_HEAD" --branch "$PR_BRANCH"
+        run: python3 -I trusted/scripts/demand_canary.py --repo pr --pr "$PR_NUMBER" --head "$PR_HEAD" --branch "$PR_BRANCH"
       - name: main gets its CI even when this job's token merged (a workflow-token push starts no workflow)
         # 2026-11-19: #1799, the first PR the machine merged, left main's new head with zero runs. Dispatch is
         # the documented exception. A PR whose base predates the script has nothing to run and says so.
@@ -243,7 +278,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -f trusted/scripts/validate_main.py ]; then python3 trusted/scripts/validate_main.py; else echo "validate-main: this PR's base predates the script; skipped"; fi
+          python3 -I trusted/scripts/validate_main.py
 
   receipt-guard:
     # A jr/tick-* PR: is it mergeable on its evidence receipts alone? Every recipe it adds must carry a PASS
@@ -254,21 +289,32 @@ jobs:
     if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'jr/tick-')
     runs-on: ubuntu-latest
     steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
       - uses: actions/checkout@v4
         with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: pr
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pyyaml
       - name: Install core (the guard reads frontmatter and the board catalog)
-        run: pip install -e apps/core
+        run: pip install -e trusted/apps/core
       - name: Every added recipe's PASS receipt holds on the live upstream
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # report only: "not eligible" is information for the canary and the reader, never a red X on a PR that
         # is simply waiting for a person (2026-11-19: 3 red runs and 3 failure emails on #1828)
-        run: python3 scripts/receipt_guard.py --report-only
+        run: python3 -I trusted/scripts/receipt_guard.py --repo pr --report-only
 
   tick-canary:
     # The click a person used to make on a review-routed tick PR (scripts/tick_canary.py): when every job
@@ -289,12 +335,14 @@ jobs:
     steps:
       # main's code decides; the PR is only DATA in pr/ (review BLOCK of #1809, 2026-11-19: with the PR's own
       # checkout, a commit on the branch could rewrite the canary that judges it)
+      # the jr-trusted tag decides (slice 4, 2026-11-30); the switch is main's, read from pr/'s history at the base
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
       - uses: actions/checkout@v4
         with:
-          # main's TIP, not base.sha: base.sha is main as it was when the PR's head was last synchronized
-          # (measured 2026-11-19: a day old on PRs opened the day before), so "main's code decides" ran
-          # yesterday's canary on them
-          ref: ${{ github.event.repository.default_branch }}
+          ref: refs/tags/jr-trusted
           path: trusted
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -316,7 +364,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           PR_BRANCH: ${{ github.head_ref }}
-        run: python3 trusted/scripts/tick_canary.py --repo pr --pr "$PR_NUMBER" --head "$PR_HEAD" --branch "$PR_BRANCH"
+        run: python3 -I trusted/scripts/tick_canary.py --repo pr --pr "$PR_NUMBER" --head "$PR_HEAD" --branch "$PR_BRANCH"
       - name: main gets its CI even when this job's token merged (a workflow-token push starts no workflow)
         # 2026-11-19: #1799, the first PR the machine merged, left main's new head with zero runs. Dispatch is
         # the documented exception. A PR whose base predates the script has nothing to run and says so.
@@ -324,51 +372,143 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -f trusted/scripts/validate_main.py ]; then python3 trusted/scripts/validate_main.py; else echo "validate-main: this PR's base predates the script; skipped"; fi
+          python3 -I trusted/scripts/validate_main.py
 
   g2-guard:
     runs-on: ubuntu-latest
     steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
       - uses: actions/checkout@v4
         with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: pr
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pyyaml
       - name: Install core (the guard imports the floor definition)
-        run: pip install -e apps/core
+        run: pip install -e trusted/apps/core
       - name: Refuse un-overridden deletions of high-signal firmware (G2)
-        run: python3 scripts/g2_guard.py
+        run: python3 -I trusted/scripts/g2_guard.py --repo pr
 
   ledger-guard:
     runs-on: ubuntu-latest
     steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
       - uses: actions/checkout@v4
         with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: pr
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: A tick PR may add memory, never rewrite it (merged/proposed are never downgraded)
-        run: python3 scripts/ledger_guard.py
+        run: python3 -I trusted/scripts/ledger_guard.py --repo pr
 
   jr-pr-guard:
     runs-on: ubuntu-latest
     steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
       - uses: actions/checkout@v4
         with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: pr
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pyyaml
       - name: Install core (the guard imports the floor definition)
-        run: pip install -e apps/core
+        run: pip install -e trusted/apps/core
       - name: Re-check every ADDED firmware record live (public repo, not a fork, not archived, above the floor, snapshot present)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/jr_pr_guard.py
+        run: python3 -I trusted/scripts/jr_pr_guard.py --repo pr
+
+  monetization-guard:
+    # SPEC-monetization.md §5: a monetization change never touches a record, a recipe status, ranking, search or
+    # SEO, data/buy.json never rides with another data change, and the monetization modules import only their
+    # allow-list. A trusted gate (Jr autonomy slice 4): its code comes from the `jr-trusted` tag and reads the PR
+    # checkout. Until a person moves the tag past this script, the step says it skipped (DEPLOY.md, Moving jr-trusted).
+    runs-on: ubuntu-latest
+    steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Money never touches a fact, a verdict, ranking or SEO
+        run: |
+          if [ -f trusted/scripts/monetization_guard.py ]; then python3 -I trusted/scripts/monetization_guard.py --repo pr; else echo "monetization guard: jr-trusted predates scripts/monetization_guard.py; skipped until a person moves the tag (DEPLOY.md, Moving jr-trusted)"; fi
+
+  funding-agreement:
+    # SPEC-monetization.md §3: the site's donation links come from .github/FUNDING.yml (a Vercel build cannot read
+    # Actions variables); the owner's repo variables SPONSORS_URL / KOFI_URL must agree with it in both directions.
+    # Fork pull requests receive no repo variables, so they skip; main and same-repo PRs always run. A trusted gate
+    # (Jr autonomy slice 4): it says it skipped until a person moves jr-trusted past the script.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: pr
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: FUNDING.yml and the repo variables name the same donation pages
+        env:
+          SPONSORS_URL: ${{ vars.SPONSORS_URL }}
+          KOFI_URL: ${{ vars.KOFI_URL }}
+        run: |
+          if [ -f trusted/scripts/funding_check.py ]; then python3 -I trusted/scripts/funding_check.py --repo pr; else echo "funding check: jr-trusted predates scripts/funding_check.py; skipped until a person moves the tag (DEPLOY.md, Moving jr-trusted)"; fi
 
   jr-lock-install:
     # Recipe/install verification of jr/runtime-lock/ on x86_64 with a CI-built esptool wheel,

@@ -6,6 +6,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import yaml
 
 import board_backfill as bb
 
@@ -45,14 +46,24 @@ WRONG_PINOUT = {
 }
 
 
+def _write_record_before_getting_started(src: Path, dst: Path) -> None:
+    """Copy the committed record as it stood before the stage grounded its getting_started (field and
+    citation dropped), so the fixture does not depend on whether a tick PR already backfilled it
+    (incident acdad64deee3-2: PR #2235 added fire's getting_started and this test went red on it)."""
+    fm, body = bb.parse_frontmatter(src)
+    fm.pop("getting_started", None)
+    fm["sources"] = [s for s in fm.get("sources") or [] if not (isinstance(s, dict) and s.get("field") == "getting_started")]
+    front = yaml.safe_dump(fm, sort_keys=False, default_flow_style=False, allow_unicode=True).strip()
+    dst.write_text(f"---\n{front}\n---\n\n{body}\n")
+
+
 @pytest.mark.parametrize("board_id", sorted(WRONG_PINOUT))
 def test_board_whose_pinmap_section_leads_with_another_image_publishes_no_image(tmp_path, board_id):
-    import shutil
     import stage_backfill
     from test_stage_backfill import Ctx
     rel = f"data/boards/m5stack/{board_id}/board.md"
     (tmp_path / rel).parent.mkdir(parents=True)
-    shutil.copy(ROOT / rel, tmp_path / rel)
+    _write_record_before_getting_started(ROOT / rel, tmp_path / rel)
     base, _ = bb.parse_frontmatter(tmp_path / rel)
     url = CITED_PAGES[("m5stack", board_id)]
     page = f'<html><body><h2 id="pinmap">PinMap</h2><img src="{WRONG_PINOUT[board_id]}"></body></html>'

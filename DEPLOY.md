@@ -81,9 +81,42 @@ fallback (server-to-server fetches get a 401) — expected.
 | `GROQ_API_KEY` | No (future) | Groq API key for the grounded `ask()` chat layer (`esp_atlas_core.llm`). Not used by any current route. |
 | `ESP_ATLAS_REPO_ROOT` | Set by `api/index.py` | Where `esp_atlas_core` looks for `data/`, `schema/`, `prompts/`. Only needed manually for non-standard layouts. |
 | `ESP_ATLAS_DB_PATH` | No | Overrides where `esp-atlas.db` gets built/read. Defaults to `/tmp/esp-atlas.db` on Vercel. |
+| `RESEND_API_KEY` | No (newsletter) | Resend API key with **Full access** (a Sending-access key cannot create contacts or segments), **Sensitive**, **Production only**. With the two below it turns the newsletter on (see "Newsletter"); without all three no signup form renders. |
+| `NEWSLETTER_SIGNING_SECRET` | No (newsletter) | 16+ random characters, **Sensitive**: signs the double opt-in links and the board ids a form may submit. Rotating it voids unconfirmed links only. |
+| `NEWSLETTER_FROM` | No (newsletter) | Sender on the verified root domain: `esp-atlas <news@esp-atlas.com>`. |
+| `NEWSLETTER_REPLY_TO` | No | A mailbox the owner reads; replies to the confirmation email and the digests go there. |
 
 Never commit `GROQ_API_KEY` or any secret — set it in the Vercel project's
 Environment Variables settings.
+
+## Newsletter (Resend, owner's pick 2026-11-30; SPEC-monetization.md §4)
+
+"New firmware for your board": a signup on board pages and firmware pages, a double opt-in link we sign ourselves (Resend
+has no built-in double opt-in), and `scripts/newsletter_digest.py`, which sends one Broadcast per board topic from the
+week's catalog diff. One Resend segment holds every subscriber; one Topic per board (`board:<id>`) scopes each send, and
+Resend adds the one-click unsubscribe headers to Broadcasts.
+
+**Resend Free's two conditions (read 2026-11-30 from resend.com):**
+1. **3 segments.** That is why every subscriber sits in one segment and boards are Topics. The Free plan's Topic limit is
+   not published; a Topic Resend refuses subscribes nobody and the confirmed page says so (fail closed).
+2. **1,000 contacts.** From the 1,001st contact every Broadcast stops until the plan is Marketing Pro ($40/month). The
+   confirmation emails are transactional: 100 a day, 3,000 a month on Free.
+
+**Sending domain (owner's dashboard, 2026-11-30):** the root domain `esp-atlas.com`, region sa-east-1, DKIM and SPF
+verified, DMARC `p=none` being added.
+
+**Keys: two Full-access keys, each revocable alone.** Resend's docs: "sending_access: Can only send emails" and it
+"can't create contacts or update segments"; creating a Broadcast also needs full access. One key lives in Vercel
+(`RESEND_API_KEY`, Production only, Sensitive): the confirm route creates the contact. The other lives only in the
+digest runner's environment, outside the repo.
+
+**Where it may send:** Production only. `newsletterConfig` turns the feature off whenever `VERCEL_ENV` is set and is
+not `production`, so a preview never sends, and `newsletter_digest.py --send` refuses to run under `CI=true`.
+
+**Before launch (owner):** set the variables above in Vercel (Production, Sensitive); then **probe the Topic limit** by
+creating ten Topics by hand in the Resend dashboard (and deleting them) before the form goes live. The digest runs
+`python3 scripts/newsletter_digest.py` (dry run) and `--send` with `RESEND_API_KEY`, `NEWSLETTER_FROM` and optionally
+`NEWSLETTER_REPLY_TO` in its environment; who runs it weekly (the owner, or Jr's tick) is the owner's decision.
 
 ## Deploying
 
@@ -139,6 +172,31 @@ A refusal reads `billing_error` / "Credit balance is too low" in the review step
 result's error and cost. The Console's "Spend limits" page is a ceiling, not a balance: a workspace limit
 caps what this lane may spend in a month.
 Stop it: `gh variable set JR_CODE_AUTOMERGE --body 0`. Stop the tick canary: `gh variable set JR_TICK_AUTOMERGE --body 0`.
+
+## Moving jr-trusted (Jr autonomy slice 4, 2026-11-30)
+
+Every trusted gate (the `claims` and `quotes` checks, the demand, receipt, G2, ledger and PR guards, the three canaries,
+the merger and the agent reviewer) runs its code, and every module that code imports, from the `jr-trusted` tag. The
+PR is only data, and the switches and state come from main. `scripts/trusted_closure.py` measures that import closure.
+`scripts/test_trusted_closure.py` keeps it equal to `HUMAN_ONLY` (merged only by a person) plus `TAG_PINNED` (Jr edits
+them on main; a gate sees the change only when the tag moves) in `scripts/code_canary.py`.
+
+- **Who:** the owner or the validator session, and nobody else. The tag ruleset "jr-trusted tag" restricts creating,
+  moving and deleting `jr-trusted`, with the owner's account as the only bypass actor; no workflow, Jr job or agent can
+  move it.
+- **When:** at most once a UTC day, after reading the closure diff at the exact commit you will tag:
+  ```
+  git fetch origin --tags --force
+  python3 scripts/trusted_closure.py --diff jr-trusted origin/main   # the closure modules that changed, then their diff
+  git tag -f jr-trusted <the sha you reviewed> && git push --force origin refs/tags/jr-trusted
+  ```
+  Then log it in the Jr ledger: the old and new shas, both closure hashes, and who reviewed.
+- **Between moves:** Jr's tick produces with main's resolvers while `check_claims` re-derives with the tag's copy. While
+  the two closures differ, a value that fails to re-derive is INCONCLUSIVE, never FAIL. The verdict names both closure
+  hashes and the files that differ, the PR times out as `jr-timeout` (never a veto), and it is regenerated after the tag
+  moves.
+- **No tag, no gate:** a gate job that cannot find `refs/tags/jr-trusted` fails with a message pointing here. It never
+  falls back to main or to the PR.
 
 ## Deploy only when the site changed (2026-11-21)
 

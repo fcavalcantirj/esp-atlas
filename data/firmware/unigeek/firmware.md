@@ -17,6 +17,10 @@ popularity:
 socs:
 - esp32
 - esp32-s3
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/lshaf/unigeek/2a97dd3bcaf60ee139d33b9f5870583ad3cb6e28/docs/img/logo.svg"
+  sha: "2a97dd3bcaf60ee139d33b9f5870583ad3cb6e28"
 sources:
 - field: '*'
   url: https://github.com/lshaf/unigeek
@@ -45,6 +49,9 @@ sources:
 - field: socs
   url: https://github.com/lshaf/unigeek/releases/tag/1.9.0
   verified: '2026-11-10'
+- field: logo
+  url: "https://github.com/lshaf/unigeek/blob/2a97dd3bcaf60ee139d33b9f5870583ad3cb6e28/README.md"
+  verified: '2026-11-30'
 ---
 
 Next generation from M5Geek. UniGeek, support in multiple device.

@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import BrowseSection, { type BrowseItem } from "@/components/BrowseSection";
+import FirmwareGrid from "@/components/FirmwareGrid";
 import HomeView from "@/components/HomeView";
 import JsonLd from "@/components/JsonLd";
 import { fetchAllParts, fetchExamples, fetchFacets, fetchFirmwareList } from "@/lib/api-server";
 import { boardsLabel, compactCount, repositorySnapshot } from "@/lib/format";
+import { orderHomeFirmware, readHomeOrder } from "@/lib/home-order";
 import { selectPopularFirmware } from "@/lib/popular-firmware";
 
 import { homeGraph } from "@/lib/structured-data";
@@ -63,6 +66,8 @@ export default async function Home() {
         }))
       : [];
 
+  const exampleList = examples.status === "ok" ? examples.data.results : [];
+
   // Above-the-fold passive discovery for the home visitor who never types
   // into HomeView's search box: the API's own firmware list, ranked by cited
   // popularity (never fabricated -- selectPopularFirmware excludes anything
@@ -87,14 +92,20 @@ export default async function Home() {
   return (
     <main id="main" className="container container--wide" tabIndex={-1}>
       <JsonLd data={homeGraph()} />
-      <div className="home-intro">
-        <h1>What do you want to build with ESP32?</h1>
+      {/* The first screen (site-360 leftovers S2b, owner 2026-11-29): a one-line headline, then the most-wanted
+          firmware as cards with their own marks; the search line, the standfirst and the shelves follow. */}
+      <div className="home-intro home-intro--grid">
+        <h1 id="home-title">Run a firmware on your ESP32</h1>
+      </div>
+      <FirmwareGrid cards={orderHomeFirmware(exampleList, readHomeOrder())} labelledBy="home-title" />
+      <HomeView examples={exampleList} />
+      <div className="home-standfirst">
         <p>
           Every ESP32 SoC, module and dev board in one place, every spec cited to an official datasheet. Say what you
-          want to build or run and get the parts that fit — nothing guessed, nothing invented.
+          want to build or run and get the parts that fit — nothing guessed, nothing invented.{" "}
+          <Link href="/atlas">The interactive atlas</Link>
         </p>
       </div>
-      <HomeView examples={examples.status === "ok" ? examples.data.results : []} />
       <BrowseSection
         id="browse-firmware"
         title="Popular firmware"

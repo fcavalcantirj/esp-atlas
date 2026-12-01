@@ -161,7 +161,7 @@ export default function HomeView({ examples }: { examples: Example[] }) {
 
   return (
     <div className="home">
-      <IntentPrompt onSubmit={text => void onIntent(text)} loading={busy} />
+      <IntentPrompt onSubmit={text => void onIntent(text)} loading={busy} compact />
       {/* Announce outside aria-busy; the answer shows the loading message once. */}
       <p className={status && !busy ? "home-answer-status" : "sr-only"} role="status" aria-atomic="true">{status}</p>
       {answer.kind === "idle" ? <ExamplesGrid examples={examples} /> : (

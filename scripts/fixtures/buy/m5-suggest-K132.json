@@ -1,0 +1,23 @@
+{
+ "resources": {
+  "results": {
+   "products": [
+    {
+     "handle": "m5stack-cardputer-adv-version-esp32-s3",
+     "title": "M5Stack Cardputer Adv Version (ESP32-S3)",
+     "url": "/products/m5stack-cardputer-adv-version-esp32-s3?_pos=1&_psq=K132&_psid=074a48fb1&_ss=e"
+    },
+    {
+     "handle": "m5stack-cardputer-kit-w-m5stamps3",
+     "title": "[EOL] M5Stack Cardputer Kit w/ M5StampS3",
+     "url": "/products/m5stack-cardputer-kit-w-m5stamps3?_pos=2&_psq=K132&_psid=074a48fb1&_ss=e"
+    },
+    {
+     "handle": "m5stack-cardputer-with-m5stamps3-v1-1",
+     "title": "[EOL] M5Stack Cardputer with M5StampS3 v1.1",
+     "url": "/products/m5stack-cardputer-with-m5stamps3-v1-1?_pos=3&_psq=K132&_psid=074a48fb1&_ss=e"
+    }
+   ]
+  }
+ }
+}

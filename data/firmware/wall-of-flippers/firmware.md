@@ -14,6 +14,10 @@ popularity:
   as_of: '2026-11-03'
 socs:
 - esp32
+logo:
+  kind: "emoji"
+  emoji: "🐬"
+  sha: "26f627e7a201602ec9075b18637c17a4e826ae12"
 sources:
 - field: '*'
   url: https://github.com/k3yomi/Wall-of-Flippers
@@ -21,6 +25,9 @@ sources:
 - field: popularity
   url: https://github.com/k3yomi/Wall-of-Flippers
   verified: '2026-11-03'
+- field: logo
+  url: "https://github.com/k3yomi/Wall-of-Flippers/blob/26f627e7a201602ec9075b18637c17a4e826ae12/README.md"
+  verified: '2026-11-30'
 ---
 
 A simple and easy way to find Flipper Zero Devices and Bluetooth Low Energy Based Attacks

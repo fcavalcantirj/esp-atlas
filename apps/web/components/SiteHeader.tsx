@@ -5,6 +5,25 @@ import TrackedLink from "@/components/TrackedLink";
 import { contributingUrl, repoUrl } from "@/lib/github";
 import { SITE_NAME } from "@/lib/site";
 
+function NavLinks() {
+  return (
+    <>
+      <AtlasNavLink href="/atlas" className="nav-link">Atlas</AtlasNavLink>
+      <AtlasNavLink href="/boards" className="nav-link">Boards</AtlasNavLink>
+      <AtlasNavLink href="/firmware" className="nav-link">Firmware</AtlasNavLink>
+      <AtlasNavLink href="/wizard" className="nav-link">Wizard</AtlasNavLink>
+      <AtlasNavLink href="/compare" className="nav-link">Compare</AtlasNavLink>
+      <AtlasNavLink href="/how-we-work" className="nav-link">How we work</AtlasNavLink>
+      <TrackedLink href={contributingUrl()} linkType="contributing" className="nav-link">
+        Add a part
+      </TrackedLink>
+      <TrackedLink href={repoUrl()} linkType="github_repo" className="nav-link nav-cta">
+        GitHub <span aria-hidden="true">↗</span>
+      </TrackedLink>
+    </>
+  );
+}
+
 export default function SiteHeader() {
   return (
     <header className="site-header">
@@ -22,19 +41,15 @@ export default function SiteHeader() {
           <span className="site-logo-text">esp<span className="site-logo-slash">/</span>atlas</span>
         </Link>
         <nav className="site-nav" aria-label="Primary">
-          <AtlasNavLink href="/atlas" className="nav-link">Atlas</AtlasNavLink>
-          <AtlasNavLink href="/boards" className="nav-link">Boards</AtlasNavLink>
-          <AtlasNavLink href="/firmware" className="nav-link">Firmware</AtlasNavLink>
-          <AtlasNavLink href="/wizard" className="nav-link">Wizard</AtlasNavLink>
-          <AtlasNavLink href="/compare" className="nav-link">Compare</AtlasNavLink>
-          <AtlasNavLink href="/how-we-work" className="nav-link">How we work</AtlasNavLink>
-          <TrackedLink href={contributingUrl()} linkType="contributing" className="nav-link">
-            Add a part
-          </TrackedLink>
-          <TrackedLink href={repoUrl()} linkType="github_repo" className="nav-link nav-cta">
-            GitHub <span aria-hidden="true">↗</span>
-          </TrackedLink>
+          <NavLinks />
         </nav>
+        {/* Phones (< 768 px): one header row, the same links behind a menu button (site-360 leftovers S2b). */}
+        <details className="site-menu">
+          <summary className="site-menu-button">Menu</summary>
+          <nav className="site-menu-nav" aria-label="Menu">
+            <NavLinks />
+          </nav>
+        </details>
         <HeaderControls />
       </div>
     </header>

@@ -51,6 +51,11 @@ popularity:
   as_of: '2026-11-08'
   github_repo_id: 795166961
   github_as_of: '2026-11-08T01:00:55Z'
+logo:
+  kind: "site"
+  url: "https://bruce.computer/img/bruce.png"
+  sha256: "813010d50da3e210ad7fbca4f940b5ab84a363ac5bb52f894830dd96aab188f1"
+  fetched: '2026-11-30'
 sources:
 - field: '*'
   url: https://github.com/BruceDevices/firmware
@@ -79,6 +84,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/BruceDevices/firmware
   verified: '2026-11-08'
+- field: logo
+  url: "https://bruce.computer"
+  verified: '2026-11-30'
 summary: "Bruce is an ESP32\u2011based firmware that delivers a comprehensive suite\
   \ of offensive security tools\u2014including Wi\u2011Fi, Bluetooth, RF, RFID, IR,\
   \ FM, and scripting capabilities\u2014for fast, portable Red Team operations, and\

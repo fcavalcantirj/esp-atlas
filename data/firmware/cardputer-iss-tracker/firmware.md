@@ -16,6 +16,10 @@ popularity:
   as_of: '2026-11-07'
   github_repo_id: 1096825391
   github_as_of: '2026-11-07T09:00:55Z'
+logo:
+  kind: "file"
+  url: "https://raw.githubusercontent.com/adammelancon/cardputer-satellite-tracker/ca8bd0ddf71671868e81b061b2215676888348c1/images/logo.png"
+  sha: "ca8bd0ddf71671868e81b061b2215676888348c1"
 sources:
 - field: '*'
   url: https://github.com/adammelancon/cardputer-satellite-tracker
@@ -38,6 +42,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/adammelancon/cardputer-satellite-tracker
   verified: '2026-11-07'
+- field: logo
+  url: "https://github.com/adammelancon/cardputer-satellite-tracker/blob/ca8bd0ddf71671868e81b061b2215676888348c1/images/logo.png"
+  verified: '2026-11-30'
 summary: "Firmware for the M5Stack Cardputer Adv that tracks the ISS or any NORAD\u2011\
   catalogued satellite, providing live telemetry, a polar sky\u2011plot, and pass\
   \ predictions using Wi\u2011Fi\u2011downloaded TLE data (with optional GPS for location)."

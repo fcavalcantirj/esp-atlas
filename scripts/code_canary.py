@@ -49,7 +49,35 @@ MERGEABLE_TRIES, MERGEABLE_WAIT = 3, 3   # GitHub computes `mergeable` lazily: U
 HUMAN_ONLY = ("jr/autonomy.json", "jr/kinds.py", ".github/", "scripts/code_canary.py", "scripts/demand_canary.py",
               "scripts/tick_canary.py", "scripts/demand_guard.py", "scripts/receipt_guard.py", "scripts/ledger_guard.py",
               "scripts/jr_pr_guard.py", "scripts/validate_main.py", "jr/agent_review.py", "docs/REVIEW-CONTRACT.md",
-              "docs/ops/REVIEW-PROMPT.md", "scripts/check_claims.py", "scripts/data_merge.py", "jr/gated_fields.json")
+              "docs/ops/REVIEW-PROMPT.md", "scripts/check_claims.py", "scripts/data_merge.py", "jr/gated_fields.json",
+              # Jr autonomy slice 4 (2026-11-30): the modules only the gates use (scripts/trusted_closure.py measures it)
+              "scripts/check_quotes.py", "scripts/g2_guard.py", "scripts/firmware_floor_audit.py", "jr/autoreview.py",
+              "scripts/trusted_closure.py",
+              # the model providers (SPEC-model-providers.md): the order, the no-shopping rule, the scrub, the key proxy
+              "jr/providers.json", "jr/model_lanes.py", "jr/key_proxy.py",
+              # SPEC-monetization.md §5: the guard that keeps money off facts is itself a trusted gate
+              "scripts/monetization_guard.py",
+              # SPEC-monetization.md §3: FUNDING.yml agrees with the owner's repo variables
+              "scripts/funding_check.py")
+# Human-only modules that no gate imports (each runs as its own process); the trusted-closure drift test keeps them out
+# of its "stale" check and fails if one of them ever enters a gate's import closure (then it belongs in the check).
+HUMAN_ONLY_NOT_IMPORTED = ("jr/key_proxy.py", "jr/model_lanes.py")
+# Modules the gates import that Jr also uses and fixes (self-heal keeps its reach): agents edit them on main, and the
+# gates run them from the `jr-trusted` tag, so a change reaches a gate only when a person moves the tag after reading
+# `scripts/trusted_closure.py --diff jr-trusted origin/main` (DEPLOY.md "Moving jr-trusted"). Not merge-blocking;
+# scripts/test_trusted_closure.py keeps HUMAN_ONLY + TAG_PINNED equal to the gates' import closure.
+TAG_PINNED = ("apps/core/src/esp_atlas_core/__init__.py", "apps/core/src/esp_atlas_core/floor.py",
+              "apps/core/src/esp_atlas_core/frontmatter.py", "apps/core/src/esp_atlas_core/paths.py",
+              "jr/board_alias.py", "jr/board_arduino.py", "jr/board_backfill.py", "jr/board_corroboration.py",
+              "jr/board_doc_resolvers.py", "jr/board_image_extractors.py", "jr/board_manifest.py", "jr/claims_pio.py",
+              "jr/claims_pio_sources.py", "jr/ledger.py", "jr/memory.py", "jr/normalize.py", "jr/notify.py",
+              "jr/pam_leads.py", "jr/pending_prs.py", "jr/publish.py", "jr/research_queue.py", "jr/research_work.py",
+              "jr/review_routing.py", "jr/tools.py")
+
+
+def autonomy_path_for(state_root: Path | None) -> Path:
+    """The switch file: main's (the state root's) when given, else this checkout's (local runs, tests)."""
+    return Path(state_root) / "jr" / "autonomy.json" if state_root else demand_canary.AUTONOMY
 
 
 def is_human_only(path: str) -> bool:
@@ -338,13 +366,17 @@ def main(argv=None) -> int:
     ap.add_argument("--from-comments", action="store_true",
                     help="read the newest marker verdict comment for the PR's current head instead of VERDICT_JSON")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--state-root", type=Path, default=None,
+                    help="main's checkout: the switch file jr/autonomy.json (CI: main/, while this code runs from the "
+                         "jr-trusted tag; slice 4, 2026-11-30). Default: this checkout")
     a = ap.parse_args(argv)
+    autonomy = autonomy_path_for(a.state_root)
     if a.sweep == (a.pr is not None):
         ap.error("give exactly one of --pr and --sweep")
     if a.sweep:
         try:
             results = sweep(repo_slug=a.repo_slug, now=datetime.now(timezone.utc), env=dict(os.environ),
-                            autonomy_path=demand_canary.AUTONOMY, gh=demand_canary.default_gh, dry_run=a.dry_run)
+                            autonomy_path=autonomy, gh=demand_canary.default_gh, dry_run=a.dry_run)
         except Exception as e:  # noqa: BLE001 — a catch-up that cannot read GitHub tries again next hour
             print(f"sweep: unavailable: {str(e)[:200]}")
             return 0
@@ -365,7 +397,7 @@ def main(argv=None) -> int:
             return 2
         outcome = decide(pr=a.pr, head=head, verdict_json=verdict_json, repo_slug=a.repo_slug,
                          now=datetime.now(timezone.utc), env=dict(os.environ), dry_run=a.dry_run,
-                         autonomy_path=demand_canary.AUTONOMY, gh=demand_canary.default_gh)
+                         autonomy_path=autonomy, gh=demand_canary.default_gh)
     except Unreadable as e:
         print(f"code canary: cannot act: {e}", file=sys.stderr)
         return 2
