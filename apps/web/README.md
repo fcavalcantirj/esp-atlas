@@ -91,6 +91,7 @@ Events:
 | `outbound_click` | `link_type (source\|github_edit\|github_view\|github_repo\|contributing\|agents\|issues\|new_issue\|discussions\|license\|data_folder\|llms_txt\|api_docs), host, part_id?, field?` |
 | `buy_click` | `part_id, host (the store's own host), vendor, kind (maker-store\|distributor), affiliate` — SPEC-monetization.md §2 |
 | `donate_click` | `link_type (github_sponsors\|kofi), surface (footer\|firmware)` — SPEC-monetization.md §3 |
+| `newsletter_cta_click` | `part_id?, surface (board\|firmware)` — the top CTA that jumps to the form (SPEC-monetization.md §4) |
 | `newsletter_shown`, `newsletter_signup`, `newsletter_confirmed` | `part_id?, surface (board\|firmware)` · `part_id, surface` · `part_id` — SPEC-monetization.md §4; never the address |
 | `firmware_search` | `has_query, filters (how many), sort, result_count` — once per searched or filtered `/firmware` list shown; never the words typed |
 | `api_error`, `not_found` | `endpoint, status` · `path` |

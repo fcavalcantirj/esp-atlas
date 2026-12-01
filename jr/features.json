@@ -6,6 +6,7 @@
     "verify": {"pages": [], "page_prefixes": ["/parts/"], "events": ["verify_connect", "monitor_connect"]},
     "donate": {"pages": [], "page_prefixes": ["/"], "events": ["donate_click"]},
     "newsletter": {"pages": [], "page_prefixes": ["/parts/", "/firmware/"], "events": ["newsletter_signup"]},
+    "newsletter_cta": {"pages": [], "page_prefixes": ["/parts/", "/firmware/"], "events": ["newsletter_cta_click"]},
     "part_pages": {"pages": [], "page_prefixes": ["/parts/"], "events": ["chain_click", "board_flash_cta_click"]},
     "firmware_index": {"pages": ["/firmware"], "page_prefixes": [], "events": ["firmware_sort", "reveal_more"]},
     "home_ask": {"pages": ["/"], "page_prefixes": [], "events": ["intent_submit", "guide_submit"]},
