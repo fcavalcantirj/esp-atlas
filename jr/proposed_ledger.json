@@ -3985,6 +3985,14 @@
       "status": "seen",
       "timestamp": "2026-11-03T09:00:59.699915+00:00"
     },
+    "esp32": {
+      "expires": "2026-12-31T05:00:33.982121+00:00",
+      "id": "esp32",
+      "pr_ref": null,
+      "repo": "darksector/esp32",
+      "status": "seen",
+      "timestamp": "2026-12-01T05:00:33.982121+00:00"
+    },
     "esp32-auto-water": {
       "expires": "2026-12-28T01:00:34.210679+00:00",
       "id": "esp32-auto-water",
@@ -4481,11 +4489,11 @@
     },
     "esp32wifiphisher": {
       "id": "esp32wifiphisher",
-      "pr_ref": null,
+      "pr_ref": "#2321",
       "repo": "alexxdal/esp32wifiphisher",
       "repo_id": 889096331,
-      "status": "proposed",
-      "timestamp": "2026-12-01T03:00:34.101821+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-01T05:00:33.982121+00:00"
     },
     "espeon": {
       "expired_at": "2026-09-19T17:00:45.426940+00:00",
@@ -4775,6 +4783,16 @@
       "repo_id": 1272377734,
       "status": "rejected",
       "timestamp": "2026-11-14T19:00:55.274449+00:00"
+    },
+    "fotometro-m5": {
+      "expires": "2026-12-31T04:00:33.814241+00:00",
+      "id": "fotometro-m5",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "romulofer/fotometro-m5",
+      "repo_id": 1478165403,
+      "status": "rejected",
+      "timestamp": "2026-12-01T04:00:33.814241+00:00"
     },
     "fox-hunt-for-m5sticks3": {
       "expires": "2026-12-15T13:00:31.808604+00:00",
@@ -15523,7 +15541,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-01T03:00:34.101821+00:00"
+      "timestamp": "2026-12-01T05:00:33.982121+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -15979,6 +15997,14 @@
       "status": "rejected",
       "timestamp": "2026-11-15T02:00:31.969279+00:00"
     },
+    "m5stack-stock": {
+      "expires": "2026-12-31T05:00:33.982121+00:00",
+      "id": "m5stack-stock",
+      "pr_ref": null,
+      "repo": "8loser/m5stack-stock",
+      "status": "seen",
+      "timestamp": "2026-12-01T05:00:33.982121+00:00"
+    },
     "m5stack-tab5-aio-box": {
       "expires": "2026-12-15T00:00:55.378741+00:00",
       "id": "m5stack-tab5-aio-box",
@@ -16018,6 +16044,14 @@
       "repo_id": 1332186318,
       "status": "rejected",
       "timestamp": "2026-11-15T11:00:32.244008+00:00"
+    },
+    "m5stack-time-counter": {
+      "expires": "2026-12-31T05:00:33.982121+00:00",
+      "id": "m5stack-time-counter",
+      "pr_ref": null,
+      "repo": "tmr930/m5stack-time-counter",
+      "status": "seen",
+      "timestamp": "2026-12-01T05:00:33.982121+00:00"
     },
     "m5stack-webcam": {
       "expires": "2026-12-14T15:00:55.432444+00:00",
@@ -20952,6 +20986,15 @@
       "status": "rejected",
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
+    "repo-note:bve/openosc": {
+      "expires": "2026-12-31T04:00:33.814241+00:00",
+      "id": "repo-note:bve/openosc",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "bve/openosc",
+      "status": "rejected",
+      "timestamp": "2026-12-01T04:00:33.814241+00:00"
+    },
     "repo-note:byjaps/esp32-max35-tv": {
       "expires": "2026-12-18T14:00:31.448865+00:00",
       "id": "repo-note:byjaps/esp32-max35-tv",
@@ -21770,6 +21813,15 @@
       "repo": "domi04151309/homeapp",
       "status": "rejected",
       "timestamp": "2026-11-28T11:00:32.872748+00:00"
+    },
+    "repo-note:doudar/smartspin2k": {
+      "expires": "2026-12-31T04:00:33.814241+00:00",
+      "id": "repo-note:doudar/smartspin2k",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "doudar/smartspin2k",
+      "status": "rejected",
+      "timestamp": "2026-12-01T04:00:33.814241+00:00"
     },
     "repo-note:douglaszuqueto/esp32-arduino-component": {
       "expires": "2026-12-22T04:00:33.436471+00:00",
@@ -24102,6 +24154,15 @@
       "status": "rejected",
       "timestamp": "2026-11-28T23:00:33.275417+00:00"
     },
+    "repo-note:julpel8/m5can": {
+      "expires": "2027-03-01T05:00:33.982121+00:00",
+      "id": "repo-note:julpel8/m5can",
+      "pr_ref": null,
+      "reason": "archived: julpel8/m5can is archived",
+      "repo": "julpel8/m5can",
+      "status": "rejected",
+      "timestamp": "2026-12-01T05:00:33.982121+00:00"
+    },
     "repo-note:jyjblrd/low-cost-mocap": {
       "expires": "2026-12-26T00:00:33.415656+00:00",
       "id": "repo-note:jyjblrd/low-cost-mocap",
@@ -25407,6 +25468,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T09:00:32.446822+00:00"
     },
+    "repo-note:marlinfirmware/autobuildmarlin": {
+      "expires": "2026-12-31T04:00:33.814241+00:00",
+      "id": "repo-note:marlinfirmware/autobuildmarlin",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "marlinfirmware/autobuildmarlin",
+      "status": "rejected",
+      "timestamp": "2026-12-01T04:00:33.814241+00:00"
+    },
     "repo-note:marlinfirmware/marlin": {
       "expires": "2026-12-17T00:00:31.875326+00:00",
       "id": "repo-note:marlinfirmware/marlin",
@@ -26631,6 +26701,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T15:00:33.111992+00:00"
     },
+    "repo-note:omiya-bonsai/m5core2-vbt20-timer": {
+      "expires": "2026-12-31T05:00:33.982121+00:00",
+      "id": "repo-note:omiya-bonsai/m5core2-vbt20-timer",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'library'",
+      "repo": "omiya-bonsai/m5core2-vbt20-timer",
+      "status": "rejected",
+      "timestamp": "2026-12-01T05:00:33.982121+00:00"
+    },
     "repo-note:omreps/esp32dash": {
       "expires": "2026-12-17T04:00:31.831476+00:00",
       "id": "repo-note:omreps/esp32dash",
@@ -27260,6 +27339,15 @@
       "repo": "platformio/platformio-core",
       "status": "rejected",
       "timestamp": "2026-11-17T00:00:31.875326+00:00"
+    },
+    "repo-note:platformio/platformio-docs": {
+      "expires": "2026-12-31T04:00:33.814241+00:00",
+      "id": "repo-note:platformio/platformio-docs",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "platformio/platformio-docs",
+      "status": "rejected",
+      "timestamp": "2026-12-01T04:00:33.814241+00:00"
     },
     "repo-note:platformio/platformio-vscode-ide": {
       "expires": "2026-12-28T04:00:32.974252+00:00",
@@ -28592,6 +28680,15 @@
       "repo": "simplefoc/arduino-foc",
       "status": "rejected",
       "timestamp": "2026-11-19T15:00:33.556715+00:00"
+    },
+    "repo-note:sinricpro/esp8266-esp32-sdk": {
+      "expires": "2026-12-31T04:00:33.814241+00:00",
+      "id": "repo-note:sinricpro/esp8266-esp32-sdk",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "sinricpro/esp8266-esp32-sdk",
+      "status": "rejected",
+      "timestamp": "2026-12-01T04:00:33.814241+00:00"
     },
     "repo-note:siyka-au/kicad": {
       "expires": "2026-12-28T21:00:41.619216+00:00",
@@ -34086,6 +34183,7 @@
     "8432r983/yamb_game_cardputer": "yamb-game-cardputer",
     "868meshbot/saitama": "saitama",
     "8loser/m5stack-fidgets": "m5stack-fidgets",
+    "8loser/m5stack-stock": "m5stack-stock",
     "a-uta/ai_stackchan_minimal": "ai-stackchan-minimal",
     "aadhavr/kip_aerocache": "repo-note:aadhavr/kip_aerocache",
     "aarondrew313/sondedeck": "sondedeck",
@@ -34418,6 +34516,7 @@
     "bumpynux/esp1312": "esp1312",
     "burnshomeautomation/homeassistant-config": "repo-note:burnshomeautomation/homeassistant-config",
     "buybitart/cyclepatrol": "repo-note:buybitart/cyclepatrol",
+    "bve/openosc": "repo-note:bve/openosc",
     "byjaps/esp32-max35-tv": "repo-note:byjaps/esp32-max35-tv",
     "bytehub-1337/signalrf": "signalrf",
     "c5lab/m5monsterc5-cardputeradv": "m5monsterc5-cardputeradv",
@@ -34620,6 +34719,7 @@
     "darkflippers/flipperzero-subbrute": "repo-note:darkflippers/flipperzero-subbrute",
     "darkflippers/qunleashed": "repo-note:darkflippers/qunleashed",
     "darkflippers/unleashed-firmware": "unleashed-firmware",
+    "darksector/esp32": "esp32",
     "darthaffe/rgb.net": "repo-note:darthaffe/rgb.net",
     "darthcloud/blueretro": "repo-note:darthcloud/blueretro",
     "datadruida/datadruida-dev": "repo-note:datadruida/datadruida-dev",
@@ -34688,6 +34788,7 @@
     "dmoibm/lorawan_bme280_thp": "repo-note:dmoibm/lorawan_bme280_thp",
     "domi04151309/homeapp": "repo-note:domi04151309/homeapp",
     "dominicklee/3d-print-bed-leveler": "3d-print-bed-leveler",
+    "doudar/smartspin2k": "repo-note:doudar/smartspin2k",
     "douglasrubims/cardputer-barcode-wedge": "cardputer-barcode-wedge",
     "douglaszuqueto/esp32-arduino-component": "repo-note:douglaszuqueto/esp32-arduino-component",
     "dr3d/somafm-for-cardputer": "somafm-for-cardputer",
@@ -35252,6 +35353,7 @@
     "juicecultus/epub-m5stack-paper-s3": "epub-m5stack-paper-s3",
     "juliannojungle/gc9a01-overlay": "repo-note:juliannojungle/gc9a01-overlay",
     "julienbidouille/cz-python-template": "cz-python-template",
+    "julpel8/m5can": "repo-note:julpel8/m5can",
     "junfactorya04": "junfactorya04",
     "justcallmekoko/esp32marauder": "esp32marauder",
     "justinknight93/doolittle": "doolittle",
@@ -36456,6 +36558,7 @@
     "mariovirgili/advutil": "advutil",
     "marivaaldo/esp32marauder": "esp32marauder",
     "marivaaldo/evil-portal-m5stack": "evil-portal-m5stack",
+    "marlinfirmware/autobuildmarlin": "repo-note:marlinfirmware/autobuildmarlin",
     "marlinfirmware/marlin": "repo-note:marlinfirmware/marlin",
     "marshallamey/hydroponic-automation": "repo-note:marshallamey/hydroponic-automation",
     "marspre/wristmorse": "repo-note:marspre/wristmorse",
@@ -36756,6 +36859,7 @@
     "oliverxing2025/stopwatch-chronotrace": "stopwatch-chronotrace",
     "oliverxing2025/vibestick-codex": "vibestick-codex",
     "oliverxing2025/vibestick-hourglass-liquid": "vibestick-hourglass-liquid",
+    "omiya-bonsai/m5core2-vbt20-timer": "repo-note:omiya-bonsai/m5core2-vbt20-timer",
     "omreps/esp32dash": "repo-note:omreps/esp32dash",
     "omriharel/deej": "repo-note:omriharel/deej",
     "on-my-machine-works/kali-on-cardputerzero": "kali-on-cardputerzero",
@@ -36865,6 +36969,7 @@
     "platformio/platform-espressif8266": "repo-note:platformio/platform-espressif8266",
     "platformio/platform-ststm32": "repo-note:platformio/platform-ststm32",
     "platformio/platformio-core": "repo-note:platformio/platformio-core",
+    "platformio/platformio-docs": "repo-note:platformio/platformio-docs",
     "platformio/platformio-vscode-ide": "repo-note:platformio/platformio-vscode-ide",
     "playmean/fap-list": "repo-note:playmean/fap-list",
     "playmean/mtsh": "repo-note:playmean/mtsh",
@@ -37003,6 +37108,7 @@
     "romalik/m5cardputer_doom": "m5cardputer-doom",
     "roman885-85/potuzhne-radio-es3c35p": "repo-note:roman885-85/potuzhne-radio-es3c35p",
     "rompass/openc6-bios": "repo-note:rompass/openc6-bios",
+    "romulofer/fotometro-m5": "fotometro-m5",
     "ronibandini/contraculturamaker": "repo-note:ronibandini/contraculturamaker",
     "ronron-gh/ai_stackchan2_devcam": "ai-stackchan2-devcam",
     "ronron-gh/ai_stackchan_ex": "ai-stackchan-ex",
@@ -37145,6 +37251,7 @@
     "simonroedig/rememory": "repo-note:simonroedig/rememory",
     "simont73/schimihack": "schimihack",
     "simplefoc/arduino-foc": "repo-note:simplefoc/arduino-foc",
+    "sinricpro/esp8266-esp32-sdk": "repo-note:sinricpro/esp8266-esp32-sdk",
     "sira-fiinikkusu/reterminal-sticky-voice-companion": "reterminal-sticky-voice-companion",
     "siyka-au/kicad": "repo-note:siyka-au/kicad",
     "sjoyce1/plai-meshcore": "plai-meshcore",
@@ -37375,6 +37482,7 @@
     "tkhemraj/glustick-firmware": "glustick-firmware",
     "tkomde/beetlec-html-mod": "beetlec-html-mod",
     "tlack/babytalk": "repo-note:tlack/babytalk",
+    "tmr930/m5stack-time-counter": "m5stack-time-counter",
     "to4ko/myconfig": "repo-note:to4ko/myconfig",
     "tobenna36/waves-abbey-road": "repo-note:tobenna36/waves-abbey-road",
     "tobiasvandyk/wolfson-wm8960-arduino-teensy-driver": "repo-note:tobiasvandyk/wolfson-wm8960-arduino-teensy-driver",
