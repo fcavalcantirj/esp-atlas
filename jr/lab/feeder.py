@@ -3,11 +3,13 @@ docs/lab/queue.json (tick bookkeeping); read by the lab service on the runner.
 
 For each recipe on a board listed in jr/lab_boards.json, the firmware's latest GitHub release:
   1. its `.bin` assets whose first bytes are a merged image for the board's chip (0xE9 + the chip id at 0x0, the
-     partition table magic 0xAA50 at 0x8000), read with two small range requests (`probe`);
+     partition table magic 0xAA50 at 0x8000), read with two small range requests (`probe`); a probe that could not
+     read an asset makes the whole release inconclusive for this feed (`asset_unreadable`: no pick, not cached, probed
+     again at the next feed), so a flaky request never turns another board's image into the only candidate;
   2. more than one -> keep those whose name (separators dropped, lowercased) holds one of the board's `asset_words`;
   3. dedupe by GitHub's own sha256 `digest`;
   4. exactly one -> a queue item (offset 0x0); otherwise a refusal with its reason: no_asset, app_only,
-     no_image_for_chip, ambiguous_board, ambiguous_variants, no_digest, release_unreadable.
+     no_image_for_chip, ambiguous_board, ambiguous_variants, no_digest, release_unreadable, asset_unreadable.
 A (recipe, sha256) with a lab result on main, or equal to the recipe's own `tested.sha256`, is done and not queued; a
 newer release queues the recipe again. An unchanged release reuses the previous decision (no probe). Queue order:
 the first screen's demand order when given, then GitHub stars, then the recipe id.
@@ -25,6 +27,7 @@ REPO = Path(__file__).resolve().parents[2]
 CHIP_ID = {"esp32": 0x0000, "esp32-s2": 0x0002, "esp32-c3": 0x0005, "esp32-s3": 0x0009, "esp32-c2": 0x000C,
            "esp32-c6": 0x000D, "esp32-h2": 0x0010, "esp32-p4": 0x0012, "esp32-c5": 0x0017}
 _SEP = re.compile(r"[-_. ]")
+TRANSIENT = {"release_unreadable", "asset_unreadable"}                # never reused: the next feed tries again
 
 
 def _norm(name: str) -> str:
@@ -38,6 +41,8 @@ def pick(assets: list, board: dict, probe) -> tuple[dict | None, str | None]:
     if not bins:
         return None, "no_asset"
     kinds = {a["name"]: probe(a["browser_download_url"]) for a in bins}
+    if any(k[0] == "unreadable" for k in kinds.values()):
+        return None, "asset_unreadable"
     merged = [a for a in bins if kinds[a["name"]] == ("merged", chip)]
     if not merged:
         return None, "app_only" if any(k == ("app", chip) for k in kinds.values()) else "no_image_for_chip"
@@ -78,7 +83,7 @@ def build_queue(*, recipes: list, boards: dict, repos: dict, stars: dict, result
         old = prev_items.get(r["id"])
         if old and old.get("release") == tag:
             item, why = {**old, "version": tag}, None                  # an item queued before `version` existed
-        elif prev_refused.get(r["id"], {}).get("release") == tag:
+        elif prev_refused.get(r["id"], {}).get("release") == tag and prev_refused[r["id"]]["reason"] not in TRANSIENT:
             item, why = None, prev_refused[r["id"]]["reason"]
         else:
             asset, why = pick(rel.get("assets") or [], board, probe)
@@ -125,6 +130,8 @@ def probe_http(url: str) -> tuple[str, int | None]:
         return "unreadable", None
     if head[0] != 0xE9:
         return "other", None
+    if table is None or len(head) < 14:
+        return "unreadable", None                                # a failed read is not "no partition table"
     return ("merged" if table == b"\xaa\x50" else "app"), int.from_bytes(head[12:14], "little")
 
 

@@ -157,3 +157,53 @@ def test_every_item_carries_the_version_run_py_writes_into_the_result():
     legacy = [{k: v for k, v in i.items() if k != "version"} for i in q["items"]]
     again = build(previous={**q, "items": legacy})
     assert all(i["version"] == i["release"] for i in again["items"])
+
+
+# A failed probe is not a fact (review of #2301 at 7dfa4989): one flaky range request on the board's own asset left the
+# other board's image as the only "merged" one, so the feeder picked it and cached that choice for the release.
+ADV_BIN = "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5_cardputer_adv.bin"
+
+
+def flaky(url):
+    return ("unreadable", None) if url == ADV_BIN else probe(url)
+
+
+def test_an_unreadable_asset_makes_the_release_inconclusive_never_a_pick_of_another_asset():
+    assert feeder.pick(releases("lshaf/unigeek")["assets"], ADV, flaky) == (None, "asset_unreadable")
+
+
+def test_an_inconclusive_release_is_not_cached_and_the_next_feed_probes_it_again():
+    first = build(probe=flaky)
+    assert "m5cardputer-adv__unigeek" not in [i["recipe"] for i in first["items"]]
+    assert {"recipe": "m5cardputer-adv__unigeek", "release": "1.9.0", "reason": "asset_unreadable"} in first["refused"]
+    second = build(previous=first, now=datetime(2026, 12, 2, 5, tzinfo=timezone.utc))
+    item = next(i for i in second["items"] if i["recipe"] == "m5cardputer-adv__unigeek")
+    assert item["asset_name"] == "unigeek-m5_cardputer_adv.bin"
+
+
+class _Resp:
+    def __init__(self, url, body):
+        self.url, self.body = url, body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self, n):
+        return self.body[:n]
+
+    def geturl(self):
+        return self.url
+
+
+def test_a_failed_partition_table_read_is_unreadable_not_an_app_image(monkeypatch):
+    head = bytes([0xE9]) + bytes(11) + (9).to_bytes(2, "little") + bytes(2)
+
+    def urlopen(req, timeout):
+        if req.headers["Range"].startswith("bytes=0-"):
+            return _Resp(req.full_url, head)
+        raise OSError("timed out")
+    monkeypatch.setattr(feeder.urllib.request, "urlopen", urlopen)
+    assert feeder.probe_http(ADV_BIN) == ("unreadable", None)
