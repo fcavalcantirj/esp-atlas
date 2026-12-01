@@ -15560,7 +15560,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-01T19:00:34.150670+00:00"
+      "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -19844,6 +19844,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T16:00:31.699892+00:00"
     },
+    "repo-note:alesgenova/film-memo": {
+      "expires": "2026-12-31T20:00:33.524669+00:00",
+      "id": "repo-note:alesgenova/film-memo",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "alesgenova/film-memo",
+      "status": "rejected",
+      "timestamp": "2026-12-01T20:00:33.524669+00:00"
+    },
     "repo-note:alex-omk/zb_airwick": {
       "expires": "2026-12-31T02:00:34.721518+00:00",
       "id": "repo-note:alex-omk/zb_airwick",
@@ -20284,6 +20293,15 @@
       "repo": "arm-software/cloud-iot-core-kit-examples",
       "status": "rejected",
       "timestamp": "2026-11-29T14:00:34.255012+00:00"
+    },
+    "repo-note:armccoy/macropad-rp2040-hotkeys": {
+      "expires": "2026-12-31T20:00:33.524669+00:00",
+      "id": "repo-note:armccoy/macropad-rp2040-hotkeys",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "armccoy/macropad-rp2040-hotkeys",
+      "status": "rejected",
+      "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:arn-c0de/ad8232-emg": {
       "expires": "2026-12-18T02:00:31.876893+00:00",
@@ -21527,6 +21545,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T01:00:32.420498+00:00"
     },
+    "repo-note:danesparza/halloweenfire": {
+      "expires": "2026-12-31T20:00:33.524669+00:00",
+      "id": "repo-note:danesparza/halloweenfire",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "danesparza/halloweenfire",
+      "status": "rejected",
+      "timestamp": "2026-12-01T20:00:33.524669+00:00"
+    },
     "repo-note:danielbrownjr/dragonpwr": {
       "expires": "2026-12-27T16:00:33.080425+00:00",
       "id": "repo-note:danielbrownjr/dragonpwr",
@@ -22084,6 +22111,15 @@
       "repo": "easytarget/esp32-cam-webserver",
       "status": "rejected",
       "timestamp": "2026-11-17T19:00:32.203883+00:00"
+    },
+    "repo-note:eat-sleep-code/camera.zero": {
+      "expires": "2026-12-31T20:00:33.524669+00:00",
+      "id": "repo-note:eat-sleep-code/camera.zero",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "eat-sleep-code/camera.zero",
+      "status": "rejected",
+      "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:eberhart441/shadowcast": {
       "expires": "2026-12-30T02:00:33.462947+00:00",
@@ -22661,6 +22697,15 @@
       "status": "rejected",
       "timestamp": "2026-11-25T13:00:33.432902+00:00"
     },
+    "repo-note:flock4h/neoducky": {
+      "expires": "2026-12-31T20:00:33.524669+00:00",
+      "id": "repo-note:flock4h/neoducky",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "flock4h/neoducky",
+      "status": "rejected",
+      "timestamp": "2026-12-01T20:00:33.524669+00:00"
+    },
     "repo-note:fluddel94/inktavla": {
       "expires": "2026-12-29T21:00:33.353524+00:00",
       "id": "repo-note:fluddel94/inktavla",
@@ -22895,6 +22940,15 @@
       "status": "rejected",
       "timestamp": "2026-11-28T14:00:33.304964+00:00"
     },
+    "repo-note:gdsports/usbkbdble": {
+      "expires": "2026-12-31T20:00:33.524669+00:00",
+      "id": "repo-note:gdsports/usbkbdble",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "gdsports/usbkbdble",
+      "status": "rejected",
+      "timestamp": "2026-12-01T20:00:33.524669+00:00"
+    },
     "repo-note:geerlingguy/pico-w-garage-door-sensor": {
       "expires": "2026-12-19T11:00:35.342145+00:00",
       "id": "repo-note:geerlingguy/pico-w-garage-door-sensor",
@@ -23011,6 +23065,15 @@
       "repo": "glomargadaffi/esp32_adblocker_reborn",
       "status": "rejected",
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
+    },
+    "repo-note:glydrfreak/vspeed-vario": {
+      "expires": "2026-12-31T20:00:33.524669+00:00",
+      "id": "repo-note:glydrfreak/vspeed-vario",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "glydrfreak/vspeed-vario",
+      "status": "rejected",
+      "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:gnarzilla/deadmesh": {
       "expires": "2026-12-25T09:00:33.578012+00:00",
@@ -25901,6 +25964,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
+    "repo-note:mchilli/macropad": {
+      "expires": "2026-12-31T20:00:33.524669+00:00",
+      "id": "repo-note:mchilli/macropad",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "mchilli/macropad",
+      "status": "rejected",
+      "timestamp": "2026-12-01T20:00:33.524669+00:00"
+    },
     "repo-note:mcore1976/cc1101-tool": {
       "expires": "2026-12-18T13:00:31.999065+00:00",
       "id": "repo-note:mcore1976/cc1101-tool",
@@ -27628,6 +27700,24 @@
       "repo": "playmean/mtsh",
       "status": "rejected",
       "timestamp": "2026-11-28T09:00:39.811039+00:00"
+    },
+    "repo-note:poemusica/rpi-matrix-gif": {
+      "expires": "2026-12-31T20:00:33.524669+00:00",
+      "id": "repo-note:poemusica/rpi-matrix-gif",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "poemusica/rpi-matrix-gif",
+      "status": "rejected",
+      "timestamp": "2026-12-01T20:00:33.524669+00:00"
+    },
+    "repo-note:polymurph/max31865": {
+      "expires": "2026-12-31T20:00:33.524669+00:00",
+      "id": "repo-note:polymurph/max31865",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: GitHub topics match ['driver']",
+      "repo": "polymurph/max31865",
+      "status": "rejected",
+      "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:poovarasanmsd/avenger": {
       "expires": "2026-12-18T12:00:31.958773+00:00",
@@ -34626,6 +34716,7 @@
     "aleksalcdel/tetris-for-m5stickcplus2": "tetris-for-m5stickcplus2",
     "aleksalcdel/two-button_tetris_for_scplus2.": "two-button-tetris-for-scplus2",
     "aleksm2137/mini-mp3player_cardputer-adv": "mini-mp3player-cardputer-adv",
+    "alesgenova/film-memo": "repo-note:alesgenova/film-memo",
     "alex-omk/zb_airwick": "repo-note:alex-omk/zb_airwick",
     "alex-wei-hz/distributionresources": "distributionresources",
     "alexbegoon/meshimi": "repo-note:alexbegoon/meshimi",
@@ -34732,6 +34823,7 @@
     "arkwnet/cruconmate": "cruconmate",
     "arkwnet/m5stickclock": "repo-note:arkwnet/m5stickclock",
     "arm-software/cloud-iot-core-kit-examples": "repo-note:arm-software/cloud-iot-core-kit-examples",
+    "armccoy/macropad-rp2040-hotkeys": "repo-note:armccoy/macropad-rp2040-hotkeys",
     "armel/breakoutatoms3": "breakoutatoms3",
     "armel/dradis": "dradis",
     "armel/hal9000": "hal9000",
@@ -35093,6 +35185,7 @@
     "dalianblue/m5sticks3-tide-clock": "m5sticks3-tide-clock",
     "dalianblue/m5voicestick": "m5voicestick",
     "dalianblue/mbti_book": "mbti-book",
+    "danesparza/halloweenfire": "repo-note:danesparza/halloweenfire",
     "daniebker/paperos": "paperos",
     "daniel21569-a11y/bobinadora_cnc": "bobinadora-cnc",
     "danielbrownjr/dragonpwr": "repo-note:danielbrownjr/dragonpwr",
@@ -35206,6 +35299,7 @@
     "earlephilhower/arduino-pico": "repo-note:earlephilhower/arduino-pico",
     "earlephilhower/esp8266audio": "repo-note:earlephilhower/esp8266audio",
     "easytarget/esp32-cam-webserver": "repo-note:easytarget/esp32-cam-webserver",
+    "eat-sleep-code/camera.zero": "repo-note:eat-sleep-code/camera.zero",
     "eberhart441/shadowcast": "repo-note:eberhart441/shadowcast",
     "ebicochineal/e512w3d": "e512w3d",
     "echo-lalia/cardputer-microhydra": "cardputer-microhydra",
@@ -35339,6 +35433,7 @@
     "flipperdevices/flipperzero-ufbt-action": "repo-note:flipperdevices/flipperzero-ufbt-action",
     "flippersetup/flippersetup": "repo-note:flippersetup/flippersetup",
     "flock-you": "flock-you",
+    "flock4h/neoducky": "repo-note:flock4h/neoducky",
     "fluddel94/inktavla": "repo-note:fluddel94/inktavla",
     "fluddel94/mvg_abfahrtsdisplay_e290": "repo-note:fluddel94/mvg_abfahrtsdisplay_e290",
     "fluidfortune/pisces-moon-os": "pisces-moon-os",
@@ -35395,6 +35490,7 @@
     "gdsports/ble-usb-devices": "repo-note:gdsports/ble-usb-devices",
     "gdsports/nsgadget_pi": "repo-note:gdsports/nsgadget_pi",
     "gdsports/usb_host_library_samd": "repo-note:gdsports/usb_host_library_samd",
+    "gdsports/usbkbdble": "repo-note:gdsports/usbkbdble",
     "gebeto/macroreader-paper-s3": "macroreader-paper-s3",
     "geekgarage/dualmesh": "dualmesh",
     "geerlingguy/pico-w-garage-door-sensor": "repo-note:geerlingguy/pico-w-garage-door-sensor",
@@ -35440,6 +35536,7 @@
     "gkmaro634/m5stacklogger": "m5stacklogger",
     "gkoh/furble": "furble",
     "glomargadaffi/esp32_adblocker_reborn": "repo-note:glomargadaffi/esp32_adblocker_reborn",
+    "glydrfreak/vspeed-vario": "repo-note:glydrfreak/vspeed-vario",
     "gnarzilla/deadmesh": "repo-note:gnarzilla/deadmesh",
     "goatsandmonkeys/monster_mesh": "monster-mesh",
     "gofjhmakit/kitchengadget8000": "repo-note:gofjhmakit/kitchengadget8000",
@@ -37011,6 +37108,7 @@
     "mbogatyr/m5tvset": "m5tvset",
     "mbogatyr/m5voicerecorder": "m5voicerecorder",
     "mcer12/pixelfonts": "repo-note:mcer12/pixelfonts",
+    "mchilli/macropad": "repo-note:mchilli/macropad",
     "mcore1976/cc1101-tool": "repo-note:mcore1976/cc1101-tool",
     "mcorts/jaleometro": "repo-note:mcorts/jaleometro",
     "mcorts/meteoestacionlora": "repo-note:mcorts/meteoestacionlora",
@@ -37381,6 +37479,8 @@
     "playmean/fap-list": "repo-note:playmean/fap-list",
     "playmean/mtsh": "repo-note:playmean/mtsh",
     "plummerssoftwarellc/nightdriverstrip": "nightdriverstrip",
+    "poemusica/rpi-matrix-gif": "repo-note:poemusica/rpi-matrix-gif",
+    "polymurph/max31865": "repo-note:polymurph/max31865",
     "poovarasanmsd/avenger": "repo-note:poovarasanmsd/avenger",
     "power-pill/ascii-aquarium": "ascii-aquarium",
     "ppyne/lx_shell": "lx-shell",
