@@ -227,13 +227,14 @@
       "timestamp": "2026-11-08T20:00:54.954530+00:00"
     },
     "adv-wardriver": {
+      "expired_at": "2026-12-02T19:00:34.033187+00:00",
       "expires": "2026-12-02T17:01:01.971330+00:00",
       "id": "adv-wardriver",
       "pr_ref": null,
       "reason": "below_floor: 4 stars / 0 forks",
       "repo": "runaque/adv_wardriver",
       "repo_id": 1403311769,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-02T17:01:01.971330+00:00"
     },
     "advaita": {
@@ -15830,7 +15831,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-02T17:00:33.287709+00:00"
+      "timestamp": "2026-12-02T19:00:34.033187+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
