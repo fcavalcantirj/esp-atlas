@@ -7203,12 +7203,13 @@
       "timestamp": "2026-11-14T16:00:55.104121+00:00"
     },
     "launcher-1897200000000000550": {
+      "expired_at": "2026-12-02T22:00:33.679073+00:00",
       "expires": "2026-12-02T22:00:33.430398+00:00",
       "id": "launcher-1897200000000000550",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bpm2midi user:fauxstor'",
       "repo": "launcher:1897200000000000550",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
     "launcher-1897200000000000568": {
@@ -8715,12 +8716,13 @@
       "timestamp": "2026-11-25T23:00:35.749165+00:00"
     },
     "launcher-1897200000000001579": {
+      "expired_at": "2026-12-02T22:00:33.679073+00:00",
       "expires": "2026-12-02T22:00:33.430398+00:00",
       "id": "launcher-1897200000000001579",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'spamtastic massive beacon user:coreymillia'",
       "repo": "launcher:1897200000000001579",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
     "launcher-1897200000000001583": {
@@ -9375,12 +9377,13 @@
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "launcher-1897200000000002059": {
+      "expired_at": "2026-12-02T22:00:33.679073+00:00",
       "expires": "2026-12-02T22:00:33.430398+00:00",
       "id": "launcher-1897200000000002059",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 unit c6l user:m5stack'",
       "repo": "launcher:1897200000000002059",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
     "launcher-1897200000000002063": {
@@ -9954,12 +9957,13 @@
       "timestamp": "2026-11-27T17:00:33.686133+00:00"
     },
     "launcher-1897200000000002580": {
+      "expired_at": "2026-12-02T22:00:33.679073+00:00",
       "expires": "2026-12-02T22:00:33.430398+00:00",
       "id": "launcher-1897200000000002580",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'timers3folderpusher user:m5stack'",
       "repo": "launcher:1897200000000002580",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
     "launcher-1897200000000002584": {
@@ -10072,12 +10076,13 @@
       "timestamp": "2026-11-27T20:00:33.130566+00:00"
     },
     "launcher-1897200000000002664": {
+      "expired_at": "2026-12-02T22:00:33.679073+00:00",
       "expires": "2026-12-02T22:00:33.430398+00:00",
       "id": "launcher-1897200000000002664",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow atomdisplay user:m5stack'",
       "repo": "launcher:1897200000000002664",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
     "launcher-1897200000000002679": {
@@ -15852,7 +15857,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-02T21:00:33.442199+00:00"
+      "timestamp": "2026-12-02T22:00:33.679073+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
