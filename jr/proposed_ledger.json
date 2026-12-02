@@ -6433,12 +6433,13 @@
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "launcher-1897200000000000038": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000000038",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'key unit tester user:papand7'",
       "repo": "launcher:1897200000000000038",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000000043": {
@@ -8513,12 +8514,13 @@
       "timestamp": "2026-11-29T09:00:33.401688+00:00"
     },
     "launcher-1897200000000001460": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000001460",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'chimchim user:firecracker'",
       "repo": "launcher:1897200000000001460",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000001464": {
@@ -8666,12 +8668,13 @@
       "timestamp": "2026-11-27T06:00:33.568785+00:00"
     },
     "launcher-1897200000000001566": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000001566",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'third party uiflow2 box3 user:m5stack'",
       "repo": "launcher:1897200000000001566",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000001577": {
@@ -9035,12 +9038,13 @@
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "launcher-1897200000000001835": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000001835",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'tetris like user:erikbotta'",
       "repo": "launcher:1897200000000001835",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000001843": {
@@ -9197,12 +9201,13 @@
       "timestamp": "2026-11-29T20:00:33.388002+00:00"
     },
     "launcher-1897200000000001941": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000001941",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'm5dos disk operating system user:vladtheraven'",
       "repo": "launcher:1897200000000001941",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000001944": {
@@ -9494,12 +9499,13 @@
       "timestamp": "2026-11-25T19:00:34.766806+00:00"
     },
     "launcher-1897200000000002198": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000002198",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'live wind cabarete kite user:kwindapp'",
       "repo": "launcher:1897200000000002198",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000002232": {
@@ -10088,12 +10094,13 @@
       "timestamp": "2026-11-15T02:00:31.969279+00:00"
     },
     "launcher-1897200000000002716": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000002716",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 stackchan user:m5stack'",
       "repo": "launcher:1897200000000002716",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000002734": {
@@ -10395,12 +10402,13 @@
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "launcher-1897200000000002955": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000002955",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'nemo stickcplus2 user:paulwcc'",
       "repo": "launcher:1897200000000002955",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000002960": {
@@ -15787,7 +15795,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-02T09:00:33.260463+00:00"
+      "timestamp": "2026-12-02T10:00:33.169419+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -33309,11 +33317,11 @@
     },
     "sixback": {
       "id": "sixback",
-      "pr_ref": null,
+      "pr_ref": "#2355",
       "repo": "tostmann/sixback",
       "repo_id": 1240850998,
       "status": "merged",
-      "timestamp": "2026-12-02T09:00:33.260463+00:00"
+      "timestamp": "2026-12-02T10:00:33.169419+00:00"
     },
     "sixi-tdeck-plus": {
       "expires": "2026-12-29T09:00:33.401688+00:00",
