@@ -6481,12 +6481,13 @@
       "timestamp": "2026-11-25T11:00:33.440257+00:00"
     },
     "launcher-1897200000000000056": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T20:00:33.782794+00:00",
       "id": "launcher-1897200000000000056",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'yes user:dudupertile'",
       "repo": "launcher:1897200000000000056",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T20:00:33.782794+00:00"
     },
     "launcher-1897200000000000067": {
@@ -6545,12 +6546,13 @@
       "timestamp": "2026-11-29T12:00:33.345021+00:00"
     },
     "launcher-1897200000000000103": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T20:00:33.782794+00:00",
       "id": "launcher-1897200000000000103",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'torta cara adv user:gabrielwlucio'",
       "repo": "launcher:1897200000000000103",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T20:00:33.782794+00:00"
     },
     "launcher-1897200000000000106": {
@@ -6682,12 +6684,13 @@
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
     "launcher-1897200000000000174": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T21:00:33.420028+00:00",
       "id": "launcher-1897200000000000174",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'nanoc6 factory test user:m5stack'",
       "repo": "launcher:1897200000000000174",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "launcher-1897200000000000176": {
@@ -7063,12 +7066,13 @@
       "timestamp": "2026-11-25T13:00:33.432902+00:00"
     },
     "launcher-1897200000000000450": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T21:00:33.420028+00:00",
       "id": "launcher-1897200000000000450",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bubbleuniverse user:erwantest123'",
       "repo": "launcher:1897200000000000450",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "launcher-1897200000000000457": {
@@ -7337,12 +7341,13 @@
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
     "launcher-1897200000000000644": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T20:00:33.782794+00:00",
       "id": "launcher-1897200000000000644",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'ecowitt weatherstation gadget user:kwindapp'",
       "repo": "launcher:1897200000000000644",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T20:00:33.782794+00:00"
     },
     "launcher-1897200000000000651": {
@@ -7472,12 +7477,13 @@
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "launcher-1897200000000000775": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T21:00:33.420028+00:00",
       "id": "launcher-1897200000000000775",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 voices3r user:m5stack'",
       "repo": "launcher:1897200000000000775",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "launcher-1897200000000000798": {
@@ -7680,12 +7686,13 @@
       "timestamp": "2026-11-29T12:00:33.345021+00:00"
     },
     "launcher-1897200000000000961": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T21:00:33.420028+00:00",
       "id": "launcher-1897200000000000961",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'snake user:d4rkmen'",
       "repo": "launcher:1897200000000000961",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "launcher-1897200000000000973": {
@@ -9983,12 +9990,13 @@
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
     "launcher-1897200000000002625": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T20:00:33.782794+00:00",
       "id": "launcher-1897200000000002625",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'super questionnaire star user:m5stack'",
       "repo": "launcher:1897200000000002625",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T20:00:33.782794+00:00"
     },
     "launcher-1897200000000002627": {
@@ -10539,12 +10547,13 @@
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "launcher-1897200000000003045": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T20:00:33.782794+00:00",
       "id": "launcher-1897200000000003045",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'liuyao ching divination adv user:luffydz'",
       "repo": "launcher:1897200000000003045",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T20:00:33.782794+00:00"
     },
     "launcher-1897200000000003053": {
@@ -10557,12 +10566,13 @@
       "timestamp": "2026-11-29T14:00:34.255012+00:00"
     },
     "launcher-1897200000000003061": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T21:00:33.420028+00:00",
       "id": "launcher-1897200000000003061",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'level assist initial user:meyergru'",
       "repo": "launcher:1897200000000003061",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "launcher-1897200000000003062": {
@@ -11177,12 +11187,13 @@
       "timestamp": "2026-11-28T05:00:39.927083+00:00"
     },
     "launcher-2095691882913476609": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T21:00:33.420028+00:00",
       "id": "launcher-2095691882913476609",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'unit rollercan 485 updater user:m5stack'",
       "repo": "launcher:2095691882913476609",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "launcher-2095718795906584578": {
@@ -11880,12 +11891,13 @@
       "timestamp": "2026-11-29T20:00:33.388002+00:00"
     },
     "launcher-2120655719152394242": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T21:00:33.420028+00:00",
       "id": "launcher-2120655719152394242",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'fatalcraft user:fatallon'",
       "repo": "launcher:2120655719152394242",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "launcher-2120803704707416066": {
@@ -12251,12 +12263,13 @@
       "timestamp": "2026-11-29T16:00:33.233603+00:00"
     },
     "launcher-2125516360988274690": {
+      "expired_at": "2026-12-02T21:00:33.442199+00:00",
       "expires": "2026-12-02T21:00:33.420028+00:00",
       "id": "launcher-2125516360988274690",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'voice pyramid satellite gc9107 user:m5stack'",
       "repo": "launcher:2125516360988274690",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "launcher-2125516665847066625": {
@@ -15839,7 +15852,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-02T20:00:33.705168+00:00"
+      "timestamp": "2026-12-02T21:00:33.442199+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
