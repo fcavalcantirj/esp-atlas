@@ -16,8 +16,10 @@ def lines(state: dict, boards: dict) -> list[str]:
         if nudged.get(serial) == since:
             continue
         b = by_serial.get(serial, {"board": "?"})
-        out.append(f"LAB needs a hand: {b['board']} (serial {serial}) has not come back since {since}. Replug it; "
-                   f"the lab resumes by itself once its parking firmware boots again.")
+        why = (state.get("stranded_why") or {}).get(serial)
+        out.append(f"LAB needs a hand: {b['board']} (serial {serial}) stopped at {since}" + (f": {why}" if why else "")
+                   + ". Replug it or restore what is named; the lab resumes by itself once its full-flash backup and "
+                   "parking firmware check out and the parking firmware boots again.")
         nudged[serial] = since
     return out
 
@@ -28,7 +30,8 @@ def main(argv=None) -> int:
     ap.add_argument("--boards", type=Path, required=True)
     a = ap.parse_args(argv)
     try:
-        stranded = json.loads(a.state.read_text(encoding="utf-8")).get("stranded") or {}
+        state = json.loads(a.state.read_text(encoding="utf-8"))
+        stranded = state.get("stranded") or {}
     except (OSError, ValueError):
         return 0
     seen_path = a.state.with_name("lab-nudged.json")                 # its own file: the service owns the state file
@@ -36,7 +39,7 @@ def main(argv=None) -> int:
         nudged = json.loads(seen_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         nudged = {}
-    st = {"stranded": stranded, "nudged": nudged}
+    st = {"stranded": stranded, "stranded_why": state.get("stranded_why") or {}, "nudged": nudged}
     for ln in lines(st, json.loads(a.boards.read_text(encoding="utf-8"))):
         print(ln)
     seen_path.write_text(json.dumps(st["nudged"], indent=1, sort_keys=True), encoding="utf-8")

@@ -2,11 +2,13 @@
 docs/lab/queue.json on main (written by the tick's feeder), runs each with jr/lab/run.py's fixed rules, and publishes
 results as jr/lab-* PRs (jr/lab/publish.py) that data_merge re-checks from main's code. Human-only.
 
-Each pass: JR_LAB=0 -> sleep; fast-forward the clone; try each stranded board's canary (a boot of the parking image)
-and un-strand it when it boots; pick the first queue item (`next_item`) for a present board that is not stranded,
-whose recipe has no open lab PR and is not parked; run it; record (`record`); publish boots/broken. Errors back off
-from BACKOFF_MIN to BACKOFF_MAX. State (stranded boards, parked items, inconclusive counts) lives in the runner's state
-directory, never in the repo. Started by a systemd user service (RUNNER-STEPS, untracked).
+Each pass: JR_LAB=0 -> sleep; fast-forward the clone; try each stranded board's canary (its backup and parking image
+check out, and the parking image boots) and un-strand it when it passes; pick the first queue item (`next_item`) for a
+present board that is not stranded, whose recipe has no open lab PR and is not parked; run it; record (`record`);
+publish boots/broken. A refusal parks its item (a failed download counts like an inconclusive run) or strands its
+board (no backup, no parking image) and waits BACKOFF_MIN. Errors back off from BACKOFF_MIN to BACKOFF_MAX. State
+(stranded boards and why, parked items, inconclusive counts) lives in the runner's state directory, never in the repo.
+Started by a systemd user service (RUNNER-STEPS, untracked).
 """
 from __future__ import annotations
 
@@ -52,26 +54,46 @@ def next_item(queue: list, boards: dict, *, present: set, in_flight: set, state:
 def record(state: dict, item: dict, res: dict, *, serial: str, now: str) -> None:
     v = res.get("verdict")
     inc = state.setdefault("inconclusive", {})
-    if v == "needs_operator":
+    if v == "needs_operator" or (v == "refused" and res.get("refusal") == "board"):
         state.setdefault("stranded", {})[serial] = now
-    elif v == "inconclusive":
+        state.setdefault("stranded_why", {})[serial] = str(res.get("reason") or "")[:200]
+    elif v == "inconclusive" or (v == "refused" and res.get("refusal") == "fetch"):
         key = f"{item['recipe']}@{item['sha256']}"
         inc[key] = inc.get(key, 0) + 1
         if inc[key] >= PARK_AFTER:
             state.setdefault("parked", {})[item["recipe"]] = item["sha256"]
+    elif v == "refused":                    # these bytes fail a fixed check: the same answer until they change
+        state.setdefault("parked", {})[item["recipe"]] = item["sha256"]
     elif v in ("boots", "broken"):
         inc.pop(f"{item['recipe']}@{item['sha256']}", None)
     state["last"] = {"recipe": item["recipe"], "verdict": v, "at": now, "reason": str(res.get("reason") or "")[:200]}
 
 
 def canary_ok(lab) -> bool:
-    """A stranded board's parking image booted again (a reset and a capture, no flash)."""
+    """A stranded board could run an item again: its full-flash backup and parking image pass run.py's checks (a
+    board refusal strands it too), and the parking image boots (a reset and a capture, no flash)."""
+    if not lab.fx.backup_ok(lab.b["serial"], lab.b["backup_sha256"]):
+        return False
+    park, _why = lab._image(lab.b["parking"]["url"], lab.b["parking"]["sha256"])
+    if park is None:
+        return False
     ok, _why = lab._canary(*lab._boot())
     return bool(ok)
 
 
+def pause(outcome: str, backoff: int) -> int:
+    """Seconds before the next pass: an error backs off, nothing to do idles, a refusal waits BACKOFF_MIN (its item is
+    parked or counted, or its board stranded, so the next pass moves on), a run goes straight to the next item."""
+    if outcome == "error":
+        return backoff
+    if outcome in ("idle", "off"):
+        return IDLE_SECONDS
+    return BACKOFF_MIN if outcome == "refused" else 5
+
+
 def unstrand(state: dict, serial: str) -> None:
     (state.get("stranded") or {}).pop(serial, None)
+    (state.get("stranded_why") or {}).pop(serial, None)
 
 
 def _load(path: Path) -> dict:
@@ -151,7 +173,7 @@ def main(argv=None) -> int:
         _save(a.state, state)
         if a.once:
             return 0 if outcome != "error" else 1
-        time.sleep(backoff if outcome == "error" else IDLE_SECONDS if outcome in ("idle", "off") else 5)
+        time.sleep(pause(outcome, backoff))
         if outcome == "error":
             backoff = min(backoff * 2, BACKOFF_MAX)
 

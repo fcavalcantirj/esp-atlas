@@ -242,3 +242,73 @@ def test_done_reads_main_s_results_and_tested_facts(tmp_path):
     (tmp_path / "data" / "recipes" / "c__z").mkdir()
     (tmp_path / "data" / "recipes" / "c__z" / "recipe.md").write_text("---\nid: c__z\nboard: c\nfirmware: z\n---\n")
     assert feeder.done_on(tmp_path) == {("m5cardputer-adv__unigeek", "1" * 64), ("b__y", "2" * 64)}
+
+
+# --- #2338 review: a refused run never blocks the queue behind it, and the loop never retries it every 5 s ------------
+def _fresh():
+    return {"stranded": {}, "parked": {}, "inconclusive": {}}
+
+
+def test_a_refused_item_is_parked_and_the_next_item_on_its_board_runs():
+    st = _fresh()
+    first = service.next_item(Q, LISTED, present={"s1"}, in_flight=set(), state=st)[0]
+    service.record(st, first, {"verdict": "refused", "refusal": "item", "reason": "not a merged image for this board"},
+                   serial="s1", now="t1")
+    assert st["parked"] == {"a__x": "1" * 64} and st["stranded"] == {}
+    assert service.next_item(Q, LISTED, present={"s1"}, in_flight=set(), state=st)[0]["recipe"] == "a__y"
+    assert service.next_item([{**Q[0], "sha256": "9" * 64}], LISTED, present={"s1"}, in_flight=set(),
+                             state=st)[0]["recipe"] == "a__x"          # new bytes are a new question
+
+
+def test_a_refusal_without_a_named_scope_still_parks_the_item():
+    st = _fresh()
+    service.record(st, Q[0], {"verdict": "refused", "reason": "x"}, serial="s1", now="t1")
+    assert st["parked"] == {"a__x": "1" * 64}
+
+
+def test_a_failed_download_parks_the_item_only_when_it_fails_twice_on_the_same_bytes():
+    st = _fresh()
+    service.record(st, Q[0], {"verdict": "refused", "refusal": "fetch"}, serial="s1", now="t1")
+    assert st["parked"] == {} and st["inconclusive"] == {f"a__x@{'1' * 64}": 1}
+    service.record(st, Q[0], {"verdict": "refused", "refusal": "fetch"}, serial="s1", now="t2")
+    assert st["parked"] == {"a__x": "1" * 64}
+
+
+def test_a_refusal_about_the_board_strands_the_board_not_the_item():
+    st = _fresh()
+    service.record(st, Q[0], {"verdict": "refused", "refusal": "board", "reason": "no full-flash backup"},
+                   serial="s1", now="2026-12-01T00:00:00Z")
+    assert st["stranded"] == {"s1": "2026-12-01T00:00:00Z"} and st["parked"] == {}
+    assert service.next_item(Q, LISTED, present={"s1"}, in_flight=set(), state=st) is None
+    assert service.next_item(Q, LISTED, present={"s1", "s2"}, in_flight=set(), state=st)[0]["recipe"] == "c__z"
+
+
+def test_a_stranded_board_is_unstranded_only_when_the_lab_could_run_on_it_again(tmp_path):
+    from test_lab import CLEAN, URL, MERGED, Rig, board_entry
+    from lab import run
+    no_backup = run.Lab(board_entry(), effects=Rig(tmp_path, [CLEAN], backup=False), out=tmp_path / "o",
+                        work=tmp_path / "w", env={})
+    assert service.canary_ok(no_backup) is False
+    no_parking = run.Lab(board_entry(), effects=Rig(tmp_path, [CLEAN], serve={URL: MERGED}), out=tmp_path / "o",
+                         work=tmp_path / "w", env={})
+    assert service.canary_ok(no_parking) is False
+
+
+@pytest.mark.parametrize("outcome,backoff,expected", [
+    ("refused", 60, service.BACKOFF_MIN), ("boots", 60, 5), ("broken", 60, 5), ("inconclusive", 60, 5),
+    ("needs_operator", 60, 5), ("idle", 60, service.IDLE_SECONDS), ("off", 60, service.IDLE_SECONDS),
+    ("error", 240, 240),
+])
+def test_the_loop_waits_by_outcome(outcome, backoff, expected):
+    assert service.pause(outcome, backoff) == expected
+
+
+def test_the_nudge_names_why_the_board_stopped_and_unstranding_forgets_it():
+    st = _fresh()
+    service.record(st, Q[0], {"verdict": "refused", "refusal": "board",
+                              "reason": "no full-flash backup with the listed sha256 for this board"},
+                   serial="s1", now="2026-12-01T00:00:00Z")
+    (line,) = nudge.lines(st, LISTED)
+    assert "b1" in line and "no full-flash backup" in line
+    service.unstrand(st, "s1")
+    assert st["stranded"] == {} and st["stranded_why"] == {}
