@@ -6433,12 +6433,13 @@
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "launcher-1897200000000000038": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000000038",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'key unit tester user:papand7'",
       "repo": "launcher:1897200000000000038",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000000043": {
@@ -8513,12 +8514,13 @@
       "timestamp": "2026-11-29T09:00:33.401688+00:00"
     },
     "launcher-1897200000000001460": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000001460",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'chimchim user:firecracker'",
       "repo": "launcher:1897200000000001460",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000001464": {
@@ -8666,12 +8668,13 @@
       "timestamp": "2026-11-27T06:00:33.568785+00:00"
     },
     "launcher-1897200000000001566": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000001566",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'third party uiflow2 box3 user:m5stack'",
       "repo": "launcher:1897200000000001566",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000001577": {
@@ -9035,12 +9038,13 @@
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "launcher-1897200000000001835": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000001835",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'tetris like user:erikbotta'",
       "repo": "launcher:1897200000000001835",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000001843": {
@@ -9197,12 +9201,13 @@
       "timestamp": "2026-11-29T20:00:33.388002+00:00"
     },
     "launcher-1897200000000001941": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000001941",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'm5dos disk operating system user:vladtheraven'",
       "repo": "launcher:1897200000000001941",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000001944": {
@@ -9494,12 +9499,13 @@
       "timestamp": "2026-11-25T19:00:34.766806+00:00"
     },
     "launcher-1897200000000002198": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000002198",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'live wind cabarete kite user:kwindapp'",
       "repo": "launcher:1897200000000002198",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000002232": {
@@ -10088,12 +10094,13 @@
       "timestamp": "2026-11-15T02:00:31.969279+00:00"
     },
     "launcher-1897200000000002716": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000002716",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 stackchan user:m5stack'",
       "repo": "launcher:1897200000000002716",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000002734": {
@@ -10395,12 +10402,13 @@
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "launcher-1897200000000002955": {
+      "expired_at": "2026-12-02T10:00:33.169419+00:00",
       "expires": "2026-12-02T09:00:33.578012+00:00",
       "id": "launcher-1897200000000002955",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'nemo stickcplus2 user:paulwcc'",
       "repo": "launcher:1897200000000002955",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-1897200000000002960": {
@@ -15787,7 +15795,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-02T08:00:33.222451+00:00"
+      "timestamp": "2026-12-02T10:00:33.169419+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -20163,6 +20171,15 @@
       "status": "rejected",
       "timestamp": "2026-11-30T11:00:33.466797+00:00"
     },
+    "repo-note:alexferrari88/esp32-h2-ld2410-zigbee": {
+      "expires": "2027-01-01T09:00:33.260463+00:00",
+      "id": "repo-note:alexferrari88/esp32-h2-ld2410-zigbee",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "alexferrari88/esp32-h2-ld2410-zigbee",
+      "status": "rejected",
+      "timestamp": "2026-12-02T09:00:33.260463+00:00"
+    },
     "repo-note:alexkid77/esp32_quake2": {
       "expires": "2026-12-26T03:00:32.957094+00:00",
       "id": "repo-note:alexkid77/esp32_quake2",
@@ -21963,6 +21980,15 @@
       "status": "rejected",
       "timestamp": "2026-11-25T13:00:33.432902+00:00"
     },
+    "repo-note:darrencocco/abominable-zigbee-esp32": {
+      "expires": "2027-01-01T09:00:33.260463+00:00",
+      "id": "repo-note:darrencocco/abominable-zigbee-esp32",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "darrencocco/abominable-zigbee-esp32",
+      "status": "rejected",
+      "timestamp": "2026-12-02T09:00:33.260463+00:00"
+    },
     "repo-note:darthaffe/rgb.net": {
       "expires": "2026-12-27T10:00:33.186406+00:00",
       "id": "repo-note:darthaffe/rgb.net",
@@ -22061,6 +22087,15 @@
       "repo": "datasith/ai_demos_esp32",
       "status": "rejected",
       "timestamp": "2026-11-17T04:00:31.831476+00:00"
+    },
+    "repo-note:david-eipi/esp32-zigbee-light": {
+      "expires": "2027-01-01T09:00:33.260463+00:00",
+      "id": "repo-note:david-eipi/esp32-zigbee-light",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "david-eipi/esp32-zigbee-light",
+      "status": "rejected",
+      "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:davidegat/squaredcoso": {
       "expires": "2026-12-21T04:00:32.449949+00:00",
@@ -24293,6 +24328,15 @@
       "repo": "ikegee/cyd2usb_menu",
       "status": "rejected",
       "timestamp": "2026-11-17T12:00:31.695549+00:00"
+    },
+    "repo-note:ilia-ae/zignode": {
+      "expires": "2027-01-01T09:00:33.260463+00:00",
+      "id": "repo-note:ilia-ae/zignode",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ilia-ae/zignode",
+      "status": "rejected",
+      "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:imejpul/henleyiot": {
       "expires": "2026-12-22T20:00:33.232813+00:00",
@@ -28497,6 +28541,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T00:00:31.739025+00:00"
     },
+    "repo-note:pschatzmann/esp32transceiverieee802_15_4": {
+      "expires": "2027-01-01T09:00:33.260463+00:00",
+      "id": "repo-note:pschatzmann/esp32transceiverieee802_15_4",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "pschatzmann/esp32transceiverieee802_15_4",
+      "status": "rejected",
+      "timestamp": "2026-12-02T09:00:33.260463+00:00"
+    },
     "repo-note:pubnub/pubnub-mqtt-gate-esp32-iot": {
       "expires": "2026-12-19T04:00:31.893783+00:00",
       "id": "repo-note:pubnub/pubnub-mqtt-gate-esp32-iot",
@@ -28595,6 +28648,15 @@
       "repo": "qyhhhh/bleremotebrideg",
       "status": "rejected",
       "timestamp": "2026-11-30T01:00:33.273603+00:00"
+    },
+    "repo-note:raamvz/esp32-coder": {
+      "expires": "2027-01-01T09:00:33.260463+00:00",
+      "id": "repo-note:raamvz/esp32-coder",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'library'",
+      "repo": "raamvz/esp32-coder",
+      "status": "rejected",
+      "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:rafacm/vinga": {
       "expires": "2026-12-17T14:00:31.883198+00:00",
@@ -28785,6 +28847,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
+    "repo-note:rhlavienka/esp32h2_zigbee_dual_thermometer": {
+      "expires": "2027-01-01T09:00:33.260463+00:00",
+      "id": "repo-note:rhlavienka/esp32h2_zigbee_dual_thermometer",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "rhlavienka/esp32h2_zigbee_dual_thermometer",
+      "status": "rejected",
+      "timestamp": "2026-12-02T09:00:33.260463+00:00"
+    },
     "repo-note:ricardoquesada/bluepad32": {
       "expires": "2026-12-28T03:00:33.452622+00:00",
       "id": "repo-note:ricardoquesada/bluepad32",
@@ -28946,6 +29017,15 @@
       "repo": "roman885-85/potuzhne-radio-es3c35p",
       "status": "rejected",
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
+    },
+    "repo-note:romlisrl/esp32h2gascounter": {
+      "expires": "2027-01-01T09:00:33.260463+00:00",
+      "id": "repo-note:romlisrl/esp32h2gascounter",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "romlisrl/esp32h2gascounter",
+      "status": "rejected",
+      "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:rompass/openc6-bios": {
       "expires": "2026-12-31T03:00:34.101821+00:00",
@@ -29324,6 +29404,15 @@
       "repo": "sbstjn/noduino",
       "status": "rejected",
       "timestamp": "2026-11-30T15:00:36.278843+00:00"
+    },
+    "repo-note:scavenrage/esp32-h2-custom-zigbee": {
+      "expires": "2027-01-01T09:00:33.260463+00:00",
+      "id": "repo-note:scavenrage/esp32-h2-custom-zigbee",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "scavenrage/esp32-h2-custom-zigbee",
+      "status": "rejected",
+      "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:scavenrage/pcie-pc-power-control-esp32-h2": {
       "expires": "2026-12-31T02:00:34.721518+00:00",
@@ -31575,6 +31664,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T19:00:33.961829+00:00"
     },
+    "repo-note:umair-as/esp-openthread-rcp-rgb": {
+      "expires": "2027-01-01T09:00:33.260463+00:00",
+      "id": "repo-note:umair-as/esp-openthread-rcp-rgb",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "umair-as/esp-openthread-rcp-rgb",
+      "status": "rejected",
+      "timestamp": "2026-12-02T09:00:33.260463+00:00"
+    },
     "repo-note:unclerus/esp-idf-lib": {
       "expires": "2027-02-15T18:00:31.692410+00:00",
       "id": "repo-note:unclerus/esp-idf-lib",
@@ -33219,11 +33317,11 @@
     },
     "sixback": {
       "id": "sixback",
-      "pr_ref": null,
+      "pr_ref": "#2355",
       "repo": "tostmann/sixback",
       "repo_id": 1240850998,
-      "status": "proposed",
-      "timestamp": "2026-12-02T08:00:33.222451+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-02T10:00:33.169419+00:00"
     },
     "sixi-tdeck-plus": {
       "expires": "2026-12-29T09:00:33.401688+00:00",
@@ -35648,6 +35746,7 @@
     "alexbegoon/meshimi": "repo-note:alexbegoon/meshimi",
     "alexdelprete/ha-neopool-mqtt-package": "repo-note:alexdelprete/ha-neopool-mqtt-package",
     "alexdelprete/ha-sugar-valley-neopool": "ha-sugar-valley-neopool",
+    "alexferrari88/esp32-h2-ld2410-zigbee": "repo-note:alexferrari88/esp32-h2-ld2410-zigbee",
     "alexkid77/esp32_quake2": "repo-note:alexkid77/esp32_quake2",
     "alexkid77/openlara_esp32p4": "repo-note:alexkid77/openlara_esp32p4",
     "alexlynd/esp8266-wardriving": "repo-note:alexlynd/esp8266-wardriving",
@@ -36138,6 +36237,7 @@
     "darkflippers/qunleashed": "repo-note:darkflippers/qunleashed",
     "darkflippers/unleashed-firmware": "unleashed-firmware",
     "darksector/esp32": "esp32",
+    "darrencocco/abominable-zigbee-esp32": "repo-note:darrencocco/abominable-zigbee-esp32",
     "darthaffe/rgb.net": "repo-note:darthaffe/rgb.net",
     "darthcloud/blueretro": "repo-note:darthcloud/blueretro",
     "datadruida/datadruida-dev": "repo-note:datadruida/datadruida-dev",
@@ -36152,6 +36252,7 @@
     "datjan/m5stack_examples": "m5stack-examples",
     "davervw/cardputer-game-station-emulators": "cardputer-game-station-emulators",
     "davervw/m5_minijoystickc_gamepad": "m5-minijoystickc-gamepad",
+    "david-eipi/esp32-zigbee-light": "repo-note:david-eipi/esp32-zigbee-light",
     "davidegat/squaredcoso": "repo-note:davidegat/squaredcoso",
     "davidkreidler/openco2_sensor": "repo-note:davidkreidler/openco2_sensor",
     "davidmonterocrespo24/velxio": "repo-note:davidmonterocrespo24/velxio",
@@ -36663,6 +36764,7 @@
     "ilanovikov088-source/pingpongs3": "pingpongs3",
     "ilanovikov088-source/race-2d-sticks3": "race-2d-sticks3",
     "ilanovikov088-source/randomic": "randomic",
+    "ilia-ae/zignode": "repo-note:ilia-ae/zignode",
     "imejpul/henleyiot": "repo-note:imejpul/henleyiot",
     "img1982-nano/awesome-brucescript": "awesome-brucescript",
     "imink/aqualife": "aqualife",
@@ -38498,6 +38600,7 @@
     "prstoetzer/sticksat": "sticksat",
     "pschatzmann/arduino-audio-tools": "repo-note:pschatzmann/arduino-audio-tools",
     "pschatzmann/esp32-a2dp": "repo-note:pschatzmann/esp32-a2dp",
+    "pschatzmann/esp32transceiverieee802_15_4": "repo-note:pschatzmann/esp32transceiverieee802_15_4",
     "psonnera/m5_nightscoutmon": "m5-nightscoutmon",
     "psonnera/m5stack_xdripmon": "m5stack-xdripmon",
     "psychoplath9450/sumi": "sumi",
@@ -38520,6 +38623,7 @@
     "r3dfish/heavenlypointer": "heavenlypointer",
     "r3dfish/m5cores3bluebox": "m5cores3bluebox",
     "r66282309-hub/gps_cardputer": "gps-cardputer",
+    "raamvz/esp32-coder": "repo-note:raamvz/esp32-coder",
     "radek-sixi/sixi-tdeck-plus": "sixi-tdeck-plus",
     "radiodisney/cardputerdict": "cardputerdict",
     "rafacm/vinga": "repo-note:rafacm/vinga",
@@ -38570,6 +38674,7 @@
     "reynico/arduino-wardriving": "repo-note:reynico/arduino-wardriving",
     "reytian/pocketpedia": "pocketpedia",
     "rhaidiz/dribble": "repo-note:rhaidiz/dribble",
+    "rhlavienka/esp32h2_zigbee_dual_thermometer": "repo-note:rhlavienka/esp32h2_zigbee_dual_thermometer",
     "rhuaneverton/gpsdata-m5cardputer": "gpsdata-m5cardputer",
     "rial0/sensorlab": "sensorlab",
     "ricardoquesada/bluepad32": "repo-note:ricardoquesada/bluepad32",
@@ -38610,6 +38715,7 @@
     "rolandbreedveld/m5cardputer_webradio_dutch": "m5cardputer-webradio-dutch",
     "romalik/m5cardputer_doom": "m5cardputer-doom",
     "roman885-85/potuzhne-radio-es3c35p": "repo-note:roman885-85/potuzhne-radio-es3c35p",
+    "romlisrl/esp32h2gascounter": "repo-note:romlisrl/esp32h2gascounter",
     "rompass/openc6-bios": "repo-note:rompass/openc6-bios",
     "romulofer/fotometro-m5": "fotometro-m5",
     "ronibandini/contraculturamaker": "repo-note:ronibandini/contraculturamaker",
@@ -38685,6 +38791,7 @@
     "sbrin/lopaka": "repo-note:sbrin/lopaka",
     "sbstjn/noduino": "repo-note:sbstjn/noduino",
     "sc-makers/ppltmini-atoms3": "ppltmini-atoms3",
+    "scavenrage/esp32-h2-custom-zigbee": "repo-note:scavenrage/esp32-h2-custom-zigbee",
     "scavenrage/pcie-pc-power-control-esp32-h2": "repo-note:scavenrage/pcie-pc-power-control-esp32-h2",
     "schluggi/aiosense": "repo-note:schluggi/aiosense",
     "schnoog/joystick_esp32s2": "repo-note:schnoog/joystick_esp32s2",
@@ -39087,6 +39194,7 @@
     "ultramcu/acom-digimon": "acom-digimon",
     "ultramcu/guition-jc4880p4-bsp": "repo-note:ultramcu/guition-jc4880p4-bsp",
     "ultrawidelock/ultrawidelock": "repo-note:ultrawidelock/ultrawidelock",
+    "umair-as/esp-openthread-rcp-rgb": "repo-note:umair-as/esp-openthread-rcp-rgb",
     "unclerus/esp-idf-lib": "repo-note:unclerus/esp-idf-lib",
     "undedinside/duckyscriptpayloads": "repo-note:undedinside/duckyscriptpayloads",
     "unicloudvn/esp_provisioning": "repo-note:unicloudvn/esp_provisioning",
