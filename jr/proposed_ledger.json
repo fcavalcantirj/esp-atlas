@@ -15615,7 +15615,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-02T00:00:33.327109+00:00"
+      "timestamp": "2026-12-02T01:00:33.270942+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -19692,6 +19692,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T10:00:33.431659+00:00"
     },
+    "repo-note:8x8-pixels/esp32-s31-nam-a2": {
+      "expires": "2027-01-01T01:00:33.270942+00:00",
+      "id": "repo-note:8x8-pixels/esp32-s31-nam-a2",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "8x8-pixels/esp32-s31-nam-a2",
+      "status": "rejected",
+      "timestamp": "2026-12-02T01:00:33.270942+00:00"
+    },
     "repo-note:aadhavr/kip_aerocache": {
       "expires": "2026-12-29T21:00:33.353524+00:00",
       "id": "repo-note:aadhavr/kip_aerocache",
@@ -20051,6 +20060,15 @@
       "repo": "allenbina/reterminal_e1001_homeassistant",
       "status": "rejected",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
+    },
+    "repo-note:alphafox02/s31-sdr": {
+      "expires": "2027-01-01T01:00:33.270942+00:00",
+      "id": "repo-note:alphafox02/s31-sdr",
+      "pr_ref": null,
+      "reason": "stopword_name: 's31-sdr' names a radio, not a firmware",
+      "repo": "alphafox02/s31-sdr",
+      "status": "rejected",
+      "timestamp": "2026-12-02T01:00:33.270942+00:00"
     },
     "repo-note:alpzoloto-sudo/inkmod": {
       "expires": "2026-12-19T01:00:32.121052+00:00",
@@ -20546,6 +20564,15 @@
       "repo": "autoscatto/meteo5",
       "status": "rejected",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
+    },
+    "repo-note:auxuwa/todohelper": {
+      "expires": "2027-01-01T01:00:33.270942+00:00",
+      "id": "repo-note:auxuwa/todohelper",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "auxuwa/todohelper",
+      "status": "rejected",
+      "timestamp": "2026-12-02T01:00:33.270942+00:00"
     },
     "repo-note:avrdudes/avrdude": {
       "expires": "2026-12-31T21:00:33.295955+00:00",
@@ -21311,6 +21338,15 @@
       "repo": "chinese1123243/esp32-c5-wifi6-rf-toolkit",
       "status": "rejected",
       "timestamp": "2026-11-29T02:00:33.971324+00:00"
+    },
+    "repo-note:chopper1026/mogo-e4p": {
+      "expires": "2027-01-01T01:00:33.270942+00:00",
+      "id": "repo-note:chopper1026/mogo-e4p",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "chopper1026/mogo-e4p",
+      "status": "rejected",
+      "timestamp": "2026-12-02T01:00:33.270942+00:00"
     },
     "repo-note:chrismettal/esp-hiro": {
       "expires": "2026-12-31T17:00:33.543494+00:00",
@@ -22347,6 +22383,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T00:00:31.875326+00:00"
     },
+    "repo-note:emuqi/esp-mosaico-fluidbox": {
+      "expires": "2027-01-01T01:00:33.270942+00:00",
+      "id": "repo-note:emuqi/esp-mosaico-fluidbox",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "emuqi/esp-mosaico-fluidbox",
+      "status": "rejected",
+      "timestamp": "2026-12-02T01:00:33.270942+00:00"
+    },
     "repo-note:enesbcs/espfinder-python": {
       "expires": "2027-03-01T11:00:33.268916+00:00",
       "id": "repo-note:enesbcs/espfinder-python",
@@ -22742,6 +22787,15 @@
       "repo": "firefly/pixie-firmware",
       "status": "rejected",
       "timestamp": "2026-12-01T01:00:35.181132+00:00"
+    },
+    "repo-note:firepooh/esp32s31-canfd": {
+      "expires": "2027-01-01T01:00:33.270942+00:00",
+      "id": "repo-note:firepooh/esp32s31-canfd",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "firepooh/esp32s31-canfd",
+      "status": "rejected",
+      "timestamp": "2026-12-02T01:00:33.270942+00:00"
     },
     "repo-note:fishwaldo/esp_ghota": {
       "expires": "2026-12-30T03:00:47.121494+00:00",
@@ -23732,6 +23786,15 @@
       "repo": "hshin-git/m5radiocontrol",
       "status": "rejected",
       "timestamp": "2026-11-19T05:00:32.307897+00:00"
+    },
+    "repo-note:huming2207/soul-injector": {
+      "expires": "2027-01-01T01:00:33.270942+00:00",
+      "id": "repo-note:huming2207/soul-injector",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "huming2207/soul-injector",
+      "status": "rejected",
+      "timestamp": "2026-12-02T01:00:33.270942+00:00"
     },
     "repo-note:huskerminion/techo5": {
       "expires": "2026-12-17T11:00:31.753985+00:00",
@@ -25244,6 +25307,15 @@
       "repo": "kodiwxbiznes-glitch/basanos-esp32-s3",
       "status": "rejected",
       "timestamp": "2026-11-19T14:00:32.325670+00:00"
+    },
+    "repo-note:kohbwoo/esp32-s31-native-gcc": {
+      "expires": "2027-01-01T01:00:33.270942+00:00",
+      "id": "repo-note:kohbwoo/esp32-s31-native-gcc",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "kohbwoo/esp32-s31-native-gcc",
+      "status": "rejected",
+      "timestamp": "2026-12-02T01:00:33.270942+00:00"
     },
     "repo-note:konsumer/msc-poc": {
       "expires": "2026-12-17T08:00:31.747262+00:00",
@@ -31446,6 +31518,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T07:00:31.406931+00:00"
     },
+    "repo-note:willybilly06/esp32-s31-a2dp-codecs": {
+      "expires": "2027-01-01T01:00:33.270942+00:00",
+      "id": "repo-note:willybilly06/esp32-s31-a2dp-codecs",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "willybilly06/esp32-s31-a2dp-codecs",
+      "status": "rejected",
+      "timestamp": "2026-12-02T01:00:33.270942+00:00"
+    },
     "repo-note:windowsair/wireless-esp8266-dap": {
       "expires": "2026-12-29T03:00:33.845029+00:00",
       "id": "repo-note:windowsair/wireless-esp8266-dap",
@@ -31634,6 +31715,15 @@
       "repo": "yggdrasil-ai-labs/adsb-to-wdgwars",
       "status": "rejected",
       "timestamp": "2026-12-01T19:00:34.150670+00:00"
+    },
+    "repo-note:yilives/esp32s31-rtthread": {
+      "expires": "2027-01-01T01:00:33.270942+00:00",
+      "id": "repo-note:yilives/esp32s31-rtthread",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "yilives/esp32s31-rtthread",
+      "status": "rejected",
+      "timestamp": "2026-12-02T01:00:33.270942+00:00"
     },
     "repo-note:yokohama-miyazawa/m5hlsplayer": {
       "expires": "2026-12-17T05:00:31.748945+00:00",
@@ -34932,6 +35022,7 @@
     "868meshbot/saitama": "saitama",
     "8loser/m5stack-fidgets": "m5stack-fidgets",
     "8loser/m5stack-stock": "m5stack-stock",
+    "8x8-pixels/esp32-s31-nam-a2": "repo-note:8x8-pixels/esp32-s31-nam-a2",
     "a-uta/ai_stackchan_minimal": "ai-stackchan-minimal",
     "aadhavr/kip_aerocache": "repo-note:aadhavr/kip_aerocache",
     "aalarchiv/labelsis": "repo-note:aalarchiv/labelsis",
@@ -35023,6 +35114,7 @@
     "allinnb/hermes-gadget-sdk": "hermes-gadget-sdk",
     "alovagado/m5stickcplus2-fishing-game.git": "m5stickcplus2-fishing-game",
     "alovagado/m5stickcplus2.git": "m5stickcplus2",
+    "alphafox02/s31-sdr": "repo-note:alphafox02/s31-sdr",
     "alpzoloto-sudo/inkmod": "repo-note:alpzoloto-sudo/inkmod",
     "alutov/esp32-r4sgate-for-redmond": "esp32-r4sgate-for-redmond",
     "alvaroramosf/cardputer-pdp11": "cardputer-pdp11",
@@ -35154,6 +35246,7 @@
     "autoflowdanilo-it/blipputer": "blipputer",
     "automatous-io/shelly-1-gen4-matter-thread": "repo-note:automatous-io/shelly-1-gen4-matter-thread",
     "autoscatto/meteo5": "repo-note:autoscatto/meteo5",
+    "auxuwa/todohelper": "repo-note:auxuwa/todohelper",
     "avrdudes/avrdude": "repo-note:avrdudes/avrdude",
     "awawa-dev/hyperhdr": "repo-note:awawa-dev/hyperhdr",
     "awawa-dev/hyperserialesp32": "repo-note:awawa-dev/hyperserialesp32",
@@ -35321,6 +35414,7 @@
     "chistokhinsv/m5pomodoro": "m5pomodoro",
     "chlp/meme-board": "meme-board",
     "chongjiazhen/cardputer-puzzles": "cardputer-puzzles",
+    "chopper1026/mogo-e4p": "repo-note:chopper1026/mogo-e4p",
     "chrisdacrunk/christdadriver": "christdadriver",
     "chrisdacrunk/little-devhelper": "little-devhelper",
     "chrisdiana/breezybox-cardputer": "breezybox-cardputer",
@@ -35621,6 +35715,7 @@
     "embedded-music/pattern256": "pattern256",
     "emenstanougat/esp32-bluejammer": "repo-note:emenstanougat/esp32-bluejammer",
     "emilnier/m5cardputer-ir-tool": "m5cardputer-ir-tool",
+    "emuqi/esp-mosaico-fluidbox": "repo-note:emuqi/esp-mosaico-fluidbox",
     "emuqi/quotaframe": "quotaframe",
     "endarthur/relaykvm": "relaykvm",
     "enemyofglados/cores3-env3-monitor": "cores3-env3-monitor",
@@ -35709,6 +35804,7 @@
     "filipo3221/cardtube": "cardtube",
     "filippocappa/netstalker": "repo-note:filippocappa/netstalker",
     "firefly/pixie-firmware": "repo-note:firefly/pixie-firmware",
+    "firepooh/esp32s31-canfd": "repo-note:firepooh/esp32s31-canfd",
     "fishwaldo/esp_ghota": "repo-note:fishwaldo/esp_ghota",
     "fl4p/daplink-s3": "repo-note:fl4p/daplink-s3",
     "flackrat/openhop-spamguard": "repo-note:flackrat/openhop-spamguard",
@@ -35956,6 +36052,7 @@
     "http:/": "http:/",
     "https:/": "https:/",
     "hugobloem/m5stack_homecontrol": "m5stack-homecontrol",
+    "huming2207/soul-injector": "repo-note:huming2207/soul-injector",
     "huskerminion/techo5": "repo-note:huskerminion/techo5",
     "huskerminion/techo5-dot": "repo-note:huskerminion/techo5-dot",
     "hx-ux/welosa": "repo-note:hx-ux/welosa",
@@ -36250,6 +36347,7 @@
     "kodediy/kode_slave_c5": "repo-note:kodediy/kode_slave_c5",
     "kodediy/kodeos": "repo-note:kodediy/kodeos",
     "kodiwxbiznes-glitch/basanos-esp32-s3": "repo-note:kodiwxbiznes-glitch/basanos-esp32-s3",
+    "kohbwoo/esp32-s31-native-gcc": "repo-note:kohbwoo/esp32-s31-native-gcc",
     "konradmohr/pbashos": "pbashos",
     "konsumer/cardbuddy": "cardbuddy",
     "konsumer/cardputer-examples": "cardputer-examples",
@@ -38480,6 +38578,7 @@
     "wildtimo/m5stickc-plus-tlite-cfw": "m5stickc-plus-tlite-cfw",
     "williamd1k0/m5-vids": "m5-vids",
     "williamruckman/diceroller-cardputeradv": "diceroller-cardputeradv",
+    "willybilly06/esp32-s31-a2dp-codecs": "repo-note:willybilly06/esp32-s31-a2dp-codecs",
     "windowsair/wireless-esp8266-dap": "repo-note:windowsair/wireless-esp8266-dap",
     "wirebits/c5deauther": "repo-note:wirebits/c5deauther",
     "wisdoverse/itoy-ota-mogu": "repo-note:wisdoverse/itoy-ota-mogu",
@@ -38535,6 +38634,7 @@
     "ygelfand/echolocal": "repo-note:ygelfand/echolocal",
     "yggdrasil-ai-labs/adsb-to-wdgwars": "repo-note:yggdrasil-ai-labs/adsb-to-wdgwars",
     "yh1224/m5-midi-heartopia": "m5-midi-heartopia",
+    "yilives/esp32s31-rtthread": "repo-note:yilives/esp32s31-rtthread",
     "yo3hjv/ham5dsp": "ham5dsp",
     "yo3hjv/runman1": "runman1",
     "yokohama-miyazawa/m5hlsplayer": "repo-note:yokohama-miyazawa/m5hlsplayer",
