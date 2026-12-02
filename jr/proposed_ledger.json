@@ -7253,12 +7253,13 @@
       "timestamp": "2026-11-28T01:00:34.210679+00:00"
     },
     "launcher-1897200000000000585": {
+      "expired_at": "2026-12-02T11:00:33.304649+00:00",
       "expires": "2026-12-02T10:00:33.219895+00:00",
       "id": "launcher-1897200000000000585",
       "pr_ref": null,
       "reason": "no_source_repo: 2 matches for 'updater user:tobozo'",
       "repo": "launcher:1897200000000000585",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "launcher-1897200000000000586": {
@@ -8822,12 +8823,13 @@
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "launcher-1897200000000001686": {
+      "expired_at": "2026-12-02T11:00:33.304649+00:00",
       "expires": "2026-12-02T10:00:33.219895+00:00",
       "id": "launcher-1897200000000001686",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'xreader user:sunwoods'",
       "repo": "launcher:1897200000000001686",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "launcher-1897200000000001693": {
@@ -8894,12 +8896,13 @@
       "timestamp": "2026-11-25T12:00:33.512563+00:00"
     },
     "launcher-1897200000000001736": {
+      "expired_at": "2026-12-02T11:00:33.304649+00:00",
       "expires": "2026-12-02T10:00:33.219895+00:00",
       "id": "launcher-1897200000000001736",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'gravitational lens user:andjiang'",
       "repo": "launcher:1897200000000001736",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "launcher-1897200000000001737": {
@@ -8966,12 +8969,13 @@
       "timestamp": "2026-11-29T21:00:33.353524+00:00"
     },
     "launcher-1897200000000001767": {
+      "expired_at": "2026-12-02T11:00:33.304649+00:00",
       "expires": "2026-12-02T10:00:33.219895+00:00",
       "id": "launcher-1897200000000001767",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'pmic upgrade user:m5stack'",
       "repo": "launcher:1897200000000001767",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "launcher-1897200000000001772": {
@@ -10421,12 +10425,13 @@
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
     "launcher-1897200000000002968": {
+      "expired_at": "2026-12-02T11:00:33.304649+00:00",
       "expires": "2026-12-02T10:00:33.219895+00:00",
       "id": "launcher-1897200000000002968",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'wifichanviz m5core2 user:tobozo'",
       "repo": "launcher:1897200000000002968",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "launcher-1897200000000002989": {
@@ -13425,12 +13430,13 @@
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "launcher-CFWace5d456ffacb5dee0acc18cb92a9": {
+      "expired_at": "2026-12-02T11:00:33.304649+00:00",
       "expires": "2026-12-02T10:00:33.219895+00:00",
       "id": "launcher-CFWace5d456ffacb5dee0acc18cb92a9",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'factory user:lilygo'",
       "repo": "launcher:cfwace5d456ffacb5dee0acc18cb92a9",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "launcher-CFWacf45acfce792fbbc9bc7218c8f42": {
@@ -15795,7 +15801,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-02T10:00:33.169419+00:00"
+      "timestamp": "2026-12-02T11:00:33.304649+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
