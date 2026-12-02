@@ -6616,12 +6616,13 @@
       "timestamp": "2026-11-25T11:00:33.440257+00:00"
     },
     "launcher-1897200000000000138": {
+      "expired_at": "2026-12-02T15:00:33.808502+00:00",
       "expires": "2026-12-02T14:00:39.942222+00:00",
       "id": "launcher-1897200000000000138",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'simple calculator user:morse'",
       "repo": "launcher:1897200000000000138",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "launcher-1897200000000000141": {
@@ -7612,12 +7613,13 @@
       "timestamp": "2026-11-29T11:00:33.348608+00:00"
     },
     "launcher-1897200000000000936": {
+      "expired_at": "2026-12-02T15:00:33.808502+00:00",
       "expires": "2026-12-02T14:00:39.942222+00:00",
       "id": "launcher-1897200000000000936",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 adv user:m5stack'",
       "repo": "launcher:1897200000000000936",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "launcher-1897200000000000938": {
@@ -8884,12 +8886,13 @@
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
     },
     "launcher-1897200000000001728": {
+      "expired_at": "2026-12-02T15:00:33.808502+00:00",
       "expires": "2026-12-02T14:00:39.942222+00:00",
       "id": "launcher-1897200000000001728",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'm5stacktab5musicboxen user:ayama'",
       "repo": "launcher:1897200000000001728",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "launcher-1897200000000001729": {
@@ -10336,12 +10339,13 @@
       "timestamp": "2026-11-16T13:00:32.318887+00:00"
     },
     "launcher-1897200000000002892": {
+      "expired_at": "2026-12-02T15:00:33.808502+00:00",
       "expires": "2026-12-02T14:00:39.942222+00:00",
       "id": "launcher-1897200000000002892",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'echo pyramid xiaozhi voice user:m5stack'",
       "repo": "launcher:1897200000000002892",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "launcher-1897200000000002899": {
@@ -12248,12 +12252,13 @@
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "launcher-2125516665847066625": {
+      "expired_at": "2026-12-02T15:00:33.808502+00:00",
       "expires": "2026-12-02T14:00:39.942222+00:00",
       "id": "launcher-2125516665847066625",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'voice pyramid satellite st7735 user:m5stack'",
       "repo": "launcher:2125516665847066625",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "launcher-2125516964208881666": {
@@ -13408,12 +13413,13 @@
       "timestamp": "2026-11-25T19:00:34.766806+00:00"
     },
     "launcher-CFW8de5cb68e03e4bda71f078b68fb97": {
+      "expired_at": "2026-12-02T15:00:33.808502+00:00",
       "expires": "2026-12-02T14:00:39.942222+00:00",
       "id": "launcher-CFW8de5cb68e03e4bda71f078b68fb97",
       "pr_ref": null,
       "reason": "no_source_repo: 2 matches for 'meshcom user:icssw-org'",
       "repo": "launcher:cfw8de5cb68e03e4bda71f078b68fb97",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "launcher-CFW90423a6e548652c02652927293bcb": {
@@ -15824,7 +15830,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-02T14:00:33.204997+00:00"
+      "timestamp": "2026-12-02T15:00:33.808502+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
