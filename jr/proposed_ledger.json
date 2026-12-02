@@ -12481,6 +12481,15 @@
       "status": "seen",
       "timestamp": "2026-12-02T04:00:33.278488+00:00"
     },
+    "launcher-2127667441155485697": {
+      "expires": "2027-01-01T05:00:33.262862+00:00",
+      "id": "launcher-2127667441155485697",
+      "pr_ref": null,
+      "reason": "resolved: m5stack/M5_Camera_Examples",
+      "repo": "launcher:2127667441155485697",
+      "status": "seen",
+      "timestamp": "2026-12-02T05:00:33.262862+00:00"
+    },
     "launcher-2127667677500321793": {
       "expires": "2026-12-09T04:00:33.278488+00:00",
       "id": "launcher-2127667677500321793",
@@ -13988,6 +13997,15 @@
       "repo": "lildev1979/lcdwizardexamples",
       "status": "rejected",
       "timestamp": "2026-11-21T07:00:32.173066+00:00"
+    },
+    "led-speech-edison": {
+      "expires": "2027-01-31T05:00:33.262862+00:00",
+      "id": "led-speech-edison",
+      "pr_ref": null,
+      "reason": "not_device_firmware: no espressif32 platformio.ini, ESP-IDF project, Arduino sketch or release .bin",
+      "repo": "estherjk/led-speech-edison",
+      "status": "rejected",
+      "timestamp": "2026-12-02T05:00:33.262862+00:00"
     },
     "lerobot-rc": {
       "expires": "2026-12-10T10:00:55.135052+00:00",
@@ -15742,7 +15760,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-02T04:00:33.278488+00:00"
+      "timestamp": "2026-12-02T05:00:33.262862+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -29541,6 +29559,15 @@
       "status": "rejected",
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
+    "repo-note:siliconlabssoftware/third_party_hw_drivers_extension": {
+      "expires": "2027-03-02T05:00:33.262862+00:00",
+      "id": "repo-note:siliconlabssoftware/third_party_hw_drivers_extension",
+      "pr_ref": null,
+      "reason": "archived: siliconlabssoftware/third_party_hw_drivers_extension is archived",
+      "repo": "siliconlabssoftware/third_party_hw_drivers_extension",
+      "status": "rejected",
+      "timestamp": "2026-12-02T05:00:33.262862+00:00"
+    },
     "repo-note:silvainobsolete395/ant-card": {
       "expires": "2026-12-17T06:00:32.296687+00:00",
       "id": "repo-note:silvainobsolete395/ant-card",
@@ -29856,6 +29883,15 @@
       "status": "rejected",
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
+    "repo-note:sparkfun/big_easy_driver": {
+      "expires": "2027-01-01T05:00:33.262862+00:00",
+      "id": "repo-note:sparkfun/big_easy_driver",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'Driver'",
+      "repo": "sparkfun/big_easy_driver",
+      "status": "rejected",
+      "timestamp": "2026-12-02T05:00:33.262862+00:00"
+    },
     "repo-note:sparkfun/blackberry_trackballer_breakout": {
       "expires": "2027-02-28T22:00:34.028492+00:00",
       "id": "repo-note:sparkfun/blackberry_trackballer_breakout",
@@ -29946,6 +29982,24 @@
       "status": "rejected",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
+    "repo-note:sparkfun/hyperdisplay_ssd1309_arduinolibrary": {
+      "expires": "2027-01-01T05:00:33.262862+00:00",
+      "id": "repo-note:sparkfun/hyperdisplay_ssd1309_arduinolibrary",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "sparkfun/hyperdisplay_ssd1309_arduinolibrary",
+      "status": "rejected",
+      "timestamp": "2026-12-02T05:00:33.262862+00:00"
+    },
+    "repo-note:sparkfun/lipo_fuel_gauge": {
+      "expires": "2027-01-01T05:00:33.262862+00:00",
+      "id": "repo-note:sparkfun/lipo_fuel_gauge",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sparkfun/lipo_fuel_gauge",
+      "status": "rejected",
+      "timestamp": "2026-12-02T05:00:33.262862+00:00"
+    },
     "repo-note:sparkfun/logic_level_bidirectional": {
       "expires": "2026-12-25T22:00:33.430398+00:00",
       "id": "repo-note:sparkfun/logic_level_bidirectional",
@@ -29990,6 +30044,15 @@
       "repo": "sparkfun/motor_driver-dual_tb6612fng",
       "status": "rejected",
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
+    },
+    "repo-note:sparkfun/mp3_player_shield": {
+      "expires": "2027-01-01T05:00:33.262862+00:00",
+      "id": "repo-note:sparkfun/mp3_player_shield",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sparkfun/mp3_player_shield",
+      "status": "rejected",
+      "timestamp": "2026-12-02T05:00:33.262862+00:00"
     },
     "repo-note:sparkfun/nrf52840_breakout_mdbt50q": {
       "expires": "2026-12-30T22:00:34.028492+00:00",
@@ -30053,6 +30116,15 @@
       "repo": "sparkfun/qwiic_imu_bno080",
       "status": "rejected",
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
+    },
+    "repo-note:sparkfun/qwiic_openlog": {
+      "expires": "2027-01-01T05:00:33.262862+00:00",
+      "id": "repo-note:sparkfun/qwiic_openlog",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "sparkfun/qwiic_openlog",
+      "status": "rejected",
+      "timestamp": "2026-12-02T05:00:33.262862+00:00"
     },
     "repo-note:sparkfun/qwiic_py": {
       "expires": "2026-12-27T22:00:33.236163+00:00",
@@ -30216,6 +30288,24 @@
       "status": "rejected",
       "timestamp": "2026-11-28T19:00:38.217334+00:00"
     },
+    "repo-note:sparkfun/sparkfun_lis3dh_arduino_library": {
+      "expires": "2027-01-01T05:00:33.262862+00:00",
+      "id": "repo-note:sparkfun/sparkfun_lis3dh_arduino_library",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "sparkfun/sparkfun_lis3dh_arduino_library",
+      "status": "rejected",
+      "timestamp": "2026-12-02T05:00:33.262862+00:00"
+    },
+    "repo-note:sparkfun/sparkfun_lte_shield_arduino_library": {
+      "expires": "2027-01-01T05:00:33.262862+00:00",
+      "id": "repo-note:sparkfun/sparkfun_lte_shield_arduino_library",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "sparkfun/sparkfun_lte_shield_arduino_library",
+      "status": "rejected",
+      "timestamp": "2026-12-02T05:00:33.262862+00:00"
+    },
     "repo-note:sparkfun/sparkfun_mlx90640_arduino_example": {
       "expires": "2026-12-17T22:00:32.010942+00:00",
       "id": "repo-note:sparkfun/sparkfun_mlx90640_arduino_example",
@@ -30233,6 +30323,15 @@
       "repo": "sparkfun/sparkfun_mpu-9250-dmp_arduino_library",
       "status": "rejected",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
+    },
+    "repo-note:sparkfun/sparkfun_qwiic_scale_nau7802_arduino_library": {
+      "expires": "2027-01-01T05:00:33.262862+00:00",
+      "id": "repo-note:sparkfun/sparkfun_qwiic_scale_nau7802_arduino_library",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "sparkfun/sparkfun_qwiic_scale_nau7802_arduino_library",
+      "status": "rejected",
+      "timestamp": "2026-12-02T05:00:33.262862+00:00"
     },
     "repo-note:sparkfun/sparkfun_rtk_everywhere_firmware": {
       "expires": "2026-12-27T22:00:33.236163+00:00",
@@ -36041,6 +36140,7 @@
     "espresense/espresense": "repo-note:espresense/espresense",
     "espressif/esp-claw": "esp-claw",
     "espressif/esp-hosted-mcu": "esp-hosted-mcu",
+    "estherjk/led-speech-edison": "led-speech-edison",
     "evert-arias/easybutton": "repo-note:evert-arias/easybutton",
     "evil-project-team/esp32-c5-j4ck3d": "repo-note:evil-project-team/esp32-c5-j4ck3d",
     "evil0ctopus/poseidon_adv": "poseidon-adv",
@@ -37379,6 +37479,7 @@
     "launcher:2127664857590050817": "launcher-2127664857590050817",
     "launcher:2127666150895300609": "launcher-2127666150895300609",
     "launcher:2127667211278266369": "launcher-2127667211278266369",
+    "launcher:2127667441155485697": "launcher-2127667441155485697",
     "launcher:2127667677500321793": "launcher-2127667677500321793",
     "launcher:2127667893305651202": "launcher-2127667893305651202",
     "launcher:2127781899685113858": "launcher-2127781899685113858",
@@ -38456,6 +38557,7 @@
     "silent-brad/gol_esp32_nim": "repo-note:silent-brad/gol_esp32_nim",
     "siliconlabssoftware/arduino": "repo-note:siliconlabssoftware/arduino",
     "siliconlabssoftware/platform_hardware_drivers": "repo-note:siliconlabssoftware/platform_hardware_drivers",
+    "siliconlabssoftware/third_party_hw_drivers_extension": "repo-note:siliconlabssoftware/third_party_hw_drivers_extension",
     "silvainobsolete395/ant-card": "repo-note:silvainobsolete395/ant-card",
     "silver2row/motorbridge": "repo-note:silver2row/motorbridge",
     "simisimis/blinkmeter": "repo-note:simisimis/blinkmeter",
@@ -38521,6 +38623,7 @@
     "spacehuhntech/esp8266_deauther": "repo-note:spacehuhntech/esp8266_deauther",
     "spacehuhntech/wifiduck": "repo-note:spacehuhntech/wifiduck",
     "sparkfun/arduino_apollo3": "repo-note:sparkfun/arduino_apollo3",
+    "sparkfun/big_easy_driver": "repo-note:sparkfun/big_easy_driver",
     "sparkfun/blackberry_trackballer_breakout": "repo-note:sparkfun/blackberry_trackballer_breakout",
     "sparkfun/bmp180_breakout_arduino_library": "repo-note:sparkfun/bmp180_breakout_arduino_library",
     "sparkfun/bmptoarray": "repo-note:sparkfun/bmptoarray",
@@ -38531,11 +38634,14 @@
     "sparkfun/graphiclcd_nokia_5110": "repo-note:sparkfun/graphiclcd_nokia_5110",
     "sparkfun/hc-sr04_ultrasonicsensor": "repo-note:sparkfun/hc-sr04_ultrasonicsensor",
     "sparkfun/hx711-load-cell-amplifier": "repo-note:sparkfun/hx711-load-cell-amplifier",
+    "sparkfun/hyperdisplay_ssd1309_arduinolibrary": "repo-note:sparkfun/hyperdisplay_ssd1309_arduinolibrary",
+    "sparkfun/lipo_fuel_gauge": "repo-note:sparkfun/lipo_fuel_gauge",
     "sparkfun/logic_level_bidirectional": "repo-note:sparkfun/logic_level_bidirectional",
     "sparkfun/midi-ble-adapter": "repo-note:sparkfun/midi-ble-adapter",
     "sparkfun/midi_shield": "repo-note:sparkfun/midi_shield",
     "sparkfun/mma8452_accelerometer": "repo-note:sparkfun/mma8452_accelerometer",
     "sparkfun/motor_driver-dual_tb6612fng": "repo-note:sparkfun/motor_driver-dual_tb6612fng",
+    "sparkfun/mp3_player_shield": "repo-note:sparkfun/mp3_player_shield",
     "sparkfun/nrf52840_breakout_mdbt50q": "repo-note:sparkfun/nrf52840_breakout_mdbt50q",
     "sparkfun/obd-ii_uart": "repo-note:sparkfun/obd-ii_uart",
     "sparkfun/openlcd": "repo-note:sparkfun/openlcd",
@@ -38543,6 +38649,7 @@
     "sparkfun/qwiic_gps-rtk2": "repo-note:sparkfun/qwiic_gps-rtk2",
     "sparkfun/qwiic_i2c_py": "repo-note:sparkfun/qwiic_i2c_py",
     "sparkfun/qwiic_imu_bno080": "repo-note:sparkfun/qwiic_imu_bno080",
+    "sparkfun/qwiic_openlog": "repo-note:sparkfun/qwiic_openlog",
     "sparkfun/qwiic_py": "repo-note:sparkfun/qwiic_py",
     "sparkfun/qwiic_spectral_sensor_as7265x": "repo-note:sparkfun/qwiic_spectral_sensor_as7265x",
     "sparkfun/qwiic_spectral_sensor_as726x": "repo-note:sparkfun/qwiic_spectral_sensor_as726x",
@@ -38561,8 +38668,11 @@
     "sparkfun/sparkfun_eagle_settings": "repo-note:sparkfun/sparkfun_eagle_settings",
     "sparkfun/sparkfun_edge": "repo-note:sparkfun/sparkfun_edge",
     "sparkfun/sparkfun_esp8266_at_arduino_library": "repo-note:sparkfun/sparkfun_esp8266_at_arduino_library",
+    "sparkfun/sparkfun_lis3dh_arduino_library": "repo-note:sparkfun/sparkfun_lis3dh_arduino_library",
+    "sparkfun/sparkfun_lte_shield_arduino_library": "repo-note:sparkfun/sparkfun_lte_shield_arduino_library",
     "sparkfun/sparkfun_mlx90640_arduino_example": "repo-note:sparkfun/sparkfun_mlx90640_arduino_example",
     "sparkfun/sparkfun_mpu-9250-dmp_arduino_library": "repo-note:sparkfun/sparkfun_mpu-9250-dmp_arduino_library",
+    "sparkfun/sparkfun_qwiic_scale_nau7802_arduino_library": "repo-note:sparkfun/sparkfun_qwiic_scale_nau7802_arduino_library",
     "sparkfun/sparkfun_rtk_everywhere_firmware": "repo-note:sparkfun/sparkfun_rtk_everywhere_firmware",
     "sparkfun/sparkfun_tb6612fng_arduino_library": "repo-note:sparkfun/sparkfun_tb6612fng_arduino_library",
     "sparkfun/sparkfun_ublox_arduino_library": "repo-note:sparkfun/sparkfun_ublox_arduino_library",
