@@ -6605,12 +6605,13 @@
       "timestamp": "2026-11-29T11:00:33.348608+00:00"
     },
     "launcher-1897200000000000134": {
+      "expired_at": "2026-12-02T12:00:33.139544+00:00",
       "expires": "2026-12-02T11:00:33.440257+00:00",
       "id": "launcher-1897200000000000134",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'audio spectrum analyzer user:cryptohasher'",
       "repo": "launcher:1897200000000000134",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T11:00:33.440257+00:00"
     },
     "launcher-1897200000000000138": {
@@ -7217,12 +7218,13 @@
       "timestamp": "2026-11-29T15:00:33.913167+00:00"
     },
     "launcher-1897200000000000577": {
+      "expired_at": "2026-12-02T12:00:33.139544+00:00",
       "expires": "2026-12-02T11:00:33.440257+00:00",
       "id": "launcher-1897200000000000577",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'timerfolderpusher user:m5stack'",
       "repo": "launcher:1897200000000000577",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T11:00:33.440257+00:00"
     },
     "launcher-1897200000000000578": {
@@ -8083,12 +8085,13 @@
       "timestamp": "2026-11-22T03:00:33.646310+00:00"
     },
     "launcher-1897200000000001194": {
+      "expired_at": "2026-12-02T12:00:33.139544+00:00",
       "expires": "2026-12-02T11:00:33.440257+00:00",
       "id": "launcher-1897200000000001194",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'cores3se userdemo user:m5stack'",
       "repo": "launcher:1897200000000001194",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T11:00:33.440257+00:00"
     },
     "launcher-1897200000000001196": {
@@ -9251,12 +9254,13 @@
       "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "launcher-1897200000000001996": {
+      "expired_at": "2026-12-02T12:00:33.139544+00:00",
       "expires": "2026-12-02T11:00:33.440257+00:00",
       "id": "launcher-1897200000000001996",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'wifichanviz m5core1 user:tobozo'",
       "repo": "launcher:1897200000000001996",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T11:00:33.440257+00:00"
     },
     "launcher-1897200000000001997": {
@@ -9278,12 +9282,13 @@
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
     },
     "launcher-1897200000000002019": {
+      "expired_at": "2026-12-02T12:00:33.139544+00:00",
       "expires": "2026-12-02T11:00:33.440257+00:00",
       "id": "launcher-1897200000000002019",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'm5stickcplusfingerprint manager user:peien'",
       "repo": "launcher:1897200000000002019",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T11:00:33.440257+00:00"
     },
     "launcher-1897200000000002020": {
@@ -10444,12 +10449,13 @@
       "timestamp": "2026-11-29T10:00:33.431659+00:00"
     },
     "launcher-1897200000000002995": {
+      "expired_at": "2026-12-02T12:00:33.139544+00:00",
       "expires": "2026-12-02T11:00:33.440257+00:00",
       "id": "launcher-1897200000000002995",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'keyboard touchpad user:javicar31'",
       "repo": "launcher:1897200000000002995",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T11:00:33.440257+00:00"
     },
     "launcher-1897200000000003010": {
@@ -15801,7 +15807,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-02T11:00:33.304649+00:00"
+      "timestamp": "2026-12-02T12:00:33.139544+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
