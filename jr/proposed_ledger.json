@@ -4668,6 +4668,16 @@
       "status": "seen",
       "timestamp": "2026-11-18T05:00:31.893243+00:00"
     },
+    "flame-sticks3": {
+      "expires": "2027-01-01T03:00:33.362490+00:00",
+      "id": "flame-sticks3",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "nongxl/flame_sticks3",
+      "repo_id": 1479033557,
+      "status": "rejected",
+      "timestamp": "2026-12-02T03:00:33.362490+00:00"
+    },
     "flappy-for-m5stickc-plus2": {
       "expires": "2026-12-15T11:00:32.244008+00:00",
       "id": "flappy-for-m5stickc-plus2",
@@ -12399,6 +12409,15 @@
       "status": "rejected",
       "timestamp": "2026-12-01T07:00:46.873470+00:00"
     },
+    "launcher-2127781899685113858": {
+      "expires": "2026-12-09T03:00:33.362490+00:00",
+      "id": "launcher-2127781899685113858",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'sqlboy user:puppet17'",
+      "repo": "launcher:2127781899685113858",
+      "status": "rejected",
+      "timestamp": "2026-12-02T03:00:33.362490+00:00"
+    },
     "launcher-214c554f9da22d70e6837d4db79fc793": {
       "expired_at": "2026-11-12T05:00:55.352053+00:00",
       "expires": "2026-11-12T03:01:00.115486+00:00",
@@ -15623,7 +15642,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-02T02:00:33.258005+00:00"
+      "timestamp": "2026-12-02T03:00:33.362490+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -18137,6 +18156,15 @@
       "repo_id": 1268571443,
       "status": "rejected",
       "timestamp": "2026-11-15T07:00:31.352637+00:00"
+    },
+    "olr-hamsuite-tab5": {
+      "expires": "2026-12-09T03:00:33.362490+00:00",
+      "id": "olr-hamsuite-tab5",
+      "pr_ref": null,
+      "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
+      "repo": "paoloiu1olr/olr-hamsuite-tab5",
+      "status": "rejected",
+      "timestamp": "2026-12-02T03:00:33.362490+00:00"
     },
     "omlx-mate": {
       "expires": "2026-12-15T19:00:32.749098+00:00",
@@ -28782,6 +28810,15 @@
       "status": "rejected",
       "timestamp": "2026-11-17T21:00:31.805157+00:00"
     },
+    "repo-note:s-iwaki-d/esp32drop": {
+      "expires": "2027-01-01T03:00:33.362490+00:00",
+      "id": "repo-note:s-iwaki-d/esp32drop",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: GitHub topics match ['arduino-library']",
+      "repo": "s-iwaki-d/esp32drop",
+      "status": "rejected",
+      "timestamp": "2026-12-02T03:00:33.362490+00:00"
+    },
     "repo-note:s60sc/esp32-cam_mjpeg2sd": {
       "expires": "2026-12-17T04:00:31.831476+00:00",
       "id": "repo-note:s60sc/esp32-cam_mjpeg2sd",
@@ -33406,6 +33443,15 @@
       "status": "rejected",
       "timestamp": "2026-11-15T06:00:32.532426+00:00"
     },
+    "suiteqrpcardputer": {
+      "expires": "2026-12-09T03:00:33.362490+00:00",
+      "id": "suiteqrpcardputer",
+      "pr_ref": null,
+      "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
+      "repo": "paoloiu1olr/suiteqrpcardputer",
+      "status": "rejected",
+      "timestamp": "2026-12-02T03:00:33.362490+00:00"
+    },
     "sumi": {
       "expires": "2026-12-15T06:00:32.532426+00:00",
       "id": "sumi",
@@ -33578,6 +33624,16 @@
       "repo_id": 990775037,
       "status": "rejected",
       "timestamp": "2026-11-15T03:00:32.103528+00:00"
+    },
+    "tab5-overpass": {
+      "expires": "2027-01-01T03:00:33.362490+00:00",
+      "id": "tab5-overpass",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "craigdianesmith-glitch/tab5-overpass",
+      "repo_id": 1474657316,
+      "status": "rejected",
+      "timestamp": "2026-12-02T03:00:33.362490+00:00"
     },
     "tab5-pc": {
       "expires": "2026-12-15T05:00:32.367472+00:00",
@@ -35612,6 +35668,7 @@
     "cptkirki/betta-ha-panel": "repo-note:cptkirki/betta-ha-panel",
     "crackulator/meow-sound-player-for-cardputer-adv": "meow-sound-player-for-cardputer-adv",
     "craigdianesmith-glitch/tab5-adsb-flight-tracker-cpp": "tab5-adsb-flight-tracker-cpp",
+    "craigdianesmith-glitch/tab5-overpass": "tab5-overpass",
     "crankyoldgit/irremoteesp8266": "repo-note:crankyoldgit/irremoteesp8266",
     "create1st/esp32-matter-airbase-xiao": "repo-note:create1st/esp32-matter-airbase-xiao",
     "cric-ric": "cric-ric",
@@ -37184,6 +37241,7 @@
     "launcher:2127324953232322561": "launcher-2127324953232322561",
     "launcher:2127332428492877825": "launcher-2127332428492877825",
     "launcher:2127647306474631170": "launcher-2127647306474631170",
+    "launcher:2127781899685113858": "launcher-2127781899685113858",
     "launcher:214c554f9da22d70e6837d4db79fc793": "launcher-214c554f9da22d70e6837d4db79fc793",
     "launcher:215b511e97a94512db05452db92ba0bf": "launcher-215b511e97a94512db05452db92ba0bf",
     "launcher:2548946a6457aaec0fdb7586e1eec770": "launcher-2548946a6457aaec0fdb7586e1eec770",
@@ -37799,6 +37857,7 @@
     "nongxl/envmonitor_coreink": "envmonitor-coreink",
     "nongxl/esp32_navigation": "esp32-navigation",
     "nongxl/feedlyrss_papercolor": "feedlyrss-papercolor",
+    "nongxl/flame_sticks3": "flame-sticks3",
     "nongxl/floatingbottle_pc_monitor": "floatingbottle-pc-monitor",
     "nongxl/hikepod": "hikepod",
     "nongxl/liquidduck_esp32": "liquidduck-esp32",
@@ -37897,6 +37956,8 @@
     "panpanweijie/cardputer-adv-pocket-market.git": "cardputer-adv-pocket-market",
     "panpanweijie/cardputer-adv-sport-companion.git": "cardputer-adv-sport-companion",
     "pantaluna/esp32_lolind32_battery_voltage_using_lib": "repo-note:pantaluna/esp32_lolind32_battery_voltage_using_lib",
+    "paoloiu1olr/olr-hamsuite-tab5": "olr-hamsuite-tab5",
+    "paoloiu1olr/suiteqrpcardputer": "suiteqrpcardputer",
     "papercodein/elecrow": "repo-note:papercodein/elecrow",
     "papercodein/elecrow-coin-collector": "repo-note:papercodein/elecrow-coin-collector",
     "pasta0126/stick-rpg": "stick-rpg",
@@ -38140,6 +38201,7 @@
     "ryuzaki-mrl/espeon.git": "espeon",
     "rzeldent/esp32-smartdisplay": "repo-note:rzeldent/esp32-smartdisplay",
     "rzeldent/esp32cam-rtsp": "repo-note:rzeldent/esp32cam-rtsp",
+    "s-iwaki-d/esp32drop": "repo-note:s-iwaki-d/esp32drop",
     "s0liton/meshzero": "meshzero",
     "s0lness/awesome-esp32": "awesome-esp32",
     "s1z0v/s1-adv": "s1-adv",
