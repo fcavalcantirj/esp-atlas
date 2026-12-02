@@ -15615,7 +15615,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-01T23:00:33.391926+00:00"
+      "timestamp": "2026-12-02T00:00:33.327109+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -19701,6 +19701,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T21:00:33.353524+00:00"
     },
+    "repo-note:aalarchiv/labelsis": {
+      "expires": "2027-01-01T00:00:33.327109+00:00",
+      "id": "repo-note:aalarchiv/labelsis",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "aalarchiv/labelsis",
+      "status": "rejected",
+      "timestamp": "2026-12-02T00:00:33.327109+00:00"
+    },
     "repo-note:abobija/esp-smartconfig-dart": {
       "expires": "2026-12-29T19:00:33.961829+00:00",
       "id": "repo-note:abobija/esp-smartconfig-dart",
@@ -22041,6 +22050,15 @@
       "status": "rejected",
       "timestamp": "2026-12-01T04:00:33.814241+00:00"
     },
+    "repo-note:douglashalse/spook-station": {
+      "expires": "2027-01-01T00:00:33.327109+00:00",
+      "id": "repo-note:douglashalse/spook-station",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "douglashalse/spook-station",
+      "status": "rejected",
+      "timestamp": "2026-12-02T00:00:33.327109+00:00"
+    },
     "repo-note:douglaszuqueto/esp32-arduino-component": {
       "expires": "2026-12-22T04:00:33.436471+00:00",
       "id": "repo-note:douglaszuqueto/esp32-arduino-component",
@@ -22121,6 +22139,15 @@
       "repo": "dunkinkkd/lotei-qflipper",
       "status": "rejected",
       "timestamp": "2026-11-28T13:00:33.136329+00:00"
+    },
+    "repo-note:dunknowcoding/roboservo": {
+      "expires": "2027-01-01T00:00:33.327109+00:00",
+      "id": "repo-note:dunknowcoding/roboservo",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
+      "repo": "dunknowcoding/roboservo",
+      "status": "rejected",
+      "timestamp": "2026-12-02T00:00:33.327109+00:00"
     },
     "repo-note:duruofu/esp32-guide": {
       "expires": "2026-12-30T03:00:47.121494+00:00",
@@ -24714,6 +24741,24 @@
       "status": "rejected",
       "timestamp": "2026-11-30T18:00:34.223775+00:00"
     },
+    "repo-note:khoih-prog/asyncesp32_ethernet_manager": {
+      "expires": "2027-03-02T00:00:33.327109+00:00",
+      "id": "repo-note:khoih-prog/asyncesp32_ethernet_manager",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/asyncesp32_ethernet_manager is archived",
+      "repo": "khoih-prog/asyncesp32_ethernet_manager",
+      "status": "rejected",
+      "timestamp": "2026-12-02T00:00:33.327109+00:00"
+    },
+    "repo-note:khoih-prog/asyncesp32_sc_ethernet_manager": {
+      "expires": "2027-03-02T00:00:33.327109+00:00",
+      "id": "repo-note:khoih-prog/asyncesp32_sc_ethernet_manager",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/asyncesp32_sc_ethernet_manager is archived",
+      "repo": "khoih-prog/asyncesp32_sc_ethernet_manager",
+      "status": "rejected",
+      "timestamp": "2026-12-02T00:00:33.327109+00:00"
+    },
     "repo-note:khoih-prog/asyncesp32_w5500_manager": {
       "expires": "2027-02-26T18:00:33.698986+00:00",
       "id": "repo-note:khoih-prog/asyncesp32_w5500_manager",
@@ -24767,6 +24812,15 @@
       "repo": "khoih-prog/asynctcp_ssl",
       "status": "rejected",
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
+    },
+    "repo-note:khoih-prog/asyncudp_esp32_enc": {
+      "expires": "2027-03-02T00:00:33.327109+00:00",
+      "id": "repo-note:khoih-prog/asyncudp_esp32_enc",
+      "pr_ref": null,
+      "reason": "archived: khoih-prog/asyncudp_esp32_enc is archived",
+      "repo": "khoih-prog/asyncudp_esp32_enc",
+      "status": "rejected",
+      "timestamp": "2026-12-02T00:00:33.327109+00:00"
     },
     "repo-note:khoih-prog/asyncudp_esp32_w5500": {
       "expires": "2027-02-28T18:00:34.223775+00:00",
@@ -25965,6 +26019,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
     },
+    "repo-note:mateuszsury/mycelium": {
+      "expires": "2027-01-01T00:00:33.327109+00:00",
+      "id": "repo-note:mateuszsury/mycelium",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "mateuszsury/mycelium",
+      "status": "rejected",
+      "timestamp": "2026-12-02T00:00:33.327109+00:00"
+    },
     "repo-note:matheus-garbelini/esp32_firmware_patching_framework": {
       "expires": "2026-12-30T19:00:35.656954+00:00",
       "id": "repo-note:matheus-garbelini/esp32_firmware_patching_framework",
@@ -26126,6 +26189,15 @@
       "repo": "mcorts/meteoestacionlora",
       "status": "rejected",
       "timestamp": "2026-11-17T09:00:32.446822+00:00"
+    },
+    "repo-note:mcuw/esp32-tdisplay-amoled": {
+      "expires": "2027-01-01T00:00:33.327109+00:00",
+      "id": "repo-note:mcuw/esp32-tdisplay-amoled",
+      "pr_ref": null,
+      "reason": "ambiguous_board: names lilygo-t-display-s3, lilygo-t-display-s3-amoled",
+      "repo": "mcuw/esp32-tdisplay-amoled",
+      "status": "rejected",
+      "timestamp": "2026-12-02T00:00:33.327109+00:00"
     },
     "repo-note:mcuw/esp32-thread-br": {
       "expires": "2026-12-17T17:00:31.748345+00:00",
@@ -30239,6 +30311,15 @@
       "repo": "tannernelson16/garden_sensor",
       "status": "rejected",
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
+    },
+    "repo-note:tarikbc/flytrap": {
+      "expires": "2027-01-01T00:00:33.327109+00:00",
+      "id": "repo-note:tarikbc/flytrap",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "tarikbc/flytrap",
+      "status": "rejected",
+      "timestamp": "2026-12-02T00:00:33.327109+00:00"
     },
     "repo-note:tasmoadmin/tasmoadmin": {
       "expires": "2026-12-27T11:00:32.872945+00:00",
@@ -34853,6 +34934,7 @@
     "8loser/m5stack-stock": "m5stack-stock",
     "a-uta/ai_stackchan_minimal": "ai-stackchan-minimal",
     "aadhavr/kip_aerocache": "repo-note:aadhavr/kip_aerocache",
+    "aalarchiv/labelsis": "repo-note:aalarchiv/labelsis",
     "aarondrew313/sondedeck": "sondedeck",
     "aat440hz/8encoderunit-brainwavegenerator-bluetooth-m5stickcplus2": "8encoderunit-brainwavegenerator-bluetoot",
     "aat440hz/8encoderunit-brainwavegenerator-m5stickcplus2": "8encoderunit-brainwavegenerator-m5stickc",
@@ -35472,6 +35554,7 @@
     "domi04151309/homeapp": "repo-note:domi04151309/homeapp",
     "dominicklee/3d-print-bed-leveler": "3d-print-bed-leveler",
     "doudar/smartspin2k": "repo-note:doudar/smartspin2k",
+    "douglashalse/spook-station": "repo-note:douglashalse/spook-station",
     "douglasrubims/cardputer-barcode-wedge": "cardputer-barcode-wedge",
     "douglaszuqueto/esp32-arduino-component": "repo-note:douglaszuqueto/esp32-arduino-component",
     "dr3d/somafm-for-cardputer": "somafm-for-cardputer",
@@ -35491,6 +35574,7 @@
     "duino-coin/duino-coin": "repo-note:duino-coin/duino-coin",
     "dukeko369/cardputer-drum-machine.git": "cardputer-drum-machine",
     "dunkinkkd/lotei-qflipper": "repo-note:dunkinkkd/lotei-qflipper",
+    "dunknowcoding/roboservo": "repo-note:dunknowcoding/roboservo",
     "duruofu/esp32-guide": "repo-note:duruofu/esp32-guide",
     "dvucinozd/pajoniiir": "repo-note:dvucinozd/pajoniiir",
     "dwlf256/m5cardputer-simple-calculator": "m5cardputer-simple-calculator",
@@ -36097,12 +36181,15 @@
     "kfox/c64cast": "repo-note:kfox/c64cast",
     "khlebobul/esp_ble_finder": "repo-note:khlebobul/esp_ble_finder",
     "khoih-prog/asyncesp32_enc_manager": "repo-note:khoih-prog/asyncesp32_enc_manager",
+    "khoih-prog/asyncesp32_ethernet_manager": "repo-note:khoih-prog/asyncesp32_ethernet_manager",
+    "khoih-prog/asyncesp32_sc_ethernet_manager": "repo-note:khoih-prog/asyncesp32_sc_ethernet_manager",
     "khoih-prog/asyncesp32_w5500_manager": "repo-note:khoih-prog/asyncesp32_w5500_manager",
     "khoih-prog/asynchttprequest_esp32_ethernet": "repo-note:khoih-prog/asynchttprequest_esp32_ethernet",
     "khoih-prog/asynchttpsrequest_esp32_ethernet": "repo-note:khoih-prog/asynchttpsrequest_esp32_ethernet",
     "khoih-prog/asynchttpsrequest_generic": "repo-note:khoih-prog/asynchttpsrequest_generic",
     "khoih-prog/asyncmqtt_esp32": "repo-note:khoih-prog/asyncmqtt_esp32",
     "khoih-prog/asynctcp_ssl": "repo-note:khoih-prog/asynctcp_ssl",
+    "khoih-prog/asyncudp_esp32_enc": "repo-note:khoih-prog/asyncudp_esp32_enc",
     "khoih-prog/asyncudp_esp32_w5500": "repo-note:khoih-prog/asyncudp_esp32_w5500",
     "khoih-prog/asyncudp_wt32_eth01": "repo-note:khoih-prog/asyncudp_wt32_eth01",
     "khoih-prog/asyncwebserver_esp32_sc_w5500": "repo-note:khoih-prog/asyncwebserver_esp32_sc_w5500",
@@ -37283,6 +37370,7 @@
     "mateusrodriguesf": "mateusrodriguesf",
     "mateusrodriguesf/stackchan-mp3_player-for-m5-cardputer": "stackchan-mp3-player-for-m5-cardputer",
     "mateuszparol/nessocharger": "nessocharger",
+    "mateuszsury/mycelium": "repo-note:mateuszsury/mycelium",
     "matheus-garbelini/esp32_firmware_patching_framework": "repo-note:matheus-garbelini/esp32_firmware_patching_framework",
     "mathews2115/autodashbackend": "repo-note:mathews2115/autodashbackend",
     "matkier/flipperzero-wavehound": "flipperzero-wavehound",
@@ -37319,6 +37407,7 @@
     "mcore1976/cc1101-tool": "repo-note:mcore1976/cc1101-tool",
     "mcorts/jaleometro": "repo-note:mcorts/jaleometro",
     "mcorts/meteoestacionlora": "repo-note:mcorts/meteoestacionlora",
+    "mcuw/esp32-tdisplay-amoled": "repo-note:mcuw/esp32-tdisplay-amoled",
     "mcuw/esp32-template": "esp32-template",
     "mcuw/esp32-thread-br": "repo-note:mcuw/esp32-thread-br",
     "mdzio/ccu-jack": "repo-note:mdzio/ccu-jack",
@@ -38149,6 +38238,7 @@
     "taraskad3o/fox-hunt-for-m5sticks3": "fox-hunt-for-m5sticks3",
     "taraskad3o/m5stack-atoms3-ble-remote-for-canon": "m5stack-atoms3-ble-remote-for-canon",
     "taraskad3o/sticks3-canonremote": "sticks3-canonremote",
+    "tarikbc/flytrap": "repo-note:tarikbc/flytrap",
     "tasmoadmin/tasmoadmin": "repo-note:tasmoadmin/tasmoadmin",
     "tasmota/autoconf": "repo-note:tasmota/autoconf",
     "tasmota/decode-config": "repo-note:tasmota/decode-config",
