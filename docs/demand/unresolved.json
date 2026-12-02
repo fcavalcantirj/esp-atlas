@@ -9,19 +9,19 @@
    "source": [
     "gsc_query"
    ],
-   "impressions": 74,
+   "impressions": 72,
    "clicks": 1,
-   "ctr": 0.0135,
+   "ctr": 0.0139,
    "position": 8.8,
    "events": null,
    "zero_result": null,
-   "weight": 64.24,
+   "weight": 62.48,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/area512",
    "first_seen": "2026-11-08",
-   "last_seen": "2026-12-01"
+   "last_seen": "2026-12-02"
   },
   {
    "term": "marauders esp",
@@ -31,19 +31,19 @@
    "source": [
     "gsc_query"
    ],
-   "impressions": 25,
+   "impressions": 26,
    "clicks": null,
    "ctr": 0.0,
    "position": 12.3,
    "events": null,
    "zero_result": null,
-   "weight": 30.75,
+   "weight": 31.98,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/esp32marauder",
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-01"
+   "last_seen": "2026-12-02"
   },
   {
    "term": "teamnerdminer@getalby.com",
@@ -53,19 +53,19 @@
    "source": [
     "gsc_query"
    ],
-   "impressions": 28,
+   "impressions": 30,
    "clicks": 1,
-   "ctr": 0.0357,
-   "position": 8.4,
+   "ctr": 0.0333,
+   "position": 8.3,
    "events": null,
    "zero_result": null,
-   "weight": 22.68,
+   "weight": 24.07,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/nerdminer-v2",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-01"
+   "last_seen": "2026-12-02"
   },
   {
    "term": "keeloq_mfcodes",
@@ -75,19 +75,19 @@
    "source": [
     "gsc_query"
    ],
-   "impressions": 18,
-   "clicks": 1,
-   "ctr": 0.0556,
-   "position": 6.9,
+   "impressions": 15,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 6.5,
    "events": null,
    "zero_result": null,
-   "weight": 11.73,
+   "weight": 9.75,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/flipper-zero-esp32-adv",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-12-01"
+   "last_seen": "2026-12-02"
   },
   {
    "term": "esp32 groovebox",
@@ -116,7 +116,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/microgroove",
    "first_seen": "2026-12-01",
-   "last_seen": "2026-12-01"
+   "last_seen": "2026-12-02"
   }
  ]
 }

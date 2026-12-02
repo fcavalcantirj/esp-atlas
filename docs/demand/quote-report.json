@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "complete": true,
  "records": [
   {
@@ -104,19 +104,6 @@
    ],
    "quotes": [
     "freenove_fnk0104s"
-   ]
-  },
-  {
-   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
-   "id": "lilygo-t5-epaper-s3-pro",
-   "urls": [
-    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://lilygo.cc/products/t5-e-paper-s3-pro",
-    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
-   ],
-   "quotes": [
-    "lilygo_t5_epd_s3_pro"
    ]
   },
   {
@@ -377,24 +364,6 @@
    ]
   },
   {
-   "record": "data/boards/lilygo/lilygo-t-beam-supreme/board.md",
-   "id": "lilygo-t-beam-supreme",
-   "urls": [
-    "https://lilygo.cc/products/t-beam-supreme",
-    "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam_supreme/t_beam_supreme_hw.md",
-    "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T-Beam-S3-Supreme/T-Beam-S3-Core.pdf",
-    "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T-Beam-S3-Supreme/T-Beam-S3-Supreme-V3.1.pdf",
-    "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam_supreme/t_beam_supreme_144_hw.md"
-   ],
-   "quotes": [
-    "ESP32-S3FN8 Dual-core LX7 microprocessor",
-    "2.4 GHz Wi-Fi & Bluetooth5 (LE)",
-    "L76K 144~148 MHz",
-    "Six-axis IMU QMI8658",
-    "Boot (IO00) + Reset + Power Button"
-   ]
-  },
-  {
    "record": "data/boards/lilygo/lilygo-t-embed/board.md",
    "id": "lilygo-t-embed",
    "urls": [
@@ -430,6 +399,19 @@
    ],
    "quotes": [
     "Free: (cross mark)"
+   ]
+  },
+  {
+   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
+   "id": "lilygo-t5-epaper-s3-pro",
+   "urls": [
+    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://lilygo.cc/products/t5-e-paper-s3-pro",
+    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
+   ],
+   "quotes": [
+    "lilygo_t5_epd_s3_pro"
    ]
   },
   {
@@ -491,11 +473,11 @@
   }
  ],
  "counts": {
-  "with_quotes": 90,
-  "judged": 90,
-  "fail": 21,
+  "with_quotes": 91,
+  "judged": 91,
+  "fail": 20,
   "inconclusive": 14,
-  "pages": 368,
+  "pages": 370,
   "pages_read": 333
  }
 }
