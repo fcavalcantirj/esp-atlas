@@ -15760,7 +15760,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-02T06:00:33.819500+00:00"
+      "timestamp": "2026-12-02T07:00:33.194882+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
@@ -20289,6 +20289,15 @@
       "status": "rejected",
       "timestamp": "2026-11-30T23:00:33.877260+00:00"
     },
+    "repo-note:ananhq/anan-iphone-use": {
+      "expires": "2027-01-01T07:00:33.194882+00:00",
+      "id": "repo-note:ananhq/anan-iphone-use",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ananhq/anan-iphone-use",
+      "status": "rejected",
+      "timestamp": "2026-12-02T07:00:33.194882+00:00"
+    },
     "repo-note:andreafuzz/ble_presskey": {
       "expires": "2026-12-21T04:00:32.449949+00:00",
       "id": "repo-note:andreafuzz/ble_presskey",
@@ -23042,6 +23051,15 @@
       "repo": "flackrat/openhop-spamguard",
       "status": "rejected",
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
+    },
+    "repo-note:flashcat-jordan/flashduck": {
+      "expires": "2027-01-01T07:00:33.194882+00:00",
+      "id": "repo-note:flashcat-jordan/flashduck",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "flashcat-jordan/flashduck",
+      "status": "rejected",
+      "timestamp": "2026-12-02T07:00:33.194882+00:00"
     },
     "repo-note:flavien-audinet/telecommande-unifie-esp32-c5": {
       "expires": "2026-12-31T02:00:34.721518+00:00",
@@ -27237,6 +27255,15 @@
       "status": "rejected",
       "timestamp": "2026-11-29T15:00:33.913167+00:00"
     },
+    "repo-note:niclasvestlund-yt/vibepulse": {
+      "expires": "2027-01-01T07:00:33.194882+00:00",
+      "id": "repo-note:niclasvestlund-yt/vibepulse",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "niclasvestlund-yt/vibepulse",
+      "status": "rejected",
+      "timestamp": "2026-12-02T07:00:33.194882+00:00"
+    },
     "repo-note:nikito7/easyhan": {
       "expires": "2026-12-29T11:00:33.348608+00:00",
       "id": "repo-note:nikito7/easyhan",
@@ -28272,6 +28299,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T12:00:31.958773+00:00"
     },
+    "repo-note:popaspinka/popkastudio": {
+      "expires": "2027-01-01T07:00:33.194882+00:00",
+      "id": "repo-note:popaspinka/popkastudio",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "popaspinka/popkastudio",
+      "status": "rejected",
+      "timestamp": "2026-12-02T07:00:33.194882+00:00"
+    },
     "repo-note:powerbroker2/dfplayermini_fast": {
       "expires": "2026-12-31T21:00:33.295955+00:00",
       "id": "repo-note:powerbroker2/dfplayermini_fast",
@@ -28515,6 +28551,15 @@
       "status": "rejected",
       "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
+    "repo-note:rakwireless/wisblock": {
+      "expires": "2027-01-01T07:00:33.194882+00:00",
+      "id": "repo-note:rakwireless/wisblock",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "rakwireless/wisblock",
+      "status": "rejected",
+      "timestamp": "2026-12-02T07:00:33.194882+00:00"
+    },
     "repo-note:raphaelbs/esp32-cam-ai-thinker": {
       "expires": "2026-12-29T03:00:33.845029+00:00",
       "id": "repo-note:raphaelbs/esp32-cam-ai-thinker",
@@ -28532,6 +28577,15 @@
       "repo": "ratspeak/ratcom",
       "status": "rejected",
       "timestamp": "2026-11-16T01:00:31.941223+00:00"
+    },
+    "repo-note:raullenchai/esp32-thinks": {
+      "expires": "2027-01-01T07:00:33.194882+00:00",
+      "id": "repo-note:raullenchai/esp32-thinks",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "raullenchai/esp32-thinks",
+      "status": "rejected",
+      "timestamp": "2026-12-02T07:00:33.194882+00:00"
     },
     "repo-note:raysan5/raylib": {
       "expires": "2026-12-17T00:00:31.875326+00:00",
@@ -30927,6 +30981,15 @@
       "status": "rejected",
       "timestamp": "2026-11-14T20:00:55.786187+00:00"
     },
+    "repo-note:theqkash/esp32flight": {
+      "expires": "2027-01-01T07:00:33.194882+00:00",
+      "id": "repo-note:theqkash/esp32flight",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "theqkash/esp32flight",
+      "status": "rejected",
+      "timestamp": "2026-12-02T07:00:33.194882+00:00"
+    },
     "repo-note:therealdreg/okhi": {
       "expires": "2026-12-27T16:00:33.080425+00:00",
       "id": "repo-note:therealdreg/okhi",
@@ -32866,12 +32929,13 @@
     "sectrustkey": {
       "close_checked": "2026-11-29T03:00:33.845029+00:00",
       "closed_at": "2026-11-25T06:02:13+00:00",
+      "expired_at": "2026-12-02T07:00:33.194882+00:00",
       "expires": "2026-12-02T06:02:13+00:00",
       "id": "sectrustkey",
       "pr_ref": "#1985",
       "reason": "PR timed out (legacy expiry): #1985",
       "repo": "takmashhido/sectrustkey",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
     },
     "seed-phrase-checker": {
@@ -34290,6 +34354,14 @@
       "status": "seen",
       "timestamp": "2026-11-21T07:00:32.173066+00:00"
     },
+    "tonexonecontroller": {
+      "id": "tonexonecontroller",
+      "pr_ref": null,
+      "repo": "builty/tonexonecontroller",
+      "repo_id": 880092022,
+      "status": "proposed",
+      "timestamp": "2026-12-02T07:00:33.194882+00:00"
+    },
     "totp-auth-for-cardputer-adv": {
       "expires": "2026-12-14T22:00:55.399488+00:00",
       "id": "totp-auth-for-cardputer-adv",
@@ -35529,6 +35601,7 @@
     "ammarjmahmood/rebot-phone-teleop": "repo-note:ammarjmahmood/rebot-phone-teleop",
     "ampixa/sanotts": "sanotts",
     "amrithvenkat/gc9a01a_zephyr_driver": "repo-note:amrithvenkat/gc9a01a_zephyr_driver",
+    "ananhq/anan-iphone-use": "repo-note:ananhq/anan-iphone-use",
     "andgohq/seed-phrase-checker": "seed-phrase-checker",
     "andjiang0083/cardputer-charge-station": "cardputer-charge-station",
     "andjiang0083/cyber-clock": "cyber-clock",
@@ -35766,6 +35839,7 @@
     "bryant24hao/deskpet-firmware": "deskpet-firmware",
     "bubbergamesites/cardputer-f1-random-gp": "cardputer-f1-random-gp",
     "bubbergamesites/cardui": "cardui",
+    "builty/tonexonecontroller": "tonexonecontroller",
     "bumpynux/esp1312": "esp1312",
     "burnshomeautomation/homeassistant-config": "repo-note:burnshomeautomation/homeassistant-config",
     "buybitart/cyclepatrol": "repo-note:buybitart/cyclepatrol",
@@ -36217,6 +36291,7 @@
     "fishwaldo/esp_ghota": "repo-note:fishwaldo/esp_ghota",
     "fl4p/daplink-s3": "repo-note:fl4p/daplink-s3",
     "flackrat/openhop-spamguard": "repo-note:flackrat/openhop-spamguard",
+    "flashcat-jordan/flashduck": "repo-note:flashcat-jordan/flashduck",
     "flashertwelve/ir_replay": "ir-replay",
     "flavien-audinet/telecommande-unifie-esp32-c5": "repo-note:flavien-audinet/telecommande-unifie-esp32-c5",
     "flink2000/chatti": "repo-note:flink2000/chatti",
@@ -38099,6 +38174,7 @@
     "ni5arga/protestchat": "repo-note:ni5arga/protestchat",
     "nicell/inklink": "repo-note:nicell/inklink",
     "nickrehm/drehmflight": "repo-note:nickrehm/drehmflight",
+    "niclasvestlund-yt/vibepulse": "repo-note:niclasvestlund-yt/vibepulse",
     "nicolaschicunque/stackchan": "stackchan",
     "nikito7/easyhan": "repo-note:nikito7/easyhan",
     "nikito7/han-dev": "repo-note:nikito7/han-dev",
@@ -38309,6 +38385,7 @@
     "poemusica/rpi-matrix-gif": "repo-note:poemusica/rpi-matrix-gif",
     "polymurph/max31865": "repo-note:polymurph/max31865",
     "poovarasanmsd/avenger": "repo-note:poovarasanmsd/avenger",
+    "popaspinka/popkastudio": "repo-note:popaspinka/popkastudio",
     "power-pill/ascii-aquarium": "ascii-aquarium",
     "powerbroker2/dfplayermini_fast": "repo-note:powerbroker2/dfplayermini_fast",
     "ppyne/lx_shell": "lx-shell",
@@ -38364,6 +38441,7 @@
     "rahix/avr-hal": "repo-note:rahix/avr-hal",
     "raibisch/m5isobusvt": "m5isobusvt",
     "rainy214-lang/podcast-player": "podcast-player",
+    "rakwireless/wisblock": "repo-note:rakwireless/wisblock",
     "ramborogers/m5stickcplus2-amg8833-thermal-camera": "m5stickcplus2-amg8833-thermal-camera",
     "randomsnail/m5stickc-plus2-chaos": "m5stickc-plus2-chaos",
     "raphaelbs/esp32-cam-ai-thinker": "repo-note:raphaelbs/esp32-cam-ai-thinker",
@@ -38373,6 +38451,7 @@
     "ratspeak/ratspeak-handheld": "ratspeak-handheld",
     "ratspeak/rscardputer": "ratcom",
     "rattle/rattle.github.com": "rattle-github-com",
+    "raullenchai/esp32-thinks": "repo-note:raullenchai/esp32-thinks",
     "rawseq/m5-midi-rec": "m5-midi-rec",
     "rawseq/m5-midi-rec-lite": "m5-midi-rec-lite",
     "rawseq/m5mousewheel-bluetoothmouse": "m5mousewheel-bluetoothmouse",
@@ -38817,6 +38896,7 @@
     "themusicnerd/m5-atoms3-companion-v4-satellite": "m5-atoms3-companion-v4-satellite",
     "themusicnerd/m5stickc-companion-v4-satellite": "m5stickc-companion-v4-satellite",
     "thenikosteam/nikos": "nikos",
+    "theqkash/esp32flight": "repo-note:theqkash/esp32flight",
     "therealdreg/okhi": "repo-note:therealdreg/okhi",
     "therealhaoliu/meshcore": "meshcore",
     "therealhaoliu/meshcore-m5burner-unitc6l": "meshcore-m5burner-unitc6l",
