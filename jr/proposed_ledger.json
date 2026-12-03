@@ -8369,12 +8369,13 @@
       "timestamp": "2026-11-27T08:00:32.923383+00:00"
     },
     "launcher-1897200000000001375": {
+      "expired_at": "2026-12-03T01:00:33.469602+00:00",
       "expires": "2026-12-03T01:00:33.067521+00:00",
       "id": "launcher-1897200000000001375",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'epub reader user:juicecultus'",
       "repo": "launcher:1897200000000001375",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
     },
     "launcher-1897200000000001379": {
@@ -8396,12 +8397,13 @@
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "launcher-1897200000000001385": {
+      "expired_at": "2026-12-03T01:00:33.469602+00:00",
       "expires": "2026-12-03T01:00:33.067521+00:00",
       "id": "launcher-1897200000000001385",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'badgeos user:zhuzhe'",
       "repo": "launcher:1897200000000001385",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
     },
     "launcher-1897200000000001387": {
@@ -8477,12 +8479,13 @@
       "timestamp": "2026-11-28T01:00:34.210679+00:00"
     },
     "launcher-1897200000000001418": {
+      "expired_at": "2026-12-03T01:00:33.469602+00:00",
       "expires": "2026-12-03T01:00:33.067521+00:00",
       "id": "launcher-1897200000000001418",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'timercamaliyun user:m5stack'",
       "repo": "launcher:1897200000000001418",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
     },
     "launcher-1897200000000001421": {
@@ -10044,12 +10047,13 @@
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "launcher-1897200000000002655": {
+      "expired_at": "2026-12-03T01:00:33.469602+00:00",
       "expires": "2026-12-03T01:00:33.067521+00:00",
       "id": "launcher-1897200000000002655",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'matrix factory test user:m5stack'",
       "repo": "launcher:1897200000000002655",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
     },
     "launcher-1897200000000002658": {
@@ -10208,12 +10212,13 @@
       "timestamp": "2026-11-29T09:00:33.401688+00:00"
     },
     "launcher-1897200000000002766": {
+      "expired_at": "2026-12-03T01:00:33.469602+00:00",
       "expires": "2026-12-03T01:00:33.067521+00:00",
       "id": "launcher-1897200000000002766",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'atoms3r m12volcano engine voice user:m5stack'",
       "repo": "launcher:1897200000000002766",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
     },
     "launcher-1897200000000002771": {
@@ -10393,12 +10398,13 @@
       "timestamp": "2026-11-20T12:00:31.870191+00:00"
     },
     "launcher-1897200000000002905": {
+      "expired_at": "2026-12-03T01:00:33.469602+00:00",
       "expires": "2026-12-03T01:00:33.067521+00:00",
       "id": "launcher-1897200000000002905",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stamplc userdemo user:m5stack'",
       "repo": "launcher:1897200000000002905",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
     },
     "launcher-1897200000000002911": {
@@ -11562,12 +11568,13 @@
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "launcher-2110606948202475521": {
+      "expired_at": "2026-12-03T01:00:33.469602+00:00",
       "expires": "2026-12-03T01:00:33.067521+00:00",
       "id": "launcher-2110606948202475521",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'muse gadget adv user:m5stack'",
       "repo": "launcher:2110606948202475521",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
     },
     "launcher-2111246373044441090": {
@@ -15866,7 +15873,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-03T00:00:33.480845+00:00"
+      "timestamp": "2026-12-03T01:00:33.469602+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
