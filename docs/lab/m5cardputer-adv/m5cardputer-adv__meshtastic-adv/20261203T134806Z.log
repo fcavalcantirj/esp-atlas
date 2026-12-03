@@ -1,0 +1,217 @@
+# esp-atlas lab capture
+# recipe m5cardputer-adv__meshtastic-adv board m5cardputer-adv serial 70:AF:09:DF:B4:FC
+# asset https://github.com/anton-vinogradov/meshtastic-adv/releases/download/v1.1.2/meshtastic-adv-cardputer-adv-merged.bin
+# sha256 533ad6667c5171211bb2d8357ae5ced37e78f1b994ab6ccadcbc658ffe1821a1
+# run 20261203T134806Z status boots resets 1 capture 30s
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x403ce222
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[32mINFO  [0m| ??:??:?? 0 [32m
+
+//\ E S H T /\ S T / C
+
+[0m[32mINFO  [0m| ??:??:?? 0 [32mBooted, wake cause 0 (boot count 1), reset_reason=reset
+[0mE (10) esp_littlefs: ./components/esp_littlefs/src/littlefs/lfs.c:1367:error: Corrupted dir pair at {0x0, 0x1}
+
+E (10) esp_littlefs: mount failed,  (-84)
+E (12) esp_littlefs: Failed to initialize LittleFS
+[34mDEBUG [0m| ??:??:?? 0 [34mFilesystem files (8192/1572864 Bytes):
+[0m[   457][E][vfs_api.cpp:105] open(): /littlefs/advui_profile_v1 does not exist, no permits for creation
+[   467][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=2 scl=1 freq=100000
+[32mINFO  [0m| ??:??:?? 0 [32mStarting Bus with (SDA) 8 and (SCL) 9: 
+[0m[   476][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=8 scl=9 freq=100000
+[34mDEBUG [0m| ??:??:?? 0 [34mPower::max17048Init lipo sensor is not ready yet
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mUse analog input 10 for battery level
+[0m[32mINFO  [0m| ??:??:?? 0 [32mADC config based on Two Point values and fitting curve coefficients stored in eFuse
+[0m[32mINFO  [0m| ??:??:?? 0 [32mScan for i2c devices
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mScan for I2C devices on port 2
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mScan for I2C devices on port 1
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mRegister value from 0x18: 0xff
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mRegister value from 0x18: 0xff
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mRegister value from 0x34: 0x0
+[0m[32mINFO  [0m| ??:??:?? 0 [32mTCA8418 found at address 0x34
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mRegister value from 0x69: 0x24
+[0m[32mINFO  [0m| ??:??:?? 0 [32mBMI270 found at address 0x69
+[0m[32mINFO  [0m| ??:??:?? 0 [32m2 I2C devices found
+[0m[34mDEBUG [0m| ??:??:?? 0 [34macc_info = 86
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mmag_info = 0
+[0m[32mINFO  [0m| ??:??:?? 0 [32mS:B:112,2.7.26.54e0d8d,m5stack-cardputer-adv-advui,meshtastic/firmware
+[0m[32mINFO  [0m| ??:??:?? 0 [32mBuild timestamp: 1791504000
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mTotal heap: 200072
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mFree heap: 160016
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mTotal PSRAM: 0
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mFree PSRAM: 0
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mNVS: UsedEntries 0, FreeEntries 630, AllEntries 630, NameSpaces 0
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mSetup Preferences in Flash Storage
+[0m[   622][E][Preferences.cpp:483] getString(): nvs_get_str len fail: firmwareVersion NOT_FOUND
+[34mDEBUG [0m| ??:??:?? 0 [34mNumber of Device Reboots: 1
+[0m[32mINFO  [0m| ??:??:?? 0 [32mesp_ota_get_partition_description failed
+[0m[32mINFO  [0m| ??:??:?? 0 [32mMeshtasticOTA firmware not available
+[0m[32mINFO  [0m| ??:??:?? 0 [32mInit NodeDB
+[0m[   637][E][vfs_api.cpp:105] open(): /littlefs/static/static does not exist, no permits for creation
+[   647][E][vfs_api.cpp:105] open(): /littlefs/prefs/db.proto does not exist, no permits for creation
+[   656][E][vfs_api.cpp:105] open(): /littlefs/advui_radio.bin does not exist, no permits for creation
+[   666][E][vfs_api.cpp:105] open(): /littlefs/prefs/nodes.proto does not exist, no permits for creation
+[31mERROR [0m| ??:??:?? 0 [31mCould not open / read /prefs/nodes.proto
+[0m[33mWARN  [0m| ??:??:?? 0 [33mNodeDatabase load failed or version 0 is incompatible, discard
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mInstall default NodeDatabase
+[0m[   680][E][vfs_api.cpp:105] open(): /littlefs/prefs/device.proto does not exist, no permits for creation
+[31mERROR [0m| ??:??:?? 0 [31mCould not open / read /prefs/device.proto
+[0m[33mWARN  [0m| ??:??:?? 0 [33mDevicestate 0 is old or invalid, discard
+[0m[32mINFO  [0m| ??:??:?? 0 [32mInstall default DeviceState
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mInitial packet id 1707965737
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mPartially randomized packet id 271592746
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mUse nodenum 0x9dfb4fc 
+[0m[   696][E][vfs_api.cpp:105] open(): /littlefs/prefs/config.proto does not exist, no permits for creation
+[31mERROR [0m| ??:??:?? 0 [31mCould not open / read /prefs/config.proto
+[0m[32mINFO  [0m| ??:??:?? 0 [32mInstall default LocalConfig
+[0m[32mINFO  [0m| ??:??:?? 0 [32mSet default channel and radio preferences!
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mExpand short PSK #1
+[0m[32mINFO  [0m| ??:??:?? 0 [32mWanted region 0, using UNSET
+[0m[   711][E][vfs_api.cpp:105] open(): /littlefs/prefs/module.proto does not exist, no permits for creation
+[31mERROR [0m| ??:??:?? 0 [31mCould not open / read /prefs/module.proto
+[0m[32mINFO  [0m| ??:??:?? 0 [32mInstall default ModuleConfig
+[0m[   723][E][vfs_api.cpp:105] open(): /littlefs/prefs/channels.proto does not exist, no permits for creation
+[31mERROR [0m| ??:??:?? 0 [31mCould not open / read /prefs/channels.proto
+[0m[32mINFO  [0m| ??:??:?? 0 [32mInstall default ChannelFile
+[0m[   736][E][vfs_api.cpp:105] open(): /littlefs/prefs/uiconfig.proto does not exist, no permits for creation
+[31mERROR [0m| ??:??:?? 0 [31mCould not open / read /prefs/uiconfig.proto
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mcleanupMeshDB purged 0 entries
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mUse nodenum 0x9dfb4fc 
+[0m[32mINFO  [0m| ??:??:?? 0 [32mAdding node to database with 1 nodes and 130272 bytes free!
+[0m[   751][E][vfs_api.cpp:105] open(): /littlefs/prefs/nodes.proto does not exist, no permits for creation
+[34mDEBUG [0m| ??:??:?? 0 [34mOpening /prefs/nodes.proto, fullAtomic=0
+[0m[   788][E][vfs_api.cpp:182] remove(): /prefs/nodes.proto does not exists or is directory
+[32mINFO  [0m| ??:??:?? 0 [32mSave /prefs/nodes.proto
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mNumber of Device Reboots: 1
+[0m[32mINFO  [0m| ??:??:?? 0 [32mSet default channel and radio preferences!
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mExpand short PSK #1
+[0m[32mINFO  [0m| ??:??:?? 0 [32mWanted region 0, using UNSET
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mCoerce telemetry to role-aware minimum on defaults
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mCoerce position broadcasts to role-aware minimum and smart broadcast min of 5 minutes on defaults
+[0m[32mINFO  [0m| ??:??:?? 0 [32mSort took 0 milliseconds
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mSave to disk 12
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mOpening /prefs/channels.proto, fullAtomic=1
+[0m[32mINFO  [0m| ??:??:?? 0 [32mSave /prefs/channels.proto
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mOpening /prefs/device.proto, fullAtomic=1
+[0m[32mINFO  [0m| ??:??:?? 0 [32mSave /prefs/device.proto
+[0m[   953][E][vfs_api.cpp:105] open(): /littlefs/prefs/transmit_history.dat does not exist, no permits for creation
+[32mINFO  [0m| ??:??:?? 0 [32mTransmitHistory: no history file found, starting fresh
+[0m[33mWARN  [0m| ??:??:?? 0 [33mPacket History - Invalid size -1, using default 300
+[0m[34mDEBUG [0m| ??:??:?? 0 [34mMotion MotionSensor port: Wire address: 0x69 type: 86
+[0m[34mDEBUG [0m| ??:??:?? 2 [34mAccelerometerThread::init ok
+[0m[34mDEBUG [0m| ??:??:?? 2 [34mAmbientLighting init
+[0m[34mDEBUG [0m| ??:??:?? 2 [34mAmbientLighting Disable due to moduleConfig.ambient_lighting.led_state OFF
+[0m[34mDEBUG [0m| ??:??:?? 2 [34mSPI.begin(SCK=40, MISO=39, MOSI=14, NSS=5)
+[0m[34mDEBUG [0m| ??:??:?? 2 [34mUse compiled/slipstreamed tzplaceholder                                         
+[0m[34mDEBUG [0m| ??:??:?? 2 [34mSet Timezone to GMT0
+[0m[34mDEBUG [0m| ??:??:?? 2 [34mSeed time from system clock: 3784884575
+[0m[32mINFO  [0m| ??:??:?? 2 [32mGPS power state move from OFF to ACTIVE
+[0m[34mDEBUG [0m| ??:??:?? 2 [34mUse GPIO15 for GPS RX
+[0m[34mDEBUG [0m| ??:??:?? 2 [34mUse GPIO13 for GPS TX
+[0m[34mDEBUG [0m| ??:??:?? 2 [34mStart audio thread
+[0m[34mDEBUG [0m| ??:??:?? 2 [34mStart multicast thread
+[0m[  2129][E][vfs_api.cpp:105] open(): /littlefs/prefs/ringtone.proto does not exist, no permits for creation
+[31mERROR [0m| ??:??:?? 2 [31mCould not open / read /prefs/ringtone.proto
+[0m[32mINFO  [0m| ??:??:?? 2 [32mInit External Notification Module
+[0m[  2143][W][sd_diskio.cpp:174] sdCommand(): no token received
+[  2249][W][sd_diskio.cpp:174] sdCommand(): no token received
+[  2355][W][sd_diskio.cpp:174] sdCommand(): no token received
+[  2960][W][sd_diskio.cpp:104] sdWait(): Wait Failed
+[  2964][E][sd_diskio.cpp:126] sdSelectCard(): Select Failed
+[  2970][E][sd_diskio.cpp:199] sdCommand(): Card Failed! cmd: 0x00
+[  2976][W][sd_diskio.cpp:516] ff_sd_initialize(): GO_IDLE_STATE failed
+[  2982][E][sd_diskio.cpp:806] sdcard_mount(): f_mount failed: (3) The physical drive cannot work
+[  3491][W][sd_diskio.cpp:104] sdWait(): Wait Failed
+[  3495][E][sd_diskio.cpp:126] sdSelectCard(): Select Failed
+[34mDEBUG [0m| ??:??:?? 3 [34mSX126xInterface(cs=5, irq=4, rst=3, busy=6)
+[0m[34mDEBUG [0m| ??:??:?? 3 [34mSX126X_DIO3_TCXO_VOLTAGE defined, using DIO3 as TCXO reference voltage at 1.800000 V
+[0m[32mINFO  [0m| ??:??:?? 3 [32mStart meshradio init
+[0m[32mINFO  [0m| ??:??:?? 3 [32mRadio freq=906.875, config.lora.frequency_offset=0.000
+[0m[32mINFO  [0m| ??:??:?? 3 [32mSet radio: region=UNSET, name=LongFast, config=0, ch=19, power=30
+[0m[32mINFO  [0m| ??:??:?? 3 [32mmyRegion->freqStart -> myRegion->freqEnd: 902.000000 -> 928.000000 (26.000000 MHz)
+[0m[32mINFO  [0m| ??:??:?? 3 [32mnumChannels: 104 x 250.000kHz
+[0m[32mINFO  [0m| ??:??:?? 3 [32mchannel_num: 20
+[0m[32mINFO  [0m| ??:??:?? 3 [32mfrequency: 906.875000
+[0m[32mINFO  [0m| ??:??:?? 3 [32mSlot time: 28 msec, preamble time: 131 msec
+[0m[32mINFO  [0m| ??:??:?? 3 [32mFinal Tx power: 22 dBm
+[0m[32mINFO  [0m| ??:??:?? 13 [32mSX126x init result -2
+[0m[33mWARN  [0m| ??:??:?? 13 [33mNo SX1262 radio with TCXO, Vref 1.800000V
+[0m[34mDEBUG [0m| ??:??:?? 13 [34mSX126xInterface(cs=5, irq=4, rst=3, busy=6)
+[0m[34mDEBUG [0m| ??:??:?? 13 [34mSX126X_DIO3_TCXO_VOLTAGE not defined, not using DIO3 as TCXO reference voltage
+[0m[32mINFO  [0m| ??:??:?? 13 [32mStart meshradio init
+[0m[32mINFO  [0m| ??:??:?? 13 [32mRadio freq=906.875, config.lora.frequency_offset=0.000
+[0m[32mINFO  [0m| ??:??:?? 13 [32mSet radio: region=UNSET, name=LongFast, config=0, ch=19, power=30
+[0m[32mINFO  [0m| ??:??:?? 13 [32mmyRegion->freqStart -> myRegion->freqEnd: 902.000000 -> 928.000000 (26.000000 MHz)
+[0m[32mINFO  [0m| ??:??:?? 13 [32mnumChannels: 104 x 250.000kHz
+[0m[32mINFO  [0m| ??:??:?? 13 [32mchannel_num: 20
+[0m[32mINFO  [0m| ??:??:?? 13 [32mfrequency: 906.875000
+[0m[32mINFO  [0m| ??:??:?? 13 [32mSlot time: 28 msec, preamble time: 131 msec
+[0m[32mINFO  [0m| ??:??:?? 13 [32mFinal Tx power: 22 dBm
+[0m[32mINFO  [0m| ??:??:?? 23 [32mSX126x init result -2
+[0m[33mWARN  [0m| ??:??:?? 23 [33mNo SX1262 radio with XTAL, Vref 0.0V
+[0m[31mERROR [0m| ??:??:?? 23 [31mCap LoRa-1262 not found
+[0m[32mINFO  [0m| ??:??:?? 23 [32mNot using WIFI
+[0m[31mERROR [0m| ??:??:?? 23 [31mNOTE! Record critical error 3 at src/main.cpp:1043
+[0m[32mINFO  [0m| ??:??:?? 23 [32mPowerFSM init, USB power=1
+[0m[ 23785][D][esp32-hal-cpu.c:244] setCpuFrequencyMhz(): PLL: 480 / 6 = 80 Mhz, APB: 80000000 Hz
+[34mDEBUG [0m| ??:??:?? 23 [34mFree heap  :  107648 bytes
+[0m[34mDEBUG [0m| ??:??:?? 23 [34mFree PSRAM :       0 bytes
+[0m[34mDEBUG [0m| ??:??:?? 23 [34mNode status update: 1 online, 1 total
+[0m[32mINFO  [0m| ??:??:?? 23 [Power] [32mPower: battery hardware detected
+[0m[34mDEBUG [0m| ??:??:?? 23 [GPS] [34mSet GPS Baud to 115200
+[0m[32mINFO  [0m| ??:??:?? 23 [ExternalNotification] [32mTurning off external notification: 
+[0m[32mINFO  [0m| ??:??:?? 23 [ExternalNotification] [32mStop RTTTL playback
+[0m[32mINFO  [0m| ??:??:?? 23 [ExternalNotification] [32mStop audioThread playback
+[0m[32mINFO  [0m| ??:??:?? 23 [ExternalNotification] [32mTurning off setExternalStates
+[0m[32mINFO  [0m| ??:??:?? 24 [advui] [32madvui: UI up init=1 240x135 canvas=1
+[0m[ 24202][D][esp32-hal-rmt.c:616] rmtInit():  -- TX RMT - CH 0 - 1 RAM Blocks - pin 21
+[ 24963][E][vfs_api.cpp:105] open(): /littlefs/advui_radio.bin does not exist, no permits for creation
+[ 24974][E][vfs_api.cpp:105] open(): /littlefs/advui_ui.bin does not exist, no permits for creation
+[ 24983][W][Wire.cpp:301] begin(): Bus already started in Master Mode.
+[34mDEBUG [0m| ??:??:?? 24 [advui] [34mTCA8418 Reset
+[0m[32mINFO  [0m| ??:??:?? 25 [advui] [32madvui: keyboard ready
+[0m[32mINFO  [0m| ??:??:?? 25 [advui] [32madvui: unicode font mapped from the flash partition (AUF2)
+[0m[ 25013][E][vfs_api.cpp:105] open(): /littlefs/advui_msgs.bin does not exist, no permits for creation
+[34mDEBUG [0m| ??:??:?? 25 [advui] [34mOpening /advui_ui.bin, fullAtomic=1
+[0m[33mWARN  [0m| ??:??:?? 25 [advui] [33madvui: heap new low free=103244 min=85440 largest=94196
+[0m[32mINFO  [0m| ??:??:?? 25 [advui] [32madvui: clock synced at uptime 25s, backfilled 0 stamps
+[0m[34mDEBUG [0m| ??:??:?? 25 [GPS] [34mTrying $PDTINFO (Unicore Family)...
+[0m[34mDEBUG [0m| ??:??:?? 25 [GPS] [34mTrying $PCAS06,1*1A (ATGM33xx Family)...
+[0m[34mDEBUG [0m| ??:??:?? 26 [GPS] [34mTrying $PAIR021*39 (Airoha Family)...
+[0m[32mINFO  [0m| ??:??:?? 27 [advui] [32mSend owner !09dfb4fc/Meshtastic b4fc/b4fc
+[0m[ 27211][E][vfs_api.cpp:105] open(): /littlefs/prefs/transmit_history.dat does not exist, no permits for creation
+[34mDEBUG [0m| ??:??:?? 27 [advui] [34mTransmitHistory: saved 1 entries to disk
+[0m[34mDEBUG [0m| ??:??:?? 27 [advui] [34mPartially randomized packet id 1118859563
+[0m[34mDEBUG [0m| ??:??:?? 27 [advui] [34mIgnore update from self
+[0m[31mERROR [0m| ??:??:?? 27 [advui] [31mError=4, return NAK and drop packet
+[0m[34mDEBUG [0m| ??:??:?? 27 [advui] [34mPartially randomized packet id 2583125292
+[0m[33mWARN  [0m| ??:??:?? 27 [advui] [33mAlloc an err=4,to=0x9dfb4fc,idFrom=0x42b0712b,id=0x99f75d2c
+[0m[34mDEBUG [0m| ??:??:?? 27 [advui] [34mEnqueued local (id=0x99f75d2c fr=0x09dfb4fc to=0x09dfb4fc, transport = 0, WantAck=0, HopLim=0 Ch=0x0 Portnum=5 requestId=42b0712b priority=120)
+[0m[32mINFO  [0m| ??:??:?? 27 [PowerFSM] [32mInit the NimBLE bluetooth module
+[0m[34mDEBUG [0m| ??:??:?? 27 [Router] [34mRx someone rebroadcasting for us (id=0x99f75d2c fr=0x09dfb4fc to=0x09dfb4fc, transport = 0, WantAck=0, HopLim=0 Ch=0x0 Portnum=5 requestId=42b0712b priority=1
+[0m[34mDEBUG [0m| ??:??:?? 27 [Router] [34mDidn't find pending packet
+[0m[32mINFO  [0m| ??:??:?? 27 [Router] [32mPacket History - insert: Using new slot @uptime 27.419s TRACE NEW
+[0m[34mDEBUG [0m| ??:??:?? 27 [Router] [34mhandleReceived(REMOTE) (id=0x99f75d2c fr=0x09dfb4fc to=0x09dfb4fc, transport = 0, WantAck=0, HopLim=0 Ch=0x0 Portnum=5 requestId=42b0712b priority=120)
+[0m[34mDEBUG [0m| ??:??:?? 27 [Router] [34mModule 'routing' wantsPacket=1
+[0m[32mINFO  [0m| ??:??:?? 27 [Router] [32mReceived routing from=0x9dfb4fc, id=0x99f75d2c, portnum=5, payloadlen=2
+[0m[34mDEBUG [0m| ??:??:?? 27 [Router] [34mRouting sniffing (id=0x99f75d2c fr=0x09dfb4fc to=0x09dfb4fc, transport = 0, WantAck=0, HopLim=0 Ch=0x0 Portnum=5 requestId=42b0712b priority=120)
+[0m[34mDEBUG [0m| ??:??:?? 27 [Router] [34mReceived a NAK for 0x0, stopping retransmissions
+[0m[34mDEBUG [0m| ??:??:?? 27 [Router] [34mDelivering rx packet (id=0x99f75d2c fr=0x09dfb4fc to=0x09dfb4fc, transport = 0, WantAck=0, HopLim=0 Ch=0x0 Portnum=5 requestId=42b0712b priority=120)
+[0m[34mDEBUG [0m| ??:??:?? 27 [Router] [34mIgnore update from self
+[0m[34mDEBUG [0m| ??:??:?? 27 [Router] [34mForwarding to phone (id=0x99f75d2c fr=0x09dfb4fc to=0x09dfb4fc, transport = 0, WantAck=0, HopLim=0 Ch=0x0 Portnum=5 requestId=42b0712b priority=120)
+[0m[34mDEBUG [0m| ??:??:?? 27 [Router] [34mModule 'routing' considered
+[0m[34mDEBUG [0m| ??:??:?? 27 [Router] [34mModule 'advrx' wantsPacket=1
+[0m[34mDEBUG [0m| ??:??:?? 27 [Router] [34mModule 'advrx' considered
+[0m[34mDEBUG [0m| ??:??:?? 27 [GPS] [34mTrying $PQTMVERNO*58 (LC86)...
+[0m[34mDEBUG [0m| ??:??:?? 27 [GPS] [34mTrying $PCAS06,0*1B (L76K)...
+[0m[33mWARN  [0m| ??:??:?? 28 [advui] [33madvui: heap new low free=44092 min=43668 largest=34804
+[0m[34mDEBUG [0m| ??:??:?? 28 [GPS] [34mTrying $PMTK605*31 (MTK Family)...
+[0m[33mWARN  [0m| ??:??:?? 29 [advui] [33madvui: heap new low free=44092 min=41748 largest=34804
+[0m[33mWARN  [0m| ??:??:?? 29 [GPS] [33mNo GNSS Module (baudrate 115200)
+[0m
