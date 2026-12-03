@@ -1,3 +1,40 @@
 {
-  "boards": []
+  "boards": [
+    {
+      "serial": "70:AF:09:DF:B4:FC",
+      "board": "m5cardputer-adv",
+      "soc": "esp32-s3",
+      "flash_mb": 8,
+      "port_by_id": "usb-Espressif_USB_JTAG_serial_debug_unit_70:AF:09:DF:B4:FC-if00",
+      "backup_sha256": "619b83892dc41a9f44bfde67fbc6678c836047ee1e44b16936925c8cf776563f",
+      "parking": {
+        "url": "https://github.com/bmorcelli/Launcher/releases/download/2.8.0/Launcher-m5stack-cardputer.bin",
+        "sha256": "308c11982fd7260f535c4fe1f999c3cd4e13b649cd27a29b0cbeb2064f35483e",
+        "offset": "0x0",
+        "boot_marker": "Press the button to enter the Launcher!"
+      },
+      "reset_ladder": ["esptool_hard_reset"],
+      "baud": 115200,
+      "capture_seconds": 30,
+      "asset_words": ["cardputeradv", "cpadv"]
+    },
+    {
+      "serial": "28:05:A5:32:95:F0",
+      "board": "esp32-doit-devkit-v1",
+      "soc": "esp32",
+      "flash_mb": 4,
+      "port_by_id": "usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0",
+      "backup_sha256": "c1afc9551af6eeb72440b5b1fc901f2cd08d7ab4ff01f2726fe809742fd75f09",
+      "parking": {
+        "url": "https://github.com/arendst/Tasmota/releases/download/v16.0.0/tasmota32.factory.bin",
+        "sha256": "a0c6ed5fa59e18885db435cb22cb0456d6c9bce92477092462224ab6fa5942eb",
+        "offset": "0x0",
+        "boot_marker": "HDW: ESP32-D0WD-V3"
+      },
+      "reset_ladder": ["esptool_hard_reset"],
+      "baud": 115200,
+      "capture_seconds": 30,
+      "asset_words": ["doit", "devkitv1", "esp32devkit"]
+    }
+  ]
 }
