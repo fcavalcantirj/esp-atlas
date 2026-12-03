@@ -43,12 +43,17 @@ export default function SiteHeader() {
         <nav className="site-nav" aria-label="Primary">
           <NavLinks />
         </nav>
-        {/* Phones (< 768 px): one header row, the same links behind a menu button (site-360 leftovers S2b). */}
+        {/* Phones (< 768 px): one header row of logo and Menu (site-360 leftovers S2b); the panel holds the same links
+            and the same display settings, which leave the phone's header row (home revamp, owner 2026-12-03: the
+            theme toggle was clipped at 360 px). app/home.css shows one copy of HeaderControls per width. */}
         <details className="site-menu">
           <summary className="site-menu-button">Menu</summary>
-          <nav className="site-menu-nav" aria-label="Menu">
-            <NavLinks />
-          </nav>
+          <div className="site-menu-panel">
+            <nav className="site-menu-nav" aria-label="Menu">
+              <NavLinks />
+            </nav>
+            <HeaderControls />
+          </div>
         </details>
         <HeaderControls />
       </div>

@@ -1,0 +1,204 @@
+/* The home page, mobile first (home revamp, docs/handovers/2026-12-01-home-revamp, PLAN-r1 approved 2026-12-03),
+   and the phone header every page shares. Imported from app/layout.tsx after globals.css.
+   lib/home-card-accent.test.ts recomputes every text pair below from the tokens (AA, both themes). */
+
+/* ---- The first screen: a one-line headline, then the most-wanted firmware ---------------------------------------
+   One card per row on a phone (each card a row: mark, full name, one-line description, then a meta row with the
+   "Flash guide · N boards" line and the GitHub glance), 2 columns from 640 px, 3 from 1024, 4 from 1400. A name is
+   never clamped: a long one wraps. */
+.home-intro--grid {
+  padding-block: clamp(0.75rem, 2vw, 1.75rem) clamp(0.5rem, 1.2vw, 1rem);
+  margin-bottom: clamp(0.5rem, 1.2vw, 1rem);
+  border-bottom: 0;
+}
+.home-intro--grid h1 { max-width: none; margin-bottom: 0; font-size: clamp(1.35rem, 4.2vw, 2.4rem); }
+@media (min-width: 1024px) { .home-intro--grid { display: block; } }
+
+.home-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) { .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; } }
+@media (min-width: 1024px) { .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1400px) { .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.home-card {
+  position: relative;               /* the corner chevron (.home-card::after) */
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  grid-template-areas: "mark name" "mark desc" "meta meta";
+  align-items: center;
+  gap: 0.05rem 0.75rem;
+  height: 100%;
+  padding: 0.45rem 0.75rem;
+  color: var(--fg);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.home-card:hover,
+.home-card:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+
+.home-card-mark {
+  grid-area: mark;
+  position: relative;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: calc(var(--radius) * 0.75);
+}
+/* A logo is scaled to fit, never cropped (a banner stays whole), on a light tile in both themes: projects draw
+   their marks for light backgrounds (Tasmota's dark wordmark vanished on the dark theme, 2026-11-30). */
+.home-card-mark--image { background: #fff; border: 1px solid var(--border); }
+.home-card-img { object-fit: contain; padding: 3px; }
+.home-card-mark--emoji { font-size: 1.5rem; line-height: 1; }
+/* The monogram's ink mixes 15% toward --fg, as the hover line does: --accent on --accent-soft was 4.08:1 in light. */
+.home-card-mark--monogram {
+  background: var(--accent-soft);
+  color: color-mix(in srgb, var(--accent) 85%, var(--fg));
+  font-family: var(--font-data);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.home-card-name {
+  grid-area: name;
+  font-size: var(--t-body);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  padding-right: 1rem;             /* room for the corner chevron, beside the name only */
+}
+/* the shelf's one-line description under the name (.example-card-desc) */
+.home-card-desc {
+  grid-area: desc;
+  font-size: var(--t-xs);
+  line-height: var(--lead-snug);
+  color: var(--muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* The meta row spans the whole card: the count line, then the glance; it wraps only when both cannot fit. */
+.home-card-meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  row-gap: 0.1rem;
+  margin-top: 0.15rem;
+}
+/* The count line and a corner chevron carry the accent, as on the "Run a firmware" shelf below (.example-card-reason,
+   .example-card::after; owner, 2026-11-30: "where's the orange details?"). On the hover tile (--accent-soft) the line
+   mixes 15% toward --fg so it stays AA in both themes: light 4.92:1, dark 6.51:1 (at rest 5.02 / 6.99 on --surface). */
+.home-card-line {
+  font-family: var(--font-data);
+  font-size: var(--t-xs);
+  color: var(--accent);
+  margin-right: auto;
+  white-space: nowrap;
+}
+.home-card:hover .home-card-line,
+.home-card:focus-visible .home-card-line { color: color-mix(in srgb, var(--accent) 85%, var(--fg)); }
+.home-card::after {
+  content: "›";
+  position: absolute;
+  top: 0.45rem;
+  right: 0.65rem;
+  font-family: var(--font-data);
+  font-size: var(--t-body);
+  color: var(--muted);
+}
+.home-card:hover::after,
+.home-card:focus-visible::after { color: var(--accent); }
+.home-card .popularity-glance { font-size: var(--t-xs); }
+.home-grid-more { margin-top: 0.25rem; text-align: right; }
+
+.intent-prompt--compact { gap: 0; margin-top: clamp(1rem, 2.5vw, 1.75rem); }
+.intent-prompt--compact .intent-prompt-input { padding: 0.6rem 0.9rem; font-size: var(--t-body); }
+
+.home-standfirst {
+  margin-block: clamp(1.25rem, 3vw, 2.25rem);
+  padding-block: clamp(0.9rem, 2vw, 1.4rem);
+  border-block: 1px solid var(--border);
+}
+.home-standfirst p { color: var(--muted); max-width: 62ch; line-height: 1.55; }
+.home-standfirst a { color: var(--fg); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ---- Tap targets: 44 px for the home's own controls (WCAG 2.5.8; a link inside a sentence is exempt) ---------- */
+.home-grid-more .example-group-seeall,
+.home .example-group-head .example-group-seeall { display: inline-flex; align-items: center; min-height: 44px; }
+.home .reveal-footer .btn { min-height: 44px; }
+.home .spec-wizard-summary { align-items: center; min-height: 44px; }
+
+/* ---- The "Run a firmware" shelf: only the firmware the grid does not show, as compact cards ---------------------
+   Label, a one-line description, then "Recipes for N boards" and the glance on one row; the glance's "GitHub repo ·
+   as of …" provenance stays in its title and aria-label (PopularityGlance scopeInTitle), as on the grid. */
+.example-group--firmware .example-card {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  row-gap: 0.15rem;
+  padding-block: 0.6rem;
+}
+.example-group--firmware .example-card-label,
+.example-group--firmware .example-card-desc { flex: 1 0 100%; }
+.example-group--firmware .example-card-desc { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.example-group--firmware .example-card-reason { margin: 0 auto 0 0; white-space: nowrap; }
+@media (max-width: 639px) { .example-group--firmware .example-grid { gap: 0.4rem; } }
+/* --accent on the hover tile (--accent-soft) was 4.08:1 in light; the same 15% mix as the grid's line keeps it AA. */
+.example-card:hover .example-card-reason,
+.example-card:focus-visible .example-card-reason { color: color-mix(in srgb, var(--accent) 85%, var(--fg)); }
+
+/* ---- Phones (< 768 px), every page: one header row of logo and Menu ---------------------------------------------
+   The caption, the wrapped nav and the display settings (A− / A+, theme) give way to the menu; the panel holds the
+   same links and the same HeaderControls, so the same events fire (owner, 2026-12-03: the theme toggle was clipped
+   at 360 px). A desktop is unchanged. */
+.site-menu { display: none; }
+.site-menu-panel { background: var(--bg); border: 1px solid var(--border-strong); }
+@media (max-width: 767px) {
+  .site-header-caption, .site-header .site-nav, .site-header-inner > .header-controls { display: none; }
+  .site-header-inner { min-height: 0; padding-block: 0.4rem; flex-wrap: nowrap; }
+  .site-logo { font-size: 1.5rem; }
+  .site-menu { display: block; position: relative; margin-left: auto; }
+  .site-menu-button {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-language);
+    font-size: var(--t-sm);
+    cursor: pointer;
+  }
+  .site-menu-button::-webkit-details-marker { display: none; }
+  .site-menu[open] .site-menu-button { border-color: var(--accent); color: var(--accent); }
+  .site-menu-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    z-index: 30;
+    min-width: 14rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0.4rem;
+  }
+  .site-menu-nav { display: flex; flex-direction: column; }
+  .site-menu-nav .nav-link { justify-content: flex-start; }
+  .site-menu-panel .header-controls {
+    justify-content: space-between;
+    margin: 0.4rem 0 0;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--border);
+  }
+}

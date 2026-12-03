@@ -41,7 +41,7 @@ function ExampleCard({ example }: { example: Example }) {
         <span className="example-card-reason">
           Recipes for {example.count} {example.count === 1 ? "board" : "boards"}
         </span>
-        <PopularityGlance popularity={example} />
+        <PopularityGlance popularity={example} scopeInTitle />
       </Link>
     );
   }
@@ -72,7 +72,11 @@ function ExampleCard({ example }: { example: Example }) {
 // renders the next page from the data the page already holds.
 const RUN_FIRMWARE: ExampleGroup = "run-firmware";
 
-export default function ExamplesGrid({ examples }: { examples: Example[] }) {
+// The home revamp (2026-12-03): `exclude` is the firmware the grid above already shows, so the shelf lists each
+// firmware once ("Showing 24 of N" counts what is left).
+export default function ExamplesGrid({ examples: all, exclude = [] }: { examples: Example[]; exclude?: string[] }) {
+  const skip = new Set(exclude);
+  const examples = all.filter((e) => !(e.kind === "firmware" && skip.has(e.firmware)));
   const firmwareCount = examples.filter((e) => e.group === RUN_FIRMWARE).length;
   const { revealed, hasMore, showMore } = useReveal(firmwareCount);
   const firmwareGrid = useRef<HTMLDivElement>(null);
@@ -93,7 +97,8 @@ export default function ExamplesGrid({ examples }: { examples: Example[] }) {
         const seeAll = SHELF_SEE_ALL[group.id];
         const isFirmwareShelf = group.id === RUN_FIRMWARE;
         return (
-          <section className="example-group" key={group.id} aria-labelledby={`examples-${group.id}`}>
+          <section className={isFirmwareShelf ? "example-group example-group--firmware" : "example-group"} key={group.id}
+            aria-labelledby={`examples-${group.id}`}>
             <div className="example-group-head">
               <h2 className="example-group-title" id={`examples-${group.id}`}>
                 {group.title}

@@ -27,7 +27,7 @@ type Answer = { kind: "idle" }
   | (Attempt & { kind: "build"; loading: boolean; data?: BuildGuide; error?: string });
 const message = (error: unknown) => error instanceof Error ? error.message : "The request failed. Please try again.";
 
-export default function HomeView({ examples }: { examples: Example[] }) {
+export default function HomeView({ examples, exclude }: { examples: Example[]; exclude?: string[] }) {
   const { facets, needs, setNeeds, filters, setFilters, state, resultsRef, executeWizard,
     executeSearch, onRelax, onClear } = useExplorer();
   const [answer, setAnswer] = useState<Answer>({ kind: "idle" });
@@ -164,7 +164,7 @@ export default function HomeView({ examples }: { examples: Example[] }) {
       <IntentPrompt onSubmit={text => void onIntent(text)} loading={busy} compact />
       {/* Announce outside aria-busy; the answer shows the loading message once. */}
       <p className={status && !busy ? "home-answer-status" : "sr-only"} role="status" aria-atomic="true">{status}</p>
-      {answer.kind === "idle" ? <ExamplesGrid examples={examples} /> : (
+      {answer.kind === "idle" ? <ExamplesGrid examples={examples} exclude={exclude} /> : (
         <section className="home-answer" ref={answerRef} tabIndex={-1} aria-label="Your atlas answer" aria-busy={busy}>
           {answer.kind === "parsing" && <p className="results-loading" aria-hidden="true">{status}</p>}
           {parse && (parse.understood.length > 0 || (parse.kind === "filters" && parse.unmapped.length > 0)) && (

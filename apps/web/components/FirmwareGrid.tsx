@@ -9,9 +9,9 @@ import type { HomeCard } from "@/lib/home-order";
 import { exampleHref, SHELF_SEE_ALL } from "@/lib/routes";
 
 // The home's first screen (site-360 leftovers S2b, owner 2026-11-29/30): the most-wanted firmware as small cards,
-// each with the project's own mark (cited, jr/firmware_logo.py) or a monogram of its name. Two columns on a phone
-// (6 cards above the fold at 390x844), 4-6 on a desktop. Text is the record's name and its recipe count; the mark
-// links with the card to the firmware page.
+// each with the project's own mark (cited, jr/firmware_logo.py) or a monogram of its name. One card per row on a phone
+// (the home revamp, 2026-12-03: 9 whole above the fold at 390x844), up to 4 columns on a desktop (app/home.css). Text
+// is the record's name, its description and its recipe count; the mark links with the card to the firmware page.
 function Mark({ name, card }: { name: string; card: HomeCard }) {
   const mark = firmwareMark(name, card.example.logo);
   if (mark.type === "image") {
@@ -47,11 +47,13 @@ export default function FirmwareGrid({ cards, labelledBy }: { cards: HomeCard[];
                 <Mark name={name} card={card} />
                 <span className="home-card-name">{name}</span>
                 {example.description && <span className="home-card-desc">{example.description}</span>}
-                <span className="home-card-line">
-                  Flash guide ·{" "}
-                  <span className="home-card-count">{example.count} {example.count === 1 ? "board" : "boards"}</span>
+                <span className="home-card-meta">
+                  <span className="home-card-line">
+                    Flash guide ·{" "}
+                    <span className="home-card-count">{example.count} {example.count === 1 ? "board" : "boards"}</span>
+                  </span>
+                  <PopularityGlance popularity={example} scopeInTitle />
                 </span>
-                <PopularityGlance popularity={example} scopeInTitle />
               </Link>
             </li>
           );

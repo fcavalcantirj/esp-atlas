@@ -12,6 +12,7 @@ import "./flash-wizard.css";
 import "./verify.css";
 import "./status.css";
 import "./lab-badge.css";
+import "./home.css";
 
 // Bundled Latin WOFF2 variable fonts keep the shell independent of a remote
 // font request. Both families are licensed under the accompanying SIL Open Font

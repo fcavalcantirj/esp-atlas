@@ -220,16 +220,15 @@ test("a stalled guide times out visibly and re-enables submit", async ({ page })
 test("home shelf renders only the revealed cards and moves focus to the first new one", async ({ page }) => {
   // SPEC-firmware-popularity.md §5 home amendment (2026-11-18): overflow is not in the DOM at all, so it can
   // be neither seen nor focused; the full list stays crawlable on /firmware.
+  // The home revamp (2026-12-03): the shelf lists only the firmware the grid above does not, 49 - 12 = 37.
   await page.goto("/");
   const cards = page.locator(".example-card");
   await expect(cards).toHaveCount(24);
   await expect(page.locator(".example-card:visible")).toHaveCount(24);
   await page.getByRole("button", { name: "Show more", exact: true }).click();
-  await expect(cards).toHaveCount(48);
+  await expect(cards).toHaveCount(37);
   await expect(cards.nth(24)).toBeFocused();
-  await page.getByRole("button", { name: "Show more", exact: true }).click();
-  await expect(cards).toHaveCount(49);
-  await expect(cards.nth(48)).toBeFocused();
+  await expect(page.getByRole("button", { name: "Show more", exact: true })).toHaveCount(0);
   await noOverflow(page);
 });
 
@@ -281,8 +280,11 @@ test("the actual spec wizard can precede a guide without leaving stale results",
 });
 
 test("repository dates remain visible on the home shelf, index and firmware detail", async ({ page }) => {
+  // The home revamp (2026-12-03, handover constraint 2): on the home the provenance sits in the glance's title and
+  // aria-label; fixture-00 is listed once there, in the grid. The index and the record page still draw the line.
   await page.goto("/");
-  await expect(page.getByText("GitHub repo · as of 2026-11-06 17:00 UTC", { exact: true }).first()).toBeVisible();
+  await expect(page.locator('.home-card[href="/firmware/fixture-00"] .popularity-glance'))
+    .toHaveAttribute("title", /GitHub repo · as of 2026-11-06 17:00 UTC/);
   await page.goto("/firmware");
   await expect(page.getByText("GitHub repo · as of 2026-11-06 17:00 UTC", { exact: true })).toBeVisible();
   await expect(page.getByText(/GitHub repo.*2026-10-01/)).toHaveCount(0);

@@ -1,8 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 
 // site-360 leftovers S2b (owner 2026-11-29/30): the first screen is a grid of the most-wanted firmware with their
-// own marks. A phone shows one header row, a one-line headline and at least 6 whole cards above the fold at 390x844;
-// a desktop shows 12 cards in 4-6 columns. A mark is drawn only from the cited `logo` the API sends; everything
+// own marks. A phone shows one header row, a one-line headline and at least 6 whole cards above the fold at 390x844
+// (one column since the home revamp, 2026-12-03); a desktop shows 12 cards in 4-6 columns. A mark is drawn only from the cited `logo` the API sends; everything
 // else is a monogram. The fixture API sends a pinned SVG for fixture-00 and an emoji for fixture-02.
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#c33"/></svg>';
 const errors: string[] = [];
@@ -26,6 +26,7 @@ async function cards(page: Page) {
   }));
 }
 
+// The home revamp (2026-12-03): one column below 640 px, each card a row (home-revamp.spec.ts pins eight above the fold).
 for (const colorScheme of ["light", "dark"] as const) {
   test(`a phone shows at least six whole cards above the fold (${colorScheme})`, async ({ page }, info) => {
     test.skip(info.project.name !== "mobile", "phone layout");
@@ -33,7 +34,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     const list = await cards(page);
     const fold = page.viewportSize()!.height;
     expect(list.filter((c) => c.bottom <= fold).length).toBeGreaterThanOrEqual(6);
-    expect(new Set(list.slice(0, 6).map((c) => c.left)).size).toBe(2);              // two columns
+    expect(new Set(list.slice(0, 6).map((c) => c.left)).size).toBe(1);              // one column
     const header = await page.locator(".site-header").boundingBox();
     expect(header!.height).toBeLessThanOrEqual(64);                                   // one header row
   });
@@ -93,7 +94,7 @@ test("the search line follows the grid and the interactive atlas is linked once"
 
 // The shelf's design language on the first screen (owner, 2026-11-30: "missing orange details, look below, then
 // cards up"): the shelf's one-line description under the name, and the "GitHub repo · as of …" provenance kept in the
-// glance's title and aria-label instead of its own line (the shelf below and the record page still draw it).
+// glance's title and aria-label instead of its own line (the shelf below too since 2026-12-03; the record page draws it).
 test("a home card carries the shelf's description and keeps its provenance in the glance's title", async ({ page }) => {
   await page.goto("/");
   const first = page.locator(".home-card").first();
@@ -101,7 +102,7 @@ test("a home card carries the shelf's description and keeps its provenance in th
   await expect(page.locator(".home-card .popularity-glance-scope")).toHaveCount(0);
   await expect(first.locator(".popularity-glance")).toHaveAttribute("title", /GitHub repo · /);
   await expect(first.locator(".popularity-glance")).toHaveAttribute("aria-label", /GitHub repo · /);
-  await expect(page.locator(".example-card .popularity-glance-scope").first()).toBeVisible();   // the shelf keeps it
+  await expect(page.locator(".example-card .popularity-glance-scope")).toHaveCount(0);          // the shelf too (2026-12-03)
   const noDesc = page.locator('.home-card[href="/firmware/fixture-02"]');
   await expect(noDesc.locator(".home-card-desc")).toHaveCount(0);                                // none, no blank line
 });

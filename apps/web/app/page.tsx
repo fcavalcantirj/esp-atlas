@@ -67,6 +67,11 @@ export default async function Home() {
       : [];
 
   const exampleList = examples.status === "ok" ? examples.data.results : [];
+  // The home revamp (2026-12-03): each firmware is listed once near the top. The grid's twelve leave the shelf and
+  // the popular list below (owner via the validator: keep the popular list, exclude only the grid's ids).
+  const homeCards = orderHomeFirmware(exampleList, readHomeOrder());
+  const gridIds = homeCards.map((card) => card.example.firmware);
+  const inGrid = new Set(gridIds);
 
   // Above-the-fold passive discovery for the home visitor who never types
   // into HomeView's search box: the API's own firmware list, ranked by cited
@@ -75,7 +80,7 @@ export default async function Home() {
   // shelf, same idiom as the chip/brand sections below.
   const popularFirmware: BrowseItem[] =
     firmwareResult.status === "ok"
-      ? selectPopularFirmware(firmwareResult.data.results).map((fw) => {
+      ? selectPopularFirmware(firmwareResult.data.results.filter((fw) => !inGrid.has(fw.id))).map((fw) => {
           const stars = fw.popularity?.stars;
           const boards = boardsLabel(fw.boards);
           const starsNote = stars != null && stars > 0 ? `★ ${compactCount(stars)}` : null;
@@ -97,8 +102,8 @@ export default async function Home() {
       <div className="home-intro home-intro--grid">
         <h1 id="home-title">Run a firmware on your ESP32</h1>
       </div>
-      <FirmwareGrid cards={orderHomeFirmware(exampleList, readHomeOrder())} labelledBy="home-title" />
-      <HomeView examples={exampleList} />
+      <FirmwareGrid cards={homeCards} labelledBy="home-title" />
+      <HomeView examples={exampleList} exclude={gridIds} />
       <div className="home-standfirst">
         <p>
           Every ESP32 SoC, module and dev board in one place, every spec cited to an official datasheet. Say what you
