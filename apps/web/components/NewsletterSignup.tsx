@@ -19,13 +19,18 @@ export interface SignupBoard {
 
 type State = "idle" | "sending" | "check_inbox" | "error";
 
+/** Ticks the consent box on the visitor's own action, unless they already set it by hand: an untick sticks. The mark
+ *  sits on the box itself, so the form and the top CTA (separate components) read the same state. */
+function tickConsent(box: HTMLInputElement | null) {
+  if (box && !box.dataset.setByHand) box.checked = true;
+}
+
 export default function NewsletterSignup({ boards, surface }: { boards: SignupBoard[]; surface: "board" | "firmware" }) {
   const [boardId, setBoardId] = useState(boards.length === 1 ? boards[0].id : "");
   const [state, setState] = useState<State>("idle");
   const ref = useRef<HTMLFormElement>(null);
   const shown = useRef(false);
   const consent = useRef<HTMLInputElement>(null);
-  const consentSetByHand = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -93,10 +98,10 @@ export default function NewsletterSignup({ boards, surface }: { boards: SignupBo
           <label className="newsletter-field">
             <span>Email</span>
             <input type="email" name="email" autoComplete="email" required maxLength={254}
-              onInput={() => { if (!consentSetByHand.current && consent.current) consent.current.checked = true; }} />
+              onInput={() => tickConsent(consent.current)} />
           </label>
           <label className="newsletter-consent">
-            <input ref={consent} type="checkbox" name="consent" required onChange={() => { consentSetByHand.current = true; }} />
+            <input ref={consent} type="checkbox" name="consent" required onChange={(e) => { e.currentTarget.dataset.setByHand = "true"; }} />
             <span>Email me when new firmware for this board appears on esp-atlas.</span>
           </label>
           <input className="newsletter-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
@@ -111,8 +116,8 @@ export default function NewsletterSignup({ boards, surface }: { boards: SignupBo
 /** The one-line call to action near the top of the page (SPEC-monetization.md §4, owner 2026-12-01). A real anchor to
  *  the form, so it works without JS; with JS it scrolls there (instantly under reduced motion: the site's
  *  `scroll-behavior: smooth` would otherwise animate even an "auto" scroll), focuses the first field still to fill, ticks
- *  the form's consent box (the visitor's own "Subscribe" click; owner 2026-12-02) and fires `newsletter_cta_click`. In
- *  the page flow, never fixed: it cannot cover content. */
+ *  the form's consent box unless the visitor set it by hand (the visitor's own "Subscribe" click; owner 2026-12-02) and
+ *  fires `newsletter_cta_click`. In the page flow, never fixed: it cannot cover content. */
 export function NewsletterCta({ boards, surface }: { boards: SignupBoard[]; surface: "board" | "firmware" }) {
   const text = newsletterCtaText(boards);
   if (!text) return null;
@@ -129,8 +134,7 @@ export function NewsletterCta({ boards, surface }: { boards: SignupBoard[]; surf
       section.querySelector<HTMLElement>("input[type=email]") ??
       section;
     field.focus({ preventScroll: true });
-    const consent = section.querySelector<HTMLInputElement>("input[name=consent]");
-    if (consent) consent.checked = true;
+    tickConsent(section.querySelector<HTMLInputElement>("input[name=consent]"));
     track("newsletter_cta_click", newsletterCtaParams(boards, surface));
   }
 
