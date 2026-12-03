@@ -7742,12 +7742,13 @@
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "launcher-1897200000000000994": {
+      "expired_at": "2026-12-03T03:00:33.294063+00:00",
       "expires": "2026-12-03T03:00:32.957094+00:00",
       "id": "launcher-1897200000000000994",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'paperv1 based open source user:angry40'",
       "repo": "launcher:1897200000000000994",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T03:00:32.957094+00:00"
     },
     "launcher-1897200000000000999": {
@@ -8832,12 +8833,13 @@
       "timestamp": "2026-11-27T12:00:33.105729+00:00"
     },
     "launcher-1897200000000001679": {
+      "expired_at": "2026-12-03T03:00:33.294063+00:00",
       "expires": "2026-12-03T03:00:32.957094+00:00",
       "id": "launcher-1897200000000001679",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'efishery m5tough kit test user:chzj'",
       "repo": "launcher:1897200000000001679",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T03:00:32.957094+00:00"
     },
     "launcher-1897200000000001680": {
@@ -9724,12 +9726,13 @@
       "timestamp": "2026-11-29T14:00:34.255012+00:00"
     },
     "launcher-1897200000000002378": {
+      "expired_at": "2026-12-03T03:00:33.294063+00:00",
       "expires": "2026-12-03T03:00:32.957094+00:00",
       "id": "launcher-1897200000000002378",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'manual flash calculator user:anibarro'",
       "repo": "launcher:1897200000000002378",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T03:00:32.957094+00:00"
     },
     "launcher-1897200000000002382": {
@@ -10517,12 +10520,13 @@
       "timestamp": "2026-11-25T11:00:33.440257+00:00"
     },
     "launcher-1897200000000003010": {
+      "expired_at": "2026-12-03T03:00:33.294063+00:00",
       "expires": "2026-12-03T03:00:32.957094+00:00",
       "id": "launcher-1897200000000003010",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'garagem user:rouxinho'",
       "repo": "launcher:1897200000000003010",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T03:00:32.957094+00:00"
     },
     "launcher-1897200000000003012": {
@@ -10826,12 +10830,13 @@
       "timestamp": "2026-11-27T12:00:33.105729+00:00"
     },
     "launcher-1897200000000003227": {
+      "expired_at": "2026-12-03T03:00:33.294063+00:00",
       "expires": "2026-12-03T03:00:32.957094+00:00",
       "id": "launcher-1897200000000003227",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'roverc joyc control remote user:m5stack'",
       "repo": "launcher:1897200000000003227",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T03:00:32.957094+00:00"
     },
     "launcher-1897200000000003230": {
@@ -11069,12 +11074,13 @@
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "launcher-1897200000000003439": {
+      "expired_at": "2026-12-03T03:00:33.294063+00:00",
       "expires": "2026-12-03T03:00:32.957094+00:00",
       "id": "launcher-1897200000000003439",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'owl one crack user:teapot174'",
       "repo": "launcher:1897200000000003439",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T03:00:32.957094+00:00"
     },
     "launcher-1897200000000003454": {
@@ -11872,12 +11878,13 @@
       "timestamp": "2026-11-25T11:00:33.440257+00:00"
     },
     "launcher-2119660509756825601": {
+      "expired_at": "2026-12-03T03:00:33.294063+00:00",
       "expires": "2026-12-03T03:00:32.957094+00:00",
       "id": "launcher-2119660509756825601",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'planet simulator user:crackulator'",
       "repo": "launcher:2119660509756825601",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T03:00:32.957094+00:00"
     },
     "launcher-2119808775022616577": {
@@ -12136,12 +12143,13 @@
       "timestamp": "2026-11-21T06:00:32.350998+00:00"
     },
     "launcher-2124166564678680577": {
+      "expired_at": "2026-12-03T03:00:33.294063+00:00",
       "expires": "2026-12-03T03:00:32.957094+00:00",
       "id": "launcher-2124166564678680577",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'cronos pomodoro sand hourglass user:roobsaibot'",
       "repo": "launcher:2124166564678680577",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T03:00:32.957094+00:00"
     },
     "launcher-2124176785123786753": {
@@ -15879,7 +15887,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-03T02:00:33.528491+00:00"
+      "timestamp": "2026-12-03T03:00:33.294063+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
