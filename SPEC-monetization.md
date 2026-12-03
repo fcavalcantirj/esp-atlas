@@ -153,7 +153,8 @@ a run; the second call only finishes what the first did not). Nothing runs on th
     Resend's status and error code.
   - A run that dies between the claim and the send leaves those subscribers without that week's email. At most once,
     never twice.
-- **Dry run.** `?dry_run=1` (same gate) returns the week and, per board, the subject, the firmware, the number of
+- **Dry run.** `?dry_run=1` (same gate) returns the week, `store_subscribers` (how many confirmed subscribers the store
+  holds across every board; a number only, 2026-12-03) and, per board, the subject, the firmware, the number of
   subscribers and how many already got this week's email. It never sends and never claims.
 - **Resend Free's limit.** 100 transactional emails a day and 3,000 a month; a refused batch (`429 daily_quota_exceeded`)
   is not queued by Resend. Not handled beyond the release above (owner, 2026-12-01: one subscriber today; not built).

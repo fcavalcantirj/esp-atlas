@@ -52,6 +52,20 @@ test("unsubscribing one board keeps the others; the last one deletes the address
   assert.equal(await store.unsubscribe(id, "board-b"), true);   // again: still fine, nothing left
 });
 
+// The dry run's store-wide count (2026-12-03: production showed 0 subscribers per board and nothing else to tell
+// "nothing stored" from "stored under another board"). One sealed address per confirmed subscriber, counted with SCAN,
+// which Redis pages (COUNT is a hint, so the fake answers in small pages): the count follows the cursor to the end.
+test("count is the number of confirmed subscribers across every board, read through every SCAN page", async () => {
+  const { store } = setup();
+  assert.equal(await store.count(), 0);
+  for (const e of ["a", "b", "c", "d", "e"]) await store.subscribe(`${e}@example.com`, "board-a");
+  await store.subscribe("a@example.com", "board-b");
+  await store.claim("2026-11-30", "board-a", subscriberId("a@example.com", SECRET));
+  assert.equal(await store.count(), 5);
+  await store.unsubscribe(subscriberId("e@example.com", SECRET), "board-a");
+  assert.equal(await store.count(), 4);
+});
+
 test("a marker is claimed once per week, board and subscriber, and can be released", async () => {
   const { store } = setup();
   assert.equal(await store.claim("2026-11-30", "board-a", "id1"), true);

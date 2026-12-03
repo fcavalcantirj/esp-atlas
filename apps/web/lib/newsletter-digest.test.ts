@@ -127,6 +127,7 @@ test("the dry run returns the plan with subscriber counts, sends nothing and cla
   const r = await call(fake, { dryRun: true });
   assert.equal(r.status, 200);
   assert.equal(r.body.week, "2026-11-30");
+  assert.equal(r.body.store_subscribers, 3);   // store-wide, whatever the board: a number, never an id or address
   assert.deepEqual(r.body.plan.map((p: { board: string; subscribers: number; already_sent: number }) =>
     [p.board, p.subscribers, p.already_sent]), [["board-a", 2, 0], ["board-b", 1, 0], ["board-c", 0, 0]]);
   assert.equal(r.body.plan[0].subject, "New firmware for Board A: Alpha, Beta");

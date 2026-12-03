@@ -137,6 +137,20 @@ export function createStore(cfg: StoreConfig) {
       if (ids.length > 0) await cmd("DEL", ...ids.map((id) => sent(week, board, id)));
     },
 
+    /** How many confirmed subscribers the store holds across every board (the dry run's store-wide count): one sealed
+     *  address each. Counted with SCAN, following the cursor to the end (Redis pages it). Throws StoreError. */
+    async count(): Promise<number> {
+      let cursor = "0";
+      let n = 0;
+      do {
+        const page = await cmd("SCAN", cursor, "MATCH", "nl:e:*", "COUNT", 1000);
+        if (!Array.isArray(page) || !Array.isArray(page[1])) throw new StoreError("store: SCAN (unexpected reply)");
+        cursor = String(page[0]);
+        n += page[1].length;
+      } while (cursor !== "0");
+      return n;
+    },
+
     /** How many of these subscribers already got this week's email (the dry run). Throws StoreError. */
     async claimed(week: string, board: string, ids: string[]): Promise<number> {
       if (ids.length === 0) return 0;
