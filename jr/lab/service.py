@@ -4,10 +4,11 @@ results as jr/lab-* PRs (jr/lab/publish.py) that data_merge re-checks from main'
 
 Each pass: JR_LAB=0 -> sleep; fast-forward the clone; try each stranded board's canary (its backup and parking image
 check out, and the parking image boots) and un-strand it when it passes; pick the first queue item (`next_item`) for a
-present board that is not stranded, whose recipe has no open lab PR and is not parked; run it; record (`record`);
-publish boots/broken. A refusal parks its item (a failed download counts like an inconclusive run) or strands its
-board (no backup, no parking image) and waits BACKOFF_MIN. Errors back off from BACKOFF_MIN to BACKOFF_MAX. State
-(stranded boards and why, parked items, inconclusive counts) lives in the runner's state directory, never in the repo.
+present board that is not stranded, whose recipe has no open lab PR and is neither parked nor already published; run
+it; record (`record`); publish boots/broken and mark the item published. A refusal parks its item (a failed download
+counts like an inconclusive run) or strands its board (no backup, no parking image) and waits BACKOFF_MIN. Errors back
+off from BACKOFF_MIN to BACKOFF_MAX. State (stranded boards and why, parked and published items, inconclusive counts)
+lives in the runner's state directory, never in the repo.
 Started by a systemd user service (RUNNER-STEPS, untracked).
 """
 from __future__ import annotations
@@ -36,16 +37,18 @@ DEFAULT_STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" 
 
 def next_item(queue: list, boards: dict, *, present: set, in_flight: set, state: dict, done: set = frozenset()):
     """(item, board entry) for the first queue item the lab can run now, or None. `done`: (recipe, sha256) pairs main
-    already holds (feeder.done_on); the queue is only rewritten at 05Z, so a merged result must not run again (#2301)."""
+    already holds (feeder.done_on); the queue is only rewritten at 05Z, so a merged result must not run again (#2301).
+    A (recipe, sha256) this service already published waits for its PR, whatever the PR listing says (#2338)."""
     by_board = {b["board"]: b for b in boards.get("boards") or []}
     stranded, parked = state.get("stranded") or {}, state.get("parked") or {}
+    published = state.get("published") or {}
     for item in queue:
         b = by_board.get(item.get("board"))
         if b is None or b["serial"] not in present or b["serial"] in stranded:
             continue
         if (item["recipe"], item["sha256"]) in done:
             continue
-        if item["recipe"] in in_flight or parked.get(item["recipe"]) == item["sha256"]:
+        if item["recipe"] in in_flight or item["sha256"] in (parked.get(item["recipe"]), published.get(item["recipe"])):
             continue
         return item, b
     return None
@@ -67,6 +70,11 @@ def record(state: dict, item: dict, res: dict, *, serial: str, now: str) -> None
     elif v in ("boots", "broken"):
         inc.pop(f"{item['recipe']}@{item['sha256']}", None)
     state["last"] = {"recipe": item["recipe"], "verdict": v, "at": now, "reason": str(res.get("reason") or "")[:200]}
+
+
+def mark_published(state: dict, item: dict) -> None:
+    """Its result is on a lab PR: these bytes are answered until a new release (main's result retires them for good)."""
+    state.setdefault("published", {})[item["recipe"]] = item["sha256"]
 
 
 def canary_ok(lab) -> bool:
@@ -115,8 +123,10 @@ def _gh(*args: str) -> str:
 
 
 def in_flight_recipes(gh=_gh) -> set:
-    out = gh("pr", "list", "--state", "open", "--search", "head:jr/lab-", "--json", "title", "--jq", ".[].title")
-    return {t.split()[1] for t in out.splitlines() if t.startswith("lab: ") and len(t.split()) > 1}
+    """Recipes with an open jr/lab-* PR, from the PR listing (not the search index, which lags a fresh PR)."""
+    prs = json.loads(gh("pr", "list", "--state", "open", "--limit", "1000", "--json", "headRefName,title") or "[]")
+    return {p["title"].split()[1] for p in prs if p["headRefName"].startswith("jr/lab-")
+            and p["title"].startswith("lab: ") and len(p["title"].split()) > 1}
 
 
 def one_pass(clone: Path, state: dict, env: dict, *, now: datetime) -> str:
@@ -147,6 +157,7 @@ def one_pass(clone: Path, state: dict, env: dict, *, now: datetime) -> str:
     if res["verdict"] in ("boots", "broken") and res.get("result"):
         try:
             res["pr"] = publish.publish(clone, out, res["result"], now=stamp, gh=_gh, env={})
+            mark_published(state, item)
         except publish.RailConflict as e:
             state.setdefault("parked", {})[item["recipe"]] = item["sha256"]
             res["pr"] = f"not published: {e}"

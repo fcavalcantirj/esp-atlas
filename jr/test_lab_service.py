@@ -312,3 +312,67 @@ def test_the_nudge_names_why_the_board_stopped_and_unstranding_forgets_it():
     assert "b1" in line and "no full-flash backup" in line
     service.unstrand(st, "s1")
     assert st["stranded"] == {} and st["stranded_why"] == {}
+
+
+# --- #2338 review: a published result is never run and published again while its PR waits -----------------------------
+def test_a_published_item_is_not_run_again_until_its_bytes_change():
+    st = _fresh()
+    service.record(st, Q[0], {"verdict": "boots"}, serial="s1", now="t1")
+    service.mark_published(st, Q[0])
+    assert service.next_item(Q, LISTED, present={"s1"}, in_flight=set(), state=st)[0]["recipe"] == "a__y"
+    assert service.next_item([{**Q[0], "sha256": "9" * 64}], LISTED, present={"s1"}, in_flight=set(),
+                             state=st)[0]["recipe"] == "a__x"          # a new release is a new question
+
+
+def test_in_flight_reads_open_lab_prs_from_the_listing_not_the_search_index():
+    calls = []
+    prs = [{"headRefName": "jr/lab-20261201-1200", "title": "lab: a__x boots at v1.0"},
+           {"headRefName": "jr/tick-20261201-1200", "title": "lab: c__z boots at v1.0"},
+           {"headRefName": "jr/lab-20261201-1201", "title": "something else"},
+           {"headRefName": "feat/x", "title": "feat: lab: thing"}]
+
+    def gh(*a):
+        calls.append(a)
+        return json.dumps(prs)
+    assert service.in_flight_recipes(gh) == {"a__x"}
+    (call,) = calls
+    assert call[:2] == ("pr", "list") and "--search" not in call
+    assert call[call.index("--state") + 1] == "open"
+    assert set(call[call.index("--json") + 1].split(",")) == {"headRefName", "title"}
+    assert service.in_flight_recipes(lambda *a: "") == set()
+
+
+def test_one_pass_marks_a_published_result_so_the_next_pass_moves_on(tmp_path, monkeypatch):
+    from lab import feeder, run
+    (tmp_path / "jr").mkdir()
+    board = {"serial": "s1", "board": "b1", "port_by_id": "p1"}
+    monkeypatch.setattr(service.lab_boards, "load", lambda p: {"boards": [board]})
+    monkeypatch.setattr(service.lab_boards, "chip_name", lambda b: "esp32s3")
+    (tmp_path / "docs" / "lab").mkdir(parents=True)
+    (tmp_path / "docs" / "lab" / "queue.json").write_text(json.dumps({"items": Q[:2]}))
+    serial_dir = tmp_path / "serial"
+    serial_dir.mkdir()
+    (serial_dir / "p1").write_text("")
+    monkeypatch.setattr(service.subprocess, "run", lambda *a, **k: None)
+    monkeypatch.setattr(service, "in_flight_recipes", lambda: set())   # the search index has not seen the PR yet
+    monkeypatch.setattr(feeder, "done_on", lambda clone: set())
+    ran = []
+
+    class FakeLab:
+        def __init__(self, b, **k):
+            pass
+
+        def run_item(self, item, run_id):
+            ran.append(item["recipe"])
+            return {"verdict": "boots", "result": {"recipe": item["recipe"]}}
+    monkeypatch.setattr(run, "Lab", FakeLab)
+    monkeypatch.setattr(run, "RealEffects", lambda env, chip: None)
+    monkeypatch.setattr(publish, "publish", lambda *a, **k: "https://github.com/o/r/pull/1")
+    (tmp_path / "work").mkdir()
+    st = _fresh()
+    env = {"JR_LAB_SERIAL_DIR": str(serial_dir), "JR_LAB_WORK": str(tmp_path / "work")}
+    from datetime import datetime, timezone
+    for _ in range(2):
+        assert service.one_pass(tmp_path, st, env, now=datetime(2026, 12, 1, 12, tzinfo=timezone.utc)) == "boots"
+    assert ran == ["a__x", "a__y"]
+    assert st["published"] == {"a__x": "1" * 64, "a__y": "2" * 64}
