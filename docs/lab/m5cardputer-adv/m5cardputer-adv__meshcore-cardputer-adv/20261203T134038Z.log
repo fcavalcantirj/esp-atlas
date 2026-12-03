@@ -1,0 +1,36 @@
+# esp-atlas lab capture
+# recipe m5cardputer-adv__meshcore-cardputer-adv board m5cardputer-adv serial 70:AF:09:DF:B4:FC
+# asset https://github.com/sosprz/meshcore-cardputer-adv/releases/download/v1.15.81/M5Stack_Cardputer_ADV_companion_radio_ble-v1.15.81-35d04b56-merged.bin
+# sha256 74f4434d225fdc2831f39bbc29f6ff04448cde2eab62f94b5535af66ceee3741
+# run 20261203T134038Z status boots resets 1 capture 30s
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x403ce256
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[   298][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=2 scl=1 freq=100000
+[   307][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=12 scl=11 freq=100000
+[   326][I][M5GFX.cpp:1740] autodetect(): [M5GFX] [Autodetect] board_M5CardputerADV
+[   335][I][M5GFX.cpp:701] init_impl(): [M5GFX] [Autodetect] save to NVS : board:24
+auto detect board:24
+[   473][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=8 scl=9 freq=100000
+[   483][E][Wire.cpp:137] setPins(): bus already initialized. change pins only when not.
+[   492][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=8 scl=9 freq=100000
+LoRa Cap RF switch supply enabled via PI4IOE pin 0
+M5Stack Cardputer-Adv initialized
+Battery voltage: [   627][I][esp32-hal-adc.c:249] __analogReadMilliVolts(): ADC1: Characterized using Default Vref: 0
+
+4156 mV
+=== Starting radio_init ===
+LoRa pins: NSS=5 DIO1=4 RST=3 BUSY=6
+SPI pins: SCLK=40 MISO=39 MOSI=14
+LoRa Cap RF switch supply already enabled
+Initializing clocks...
+Calling radio.std_init()...
+[   705][E][esp32-hal-cpu.c:110] addApbChangeCallback(): duplicate func=0x42059e3c arg=0x3fc99778
+ERROR: radio init failed: -2
+ERROR: radio init failed
+Check if LoRa Cap LED is now lit!
