@@ -1,0 +1,316 @@
+{
+ "items": [
+  {
+   "asset_name": "esp32fw-0_0_8.bin",
+   "asset_url": "https://github.com/urtubia/miniacid/releases/download/v0.0.8/esp32fw-0_0_8.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "miniacid",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__miniacid",
+   "release": "v0.0.8",
+   "repo": "urtubia/miniacid",
+   "sha256": "b0a95d4d1e600ab1ffa1e82e6266114a2808826759151f1961356e6f08f02d90",
+   "version": "v0.0.8"
+  },
+  {
+   "asset_name": "AdvanceOSv1.5.4.bin",
+   "asset_url": "https://github.com/bomberman30/AdvanceOS-for-cardputer/releases/download/AdvanceOSv1.5.4/AdvanceOSv1.5.4.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "advanceos-for-cardputer",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__advanceos-for-cardputer",
+   "release": "AdvanceOSv1.5.4",
+   "repo": "bomberman30/AdvanceOS-for-cardputer",
+   "sha256": "d96ec47e59a624d23e455da617b8d4eb6903ab4eaca50ccbda070dd5b55b98b8",
+   "version": "AdvanceOSv1.5.4"
+  },
+  {
+   "asset_name": "unigeek-m5_cardputer_adv.bin",
+   "asset_url": "https://github.com/lshaf/unigeek/releases/download/1.9.1/unigeek-m5_cardputer_adv.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "unigeek",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__unigeek",
+   "release": "1.9.1",
+   "repo": "lshaf/unigeek",
+   "sha256": "76ab5140e386ceaa3b105a589ccb15d0018fd95099b3b4820b164d7321749b92",
+   "version": "1.9.1"
+  },
+  {
+   "asset_name": "Microgroove.bin",
+   "asset_url": "https://github.com/matoslav/MicroGroove/releases/download/v1.0.0/Microgroove.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "microgroove",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__microgroove",
+   "release": "v1.0.0",
+   "repo": "matoslav/MicroGroove",
+   "sha256": "7af9d85006bbaaf75d79679d5ab865cc13623b24856e893f1270ec8fa2ae6d14",
+   "version": "v1.0.0"
+  },
+  {
+   "asset_name": "M5Stack_Cardputer_ADV_companion_radio_ble-v1.15.81-35d04b56-merged.bin",
+   "asset_url": "https://github.com/sosprz/meshcore-cardputer-adv/releases/download/v1.15.81/M5Stack_Cardputer_ADV_companion_radio_ble-v1.15.81-35d04b56-merged.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "meshcore-cardputer-adv",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__meshcore-cardputer-adv",
+   "release": "v1.15.81",
+   "repo": "sosprz/meshcore-cardputer-adv",
+   "sha256": "74f4434d225fdc2831f39bbc29f6ff04448cde2eab62f94b5535af66ceee3741",
+   "version": "v1.15.81"
+  },
+  {
+   "asset_name": "M5Stack-Cardputer-SSH-full.bin",
+   "asset_url": "https://github.com/MangoX0567/M5Stack-Cardputer-SSH/releases/download/v1.0.0/M5Stack-Cardputer-SSH-full.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "m5stack-cardputer-ssh",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__m5stack-cardputer-ssh",
+   "release": "v1.0.0",
+   "repo": "MangoX0567/M5Stack-Cardputer-SSH",
+   "sha256": "6c4678ba3303d7e68ca503bb1aa31d06154b0539c76c6953e84492fbcad39c98",
+   "version": "v1.0.0"
+  },
+  {
+   "asset_name": "tagtinker-adv-v0.1.0-merged.bin",
+   "asset_url": "https://github.com/i12bp8/tagtinker-adv/releases/download/v0.1.0/tagtinker-adv-v0.1.0-merged.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "tagtinker-adv",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__tagtinker-adv",
+   "release": "v0.1.0",
+   "repo": "i12bp8/tagtinker-adv",
+   "sha256": "5f161f9f145808f369fc17355621c51fcc3d07173c239363bacfc1ba910cc9bf",
+   "version": "v0.1.0"
+  },
+  {
+   "asset_name": "meshtastic-adv-cardputer-adv-merged.bin",
+   "asset_url": "https://github.com/anton-vinogradov/meshtastic-adv/releases/download/v1.1.2/meshtastic-adv-cardputer-adv-merged.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "meshtastic-adv",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__meshtastic-adv",
+   "release": "v1.1.2",
+   "repo": "anton-vinogradov/meshtastic-adv",
+   "sha256": "533ad6667c5171211bb2d8357ae5ced37e78f1b994ab6ccadcbc658ffe1821a1",
+   "version": "v1.1.2"
+  },
+  {
+   "asset_name": "sparks-v1.14-merged.bin",
+   "asset_url": "https://github.com/KyleBing/m5stack-cardputer-sparks/releases/download/v1.14/sparks-v1.14-merged.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "m5stack-cardputer-sparks",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__m5stack-cardputer-sparks",
+   "release": "v1.14",
+   "repo": "KyleBing/m5stack-cardputer-sparks",
+   "sha256": "ee7d96ccb4276563954a4e68ab737388ca323db0177ecf9aab0b4b2e038d7486",
+   "version": "v1.14"
+  },
+  {
+   "asset_name": "gpsmap_1.0.5.bin",
+   "asset_url": "https://github.com/lunarc3/CardputerGPSMap/releases/download/1.0.5/gpsmap_1.0.5.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "cardputergpsmap",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__cardputergpsmap",
+   "release": "1.0.5",
+   "repo": "lunarc3/CardputerGPSMap",
+   "sha256": "0b16f8f12a85ddaf4583bc6a348effd2c94fc4c03f512b9568ad77ee87183f0e",
+   "version": "1.0.5"
+  },
+  {
+   "asset_name": "LORA-Tunnel-0.6.1-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin",
+   "asset_url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "lora-tunnel",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__lora-tunnel",
+   "release": "v0.6.1",
+   "repo": "valleytechsolutions/LORA-Tunnel",
+   "sha256": "78d90fb7e51dfa54770b6b319054965f2683c0bba747c6b4ddcf4341cfb5c48e",
+   "version": "v0.6.1"
+  },
+  {
+   "asset_name": "cypher-os-launcher.bin",
+   "asset_url": "https://github.com/dkyazzentwatwa/cypher-puter-os/releases/download/v0.1.3/cypher-os-launcher.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "cypher-puter-os",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__cypher-puter-os",
+   "release": "v0.1.3",
+   "repo": "dkyazzentwatwa/cypher-puter-os",
+   "sha256": "12b20a5a5a2e39a3a1eb1c41f03228406930c9e358c3cd3f78ebf497d9168a4f",
+   "version": "v0.1.3"
+  },
+  {
+   "asset_name": "cardbuddy.bin",
+   "asset_url": "https://github.com/konsumer/cardbuddy/releases/download/v0.1.4/cardbuddy.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "cardbuddy",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__cardbuddy",
+   "release": "v0.1.4",
+   "repo": "konsumer/cardbuddy",
+   "sha256": "3b82ed7168549d34c8175740f691d5ffa10b655e037ceb1c6f95189e6c46921a",
+   "version": "v0.1.4"
+  },
+  {
+   "asset_name": "daoa-mini-1.0-factory.bin",
+   "asset_url": "https://github.com/chatelp/daoa-mini-cardputeradv/releases/download/v1.0/daoa-mini-1.0-factory.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "daoa-mini-cardputeradv",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__daoa-mini-cardputeradv",
+   "release": "v1.0",
+   "repo": "chatelp/daoa-mini-cardputeradv",
+   "sha256": "9a752eb78ad0485a7c26eceaf4515a1a3b3010386bbc3f9ff833a8b104d73e54",
+   "version": "v1.0"
+  },
+  {
+   "asset_name": "ask-master-cardputer.bin",
+   "asset_url": "https://github.com/mhrsntrk/ask-master/releases/download/v1.4.1/ask-master-cardputer.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "ask-master",
+   "offset": "0x0",
+   "queued_at": "2026-12-03T13:00:33Z",
+   "recipe": "m5cardputer-adv__ask-master",
+   "release": "v1.4.1",
+   "repo": "mhrsntrk/ask-master",
+   "sha256": "fed75a2c8eb914c6f3cc3cee138e2490b2f0774de80d2892fa1d20f400ac2c22",
+   "version": "v1.4.1"
+  }
+ ],
+ "refused": [
+  {
+   "reason": "app_only",
+   "recipe": "m5cardputer-adv__bitmap16dx",
+   "release": "v.0.9.1"
+  },
+  {
+   "reason": "app_only",
+   "recipe": "m5cardputer-adv__cardputer-abs-b-radar",
+   "release": "3"
+  },
+  {
+   "reason": "release_unreadable",
+   "recipe": "m5cardputer-adv__cardputer-adv-uhf-expansion",
+   "release": null
+  },
+  {
+   "reason": "app_only",
+   "recipe": "m5cardputer-adv__cardputer-iss-tracker",
+   "release": "v2.5.5"
+  },
+  {
+   "reason": "app_only",
+   "recipe": "m5cardputer-adv__esp32marauder",
+   "release": "v1.21.0"
+  },
+  {
+   "reason": "asset_unreadable",
+   "recipe": "m5cardputer-adv__flipper-zero-esp32-adv",
+   "release": "v2.0.0"
+  },
+  {
+   "reason": "no_asset",
+   "recipe": "m5cardputer-adv__ghostesp",
+   "release": "v2.2.2"
+  },
+  {
+   "reason": "app_only",
+   "recipe": "m5cardputer-adv__glide-synth-cardputer-adv",
+   "release": "v3.9"
+  },
+  {
+   "reason": "ambiguous_board",
+   "recipe": "m5cardputer-adv__launcher",
+   "release": "3.0.0"
+  },
+  {
+   "reason": "asset_unreadable",
+   "recipe": "m5cardputer-adv__m5monsterc5-cardputeradv",
+   "release": "v1.8.7"
+  },
+  {
+   "reason": "ambiguous_variants",
+   "recipe": "m5cardputer-adv__meshcore-cardputer",
+   "release": "cardputer-v1.0.0"
+  },
+  {
+   "reason": "ambiguous_board",
+   "recipe": "m5cardputer-adv__nerdminer-v2",
+   "release": "nerdminer-release-V1.8.3"
+  },
+  {
+   "reason": "no_asset",
+   "recipe": "m5cardputer-adv__picoware",
+   "release": "v2.6.0"
+  },
+  {
+   "reason": "app_only",
+   "recipe": "m5cardputer-adv__pisces-moon-os",
+   "release": "v-1.2.0-Multi-Device"
+  },
+  {
+   "reason": "app_only",
+   "recipe": "m5cardputer-adv__pocketpedia",
+   "release": "v1.0.0"
+  },
+  {
+   "reason": "app_only",
+   "recipe": "m5cardputer-adv__raising-hell-cardputer",
+   "release": "v3.0.0"
+  },
+  {
+   "reason": "app_only",
+   "recipe": "m5cardputer-adv__ratcom",
+   "release": "v2.0.3"
+  },
+  {
+   "reason": "release_unreadable",
+   "recipe": "m5cardputer-adv__skycompass-satellite",
+   "release": null
+  },
+  {
+   "reason": "asset_unreadable",
+   "recipe": "m5cardputer-adv__squachwatch-cyd",
+   "release": "v1.51.2"
+  },
+  {
+   "reason": "app_only",
+   "recipe": "m5cardputer-adv__stellar-map",
+   "release": "july"
+  },
+  {
+   "reason": "release_unreadable",
+   "recipe": "m5cardputer-adv__vanguard",
+   "release": null
+  },
+  {
+   "reason": "app_only",
+   "recipe": "m5cardputer-adv__webradio-wusiu-cardputer-adv",
+   "release": "v2.0.0"
+  },
+  {
+   "reason": "app_only",
+   "recipe": "m5cardputer-adv__zx-spectrum-cardputer-internal",
+   "release": "v3.138"
+  }
+ ]
+}
