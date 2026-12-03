@@ -46,6 +46,17 @@ export function createFakeResend() {
       }
       case "SMEMBERS": return [...(state.sets[a[0]] ?? [])];
       case "SCARD": return (state.sets[a[0]] ?? []).length;
+      case "SCAN": {
+        // SCAN cursor [MATCH pattern] [COUNT n]: Redis treats COUNT as a hint, so this fake answers in pages of at most
+        // 2 keys whatever COUNT says; a caller must follow the cursor until it comes back "0".
+        const at = Number(a[0]);
+        const m = a.findIndex((o) => o.toUpperCase() === "MATCH");
+        const glob = m >= 0 ? new RegExp(`^${a[m + 1].replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\?/g, ".")}$`) : /.*/;
+        const keys = [...Object.keys(state.strings), ...Object.keys(state.sets)].sort();
+        const page = keys.slice(at, at + 2);
+        const next = at + 2 >= keys.length ? "0" : String(at + 2);
+        return [next, page.filter((k) => glob.test(k))];
+      }
       default: throw new Error(`ERR unknown command '${cmd}'`);
     }
   }

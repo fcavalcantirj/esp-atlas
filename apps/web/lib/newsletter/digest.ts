@@ -207,7 +207,7 @@ export async function handleDigest(req: DigestRequest): Promise<DigestReply> {
         plan.push({ board, subject: composeDigest(board, digests[board]).subject, firmware: digests[board].firmware.map((f) => f.id),
           subscribers: ids.length, already_sent: await store.claimed(week.key, board, ids) });
       }
-      return { status: 200, body: { week: week.key, since: week.since, until: week.until, plan } };
+      return { status: 200, body: { week: week.key, since: week.since, until: week.until, store_subscribers: await store.count(), plan } };
     }
     const sent: { board: string; recipients: number }[] = [];
     const skipped: { board: string; why: string }[] = [];
