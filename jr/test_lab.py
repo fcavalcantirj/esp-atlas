@@ -124,9 +124,10 @@ def test_the_redaction_rule(line, out):
 
 
 # --- the board list -------------------------------------------------------------------------------------------------
-def test_the_committed_board_list_is_valid_and_starts_empty_for_the_author_to_fill():
-    doc = boards.load()
-    assert doc == {"boards": []}
+def test_the_committed_board_list_is_valid_and_names_exactly_the_boards_the_author_listed():
+    doc = boards.load()                                   # every entry passes the checks; no serial twice
+    assert [(e["serial"], e["board"]) for e in doc["boards"]] == [("70:AF:09:DF:B4:FC", "m5cardputer-adv"),
+                                                                  ("28:05:A5:32:95:F0", "esp32-doit-devkit-v1")]
 
 
 @pytest.mark.parametrize("bad", [{"board": "no-such-board"}, {"soc": "esp32"}, {"flash_mb": 0},
