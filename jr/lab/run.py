@@ -6,7 +6,8 @@ One item = (recipe, board, version, asset URL, sha256, offset). For a board list
      every redirect hop are on esp_atlas_core.flash's allowlist; the bytes (fetched under jr/safe_fetch's 16 MB cap)
      hash to the queued sha256; esp_image.validate_merged says it is a merged image for this board's chip whose
      partition table fits its flash; the board's full-flash backup exists on the runner and hashes to the listed
-     sha256. The parking image passes the same checks;
+     sha256. The parking image passes the same checks. A refusal names what it blocks (`refusal`): `item` (these
+     bytes fail a fixed check), `fetch` (the candidate did not download) or `board` (its backup or parking image);
   2. canary before: reset the board (the reset ladder) and capture: the parking image must boot with its marker, or
      the board needs an operator and nothing is flashed;
   3. flash the candidate at 0x0 (esptool resets after writing), capture `capture_seconds`, judge (jr/lab/verdict.py);
@@ -59,6 +60,7 @@ TRUNCATED = b"\n[truncated by the lab at 64 KiB]\n"
 FLASH_TIMEOUT = 300
 PORT_WAIT_SECONDS = 10
 CAPTURE_POLL = 0.5
+FETCH_FAILED = "fetch failed: "
 
 
 @dataclass
@@ -86,7 +88,7 @@ class Lab:
             return None, f"{url} is not on an allowlisted https host"
         got = self.fx.fetch(url)
         if got.data is None:
-            return None, f"fetch failed: {got.reason}"
+            return None, f"{FETCH_FAILED}{got.reason}"
         off = [h for h in got.hops if not is_allowed_bin_url(h)]
         if off:
             return None, f"a redirect left the allowlisted hosts: {off[0]}"
@@ -135,20 +137,21 @@ class Lab:
         if str(self.env.get("JR_LAB", "")).strip() == "0":
             return done("refused", "JR_LAB=0")
         if item.get("board") != self.b["board"]:
-            return done("refused", f"item is for {item.get('board')}, not this board ({self.b['board']})")
+            return done("refused", f"item is for {item.get('board')}, not this board ({self.b['board']})",
+                        refusal="item")
         if item.get("offset") != "0x0":
-            return done("refused", "the lab writes merged images at 0x0 only")
+            return done("refused", "the lab writes merged images at 0x0 only", refusal="item")
         if not self.fx.backup_ok(self.b["serial"], self.b["backup_sha256"]):
-            return done("refused", "no full-flash backup with the listed sha256 for this board")
+            return done("refused", "no full-flash backup with the listed sha256 for this board", refusal="board")
         self.work.mkdir(parents=True, exist_ok=True)
         tmp = Path(tempfile.mkdtemp(prefix="lab-", dir=self.work))
         try:
             cand, why = self._image(item["asset_url"], item["sha256"])
             if cand is None:
-                return done("refused", why)
+                return done("refused", why, refusal="fetch" if why.startswith(FETCH_FAILED) else "item")
             park, why = self._image(self.b["parking"]["url"], self.b["parking"]["sha256"])
             if park is None:
-                return done("refused", "parking image: " + why)
+                return done("refused", "parking image: " + why, refusal="board")
             cand_p, park_p = tmp / "candidate.bin", tmp / "parking.bin"
             cand_p.write_bytes(cand)
             park_p.write_bytes(park)

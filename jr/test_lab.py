@@ -305,3 +305,16 @@ def test_lab_files_are_human_only():
     import code_canary
     for path in ("jr/lab/run.py", "jr/lab/verdict.py", "jr/lab_boards.json"):
         assert code_canary.is_human_only(path), path
+
+
+@pytest.mark.parametrize("rig_kw,item,refusal", [
+    ({"backup": False}, ITEM, "board"),                                 # no full-flash backup: every item on it
+    ({"serve": {URL: MERGED}}, ITEM, "board"),                          # the parking image is unreadable
+    ({"serve": {PARK_URL: PARK}}, ITEM, "fetch"),                       # the candidate did not download
+    ({}, {**ITEM, "sha256": "0" * 64}, "item"),                         # the queued bytes fail a fixed check
+    ({}, {**ITEM, "offset": "0x10000"}, "item"),
+])
+def test_a_refusal_names_what_it_blocks(tmp_path, rig_kw, item, refusal):
+    """#2338 review: the service parks the item, counts a failed download, or strands the board, by this field."""
+    res = lab(tmp_path, Rig(tmp_path, [CLEAN], **rig_kw)).run_item(item, run_id="r1")
+    assert res["verdict"] == "refused" and res["refusal"] == refusal
