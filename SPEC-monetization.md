@@ -74,8 +74,8 @@ one"). Resend therefore only sends: the confirmation email (`POST /emails`) and 
 
 - **Signup** stores nothing: it mails our own HMAC-signed confirmation link (48 h).
   Its consent box is required. It starts unticked and ticks itself only on the visitor's own action: the top CTA's
-  "Subscribe" click, or typing in the email field (owner 2026-12-02). It stays visible, an untick sticks, and the
-  emailed confirmation link remains the real consent.
+  "Subscribe" click, or typing in the email field (owner 2026-12-02). It stays visible, an untick sticks (neither more
+  typing nor another CTA click ticks it again), and the emailed confirmation link remains the real consent.
 - **Confirm** stores the subscriber in **our own private store**: Upstash Redis Free through the Vercel Marketplace
   (owner's pick 2026-12-01), over its REST API (`KV_REST_API_URL`, `KV_REST_API_TOKEN`, server-side only;
   `lib/newsletter/store.ts`). The store never holds an address in clear: the key is an HMAC id of the lowercased address,
