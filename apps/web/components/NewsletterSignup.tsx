@@ -5,8 +5,10 @@ import { track } from "@/lib/analytics";
 import { NEWSLETTER_ANCHOR, newsletterCtaParams, newsletterCtaText } from "@/lib/newsletter/cta";
 
 // "New firmware for your board" (SPEC-monetization.md §4). The form posts to our own route (no third-party script or
-// cookie); the address goes nowhere until its owner clicks the emailed confirmation link. An unticked consent box is
-// required everywhere. Events carry the board as `part_id` and the page type as `surface` (registered/collected GA4
+// cookie); the address goes nowhere until its owner clicks the emailed confirmation link. A ticked consent box is
+// required everywhere. It starts unticked and ticks itself only on the visitor's own action (the top CTA's click, typing
+// in the email field; owner 2026-12-02); it stays visible, an untick sticks, and the emailed confirmation remains the
+// real consent. Events carry the board as `part_id` and the page type as `surface` (registered/collected GA4
 // dimensions; 47 of 50 slots are taken) and never the address. Strings are proposals for the owner.
 
 export interface SignupBoard {
@@ -22,6 +24,8 @@ export default function NewsletterSignup({ boards, surface }: { boards: SignupBo
   const [state, setState] = useState<State>("idle");
   const ref = useRef<HTMLFormElement>(null);
   const shown = useRef(false);
+  const consent = useRef<HTMLInputElement>(null);
+  const consentSetByHand = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -88,10 +92,11 @@ export default function NewsletterSignup({ boards, surface }: { boards: SignupBo
           )}
           <label className="newsletter-field">
             <span>Email</span>
-            <input type="email" name="email" autoComplete="email" required maxLength={254} />
+            <input type="email" name="email" autoComplete="email" required maxLength={254}
+              onInput={() => { if (!consentSetByHand.current && consent.current) consent.current.checked = true; }} />
           </label>
           <label className="newsletter-consent">
-            <input type="checkbox" name="consent" required />
+            <input ref={consent} type="checkbox" name="consent" required onChange={() => { consentSetByHand.current = true; }} />
             <span>Email me when new firmware for this board appears on esp-atlas.</span>
           </label>
           <input className="newsletter-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
@@ -105,8 +110,9 @@ export default function NewsletterSignup({ boards, surface }: { boards: SignupBo
 
 /** The one-line call to action near the top of the page (SPEC-monetization.md §4, owner 2026-12-01). A real anchor to
  *  the form, so it works without JS; with JS it scrolls there (instantly under reduced motion: the site's
- *  `scroll-behavior: smooth` would otherwise animate even an "auto" scroll), focuses the first field still to fill and
- *  fires `newsletter_cta_click`. In the page flow, never fixed: it cannot cover content. */
+ *  `scroll-behavior: smooth` would otherwise animate even an "auto" scroll), focuses the first field still to fill, ticks
+ *  the form's consent box (the visitor's own "Subscribe" click; owner 2026-12-02) and fires `newsletter_cta_click`. In
+ *  the page flow, never fixed: it cannot cover content. */
 export function NewsletterCta({ boards, surface }: { boards: SignupBoard[]; surface: "board" | "firmware" }) {
   const text = newsletterCtaText(boards);
   if (!text) return null;
@@ -123,6 +129,8 @@ export function NewsletterCta({ boards, surface }: { boards: SignupBoard[]; surf
       section.querySelector<HTMLElement>("input[type=email]") ??
       section;
     field.focus({ preventScroll: true });
+    const consent = section.querySelector<HTMLInputElement>("input[name=consent]");
+    if (consent) consent.checked = true;
     track("newsletter_cta_click", newsletterCtaParams(boards, surface));
   }
 

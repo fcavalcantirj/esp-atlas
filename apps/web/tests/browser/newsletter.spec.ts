@@ -192,6 +192,45 @@ test("firmware page: the top CTA sits under the lead line and focuses the form",
   await expect.poll(() => seen).toContain("[analytics] newsletter_cta_click {part_id: fixture-board, surface: firmware}");
 });
 
+// The consent box (SPEC-monetization.md §4, owner 2026-12-02) starts unticked and ticks itself only on the visitor's own
+// action: the top CTA's click or typing in the email field. It stays visible, and an untick sticks: more typing never
+// ticks it again, and the form then refuses to submit.
+function consentParts(page: Page) {
+  const form = page.locator("section.newsletter form");
+  return { form, email: form.getByRole("textbox", { name: "Email" }), box: form.getByRole("checkbox") };
+}
+
+async function expectUntickSticks(page: Page) {
+  const { form, email, box } = consentParts(page);
+  await box.uncheck();
+  await expect(box).not.toBeChecked();
+  await email.pressSequentially("more");
+  await expect(box).not.toBeChecked();
+  expect(await form.evaluate((f) => (f as HTMLFormElement).checkValidity())).toBe(false);
+}
+
+test("typing in the email field ticks the consent box; an untick sticks", async ({ page }) => {
+  await page.goto("/parts/fixture-board");
+  const { email, box } = consentParts(page);
+  await expect(box).toBeVisible();
+  await expect(box).not.toBeChecked();
+  await email.pressSequentially("a");
+  await expect(box).toBeChecked();
+  await expect(box).toBeVisible();
+  await expectUntickSticks(page);
+});
+
+test("the top CTA's Subscribe ticks the consent box; an untick sticks", async ({ page }, info) => {
+  await firstScreen(page, info);
+  await page.goto("/parts/fixture-board");
+  const { box } = consentParts(page);
+  await expect(box).not.toBeChecked();
+  await page.locator(".newsletter-cta").getByRole("link", { name: "Subscribe" }).click();
+  await expect(box).toBeChecked();
+  await expect(box).toBeVisible();
+  await expectUntickSticks(page);
+});
+
 test("a forged confirmation link subscribes nobody", async ({ page }) => {
   await page.goto("/api/newsletter/confirm?t=forged.token");
   await expect(page).toHaveURL(/\/newsletter\/confirmed\?status=invalid$/);
