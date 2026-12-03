@@ -2798,13 +2798,14 @@
       "timestamp": "2026-09-11T22:00:03.963388+00:00"
     },
     "cccp": {
+      "expired_at": "2026-12-03T04:00:33.458050+00:00",
       "expires": "2026-12-03T03:00:59.632283+00:00",
       "id": "cccp",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "layer812/cccp",
       "repo_id": 1395566008,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-03T03:00:59.632283+00:00"
     },
     "chirpr-os-t-deck-pro": {
@@ -15887,7 +15888,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-03T03:00:33.294063+00:00"
+      "timestamp": "2026-12-03T04:00:33.458050+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
