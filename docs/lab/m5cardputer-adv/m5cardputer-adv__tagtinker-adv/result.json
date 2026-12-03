@@ -1,0 +1,15 @@
+{
+ "as_of": "2026-12-03",
+ "asset_url": "https://github.com/i12bp8/tagtinker-adv/releases/download/v0.1.0/tagtinker-adv-v0.1.0-merged.bin",
+ "board": "m5cardputer-adv",
+ "board_serial": "70:AF:09:DF:B4:FC",
+ "capture_seconds": 30,
+ "log": "20261203T134602Z.log",
+ "offset": "0x0",
+ "recipe": "m5cardputer-adv__tagtinker-adv",
+ "resets": 1,
+ "run": "20261203T134602Z",
+ "sha256": "5f161f9f145808f369fc17355621c51fcc3d07173c239363bacfc1ba910cc9bf",
+ "status": "boots",
+ "version": "v0.1.0"
+}
