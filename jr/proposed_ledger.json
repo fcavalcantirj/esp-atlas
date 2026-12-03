@@ -8024,12 +8024,13 @@
       "timestamp": "2026-11-20T12:00:31.870191+00:00"
     },
     "launcher-1897200000000001165": {
+      "expired_at": "2026-12-03T02:00:33.528491+00:00",
       "expires": "2026-12-03T02:00:33.267631+00:00",
       "id": "launcher-1897200000000001165",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'roverc joyc control master user:m5stack'",
       "repo": "launcher:1897200000000001165",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "launcher-1897200000000001166": {
@@ -8452,12 +8453,13 @@
       "timestamp": "2026-11-27T06:00:33.568785+00:00"
     },
     "launcher-1897200000000001407": {
+      "expired_at": "2026-12-03T02:00:33.528491+00:00",
       "expires": "2026-12-03T02:00:33.267631+00:00",
       "id": "launcher-1897200000000001407",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stackchan remotecontrol factorytest user:m5stack'",
       "repo": "launcher:1897200000000001407",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "launcher-1897200000000001408": {
@@ -9483,12 +9485,13 @@
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
     "launcher-1897200000000002172": {
+      "expired_at": "2026-12-03T02:00:33.528491+00:00",
       "expires": "2026-12-03T02:00:33.267631+00:00",
       "id": "launcher-1897200000000002172",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 stopwatch user:m5stack'",
       "repo": "launcher:1897200000000002172",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "launcher-1897200000000002174": {
@@ -9528,12 +9531,13 @@
       "timestamp": "2026-11-27T08:00:32.923383+00:00"
     },
     "launcher-1897200000000002190": {
+      "expired_at": "2026-12-03T02:00:33.528491+00:00",
       "expires": "2026-12-03T02:00:33.267631+00:00",
       "id": "launcher-1897200000000002190",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'chat gpt user:biba0807'",
       "repo": "launcher:1897200000000002190",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "launcher-1897200000000002195": {
@@ -9756,12 +9760,13 @@
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "launcher-1897200000000002392": {
+      "expired_at": "2026-12-03T02:00:33.528491+00:00",
       "expires": "2026-12-03T02:00:33.267631+00:00",
       "id": "launcher-1897200000000002392",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'portal hack crack user:teapot174'",
       "repo": "launcher:1897200000000002392",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "launcher-1897200000000002393": {
@@ -10038,12 +10043,13 @@
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
     "launcher-1897200000000002638": {
+      "expired_at": "2026-12-03T02:00:33.528491+00:00",
       "expires": "2026-12-03T02:00:33.267631+00:00",
       "id": "launcher-1897200000000002638",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 nesso user:m5stack'",
       "repo": "launcher:1897200000000002638",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "launcher-1897200000000002655": {
@@ -15873,7 +15879,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-03T01:00:33.469602+00:00"
+      "timestamp": "2026-12-03T02:00:33.528491+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
