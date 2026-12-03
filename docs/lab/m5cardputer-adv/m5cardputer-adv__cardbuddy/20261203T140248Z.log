@@ -1,0 +1,31 @@
+# esp-atlas lab capture
+# recipe m5cardputer-adv__cardbuddy board m5cardputer-adv serial 70:AF:09:DF:B4:FC
+# asset https://github.com/konsumer/cardbuddy/releases/download/v0.1.4/cardbuddy.bin
+# sha256 3b82ed7168549d34c8175740f691d5ffa10b655e037ceb1c6f95189e6c46921a
+# run 20261203T140248Z status boots resets 1 capture 30s
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40056f47
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+[   765][E][sd_diskio.cpp:205] sdCommand(): Card Failed! cmd: 0x00
+[   792][E][sd_diskio.cpp:838] sdcard_mount(): f_mount failed: (3) The physical drive cannot work
+[  1400][E][sd_diskio.cpp:133] sdSelectCard(): Select Failed
+[  2435][E][sd_diskio.cpp:838] sdcard_mount(): f_mount failed: (3) The physical drive cannot work
+[  2943][E][sd_diskio.cpp:133] sdSelectCard(): Select Failed
+[  2949][E][Preferences.cpp:539] getBytesLength(): nvs_get_blob len fail: settings NOT_FOUND
+[  2957][E][Preferences.cpp:539] getBytesLength(): nvs_get_blob len fail: bluetooth NOT_FOUND
+[  2966][E][Preferences.cpp:539] getBytesLength(): nvs_get_blob len fail: play NOT_FOUND
+[  2974][E][Preferences.cpp:539] getBytesLength(): nvs_get_blob len fail: routing NOT_FOUND
+[  3004][E][Preferences.cpp:539] getBytesLength(): nvs_get_blob len fail: computer NOT_FOUND
+midi: 0 mapping rules
+midi: 8 is Keys (0000:0000)
+midi: routing off
+ram: up: 170 KB internal free (biggest 127 KB), 0 KB PSRAM
+screen: 240x135, rotation 0
+[  3012][E][Preferences.cpp:539] getBytesLength(): nvs_get_blob len fail: computer NOT_FOUND
+cardbuddy: sd none, usb serial (a computer), last reset: 11
+[  3021][E][Preferences.cpp:539] getBytesLength(): nvs_get_blob len fail: computer NOT_FOUND
