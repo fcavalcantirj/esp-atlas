@@ -61,6 +61,10 @@ test("a phone never cuts a firmware name of 28 characters or fewer", async ({ pa
   }
 });
 
+// The "Popular firmware" list stays (owner via the validator, 2026-12-03) and may repeat the shelf below two screens.
+// This fixture has neither the "Build a project" nor the "Just show me" shelf, so on a 1440x1000 desktop that list
+// starts inside two screens here; on the real page those shelves sit above it. The two-screen rule with the popular
+// list included is measured on the real page (spike/spike.cjs, PR body); here it covers the grid and the shelf.
 test("no firmware shows twice in the first two screens, and the grid's twelve never repeat below", async ({ page }) => {
   await open(page);
   const vh = page.viewportSize()!.height;
@@ -68,12 +72,14 @@ test("no firmware shows twice in the first two screens, and the grid's twelve ne
     href: a.getAttribute("href")!,
     top: a.getBoundingClientRect().top + scrollY,
     grid: a.closest(".home-grid") !== null,
+    popular: a.closest(".browse-section--firmware") !== null,
   })));
-  const early = links.filter((l) => l.top < 2 * vh).map((l) => l.href);
+  const early = links.filter((l) => l.top < 2 * vh && !l.popular).map((l) => l.href);
   expect(early.filter((href, i) => early.indexOf(href) !== i)).toEqual([]);
   const grid = new Set(links.filter((l) => l.grid).map((l) => l.href));
   expect(grid.size).toBe(12);
   expect(links.filter((l) => !l.grid && grid.has(l.href)).map((l) => l.href)).toEqual([]);
+  expect(links.filter((l) => l.popular)).toHaveLength(8);                    // the popular list is kept, grid excluded
 });
 
 test("a 360 px phone: no sideways scroll, a header of logo and Menu, the display settings inside the menu", async ({ page }, info) => {
