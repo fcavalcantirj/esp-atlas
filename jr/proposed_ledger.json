@@ -7331,12 +7331,13 @@
       "timestamp": "2026-11-27T12:00:33.105729+00:00"
     },
     "launcher-1897200000000000603": {
+      "expired_at": "2026-12-04T08:00:56.797013+00:00",
       "expires": "2026-12-04T08:00:32.923383+00:00",
       "id": "launcher-1897200000000000603",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bruce fixed user:tydeanp'",
       "repo": "launcher:1897200000000000603",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T08:00:32.923383+00:00"
     },
     "launcher-1897200000000000622": {
@@ -8309,12 +8310,13 @@
       "timestamp": "2026-11-27T17:00:33.686133+00:00"
     },
     "launcher-1897200000000001301": {
+      "expired_at": "2026-12-04T08:00:56.797013+00:00",
       "expires": "2026-12-04T08:00:32.923383+00:00",
       "id": "launcher-1897200000000001301",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'timersense user:lbuque'",
       "repo": "launcher:1897200000000001301",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T08:00:32.923383+00:00"
     },
     "launcher-1897200000000001306": {
@@ -11313,12 +11315,13 @@
       "timestamp": "2026-11-29T16:00:33.233603+00:00"
     },
     "launcher-2102952029751865346": {
+      "expired_at": "2026-12-04T08:00:56.797013+00:00",
       "expires": "2026-12-04T08:00:32.923383+00:00",
       "id": "launcher-2102952029751865346",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'qchan user:m5stack'",
       "repo": "launcher:2102952029751865346",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T08:00:32.923383+00:00"
     },
     "launcher-2103066915215503362": {
@@ -13552,12 +13555,13 @@
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "launcher-CFWacf45acfce792fbbc9bc7218c8f42": {
+      "expired_at": "2026-12-04T08:00:56.797013+00:00",
       "expires": "2026-12-04T08:00:32.923383+00:00",
       "id": "launcher-CFWacf45acfce792fbbc9bc7218c8f42",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'factory user:lilygo'",
       "repo": "launcher:cfwacf45acfce792fbbc9bc7218c8f42",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T08:00:32.923383+00:00"
     },
     "launcher-CFWb5d031f685c85ea5342e5c1ba276f": {
@@ -15913,7 +15917,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-04T07:00:56.916453+00:00"
+      "timestamp": "2026-12-04T08:00:56.797013+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
