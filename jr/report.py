@@ -43,6 +43,7 @@ class TickReport:
     review_decisions: list = field(default_factory=list)  # ids whose owner-review decision was read from jr-review PRs
     carried: list = field(default_factory=list)         # [{"pr", "id"}]: TTL'd decisions carried from open tick PRs
     review_prs: list = field(default_factory=list)     # open jr-review PRs: {"number", "headRefName", "age_hours", "conflicting"}
+    review_cap: int = 0                                # the cap the tick checked (0 = not checked)
     review_capped: str = ""                            # non-empty → the jr-review cap skipped stages, why
     revalidate: dict | None = None
     guard: dict | None = None                         # {"ok": bool, "output": str}
@@ -323,6 +324,9 @@ def render_audit_section(r: TickReport) -> list[str]:
             parts = [f"{cls}: " + ", ".join(f"{state} {n}" for state, n in sorted(states.items()))
                      for cls, states in sorted(r.work_audit.items())]
             out.append("- demand work (receipts on main): " + " · ".join(parts))
+        if r.review_cap:
+            import review_routing
+            out.append("- " + review_routing.queue_line(r.review_prs, r.review_cap))
         out.append("")
     return out
 

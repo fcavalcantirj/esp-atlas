@@ -214,7 +214,31 @@ def act(result: dict, today: date, state: Path, dry_run: bool) -> list[str]:
     return actions
 
 
-def daily_text(snap: dict, result: dict, actions: list[str], shipped: list[dict]) -> str:
+def _open_prs() -> list | None:
+    """Every open PR with its labels and creation time, read the way the tick reads them (gh, in the repo)."""
+    try:
+        p = subprocess.run(["gh", "pr", "list", "--state", "open", "--limit", "200", "--json", "number,createdAt,labels"],
+                           cwd=REPO, capture_output=True, text=True, timeout=60)
+        prs = json.loads(p.stdout or "null") if p.returncode == 0 else None
+    except (OSError, subprocess.TimeoutExpired, ValueError):
+        return None
+    return prs if isinstance(prs, list) else None
+
+
+def review_queue_line(listing=_open_prs) -> str:
+    """The tick's review-queue line (review_routing.queue_line) for the daily report: the same count, the same cap."""
+    try:
+        import review_routing
+    except ImportError as e:
+        return f"review queue: unreadable ({e})"
+    prs = listing()
+    if prs is None:
+        return "review queue: unreadable (GitHub PR list failed)"
+    review = [pr for pr in prs if isinstance(pr, dict) and review_routing.has_review_label(pr)]
+    return review_routing.queue_line(review, review_routing.MAX_OPEN_REVIEW_PRS)
+
+
+def daily_text(snap: dict, result: dict, actions: list[str], shipped: list[dict], queue: str | None = None) -> str:
     sd = snap["site_daily"]
     days = sorted(sd)[-2:]
     y = sd.get(days[-1], {}) if days else {}
@@ -242,6 +266,8 @@ def daily_text(snap: dict, result: dict, actions: list[str], shipped: list[dict]
         lines.append("suspects: no change on our side in the window (external: index, algorithm, season)")
     lines += [f"act: {a}" for a in actions]
     lines.append("shipped yesterday: " + (", ".join(f"{c['sha']} {c['subject']}" for c in shipped) or "nothing"))
+    if queue:
+        lines.append(queue)
     return "\n".join(lines)
 
 
@@ -312,7 +338,7 @@ def main(argv=None) -> int:
         result = evaluate(snap, week_ago, recent, th, other_records())
         actions = act(result, today, state, args.dry_run)
         shipped = [c for c in recent if c["day"] == (today - timedelta(days=1)).isoformat()]
-        text = daily_text(snap, result, actions, shipped)
+        text = daily_text(snap, result, actions, shipped, queue=review_queue_line())
     print(text)
     if not args.dry_run:
         post(text)

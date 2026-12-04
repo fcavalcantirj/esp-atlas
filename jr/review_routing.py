@@ -17,7 +17,7 @@ import copy
 import json
 import re
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime, timedelta
 
 import yaml
 
@@ -26,6 +26,32 @@ REVIEW_LABEL = "jr-review"
 REVIEW_LABEL_COLOR = "FBCA04"
 REVIEW_LABEL_DESCRIPTION = "Jr: higher-risk change, the owner reviews it (auto-merge withheld)"
 MAX_OPEN_REVIEW_PRS = 10
+
+
+def _created(pr: dict) -> datetime | None:
+    try:
+        return datetime.fromisoformat(str(pr.get("createdAt") or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def queue_line(prs: list[dict], cap: int) -> str:
+    """The review queue as one line (SPEC-jr-review-routing.md §4, "The review queue, visible"): N open jr-review PRs
+    of the cap, and whether the tick's cap check drops the content stages. At or over the cap it names the PR that
+    filled the queue (the cap-th oldest by creation) and the first :00 tick at or after it, the first tick that ran
+    without content stages. `prs` are the open jr-review PRs, each with `number` and `createdAt`."""
+    n = len(prs)
+    head = f"review queue {n}/{cap} · content stages dropped: "
+    if n < cap:
+        return head + "no"
+    dated = sorted((c, pr) for pr in prs if (c := _created(pr)) is not None)
+    if len(dated) < cap:
+        return head + "yes"
+    at, pr = dated[cap - 1]
+    tick = at.replace(minute=0, second=0, microsecond=0)
+    if tick < at:
+        tick += timedelta(hours=1)
+    return head + f"yes since the {tick:%Y-%m-%d %H}:00 UTC tick (#{pr.get('number')} filled the queue)"
 
 BOOKKEEPING_FILES = ("jr/proposed_ledger.json", "jr/board_cooldown.json", "docs/lab/queue.json")
 BOOKKEEPING_DIRS = ("docs/telemetry/",)

@@ -77,9 +77,9 @@ def test_the_daily_judge_line_says_unreadable_when_github_cannot_be_read():
 
 
 def test_the_daily_text_prints_the_review_queue_line():
-    snap = {"date": "2026-12-04", "gsc_end": "2026-12-02", "site_daily": {}}
-    result = {"site": {"level": "OK", "spikes": []}, "page_alarms": [], "indexed": {"level": "OK"},
-              "uptime": {"checked": 0, "fails": []}, "align": [], "suspects": [], "level": "OK"}
+    from test_judge_store import TH, TODAY, fake_ex, fake_fetch
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH)
+    result = js.evaluate(snap, None, [], TH, set())
     text = js.daily_text(snap, result, [], [], queue="review queue 4/10 · content stages dropped: no")
     assert "\nreview queue 4/10 · content stages dropped: no" in text
 
