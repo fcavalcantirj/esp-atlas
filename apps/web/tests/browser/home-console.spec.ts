@@ -44,7 +44,7 @@ test("the console is pre-filled from data: the first firmware with a known-good 
   await expect(console_.getByLabel("Board", { exact: true })).toHaveValue("fixture-board");
   await expect(console_.locator(".console-pane--recipe")).toContainText("known-good");
   await expect(console_.locator(".console-pane--board")).toContainText("Fixture board");
-  await expect(console_.getByRole("button", { name: /flash/i }).first()).toBeVisible();
+  await expect(console_.locator("summary.flash-action-summary")).toContainText("Flash");   // FlashAction, as on firmware pages
 });
 
 test("the board picker offers only boards that have a recipe for the chosen firmware", async ({ page }) => {
@@ -94,7 +94,7 @@ test("the live line reports the catalog's own counts", async ({ page }) => {
 test("a phone shows the console with its action in the first screen, and the roll in two columns", async ({ page }, info) => {
   test.skip(info.project.name !== "mobile", "phone layout");
   await open(page);
-  const action = await page.locator(".flash-console").getByRole("button", { name: /flash/i }).first().boundingBox();
+  const action = await page.locator(".flash-console summary.flash-action-summary").boundingBox();
   expect(action!.y + action!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
   const lefts = await page.locator("section.firmware-roll .home-card").evaluateAll((els) =>
     els.slice(0, 4).map((el) => Math.round(el.getBoundingClientRect().left)));

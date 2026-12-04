@@ -3,14 +3,11 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import BuildGuideAnswer from "@/components/BuildGuideAnswer";
-import ExamplesGrid from "@/components/ExamplesGrid";
 import IntentPrompt from "@/components/IntentPrompt";
 import ResultsPanel from "@/components/ResultsPanel";
 import RunGuideAnswer from "@/components/RunGuideAnswer";
-import SearchBox from "@/components/SearchBox";
-import WizardForm from "@/components/WizardForm";
 import { newAnalyticsAttemptId, track } from "@/lib/analytics";
-import { ApiError, buildGuide, parseIntent, runGuide, type BuildGuide, type Example, type IntentParse,
+import { ApiError, buildGuide, parseIntent, runGuide, type BuildGuide, type IntentParse,
   type NeedsExample, type RunGuideResponse, type WizardNeeds } from "@/lib/api";
 import { useExplorer } from "@/lib/use-explorer";
 
@@ -27,9 +24,10 @@ type Answer = { kind: "idle" }
   | (Attempt & { kind: "build"; loading: boolean; data?: BuildGuide; error?: string });
 const message = (error: unknown) => error instanceof Error ? error.message : "The request failed. Please try again.";
 
-export default function HomeView({ examples, exclude }: { examples: Example[]; exclude?: string[] }) {
-  const { facets, needs, setNeeds, filters, setFilters, state, resultsRef, executeWizard,
-    executeSearch, onRelax, onClear } = useExplorer();
+// The home's typing mode (IA-r1): the ask box lives inside the flash console; typed requests are answered here, under it.
+// The shelves and the spec wizard moved off the home (to /firmware and /wizard).
+export default function HomeView() {
+  const { setNeeds, setFilters, state, resultsRef, executeWizard, executeSearch, onRelax, onClear } = useExplorer();
   const [answer, setAnswer] = useState<Answer>({ kind: "idle" });
   const [parse, setParse] = useState<IntentParse | null>(null);
   const current = useRef(0);
@@ -164,7 +162,7 @@ export default function HomeView({ examples, exclude }: { examples: Example[]; e
       <IntentPrompt onSubmit={text => void onIntent(text)} loading={busy} compact />
       {/* Announce outside aria-busy; the answer shows the loading message once. */}
       <p className={status && !busy ? "home-answer-status" : "sr-only"} role="status" aria-atomic="true">{status}</p>
-      {answer.kind === "idle" ? <ExamplesGrid examples={examples} exclude={exclude} /> : (
+      {answer.kind === "idle" ? null : (
         <section className="home-answer" ref={answerRef} tabIndex={-1} aria-label="Your atlas answer" aria-busy={busy}>
           {answer.kind === "parsing" && <p className="results-loading" aria-hidden="true">{status}</p>}
           {parse && (parse.understood.length > 0 || (parse.kind === "filters" && parse.unmapped.length > 0)) && (
@@ -199,17 +197,6 @@ export default function HomeView({ examples, exclude }: { examples: Example[]; e
           </>}
         </section>
       )}
-      <details className="panel spec-wizard" onToggle={event => track("advanced_filters_toggle", { panel: "spec_wizard", open: event.currentTarget.open })}>
-        <summary className="spec-wizard-summary"><span>Spec wizard</span><span className="spec-wizard-open">Open ›</span></summary>
-        <p className="panel-hint">Know the specs you need? Filter the catalogue directly — or open the <a href="/wizard">full wizard page</a>.</p>
-        <WizardForm facets={facets} value={needs} onChange={setNeeds} loading={busy}
-          onSubmit={() => { begin("", "boards"); void executeWizard(needs, NO_SCROLL); }} />
-        <div className="spec-wizard-search"><h3 className="panel-title">Search</h3>
-          <p className="panel-hint">Know the name or a keyword? Free text plus exact filters.</p>
-          <SearchBox facets={facets} value={filters} onChange={setFilters} loading={busy}
-            onSubmit={() => { begin(filters.q || "", "boards"); void executeSearch(filters, NO_SCROLL); }} />
-        </div>
-      </details>
     </div>
   );
 }

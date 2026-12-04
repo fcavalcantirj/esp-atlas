@@ -88,28 +88,32 @@ test("the card carries the shelf's corner chevron, accent on hover", () => {
 
 const CARD = ".home-card";
 const CARD_HOVER = ".home-card:hover,\n.home-card:focus-visible";
-const SHELF = ".example-card";
-const SHELF_HOVER = ".example-card:hover,\n.example-card:focus-visible";
-// [what, foreground (selector, property), background (selector, property) or a token]
+const CONSOLE = ".flash-console";
+const BOARD_TILE = ".board-tile";
+// [what, foreground (selector, property), background (selector, property) or a token] — the home after IA-r1 (2026-12-03).
 const PAIRS: [string, [string, string], [string, string] | string][] = [
-  ["card name", [CARD, "color"], [CARD, "background"]],
-  ["card name on hover", [CARD, "color"], [CARD_HOVER, "background"]],
-  ["card description", [".home-card-desc", "color"], [CARD, "background"]],
-  ["card description on hover", [".home-card-desc", "color"], [CARD_HOVER, "background"]],
-  ["card count line", [".home-card-line", "color"], [CARD, "background"]],
-  ["card count line on hover", [".home-card:hover .home-card-line,\n.home-card:focus-visible .home-card-line", "color"], [CARD_HOVER, "background"]],
-  ["card glance", [".popularity-glance", "color"], [CARD, "background"]],
-  ["card glance on hover", [".popularity-glance", "color"], [CARD_HOVER, "background"]],
-  ["card monogram", [".home-card-mark--monogram", "color"], [".home-card-mark--monogram", "background"]],
-  ["shelf label", [".example-card-label", "color"], [SHELF, "background"]],
-  ["shelf label on hover", [".example-card-label", "color"], [SHELF_HOVER, "background"]],
-  ["shelf description", [".example-card-desc", "color"], [SHELF, "background"]],
-  ["shelf description on hover", [".example-card-desc", "color"], [SHELF_HOVER, "background"]],
-  ["shelf recipes line", [".example-card-reason", "color"], [SHELF, "background"]],
-  ["shelf recipes line on hover", [".example-card:hover .example-card-reason,\n.example-card:focus-visible .example-card-reason", "color"], [SHELF_HOVER, "background"]],
-  ["shelf glance on hover", [".popularity-glance", "color"], [SHELF_HOVER, "background"]],
-  ["\"All firmware\" link", [".example-group-seeall", "color"], "bg"],
-  ["\"Showing N of M\"", [".reveal-count", "color"], "bg"],
+  ["console sentence", [CONSOLE, "color"], [CONSOLE, "background"]],
+  ["console titlebar", [".console-titlebar", "color"], [CONSOLE, "background"]],
+  ["console board slot (inverted box)", [".console-slot--board select", "color"], [".console-slot--board select", "background-color"]],
+  ["console pane title", [".console-pane-title", "color"], [CONSOLE, "background"]],
+  ["console pane meta", [".console-pane-meta", "color"], [CONSOLE, "background"]],
+  ["console status", [".console-status", "color"], [CONSOLE, "background"]],
+  ["console monogram", [".console-mark--monogram", "color"], [".console-mark--monogram", "background"]],
+  ["console flash button", [".flash-console .flash-action-summary", "color"], [".flash-console .flash-action-summary", "background"]],
+  ["console flash button on hover", [".flash-console .flash-action-summary", "color"], [".flash-console .flash-action-summary:hover,\n.flash-console .flash-action-summary:focus-visible", "background"]],
+  ["console live line", [".console-live", "color"], [CONSOLE, "background"]],
+  ["section \"All\" link", [".console-section-all", "color"], "bg"],
+  ["roll tile name", [CARD, "color"], [CARD, "background"]],
+  ["roll tile name on hover", [CARD, "color"], [CARD_HOVER, "background"]],
+  ["roll tile count line", [".home-card-line", "color"], [CARD, "background"]],
+  ["roll tile count line on hover", [".home-card:hover .home-card-line,\n.home-card:focus-visible .home-card-line", "color"], [CARD_HOVER, "background"]],
+  ["roll rail mark", [".rail-mark", "color"], [CARD, "background"]],
+  ["roll glance", [".popularity-glance", "color"], [CARD, "background"]],
+  ["roll glance on hover", [".popularity-glance", "color"], [CARD_HOVER, "background"]],
+  ["roll monogram", [".home-card-mark--monogram", "color"], [".home-card-mark--monogram", "background"]],
+  ["board tile name", [BOARD_TILE, "color"], [BOARD_TILE, "background"]],
+  ["board tile count", [".board-tile-count", "color"], [BOARD_TILE, "background"]],
+  ["more-links row", [".home-more a", "color"], "bg"],
   ["menu panel controls", [".icon-btn", "color"], [".site-menu-panel", "background"]],
 ];
 

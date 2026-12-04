@@ -1,163 +1,300 @@
-/* The home page, mobile first (home revamp, docs/handovers/2026-12-01-home-revamp, PLAN-r1 approved 2026-12-03),
+/* The home, an information-architecture redesign in the owner's "Bold" Flash Console world (IA-r1, 2026-12-03),
    and the phone header every page shares. Imported from app/layout.tsx after globals.css.
-   lib/home-card-accent.test.ts recomputes every text pair below from the tokens (AA, both themes). */
+   The world: the old e2b.dev home the owner pointed at, made of this site's own tokens. Mono capitals, thin frames
+   titled like terminal panes, one orange (--accent) for the active state, the travelling dots and the flash button.
+   Motion reports state only (components/home/FlashConsole.tsx); globals.css stops every animation under
+   prefers-reduced-motion. lib/home-card-accent.test.ts recomputes every text pair below from the tokens (AA). */
 
-/* ---- The first screen: a one-line headline, then the most-wanted firmware ---------------------------------------
-   One card per row on a phone (each card a row: mark, full name, one-line description, then a meta row with the
-   "Flash guide · N boards" line and the GitHub glance), 2 columns from 640 px, 3 from 1024, 4 from 1400. A name is
-   never clamped: a long one wraps. */
-.home-intro--grid {
-  padding-block: clamp(0.75rem, 2vw, 1.75rem) clamp(0.5rem, 1.2vw, 1rem);
-  margin-bottom: clamp(0.5rem, 1.2vw, 1rem);
-  border-bottom: 0;
+.home-console { display: grid; gap: clamp(1rem, 3vw, 1.75rem); padding-block: clamp(0.75rem, 2.5vw, 1.75rem) 2rem; }
+
+/* ---- 1. The flash console: the first thing under the header ---------------------------------------------------- */
+.flash-console {
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--fg);
 }
-.home-intro--grid h1 { max-width: none; margin-bottom: 0; font-size: clamp(1.35rem, 4.2vw, 2.4rem); }
-@media (min-width: 1024px) { .home-intro--grid { display: block; } }
-
-.home-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.35rem;
-  grid-template-columns: minmax(0, 1fr);
-}
-@media (min-width: 640px) { .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; } }
-@media (min-width: 1024px) { .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1400px) { .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-.home-card {
-  position: relative;               /* the corner chevron (.home-card::after) */
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  grid-template-areas: "mark name" "mark desc" "meta meta";
+.console-titlebar {
+  display: flex;
   align-items: center;
-  gap: 0.05rem 0.75rem;
+  gap: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--font-data);
+  font-size: var(--t-xs);
+  letter-spacing: var(--track-label);
+  text-transform: lowercase;
+  color: var(--muted);
+}
+.console-titlebar-label { flex: 1; display: flex; align-items: center; gap: 0.6rem; }
+.console-titlebar-label::before,
+.console-titlebar-label::after { content: ""; flex: 1; border-top: 1px solid var(--border-strong); }
+.console-wheel { flex: none; fill: var(--fg); font-family: var(--font-data); }
+.console-wheel.is-busy { animation: console-spin 0.9s steps(12) infinite; transform-origin: 50% 50%; }
+@keyframes console-spin { to { transform: rotate(360deg); } }
+
+.console-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin: 0;
+  padding: clamp(0.75rem, 2.5vw, 1.25rem) clamp(0.75rem, 2.5vw, 1.25rem) 0.5rem;
+  font-family: var(--font-data);
+  font-size: clamp(1.15rem, 4.4vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.console-slot select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.2rem 1.6rem 0.2rem 0.55rem;
+  border: 1px solid var(--fg);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 0.85rem) 55%, calc(100% - 0.55rem) 55%;
+  background-size: 0.3rem 0.3rem;
+  background-repeat: no-repeat;
+}
+/* The board slot is the reference's inverted box. */
+.console-slot--board select { background-color: var(--fg); color: var(--bg); }
+.console-slot select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.console-slot select:disabled { cursor: progress; opacity: 0.7; }
+
+/* The path FIRMWARE → RECIPE → BOARD: three panes and two dotted links; the dots run only while a recipe exists. */
+.console-path {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1rem minmax(0, 1fr) 1rem minmax(0, 1fr);
+  align-items: stretch;
+  padding: 0.5rem clamp(0.75rem, 2.5vw, 1.25rem);
+}
+.console-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.55rem;
+  border: 1px dashed var(--border-strong);
+}
+.console-pane-title {
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.console-pane-name { margin: 0; font-weight: 600; font-size: var(--t-sm); line-height: 1.25; overflow-wrap: anywhere; }
+.console-pane-meta { margin: 0; font-family: var(--font-data); font-size: var(--t-xs); line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+.console-pane-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  font-family: var(--font-data);
+  font-size: var(--t-xs);
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.console-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+}
+.console-mark--image { background: #fff; }
+.console-mark--emoji { font-size: 2rem; line-height: 1; }
+.console-mark--monogram { background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 85%, var(--fg)); font-family: var(--font-data); font-weight: 600; }
+.console-status { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; font-family: var(--font-data); font-size: var(--t-sm); font-weight: 600; text-transform: uppercase; color: var(--fg); }
+.console-check { color: var(--fg); }
+.console-board-picture { display: grid; place-items: center; height: 5.5rem; }
+.console-board-picture .board-photo { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+
+.console-link { position: relative; align-self: center; height: 0; border-top: 1px dashed var(--border-strong); }
+.console-link i {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+.console-link.is-live i { opacity: 1; animation: console-dot 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.console-link.is-live i + i { animation-delay: 1.2s; }
+@keyframes console-dot { from { transform: translateX(-2px); } to { transform: translateX(calc(1rem - 3px)); } }
+
+.console-action { padding: 0.25rem clamp(0.75rem, 2.5vw, 1.25rem) 0.5rem; }
+/* The primary action is the firmware pages' own flash control, set as the console's one orange button. */
+.flash-console .flash-action-summary {
+  min-height: 44px;
+  border-color: var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--bg);
+}
+.flash-console .flash-action-summary:hover,
+.flash-console .flash-action-summary:focus-visible { background: color-mix(in srgb, var(--accent) 85%, var(--fg)); }
+.console-error { margin: 0 clamp(0.75rem, 2.5vw, 1.25rem); color: var(--fg); font-size: var(--t-sm); }
+
+.console-live {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  margin: 0.25rem clamp(0.75rem, 2.5vw, 1.25rem) 0;
+  padding-block: 0.5rem;
+  border-block: 1px dotted var(--border-strong);
+  font-family: var(--font-data);
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.console-ask { padding: 0.5rem clamp(0.75rem, 2.5vw, 1.25rem) clamp(0.75rem, 2.5vw, 1.25rem); }
+.console-ask .intent-prompt--compact { margin-top: 0; }
+.console-ask .intent-prompt-input,
+.console-ask .btn { min-height: 44px; }
+/* 44 px targets inside the console: the flash help keeps its 24 px ring, drawn inside a 44 px hit area. */
+.flash-console .help-tip-toggle {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  color: inherit;
+  background: radial-gradient(circle, transparent 11px, currentColor 11.5px 12.5px, transparent 13px);
+}
+
+/* ---- 2 and 3. The firmware roll and the board row: titled panes of the same console -------------------------- */
+.console-section { border: 1px solid var(--border-strong); padding: 0 clamp(0.75rem, 2.5vw, 1.25rem) clamp(0.75rem, 2.5vw, 1.25rem); }
+.console-section-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.console-section-title {
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+.console-section-title::before { content: "┤ "; color: var(--muted); }
+.console-section-title::after { content: " ├"; color: var(--muted); }
+.console-section-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-data);
+  font-size: var(--t-xs);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+}
+.console-section-all:hover, .console-section-all:focus-visible { text-decoration: underline; }
+
+.home-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .home-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.home-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  grid-template-areas: "mark meta" "name name";       /* the name gets the tile's full width: two lines at most */
+  align-content: start;
+  gap: 0.35rem 0.55rem;
   height: 100%;
-  padding: 0.45rem 0.75rem;
+  padding: 0.5rem;
   color: var(--fg);
   text-decoration: none;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px dashed var(--border-strong);
 }
 .home-card:hover,
-.home-card:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
-
-.home-card-mark {
-  grid-area: mark;
-  position: relative;
-  width: 2.25rem;
-  height: 2.25rem;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: calc(var(--radius) * 0.75);
-}
-/* A logo is scaled to fit, never cropped (a banner stays whole), on a light tile in both themes: projects draw
-   their marks for light backgrounds (Tasmota's dark wordmark vanished on the dark theme, 2026-11-30). */
-.home-card-mark--image { background: #fff; border: 1px solid var(--border); }
+.home-card:focus-visible { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+.home-card-mark { grid-area: mark; position: relative; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border-strong); }
+.home-card-mark--image { background: #fff; }
 .home-card-img { object-fit: contain; padding: 3px; }
 .home-card-mark--emoji { font-size: 1.5rem; line-height: 1; }
-/* The monogram's ink mixes 15% toward --fg, as the hover line does: --accent on --accent-soft was 4.08:1 in light. */
+/* The monogram's ink mixes 15% toward --fg: --accent on --accent-soft alone was 4.08:1 in light. */
 .home-card-mark--monogram {
   background: var(--accent-soft);
   color: color-mix(in srgb, var(--accent) 85%, var(--fg));
   font-family: var(--font-data);
   font-size: var(--t-sm);
   font-weight: 600;
-  letter-spacing: 0.02em;
 }
-.home-card-name {
-  grid-area: name;
-  font-size: var(--t-body);
-  font-weight: 600;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-  padding-right: 1rem;             /* room for the corner chevron, beside the name only */
-}
-/* the shelf's one-line description under the name (.example-card-desc) */
-.home-card-desc {
-  grid-area: desc;
-  font-size: var(--t-xs);
-  line-height: var(--lead-snug);
-  color: var(--muted);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-/* The meta row spans the whole card: the count line, then the glance; it wraps only when both cannot fit. */
-.home-card-meta {
-  grid-area: meta;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 0.75rem;
-  row-gap: 0.1rem;
-  margin-top: 0.15rem;
-}
-/* The count line and a corner chevron carry the accent, as on the "Run a firmware" shelf below (.example-card-reason,
-   .example-card::after; owner, 2026-11-30: "where's the orange details?"). On the hover tile (--accent-soft) the line
-   mixes 15% toward --fg so it stays AA in both themes: light 4.92:1, dark 6.51:1 (at rest 5.02 / 6.99 on --surface). */
+.home-card-name { grid-area: name; font-size: var(--t-sm); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.home-card-meta { grid-area: meta; display: flex; flex-direction: column; justify-content: center; gap: 0.1rem; min-width: 0; padding-right: 0.9rem; }
 .home-card-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-family: var(--font-data);
   font-size: var(--t-xs);
   color: var(--accent);
-  margin-right: auto;
   white-space: nowrap;
 }
 .home-card:hover .home-card-line,
 .home-card:focus-visible .home-card-line { color: color-mix(in srgb, var(--accent) 85%, var(--fg)); }
+.rail-mark { display: inline-flex; color: var(--accent); }
+.home-card .popularity-glance { font-size: var(--t-xs); }
+/* The tile shows the stars; forks and the "as of" stay in the glance's title and aria-label. */
+.home-card .popularity-glance > :not(:first-child) { display: none; }
 .home-card::after {
   content: "›";
   position: absolute;
-  top: 0.45rem;
-  right: 0.65rem;
+  top: 0.4rem;
+  right: 0.5rem;
   font-family: var(--font-data);
   font-size: var(--t-body);
   color: var(--muted);
 }
 .home-card:hover::after,
 .home-card:focus-visible::after { color: var(--accent); }
-.home-card .popularity-glance { font-size: var(--t-xs); }
-.home-grid-more { margin-top: 0.25rem; text-align: right; }
 
-.intent-prompt--compact { gap: 0; margin-top: clamp(1rem, 2.5vw, 1.75rem); }
-.intent-prompt--compact .intent-prompt-input { padding: 0.6rem 0.9rem; font-size: var(--t-body); }
-
-.home-standfirst {
-  margin-block: clamp(1.25rem, 3vw, 2.25rem);
-  padding-block: clamp(0.9rem, 2vw, 1.4rem);
-  border-block: 1px solid var(--border);
+.board-row-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; grid-auto-flow: column; grid-auto-columns: minmax(8.5rem, 40%); overflow-x: auto; scroll-snap-type: x mandatory; }
+@media (min-width: 900px) { .board-row-list { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; } }
+.board-row-list > li { scroll-snap-align: start; }
+.board-tile {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: center;
+  height: 100%;
+  padding: 0.6rem 0.5rem;
+  color: var(--fg);
+  text-decoration: none;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
 }
-.home-standfirst p { color: var(--muted); max-width: 62ch; line-height: 1.55; }
-.home-standfirst a { color: var(--fg); text-decoration: underline; text-underline-offset: 0.2em; }
+.board-tile:hover, .board-tile:focus-visible { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+.board-tile-picture { display: grid; place-items: center; width: 100%; height: 6rem; }
+.board-tile-picture .board-photo { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.board-tile-name { font-weight: 600; font-size: var(--t-sm); }
+.board-tile-count { font-family: var(--font-data); font-size: var(--t-xs); color: var(--muted); }
 
-/* ---- Tap targets: 44 px for the home's own controls (WCAG 2.5.8; a link inside a sentence is exempt) ---------- */
-.home-grid-more .example-group-seeall,
-.home .example-group-head .example-group-seeall { display: inline-flex; align-items: center; min-height: 44px; }
-.home .reveal-footer .btn { min-height: 44px; }
-.home .spec-wizard-summary { align-items: center; min-height: 44px; }
-
-/* ---- The "Run a firmware" shelf: only the firmware the grid does not show, as compact cards ---------------------
-   Label, a one-line description, then "Recipes for N boards" and the glance on one row; the glance's "GitHub repo ·
-   as of …" provenance stays in its title and aria-label (PopularityGlance scopeInTitle), as on the grid. */
-.example-group--firmware .example-card {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 0.75rem;
-  row-gap: 0.15rem;
-  padding-block: 0.6rem;
+.home-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.25rem; }
+.home-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-data);
+  font-size: var(--t-xs);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--fg);
+  text-decoration: none;
 }
-.example-group--firmware .example-card-label,
-.example-group--firmware .example-card-desc { flex: 1 0 100%; }
-.example-group--firmware .example-card-desc { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.example-group--firmware .example-card-reason { margin: 0 auto 0 0; white-space: nowrap; }
-@media (max-width: 639px) { .example-group--firmware .example-grid { gap: 0.4rem; } }
-/* --accent on the hover tile (--accent-soft) was 4.08:1 in light; the same 15% mix as the grid's line keeps it AA. */
-.example-card:hover .example-card-reason,
-.example-card:focus-visible .example-card-reason { color: color-mix(in srgb, var(--accent) 85%, var(--fg)); }
+.home-more a:hover, .home-more a:focus-visible { text-decoration: underline; }
 
 /* ---- Phones (< 768 px), every page: one header row of logo and Menu ---------------------------------------------
    The caption, the wrapped nav and the display settings (A− / A+, theme) give way to the menu; the panel holds the
