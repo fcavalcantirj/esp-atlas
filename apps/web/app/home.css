@@ -9,8 +9,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);   /* no child (a long select, a flash summary) may widen the page */
   gap: 1.5rem;
-  padding-block: 1.25rem 2rem;
+  padding-block: 1.25rem 0;
 }
+/* The footer follows the last section at the sections' own gap, not the page's long footer margin plus the home's
+   bottom padding (owner, 2026-12-04: "weird spacing between"). */
+body:has(main.home-console) .site-footer { margin-top: 1.5rem; }
 /* Nothing above the header (the owner's Bold comp, every page, 2026-12-03): the caption strip is gone site-wide. */
 .site-header-caption { display: none; }
 
@@ -173,10 +176,24 @@
 @keyframes console-dot { 0%, 100% { left: 0; } 50% { left: calc(100% - 10px); } }
 
 @media (min-width: 768px) {
-  .console-col--firmware { position: relative; }
-  .console-col--firmware .console-pane-title { position: absolute; top: 0; left: calc(7rem + 1.25rem); }
-  .console-col--firmware .console-fw { align-items: flex-start; }
-  .console-col--firmware .console-fw-text { padding-top: 2.4rem; }
+  /* One row of titles, one row of equal cards (owner, 2026-12-04: "bruce is slightly up - the whole card not aligned"):
+     the firmware logo, the recipe box and the board frame share their top, their height (7.5rem) and so their middle,
+     where both dotted links run. */
+  .console-path { grid-template-rows: auto 7.5rem; row-gap: 0.6rem; align-items: stretch; }
+  .console-col { display: contents; }
+  .console-col > .console-pane-title { grid-row: 1; align-self: end; }
+  .console-col--firmware > * { grid-column: 1; }
+  .console-col--recipe > * { grid-column: 3; }
+  .console-col--board > * { grid-column: 5; }
+  .console-fw, .console-recipe, .console-board { grid-row: 2; }
+  .console-path > .console-link { grid-row: 2; align-self: center; margin: 0; }
+  .console-path > .console-link:nth-child(2) { grid-column: 2; }
+  .console-path > .console-link:nth-child(4) { grid-column: 4; }
+  .console-fw { align-items: center; }
+  .console-mark { width: 7.5rem; height: 7.5rem; }
+  .console-recipe { align-content: center; }
+  .console-board { align-items: center; }
+  .console-board-picture { align-self: start; }   /* long board names may wrap their labels; the photo keeps the row's top */
 }
 
 /* The action: the firmware pages' own flash control (FlashAction), drawn as the comp's solid orange button. */
@@ -340,7 +357,8 @@
 
 /* ---- Phones: the comp's phone frame. Same composition, smaller type: three columns stay side by side. ---------- */
 @media (max-width: 767px) {
-  .home-console { gap: 1rem; padding-block: 0.75rem 1.5rem; }
+  .home-console { gap: 1rem; padding-block: 0.75rem 0; }
+  body:has(main.home-console) .site-footer { margin-top: 1rem; }
   .flash-console { padding: 0 0.75rem 0.85rem; }
   .console-titlebar {
     display: flex;

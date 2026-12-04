@@ -105,7 +105,7 @@ test("a phone shows the console with its action in the first screen, and the rol
 test("a desktop reads the console left to right, firmware → recipe → board, and the roll in six columns", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "desktop layout");
   await open(page);
-  const panes = await page.locator(".console-col").evaluateAll((els) => els.map((el) => {
+  const panes = await page.locator(".console-fw, .console-recipe, .console-board").evaluateAll((els) => els.map((el) => {
     const r = el.getBoundingClientRect(); return { top: Math.round(r.top), left: Math.round(r.left) };
   }));
   expect(panes).toHaveLength(3);
