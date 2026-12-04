@@ -303,6 +303,35 @@ that's a coverage hole to close, not a silent gap.
         `no_board_evidence`.
       - **Not yet read:** the rest of the hits behind the 1,000-hit cap. A narrower committed query is the
         way to reach them.
+  - **The zero-firmware board source (2026-12-04).** 59 of 123 boards have no recipe, so their pages offer no
+    firmware. This source searches GitHub for each such board's name and hands the hits to the **same** admit lane.
+    - **One search call per tick, for one board.** The boards are those with no recipe in this tree, ordered by
+      their impressions in the newest `docs/demand/<date>.json` (items that resolve to the board, plus its
+      `/parts/<id>` page), then by id. The UTC hour picks the board: `hours since epoch mod boards`. The query is
+      `"<board name>" in:name,description,readme`. The name is cut at its first `"` or `(`. Results are sorted by
+      stars, 30 per page. The settings are committed in `jr/admit_sources.json` (`discover_board`).
+    - **What a hit becomes.** Each hit is a candidate entry `{name, github, download: 0, source: "discover:<board>"}`.
+      It is judged exactly like any other candidate: floor, device evidence, board evidence, memory, holds.
+    - **The one difference.** When this source's candidate takes its board from the build evidence
+      (`device_evidence.board_from_targets`), the first recipe goes on `<board>` **if a build target names
+      `<board>`**. Otherwise it goes on the first catalogued target, as today. This is a preference among boards
+      the evidence already names, never a new gate. A README that merely mentions the board is not evidence
+      ("LOLIN S3" also matches a "LOLIN S3 Mini" README).
+    - **Prints:**
+      - `discover: <board> (N hits)` for the board searched;
+      - an admission ends `(source: discover:<board>)`;
+      - skips aggregate as `skipped N discover repos: …`;
+      - a failed search prints `discover: <board> search failed (<stderr>)` and the lane runs on.
+
+      `JR_ADMIT_DISCOVER=0` turns the source off with no call.
+    - **Measured 2026-12-04 [REAL]:**
+      - **Search:** for the 10 zero-firmware boards with the most impressions, the searches returned 47 new
+        repos whose README names the board.
+      - **Dry run:** this stage over those 47 would admit 10 new firmware.
+      - **Target boards:** today's choice put none of the 10 first recipes on the target board. Only 2 of the 10
+        repos name the target board in a build file; the other 8 only mention it in the README.
+      - **Expected yield:** this source grows firmware first, and adds about 1 or 2 recipes on the target board
+        per sweep of 10 boards.
   - **Only after the launcher backlog is drained** do the long-tail sources (below) matter for
     *new* firmware — they catch what never made it into the Launcher catalog.
 - **Manufacturer watch (Espressif, M5Stack, …):** the `espressif-products` /

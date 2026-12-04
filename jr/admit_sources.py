@@ -60,3 +60,19 @@ def fetch_ewt(gh, now: datetime, src: dict) -> tuple[list[dict], str | None]:
         out.append({"name": full.split("/", 1)[1], "github": f"https://github.com/{full}", "download": 0,
                     "source": f"{EWT}:{qid}"})
     return out, None
+
+
+# --- the zero-firmware board source (RED stubs: the contract is jr/test_admit_discover.py) -------------------
+def discover_boards(root, now):
+    raise NotImplementedError
+
+
+def discover_slot(now, boards):
+    raise NotImplementedError
+
+
+def _fetch_discover_impl(*a, **k):
+    raise NotImplementedError
+
+
+fetch_discover = _fetch_discover_impl
