@@ -169,6 +169,39 @@ thing is not proposed every hour. An eligible PR is never closed (it waits for t
 unreadable git or upstream closes nothing. The daily line shows Jr's open PRs as "Jr's own queue" and does not
 count them as waiting on a person; only `needs-human` on one of Jr's PRs, or a stuck incident, does.
 
+### 1g. A production that breaks after promotion rolls itself back (2026-12-04)
+
+2026-12-04 19:17Z–19:52Z every `/api/*` route answered 500; the runner's uptime probe saw it from 19:2xZ and could
+only post to Telegram, and a person rolled back by hand. `jr/uptime.py` is that probe, in the repo, and it acts.
+The `uptime` job (`ops/runner/jobs.json`, every 5 minutes) runs it once per run; it keeps its state in
+`$JR_STATE_DIR/uptime.json`.
+
+- **Probe.** `GET` `/api/health`, `/api/status` and `/api/parts?limit=1` on the site (`JR_SITE_URL`, default
+  `https://esp-atlas.com`). Healthy = all three answer 200; a transport error counts as a failure. Before counting a
+  failure, a control request to `https://api.vercel.com/` must get any HTTP answer: when the control fails too, the
+  runner is offline, the run counts nothing and acts on nothing.
+- **Last good.** On a healthy probe Jr reads the deployment that serves the site (`vercel inspect <host>
+  --format=json`) and records its id as the last good one; the failure count goes back to 0.
+- **Rollback — exactly when.** On the second consecutive failed probe of an incident, and only then, Jr runs
+  `vercel rollback <last good> --yes` when ALL of these hold: `JR_ROLLBACK` is not `0`; `VERCEL_TOKEN` is set; no
+  rollback was attempted in the last 60 minutes; a last good id is recorded; and the deployment serving the site now
+  is a different one (same id = not a deploy problem). Any one missing → the same incident is posted as an alert
+  only, naming which condition stopped it. A third and later failure of the same incident does nothing more.
+- **One post per incident** to Telegram and to the ledger room (`JR_LEDGER_ROOM`): the failed routes and statuses,
+  the serving and last good ids, what Jr did (rolled back, rollback failed with its exit code, or alert only and why).
+  A failed rollback still starts the 60-minute window.
+- **After a rollback, production is pinned.** Vercel turns off automatic production promotion after a rollback: a
+  newer git build sits Ready and unserved until `vercel promote` (measured 2026-12-04). Jr records `paused` with the
+  rolled-back id. While paused, each healthy probe lists production deployments (`vercel ls <project> --environment
+  production --format=json`); for the newest Ready one created after the rollback it probes the same three routes on
+  that deployment's URL with the protection-bypass header (`VERCEL_AUTOMATION_BYPASS_SECRET`; deployment URLs answer
+  302 without it). All 200 → `vercel promote <id> --yes`, `paused` cleared, one post. Without the bypass secret, or
+  when that build fails its probe, Jr posts once per build "<id> is Ready and unserved: a person runs `vercel promote
+  <id>`" and stays paused.
+- **Switch.** `JR_ROLLBACK=0` is the instant kill: probes and posts continue, no rollback and no promote runs. With
+  no `VERCEL_TOKEN` (the runner today) the job is alert-only by construction.
+- `GUARD`'s daily status check keeps its role (pages, not only the API).
+
 ## 2. Known causes — handled in code, no model
 
 | Signal | Action |

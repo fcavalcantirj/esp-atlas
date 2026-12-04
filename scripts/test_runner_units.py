@@ -47,9 +47,9 @@ def rendered(tmp_path) -> Path:
 
 def test_the_list_holds_every_jr_job_on_the_runner_once():
     names = [j["name"] for j in JOBS]
-    assert len(names) == len(set(names)) == 10
+    assert len(names) == len(set(names)) == 11
     assert set(names) == {"counts", "review", "tick", "build-targets", "heal", "demand", "daily", "telemetry",
-                          "relay", "lab"}
+                          "relay", "lab", "uptime"}
 
 
 def test_every_job_renders_with_no_placeholder_left(tmp_path):

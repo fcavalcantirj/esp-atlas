@@ -97,6 +97,17 @@
    "workdir": "@EXEC_CLONE@", "exec": "@PYTHON@ jr/relay.py --clone @EXEC_CLONE@",
    "scan": ["jr/relay.py"],
    "env_files": ["keys"], "secrets": ["GH_TOKEN"], "settings": ["GITHUB_REPOSITORY"], "defaults_ok": [],
-   "state": [], "fresh_hours": 50}
+   "state": [], "fresh_hours": 50},
+
+  {"name": "uptime", "step": 9, "replaces": "the operator's esp-atlas-uptime probe (every 5 min), after two natural runs of this job",
+   "on_calendar": "*-*-* *:00/5:00 UTC", "timeout_min": 4,
+   "workdir": "@JR_CLONE@", "exec": "@PYTHON@ -I jr/uptime.py",
+   "scan": ["jr/uptime.py", "jr/notify.py"],
+   "env_files": ["keys"],
+   "secrets": ["VERCEL_TOKEN", "VERCEL_AUTOMATION_BYPASS_SECRET", "TELEGRAM_BOT_TOKEN", "TELEGRAM_HOME_CHANNEL"],
+   "settings": ["JR_STATE_DIR", "JR_SOLVR", "JR_LEDGER_ROOM", "JR_VERCEL", "JR_VERCEL_SCOPE"],
+   "files": [".config/solvr/rooms.json"],
+   "defaults_ok": ["JR_ROLLBACK", "JR_SITE_URL", "JR_VERCEL_PROJECT", "TELEGRAM_CHAT_ID"],
+   "state": ["(JR_STATE_DIR)/uptime.json"], "fresh_hours": 1}
  ]
 }
