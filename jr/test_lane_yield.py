@@ -76,3 +76,16 @@ def test_the_tick_report_prints_the_inputs():
     text = ly.report(latest, ly.backfill_share(latest))
     assert "complete 2.0/page (8 pages)" in text and "grow 8.0/page (148 pages)" in text and "backfill share 0.2" in text
     assert "gauge split" in ly.report({"grow": {"per_page": 8.0, "pages": 148, "week": "2026-W49"}}, None)
+
+
+def test_pending_rows_come_from_the_newest_outcomes_file_once_a_week(tmp_path):
+    from datetime import date as _date
+    ledger, state = tmp_path / "lane-yield.jsonl", tmp_path / "state"
+    state.mkdir()
+    (state / "outcomes-2026-12-03.json").write_text(json.dumps([cohort("tick", "added", "2026-W46", 1, post14=1)]))
+    (state / "outcomes-2026-12-04.json").write_text(json.dumps(COHORTS))
+    rows = ly.pending_rows(ledger, state, _date(2026, 12, 4))
+    assert {r["source"] for r in rows} == {"outcomes-2026-12-04.json"} and rows[0]["week"] == "2026-W49"
+    ly.append_week(ledger, rows)
+    assert ly.pending_rows(ledger, state, _date(2026, 12, 5)) == []          # same ISO week: nothing new
+    assert ly.pending_rows(tmp_path / "x.jsonl", tmp_path / "empty", _date(2026, 12, 4)) == []   # no outcomes file yet

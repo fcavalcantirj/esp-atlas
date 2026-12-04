@@ -93,6 +93,7 @@ import demand_signal  # noqa: E402
 import review_routing  # noqa: E402
 import steering  # noqa: E402
 import yield_ledger  # noqa: E402
+import lane_yield  # noqa: E402
 import admit_progress  # noqa: E402
 import ci_watch  # noqa: E402
 import review_memory  # noqa: E402
@@ -1023,8 +1024,17 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
             except Exception as e:  # noqa: BLE001 — a report/steer step must never abort the tick
                 r.yields = None
                 r.warnings.append(f"yield ledger unreadable: {type(e).__name__}: {e}")
+            # 5a'. the lane yield wire (jr/lane_yield.py): COMPLETE vs GROW by their measured 14-day impressions, once
+            #      both have a row in docs/telemetry/lane-yield.jsonl; until then the gauge band stands. Never aborts.
+            lane_latest, yield_share = {}, None
+            try:
+                lane_latest = lane_yield.latest(lane_yield.read_rows(root / lane_yield.RELPATH))
+                yield_share = lane_yield.backfill_share(lane_latest)
+            except Exception as e:  # noqa: BLE001
+                r.warnings.append(f"lane yield unreadable: {type(e).__name__}: {e}")
             split = allocator.allocate(r.boards_pct, steer_cfg["hourly_units"], bias=bias, yields=r.yields,
-                                       window_ticks=ycfg["window_ticks"], floor_units=ycfg["floor_units"])
+                                       window_ticks=ycfg["window_ticks"], floor_units=ycfg["floor_units"],
+                                       yield_share=yield_share)
             steer = f" · demand bias {bias:+g}" if bias else ""
             ytxt = ""
             if r.yields and r.yields.get("ticks_in_window"):      # no rows yet: nothing to steer by, nothing claimed
@@ -1034,8 +1044,10 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
                 if r.stall:
                     r.warnings.append("stall: " + ", ".join(f"{lane} produced nothing over {n} ticks"
                                                             for lane, n in r.stall["stall_ticks"].items()))
+            lane_txt = lane_yield.report(lane_latest, yield_share)
             r.allocation = (f"boards {r.boards_pct:.1f}% -> "
-                            f"backfill {split['backfill']} / firmware {split['firmware']} (hourly){steer}{ytxt}")
+                            f"backfill {split['backfill']} / firmware {split['firmware']} (hourly){steer}{ytxt}"
+                            + (f" · {lane_txt}" if lane_txt else ""))
             r.split = dict(split)
             stages = list(stages) + hourly_stages(split)
         else:
@@ -1108,6 +1120,19 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
                                          "value": None})
             except Exception as e:  # noqa: BLE001
                 r.warnings.append(f"yield ledger write failed: {type(e).__name__}: {e}")
+            # 6b'. the lane yield ledger (jr/lane_yield.py): this ISO week's rows from the outcome loop's newest cohort
+            #      file in the runner's state dir, once a week; it rides the tick's commit like the ledger above.
+            try:
+                lane_rows = lane_yield.pending_rows(root / lane_yield.RELPATH, lane_yield.state_dir(), now.date())
+                if lane_rows and not dry_run:
+                    lane_yield.append_week(root / lane_yield.RELPATH, lane_rows)
+                    if lane_yield.RELPATH not in r.extra_paths:
+                        r.extra_paths.append(lane_yield.RELPATH)
+                elif lane_rows:
+                    r.dry_writes.append({"path": lane_yield.RELPATH, "field": f"{len(lane_rows)} lane row(s) {lane_rows[0]['week']}",
+                                         "value": None})
+            except Exception as e:  # noqa: BLE001
+                r.warnings.append(f"lane yield write failed: {type(e).__name__}: {e}")
             # 6d. the audit block's demand-work counts (SPEC-espatlas-jr.md §3d rule 5): receipts by class/state
             try:
                 r.work_audit = work_audit(root / "docs" / "demand" / "work-receipts.json")
