@@ -57,6 +57,8 @@ FETCH_MAX_BYTES = 8_000_000
 
 # The fields this backfill can ground, in write order (also the frontmatter order).
 BACKFILL_FIELDS = ("download_mode", "usb_serial", "getting_started", "images")
+# A field source whose board record cites no page for it: nothing was fetched (not doc_unreachable).
+NO_SOURCE_PAGE = "no_source_page"
 
 
 # ─── vendor doc-URL resolver layer (moved to jr/board_doc_resolvers.py) ────────
@@ -432,6 +434,7 @@ from board_manifest import (  # noqa: E402
 # The PlatformIO manifest (G3a) and the Arduino-ESP32 boards.txt (G3b), both at pinned commits, are
 # CORROBORATION ONLY (owner mandate G3): consulted and cited, never written.
 import board_corroboration  # noqa: E402
+from vendor_extractors import FIELD_SOURCES  # noqa: E402
 from board_image_extractors import (  # noqa: E402,F401
     IMAGE_EXTRACTORS,
     extract_images,
@@ -546,6 +549,7 @@ def backfill_board(path: Path, data_root: Path, fetch, today: str, write: bool =
 
     res, url = _fetch_first(resolver(board_id, soc), fetch)
     extracted, vendor_reasons = _ground_from_vendor(res, url, missing, brand)
+    citations = {f: url for f in extracted}
 
     # The toolchain sources only corroborate the vendor's board-specific values: a value of theirs
     # is never written, and one that disagrees withholds the vendor's and routes it to review.
@@ -554,16 +558,23 @@ def backfill_board(path: Path, data_root: Path, fetch, today: str, write: bool =
     review = board_corroboration.needs_review(corroboration)
     for field in review:
         del extracted[field]
+        del citations[field]
         vendor_reasons[field] = board_corroboration.NEEDS_REVIEW
-    citations = {f: url for f in extracted}
+    # after the review: a usb_serial withheld every run must not keep the field sources waiting forever
+    sourced = _ground_from_field_sources(fm, brand, missing, extracted, fetch)
+    extracted.update(sourced["values"])
+    citations.update({f: sourced["url"] for f in sourced["values"]})
+    if sourced["url"] and (sourced["values"] or res is None):
+        url = sourced["url"]  # the document this run read for the board
     field_reasons = _field_reasons(missing, extracted, vendor_reasons,
-                                   board_corroboration.source_reasons(toolchain, corroboration))
+                                   {**sourced["reasons"],
+                                    **board_corroboration.source_reasons(toolchain, corroboration)})
     checked = {"corroboration": corroboration, "needs_review": review,
                "field_reasons": field_reasons}
 
     if not extracted:
         reason = ("needs-review" if review else
-                  "doc-unreachable" if res is None else "nothing-groundable")
+                  "doc-unreachable" if res is None and not sourced["read"] else "nothing-groundable")
         return {**base, "status": "skipped", "reason": reason, "url": url, **checked}
 
     if write:
@@ -602,6 +613,44 @@ def _ground_from_vendor(res: dict | None, url: str | None, missing: list[str],
     reasons = {f: SOURCE_GATED if f in gated else _vendor_miss_reason(f, text, raw)
                for f in missing if f not in extracted}
     return extracted, reasons
+
+
+def _ground_from_field_sources(fm: dict, brand: str, missing: list[str], extracted: dict, fetch) -> dict:
+    """{"values", "url", "read", "reasons"} from the brand's field sources (jr/vendor_extractors) for the missing
+    fields the vendor doc left unfilled: `url` the page read (or the last one tried), `read` whether one fetched.
+    One cited document per board per run: when the vendor doc grounded a gated field the field sources wait for a
+    later run, so every gated field a backfill PR adds for a board cites the one url the trusted gate
+    (scripts/check_claims.py) re-derives."""
+    out: dict = {"values": {}, "url": None, "read": False, "reasons": {}}
+    sources = FIELD_SOURCES.get(brand, {})
+    todo = [f for f in missing if f in sources and f not in extracted]
+    if not todo or any(f in GATED_FIELDS for f in extracted):
+        return out
+    raw = text = None
+    for field in todo:
+        src = sources[field]
+        candidates = src.candidates(fm)
+        if out["read"]:
+            if out["url"] not in candidates:
+                continue  # another page: a later run
+        elif not candidates:
+            out["reasons"].setdefault(src.name, {})[field] = NO_SOURCE_PAGE
+            continue
+        else:
+            res, u = _fetch_first(candidates, fetch)
+            out["url"] = u or out["url"]
+            if res is None:
+                out["reasons"].setdefault(src.name, {})[field] = DOC_UNREACHABLE
+                continue
+            out["read"] = True  # the one page of this run: a later field reads it or waits
+            raw = res.get("text", "")
+            text = _visible_text(raw)
+        value = src.extract(text)
+        if value is None:
+            out["reasons"].setdefault(src.name, {})[field] = _vendor_miss_reason(field, text, raw)
+        else:
+            out["values"][field] = value
+    return out
 
 
 # A page that MENTIONS a field's topic but grounds nothing is a no_pattern_match (an extractor
