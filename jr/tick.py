@@ -93,6 +93,7 @@ import demand_signal  # noqa: E402
 import review_routing  # noqa: E402
 import steering  # noqa: E402
 import yield_ledger  # noqa: E402
+import judge_store  # noqa: E402
 import lane_yield  # noqa: E402
 import admit_progress  # noqa: E402
 import ci_watch  # noqa: E402
@@ -1133,6 +1134,20 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
                                          "value": None})
             except Exception as e:  # noqa: BLE001
                 r.warnings.append(f"lane yield write failed: {type(e).__name__}: {e}")
+            # 6b''. GUARD's daily snapshots (jr/judge_store.py): each day's file from the runner's state dir that is not in
+            #       docs/telemetry/judge/ yet rides the tick's commit, so git is the judge's time series.
+            try:
+                for src, dest in judge_store.pending_snapshots(root / judge_store.RELDIR, judge_store.state_dir()):
+                    rel = f"{judge_store.RELDIR}/{dest.name}"
+                    if dry_run:
+                        r.dry_writes.append({"path": rel, "field": "GUARD snapshot", "value": None})
+                        continue
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    dest.write_text(src.read_text())
+                    if rel not in r.extra_paths:
+                        r.extra_paths.append(rel)
+            except Exception as e:  # noqa: BLE001
+                r.warnings.append(f"GUARD snapshot copy failed: {type(e).__name__}: {e}")
             # 6d. the audit block's demand-work counts (SPEC-espatlas-jr.md §3d rule 5): receipts by class/state
             try:
                 r.work_audit = work_audit(root / "docs" / "demand" / "work-receipts.json")
