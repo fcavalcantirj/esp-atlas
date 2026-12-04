@@ -76,11 +76,12 @@ test("by board lists the boards with recipes, with their firmware count, and no 
   await expect(page.locator('section.board-row a[href="/boards"]')).toBeVisible();
 });
 
-test("what left the home is one link away: wizard, compare, atlas, chips, brands", async ({ page }) => {
+test("what left the home is one link away in the site footer, with no second link strip above it", async ({ page }) => {
   await open(page);
   await expect(page.locator(".example-group, details.spec-wizard, #browse-firmware, #browse-chip, #browse-brand")).toHaveCount(0);
-  for (const href of ["/wizard", "/compare", "/atlas", "/socs", "/brands"]) {
-    await expect(page.locator(`main a[href="${href}"]`).first()).toBeVisible();
+  await expect(page.locator("main nav")).toHaveCount(0);
+  for (const href of ["/compare", "/atlas", "/brands", "/boards", "/firmware", "/how-we-work"]) {
+    await expect(page.locator(`footer a[href="${href}"]`).first()).toBeVisible();
   }
 });
 
