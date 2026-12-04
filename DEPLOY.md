@@ -157,6 +157,31 @@ curl https://<your-deployment>/sitemap.xml
 `/api/health` returns `{"status": "ok", "count": <n>}` once the function has
 built its SQLite index from the bundled `data/` on cold start.
 
+## Promotion gate (2026-12-04)
+
+From 19:17Z to 19:52Z on 2026-12-04, every `/api` route answered 500: Vercel promoted a production build the moment it
+was built, and nothing probed it first. Since then, Vercel's
+[Deployment Checks](https://vercel.com/docs/deployment-checks) hold each production deployment until the GitHub
+check **`Vercel - esp-atlas: api-probe`** passes; Vercel then assigns the production domains itself.
+
+- **`.github/workflows/deploy-check.yml`** runs on Vercel's `repository_dispatch` event `vercel.deployment.ready`
+  (production only). It probes the new deployment's own URL with `apps/web/scripts/probe-deployment.mjs`:
+  `/api/health`, `/api/status` and `/api/parts?limit=1` must each answer 200 within 3 tries, 10 s apart. A redirect
+  or a hang fails.
+- Vercel's status action (pinned by commit) reports the result on the deployed commit. The workflow holds no Vercel
+  token and never deploys, promotes or rolls back anything. Ignored builds (`scripts/ignore-build.sh`) never reach it.
+- Until the secret below exists, the job prints one line, `deploy-check skipped: VERCEL_AUTOMATION_BYPASS_SECRET is
+  not set`, and passes.
+
+**Owner setup, in this order:**
+1. Copy the project's Protection Bypass for Automation secret into the GitHub secret
+   `VERCEL_AUTOMATION_BYPASS_SECRET`.
+2. Enable the check under Deployment Checks, with auto-aliasing left ON.
+
+**Acceptance:** a push to `main` shows the check on the commit; Vercel's deployment stays "queued for promotion"
+until it passes. A deployment whose probe fails is never promoted. Force Promote in the deployment's page bypasses the
+check (Vercel's documented escape hatch).
+
 ## Jr's merge switches (2026-11-17)
 
 Jr merges its own demand PRs (`jr/research-*`) through the `demand-canary` job in `validate.yml` when two
