@@ -27,6 +27,8 @@ export interface ConsoleLive {
   boards: number | null;
   recipes: number;
   newest: { id: string; verified: string } | null;
+  /** This week's catalog changes from git at build (lib/changes.ts); null when the build had no history. */
+  week?: { added: number; updated: number } | null;
 }
 
 const nameOf = (e: FirmwareExample | undefined, id: string) => e?.name || e?.label.replace(/^Run /, "") || id;
@@ -220,6 +222,9 @@ export default function FlashConsole({ firmware, initial, firmwareCounts, boardN
         {live.boards ? <span>{plural(live.boards, "BOARD", "BOARDS")}</span> : null}
         <span>{plural(live.recipes, "RECIPE", "RECIPES")}</span>
         {live.newest && <span>newest: {live.newest.id} · verified {live.newest.verified}</span>}
+        {live.week && live.week.added + live.week.updated > 0 && (
+          <span><Link href="/status#factory">this week +{live.week.added} · {live.week.updated} updated</Link></span>
+        )}
       </p>
 
     </section>

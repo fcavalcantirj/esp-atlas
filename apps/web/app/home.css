@@ -457,6 +457,12 @@ body:has(main.home-console) .site-footer { margin-top: 1.5rem; }
 .boards-more-button:hover, .boards-more-button:focus-visible { background: var(--fg); color: var(--bg); }
 .boards-more-left { color: inherit; opacity: 0.85; }
 
+/* ---- /status: the factory block, and the home's "this week" link (ALIVE, docs/DARK-FACTORY.md) ----------------- */
+.factory-body { padding: 0.75rem 1rem 1rem; font-family: var(--font-data); font-size: var(--t-sm); line-height: 1.6; }
+.factory-line { margin: 0 0 0.4rem; }
+.factory-kind { margin: 0.2rem 0; overflow-wrap: anywhere; }
+.factory-kind a, .console-live a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+
 /* ---- The header nav, every page (the owner's Bold comp): mono links joined by dots --------------------------------- */
 @media (min-width: 768px) {
   .site-header .site-nav .nav-link { font-family: var(--font-data); font-size: var(--t-sm); }
