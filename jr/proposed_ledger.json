@@ -7343,12 +7343,13 @@
       "timestamp": "2026-11-27T08:00:32.923383+00:00"
     },
     "launcher-1897200000000000622": {
+      "expired_at": "2026-12-04T11:00:57.064108+00:00",
       "expires": "2026-12-04T11:00:32.872945+00:00",
       "id": "launcher-1897200000000000622",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'aura msx user:altaris'",
       "repo": "launcher:1897200000000000622",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
     "launcher-1897200000000000644": {
@@ -7893,12 +7894,13 @@
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
     },
     "launcher-1897200000000001047": {
+      "expired_at": "2026-12-04T11:00:57.064108+00:00",
       "expires": "2026-12-04T11:00:32.872945+00:00",
       "id": "launcher-1897200000000001047",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'ttgo user:mastadima'",
       "repo": "launcher:1897200000000001047",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
     "launcher-1897200000000001048": {
@@ -10329,12 +10331,13 @@
       "timestamp": "2026-11-22T20:00:33.232813+00:00"
     },
     "launcher-1897200000000002817": {
+      "expired_at": "2026-12-04T11:00:57.064108+00:00",
       "expires": "2026-12-04T11:00:32.872945+00:00",
       "id": "launcher-1897200000000002817",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'usb keyboard hid user:javicar31'",
       "repo": "launcher:1897200000000002817",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
     "launcher-1897200000000002818": {
@@ -11651,12 +11654,13 @@
       "timestamp": "2026-11-28T01:00:34.210679+00:00"
     },
     "launcher-2111434190861193217": {
+      "expired_at": "2026-12-04T11:00:57.064108+00:00",
       "expires": "2026-12-04T11:00:32.872945+00:00",
       "id": "launcher-2111434190861193217",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bruce user:domka'",
       "repo": "launcher:2111434190861193217",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
     "launcher-2111778955439984641": {
@@ -12169,12 +12173,13 @@
       "timestamp": "2026-11-29T20:00:33.388002+00:00"
     },
     "launcher-2123874075002486786": {
+      "expired_at": "2026-12-04T11:00:57.064108+00:00",
       "expires": "2026-12-04T11:00:32.872945+00:00",
       "id": "launcher-2123874075002486786",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'watch user:fc88a'",
       "repo": "launcher:2123874075002486786",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
     "launcher-2124005308617408513": {
@@ -15934,7 +15939,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-04T10:00:56.808869+00:00"
+      "timestamp": "2026-12-04T11:00:57.064108+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
