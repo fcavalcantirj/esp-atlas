@@ -1,0 +1,16 @@
+{
+  "_note": "GUARD thresholds (docs/DARK-FACTORY.md 'When the judge moves: GUARD'); printed with every verdict. Changed only by a reviewed PR.",
+  "watch": -0.10,
+  "alarm": -0.20,
+  "up": 0.10,
+  "spike_high": 2.5,
+  "spike_low": 0.4,
+  "min_base_7d": 100,
+  "_why_min_base_7d": "A weekly count is roughly Poisson: a 20% drop exceeds two standard deviations only when the base week holds >= 100 (0.2B >= 2*sqrt(B)). Measured 2026-11-02..12-01: weekly clicks 30-85 in early November (a -25..-43% week was noise in a growth month), about 150 by late November; engaged sessions 80-120 a week.",
+  "page_alarm_min_clicks_28d": 20,
+  "page_alarm_drop": 0.5,
+  "indexed_alarm": -0.05,
+  "_why_indexed": "Search Console's sitemap API reports indexed 0 (submitted 348) on 2026-12-04; the proxy is the number of pages with >= 1 impression over 28 days.",
+  "uptime_fails_alarm": 2,
+  "align_min_impressions": 50
+}

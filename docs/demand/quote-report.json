@@ -1,23 +1,8 @@
 {
  "version": 1,
- "date": "2026-11-28",
+ "date": "2026-12-03",
  "complete": true,
  "records": [
-  {
-   "record": "data/boards/adafruit/adafruit-feather-esp32-c6/board.md",
-   "id": "adafruit-feather-esp32-c6",
-   "urls": [
-    "https://www.adafruit.com/product/5933",
-    "https://learn.adafruit.com/adafruit-esp32-c6-feather/overview",
-    "https://learn.adafruit.com/adafruit-esp32-c6-feather/pinouts",
-    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
-    "https://learn.adafruit.com/adafruit-esp32-c6-feather",
-    "https://cdn-learn.adafruit.com/assets/assets/000/139/939/medium800/adafruit_products_Adafruit_Feather_ESP32-C6_PrettyPins_2.png?1758739123"
-   ],
-   "quotes": [
-    "built in USB Serial core"
-   ]
-  },
   {
    "record": "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md",
    "id": "adafruit-feather-esp32-s2-tft",
@@ -63,20 +48,6 @@
    ]
   },
   {
-   "record": "data/boards/dfrobot/firebeetle-2-esp32-c6/board.md",
-   "id": "firebeetle-2-esp32-c6",
-   "urls": [
-    "https://wiki.dfrobot.com/dfr1075/",
-    "https://documentation.espressif.com/esp32-c6_datasheet_en.html",
-    "https://dfimg.dfrobot.com/wiki/20576/DFR1075_firebeetle-esp32-c6-microcontroller_schematics_v1.zip",
-    "https://wiki.dfrobot.com/dfr1075",
-    "https://dfimg.dfrobot.com/5d57611a3416442fa39bffca/wiki/1fa8b29bf6d340347ccdc39f4648b949_0x0.png.webp"
-   ],
-   "quotes": [
-    "Digital I/O: x19"
-   ]
-  },
-  {
    "record": "data/boards/elecrow/elecrow-crowpanel-esp32-s3-579-epaper/board.md",
    "id": "elecrow-crowpanel-esp32-s3-579-epaper",
    "urls": [
@@ -88,32 +59,6 @@
     "8 MB Flash, 8 MB PSRAM",
     "BAT interface (SH1.0-2P connector)",
     "elecrow_crowpanel_579"
-   ]
-  },
-  {
-   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
-   "id": "lilygo-t5-epaper-s3-pro",
-   "urls": [
-    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://lilygo.cc/products/t5-e-paper-s3-pro",
-    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
-   ],
-   "quotes": [
-    "lilygo_t5_epd_s3_pro"
-   ]
-  },
-  {
-   "record": "data/boards/m5stack/m5atom-lite/board.md",
-   "id": "m5atom-lite",
-   "urls": [
-    "https://docs.m5stack.com/en/core/ATOM%20Lite",
-    "https://documentation.espressif.com/esp32-pico_series_datasheet_en.html",
-    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
-    "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/m5stack-atom.json"
-   ],
-   "quotes": [
-    "PIN Interface: G19, G21, G22, G23, G25, G33"
    ]
   },
   {
@@ -150,18 +95,6 @@
    "quotes": [
     "PORT.A | G13 | G15",
     "PORT.B | G2 | G1"
-   ]
-  },
-  {
-   "record": "data/boards/m5stack/m5nanoc6/board.md",
-   "id": "m5nanoc6",
-   "urls": [
-    "https://docs.m5stack.com/en/core/M5NanoC6",
-    "https://documentation.espressif.com/esp32-c6_datasheet_en.html",
-    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt"
-   ],
-   "quotes": [
-    "Grove Maximum Output Current: DC 5V@600mA (depends on USB supply)"
    ]
   },
   {
@@ -239,32 +172,6 @@
    ]
   },
   {
-   "record": "data/boards/waveshare/waveshare-esp32-s3-rlcd-42/board.md",
-   "id": "waveshare-esp32-s3-rlcd-42",
-   "urls": [
-    "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.waveshare.com/ESP32-S3-RLCD-4.2",
-    "https://docs.waveshare.com/assets/images/ESP32-S3-RLCD-4.2-IntfIntro-e8c3e55b4a4e70e8df616f3c7682ae6a.webp"
-   ],
-   "quotes": [
-    "waveshare_rlcd42"
-   ]
-  },
-  {
-   "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
-   "id": "waveshare-esp32-s3-touch-lcd-349",
-   "urls": [
-    "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49",
-    "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp"
-   ],
-   "quotes": [
-    "waveshare_touch_lcd_349"
-   ]
-  },
-  {
    "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
    "id": "esp32-c6-devkitc-1__ruview",
    "urls": [
@@ -304,6 +211,20 @@
    ],
    "quotes": [
     "with and without headers"
+   ]
+  },
+  {
+   "record": "data/boards/dfrobot/firebeetle-2-esp32-c6/board.md",
+   "id": "firebeetle-2-esp32-c6",
+   "urls": [
+    "https://wiki.dfrobot.com/dfr1075/",
+    "https://documentation.espressif.com/esp32-c6_datasheet_en.html",
+    "https://dfimg.dfrobot.com/wiki/20576/DFR1075_firebeetle-esp32-c6-microcontroller_schematics_v1.zip",
+    "https://wiki.dfrobot.com/dfr1075",
+    "https://dfimg.dfrobot.com/5d57611a3416442fa39bffca/wiki/1fa8b29bf6d340347ccdc39f4648b949_0x0.png.webp"
+   ],
+   "quotes": [
+    "Digital I/O: x19"
    ]
   },
   {
@@ -438,31 +359,6 @@
    ]
   },
   {
-   "record": "data/boards/lilygo/lilygo-t-embed/board.md",
-   "id": "lilygo-t-embed",
-   "urls": [
-    "https://www.lilygo.cc/products/t-embed",
-    "https://github.com/Xinyuan-LilyGO/T-Embed/blob/main/schematic/schematic.pdf",
-    "https://lilygo.cc/products/t-embed",
-    "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Embed/main/image/T-Embed1.png"
-   ],
-   "quotes": [
-    "2.54 x 8pin GPIO interface"
-   ]
-  },
-  {
-   "record": "data/boards/lilygo/lilygo-t-qt-pro/board.md",
-   "id": "lilygo-t-qt-pro",
-   "urls": [
-    "https://www.lilygo.cc/products/t-qt-pro",
-    "https://lilygo.cc/products/t-qt-pro",
-    "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-QT/main/image/pinmap_en.jpg"
-   ],
-   "quotes": [
-    "Onboard functions"
-   ]
-  },
-  {
    "record": "data/boards/lilygo/lilygo-t-watch-s3/board.md",
    "id": "lilygo-t-watch-s3",
    "urls": [
@@ -473,6 +369,32 @@
    ],
    "quotes": [
     "Free: (cross mark)"
+   ]
+  },
+  {
+   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
+   "id": "lilygo-t5-epaper-s3-pro",
+   "urls": [
+    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://lilygo.cc/products/t5-e-paper-s3-pro",
+    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
+   ],
+   "quotes": [
+    "lilygo_t5_epd_s3_pro"
+   ]
+  },
+  {
+   "record": "data/boards/m5stack/m5atom-lite/board.md",
+   "id": "m5atom-lite",
+   "urls": [
+    "https://docs.m5stack.com/en/core/ATOM%20Lite",
+    "https://documentation.espressif.com/esp32-pico_series_datasheet_en.html",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+    "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/m5stack-atom.json"
+   ],
+   "quotes": [
+    "PIN Interface: G19, G21, G22, G23, G25, G33"
    ]
   },
   {
@@ -491,6 +413,18 @@
    ]
   },
   {
+   "record": "data/boards/m5stack/m5nanoc6/board.md",
+   "id": "m5nanoc6",
+   "urls": [
+    "https://docs.m5stack.com/en/core/M5NanoC6",
+    "https://documentation.espressif.com/esp32-c6_datasheet_en.html",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt"
+   ],
+   "quotes": [
+    "Grove Maximum Output Current: DC 5V@600mA (depends on USB supply)"
+   ]
+  },
+  {
    "record": "data/boards/sparkfun/sparkfun-esp32-thing/board.md",
    "id": "sparkfun-esp32-thing",
    "urls": [
@@ -506,14 +440,54 @@
    "quotes": [
     "*GPIO: Port Input Only"
    ]
+  },
+  {
+   "record": "data/boards/waveshare/waveshare-esp32-s3-rlcd-42/board.md",
+   "id": "waveshare-esp32-s3-rlcd-42",
+   "urls": [
+    "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.waveshare.com/ESP32-S3-RLCD-4.2",
+    "https://docs.waveshare.com/assets/images/ESP32-S3-RLCD-4.2-IntfIntro-e8c3e55b4a4e70e8df616f3c7682ae6a.webp"
+   ],
+   "quotes": [
+    "RLCD AIoT development board based on ESP32-S3",
+    "Built-in 512KB Static RAM, 384KB ROM, with integrated 16MB Flash and 8MB PSRAM",
+    "4.2inch RLCD, 300 x 400 resolution, features reflective imaging and no backlight required",
+    "black, white",
+    "PCF85063 RTC chip and SHTC3 temperature & humidity sensor",
+    "18650 Lithium Batt holder",
+    "Lithium Batt charging and discharging management circuit",
+    "programmable KEY and BOOT side buttons",
+    "waveshare_rlcd42"
+   ]
+  },
+  {
+   "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
+   "id": "waveshare-esp32-s3-touch-lcd-349",
+   "urls": [
+    "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49",
+    "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp"
+   ],
+   "quotes": [
+    "Equipped with ESP32-S3R8 high-performance Xtensa 32-bit LX7 dual-core processor, up to 240MHz",
+    "stacked with 8MB PSRAM and external 16MB Flash",
+    "3.49inch high-definition capacitive touch IPS screen with a resolution of 172x640, 16.7M colors",
+    "3.7V MX1.25 lithium battery recharge/discharge header",
+    "22PIN 2.54mm pitch through-hole pads",
+    "Type-C port for program flashing and log printing",
+    "waveshare_touch_lcd_349"
+   ]
   }
  ],
  "counts": {
-  "with_quotes": 90,
-  "judged": 90,
-  "fail": 22,
-  "inconclusive": 14,
-  "pages": 368,
-  "pages_read": 338
+  "with_quotes": 91,
+  "judged": 91,
+  "fail": 15,
+  "inconclusive": 18,
+  "pages": 370,
+  "pages_read": 331
  }
 }

@@ -27,7 +27,7 @@ REVIEW_LABEL_COLOR = "FBCA04"
 REVIEW_LABEL_DESCRIPTION = "Jr: higher-risk change, the owner reviews it (auto-merge withheld)"
 MAX_OPEN_REVIEW_PRS = 10
 
-BOOKKEEPING_FILES = ("jr/proposed_ledger.json", "jr/board_cooldown.json")
+BOOKKEEPING_FILES = ("jr/proposed_ledger.json", "jr/board_cooldown.json", "docs/lab/queue.json")
 BOOKKEEPING_DIRS = ("docs/telemetry/",)
 SNAPSHOT_DIRS = ("docs/demand/",)
 SIGNALS_NAME = "signals.json"

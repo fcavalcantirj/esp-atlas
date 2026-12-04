@@ -13,6 +13,10 @@ popularity:
   github_as_of: '2026-11-07T15:00:55Z'
 socs:
 - esp32
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/LxveAce/cyber-controller/a54f90b27dfd89acf5697ed4a1b262d5ec6f2010/assets/cc-logo.png"
+  sha: "a54f90b27dfd89acf5697ed4a1b262d5ec6f2010"
 sources:
 - field: '*'
   url: https://github.com/LxveAce/cyber-controller
@@ -35,6 +39,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/LxveAce/cyber-controller
   verified: '2026-11-07'
+- field: logo
+  url: "https://github.com/LxveAce/cyber-controller/blob/a54f90b27dfd89acf5697ed4a1b262d5ec6f2010/README.md"
+  verified: '2026-11-30'
 summary: "Cyber Controller is a cross\u2011platform application that lets you select,\
   \ flash, and manage over 50 firmware profiles for a variety of ESP32, ESP8266, Realtek,\
   \ Flipper, and other boards, providing serial monitoring and device\u2011specific\

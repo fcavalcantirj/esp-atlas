@@ -1,0 +1,156 @@
+"""ops/runner/ — Jr's jobs as systemd user units of an unprivileged `jr` user (docs: ops/runner/README.md).
+
+The units are rendered from ONE list, ops/runner/jobs.json, by ops/runner/render.py; the runner's real paths live only in
+an uncommitted values file. What these tests hold:
+- every job renders to a service (and a timer when it is scheduled) with no placeholder left, and the set passes
+  `systemd-analyze verify` (skipped where the binary is absent; CI's ubuntu-latest has it);
+- every entry point a unit starts exists in the repo (a job whose entry point is still in an open PR says which);
+- every environment name a job's code reads directly is listed for that job (as an env-file name, a unit setting or a
+  documented default), so a new knob cannot reach the runner unlisted;
+- no job is ever given OPENAI_API_KEY or ANTHROPIC_API_KEY (SPEC-model-providers.md rule 5);
+- the cross-user locks all live in the shared directory, never in /tmp (protected_regular makes a /tmp lock created by
+  one user unopenable by the other);
+- nothing committed names a host, a user or a home path."""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parent.parent
+RUNNER = REPO / "ops" / "runner"
+sys.path.insert(0, str(RUNNER))
+
+import render  # noqa: E402
+
+FAKE = {"JR_HOME": "/home/u", "JR_CLONE": str(REPO), "EXEC_CLONE": str(REPO), "REVIEW_CLONE": str(REPO),
+        "HEAL_CLONE": str(REPO), "TELEMETRY_CLONE": str(REPO), "LAB_CLONE": str(REPO),
+        "PYTHON": sys.executable, "COMPOSIO_PYTHON": sys.executable, "LAB_PYTHON": sys.executable,
+        "SHARED": "/run/jr-shared", "RECEIPTS": "/srv/jr-receipts"}
+JOBS = render.load_jobs()
+NAME_RE = re.compile(r"""(?:\b(?:get|environ|env|cfg|source)(?:\.get)?\(\s*["']([A-Z][A-Z0-9_]{2,})["']"""
+                     r"""|\b(?:env|environ|cfg)\[["']([A-Z][A-Z0-9_]{2,})["']|\$\{([A-Z][A-Z0-9_]{2,}))""")
+NOT_CONFIG = {"PATH", "USER", "HOME", "HEAD", "BASH_SOURCE", "PYTHONPATH", "XDG_STATE_HOME", "PR_NUMBER", "VERDICT_FILE",
+              "VERDICT_JSON", "DISPATCHED_AT", "REPO", "SOURCE", "SNAPSHOT_URL", "COUNTS_LOCKED"}
+
+
+def rendered(tmp_path) -> Path:
+    out = tmp_path / "units"
+    render.render(JOBS, FAKE, out)
+    return out
+
+
+def test_the_list_holds_every_jr_job_on_the_runner_once():
+    names = [j["name"] for j in JOBS]
+    assert len(names) == len(set(names)) == 10
+    assert set(names) == {"counts", "review", "tick", "build-targets", "heal", "demand", "daily", "telemetry",
+                          "relay", "lab"}
+
+
+def test_every_job_renders_with_no_placeholder_left(tmp_path):
+    out = rendered(tmp_path)
+    for j in JOBS:
+        svc = (out / f"jr-{j['name']}.service").read_text()
+        assert "@" not in re.sub(r"[\w.+-]+@[\w.-]+", "", svc), j["name"]   # no @PLACEHOLDER@ (an email is not one)
+        assert (out / f"jr-{j['name']}.timer").exists() == bool(j.get("on_calendar")), j["name"]
+        assert (out / "env" / f"jr-{j['name']}.env.example").exists()
+
+
+def test_a_missing_value_is_refused_not_rendered_blank(tmp_path):
+    values = dict(FAKE)
+    values.pop("SHARED")
+    with pytest.raises(SystemExit, match="SHARED"):
+        render.render(JOBS, values, tmp_path / "u")
+
+
+@pytest.mark.skipif(shutil.which("systemd-analyze") is None, reason="systemd-analyze not on this host (CI has it)")
+def test_the_rendered_units_pass_systemd_analyze_verify(tmp_path):
+    out = rendered(tmp_path)
+    files = sorted(str(p) for p in out.glob("jr-*.*"))
+    p = subprocess.run(["systemd-analyze", "verify", "--man=no", *files], capture_output=True, text=True)
+    problems = [ln for ln in (p.stdout + p.stderr).splitlines() if "jr-" in ln]
+    assert p.returncode == 0 and not problems, p.stdout + p.stderr
+
+
+def test_every_entry_point_exists_or_names_the_pr_that_brings_it():
+    for j in JOBS:
+        for f in j["scan"]:
+            if not (REPO / f).exists():
+                assert j.get("pending_pr"), f"{j['name']}: {f} is missing and no pending_pr says why"
+
+
+def test_every_environment_name_a_job_reads_is_listed_for_it():
+    for j in JOBS:
+        listed = set(j["secrets"]) | set(j["settings"]) | set(j.get("unit_env", {})) | set(j["defaults_ok"])
+        listed |= set(render.LOCK_ENV)
+        for f in j["scan"]:
+            p = REPO / f
+            if not p.exists():
+                continue
+            read = {next(g for g in m.groups() if g) for m in NAME_RE.finditer(p.read_text(encoding="utf-8"))}
+            missing = sorted(read - listed - NOT_CONFIG)
+            assert not missing, f"{j['name']}: {f} reads {missing}, not listed in ops/runner/jobs.json"
+
+
+def test_no_job_is_ever_given_a_model_provider_key(tmp_path):
+    out = rendered(tmp_path)
+    for j in JOBS:
+        names = set(j["secrets"]) | set(j["settings"]) | set(j.get("unit_env", {}))
+        assert not names & {"OPENAI_API_KEY", "ANTHROPIC_API_KEY"}, j["name"]
+    for p in out.rglob("*"):
+        if p.is_file():
+            assert "OPENAI_API_KEY" not in p.read_text() and "ANTHROPIC_API_KEY" not in p.read_text(), p.name
+
+
+def test_every_cross_user_lock_is_in_the_shared_directory(tmp_path):
+    out = rendered(tmp_path)
+    for j in JOBS:
+        svc = (out / f"jr-{j['name']}.service").read_text()
+        for var in render.LOCK_ENV:
+            assert f"{var}={FAKE['SHARED']}/" in svc, (j["name"], var)
+        assert "/tmp/" not in render.service(j), j["name"]                 # the template, not the fake values
+
+
+def test_the_delegate_jobs_take_the_delegate_lock_the_heal_supervisor_checks(tmp_path):
+    out = rendered(tmp_path)
+    daily = (out / "jr-daily.service").read_text()
+    assert re.search(r"ExecStart=/usr/bin/flock -n -E 75 \S+/jr-delegate\.lock ", daily)
+
+
+def test_every_unit_leaves_a_receipt_the_daily_line_counts(tmp_path):
+    out = rendered(tmp_path)
+    for j in JOBS:
+        svc = (out / f"jr-{j['name']}.service").read_text()
+        assert f"{FAKE['RECEIPTS']}/{j['name']}.ran" in svc, j["name"]
+        assert "$$SERVICE_RESULT" in svc, j["name"]          # $$: systemd passes a literal $ to the shell
+
+
+def test_nothing_committed_names_a_host_a_user_or_a_home_path():
+    for p in RUNNER.rglob("*"):
+        if not p.is_file() or p.suffix == ".pyc":
+            continue
+        text = p.read_text(encoding="utf-8")
+        assert not re.search(r"/home/[a-z]|/Users/|\.local\b(?!/state)|browbot|brownet|raspberry", text), p.name
+
+
+def test_the_claude_login_reaches_only_the_delegate_jobs(tmp_path):
+    out = rendered(tmp_path)
+    for j in JOBS:
+        svc = (out / f"jr-{j['name']}.service").read_text()
+        assert ("delegate.env" in svc) == bool(j.get("delegate")), j["name"]
+        assert ("CLAUDE_CODE_OAUTH_TOKEN" in j["secrets"]) == bool(j.get("delegate")), j["name"]
+    keys = (out / "env" / "keys.env.example").read_text()
+    assert "CLAUDE_CODE_OAUTH_TOKEN" not in keys and "GH_TOKEN=" in keys
+    assert "CLAUDE_CODE_OAUTH_TOKEN=" in (out / "env" / "delegate.env.example").read_text()
+
+
+def test_a_job_whose_delegate_detaches_is_not_killed_when_its_entry_point_exits(tmp_path):
+    out = rendered(tmp_path)
+    for j in JOBS:
+        svc = (out / f"jr-{j['name']}.service").read_text()
+        assert ("KillMode=process" in svc) == bool(j.get("detaches")), j["name"]

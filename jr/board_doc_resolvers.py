@@ -102,13 +102,17 @@ M5STACK_DOC_PATHS: dict[str, str] = {
     "m5stamp-c3": "core/Stamp_C3",
     "m5stamp-s3": "core/StampS3",
     # Boards admitted after this map was written (incident 214785f8dec6), each path taken from the
-    # board's already-cited source URL and fetched live 2026-11-19. m5stack-fire / m5stick-cplus
-    # stay unmapped: their PinMap section leads with an IMU axis diagram / the schematic, which
-    # extract_images_m5stack would write as the pinout.
+    # board's already-cited source URL and fetched live 2026-11-19.
     "m5stack-core": "core/basic",
     "m5stack-core-aws": "core/core2_for_aws",
     "m5stack-cores3-se": "products/sku/K128-SE",
     "m5stick-c": "core/m5stickc",
+    # Their PinMap section leads with an IMU axis diagram / the schematic, which extract_images_m5stack
+    # takes as the pinout, so they stayed unmapped until the tick stopped publishing `images` (incident
+    # 0a6272058890; scripts/check_claims refuses it). Cited pages, fetched live 2026-11-29 (incident
+    # 214785f8dec6-2): each grounds getting_started only.
+    "m5stack-fire": "core/fire",
+    "m5stick-cplus": "core/m5stickc_plus",
 }
 
 M5STACK_DOC_BASE = "https://docs.m5stack.com/en"

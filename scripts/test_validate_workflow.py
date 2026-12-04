@@ -171,8 +171,10 @@ def test_the_demand_guard_gets_the_pr_url_and_full_history_and_nothing_swallows_
     assert step.get("env", {}).get("PR_URL") == "${{ github.event.pull_request.html_url }}"
     assert "continue-on-error" not in step and "continue-on-error" not in jobs["demand-guard"]
     assert not SHELL_OPERATORS.search(step["run"]), step["run"]
-    checkout = next(s for s in jobs["demand-guard"]["steps"] if str(s.get("uses", "")).startswith("actions/checkout"))
-    assert checkout.get("with", {}).get("fetch-depth") == 0
+    # slice 4: the guard runs from the jr-trusted tag; the PR is data in pr/, with its full history for the diff
+    pr = next(s for s in jobs["demand-guard"]["steps"] if str(s.get("uses", "")).startswith("actions/checkout")
+              and (s.get("with") or {}).get("path") == "pr")
+    assert pr["with"].get("fetch-depth") == 0 and step["run"].startswith("python3 -I trusted/scripts/demand_guard.py --repo pr")
 
 
 # --- the demand-canary job (scripts/demand_canary.py, 2026-11-17): the merge click, as a job ----------
@@ -214,8 +216,9 @@ def test_the_receipt_guard_runs_on_tick_pull_requests_only_with_full_history(job
     assert "startsWith(github.head_ref, 'jr/tick-')" in job["if"] and "github.event_name == 'pull_request'" in job["if"]
     step = next(s for s in job["steps"] if "scripts/receipt_guard.py" in str(s.get("run", "")))
     assert "continue-on-error" not in step and not SHELL_OPERATORS.search(step["run"])
-    checkout = next(s for s in job["steps"] if str(s.get("uses", "")).startswith("actions/checkout"))
-    assert checkout["with"]["fetch-depth"] == 0
+    pr = next(s for s in job["steps"] if str(s.get("uses", "")).startswith("actions/checkout")
+              and (s.get("with") or {}).get("path") == "pr")
+    assert pr["with"]["fetch-depth"] == 0 and "-I trusted/scripts/receipt_guard.py --repo pr" in step["run"]
 
 
 def test_the_tick_canary_needs_the_receipt_guard_and_every_machine_check_and_both_switches(jobs):
@@ -230,7 +233,8 @@ def test_the_tick_canary_needs_the_receipt_guard_and_every_machine_check_and_bot
 
 
 
-# --- 3rd review of #1809 (2026-11-19): a canary decides with MAIN's code; the PR is only data in pr/ --------
+# --- 3rd review of #1809 (2026-11-19): a canary decides with trusted code; the PR is only data in pr/. Slice 4
+#     (2026-11-30): trusted = the jr-trusted tag a person moves, no longer main's tip ------------------------------
 
 def test_both_canaries_run_mains_code_against_the_pr_as_data(jobs):
     for name, script in (("demand-canary", "demand_canary.py"), ("tick-canary", "tick_canary.py")):
@@ -238,11 +242,11 @@ def test_both_canaries_run_mains_code_against_the_pr_as_data(jobs):
         trusted = [c for c in checkouts if (c.get("with") or {}).get("path") == "trusted"]
         pr = [c for c in checkouts if (c.get("with") or {}).get("path") == "pr"]
         # main's tip: base.sha is main at the PR's last head sync, a day old on older PRs (2026-11-19)
-        assert trusted and trusted[0]["with"]["ref"] == "${{ github.event.repository.default_branch }}", name
+        assert trusted and trusted[0]["with"]["ref"] == "refs/tags/jr-trusted", name
         assert pr and len(checkouts) == 2, name
         assert all(c["with"].get("persist-credentials") is False for c in checkouts), name
         run = next(s["run"] for s in jobs[name]["steps"] if script in str(s.get("run", "")))
-        assert run.startswith(f"python3 trusted/scripts/{script} --repo pr "), run
+        assert run.startswith(f"python3 -I trusted/scripts/{script} --repo pr "), run
 
 
 

@@ -5,6 +5,7 @@ import json
 import pytest
 
 import data_merge as dm
+import kinds
 
 NOW = "2026-11-22T18:00:00Z"
 ON = {"autonomy": {"build_target_automerge": True}, "env": {}}
@@ -120,10 +121,12 @@ def test_bookkeeping_transition_rule():
     assert dm.lines_appended("x\ny\n", "x\ny\nz\n") and not dm.lines_appended("x\ny\n", "x\nz\n")
 
 
-def test_quarantine_prs_have_their_own_scope_and_no_fact_limits():
+def test_quarantine_prs_have_no_machine_path_a_person_merges_them():
+    """Slice 2 PR E (2026-11-29): jr/kinds.py marks quarantine "no machine path"; even an in-scope one is skipped."""
     q = pr(headRefName="jr/quarantine-20261122", labels=[{"name": "jr-quarantine"}])
     ok = state(files=[{"path": "data/quarantine.json", "status": "modified"}], facts_today=999)
-    assert decide(p=q, s=ok)["action"] == "merge"
+    d = decide(p=q, s=ok)
+    assert d["action"] == "skip" and "no machine path" in d["why"]
     bad = state(files=[{"path": "data/quarantine.json", "status": "modified"}, {"path": "data/recipes/b__f/recipe.md", "status": "removed"}])
     assert decide(p=q, s=bad)["action"] == "skip"
 
@@ -137,8 +140,33 @@ def test_the_workflow_installs_what_the_script_imports():
     steps = wf["jobs"]["decide"]["steps"]
     run_at = next(i for i, s in enumerate(steps) if "scripts/data_merge.py" in str(s.get("run", "")))
     installs = " ".join(str(s.get("run", "")) for s in steps[:run_at])
-    for need in ("pyyaml", "jsonschema", "-e apps/core"):
+    for need in ("pyyaml", "jsonschema", "-e trusted/apps/core"):     # slice 4: core comes from the jr-trusted tag
         assert need in installs, need
+
+
+def test_the_workflow_installs_the_image_parser_the_lab_check_needs():
+    """#2298 review: the lab path (check_lab -> esp_image.validate_merged) imports the pinned esptool. Installed from the
+    tag (trusted form), like core, before data_merge runs."""
+    import yaml
+    from pathlib import Path
+    wf = yaml.safe_load((Path(__file__).resolve().parent.parent / ".github" / "workflows" / "jr-data-merge.yml").read_text())
+    steps = wf["jobs"]["decide"]["steps"]
+    run_at = next(i for i, s in enumerate(steps) if "scripts/data_merge.py" in str(s.get("run", "")))
+    installs = " ".join(str(s.get("run", "")) for s in steps[:run_at])
+    assert "-r trusted/jr/requirements-image.txt" in installs
+
+
+def test_every_kill_variable_of_the_kinds_data_merge_merges_reaches_its_step():
+    """#2298 review: load_switches reads each kind's kill variable from the environment; a variable the step does not
+    export is always '' there, so `JR_LAB=0` would not stop lab merges."""
+    import yaml
+    from pathlib import Path
+    wf = yaml.safe_load((Path(__file__).resolve().parent.parent / ".github" / "workflows" / "jr-data-merge.yml").read_text())
+    step = next(s for s in wf["jobs"]["decide"]["steps"] if "scripts/data_merge.py" in str(s.get("run", "")))
+    merged = [k for k in kinds.KINDS.values() if k.owner_label in (kinds.DATA_LABEL, kinds.QUARANTINE_LABEL)]
+    assert {k.name for k in merged} >= {"bf", "bt", "lab", "quarantine"}
+    for k in merged:
+        assert step["env"].get(k.kill_variable) == f"${{{{ vars.{k.kill_variable} }}}}", k.name
 
 
 # --- backfill PRs (root-cause plan, 2026-11-26): own switch, board-only scope, re-derived, fields counted ------------
@@ -294,3 +322,125 @@ def test_recheck_judges_added_build_target_recipes_with_main_s_checker(monkeypat
     files = [{"path": "data/recipes/b__f/recipe.md", "status": "added"}, {"path": "jr/proposed_ledger.json", "status": "modified"}]
     r = dm._recheck(files, lambda ref, path: rec if path.endswith("recipe.md") else None, 7)
     assert r == {"facts": 1, "pass": 0, "problems": ["b__f: FAIL product name: x"]} and seen == [("b__f", True)]
+
+
+# --- jr-data-merge owns -bf and -bt (Jr full-autonomy slice 1, 2026-11-29) ----------------------------------------
+# A -bf whose checks are green but which this coordinator keeps skipping (re-derivation refused, scope, a per-PR cap)
+# was never closed: only a FAILED check timed out, and the tick publishes no backfill while one is open. An eligible
+# -bf/-bt older than its kind's timeout that still cannot merge is now closed as a timeout (a re-queue, never a veto).
+# A daily cap is a rate limit that resets tomorrow: it never times out. Nor does a switch off, a wait or an ineligible PR.
+
+STALE = "2026-11-22T10:00:00Z"                                     # 8 h before NOW, past the 6 h timeout
+BT_ON = {"autonomy": {"build_target_automerge": True}, "env": {}}
+
+
+def bt_pr(**over):
+    return pr(headRefName="jr/tick-20261122-0930-bt", **over)
+
+
+def test_a_stale_backfill_that_keeps_failing_its_re_derivation_times_out():
+    s = bf_state(backfill={"boards": 2, "pass": 1, "fields": 5, "problems": ["esp32-devkitc: FAIL"]})
+    d = dm.decide(bf_pr(createdAt=STALE), s, switches=BF_ON, now=NOW)
+    assert d["action"] == "close-timeout" and "re-deriv" in d["why"], d
+
+
+@pytest.mark.parametrize("over", [
+    {"files": [{"path": "data/boards/x/y/board.md", "status": "added"}]},                       # scope
+    {"backfill": {"boards": 0, "pass": 0, "fields": 0, "problems": []}},                         # nothing re-derived
+    {"backfill": {"boards": 2, "pass": 2, "fields": dm.MAX_FIELDS_PER_PR + 1, "problems": []}},  # per-PR cap: never passes
+])
+def test_every_stale_backfill_skip_that_can_never_pass_times_out(over):
+    assert dm.decide(bf_pr(createdAt=STALE), bf_state(**over), switches=BF_ON, now=NOW)["action"] == "close-timeout"
+
+
+def test_a_stale_build_target_pr_main_s_checker_refuses_times_out():
+    s = state(recheck={"facts": 1, "pass": 0, "problems": ["b__f: product name"]})
+    d = dm.decide(bt_pr(createdAt=STALE), s, switches=BT_ON, now=NOW)
+    assert d["action"] == "close-timeout" and "main's checker" in d["why"], d
+
+
+def test_a_daily_cap_never_times_out_it_resets_tomorrow():
+    d = dm.decide(bf_pr(createdAt=STALE), bf_state(fields_today=dm.MAX_FIELDS_PER_DAY), switches=BF_ON, now=NOW)
+    assert d["action"] == "skip" and "per day" in d["why"], d
+    d = dm.decide(bt_pr(createdAt=STALE), state(facts_today=dm.MAX_FACTS_PER_DAY), switches=BT_ON, now=NOW)
+    assert d["action"] == "skip" and "per day" in d["why"], d
+
+
+@pytest.mark.parametrize("p, s, sw, action", [
+    (bf_pr(createdAt=STALE), bf_state(), ON, "skip"),                                            # its switch is off
+    (bf_pr(createdAt=STALE), bf_state(), {"autonomy": {"backfill_automerge": True}, "env": {"JR_TICK_AUTOMERGE": "0"}}, "skip"),
+    (bf_pr(createdAt=STALE, author={"login": "someone"}), bf_state(), BF_ON, "skip"),           # not Jr's
+    (bf_pr(createdAt=STALE), bf_state(checks={**GREEN, "claims": "pending"}), BF_ON, "wait"),   # still running
+    (bf_pr(), bf_state(backfill={"boards": 2, "pass": 1, "fields": 5, "problems": ["x"]}), BF_ON, "skip"),  # fresh
+])
+def test_a_switch_off_an_ineligible_a_running_or_a_fresh_pr_is_never_timed_out(p, s, sw, action):
+    assert dm.decide(p, s, switches=sw, now=NOW)["action"] == action
+
+
+def test_a_clean_stale_backfill_still_merges():
+    assert dm.decide(bf_pr(createdAt=STALE), bf_state(), switches=BF_ON, now=NOW)["action"] == "merge"
+
+
+
+# --- jr-data-merge owns held-back AUTO PRs (Jr full-autonomy slice 2 PR C, 2026-11-29) ----------------------------
+# An AUTO tick or demand PR whose auto-merge publish never armed has no merger. After HELD_HOURS it is closed as a
+# plain timeout (a re-queue: the next tick or demand run proposes again); never merged here, never a veto.
+
+def held(**over):
+    p = {"number": 31, "headRefName": "jr/tick-20261129-0300", "headRefOid": "c" * 40, "baseRefName": "main",
+         "author": {"login": "espatlas-jr"}, "isCrossRepository": False, "isDraft": False, "labels": [],
+         "autoMergeRequest": None, "createdAt": "2026-11-22T10:00:00Z"}                      # 8 h before NOW
+    p.update(over)
+    return p
+
+
+def test_a_held_back_auto_tick_or_demand_pr_times_out_after_six_hours():
+    assert dm.HELD_HOURS == 6
+    for branch in ("jr/tick-20261129-0300", "jr/demand-20261129-1115"):
+        d = dm.decide_held(held(headRefName=branch), now=NOW)
+        assert d["action"] == "close-timeout" and "held back" in d["why"], d
+
+
+@pytest.mark.parametrize("over", [
+    {"createdAt": "2026-11-22T14:00:00Z"},                                   # 4 h: not yet
+    {"autoMergeRequest": {"enabledAt": "x"}},                                # armed: GitHub's merge owns it
+    {"labels": [{"name": "jr-review"}]},                                     # review-routed: the expiry owns it
+    {"labels": [{"name": "jr-data"}]},                                       # decide() owns it
+    {"headRefName": "jr/tick-20261129-0300-bf"},                             # an owned kind
+    {"headRefName": "jr/research-abc"},                                      # the demand canary's
+    {"headRefName": "feat/x"},                                               # a person's
+    {"author": {"login": "someone"}}, {"isCrossRepository": True}, {"baseRefName": "dev"}, {"isDraft": True},
+])
+def test_anything_else_is_never_closed_as_held_back(over):
+    assert dm.decide_held(held(**over), now=NOW)["action"] == "skip"
+
+
+# --- Jr autonomy slice 4 (2026-11-30): the merger runs from the jr-trusted tag; switches and catalog from main --------
+SKEW = {"differ": ["jr/board_backfill.py"], "own": "aaaa1111", "main": "bbbb2222", "files": ["jr/board_backfill.py"]}
+BOARD = "data/boards/acme/b/board.md"
+
+
+def _rederive_with(monkeypatch, verdict, skew):
+    import check_claims
+    monkeypatch.setattr(check_claims, "check_board_backfill",
+                        lambda *a, **k: {"id": BOARD, "verdict": verdict, "reasons": ["usb_serial differs"]})
+    monkeypatch.setitem(dm._SKEW, "v", skew)
+    return dm._rederive([{"path": BOARD, "status": "modified"}], lambda ref, path: "---\nid: b\n---\n", 7, "2026-11-30")
+
+
+def test_a_fail_while_the_tag_and_main_differ_is_inconclusive_with_both_closure_hashes(monkeypatch):
+    res = _rederive_with(monkeypatch, "FAIL", SKEW)
+    assert res["pass"] == 0 and len(res["problems"]) == 1              # still not mergeable: held, then jr-timeout
+    assert "INCONCLUSIVE" in res["problems"][0] and "FAIL" not in res["problems"][0]
+
+
+def test_the_same_code_at_both_keeps_the_fail(monkeypatch):
+    res = _rederive_with(monkeypatch, "FAIL", {**SKEW, "differ": [], "main": "aaaa1111"})
+    assert res["problems"][0].startswith(f"{BOARD}: FAIL")
+
+
+def test_the_switches_come_from_the_state_root(tmp_path):
+    (tmp_path / "jr").mkdir()
+    (tmp_path / "jr" / "autonomy.json").write_text('{"tick_automerge": true}')
+    sw = dm.load_switches(tmp_path, {"JR_TICK_AUTOMERGE": "0"})
+    assert sw["autonomy"] == {"tick_automerge": True} and sw["env"]["JR_TICK_AUTOMERGE"] == "0"

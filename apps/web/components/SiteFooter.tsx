@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ConsentResetButton from "@/components/ConsentResetButton";
+import DonateLink from "@/components/DonateLink";
 import TrackedLink from "@/components/TrackedLink";
 import { agentsUrl, contributingUrl, dataFolderUrl, discussionsUrl, issuesUrl, licenseUrl, repoUrl } from "@/lib/github";
 import { GA_ID, SITE_NAME } from "@/lib/site";
@@ -47,6 +48,7 @@ export default function SiteFooter() {
               <li><TrackedLink href={discussionsUrl()} linkType="discussions">Suggestions &amp; questions</TrackedLink></li>
               <li><TrackedLink href={issuesUrl()} linkType="issues">Report a bug or wrong spec</TrackedLink></li>
               <li><TrackedLink href={agentsUrl()} linkType="agents">AGENTS.md for coding agents</TrackedLink></li>
+              <DonateLink placement="footer" variant="list" />
             </ul>
           </section>
 

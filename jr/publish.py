@@ -34,6 +34,7 @@ whole sequence is unit-tested with recorders and no test ever runs a real git or
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -389,7 +390,7 @@ def publish(wt: Worktree, paths: list[str], subject: str, body: str, *,
             protection: ProtectionStatus | None = None, auto_merge: bool = True,
             trust: TrustStatus | None = None, branch: str | None = None,
             stages: list | None = None, include_ledger: bool = True,
-            owner_label: str | None = None) -> PublishResult:
+            owner_label: str | None = None, autonomy: dict | None = None, env=None) -> PublishResult:
     """Stage `paths` (+ the ledger) in the worktree, commit, push a fresh `jr/tick-…` branch (or
     the caller's `branch`, e.g. the daily demand runner's `jr/demand-…`), open the PR, and request
     auto-merge only when allowed (see the module docstring). `stages` are the tick's stage-result
@@ -459,16 +460,40 @@ def publish(wt: Worktree, paths: list[str], subject: str, body: str, *,
                              route=route.route, review_reasons=list(route.reasons), labelled=labelled)
 
     # 6. auto-merge only when the gate is real
-    armed, reason = _auto_merge(pr_url, gh, git, auto_merge, deleted, protection, trust, repo_slug)
+    armed, reason = _auto_merge(pr_url, gh, git, auto_merge, deleted, protection, trust, repo_slug,
+                                branch=branch, sha=sha, autonomy=autonomy, env=env)
     return PublishResult(True, branch, sha, pr_url, armed, pathspec, reason=reason, route=route.route)
 
 
+def _kind_switch(branch: str, autonomy: dict | None, env) -> tuple[bool, str]:
+    """The branch's kind switch (jr/kinds.py switch_on): tick -> tick_automerge, demand -> demand_automerge. The
+    switch file is this checkout's jr/autonomy.json (main's, on the runner) unless the caller passes one."""
+    import kinds
+    kind = kinds.kind_of(branch or "")
+    if kind not in ("tick", "demand"):
+        return False, f"auto-merge withheld: branch {branch!r} is no AUTO kind (tick, demand)"
+    if autonomy is None:
+        try:
+            autonomy = json.loads((REPO / "jr" / "autonomy.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            autonomy = {}
+    on, why = kinds.switch_on(kind, autonomy, os.environ if env is None else env)
+    return on, ("" if on else f"auto-merge withheld: {why}")
+
+
 def _auto_merge(pr_url: str, gh, git, auto_merge: bool, deleted: list, protection, trust,
-                repo_slug) -> tuple[bool, str]:
-    """(auto_merge_armed, reason) for an AUTO-routed PR: the caller, deletions, branch protection
-    and earned trust must all allow it before `gh pr merge --auto` is requested."""
+                repo_slug, *, branch: str = "", sha: str = "", autonomy: dict | None = None,
+                env=None) -> tuple[bool, str]:
+    """(auto_merge_armed, reason) for an AUTO-routed PR: the caller, the kind's switch (slice 2 PR C, 2026-11-29),
+    deletions, branch protection and earned trust must all allow it before `gh pr merge --auto` is requested, and
+    the request names the exact head just pushed (`--match-head-commit`, which gh 2.46 passes as expectedHeadOid)."""
     if not auto_merge:
         return False, "auto-merge disabled by the caller (--no-auto-merge)"
+    on, why = _kind_switch(branch, autonomy, env)
+    if not on:
+        return False, why
+    if not sha:
+        return False, "auto-merge withheld: the pushed head is unknown, so it cannot be named"
     if deleted:
         return False, f"deletions outside data/: auto-merge withheld ({', '.join(deleted)})"
     if protection is None:
@@ -481,7 +506,7 @@ def _auto_merge(pr_url: str, gh, git, auto_merge: bool, deleted: list, protectio
     trust = trust_status(gh=gh) if trust is None else trust
     if not trust.ok:
         return False, f"auto-merge withheld: {trust.reason}"
-    if not _ok(gh("pr", "merge", pr_url, "--auto", "--squash")):
+    if not _ok(gh("pr", "merge", pr_url, "--auto", "--squash", "--match-head-commit", sha)):
         return False, "gh pr merge --auto failed"
     return True, ""
 

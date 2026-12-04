@@ -217,26 +217,20 @@ test("a stalled guide times out visibly and re-enables submit", async ({ page })
   await expect(page.getByRole("button", { name: "Go", exact: true })).toBeEnabled();
 });
 
-test("home shelf renders only the revealed cards and moves focus to the first new one", async ({ page }) => {
-  // SPEC-firmware-popularity.md §5 home amendment (2026-11-18): overflow is not in the DOM at all, so it can
-  // be neither seen nor focused; the full list stays crawlable on /firmware.
-  await page.goto("/");
-  const cards = page.locator(".example-card");
-  await expect(cards).toHaveCount(24);
-  await expect(page.locator(".example-card:visible")).toHaveCount(24);
-  await page.getByRole("button", { name: "Show more", exact: true }).click();
-  await expect(cards).toHaveCount(48);
-  await expect(cards.nth(24)).toBeFocused();
-  await page.getByRole("button", { name: "Show more", exact: true }).click();
-  await expect(cards).toHaveCount(49);
-  await expect(cards.nth(48)).toBeFocused();
-  await noOverflow(page);
-});
+// The home IA redesign (2026-12-03, IA-r1) moved the "Run a firmware" shelf off the home: the full ranked list and its
+// reveal live on /firmware, covered by "all five sorts preserve the complete API order, reset the cap and preserve
+// focus on final reveal" below.
 
 test("all five sorts preserve the complete API order, reset the cap and preserve focus on final reveal", async ({ page, request }) => {
   await page.goto("/firmware");
   for (const option of SORT_OPTIONS) {
-    if (option.value !== "popularity") await page.getByRole("navigation", { name: "Sort firmware" }).getByRole("link", { name: option.label, exact: true }).click();
+    // the firmware search (89e41c93) moved sorting into the filters' "Order by" select, submitted on a pointer change
+    if (option.value !== "popularity") {
+      const order = page.locator('.firmware-filters select[name="sort"]');
+      await order.click();
+      await order.selectOption(option.value);
+      await page.waitForURL(new RegExp(`[?&]sort=${option.value}(&|$)`));
+    }
     const data = await (await request.get(`http://127.0.0.1:8766/firmware?sort=${option.value}`)).json();
     const cards = page.locator(".results-list > .part-card");
     await expect(cards).toHaveCount(data.results.length);
@@ -264,19 +258,15 @@ test("all five sorts preserve the complete API order, reset the cap and preserve
 });
 
 
-test("the actual spec wizard can precede a guide without leaving stale results", async ({ page }) => {
-  await page.goto("/");
-  await page.locator(".spec-wizard-summary").click();
-  await page.getByRole("button", { name: "Find parts", exact: true }).click();
-  await expect(result(page).getByRole("link", { name: "Fixture board", exact: true })).toBeVisible();
-  await ask(page);
-  await expect(tracker(page)).toBeInViewport();
-  await expect(result(page)).toHaveCount(0);
-});
+// The home IA redesign (2026-12-03, IA-r1) moved the spec wizard off the home to /wizard; the home's typing line still
+// clears earlier results on every submission (HomeView.begin, unchanged).
 
 test("repository dates remain visible on the home shelf, index and firmware detail", async ({ page }) => {
+  // The home revamp (2026-12-03, handover constraint 2): on the home the provenance sits in the glance's title and
+  // aria-label; fixture-00 is listed once there, in the grid. The index and the record page still draw the line.
   await page.goto("/");
-  await expect(page.getByText("GitHub repo · as of 2026-11-06 17:00 UTC", { exact: true }).first()).toBeVisible();
+  await expect(page.locator('.home-card[href="/firmware/fixture-00"] .popularity-glance'))
+    .toHaveAttribute("title", /GitHub repo · as of 2026-11-06 17:00 UTC/);
   await page.goto("/firmware");
   await expect(page.getByText("GitHub repo · as of 2026-11-06 17:00 UTC", { exact: true })).toBeVisible();
   await expect(page.getByText(/GitHub repo.*2026-10-01/)).toHaveCount(0);

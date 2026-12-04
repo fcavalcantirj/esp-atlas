@@ -17,6 +17,10 @@ popularity:
 socs:
 - esp32-c5
 - esp32-s3
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/soyboitech/beacons/fe30f61bd8fb6b452cfcf3fea9f5b473b533417e/docs/img/banner.webp"
+  sha: "fe30f61bd8fb6b452cfcf3fea9f5b473b533417e"
 sources:
 - field: '*'
   url: https://github.com/soyboitech/beacons
@@ -39,6 +43,9 @@ sources:
 - field: socs
   url: https://github.com/soyboitech/beacons/releases/download/firmware-v2.2.2/manifest-mesh-detect.json
   verified: '2026-11-28'
+- field: logo
+  url: "https://github.com/soyboitech/beacons/blob/fe30f61bd8fb6b452cfcf3fea9f5b473b533417e/README.md"
+  verified: '2026-11-30'
 ---
 
 counter surveillance firmware for esp32 boards, plus native ios and android apps. passively detects nearby alpr cameras, drones, body cams, smart glasses and bluetooth trackers.

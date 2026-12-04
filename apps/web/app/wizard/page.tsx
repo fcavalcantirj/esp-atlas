@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import ExplorerView from "@/components/ExplorerView";
 import JsonLd from "@/components/JsonLd";
 import { fetchExamples } from "@/lib/api-server";
@@ -8,7 +9,10 @@ import { wizardGraph } from "@/lib/structured-data";
 // The spec wizard in full. The home leads with intent (SPEC-home-explorer §2);
 // this page keeps the filter-first layout for people who know the specs they
 // need, reachable from the top nav and from the home's "Spec wizard" drawer.
-export const revalidate = 300;
+// Rendered at request time (connection()), never the build page: `next build` reads no catalog, and the build
+// page was served to every visitor until `revalidate` expired after each deploy (2026-11-28, measured on a fresh
+// deployment). Vercel's CDN caches each render per deployment (next.config.ts headers), and the catalog fetches
+// keep their Data Cache entries, so this stays as fast as the old ISR page.
 
 const TITLE = "Spec wizard";
 const DESCRIPTION =
@@ -23,6 +27,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WizardPage() {
+  await connection();
   const examples = await fetchExamples();
 
   return (

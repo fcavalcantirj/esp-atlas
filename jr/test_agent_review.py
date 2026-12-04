@@ -84,10 +84,11 @@ def test_verdict_for_head_takes_the_newest_comment_naming_that_head():
 def test_candidates_are_open_non_draft_code_prs_without_a_verdict_for_their_head_oldest_first():
     prs = [pr(5, updated="2026-11-18T02:00:00Z"), pr(6, branch="jr/tick-20261118-0100"), pr(7, branch="jr/research-abc"),
            pr(8, draft=True), pr(9, labels=("review-fallback",)), pr(10, updated="2026-11-18T00:30:00Z"),
-           pr(11, head=HEAD2, updated="2026-11-18T00:00:00Z"), pr(12, branch="jr/heal-deadbeef")]
+           pr(11, head=HEAD2, updated="2026-11-18T00:00:00Z"), pr(12, branch="jr/heal-deadbeef"),
+           pr(13, branch="jr/research-resolver-0cc6631792bcf99e9934f54b", updated="2026-11-18T03:00:00Z")]
     comments = {11: [{"user": BOT, "body": ar.render_comment(verdict("PASS", head=HEAD2), "subscription")}],
                 10: [{"user": BOT, "body": ar.render_comment(verdict("PASS", head="d" * 40), "subscription")}]}   # stale: another head
-    assert [p["number"] for p in ar.candidates(prs, comments)] == [10, 12, 5]       # a heal PR is code too
+    assert [p["number"] for p in ar.candidates(prs, comments)] == [10, 12, 5, 13]   # heal and resolver PRs are code too
 
 
 def test_a_pr_reviewed_before_whose_head_moved_is_reviewed_before_the_ones_never_looked_at():
@@ -414,3 +415,85 @@ def test_a_demand_snapshot_pr_is_never_reviewed_its_owner_is_the_publishers_auto
     kept it behind; it conflicted and went STUCK. One owner per output kind: the publisher's auto-merge."""
     prs = [pr(1, branch="jr/demand-20261124-1115"), pr(2, branch="jr/demand-queue-20261124-1115"), pr(3)]
     assert [p["number"] for p in ar.candidates(prs, {})] == [3]
+
+
+def test_once_json_emits_structured_stdout_and_routes_human_output_to_stderr(monkeypatch, tmp_path, capsys):
+    state_path = tmp_path / "state.json"
+    checkout = tmp_path / "clone"
+    delegate_path = tmp_path / "delegate.py"
+
+    # Case 1: reviewed -> stdout is clean JSON without internal state, human line goes to stderr
+    monkeypatch.setattr(ar, "default_gh", FakeGh([pr(5)]))
+    monkeypatch.setattr(ar, "make_git", lambda _c: fake_git)
+    monkeypatch.setattr(ar, "make_model_review", lambda **_k: (lambda n, h, wt: None))   # the delegate lane alone
+    monkeypatch.setattr(ar, "make_delegate", lambda _d, _p: delegate_answering({"verdict": "PASS"}, verdict("PASS")))
+    rc = ar.main(["once", "--json", "--checkout", str(checkout), "--delegate", str(delegate_path), "--state", str(state_path)])
+    assert rc == 0
+    cap = capsys.readouterr()
+    doc = json.loads(cap.out)
+    assert doc == {"outcome": "reviewed", "pr": 5, "head": HEAD, "verdict": "PASS", "provider": "anthropic"}
+    assert "state" not in doc
+    assert "posted (subscription lane)" in cap.err
+
+    # Case 2: noop
+    monkeypatch.setattr(ar, "default_gh", FakeGh([]))
+    rc = ar.main(["once", "--json", "--checkout", str(checkout), "--delegate", str(delegate_path), "--state", str(state_path)])
+    assert rc == 0
+    cap = capsys.readouterr()
+    assert json.loads(cap.out) == {"outcome": "noop", "pr": None, "head": None, "verdict": None, "provider": None}
+    assert "nothing to review" in cap.err
+
+    # Case 3: busy
+    monkeypatch.setattr(ar, "default_gh", FakeGh([pr(6, head=HEAD2)]))
+    monkeypatch.setattr(ar, "make_delegate", lambda _d, _p: delegate_answering({"verdict": "BUSY", "reason": "lock"}))
+    rc = ar.main(["once", "--json", "--checkout", str(checkout), "--delegate", str(delegate_path), "--state", str(state_path)])
+    assert rc == 0
+    cap = capsys.readouterr()
+    assert json.loads(cap.out) == {"outcome": "busy", "pr": 6, "head": HEAD2, "verdict": None, "provider": None}
+    assert "busy" in cap.err
+
+
+def test_skipped_kinds_come_from_the_kinds_registry_and_resolver_prs_are_reviewed():
+    import kinds
+    assert ar.SKIP_KINDS == ("tick", "bf", "bt", "research", "demand", "lab")
+    assert all(k in kinds.KINDS for k in ar.SKIP_KINDS) and "resolver" not in ar.SKIP_KINDS
+    # Verify agent_review actually imports kinds instead of keeping its own literals
+    assert getattr(ar, "kinds", None) is kinds
+
+
+def test_isolated_mode_cli_help_and_json_flag():
+    import subprocess
+    p = subprocess.run([sys.executable, "-I", str(ar.REPO / "jr" / "agent_review.py"), "--help"],
+                       capture_output=True, text=True)
+    assert p.returncode == 0
+    p_once = subprocess.run([sys.executable, "-I", str(ar.REPO / "jr" / "agent_review.py"), "once", "--help"],
+                            capture_output=True, text=True)
+    assert p_once.returncode == 0
+    assert "--json" in p_once.stdout
+
+
+def test_a_fallback_label_the_runner_never_set_for_this_head_does_not_hide_the_pr():
+    """2026-11-30, #2219: a builder created the PR with `review-fallback` already on it. GitHub started no
+    `labeled` run, so no API review ever came, and the runner skipped the PR because of the label: 36 h with
+    no reviewer. The label hands a PR to the API lane only when the runner itself asked for THIS head."""
+    hand_labelled = pr(9, labels=("review-fallback",))
+    assert [p["number"] for p in ar.candidates([hand_labelled], {}, state={})] == [9]
+    old_head = {"fallback_prs": [{"day": "2026-11-29", "pr": 9, "head": HEAD2}]}
+    assert [p["number"] for p in ar.candidates([hand_labelled], {}, state=old_head)] == [9]
+    asked = {"fallback_prs": [{"day": "2026-11-30", "pr": 9, "head": HEAD}]}
+    assert ar.candidates([hand_labelled], {}, state=asked) == []
+
+
+def test_run_once_reviews_a_pr_whose_fallback_label_is_stale():
+    gh = FakeGh([pr(9, labels=("review-fallback",))])
+    rep = run(gh, delegate_answering({"verdict": "PASS"}, review="PASS"))
+    assert rep["outcome"] != "noop"
+
+
+def test_labelling_over_a_stale_fallback_label_removes_it_first_so_github_fires_a_new_labeled_event():
+    gh = SnapGh([pr(9, labels=("review-fallback",))], snapshot_blob="same", main_blob="same")
+    rep = run(gh, delegate_answering(DOWN))
+    assert rep["outcome"] == "fallback_requested"
+    edits = gh.labelled()
+    assert edits == [("pr", "edit", "9", "--repo", "o/r", "--remove-label", ar.FALLBACK_LABEL),
+                     ("pr", "edit", "9", "--repo", "o/r", "--add-label", ar.FALLBACK_LABEL)]

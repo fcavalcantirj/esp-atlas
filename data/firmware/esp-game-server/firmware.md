@@ -13,6 +13,10 @@ popularity:
   stars: 52
   forks: 4
   as_of: '2026-09-20'
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/IncursioHack/ESP-Game-Server/9ba778dafe67c52ded6f7e942175034d4be10610/img/EGS-ImagemPrincipal.png"
+  sha: "9ba778dafe67c52ded6f7e942175034d4be10610"
 sources:
 - field: '*'
   url: https://github.com/IncursioHack/ESP-Game-Server
@@ -23,6 +27,9 @@ sources:
 - field: summary
   url: https://github.com/IncursioHack/ESP-Game-Server
   verified: '2026-09-20'
+- field: logo
+  url: "https://github.com/IncursioHack/ESP-Game-Server/blob/9ba778dafe67c52ded6f7e942175034d4be10610/README.md"
+  verified: '2026-11-30'
 summary: "ESP Game Server is firmware for ESP32, M5 Cardputer, and M5 StickC devices\
   \ that turns them into a classic console emulator server, letting users play classic\
   \ games through a web browser over Wi\u2011Fi on phones, computers, Smart TVs, and\

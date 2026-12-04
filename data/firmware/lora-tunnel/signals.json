@@ -1,7 +1,7 @@
 {
- "calls": 8,
+ "calls": 7,
  "errors": 0,
- "fetched": "2026-11-25",
+ "fetched": "2026-12-02",
  "notes": [],
  "ref": "main",
  "repo": "valleytechsolutions/LORA-Tunnel",
@@ -13,58 +13,85 @@
    "Cardputer-ADV-LoRa1262-LAUNCHER-APP",
    "Heltec-V4-R8-TFT-HIGH-BAND-FACTORY-0x0",
    "Heltec-V4-R8-TFT-HIGH-BAND-LAUNCHER-APP",
+   "Wio-Tracker-L2-Pro-FACTORY-0x0",
+   "Wio-Tracker-L2-Pro-LAUNCHER-APP",
    "cardputer_adv_lora1262",
-   "heltec_v4_r8_tft"
+   "heltec_v4_r8_tft",
+   "wio_tracker_l2_pro"
   ]
  },
  "signals": [
   {
    "extra": {
-    "asset": "LORA-Tunnel-0.6.0-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin",
-    "release": "v0.6.0"
+    "asset": "LORA-Tunnel-0.6.1-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin",
+    "release": "v0.6.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "Cardputer-ADV-LoRa1262-FACTORY-0x0",
-   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.0/LORA-Tunnel-0.6.0-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin"
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin"
   },
   {
    "extra": {
-    "asset": "LORA-Tunnel-0.6.0-Cardputer-ADV-LoRa1262-LAUNCHER-APP.bin",
-    "release": "v0.6.0"
+    "asset": "LORA-Tunnel-0.6.1-Cardputer-ADV-LoRa1262-LAUNCHER-APP.bin",
+    "release": "v0.6.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "Cardputer-ADV-LoRa1262-LAUNCHER-APP",
-   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.0/LORA-Tunnel-0.6.0-Cardputer-ADV-LoRa1262-LAUNCHER-APP.bin"
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Cardputer-ADV-LoRa1262-LAUNCHER-APP.bin"
   },
   {
    "extra": {
-    "asset": "LORA-Tunnel-0.6.0-Heltec-V4-R8-TFT-HIGH-BAND-FACTORY-0x0.bin",
-    "release": "v0.6.0"
+    "asset": "LORA-Tunnel-0.6.1-Heltec-V4-R8-TFT-HIGH-BAND-FACTORY-0x0.bin",
+    "release": "v0.6.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "Heltec-V4-R8-TFT-HIGH-BAND-FACTORY-0x0",
-   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.0/LORA-Tunnel-0.6.0-Heltec-V4-R8-TFT-HIGH-BAND-FACTORY-0x0.bin"
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Heltec-V4-R8-TFT-HIGH-BAND-FACTORY-0x0.bin"
   },
   {
    "extra": {
-    "asset": "LORA-Tunnel-0.6.0-Heltec-V4-R8-TFT-HIGH-BAND-LAUNCHER-APP.bin",
-    "release": "v0.6.0"
+    "asset": "LORA-Tunnel-0.6.1-Heltec-V4-R8-TFT-HIGH-BAND-LAUNCHER-APP.bin",
+    "release": "v0.6.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "Heltec-V4-R8-TFT-HIGH-BAND-LAUNCHER-APP",
-   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.0/LORA-Tunnel-0.6.0-Heltec-V4-R8-TFT-HIGH-BAND-LAUNCHER-APP.bin"
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Heltec-V4-R8-TFT-HIGH-BAND-LAUNCHER-APP.bin"
+  },
+  {
+   "extra": {
+    "asset": "LORA-Tunnel-0.6.1-Wio-Tracker-L2-Pro-FACTORY-0x0.bin",
+    "release": "v0.6.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "Wio-Tracker-L2-Pro-FACTORY-0x0",
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Wio-Tracker-L2-Pro-FACTORY-0x0.bin"
+  },
+  {
+   "extra": {
+    "asset": "LORA-Tunnel-0.6.1-Wio-Tracker-L2-Pro-LAUNCHER-APP.bin",
+    "release": "v0.6.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "Wio-Tracker-L2-Pro-LAUNCHER-APP",
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Wio-Tracker-L2-Pro-LAUNCHER-APP.bin"
   },
   {
    "extra": {
@@ -80,6 +107,18 @@
   },
   {
    "extra": {
+    "env": "wio-tracker-l2-pro",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 38,
+   "rank": 2,
+   "soc": null,
+   "token": "wio_tracker_l2_pro",
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/blob/main/platformio.ini#L38"
+  },
+  {
+   "extra": {
     "env": "cardputer-adv-lora1262",
     "file": "platformio.ini",
     "product_markers": [
@@ -87,11 +126,11 @@
     ]
    },
    "kind": "platformio",
-   "line": 45,
+   "line": 58,
    "rank": 2,
    "soc": null,
    "token": "cardputer_adv_lora1262",
-   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/blob/main/platformio.ini#L45"
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/blob/main/platformio.ini#L58"
   }
  ]
 }

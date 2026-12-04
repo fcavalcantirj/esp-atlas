@@ -1,0 +1,5 @@
+# Donation links (SPEC-monetization.md §3). GitHub reads this file for the repo's Sponsor button, and the site
+# reads it at build (apps/web/next.config.ts) for its footer and firmware-page links. CI checks it against the repo
+# variables SPONSORS_URL / KOFI_URL (scripts/funding_check.py).
+github: fcavalcantirj
+ko_fi: fcavalcantirj

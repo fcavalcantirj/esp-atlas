@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import BrowseSection, { type BrowseItem } from "@/components/BrowseSection";
 import JsonLd from "@/components/JsonLd";
 import type { PartRecord } from "@/lib/api";
@@ -42,9 +43,10 @@ function note(part: PartRecord, all: PartRecord[]): string {
 
 // The typed index behind a part page's middle breadcrumb (Home › Boards › X):
 // a crawlable A–Z list of one part type, same shape as /brands. Rendered from
-// GET /parts, incremental-static like the other indexes; a cold API gives an
-// honest empty state rather than an error.
+// GET /parts at request time (connection(): never prerendered empty at build, see app/boards/page.tsx);
+// a cold API gives an honest empty state rather than an error, cached for no one.
 export default async function PartTypeIndex({ type }: { type: IndexedType }) {
+  await connection();
   const all = await fetchAllParts();
   const parts = all.filter((p) => p.type === type).sort((a, b) => a.name.localeCompare(b.name));
   const copy = TYPE_INDEX_COPY[type];

@@ -21,16 +21,19 @@ from __future__ import annotations
 import json
 import time
 from datetime import datetime, timedelta
+import os
 from pathlib import Path
 
 import agent_review
 import ci_watch
+import kinds   # jr/kinds.py: branch prefixes, labels, switches and timeouts (human-only)
+import pending_prs
 import publish
 
-SKIP_PREFIXES = ("jr/tick-", "jr/research-")   # review_refresh and the demand retry own those
+SKIP_PREFIXES = (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX)   # review_refresh and the demand retry own those
 CONTENT_PREFIXES = SKIP_PREFIXES                 # Jr's catalog PRs: a red check on one is healed on MAIN
 HUMAN_LABEL = "needs-human"
-DEMAND_PREFIX = "jr/demand-"
+DEMAND_PREFIX = kinds.DEMAND_PREFIX
 DIGEST_HOUR = 12
 PR_FIELDS = ("number,headRefName,headRefOid,mergeStateStatus,isDraft,labels,baseRefName,isCrossRepository,updatedAt,"
              "createdAt,statusCheckRollup,autoMergeRequest")
@@ -40,7 +43,7 @@ PR_FIELDS = ("number,headRefName,headRefOid,mergeStateStatus,isDraft,labels,base
 # (2026-11-19, measured: 17 of 25 UNKNOWN, 12 s later 6 CONFLICTING). A listing with UNKNOWN in it is read again.
 SLEEP = time.sleep
 SETTLE_WAIT, SETTLE_TRIES = 10, 3
-REQUIRED_LABELS = {"agent-pass": "0E8A16", "needs-human": "B60205", "review-fallback": "FBCA04", "jr-heal": "D93F0B"}
+REQUIRED_LABELS = {"agent-pass": "0E8A16", "needs-human": "B60205", "review-fallback": "FBCA04", kinds.HEAL_LABEL: "D93F0B"}
 
 
 def list_settled(fetch, unknown, tries: int = SETTLE_TRIES, wait: int = SETTLE_WAIT):
@@ -189,7 +192,8 @@ def red_prs(gh, slug: str, prs: list, store: ci_watch.Store, dry_run: bool, now:
 # PR it did not merge (capped today, a quoted page that did not answer, a guard fixed on main since) was never
 # looked at again: these chores skip such branches and the tick refreshes only its own CONFLICTING tick PRs
 # (2026-11-19: demand PR #1846, judged once on Nov 18). Each gets one more look per UTC day.
-RETRY_LANES = {"jr/research-": ("demand_automerge", "demand-canary"), "jr/tick-": ("tick_automerge", "tick-canary")}
+RETRY_LANES = {kinds.RESEARCH_PREFIX: (kinds.KINDS["research"].switch_flag, "demand-canary"),
+               kinds.TICK_PREFIX: (kinds.KINDS["tick"].switch_flag, "tick-canary")}
 RETRY_PER_TICK = 2
 
 
@@ -224,13 +228,15 @@ def canary_retry(gh, slug: str, prs: list, store: ci_watch.Store, now: str, dry_
         if len(out["update_branch"]) + len(out["rerun"]) + len(out["failed"]) >= RETRY_PER_TICK:
             break
         n, head, branch = p.get("number"), p.get("headRefOid"), str(p.get("headRefName") or "")
+        if kinds.kind_of(branch) == "resolver":
+            continue                        # code under the research prefix: the code lane's, no canary to retry (2026-12-04)
         prefix = next((x for x in lanes if branch.startswith(x)), None)
         rollup = [c for c in p.get("statusCheckRollup") or [] if c.get("name")]          # check runs, not statuses
         if (prefix is None or not head or p.get("isCrossRepository") or p.get("baseRefName") != "main"
                 or HUMAN_LABEL in _labels(p) or n in in_flight or seen.get(str(n)) == day or not rollup
                 or any(str(c.get("status") or "COMPLETED").upper() != "COMPLETED" for c in rollup)):
             continue
-        if prefix == "jr/tick-" and (p.get("isDraft") or "jr-review" not in _labels(p)):
+        if prefix == kinds.TICK_PREFIX and (p.get("isDraft") or kinds.REVIEW_LABEL not in _labels(p)):
             continue
         if required is None:
             required = ci_watch.required_checks(gh, slug) or []
@@ -246,7 +252,7 @@ def canary_retry(gh, slug: str, prs: list, store: ci_watch.Store, now: str, dry_
                              for c in rollup)
         failed = [c for c in rollup if str(c.get("conclusion") or "").upper() == ci_watch.FAILURE
                   and runs[id(c)] and runs[id(c)].group(1) == canary.group(1)]
-        if prefix == "jr/research-" and _behind_main(gh, slug, head):
+        if prefix == kinds.RESEARCH_PREFIX and _behind_main(gh, slug, head):
             kind, call = "update_branch", ("api", "-X", "PUT", f"repos/{slug}/pulls/{n}/update-branch", "-f", f"expected_head_sha={head}")
         elif failed and canary_skipped:
             # a job the canary needs failed, so the canary never ran: rerunning the failed jobs runs it too.
@@ -269,7 +275,7 @@ def canary_retry(gh, slug: str, prs: list, store: ci_watch.Store, now: str, dry_
     return out
 
 
-SNAPSHOT_PREFIX = "jr/demand-"
+SNAPSHOT_PREFIX = kinds.DEMAND_PREFIX
 
 
 def refresh_snapshots(gh, slug: str, prs: list, store: ci_watch.Store, now: str, dry_run: bool) -> list:
@@ -305,34 +311,47 @@ GAVE_UP = ("Jr's fix agent has tried this PR {n} times and it is still not merge
            "does not try again for {days} days. Nobody is waited on: the author decides what happens next.")
 
 
-def _give_up_on_pr(gh, rec: dict) -> None:
+def _give_up_on_pr(gh, rec: dict) -> bool:
     """The third time the same PR needs the same kind of fix, Jr says so on the PR once and moves on. A PR Jr
-    opened itself (a heal) is closed with that comment; a person's PR stays open for its author."""
+    opened itself (a heal) is closed as a TIMEOUT, never an unmarked close (slice 2 PR D, 2026-11-29): the jr-timeout
+    label, then the coordinator marker with reason=gave-up and that text, then the close, each step checked; a step
+    that fails closes nothing (a failed label still leaves the plain text for a person). A person's PR stays open
+    for its author, with the text. Returns whether a heal PR was closed."""
     ev = rec["context"].get("evidence") or {}
     n, branch = ev.get("pr"), str(ev.get("pr_branch") or "")
     if not n:
-        return
+        return False
     text = GAVE_UP.format(n=ci_watch.MAX_PER_FINGERPRINT, kind=rec["context"].get("kind_detail") or "fix",
                           days=ci_watch.ABANDON_DAYS)
-    if branch.startswith(ci_watch.HEAL_BRANCH):
-        gh("pr", "close", str(n), "--comment", text)
-    else:
+    if not branch.startswith(kinds.HEAL_PREFIX):
         gh("pr", "comment", str(n), "--body", text)
+        return False
+    if not _ok(gh("pr", "edit", str(n), "--add-label", kinds.TIMEOUT_LABEL)):
+        gh("pr", "comment", str(n), "--body", text)
+        return False
+    if not _ok(gh("pr", "comment", str(n), "--body", f"{kinds.TIMEOUT_MARKER}\n{pending_prs.GAVE_UP_REASON}\n{text}")):
+        return False
+    gh("pr", "close", str(n))
+    return True
 
 
 # --- Jr's own tick PRs never wait for a person ----------------------------------------------------------------
 # A review-routed tick PR merges by itself when scripts/receipt_guard.py can vouch for every recipe it adds
 # (the tick canary, one a day). One the guard cannot vouch for used to sit open until a person read it
 # (2026-11-19: four of them, 25 to 38 hours old). After EXPIRE_HOURS Jr asks the same guard once more and, when
-# it still says no, closes the PR with the reasons. A tick PR closed unmerged is the existing 30-day veto of what
-# it proposed (jr/pending_prs.py), so Jr does not propose the same unverifiable thing every hour. An eligible
-# PR is never closed here: it only waits for the canary's daily slot. An unreadable upstream closes nothing.
+# it still says no, closes the PR with the reasons. That close is a TIMEOUT, never a veto (only a person's close
+# vetoes; Jr full-autonomy slice 1, 2026-11-29): the jr-timeout label, then the coordinator marker with
+# reason=expired, then the close. jr/pending_prs.py holds what it proposed for EXPIRED_HOLD_DAYS (a cooldown), so Jr
+# does not propose the same unverifiable thing every 72 h, and releases it after. An eligible PR is never closed
+# here: it only waits for the canary's daily slot. An unreadable upstream, or a label or marker comment that
+# cannot be posted, closes nothing. Backfill and build-target PRs are never touched: their owner is jr-data-merge.
 REPO = Path(__file__).resolve().parent.parent
-EXPIRE_HOURS, EXPIRE_PER_TICK = 72, 2
+EXPIRE_HOURS, EXPIRE_PER_TICK = kinds.KINDS["tick"].timeout_hours, 2
 EXPIRED = ("Jr closes this tick PR after {hours} h: the evidence check cannot vouch for everything it adds, so "
            "nothing here may merge without a person, and Jr does not wait for one.\n\n{why}\n\n"
-           "Nothing is lost for good: a tick PR closed unmerged is not proposed again for 30 days, and it comes "
-           "back by itself when the upstream's evidence changes. A person who has verified it can reopen and merge it.")
+           "This is a timeout, not a rejection: Jr does not propose these firmware again for {days} days, then "
+           "they come back by themselves when the upstream's evidence allows. A person who has verified it can "
+           "reopen and merge it.")
 
 
 def _fetch_branch(branch: str) -> None:
@@ -356,8 +375,8 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
     at most EXPIRE_PER_TICK a tick, oldest first. {"closed", "kept" (eligible), "unreadable"}."""
     guard, fetch = guard or _guard, fetch or _fetch_branch
     out = {"closed": [], "kept": [], "unreadable": []}
-    old = sorted((p for p in prs if str(p.get("headRefName") or "").startswith(ci_watch.TICK_BRANCH)
-                  and "jr-review" in _labels(p) and not p.get("isDraft") and not p.get("isCrossRepository")
+    old = sorted((p for p in prs if kinds.kind_of(str(p.get("headRefName") or "")) == "tick"
+                  and kinds.REVIEW_LABEL in _labels(p) and not p.get("isDraft") and not p.get("isCrossRepository")
                   and p.get("baseRefName") == "main" and _hours_since(p.get("createdAt"), now) >= EXPIRE_HOURS),
                  key=lambda p: (str(p.get("createdAt") or ""), p["number"]))
     for p in old[:EXPIRE_PER_TICK]:
@@ -373,7 +392,15 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
             continue
         if not dry_run:
             why = "\n".join(f"- {x}" for x in problems[:8])
-            gh("pr", "close", str(n), "--comment", EXPIRED.format(hours=EXPIRE_HOURS, why=why))
+            if not _ok(gh("pr", "edit", str(n), "--add-label", kinds.TIMEOUT_LABEL)):
+                out["unreadable"].append(n)              # no label, no timeout: closing now would be a veto
+                continue
+            body = (f"{kinds.TIMEOUT_MARKER}\n{pending_prs.EXPIRED_REASON}\n"
+                    + EXPIRED.format(hours=EXPIRE_HOURS, why=why, days=pending_prs.EXPIRED_HOLD_DAYS))
+            if not _ok(gh("pr", "comment", str(n), "--body", body)):
+                out["unreadable"].append(n)              # no marker, no timeout: closing now would be a veto
+                continue
+            gh("pr", "close", str(n))
         out["closed"].append(n)
     return out
 
@@ -448,7 +475,7 @@ GROWTH_COUNTS = ("firmware_count", "recipe_count", "boards_with_firmware", "boar
 SCOREBOARD_KEEP = 60
 
 
-JR_BRANCHES = (ci_watch.TICK_BRANCH, "jr/research-", ci_watch.HEAL_BRANCH)
+JR_BRANCHES = (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.HEAL_PREFIX)
 
 
 def _jr_authored(branch) -> bool:
@@ -556,7 +583,43 @@ def daily(gh, store: ci_watch.Store, prs: list, now: str) -> str | None:
     verdict = (f"self-sufficient {min(streak, SELF_SUFFICIENT_DAYS)}/{SELF_SUFFICIENT_DAYS} days"
                + (" — SELF-SUFFICIENT" if streak >= SELF_SUFFICIENT_DAYS else ""))
     growth = (span if grew is None else f"catalog {grew:+d} ({span})" if grew else f"catalog did not grow ({span})")
-    return f"🧹 Jr daily {day} (last 24 h): {merges} · {growth} · {held} · {jrq} · {people} · {verdict}"
+    return f"🧹 Jr daily {day} (last 24 h): {merges} · {growth} · {held} · {jrq} · {people} · {lab_line()} · {jobs_line(when)} · {verdict}"
+
+
+def jobs_line(now: datetime) -> str:
+    """How many of Jr's runner jobs run as the unprivileged runner user (ops/runner/README.md): each of its units leaves
+    `<job>.ran` in the shared receipts directory (JR_RUNNER_RECEIPTS). A scheduled job counts when its receipt is newer
+    than its `fresh_hours`; the long-running lab service when its receipt says it is running. `?` when this host has no
+    receipts directory. Never raises: a watch line is never lost to it."""
+    try:
+        jobs = json.loads((REPO / "ops" / "runner" / "jobs.json").read_text(encoding="utf-8"))["jobs"]
+    except (OSError, ValueError, KeyError):
+        return "jobs as jr: unavailable"
+    where = os.environ.get("JR_RUNNER_RECEIPTS")
+    if not where or not Path(where).is_dir():
+        return f"jobs as jr: ?/{len(jobs)}"
+    n = 0
+    for j in jobs:
+        p = Path(where) / f"{j['name']}.ran"
+        try:
+            if j.get("long_running"):
+                n += p.read_text(encoding="utf-8").startswith("running ")
+            else:
+                n += now.timestamp() - p.stat().st_mtime <= float(j["fresh_hours"]) * 3600
+        except (OSError, ValueError, KeyError):
+            continue
+    return f"jobs as jr: {n}/{len(jobs)}"
+
+
+def lab_line() -> str:
+    """The hardware lab's segment (jr/lab/status.py): its results on this checkout, its stranded boards from the
+    runner's lab state (`?` when there is none here). Never raises: a watch line is never lost to it."""
+    try:
+        from lab import service, status
+        state = service._load(Path(os.environ.get("JR_LAB_STATE") or service.DEFAULT_STATE)) or None
+        return status.line(REPO, state)
+    except Exception as e:  # noqa: BLE001
+        return f"lab: unavailable ({type(e).__name__})"
 
 
 def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False,

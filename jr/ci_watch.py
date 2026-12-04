@@ -21,6 +21,7 @@ delegate on the incident's branch with docs/ops/HEAL-PROMPT.md, and runs
 from __future__ import annotations
 
 import argparse
+import copy
 import fcntl
 import functools
 import hashlib
@@ -33,6 +34,11 @@ from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import kinds  # noqa: E402
 
 FAILURE = "FAILURE"
 INFRA = ("CANCELLED", "TIMED_OUT", "STARTUP_FAILURE")
@@ -48,8 +54,8 @@ ABANDON_DAYS = 7              # a break Jr gave up on is not looked at again for
 LIVE = ("open", "dispatched", "pr_opened", "pushed", "needs_human", "stalled")
 MAX_CHANGED_LINES = 300
 LOG_EXCERPT_LINES = 200
-TICK_BRANCH = "jr/tick-"
-HEAL_BRANCH = "jr/heal-"
+TICK_BRANCH = kinds.TICK_PREFIX
+HEAL_BRANCH = kinds.HEAL_PREFIX
 DEFAULT_STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "espatlas-jr" / "heal-incidents.json"
 AUTONOMY_PATH = Path(__file__).resolve().parent / "autonomy.json"   # jr/autonomy.json, the reviewed switches
 STALL_FLAG, STALL_VARIABLE = "stall_dispatch", "JR_STALL_DISPATCH"
@@ -116,6 +122,11 @@ def stall_fingerprint(lane: str) -> str:
     return hashlib.sha256(f"stall\n{lane}".encode()).hexdigest()
 
 
+def _per_lane(value, lane: str):
+    """A stall field given per lane ({lane: v}: jr/yield_ledger.stall, each lane over its own window) or once."""
+    return value.get(lane) if isinstance(value, dict) else value
+
+
 def stall_verdicts(stall: dict | None, stages: list[dict] | None = None, rejects: dict | None = None) -> list[Verdict]:
     """One incident Verdict per stalled lane named by the tick's `stall` ({lanes, stall_ticks, yields})."""
     if not isinstance(stall, dict) or not stall.get("lanes"):
@@ -126,11 +137,13 @@ def stall_verdicts(stall: dict | None, stages: list[dict] | None = None, rejects
         summaries = {s.get("name"): (s.get("summary") or "")[:400] for s in (stages or [])
                      if s.get("name") in names.get(lane, (lane,))}
         counts = {s.get("name"): dict(s.get("counts") or {}) for s in (stages or []) if s.get("name") in names.get(lane, (lane,))}
-        evidence = {"lane": lane, "stall_ticks": stall.get("stall_ticks"),
-                    "yield": (stall.get("yields") or {}).get(lane), "window": (stall.get("yields") or {}).get("ticks_in_window"),
+        stall_ticks = _per_lane(stall.get("stall_ticks"), lane)
+        evidence = {"lane": lane, "stall_ticks": stall_ticks,
+                    "yield": (stall.get("yields") or {}).get(lane),
+                    "window": _per_lane((stall.get("yields") or {}).get("ticks_in_window"), lane),
                     "stage_summaries": summaries, "stage_counts": counts, "tick_rejects": dict(rejects or {})}
         out.append(Verdict(kind="incident", source="yield", check=f"{STALL_CHECK}{lane}", fingerprint=stall_fingerprint(lane),
-                           failed=f"{lane} produced nothing over {stall.get('stall_ticks')} ticks", kind_detail="stall",
+                           failed=f"{lane} produced nothing over {stall_ticks} ticks", kind_detail="stall",
                            evidence=evidence))
     return out
 
@@ -441,33 +454,30 @@ class Store:
         self._save(data)
         return rec
 
-    @_exclusive
-    def claim(self, now: str, allow_stall: bool = True, allow_pr_fix: bool = False) -> dict | None:
-        """The oldest open incident, marked dispatched, unless today's (UTC) budget is spent. With
-        `allow_stall` false (SPEC §5: the `stall_dispatch` switch off, or its kill variable 0) stall
-        incidents stay open and are never handed out; CI incidents are unaffected. PR-fix incidents
-        (§1d) are handed out only with `allow_pr_fix` (a launcher that pushes to the PR's own branch, and
-        the `pr_fix_dispatch` switch), against their own PR_FIX_DAILY budget."""
-        data = self._load()
+    def _select_claimable(
+        self,
+        data: dict,
+        now: str,
+        *,
+        allow_stall: bool,
+        allow_pr_fix: bool,
+    ) -> tuple[dict | None, bool, bool]:
+        """Pure selection shared by `peek_claim` and `claim`: returns `(candidate, reset_halt, should_halt)`."""
         day = _utc_day(now)
         # the pause after MAX_AUTO_WITHOUT_ACK fruitless dispatches lasts until the next UTC day, not until a
         # person runs `ack`: the daily budgets already bound what a day can cost
         # (a pause written by the older code has no `halted_day`: it ends at the first claim under this code,
         # instead of never — review BLOCK of #1901)
-        if data.get("halted") and data.get("halted_day") != day:
-            data.update(auto_since_ack=0, halted=False, halt_nudged=False, halted_day=None)
-            self._save(data)
+        reset_halt = bool(data.get("halted") and data.get("halted_day") != day)
+        auto_since_ack = 0 if reset_halt else data.get("auto_since_ack", 0)
         waiting = sorted((r for r in data["incidents"].values() if r["state"] == "open"
                           and (allow_stall or not str(r["context"].get("check") or "").startswith(STALL_CHECK))
                           and (allow_pr_fix or not is_pr_fix(r))),
                          key=lambda r: r["first_seen"])
         if not waiting:
-            return None
-        if data.get("auto_since_ack", 0) >= MAX_AUTO_WITHOUT_ACK:
-            if not data.get("halted"):
-                data.update(halted=True, halted_day=day)
-                self._save(data)
-            return None
+            return None, reset_halt, False
+        if auto_since_ack >= MAX_AUTO_WITHOUT_ACK:
+            return None, reset_halt, not data.get("halted")
         today = [r for r in data["incidents"].values() if _utc_day(r.get("dispatched_at")) == day]
         spent_fix = sum(1 for r in today if is_pr_fix(r))
         spent = len(today) - spent_fix
@@ -477,8 +487,38 @@ class Store:
                 if is_pr_fix(r) and r["state"] in ("dispatched", "pushed")}
         waiting = [r for r in waiting if not (is_pr_fix(r) and (r["context"].get("evidence") or {}).get("pr") in busy)]
         if not waiting:
+            return None, reset_halt, False
+        return waiting[0], reset_halt, False
+
+    def peek_claim(self, now: str, allow_stall: bool = True, allow_pr_fix: bool = False) -> dict | None:
+        """Read-only preview of what `claim` would hand out right now. Never mutates or creates the store."""
+        data = self._load()
+        rec, _reset_halt, _should_halt = self._select_claimable(
+            data, now, allow_stall=allow_stall, allow_pr_fix=allow_pr_fix
+        )
+        return copy.deepcopy(rec) if rec is not None else None
+
+    @_exclusive
+    def claim(self, now: str, allow_stall: bool = True, allow_pr_fix: bool = False) -> dict | None:
+        """The oldest open incident, marked dispatched, unless today's (UTC) budget is spent. With
+        `allow_stall` false (SPEC §5: the `stall_dispatch` switch off, or its kill variable 0) stall
+        incidents stay open and are never handed out; CI incidents are unaffected. PR-fix incidents
+        (§1d) are handed out only with `allow_pr_fix` (a launcher that pushes to the PR's own branch, and
+        the `pr_fix_dispatch` switch), against their own PR_FIX_DAILY budget."""
+        data = self._load()
+        day = _utc_day(now)
+        rec, reset_halt, should_halt = self._select_claimable(
+            data, now, allow_stall=allow_stall, allow_pr_fix=allow_pr_fix
+        )
+        if reset_halt:
+            data.update(auto_since_ack=0, halted=False, halt_nudged=False, halted_day=None)
+            self._save(data)
+        if should_halt:
+            data.update(halted=True, halted_day=day)
+            self._save(data)
             return None
-        rec = waiting[0]
+        if rec is None:
+            return None
         rec.update(state="dispatched", dispatched_at=now)
         if not is_pr_fix(rec):
             # a PR fix is bounded on its own: its daily budget, and per PR one fix + one recurrence before a
@@ -878,7 +918,7 @@ def _watch(gh, slug: str, store: Store, now: str, dry_run: bool) -> dict:
         merged = {p.get("number") for p in prs if str(p.get("headRefName", "")).startswith(HEAL_BRANCH)
                   and p.get("state") == "MERGED"}
         # a heal PR merged after 12 newer PRs were opened is still found (5th review of #1857): one extra call
-        older = [p for p in (_json(gh, "pr", "list", "--state", "merged", "--search", "head:jr/heal-", "--limit", "30",
+        older = [p for p in (_json(gh, "pr", "list", "--state", "merged", "--search", f"head:{HEAL_BRANCH}", "--limit", "30",
                                    "--json", "number,headRefName") or []) if str(p.get("headRefName", "")).startswith(HEAL_BRANCH)]
         merged |= {p.get("number") for p in older}
         heal_prs.update({p["headRefName"]: p.get("number") for p in older if p["headRefName"] not in heal_prs})

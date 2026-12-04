@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """The one serialized merger of Jr's data PRs (scripts/data_merge.py; Jr redesign plan, step 6).
 
-Jr's tick publishes build-target facts in PRs labelled `jr-data`; a failing fact is hidden through PRs labelled
-`jr-quarantine`. This coordinator is the ONLY thing that merges them, and it is LEVEL-TRIGGERED: every run reads
+Jr's tick publishes build-target facts in PRs labelled `jr-data`. This coordinator is the ONLY thing that merges
+them. A `jr-quarantine` PR (a failing fact hidden) has NO machine path (jr/kinds.py, slice 2, 2026-11-29): this
+coordinator, the agent reviewer and the code canary all leave it to a person. The coordinator is LEVEL-TRIGGERED: every run reads
 the open PRs and main as they are now and decides each PR afresh, so a run that GitHub replaced or cancelled
 loses nothing. It runs in the `jr-data-merge` workflow (one concurrency group) from main's own code.
 
@@ -35,22 +36,27 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
+sys.path.insert(0, str(REPO / "jr"))
+# Jr autonomy slice 4 (2026-11-30): in CI this file runs from the `jr-trusted` tag; the switches and the catalog it
+# judges against are main's, read from --state-root (main's checkout). Without it: this checkout (local runs, tests).
+STATE = REPO
 
 import demand_canary  # noqa: E402
+import kinds  # noqa: E402  (jr/kinds.py: the kinds, their owner labels, switches and timeouts; human-only)
 
-FLAG, VARIABLE = "build_target_automerge", "JR_TICK_AUTOMERGE"
 JR_LOGIN = "espatlas-jr"
-DATA_LABEL, QUARANTINE_LABEL, TIMEOUT_LABEL = "jr-data", "jr-quarantine", "jr-timeout"
-TIMEOUT_MARKER = "<!-- jr-data-merge timeout -->"
+DATA_LABEL, QUARANTINE_LABEL, TIMEOUT_LABEL = kinds.DATA_LABEL, kinds.QUARANTINE_LABEL, kinds.TIMEOUT_LABEL
+TIMEOUT_MARKER = kinds.TIMEOUT_MARKER
 REQUIRED_CHECKS = ("schema", "tests", "jr-tests", "quotes", "claims")
 MAX_FACTS_PER_PR, MAX_FACTS_PER_DAY = 10, 30
-BF_FLAG = "backfill_automerge"
 MAX_FIELDS_PER_PR, MAX_FIELDS_PER_DAY = 12, 40
 _BOARD = re.compile(r"^data/boards/[^/]+/[^/]+/board\.md$")
-STALE_HOURS = 6
+STALE_HOURS = kinds.KINDS["bf"].timeout_hours
+HELD_HOURS = 6     # a held-back AUTO tick/demand PR (auto-merge never armed) is re-queued after this (slice 2 PR C)
 _RECIPE = re.compile(r"^data/recipes/([^/]+)/recipe\.md$")
 _FIRMWARE = re.compile(r"^data/firmware/([^/]+)/firmware\.md$")
 _SIGNALS = re.compile(r"^data/firmware/([^/]+)/signals\.json$")
+_LAB_FILE = re.compile(r"^docs/lab/.+$")
 _TELEMETRY_DAY = re.compile(r"^docs/telemetry/data-\d{4}-\d{2}-\d{2}\.md$")
 BOOKKEEPING = {"jr/proposed_ledger.json": ("by_id", "by_repo"), "jr/board_cooldown.json": ("by_board",)}
 APPEND_ONLY = ("docs/telemetry/yield.jsonl", "docs/telemetry/data-trend.jsonl")
@@ -70,6 +76,22 @@ def _hours(since: str, now: str) -> float:
     a = datetime.fromisoformat(since.replace("Z", "+00:00"))
     b = datetime.fromisoformat(now.replace("Z", "+00:00"))
     return (b - a).total_seconds() / 3600
+
+
+def _lab_scope(files: list[dict]) -> tuple[list[str], int]:
+    """A jr/lab-* PR (the hardware lab, 2026-11-30): MODIFIED recipe.md files (their fields re-checked by
+    scripts/check_lab.check_recipe) and files under docs/lab/ (logs, results, the queue). Nothing else."""
+    problems, recipes = [], 0
+    for f in files:
+        p, st = f["path"], f["status"]
+        if _RECIPE.match(p):
+            if st != "modified":
+                problems.append(f"scope: a lab PR only modifies existing recipes ({st} {p})")
+            else:
+                recipes += 1
+        elif not _LAB_FILE.match(p):
+            problems.append(f"scope: {st} {p}")
+    return problems, recipes
 
 
 def _scope(kind: str, files: list[dict]) -> tuple[list[str], int]:
@@ -118,16 +140,30 @@ def decide(pr: dict, st: dict, *, switches: dict, now: str) -> dict:
         return out("skip", "a fork's PR is never merged")
     if pr.get("baseRefName") != "main":
         return out("skip", "base is not main")
-    if not branch.startswith("jr/tick-" if kind == DATA_LABEL else "jr/quarantine-"):
+    lab = kind == DATA_LABEL and kinds.kind_of(branch) == "lab"
+    prefix = kinds.LAB_PREFIX if lab else kinds.TICK_PREFIX if kind == DATA_LABEL else kinds.QUARANTINE_PREFIX
+    if not branch.startswith(prefix):
         return out("skip", f"branch {branch} does not match the {kind} label")
-    backfill = kind == DATA_LABEL and branch.endswith("-bf")
-    flag = BF_FLAG if backfill else FLAG
-    if not (switches.get("autonomy") or {}).get(flag):
-        return out("skip", f"switch off: jr/autonomy.json {flag} is not true")
-    if str((switches.get("env") or {}).get(VARIABLE, "")).strip() == "0":
-        return out("skip", f"switch off: {VARIABLE}=0")
+    branch_kind = kinds.kind_of(branch)
+    if branch_kind and not kinds.KINDS[branch_kind].machine_path:
+        return out("skip", f"no machine path: a person merges {branch_kind} PRs (jr/kinds.py)")
+    backfill = kind == DATA_LABEL and kinds.kind_of(branch) == "bf"
+    # Slice 1 keeps today's rule: every other jr-data PR is judged as a build-target (bt) PR.
+    switch_kind = "bf" if backfill else "lab" if lab else "bt" if kind == DATA_LABEL else "quarantine"
+    on, why = kinds.switch_on(switch_kind, switches.get("autonomy"), switches.get("env"))
+    if not on:
+        return out("skip", why)
     checks = st.get("checks") or {}
     stale = _hours(pr.get("createdAt") or now, now) > STALE_HOURS
+    owned = switch_kind in ("bf", "bt", "lab")   # jr-data-merge is the one owner of -bf, -bt and lab PRs
+
+    def gate(why: str) -> dict:
+        """A gate this PR fails. An owned PR past its kind's timeout that still cannot merge is closed as a timeout
+        (a re-queue, never a veto): a skipped -bf blocked every later backfill (jr/tick.py, one open at a time)."""
+        hours = kinds.KINDS[switch_kind].timeout_hours
+        if owned and hours is not None and _hours(pr.get("createdAt") or now, now) > hours:
+            return out("close-timeout", f"open over {hours} h and still not mergeable: {why}")
+        return out("skip", why)
     failed = [c for c in REQUIRED_CHECKS if checks.get(c) not in ("pass", "pending")]
     if failed:
         if stale:
@@ -142,36 +178,84 @@ def decide(pr: dict, st: dict, *, switches: dict, now: str) -> dict:
         files = st.get("files") or []
         bad = [f"{f['status']} {f['path']}" for f in files if not (_BOARD.match(f["path"]) and f["status"] == "modified")]
         if bad or not files:
-            return out("skip", f"scope: a backfill PR changes only existing board.md files ({', '.join(bad)[:200]})")
+            return gate(f"scope: a backfill PR changes only existing board.md files ({', '.join(bad)[:200]})")
         bf = st.get("backfill") or {}
         if not bf.get("boards") or not bf.get("fields"):
-            return out("skip", "nothing re-derived: zero backfilled fields is never a merge")
+            return gate("nothing re-derived: zero backfilled fields is never a merge")
         if bf.get("pass") != bf.get("boards") or bf.get("boards") != len(files):
-            return out("skip", "re-derivation did not pass every board: " + "; ".join(bf.get("problems") or [])[:240])
+            return gate("re-derivation did not pass every board: " + "; ".join(bf.get("problems") or [])[:240])
         if bf["fields"] > MAX_FIELDS_PER_PR:
-            return out("skip", f"{bf['fields']} fields, more than {MAX_FIELDS_PER_PR} per PR")
+            return gate(f"{bf['fields']} fields, more than {MAX_FIELDS_PER_PR} per PR")
         if st.get("fields_today", 0) + bf["fields"] > MAX_FIELDS_PER_DAY:
-            return out("skip", f"would pass {MAX_FIELDS_PER_DAY} fields per day")
+            return out("skip", f"would pass {MAX_FIELDS_PER_DAY} fields per day")      # a daily cap: never a timeout
+        return out("merge")
+    if lab:
+        problems, recipes = _lab_scope(st.get("files") or [])
+        if problems:
+            return gate("; ".join(problems)[:300])
+        lr = st.get("lab") or {}
+        if not recipes or not lr.get("recipes"):
+            return gate("no recipe re-checked by check_lab: zero is never a merge")
+        if lr.get("recipes") != recipes:
+            return gate(f"check_lab saw {lr.get('recipes')} recipes, the PR changes {recipes}")
+        if lr.get("inconclusive"):
+            # a fetch failed or the image parser is missing: a lab, network or setup failure is never a verdict. Wait; past the kind's timeout the PR is
+            # closed as jr-timeout (a re-queue, never a veto)
+            hours = kinds.KINDS["lab"].timeout_hours
+            if _hours(pr.get("createdAt") or now, now) > hours:
+                return out("close-timeout", "check_lab stayed INCONCLUSIVE past the timeout: " + "; ".join(lr.get("problems") or [])[:200])
+            return out("wait", "check_lab INCONCLUSIVE: " + "; ".join(lr.get("problems") or [])[:200])
+        if lr.get("pass") != recipes:
+            return gate("check_lab does not pass every recipe: " + "; ".join(lr.get("problems") or [])[:240])
+        if recipes > MAX_FACTS_PER_PR:
+            return gate(f"{recipes} recipes, more than {MAX_FACTS_PER_PR} per PR")
+        if st.get("lab_today", 0) + recipes > MAX_FACTS_PER_DAY:
+            return out("skip", f"would pass {MAX_FACTS_PER_DAY} lab facts per day")   # a daily cap: never a timeout
         return out("merge")
     problems, facts = _scope(kind, st.get("files") or [])
     if problems:
-        return out("skip", "; ".join(problems)[:300])
+        return gate("; ".join(problems)[:300])
     if kind == DATA_LABEL:
         if not st.get("bookkeeping_ok", False):
-            return out("skip", "bookkeeping removes entries or rewrites appended lines")
+            return gate("bookkeeping removes entries or rewrites appended lines")
         if facts > MAX_FACTS_PER_PR:
-            return out("skip", f"{facts} facts, more than {MAX_FACTS_PER_PR} per PR")
+            return gate(f"{facts} facts, more than {MAX_FACTS_PER_PR} per PR")
         if st.get("facts_today", 0) + facts > MAX_FACTS_PER_DAY:
-            return out("skip", f"would pass {MAX_FACTS_PER_DAY} facts per day")
+            return out("skip", f"would pass {MAX_FACTS_PER_DAY} facts per day")       # a daily cap: never a timeout
         # 2026-11-28: the coordinator re-checks every added fact with MAIN's checker, as it already re-derives
         # backfills. A `claims` pass computed before a checker change is not trusted: #2100 passed before the
         # product-name refusal (#2140) and merged after it, putting the refused class on main.
         rc = st.get("recheck")
         if not rc or not rc.get("facts"):
-            return out("skip", "no fact re-checked by main's checker: zero is never a merge")
+            return gate("no fact re-checked by main's checker: zero is never a merge")
         if rc.get("pass") != rc.get("facts") or rc.get("facts") != facts:
-            return out("skip", "main's checker does not pass every fact: " + "; ".join(rc.get("problems") or [])[:240])
+            return gate("main's checker does not pass every fact: " + "; ".join(rc.get("problems") or [])[:240])
     return out("merge")
+
+
+def decide_held(pr: dict, *, now: str) -> dict:
+    """An AUTO tick or demand PR whose auto-merge jr/publish.py never armed (a switch off, trust not earned, no
+    protection, deletions): nothing else merges it, and a stale one used to halt every tick for a person. This
+    coordinator owns it (Jr full-autonomy slice 2 PR C, 2026-11-29): after HELD_HOURS it is closed as a plain timeout
+    (a re-queue, never a veto); it is never merged here. Anything else is `skip`."""
+    n, head = pr.get("number"), pr.get("headRefOid")
+    out = lambda action, why="": {"pr": n, "head": head, "action": action, "why": why}  # noqa: E731
+    branch = str(pr.get("headRefName") or "")
+    kind = kinds.kind_of(branch)
+    labels = {l.get("name") for l in pr.get("labels") or []}
+    if kind not in ("tick", "demand"):
+        return out("skip", f"not an AUTO tick/demand branch: {branch}")
+    if (pr.get("author") or {}).get("login") != JR_LOGIN or pr.get("isCrossRepository") or pr.get("baseRefName") != "main":
+        return out("skip", "not Jr's own PR on main")
+    if pr.get("isDraft"):
+        return out("skip", "a draft")
+    if labels & {kinds.REVIEW_LABEL, DATA_LABEL, QUARANTINE_LABEL}:
+        return out("skip", "routed to another owner")
+    if pr.get("autoMergeRequest"):
+        return out("skip", "auto-merge armed: GitHub merges it when its checks pass")
+    if _hours(pr.get("createdAt") or now, now) <= HELD_HOURS:
+        return out("skip", f"held back, younger than {HELD_HOURS} h")
+    return out("close-timeout", f"held back over {HELD_HOURS} h: its auto-merge was never armed")
 
 
 # --- live state (the workflow) -----------------------------------------------------------------------------
@@ -206,12 +290,35 @@ def gather(gh, slug: str, pr: dict, repo: Path = REPO) -> dict:
     facts_today = sum(1 for line in added.split() if _RECIPE.match(line) and "status: build-target" in (show("origin/main", line) or ""))
     out = {"checks": checks, "behind_by": int(cmp.get("behind_by") or 0), "files": files,
            "bookkeeping_ok": ok, "facts_today": facts_today}
-    if str(pr.get("headRefName") or "").endswith("-bf"):
+    if kinds.kind_of(str(pr.get("headRefName") or "")) == "bf":
         out["backfill"] = _rederive(files, show, n, today)
         out["fields_today"] = _fields_today(repo, today)
+    elif kinds.kind_of(str(pr.get("headRefName") or "")) == "lab":
+        out["lab"] = _lab_check(files, show, n)
+        out["lab_today"] = _lab_today(repo, today)
     elif {l.get("name") for l in pr.get("labels") or []} & {DATA_LABEL}:
         out["recheck"] = _recheck(files, show, n)
     return out
+
+
+_SKEW: dict = {}
+
+
+def _skew() -> dict | None:
+    """check_claims' closure here (the tag, in CI) against main's (--state-root): a FAIL while they differ is
+    INCONCLUSIVE (a held PR times out as jr-timeout and is regenerated after the tag moves; never a veto). Without a
+    state root this code IS main's, so there is no skew to measure. Computed once per run."""
+    if "v" not in _SKEW:
+        import trusted_closure
+        _SKEW["v"] = None if STATE == REPO else \
+            trusted_closure.verdict_skew("scripts/check_claims.py", REPO, trusted_closure.read_dir(STATE))
+    return _SKEW["v"]
+
+
+def load_switches(state_root: Path, environ) -> dict:
+    """The switches: main's jr/autonomy.json (from the state root) and the JR_* kill variables."""
+    autonomy = json.loads((state_root / "jr" / "autonomy.json").read_text(encoding="utf-8"))
+    return {"autonomy": autonomy, "env": {k.kill_variable: environ.get(k.kill_variable, "") for k in kinds.KINDS.values()}}
 
 
 def _recheck(files: list, show, n: int) -> dict:
@@ -224,8 +331,8 @@ def _recheck(files: list, show, n: int) -> dict:
     added = [f["path"] for f in files if _RECIPE.match(f["path"]) and f["status"] == "added"]
     if not added:
         return res
-    boards, _ = check_claims._catalog(REPO / "data")
-    names = src.product_names(REPO / "data")
+    boards, _ = check_claims._catalog(STATE / "data")
+    names = src.product_names(STATE / "data")
     http = src.Http()
     index = src.PlatformIndex(http)
     for path in added:
@@ -237,12 +344,39 @@ def _recheck(files: list, show, n: int) -> dict:
         fw_path = f"data/firmware/{fm.get('firmware')}/firmware.md"
         fw_text = show(f"pr/{n}", fw_path) or show("origin/main", fw_path)
         fw = parse_frontmatter_text(fw_text)[0] if fw_text else {}
-        r = check_claims.check_recipe(fm, fw or {}, boards, http, index, names=names)
+        r = check_claims.apply_skew([check_claims.check_recipe(fm, fw or {}, boards, http, index, names=names)], _skew())[0]
         if r["verdict"] == check_claims.PASS:
             res["pass"] += 1
         else:
             res["problems"].append(f"{r['id']}: {r['verdict']} {'; '.join(r['reasons'][:2])}"[:200])
     return res
+
+
+def _lab_check(files: list, show, n: int) -> dict:
+    """Every recipe a lab PR modifies, re-checked by main's check_lab (this checkout) against main's lab_boards.json:
+    the lab's fields only, the asset re-fetched and re-hashed, the log re-fetched and re-judged."""
+    import check_lab
+    res = {"recipes": 0, "pass": 0, "inconclusive": 0, "problems": []}
+    boards = json.loads((STATE / "jr" / "lab_boards.json").read_text(encoding="utf-8"))
+    for f in files:
+        if not (_RECIPE.match(f["path"]) and f["status"] == "modified"):
+            continue
+        res["recipes"] += 1
+        r = check_lab.check_recipe(show("origin/main", f["path"]) or "", show(f"pr/{n}", f["path"]) or "",
+                                   boards=boards, fetch=check_lab.default_fetch)
+        if r["result"] == check_lab.PASS:
+            res["pass"] += 1
+        else:
+            res["inconclusive"] += r["result"] == check_lab.INCONCLUSIVE
+            res["problems"].append(f"{f['path']}: {r['result']} {'; '.join(r['problems'][:2])}"[:200])
+    return res
+
+
+def _lab_today(repo: Path, today: str) -> int:
+    """Recipes main's lab PRs changed today (the daily cap): commits touching docs/lab/*/result.json since 00:00Z."""
+    out = subprocess.run(["git", "log", "--since", f"{today}T00:00:00Z", "--name-only", "--format=", "origin/main",
+                          "--", "docs/lab"], cwd=repo, capture_output=True, text=True).stdout
+    return sum(1 for line in out.split() if line.endswith("/result.json"))
 
 
 def _rederive(files: list, show, n: int, today: str) -> dict:
@@ -255,8 +389,10 @@ def _rederive(files: list, show, n: int, today: str) -> dict:
             continue
         res["boards"] += 1
         base, head = show("origin/main", f["path"]), show(f"pr/{n}", f["path"])
-        r = check_claims.check_board_backfill(base or "", head or "", REPO / "data", board_backfill.default_fetch, today) \
+        r = check_claims.check_board_backfill(base or "", head or "", STATE / "data", board_backfill.default_fetch, today) \
             if base and head else {"verdict": "INCONCLUSIVE", "id": f["path"], "reasons": ["unreadable at a ref"]}
+        if r is not None:
+            r = check_claims.apply_skew([r], _skew())[0]
         if r is None:
             res["problems"].append(f"{f['path']}: no backfilled field")
             continue
@@ -379,7 +515,7 @@ def confirm_deliveries(gh, slug: str, now: str) -> list:
         return p.stdout if p.returncode == 0 else ""
     out = []
     for pr in prs:
-        if not str(pr.get("headRefName") or "").endswith("-bf"):
+        if kinds.kind_of(str(pr.get("headRefName") or "")) != "bf":
             continue
         try:
             out.append((pr["number"], confirm_delivery(gh, slug, pr, now=now, show=show, live=_live_part,
@@ -394,13 +530,16 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--apply", action="store_true", help="act; without it, only print the decisions")
     ap.add_argument("--repo-slug", default=os.environ.get("GITHUB_REPOSITORY", "fcavalcantirj/esp-atlas"))
+    ap.add_argument("--state-root", default=None, help="main's checkout: the switches and the catalog (CI: main/)")
     args = ap.parse_args(argv)
+    global STATE
+    STATE = Path(args.state_root).resolve() if args.state_root else REPO
     gh = demand_canary.default_gh
-    autonomy = json.loads((REPO / "jr" / "autonomy.json").read_text(encoding="utf-8"))
-    switches = {"autonomy": autonomy, "env": {VARIABLE: os.environ.get(VARIABLE, "")}}
+    switches = load_switches(STATE, os.environ)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     prs = _gh_json(gh, "pr", "list", "--repo", args.repo_slug, "--state", "open", "--limit", "100", "--json",
-                   "number,headRefName,headRefOid,baseRefName,author,isCrossRepository,labels,createdAt") or []
+                   "number,headRefName,headRefOid,baseRefName,author,isCrossRepository,labels,createdAt,isDraft,"
+                   "autoMergeRequest") or []
     mine = [p for p in prs if {l.get("name") for l in p.get("labels") or []} & {DATA_LABEL, QUARANTINE_LABEL}]
     print(f"jr-data-merge {'APPLY' if args.apply else 'dry run'} at {now}: {len(mine)} labelled PR(s)")
     for p in sorted(mine, key=lambda x: x["number"]):
@@ -415,6 +554,13 @@ def main(argv=None) -> int:
             act(gh, args.repo_slug, d)
             if d["action"] == "merge":
                 break                                         # one merge per run: main moved, the rest re-check
+    for p in sorted((p for p in prs if p not in mine), key=lambda x: x["number"]):
+        d = decide_held(p, now=now)
+        if d["action"] == "skip" and kinds.kind_of(str(p.get("headRefName") or "")) not in ("tick", "demand"):
+            continue                                          # not an AUTO kind: not this coordinator's business
+        print(f"  #{d['pr']} held: {d['action']}{': ' + d['why'] if d['why'] else ''}")
+        if args.apply and d["action"] == "close-timeout":
+            act(gh, args.repo_slug, d)
     if args.apply:
         for n, outcome in confirm_deliveries(gh, args.repo_slug, now):
             print(f"  deploy #{n}: {outcome}")

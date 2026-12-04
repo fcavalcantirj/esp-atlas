@@ -16,6 +16,10 @@ popularity:
   as_of: '2026-11-07'
   github_repo_id: 1083391033
   github_as_of: '2026-11-07T17:01:02Z'
+logo:
+  kind: "emoji"
+  emoji: "🚀"
+  sha: "34eafc586fedd9c0c0ba4caa1752f6c40f8f069b"
 sources:
 - field: '*'
   url: https://github.com/digital-farms/MicroCast
@@ -38,6 +42,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/digital-farms/MicroCast
   verified: '2026-11-07'
+- field: logo
+  url: "https://github.com/digital-farms/MicroCast/blob/34eafc586fedd9c0c0ba4caa1752f6c40f8f069b/README.md"
+  verified: '2026-11-30'
 summary: "MicroCast is a pocket social microblogging firmware for the M5Cardputer\
   \ (ESP32\u2011S3) that lets users post short messages, like and comment on posts,\
   \ manage WiFi and notifications, and access the same feed through a browser\u2011\

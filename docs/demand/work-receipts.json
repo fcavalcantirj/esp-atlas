@@ -2742,11 +2742,13 @@
    "key": "fix-f980089da0041561e9522636",
    "branch": "jr/research-fix-f980089da0041561e9522636",
    "term": "quote fix adafruit-feather-esp32-c6",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-11-27",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2199"
+   ],
    "quote": {
     "record": "data/boards/adafruit/adafruit-feather-esp32-c6/board.md",
     "id": "adafruit-feather-esp32-c6",
@@ -2797,7 +2799,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-11-28",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2199"
   },
   {
    "key": "resolver-0cc6631792bcf99e9934f54b",
@@ -2864,6 +2868,273 @@
    "provenance": {
     "snapshot": "docs/demand/resolver-report.json",
     "opened_on": "2026-11-27",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "resolver-997b68a379143d15090ef38a",
+   "branch": "jr/research-resolver-997b68a379143d15090ef38a",
+   "term": "resolver adafruit download_mode",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-11-29",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "download_mode",
+    "missing": 20,
+    "records": 26,
+    "boards": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2",
+     "adafruit-feather-esp32-s2-reverse-tft",
+     "adafruit-feather-esp32-s2-tft",
+     "adafruit-feather-esp32-s3",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-feather-esp32-s3-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-matrixportal-s3",
+     "adafruit-metro-esp32-s2",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qt-py-esp32-c3",
+     "adafruit-qt-py-esp32-s2",
+     "adafruit-qt-py-esp32-s3",
+     "adafruit-qt-py-esp32-s3-no-psram",
+     "adafruit-qualia-esp32-s3"
+    ],
+    "report_date": "2026-11-28"
+   },
+   "candidate": {
+    "term": "resolver adafruit download_mode",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-11-28",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "adafruit",
+     "field": "download_mode",
+     "missing": 20,
+     "records": 26,
+     "boards": [
+      "adafruit-feather-esp32-c6",
+      "adafruit-feather-esp32-s2",
+      "adafruit-feather-esp32-s2-reverse-tft",
+      "adafruit-feather-esp32-s2-tft",
+      "adafruit-feather-esp32-s3",
+      "adafruit-feather-esp32-s3-no-psram",
+      "adafruit-feather-esp32-s3-reverse-tft",
+      "adafruit-feather-esp32-s3-tft",
+      "adafruit-funhouse",
+      "adafruit-magtag",
+      "adafruit-matrixportal-s3",
+      "adafruit-metro-esp32-s2",
+      "adafruit-metro-esp32-s3",
+      "adafruit-pycamera-s3",
+      "adafruit-qt-py-esp32",
+      "adafruit-qt-py-esp32-c3",
+      "adafruit-qt-py-esp32-s2",
+      "adafruit-qt-py-esp32-s3",
+      "adafruit-qt-py-esp32-s3-no-psram",
+      "adafruit-qualia-esp32-s3"
+     ],
+     "report_date": "2026-11-28"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-11-28",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "resolver-b7dbcf64741062388fc3713b",
+   "branch": "jr/research-resolver-b7dbcf64741062388fc3713b",
+   "term": "resolver adafruit form_factor",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-01",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "form_factor",
+    "missing": 3,
+    "records": 26,
+    "boards": [
+     "adafruit-sparkle-motion",
+     "adafruit-sparkle-motion-mini",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-11-28"
+   },
+   "candidate": {
+    "term": "resolver adafruit form_factor",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-11-28",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "adafruit",
+     "field": "form_factor",
+     "missing": 3,
+     "records": 26,
+     "boards": [
+      "adafruit-sparkle-motion",
+      "adafruit-sparkle-motion-mini",
+      "adafruit-sparkle-motion-stick"
+     ],
+     "report_date": "2026-11-28"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-11-28",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "resolver-1d1127c7d0ee8233d01a8427",
+   "branch": "jr/research-resolver-1d1127c7d0ee8233d01a8427",
+   "term": "resolver adafruit pinout",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-03",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "pinout",
+    "missing": 26,
+    "records": 26,
+    "boards": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2",
+     "adafruit-feather-esp32-s2-reverse-tft",
+     "adafruit-feather-esp32-s2-tft",
+     "adafruit-feather-esp32-s3",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-feather-esp32-s3-tft",
+     "adafruit-feather-esp32-v2",
+     "adafruit-funhouse",
+     "adafruit-huzzah32-esp32-feather",
+     "adafruit-itsybitsy-esp32",
+     "adafruit-magtag",
+     "adafruit-matrixportal-s3",
+     "adafruit-metro-esp32-s2",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qt-py-esp32-c3",
+     "adafruit-qt-py-esp32-s2",
+     "adafruit-qt-py-esp32-s3",
+     "adafruit-qt-py-esp32-s3-no-psram",
+     "adafruit-qualia-esp32-s3",
+     "adafruit-sparkle-motion",
+     "adafruit-sparkle-motion-mini",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-11-28"
+   },
+   "candidate": {
+    "term": "resolver adafruit pinout",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-11-28",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "adafruit",
+     "field": "pinout",
+     "missing": 26,
+     "records": 26,
+     "boards": [
+      "adafruit-feather-esp32-c6",
+      "adafruit-feather-esp32-s2",
+      "adafruit-feather-esp32-s2-reverse-tft",
+      "adafruit-feather-esp32-s2-tft",
+      "adafruit-feather-esp32-s3",
+      "adafruit-feather-esp32-s3-no-psram",
+      "adafruit-feather-esp32-s3-reverse-tft",
+      "adafruit-feather-esp32-s3-tft",
+      "adafruit-feather-esp32-v2",
+      "adafruit-funhouse",
+      "adafruit-huzzah32-esp32-feather",
+      "adafruit-itsybitsy-esp32",
+      "adafruit-magtag",
+      "adafruit-matrixportal-s3",
+      "adafruit-metro-esp32-s2",
+      "adafruit-metro-esp32-s3",
+      "adafruit-pycamera-s3",
+      "adafruit-qt-py-esp32",
+      "adafruit-qt-py-esp32-c3",
+      "adafruit-qt-py-esp32-s2",
+      "adafruit-qt-py-esp32-s3",
+      "adafruit-qt-py-esp32-s3-no-psram",
+      "adafruit-qualia-esp32-s3",
+      "adafruit-sparkle-motion",
+      "adafruit-sparkle-motion-mini",
+      "adafruit-sparkle-motion-stick"
+     ],
+     "report_date": "2026-11-28"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-11-28",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "2e75f1b7d54cd6e0",
+   "branch": "jr/research-2e75f1b7d54cd6e0",
+   "term": "esp c6",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-04",
+   "source": "gsc_query",
+   "linked_work": [],
+   "window": {
+    "start": "2026-11-05",
+    "end": "2026-12-02"
+   },
+   "metrics": {
+    "impressions": 10,
+    "position": 10.3
+   },
+   "provenance": {
+    "snapshot": "docs/demand/2026-12-04.json",
+    "opened_on": "2026-12-04",
     "status": "new",
     "remote": {
      "branch": false,

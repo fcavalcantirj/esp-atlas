@@ -172,7 +172,9 @@ def test_dry_run_reads_the_checkout_ledger_not_the_real_clone(checkout, tmp_path
     r = run(dry_run=True, git=git_ok(tmp_path), gh=gh)
     assert not r.aborted
     # the seeded entry (not the clone's ledger) is what the memory step settles
-    assert [c for c in gh.calls if c[:2] == ("pr", "view")] == [("pr", "view", "#9999", "--json", "state,mergedAt")]
+    # the reconciler's reader also reads closedAt, labels and comments: a machine close is a timeout, never a veto
+    assert [c for c in gh.calls if c[:2] == ("pr", "view")] == [("pr", "view", "#9999", "--json",
+                                                                 "state,mergedAt,closedAt,labels,comments")]
     assert all(is_read_only_gh(c) for c in gh.calls), [c for c in gh.calls if not is_read_only_gh(c)]
     assert json.loads((checkout / "jr" / "proposed_ledger.json").read_text())["by_id"]["fw-under-review"] == proposed
 
@@ -372,7 +374,9 @@ def test_stage_output_is_guarded_then_published_with_auto_merge(wt_dir):
     assert ("add", "--", "data/firmware/x", "jr/proposed_ledger.json") in calls
     assert any(c[:3] == ("checkout", "-q", "-B") and c[3] == "jr/tick-20260905-0407" for c in calls)
     assert ("push", "-u", "origin", "jr/tick-20260905-0407") in calls
-    assert gh.calls[-1] == ("pr", "merge", "https://github.com/o/r/pull/1", "--auto", "--squash")
+    merge = gh.calls[-1]                     # armed at the exact head it pushed (slice 2 PR C, 2026-11-29)
+    assert merge[:5] == ("pr", "merge", "https://github.com/o/r/pull/1", "--auto", "--squash")
+    assert merge[5] == "--match-head-commit" and merge[6]
     assert calls[-3:] == [("worktree", "remove", "--force", str(wt_dir)), ("worktree", "prune"),
                           ("branch", "-D", "jr/tick-20260905-0407")]
     body = [c for c in gh.calls if c[:2] == ("pr", "create")][0]
@@ -509,6 +513,56 @@ def test_a_failing_snapshot_warns_but_never_aborts(wt_dir):
     r = run(git=git_ok(wt_dir), gh=gh_ok(), snapshot=boom)
     assert not r.aborted and any("data snapshot failed" in w for w in r.warnings)
     assert r.data_row is None
+
+
+def test_the_home_order_rides_the_commit_when_written_and_never_aborts(wt_dir):
+    """site-360 leftovers S2b: the weekly docs/telemetry/home-order.json joins the tick's commit like the snapshot."""
+    calls = []
+    def order(root, date):
+        calls.append((root, date))
+        (root / "docs" / "telemetry").mkdir(parents=True, exist_ok=True)
+        (root / "docs" / "telemetry" / "home-order.json").write_text("{}\n")
+        return "docs/telemetry/home-order.json"
+    git = git_ok(wt_dir)
+    r = run(git=git, gh=gh_ok(), home_order=order)
+    assert not r.aborted and calls == [(wt_dir, "2026-09-05")]
+    assert "docs/telemetry/home-order.json" in r.paths
+    r = run(git=git_ok(wt_dir), gh=gh_ok(), home_order=lambda root, date: None)       # not due: nothing joins
+    assert "docs/telemetry/home-order.json" not in r.paths
+    def boom(root, date):
+        raise RuntimeError("offline")
+    r = run(git=git_ok(wt_dir), gh=gh_ok(), home_order=boom)
+    assert not r.aborted and any("home order failed" in w for w in r.warnings)
+    called = []
+    run(dry_run=True, git=git_ok(wt_dir), gh=gh_ok(), home_order=lambda root, date: called.append(1))
+    assert called == []                                                               # never on a dry run
+
+
+def test_the_recipes_seen_file_rides_the_commit_when_written_and_never_aborts(wt_dir):
+    """SPEC-monetization.md §7: docs/telemetry/recipes-seen.json joins the tick's commit like the home order."""
+    calls = []
+    def seen(root, date):
+        calls.append((root, date))
+        (root / "docs" / "telemetry").mkdir(parents=True, exist_ok=True)
+        (root / "docs" / "telemetry" / "recipes-seen.json").write_text("{}\n")
+        return "docs/telemetry/recipes-seen.json"
+    r = run(git=git_ok(wt_dir), gh=gh_ok(), recipes_seen=seen)
+    assert not r.aborted and calls == [(wt_dir, "2026-09-05")]
+    assert "docs/telemetry/recipes-seen.json" in r.paths
+    r = run(git=git_ok(wt_dir), gh=gh_ok(), recipes_seen=lambda root, date: None)      # nothing new: nothing joins
+    assert "docs/telemetry/recipes-seen.json" not in r.paths
+    def boom(root, date):
+        raise RuntimeError("unreadable")
+    r = run(git=git_ok(wt_dir), gh=gh_ok(), recipes_seen=boom)
+    assert not r.aborted and any("recipes seen failed" in w for w in r.warnings)
+    called = []
+    run(dry_run=True, git=git_ok(wt_dir), gh=gh_ok(), recipes_seen=lambda root, date: called.append(1))
+    assert called == []                                                               # never on a dry run
+
+
+def test_main_wires_the_recipes_seen_hook():
+    import inspect
+    assert "recipes_seen=default_recipes_seen" in inspect.getsource(tick.main)
 
 
 # --- demand steering (SPEC-demand-steering.md) -------------------------------------------------
@@ -770,9 +824,10 @@ FRESH = (NOW - timedelta(minutes=30)).isoformat().replace("+00:00", "Z")
 BOOKKEEPING = ["jr/proposed_ledger.json", "docs/telemetry/data-trend.jsonl", "docs/telemetry/data-2026-09-05.md"]
 
 
-def _tick_pr(number, created, mergeable="MERGEABLE"):
+def _tick_pr(number, created, mergeable="MERGEABLE", armed=True):
     return {"number": number, "createdAt": created, "headRefName": f"jr/tick-20260905-{number:04d}",
-            "mergeable": mergeable, "files": [], "changedFiles": 0, **JR_OWN}
+            "mergeable": mergeable, "files": [], "changedFiles": 0,
+            "autoMergeRequest": {"enabledAt": created} if armed else None, **JR_OWN}
 
 
 def gh_with_prs(prs, files=None, view_rc=0, close_rc=0, **kw):
@@ -1026,3 +1081,31 @@ def test_a_red_guard_publishes_no_backfill_pr(wt_dir):
             guard=lambda root: {"ok": False, "output": "✗ board.md: missing source"},
             backfill_publisher=lambda root, paths, **kw: got.append(paths) or {})
     assert got == [] and r.aborted.startswith("guard red")
+
+
+
+# --- a held-back AUTO PR belongs to jr-data-merge, not to a person (Jr full-autonomy slice 2 PR C, 2026-11-29) ------
+# A content tick PR whose auto-merge was never armed (trust, protection, a switch, deletions) used to go "stuck" after
+# 3 h and abort every tick for a person. It is now jr-data-merge's: it closes it at 6 h as a plain re-queue. An
+# ARMED stale content PR (its merge is stuck) still aborts and names it.
+
+def test_a_stale_held_back_content_pr_is_left_to_jr_data_merge_and_the_tick_proceeds(wt_dir):
+    gh = gh_with_prs([_tick_pr(786, STALE, armed=False)], files={786: ["data/recipes/b__x/recipe.md"]})
+    r = run(git=git_ok(wt_dir), gh=gh)
+    assert not r.aborted and _closes(gh) == []
+
+
+def test_a_stale_armed_content_pr_still_aborts_naming_it(wt_dir):
+    gh = gh_with_prs([_tick_pr(787, STALE, armed=True)], files={787: ["data/recipes/b__x/recipe.md"]})
+    r = run(git=git_ok(wt_dir), gh=gh)
+    assert _closes(gh) == [] and "#787" in r.aborted and "needs a human" in r.aborted
+
+
+def test_the_open_pr_list_reads_auto_merge_state():
+    import tick
+    calls = []
+    def gh(*a):
+        calls.append(a)
+        return type("P", (), {"returncode": 0, "stdout": "[]"})()
+    tick._list_open_prs_once(gh)
+    assert "autoMergeRequest" in calls[0][calls[0].index("--json") + 1]

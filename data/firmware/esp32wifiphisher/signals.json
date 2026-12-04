@@ -1,0 +1,117 @@
+{
+ "calls": 6,
+ "errors": 0,
+ "fetched": "2026-12-01",
+ "notes": [],
+ "ref": "master",
+ "repo": "Alexxdal/ESP32WifiPhisher",
+ "resolved": {
+  "boards": [
+   "m5cardputer"
+  ],
+  "socs": [
+   "esp32-c3",
+   "esp32-c5",
+   "esp32-c6",
+   "esp32-s2",
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "esp32-c3-devkitm-1",
+   "esp32-c5-devkitc-1",
+   "esp32-c6-devkitc-1",
+   "esp32-s2-saola-1",
+   "esp32-s3-devkitc-1",
+   "esp32dev"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "esp32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 30,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L30"
+  },
+  {
+   "extra": {
+    "env": "esp32s2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 37,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s2-saola-1",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L37"
+  },
+  {
+   "extra": {
+    "env": "esp32s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 43,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L43"
+  },
+  {
+   "extra": {
+    "env": "esp32c3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 49,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L49"
+  },
+  {
+   "extra": {
+    "env": "esp32c5",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 57,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c5-devkitc-1",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L57"
+  },
+  {
+   "extra": {
+    "env": "esp32c6",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 64,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c6-devkitc-1",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L64"
+  },
+  {
+   "extra": {
+    "env": "cardputer",
+    "file": "platformio.ini",
+    "product_markers": [
+     "cardputer"
+    ]
+   },
+   "kind": "platformio",
+   "line": 71,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L71"
+  }
+ ]
+}

@@ -219,6 +219,14 @@ def _rank_or_covered(metrics: dict) -> str:
     return GAP_COVERED_OK
 
 
+def _pairing_covered(board: str, firmware_token: str, recipe_pairs: set[str]) -> bool:
+    """A recipe for this board, or for a variant of its family (an id that extends it by a whole `-` segment: the term
+    `advanceos cardputer` names `m5cardputer`, and the firmware's recipe is `m5cardputer-adv`, the variant the project
+    targets). `m5stick-c` never matches `m5stick-cplus2`: the family match is on a segment boundary, not a prefix."""
+    suffix = f"__{firmware_token}"
+    return any(p == f"{board}{suffix}" or (p.endswith(suffix) and p.startswith(f"{board}-")) for p in recipe_pairs)
+
+
 def classify_gap(resolved: dict, firmware_ids: set[str], recipe_pairs: set[str], metrics: dict,
                  part_ids: set[str] | None = None) -> str:
     """§4 gap classification — the crux of the miner.
@@ -236,8 +244,9 @@ def classify_gap(resolved: dict, firmware_ids: set[str], recipe_pairs: set[str],
     - not in `firmware_ids` -> UNCOVERED (defensive: in the live pipeline the token universe
       IS `firmware_ids`, so this can't fire today, but classify_gap is a pure function tested
       on its own contract, not just the live pipeline's reachable paths).
-    - `board` given and `{board}__{firmware_token}` has no recipe -> UNCOVERED (the firmware is
-      catalogued, but not for this board — a genuine populate/pairing gap, §6).
+    - `board` given and neither `{board}__{firmware_token}` nor a recipe on a variant of that board's family
+      (`{board}-...`, `_pairing_covered`) exists -> UNCOVERED (the firmware is catalogued, but not for this board — a
+      genuine populate/pairing gap, §6).
     - otherwise the entity already exists -> RANKS_POORLY or COVERED_OK by the D1 metrics
       (§4's high-impression/low-CTR/weak-position test, `_rank_or_covered`).
 
@@ -256,7 +265,7 @@ def classify_gap(resolved: dict, firmware_ids: set[str], recipe_pairs: set[str],
         if firmware_token not in firmware_ids:
             return GAP_UNCOVERED
         board = resolved.get("board")
-        if board and f"{board}__{firmware_token}" not in recipe_pairs:
+        if board and not _pairing_covered(board, firmware_token, recipe_pairs):
             return GAP_UNCOVERED
         return _rank_or_covered(metrics)
 
@@ -531,9 +540,11 @@ def _pull_trends(gsc_query_rows: list[dict]) -> dict[str, int]:
             t = normalize_term(r["keys"][0])
             by_term[t] = by_term.get(t, 0) + int(r.get("impressions") or 0)
     terms = sorted(by_term, key=lambda t: (-by_term[t], t))[:analytics_cross.TRENDS_KW_LIST_CAP]
+    analytics_cross.LAST_TRENDS_ERROR = None
     try:
         return analytics_cross.fetch_trends(terms)
-    except Exception:
+    except Exception as e:  # noqa: BLE001
+        analytics_cross.LAST_TRENDS_ERROR = f"{type(e).__name__}: {str(e)[:160]}"
         return {}
 
 
@@ -578,6 +589,7 @@ def _pull_live(days: int = WINDOW_DAYS) -> dict:
         "ga4_pull_ok": ga4_searchterm is not None,  # `_ex` returns None on a Composio failure
         "gsc_pull_ok": gsc_query is not None,       # a GSC failure must never land a GA4-only steer (2026-11-18)
         "trends": _pull_trends(gsc_query_rows),
+        "trends_error": analytics_cross.LAST_TRENDS_ERROR,   # set by the _pull_trends call on the line above
     }
 
 
@@ -619,7 +631,7 @@ def page_totals(rows: list) -> list[dict]:
 
 def write_snapshot(items: list[dict], d2_available: bool, window: dict,
                    today: str | None = None, demand_dir: Path = DEMAND_DIR, gsc_pull_ok: bool = True,
-                   pages: list | None = None) -> Path:
+                   pages: list | None = None, trends_error: str | None = None) -> Path:
     """Git-tracked, auditable, diffable — `docs/demand/<date>.json` (§9)."""
     today = today or dt.date.today().isoformat()
     demand_dir.mkdir(parents=True, exist_ok=True)
@@ -627,6 +639,8 @@ def write_snapshot(items: list[dict], d2_available: bool, window: dict,
     payload = {
         "date": today, "window": window, "weight_formula_version": WEIGHT_FORMULA_VERSION,
         "d2_available": d2_available, "gsc_pull_ok": bool(gsc_pull_ok), "count": len(items), "items": items,
+        # Google Trends is unofficial and rate-limited: a failed pull is recorded, never silent (2026-12-04).
+        "trends_ok": trends_error is None, "trends_error": trends_error,
     }
     if pages is not None:
         payload["pages"] = pages
@@ -726,7 +740,7 @@ def mine(days: int = WINDOW_DAYS, send_telegram: bool = True, demand_dir: Path =
         trends=live.get("trends"), catalog=catalog,
     )
     write_snapshot(items, d2_available, live["window"], today, demand_dir, gsc_pull_ok=live.get("gsc_pull_ok", True),
-                   pages=page_totals(live.get("gsc_page_rows")))
+                   pages=page_totals(live.get("gsc_page_rows")), trends_error=live.get("trends_error"))
     write_unresolved(items, demand_dir)
     try:
         research_line, research = update_research_queue(ga4_raw, today, live["window"], demand_dir)
@@ -735,6 +749,8 @@ def mine(days: int = WINDOW_DAYS, send_telegram: bool = True, demand_dir: Path =
         research_line = f"🔴 research queue NOT updated: {research['error'][:160]}"
     digest = build_digest(items, d2_available, live["window"],
                           d2_pull_failed=not live.get("ga4_pull_ok", True)) + "\n" + research_line
+    if live.get("trends_error"):
+        digest += f"\n🟠 Google Trends not read: {live['trends_error'][:120]}"
     if not live.get("gsc_pull_ok", True):
         digest = "🔴 GSC blind: the Search Console pull failed — this snapshot carries no search demand and the runner will not land it\n" + digest
     if send_telegram:

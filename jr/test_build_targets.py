@@ -79,19 +79,31 @@ class _P:
         self.returncode, self.stderr, self.stdout = rc, err, ""
 
 
-def test_label_falls_back_to_rest_when_pr_edit_fails():
-    calls = []
-    def gh(*a):
-        calls.append(a)
-        return _P(1, "GraphQL: something") if a[:2] == ("pr", "edit") else _P(0)
-    ok, why = bt.add_label("https://github.com/o/r/pull/2074", gh)
-    assert ok and why == ""
-    assert calls[1] == ("api", "--method", "POST", "repos/o/r/issues/2074/labels", "-f", "labels[]=jr-data")
+# --- one owner (Jr full-autonomy slice 1, 2026-11-29): a -bt PR belongs to jr-data-merge alone -------------------
+# Published without an owner, review_routing labelled every -bt PR jr-review too (all 4 ever: #2053 #2074 #2100
+# #2127), so the tick canary and the 72 h expiry also claimed it. publish(owner_label=...) labels it jr-data, with
+# publish's own REST fallback (jr/test_publish.py), and never routes it to review or arms it.
+
+class _Pub:
+    def __init__(self, labelled=True):
+        self.calls, self.labelled = [], labelled
+
+    def publish(self, wt, paths, subject, body, **kw):
+        self.calls.append(kw)
+        return type("R", (), {"pr_url": "https://github.com/o/r/pull/9", "labelled": self.labelled})()
 
 
-def test_label_failure_is_reported_not_swallowed():
-    ok, why = bt.add_label("https://github.com/o/r/pull/7", lambda *a: _P(1, "denied"))
-    assert not ok and "pr edit: denied" in why and "REST issues labels: denied" in why
+def test_build_target_facts_are_published_owned_by_jr_data_merge_never_routed_to_review():
+    pub = _Pub()
+    res, failed = bt.publish_facts("wt", ["data/recipes/b__f/recipe.md"], "20261129-0130", pub)
+    kw = pub.calls[0]
+    assert kw["owner_label"] == "jr-data" and kw["auto_merge"] is False and kw["branch"] == "jr/tick-20261129-0130-bt"
+    assert failed is False and res.pr_url
+
+
+def test_an_owner_label_that_could_not_be_set_fails_the_run():
+    _, failed = bt.publish_facts("wt", ["data/recipes/b__f/recipe.md"], "20261129-0130", _Pub(labelled=False))
+    assert failed is True
 
 
 # --- striking distance first (united plan pilot E, 2026-11-26) -------------------------------------------------------
@@ -128,3 +140,119 @@ def test_an_env_named_for_another_catalogued_product_never_links_to_a_generic_op
     picked = bt.plan([("cardputer-ai", "o/r", facts)], link=lambda bid, dig: "m5stamp-s3", existing=set(),
                      conflict=lambda env, board: src.product_conflict(env, board, names))
     assert picked == []
+
+
+def _stub_main_env(monkeypatch, tmp_path, *, pr_url="https://github.com/o/r/pull/99", label_ok=True):
+    import types
+    import claims_pio_sources as src
+    import publish
+    import tools
+
+    monkeypatch.setenv("JR_STATE_DIR", str(tmp_path / "state"))
+    monkeypatch.delenv("JR_BUILD_TARGETS", raising=False)
+    monkeypatch.setattr(bt, "_catalog", lambda _root: ([("fw", "o/r")], {"b1": []}, set()))
+    monkeypatch.setattr(bt, "_latest_pages", lambda _root: [])
+    monkeypatch.setattr(bt, "blocked_ids", lambda _fid, _root: set())
+    monkeypatch.setattr(bt, "facts_for", lambda slug, http, index, wd: [CLAIM])
+    monkeypatch.setattr(src, "Http", lambda: object())
+    monkeypatch.setattr(src, "PlatformIndex", lambda _h: object())
+    monkeypatch.setattr(src, "product_names", lambda _d: {})
+    monkeypatch.setattr(src, "board_for", lambda bid, dig, boards: "b1")
+    monkeypatch.setattr(src, "product_conflict", lambda env, board, names: None)
+    monkeypatch.setattr(tools, "board_soc", lambda board, root: "esp32-s3")
+
+    wt_dir = tmp_path / "wt"
+    wt_dir.mkdir(exist_ok=True)
+    published_calls = []
+    monkeypatch.setattr(publish, "add_worktree", lambda: types.SimpleNamespace(path=wt_dir))
+    monkeypatch.setattr(publish, "remove_worktree", lambda _wt: None)
+
+    def fake_publish(wt, paths, title, body, *, branch, auto_merge, owner_label):
+        published_calls.append({"paths": paths, "branch": branch, "auto_merge": auto_merge,
+                                "owner_label": owner_label})
+        reason = f"owned by {owner_label}" + ("" if label_ok else " · label FAILED (denied)")
+        return types.SimpleNamespace(pr_url=pr_url, labelled=label_ok, reason=reason)
+
+    monkeypatch.setattr(publish, "publish", fake_publish)
+    return published_calls
+
+
+def test_main_json_switch_off(monkeypatch, tmp_path, capsys):
+    monkeypatch.setenv("JR_BUILD_TARGETS", "0")
+    monkeypatch.setenv("JR_STATE_DIR", str(tmp_path / "state"))
+    rc = bt.main(["--publish", "--json"])
+    assert rc == 0
+    cap = capsys.readouterr()
+    doc = json.loads(cap.out)
+    assert doc["mode"] == "publish"
+    assert doc["status"] == "switch_off"
+    assert doc["pr_url"] is None
+    assert doc["label"] == bt.LABEL
+    assert doc["label_added"] is None
+    assert "switch off" in cap.err
+
+
+def test_main_json_dry_run_with_facts(monkeypatch, tmp_path, capsys):
+    calls = _stub_main_env(monkeypatch, tmp_path)
+    rc = bt.main(["--json"])
+    assert rc == 0
+    assert calls == []
+    cap = capsys.readouterr()
+    doc = json.loads(cap.out)
+    assert doc == {
+        "mode": "dry-run",
+        "status": "noop",
+        "reason": "dry-run",
+        "repos_checked": 1,
+        "facts_count": 1,
+        "recipes": ["b1__fw"],
+        "pr_url": None,
+        "label": bt.LABEL,
+        "label_added": None,
+    }
+    assert "dry run" in cap.err
+
+
+def test_main_json_publish_ok(monkeypatch, tmp_path, capsys):
+    calls = _stub_main_env(monkeypatch, tmp_path, pr_url="https://github.com/o/r/pull/123", label_ok=True)
+    monkeypatch.setattr(bt, "enabled", lambda _a, _e: (True, "both switches on"))
+    rc = bt.main(["--publish", "--json"])
+    assert rc == 0
+    assert len(calls) == 1
+    assert calls[0]["branch"].startswith("jr/tick-") and calls[0]["branch"].endswith("-bt")
+    cap = capsys.readouterr()
+    doc = json.loads(cap.out)
+    assert doc == {
+        "mode": "publish",
+        "status": "published",
+        "reason": "",
+        "repos_checked": 1,
+        "facts_count": 1,
+        "recipes": ["b1__fw"],
+        "pr_url": "https://github.com/o/r/pull/123",
+        "label": bt.LABEL,
+        "label_added": True,
+    }
+    assert "published:" in cap.err
+
+
+def test_main_json_label_failed_exits_one(monkeypatch, tmp_path, capsys):
+    _stub_main_env(monkeypatch, tmp_path, pr_url="https://github.com/o/r/pull/124", label_ok=False)
+    monkeypatch.setattr(bt, "enabled", lambda _a, _e: (True, "both switches on"))
+    rc = bt.main(["--publish", "--json"])
+    assert rc == 1
+    cap = capsys.readouterr()
+    doc = json.loads(cap.out)
+    assert doc["status"] == "label_failed"
+    assert doc["pr_url"] == "https://github.com/o/r/pull/124"
+    assert doc["label_added"] is False
+    assert "denied" in doc["reason"]
+
+
+def test_build_targets_isolated_mode_help():
+    import subprocess
+    import sys
+    p = subprocess.run([sys.executable, "-I", str(bt.REPO / "jr" / "build_targets.py"), "--help"],
+                       capture_output=True, text=True)
+    assert p.returncode == 0
+    assert "--json" in p.stdout

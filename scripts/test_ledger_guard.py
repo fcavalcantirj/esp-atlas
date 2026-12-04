@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import sys
+
+import pytest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -66,3 +68,46 @@ def test_a_valid_record_with_id_not_matching_key_still_fails():
 
 def test_main_against_the_real_repo_is_green_for_an_unchanged_ledger():
     assert lg.main(["--base", "HEAD"]) == 0
+
+
+# --- a machine close is a bounded hold, not a permanent veto (Jr full-autonomy slice 2 PR A, 2026-11-29) ----------
+# A `proposed` record may become a TTL'd rejection only when jr/memory.py settled it as a timeout: reason
+# "PR timed out…", its pr_ref kept, and expires at most 7 days after the PR's close (closed_at). Anything else
+# keeps the old rule: only merged or a permanent rejection may follow a proposal.
+
+def _timed_out(days, reason="PR timed out (expired): #1985", **kw):
+    return _rec("s", "rejected", reason=reason, pr_ref="#1985", closed_at="2026-11-25T06:02:40+00:00",
+                expires=f"2026-11-{25 + days:02d}T06:02:40+00:00" if days < 6 else "2026-12-02T06:02:40+00:00", **kw)
+
+
+def test_a_timed_out_proposal_may_become_a_hold_of_at_most_seven_days():
+    base = {"by_id": {"s": _rec("s", "proposed", pr_ref="#1985")}}
+    assert lg.check(base, {"by_id": {"s": _timed_out(7)}}) == []
+    lapsed = _rec("s", "rejected", reason="PR timed out: #2166", pr_ref="#1985", closed_at="2026-11-25T06:02:40+00:00",
+                  expires="2026-11-25T06:02:40+00:00")
+    assert lg.check(base, {"by_id": {"s": lapsed}}) == []
+
+
+def test_a_timed_out_reason_with_a_thirty_day_ttl_is_refused():
+    base = {"by_id": {"s": _rec("s", "proposed", pr_ref="#1985")}}
+    long = _rec("s", "rejected", reason="PR timed out (expired): #1985", pr_ref="#1985",
+                closed_at="2026-11-25T06:02:40+00:00", expires="2026-12-25T06:02:40+00:00")
+    assert any("proposed -> rejected" in m for m in lg.check(base, {"by_id": {"s": long}}))
+
+
+@pytest.mark.parametrize("head", [
+    _rec("s", "rejected", reason="removed", expires="2026-11-26T00:00:00+00:00"),                     # untagged
+    _rec("s", "rejected", reason="PR timed out: #1985", expires="2026-11-26T00:00:00+00:00",
+         closed_at="2026-11-25T06:02:40+00:00"),                                                    # pr_ref dropped
+    _rec("s", "rejected", reason="PR timed out: #1985", pr_ref="#1985", expires="2026-11-26T00:00:00+00:00"),  # no close
+    _rec("s", "rejected", reason="PR timed out: #1985", pr_ref="#1985", closed_at="not a date",
+         expires="2026-11-26T00:00:00+00:00"),
+])
+def test_every_other_ttld_rejection_of_a_proposal_is_still_refused(head):
+    base = {"by_id": {"s": _rec("s", "proposed", pr_ref="#1985")}}
+    assert any("proposed -> rejected" in m for m in lg.check(base, {"by_id": {"s": head}}))
+
+
+def test_a_merged_record_still_changes_only_to_a_permanent_rejection():
+    base = {"by_id": {"s": _rec("s", "merged", pr_ref="#1985")}}
+    assert any("merged -> rejected" in m for m in lg.check(base, {"by_id": {"s": _timed_out(7)}}))
