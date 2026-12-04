@@ -11,6 +11,7 @@ import type { FirmwareExample } from "@/lib/api";
 import {
   fetchAllParts, fetchAllRecipes, fetchExamples, fetchFacets, fetchFirmware, fetchPartDetail, fetchStatus,
 } from "@/lib/api-server";
+import { readChanges, weekCounts } from "@/lib/changes";
 import { handoffFor, UNKNOWN_HANDOFF } from "@/lib/esp-web-tools";
 import { boardChoices, boardFirmwareCounts, defaultPair, parseNewest, railFirmware, topBoards } from "@/lib/home-console";
 import { orderHomeFirmware, readHomeOrder } from "@/lib/home-order";
@@ -42,6 +43,7 @@ export default async function Home() {
   const cards = orderHomeFirmware(exampleList, readHomeOrder());
   const counts = boardFirmwareCounts(recipes);
   const boardNames = Object.fromEntries(parts.filter((p) => p.type === "board").map((p) => [p.id, p.name]));
+  const changes = readChanges();
   const boardTotal = facets.status === "ok" ? facets.data.type.find((f) => f.value === "board")?.count ?? null : null;
 
   // The console's pre-filled pair and the boards it steps through before anyone touches it.
@@ -80,6 +82,7 @@ export default async function Home() {
           boards: boardTotal,
           recipes: recipes.length,
           newest: status.status === "ok" ? parseNewest(status.data) : null,
+          week: changes ? weekCounts(changes) : null,
         }}
       />
       <FirmwareGrid cards={cards} rails={[...railFirmware(recipes)]} total={firmwareExamples.length} />
