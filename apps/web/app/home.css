@@ -367,6 +367,42 @@
   .home-more a + a::before { margin-inline: 0.4rem; }
 }
 
+/* ---- /boards: the same board tiles as the home, every board, a batch at a time (owner, 2026-12-04) --------------- */
+.boards-gallery > li[hidden] { display: none; }
+@media (max-width: 1199px) { .boards-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .boards-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.boards-gallery .board-tile { align-content: start; }
+.board-tile-chip {
+  display: grid;
+  place-items: center;
+  height: min(100%, 6rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--fg);
+  font-family: var(--font-data);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+.boards-order { text-transform: none; }
+@media (max-width: 767px) { .boards-order { display: none; } }
+.boards-more { display: flex; justify-content: center; padding: 0.5rem 0.75rem 1rem; }
+.boards-more-button {
+  min-height: 44px;
+  padding: 0.6rem 1.6rem;
+  border: 1px solid var(--fg);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-data);
+  font-size: var(--t-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.boards-more-button:hover, .boards-more-button:focus-visible { background: var(--fg); color: var(--bg); }
+.boards-more-left { color: inherit; opacity: 0.85; }
+
 /* ---- The header nav, every page (the owner's Bold comp): mono links joined by dots --------------------------------- */
 @media (min-width: 768px) {
   .site-header .site-nav .nav-link { font-family: var(--font-data); font-size: var(--t-sm); }
