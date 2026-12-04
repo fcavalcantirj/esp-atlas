@@ -22,6 +22,20 @@ and say so. A smaller true catalog beats a larger guessed one.
 *(The `esp32-s31` lesson, in one line: a model claimed a real part didn't exist; the fix
 was to make the official source the authority. That rule is now structural.)*
 
+## The north star — what people search, and how (owner, 2026-12-04)
+
+esp-atlas is a living catalog of ESP32: specifications, images, pins, what runs on what. **What people are
+searching, and how, is the north star.** The loop, in the owner's words:
+
+> **Site must be alive. Complete the info of what we have. Understand what and how people are searching.
+> Align catalog and URL slugs towards it. Repeat.**
+
+Curated: every record cited, every change measured. Atlas Jr runs the loop by itself; parts of the pipeline may be
+recursive. Everything it needs exists (hermes, the Pi, the subscription, the API key, the internet). No step of the loop
+requires an LLM; an LLM only writes code when a lane stalls, under a committed daily cap (API first, then the
+subscription). Progress is judged by the tripwire numbers (records a day, the scoreboard's consecutive ok days, search
+impressions the shipped pages earn), never by a new layer. The pipeline itself: `docs/DARK-FACTORY.md`.
+
 ## How to work here
 - **Contributor mechanics** (data model, schema, validate, one-pass record authoring): see `AGENTS.md`.
 - **Ownership map / vocabulary** (which spec owns what): see `SPEC-INDEX.md` — it wins on any conflict.
