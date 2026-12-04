@@ -7723,12 +7723,13 @@
       "timestamp": "2026-11-22T03:00:33.646310+00:00"
     },
     "launcher-1897200000000000980": {
+      "expired_at": "2026-12-04T07:00:56.916453+00:00",
       "expires": "2026-12-04T07:00:33.350544+00:00",
       "id": "launcher-1897200000000000980",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'maze labyrinth user:coreymillia'",
       "repo": "launcher:1897200000000000980",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T07:00:33.350544+00:00"
     },
     "launcher-1897200000000000984": {
@@ -7832,12 +7833,13 @@
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "launcher-1897200000000001016": {
+      "expired_at": "2026-12-04T07:00:56.916453+00:00",
       "expires": "2026-12-04T07:00:33.350544+00:00",
       "id": "launcher-1897200000000001016",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'live wind ecowitt weatherstation user:kwindapp'",
       "repo": "launcher:1897200000000001016",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T07:00:33.350544+00:00"
     },
     "launcher-1897200000000001020": {
@@ -9687,12 +9689,13 @@
       "timestamp": "2026-11-25T12:00:33.512563+00:00"
     },
     "launcher-1897200000000002332": {
+      "expired_at": "2026-12-04T07:00:56.916453+00:00",
       "expires": "2026-12-04T07:00:33.350544+00:00",
       "id": "launcher-1897200000000002332",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'slot machine user:molfar'",
       "repo": "launcher:1897200000000002332",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T07:00:33.350544+00:00"
     },
     "launcher-1897200000000002335": {
@@ -10646,12 +10649,13 @@
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "launcher-1897200000000003082": {
+      "expired_at": "2026-12-04T07:00:56.916453+00:00",
       "expires": "2026-12-04T07:00:33.350544+00:00",
       "id": "launcher-1897200000000003082",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'metarnow adv user:hosseios'",
       "repo": "launcher:1897200000000003082",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T07:00:33.350544+00:00"
     },
     "launcher-1897200000000003087": {
@@ -10827,12 +10831,13 @@
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "launcher-1897200000000003222": {
+      "expired_at": "2026-12-04T07:00:56.916453+00:00",
       "expires": "2026-12-04T07:00:33.350544+00:00",
       "id": "launcher-1897200000000003222",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'key unit tester user:papand7'",
       "repo": "launcher:1897200000000003222",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T07:00:33.350544+00:00"
     },
     "launcher-1897200000000003223": {
@@ -11169,12 +11174,13 @@
       "timestamp": "2026-11-04T19:00:59.711024+00:00"
     },
     "launcher-2089633464953118721": {
+      "expired_at": "2026-12-04T07:00:56.916453+00:00",
       "expires": "2026-12-04T07:00:33.350544+00:00",
       "id": "launcher-2089633464953118721",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 papermono user:m5stack'",
       "repo": "launcher:2089633464953118721",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T07:00:33.350544+00:00"
     },
     "launcher-2089640807996628993": {
@@ -11670,12 +11676,13 @@
       "timestamp": "2026-11-29T17:00:33.723744+00:00"
     },
     "launcher-2112145663442898946": {
+      "expired_at": "2026-12-04T07:00:56.916453+00:00",
       "expires": "2026-12-04T07:00:33.350544+00:00",
       "id": "launcher-2112145663442898946",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'ebook reader user:balloon'",
       "repo": "launcher:2112145663442898946",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T07:00:33.350544+00:00"
     },
     "launcher-2112472793087299586": {
@@ -15906,7 +15913,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-04T06:00:57.594710+00:00"
+      "timestamp": "2026-12-04T07:00:56.916453+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
