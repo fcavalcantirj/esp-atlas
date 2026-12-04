@@ -151,7 +151,7 @@ def _is_cooling(cooldown: dict, path, data_root, now) -> bool:
 
 def _doc_candidates(path, data_root) -> list[str]:
     """The vendor doc URLs board_backfill.backfill_board would try for this board: its vendor doc resolver's,
-    then its brand's field sources' (jr/vendor_extractors)."""
+    then its brand's field sources' (jr/vendor_extractors) for the fields it is missing."""
     fm, _ = board_backfill.parse_frontmatter(path)
     brand = fm.get("brand") or path.parent.parent.name
     resolver = board_backfill.VENDOR_DOC_RESOLVERS.get(brand)

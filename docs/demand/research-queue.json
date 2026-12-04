@@ -2129,67 +2129,81 @@
    "closed_on": "2026-11-10",
    "snapshot": "docs/demand/2026-11-10.json"
   },
-  "resolver-0cc6631792bcf99e9934f54b": {
-   "term": "resolver adafruit dimensions_mm",
+  "resolver-997b68a379143d15090ef38a": {
+   "term": "resolver adafruit download_mode",
    "source": "gauge_gap",
    "status": "linked",
-   "first_seen": "2026-11-27",
+   "first_seen": "2026-11-28",
    "history": [],
    "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/2204"
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2253"
    ],
    "snapshot": "docs/demand/resolver-report.json",
    "resolver": {
     "vendor": "adafruit",
-    "field": "dimensions_mm",
-    "missing": 13,
+    "field": "download_mode",
+    "missing": 20,
     "records": 26,
     "boards": [
      "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2",
      "adafruit-feather-esp32-s2-reverse-tft",
      "adafruit-feather-esp32-s2-tft",
+     "adafruit-feather-esp32-s3",
      "adafruit-feather-esp32-s3-no-psram",
      "adafruit-feather-esp32-s3-reverse-tft",
      "adafruit-feather-esp32-s3-tft",
      "adafruit-funhouse",
      "adafruit-magtag",
+     "adafruit-matrixportal-s3",
+     "adafruit-metro-esp32-s2",
      "adafruit-metro-esp32-s3",
      "adafruit-pycamera-s3",
      "adafruit-qt-py-esp32",
-     "adafruit-qualia-esp32-s3",
-     "adafruit-sparkle-motion-stick"
+     "adafruit-qt-py-esp32-c3",
+     "adafruit-qt-py-esp32-s2",
+     "adafruit-qt-py-esp32-s3",
+     "adafruit-qt-py-esp32-s3-no-psram",
+     "adafruit-qualia-esp32-s3"
     ],
-    "report_date": "2026-11-27"
+    "report_date": "2026-11-28"
    },
    "validation": {
-    "verified_on": "2026-11-28",
+    "verified_on": "2026-11-29",
     "forbidden_ids": [],
     "verification_kind": "resolver_live",
-    "validated_by": "dasbrow-coder demand executor, run resolver-0cc6631792bcf99e9934f54b 2026-11-28",
+    "validated_by": "dasbrowcoder demand-work executor, run resolver-997b68a379143d15090ef38a 2026-11-29",
     "primary_sources": [
-     "https://www.adafruit.com/product/5300",
-     "https://www.adafruit.com/product/5345",
-     "https://www.adafruit.com/product/5483",
-     "https://www.adafruit.com/product/5933"
+     "https://learn.adafruit.com/adafruit-funhouse/factory-reset",
+     "https://learn.adafruit.com/adafruit-qt-py-esp32-s3/factory-reset",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset",
+     "https://learn.adafruit.com/adafruit-qt-py-esp32-pico/factory-reset"
     ],
     "expected_ids": [
      "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2",
      "adafruit-feather-esp32-s2-reverse-tft",
      "adafruit-feather-esp32-s2-tft",
+     "adafruit-feather-esp32-s3",
      "adafruit-feather-esp32-s3-no-psram",
      "adafruit-feather-esp32-s3-reverse-tft",
      "adafruit-feather-esp32-s3-tft",
      "adafruit-funhouse",
      "adafruit-magtag",
+     "adafruit-matrixportal-s3",
+     "adafruit-metro-esp32-s2",
      "adafruit-metro-esp32-s3",
      "adafruit-pycamera-s3",
      "adafruit-qt-py-esp32",
-     "adafruit-qualia-esp32-s3",
-     "adafruit-sparkle-motion-stick"
+     "adafruit-qt-py-esp32-c3",
+     "adafruit-qt-py-esp32-s2",
+     "adafruit-qt-py-esp32-s3",
+     "adafruit-qt-py-esp32-s3-no-psram",
+     "adafruit-qualia-esp32-s3"
     ],
-    "notes": "adafruit Learn guides never state board size; the product page the record cites states 'Product Dimensions: <L>mm x <W>mm x <H>mm'. Offline re-derivation over the real records and pages fills 3 (s2-tft 52.4x22.8x7.2, s2-reverse-tft 52.0x23.0x9.7, s3-tft 52.5x22.8x9.5), each PASS on scripts/check_claims.check_board_backfill. The other 10 stay omitted: their product page states no dimensions (5323, 5500, 5691, 5933) or the record cites no product page (funhouse, magtag, pycamera-s3, qt-py-esp32, qualia-esp32-s3, sparkle-motion-stick).",
+    "notes": "adafruit download_mode field source: the Factory Reset page of the one Learn guide each board cites as its own (getting_started / '*' / download_mode sources) states 'Step 2. Enter ROM bootloader mode' with 'Press and hold the BOOT/DFU button down. ... Press and release the Reset button. ... Now you can release the BOOT/DFU button'; quoted as written, cite-or-omit. Pages fetched 2026-11-29: 16 of the 20 boards' guides state it (all ESP32-S2/S3); the Feather ESP32-C6 and QT Py ESP32 Pico Factory Reset pages state no ROM sequence (omitted), the QT Py ESP32-C3 guide has no factory-reset page (404, omitted), and the Feather ESP32-S2 record cites its guide only for io.* fields (no own guide -> omitted).",
     "identity_verified": true,
-    "term_key": "resolver adafruit dimensions mm"
+    "term_key": "resolver adafruit download mode"
    }
   }
  }

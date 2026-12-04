@@ -1,0 +1,6576 @@
+<!doctype html>
+<html lang="en-US" prefix="og: http://ogp.me/ns#" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <link rel="mask-icon" href="/assets/adafruit_favicon-fa25640e.svg" color="#000000">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon-5362a6c7.ico" />
+
+    <title>Factory Reset | Adafruit ESP32-S2 TFT Feather | Adafruit Learning System</title>
+
+    
+
+<link rel="canonical" href="https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset" />
+
+<meta name="guide-title" content="Adafruit ESP32-S2 TFT Feather">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@adafruit">
+<meta name="twitter:title" content="Adafruit ESP32-S2 TFT Feather">
+<meta name="twitter:description" content="Display your IoT in full color!">
+<meta name="twitter:image:src" content="https://cdn-learn.adafruit.com/guides/images/000/003/501/medium800/FTFT_display_on.jpg">
+<meta name="twitter:domain" content="https://learn.adafruit.com">
+
+<meta property="og:site_name" content="Adafruit Learning System" />
+<meta property="og:title" content="Adafruit ESP32-S2 TFT Feather" />
+<meta property="og:description" content="What has all the features of a Feather main board, the comforting warmth of an ESP32-S2 WiFi microcontroller, and the crispness of a 240x135 pixel color TFT display? The Adafruit ESP32-S2 TFT Feath..." />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://cdn-learn.adafruit.com/guides/images/000/003/501/medium800/FTFT_display_on.jpg" />
+<meta property="og:url" content="https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset" />
+
+<script type="application/ld+json" nonce="mNkb3rVjBG13GkBjubbSLQ==">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Adafruit ESP32-S2 TFT Feather",
+    "description": "What has all the features of a Feather main board, the comforting warmth of an ESP32-S2 WiFi microcontroller, and the crispness of a 240x135 pixel color TFT display? The Adafruit ESP32-S2 TFT Feath...",
+    "image": "https://cdn-learn.adafruit.com/guides/images/000/003/501/medium800/FTFT_display_on.jpg",
+    "url": "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset",
+    "publisher": "Adafruit",
+    "datePublished": "2022-01-12T12:42:35-05:00",
+    "author": {
+      "@type": "Person",
+      "name": "Kattni Rembor"
+    }
+  }
+</script>
+
+
+  
+
+  <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="2XWZKYI8IEUkhyt5QIcxdTBWEmjJBCe1TmFRWVxZJxeHqaIMAwwocDgLn3NZyqpX2NG1ePccmIzCFyp0zDqlrw" />
+  <meta name="shop-uri" content="https://www.adafruit.com">
+  <link rel="alternate" type="application/atom+xml" title="ATOM" href="/feed" />
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/feed.rss" />
+  <link rel="stylesheet" href="/assets/application-a79c3a53.css" data-turbo-track="reload" media="screen" />
+  <link rel="preload" href="https://cdn-shop.adafruit.com/fonts/proximanova/proximanova-light-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://cdn-shop.adafruit.com/fonts/proximanova/proximanova-regular-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://cdn-shop.adafruit.com/fonts/proximanova/proximanova-semibold-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <script nonce="mNkb3rVjBG13GkBjubbSLQ==">
+  var dataLayer = [];
+  function gtag(){dataLayer.push(arguments);}
+</script>
+
+  <!-- Google Tag Manager -->
+  <script nonce="mNkb3rVjBG13GkBjubbSLQ==">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PRPXBQ6');</script>
+  <!-- End Google Tag Manager -->
+
+  <script nonce="mNkb3rVjBG13GkBjubbSLQ==">
+    gtag('js', new Date());
+  </script>
+
+    <script nonce="mNkb3rVjBG13GkBjubbSLQ==">
+    gtag("event", "view_item_list", {
+      item_list_id: "3501:23553",
+      item_list_name: "adafruit-esp32-s2-tft-feather/factory-reset",
+      items: [
+  {
+    "item_id": "5300",
+    "item_name": "Adafruit ESP32-S2 TFT Feather - 4MB Flash, 2MB PSRAM, STEMMA QT",
+    "affiliation": "Featured Product"
+  },
+  {
+    "item_id": "5027",
+    "item_name": "Adafruit MCP9808 High Accuracy I2C Temperature Sensor Breakout",
+    "affiliation": "Featured Product"
+  },
+  {
+    "item_id": "4399",
+    "item_name": "STEMMA QT / Qwiic JST SH 4-Pin Cable - 50mm Long",
+    "affiliation": "Featured Product"
+  }
+]
+    });
+
+  </script>
+
+
+  <meta name='viewport' content='initial-scale=1, viewport-fit=cover'>
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1"> -->
+
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <script type="application/ld+json" nonce="mNkb3rVjBG13GkBjubbSLQ==">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "url": "https://learn.adafruit.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://learn.adafruit.com/search?q={search_term}",
+        "query-input": "required name=search_term"
+      }
+    }
+  </script>
+    <script src="/assets/application-e863d552.js" data-turbo-track="reload" type="module" nonce="mNkb3rVjBG13GkBjubbSLQ=="></script>
+</head>
+
+<body class="application pages show production" data-rails-env="production">
+    <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PRPXBQ6"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="outer-wrapper">
+    <div id="inner-wrapper">
+      
+      <nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a data-turbo="false" href="#main-content-container">Skip to main content</a></li>
+      <li><a data-turbo="false" href="#article-body">Skip to article content</a></li>
+
+  </ul>
+</nav>
+
+
+        <div id="messaging-wrapper" class="messages-container" data-load="https://www.adafruit.com/api/multi_message.php"></div>
+
+
+      <header id="adafruit-header" aria-label="Adafruit header">
+  <div id="small-header">
+  <div class="first-row">
+      <nav aria-label="Adafruit applications menu">
+    <ul class="application-links">
+      <li><a aria-label="Adafruit Shop" href="https://www.adafruit.com">Shop</a></li>
+      <li class="selected"><a aria-label="Adafruit Learning System" href="https://learn.adafruit.com">Learn</a></li>
+      <li><a aria-label="Adafruit Blog" href="https://blog.adafruit.com">Blog</a></li>
+      <li><a aria-label="Adafruit Forums and Support" href="https://forums.adafruit.com">Forums</a></li>
+      <li><a aria-label="Adafruit IO, the internet of things" href="https://io.adafruit.com">IO</a></li>
+      <li><a aria-label="Adafruit Youtube Videos" href="https://www.youtube.com/adafruit/live">LIVE!</a></li>
+
+        <li><a aria-label="Adafruit product box subscription" href="https://www.adabox.com">AdaBox</a></li>
+    </ul>
+  </nav>
+
+  </div>
+
+  <div class="second-row">
+    <div class="row-content">
+      <div id="mobile-header-logo">
+        <a href="https://learn.adafruit.com">
+        <img id="small-logo" height="50" width="50" alt="Adafruit Logo" src="/logos/adafruit_logo_small.png?-1853663355832595497" />
+</a>      </div>
+
+      <button id="mobile-menu-button" class="c-hamburger c-hamburger--htx">
+        <span>toggle menu</span>
+      </button>
+
+      <div id="mobile-search-wrapper">
+        <form action="https://learn.adafruit.com/search" method="get">
+          <label for="mobile-search" style="display:none;">Search</label>
+
+          <input id="mobile-search" type="text" name="q" autocomplete="off"
+            data-app-id="W9DMM4OTH0"
+            data-app-key="28a76a2b87be38db12283ebda329425a"
+            data-app-index="learn_guides_production"
+            data-app-uri="https://learn.adafruit.com" />
+
+          <button type="submit" aria-label="Submit search"><i class="fa fa-search"></i></button>
+        </form>
+      </div>
+
+      <a id="mobile-header-cart" href="https://www.adafruit.com/shopping_cart">
+        <span class="small-cart-count" aria-live="polite">0</span>
+        <i class="fa fa-shopping-cart"></i>
+</a>    </div>
+  </div>
+
+  <nav id="small-header-nav">
+    <div id="small-menu">
+      <ul>
+          <li class="account-info">
+            <a href="/users/sign_in">Sign In</a> | <a href="https://accounts.adafruit.com/">Create Account</a>
+          </li>
+        <li><a href="https://adafruit-playground.com">Playground</a></li>
+          <li><a href="/guides/latest">New Guides</a></li>
+          <li><a href="/groups">Series</a></li>
+          <li><a href="https://www.adafruit.com/wishlists">Wishlists</a></li>
+          <li>
+            <a class="random-guide-link" aria-label="View a Random Guide" href="https://learn.adafruit.com/guides/random">
+  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+       viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+<g>
+  <g>
+    <path fill="currentColor" d="M478.578,244.475H278.047c-3.81,0-7.42,0.78-10.829,1.961l56.305-56.305c6.306-6.306,9.759-14.706,9.759-23.64
+      c0-8.935-3.454-17.335-9.759-23.64L190.282,9.609c-12.589-12.611-34.692-12.611-47.281,0L9.759,142.85
+      C3.454,149.156,0,157.556,0,166.491s3.454,17.335,9.759,23.64l133.242,133.242c6.306,6.306,14.683,9.759,23.64,9.759
+      c8.957,0,17.335-3.454,23.64-9.759l56.305-56.305c-1.181,3.409-1.961,7.019-1.961,10.829v200.531
+      c0,18.427,14.995,33.422,33.422,33.422h200.531c18.427,0,33.422-14.995,33.422-33.422V277.897
+      C512,259.47,497.005,244.475,478.578,244.475z M182.394,271.368c-4.345,4.345-10.049,6.506-15.753,6.506
+      s-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,248.552,191.106,262.679,182.394,271.368z M182.394,182.244c-4.345,4.345-10.049,6.506-15.753,6.506
+      c-5.704,0-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,159.428,191.106,173.554,182.394,182.244z M182.394,93.119c-4.345,4.345-10.049,6.506-15.753,6.506
+      c-5.704,0-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,70.303,191.106,84.429,182.394,93.119z M311.469,467.287c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281c12.277,0,22.281,9.982,22.281,22.281C333.75,457.305,323.746,467.287,311.469,467.287z
+       M311.469,333.6c-12.277,0-22.281-9.982-22.281-22.281c0-12.299,10.004-22.281,22.281-22.281c12.277,0,22.281,9.982,22.281,22.281
+      C333.75,323.618,323.746,333.6,311.469,333.6z M378.313,400.444c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281C400.594,390.462,390.59,400.444,378.313,400.444z
+       M445.156,467.287c-12.277,0-22.281-9.982-22.281-22.281c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281
+      C467.438,457.305,457.433,467.287,445.156,467.287z M445.156,333.6c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281C467.438,323.618,457.433,333.6,445.156,333.6z"/>
+  </g>
+</g>
+</svg>
+</a>
+          </li>
+      </ul>
+    </div>
+
+    <div id="mobile-search-results"></div>
+  </nav>
+</div>
+
+
+  <div id="large-header">
+    <nav class="first-row" aria-label="Adafruit main site">
+      <div class="row-content">
+          <nav aria-label="Adafruit applications menu">
+    <ul class="application-links">
+      <li><a aria-label="Adafruit Shop" href="https://www.adafruit.com">Shop</a></li>
+      <li class="selected"><a aria-label="Adafruit Learning System" href="https://learn.adafruit.com">Learn</a></li>
+      <li><a aria-label="Adafruit Blog" href="https://blog.adafruit.com">Blog</a></li>
+      <li><a aria-label="Adafruit Forums and Support" href="https://forums.adafruit.com">Forums</a></li>
+      <li><a aria-label="Adafruit IO, the internet of things" href="https://io.adafruit.com">IO</a></li>
+      <li><a aria-label="Adafruit Youtube Videos" href="https://www.youtube.com/adafruit/live">LIVE!</a></li>
+
+        <li><a aria-label="Adafruit product box subscription" href="https://www.adabox.com">AdaBox</a></li>
+    </ul>
+  </nav>
+
+
+        <div id="account">
+            <span class="sign-out"><a href="/users/sign_in">Sign In</a></span>
+          <div class="cart">
+            <a aria-label="Shopping Cart, 0 items" aria-live="polite" href="https://www.adafruit.com/shopping_cart">
+              <i class="fa fa-shopping-cart"></i> 0
+</a>          </div>
+        </div>
+      </div>
+    </nav>
+
+    <nav class="second-row" aria-label="Adafruit Learn application">
+      <div class="row-content">
+        <div class="left-content">
+          <div id="logo">
+            <a title="Adafruit Learning System" href="https://learn.adafruit.com">
+              <img alt="Adafruit Logo" src="/logos/logo_2x.png?-1853663355832595497" />
+</a>          </div>
+          <ul class="main-nav-links">
+            <li class="dropdown with-overlay">
+              <button class="dropdown-label nav-link" aria-haspopup="true">Explore & Learn</button>
+              <div class="dropdown-container">
+                <div class="dropdown-content" tabindex="-1">
+                    <div class="flyout">
+      <div class="three-panels">
+        <div class="first-column">
+          <div class="content-header">
+            <span class="title">Learn Categories</span>
+          </div>
+          <div class="categories">
+            <ul>
+                <li>
+                  <a href="https://learn.adafruit.com/category/3d-printing">3D Printing</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/adabox">AdaBox</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/adafruit-products">Adafruit Products</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/arduino">Arduino Compatibles</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/breakout-boards">Breakout Boards</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/circuit-playground">Circuit Playground</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/circuitpython">CircuitPython</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/clue">CLUE</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/community-support">Community Support</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/components">Components</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/crickit">Crickit</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/customer-projects">Customer &amp; Partner Projects</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/development-boards">Development Boards</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/educators">Educators</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/el">EL Wire/Tape/Panel</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/feather">Feather</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/gaming-1">Gaming</a>
+                </li>
+            </ul>
+            <ul>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/hacks">Hacks</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/internet-of-things-iot">Internet of Things - IOT</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/lcds-and-displays">LCDs &amp; Displays</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/leds">LEDs</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/machine-learning">Machine Learning</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/makecode">MakeCode</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/maker-business">Maker Business</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/micro-bit">micro:bit</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/microcontrollers">Microcontrollers</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/programming">Programming</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/raspberry-pi">Raspberry Pi</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/robotics">Robotics &amp; CNC</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/sensors">Sensors</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/stemma">STEMMA</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/tools">Tools</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/trellis">Trellis</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/wearables">Wearables</a>
+                  </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="middle-column">
+        </div>
+
+        <div class="last-column hide-md">
+          <section class="image-content-card">
+  <img loading="lazy" aria-hidden="true" alt="Explore, Groups to get your gears turning" src="https://learn.adafruit.com/assets/headlines/stemma-690676c3.jpg" />
+
+  <div class="text">
+    <div class="main">
+      <span>Explore</span>
+    </div>
+
+    <div class="tagline">
+      <span>Groups to get your gears turning</span>
+    </div>
+  </div>
+
+  <div class="button">
+    <a title="Groups to get your gears turning, Explore" href="https://learn.adafruit.com/explore">Explore Groups</a>
+  </div>
+</section>
+
+      </div>
+    </div>
+  </div>
+
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-link">
+              <a class="new-guides-link" href="https://learn.adafruit.com/guides/latest">New Guides</a>
+            </li>
+            <li class="nav-link">
+              <a href="https://adafruit-playground.com">Playground</a>
+            </li>
+            <li class="nav-link">
+              <a class="random-guide-link" aria-label="View a Random Guide" href="https://learn.adafruit.com/guides/random">
+  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+       viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+<g>
+  <g>
+    <path fill="currentColor" d="M478.578,244.475H278.047c-3.81,0-7.42,0.78-10.829,1.961l56.305-56.305c6.306-6.306,9.759-14.706,9.759-23.64
+      c0-8.935-3.454-17.335-9.759-23.64L190.282,9.609c-12.589-12.611-34.692-12.611-47.281,0L9.759,142.85
+      C3.454,149.156,0,157.556,0,166.491s3.454,17.335,9.759,23.64l133.242,133.242c6.306,6.306,14.683,9.759,23.64,9.759
+      c8.957,0,17.335-3.454,23.64-9.759l56.305-56.305c-1.181,3.409-1.961,7.019-1.961,10.829v200.531
+      c0,18.427,14.995,33.422,33.422,33.422h200.531c18.427,0,33.422-14.995,33.422-33.422V277.897
+      C512,259.47,497.005,244.475,478.578,244.475z M182.394,271.368c-4.345,4.345-10.049,6.506-15.753,6.506
+      s-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,248.552,191.106,262.679,182.394,271.368z M182.394,182.244c-4.345,4.345-10.049,6.506-15.753,6.506
+      c-5.704,0-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,159.428,191.106,173.554,182.394,182.244z M182.394,93.119c-4.345,4.345-10.049,6.506-15.753,6.506
+      c-5.704,0-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,70.303,191.106,84.429,182.394,93.119z M311.469,467.287c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281c12.277,0,22.281,9.982,22.281,22.281C333.75,457.305,323.746,467.287,311.469,467.287z
+       M311.469,333.6c-12.277,0-22.281-9.982-22.281-22.281c0-12.299,10.004-22.281,22.281-22.281c12.277,0,22.281,9.982,22.281,22.281
+      C333.75,323.618,323.746,333.6,311.469,333.6z M378.313,400.444c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281C400.594,390.462,390.59,400.444,378.313,400.444z
+       M445.156,467.287c-12.277,0-22.281-9.982-22.281-22.281c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281
+      C467.438,457.305,457.433,467.287,445.156,467.287z M445.156,333.6c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281C467.438,323.618,457.433,333.6,445.156,333.6z"/>
+  </g>
+</g>
+</svg>
+</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="right-content">
+            <div class="search-wrapper">
+              <div id="search-info" data-page=""
+                data-app-id="W9DMM4OTH0"
+                data-app-key="28a76a2b87be38db12283ebda329425a"
+                data-app-index="learn_guides_production"
+                data-app-uri="https://learn.adafruit.com"></div>
+              <div id="search"></div>
+              <i class="fa fa-search"></i>
+            </div>
+        </div>
+
+      </div>
+    </nav>
+  </div>
+</header>
+
+      <turbo-frame id="flash"></turbo-frame>
+      <main id="main-content">
+        <div id="main-content-container" tabindex="-1">
+
+            <div class="toolbar-primary ">
+    <div class="content">
+      <div class="left-content">
+        <div class="breadcrumbs" aria-label="Breadcrumbs">
+          <a href="https://learn.adafruit.com/"><i class='fa fa-home' role='img' title="Learn home"></i></a>
+
+            <i class="fa fa-chevron-right separator"></i>
+            <a href="/adafruit-esp32-s2-tft-feather">Adafruit ESP32-S2 TFT Feather</a> <i class="fa fa-chevron-right separator"></i> Factory Reset
+        </div>
+      </div>
+
+      <div class="right-content">
+        
+      </div>
+    </div>
+  </div>
+
+
+          
+
+
+
+<article id="content-wrapper" lang="en" class="" data-page-id="23553" data-guide-id="3501">
+
+  
+
+  <header aria-label="Guide information" class="title-header">
+  <h1 class="title">Adafruit ESP32-S2 TFT Feather</h1>
+  <p>Display your IoT in full color!</p>
+  <div class="details">
+      <img alt="Image for user kattni" class="user-image" src="https://secure.gravatar.com/avatar/2fc524e5d0f54ef7ff849461a49225ef?s=100" />
+
+      <div class="metadata">
+          <div class="byline">
+    by
+    <a aria-label="Guide author" data-turbo="false" href="/u/kattni">Kattni Rembor</a>
+
+  </div>
+
+        <div class="updated">
+            published January 12, 2022, last edited November 16, 2025<br>
+    last major update June 22, 2023
+
+        </div>
+        <div class="small">
+          posted in <a href="/category/adafruit-products">Adafruit Products</a>
+<a href="/category/circuitpython">CircuitPython</a>
+<a href="/category/internet-of-things-iot">Internet of Things - IOT</a>
+  <a href="/category/feather">Feather</a>/
+<a href="/category/feather-boards">Feather Boards</a>
+  <a href="/category/lcds-and-displays">LCDs &amp; Displays</a>/
+<a href="/category/graphic-tfts">Graphic TFTs</a>
+
+        </div>
+      </div>
+  </div>
+
+  <div class="buttons">
+
+    <span id="guide-favorite" class="button">
+  <span data-controller="modals">
+    <a data-action="click-&gt;modals#show" class="bg-btn-secondary" aria-label="Select to Save this guide." href="/guides/3501/favorites">
+      <i class="fa fa-bookmark-o"></i> Save
+</a>    <div class="dialog-container modal"
+     id="favorites-modal"
+     data-modals-target="modal"
+     aria-labelledby="dialog-title"
+     aria-hidden="true">
+  <div class="dialog-overlay" data-a11y-dialog-hide></div>
+  <div class="dialog-content dialog-small">
+    <div class="dialog-header">
+      <div>
+      <h5 class="dialog-title">New Favorite</h5>
+      </div>
+      <a href="#" class="dialog-close" data-a11y-dialog-hide="favorites-modal" aria-label="Close this dialog window">&times;</a>
+    </div>
+    <div class="dialog-body">
+        <p>Please <a href="/users/sign_in">sign in</a> to include this guide in your list of favorites.</p>
+        <p>You will be redirected back to this guide once you <a href="/users/sign_in">sign in</a>, and can then save this guide as one of your favorites.</p>
+    </div>
+    <div class="dialog-footer">
+      <a href="#" class="dialog-close" data-a11y-dialog-hide="favorites-modal" aria-label="Close this dialog window">Close</a>
+    </div>
+  </div><!-- /.modal-content -->
+</div><!-- /.modal -->
+
+  </span>
+</span>
+
+
+    <span class="button">
+  <a class="bg-btn-secondary remote-modal" data-remote="true" data-method="get" href="/guides/3501/user_page_associations/new">
+    <i class="fa fa-link"></i> Link Note
+</a></span>
+
+
+
+      <a class="bg-btn-secondary button" href="https://cdn-learn.adafruit.com/downloads/pdf/adafruit-esp32-s2-tft-feather.pdf">
+          <i class="fa fa-download"></i> Download
+</a>
+  </div>
+</header>
+
+
+  <div class="left-sidebar-layout" role="region" aria-label="Page content">
+    <div class="sidebar">
+  <nav aria-label="Guide navigation">
+      <div class="data-group">
+        <ul class="nested-page-list" aria-label="Guide pages">
+           <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-esp32-s2-tft-feather/overview">Overview</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-esp32-s2-tft-feather/pinouts">Pinouts</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-esp32-s2-tft-feather/power-management">Power Management</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-esp32-s2-tft-feather/update-tinyuf2-bootloader-for-circuitpython-10-4mb-boards-only">Update TinyUF2 Bootloader for CircuitPython 10 and Later</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+    <button name="button" type="button" data-action="click-&gt;collapse#toggle" aria-label="Toggle child pages" aria-controls="page-23536-children" aria-expanded="false" class="collapsed-icon collapsed"></button>
+
+        <a class="published " href="/adafruit-esp32-s2-tft-feather/circuitpython">CircuitPython</a>
+
+
+        <ul id="page-23536-children" class="collapse  page-child nav" data-collapse-target="content">
+          	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/installing-mu-editor">Installing the Mu Editor</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/the-circuitpy-drive">The CIRCUITPY Drive</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/creating-and-editing-code">Creating and Editing Code</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/exploring-your-first-circuitpython-program">Exploring Your First CircuitPython Program</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/kattni-connecting-to-the-serial-console">Connecting to the Serial Console</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/interacting-with-the-serial-console">Interacting with the Serial Console</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/the-repl">The REPL</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/circuitpython-libraries">CircuitPython Libraries</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/circuitpython-documentation">CircuitPython Documentation</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/recommended-editors">Recommended Editors</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/advanced-serial-console-on-windows">Advanced Serial Console on Windows</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/advanced-serial-console-on-mac-and-linux">Advanced Serial Console on Mac</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/advanced-serial-console-on-linux">Advanced Serial Console on Linux</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/frequently-asked-questions">Frequently Asked Questions</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/esp32-s2-bugs-and-limitations">ESP32-S2 Bugs &amp; Limitations</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/troubleshooting">Troubleshooting</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/welcome-to-the-community">Welcome to the Community!</a>
+
+</li>
+
+</ul></li>
+ <li class='parent' data-controller="collapse">
+    <button name="button" type="button" data-action="click-&gt;collapse#toggle" aria-label="Toggle child pages" aria-controls="page-23622-children" aria-expanded="false" class="collapsed-icon collapsed"></button>
+
+        <a class="published " href="/adafruit-esp32-s2-tft-feather/circuitpython-essentials">CircuitPython Essentials</a>
+
+
+        <ul id="page-23622-children" class="collapse  page-child nav" data-collapse-target="content">
+          	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/blink">Blink</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/tft-basics">TFT Basics</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/circuitpython-internet-test">CircuitPython Internet Test</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/tft-github-stars-wifi-demo">TFT GitHub Stars WiFi Demo</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/i2c-on-board-sensor">LC709203 Battery Monitor</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/max17048-battery-monitor">MAX17048 Battery Monitor</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/adafruit-io-send-and-receive-data">Adafruit IO: Send and Receive Data</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/i2c-external-sensor">I2C: External Sensor</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/analog-in">Analog In</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/neopixel-led">NeoPixel LED</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/digital-input">Digital Input</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/storage">Storage</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/capacitive-touch">Capacitive Touch</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/cpu-temperature">CPU Temperature</a>
+
+</li>
+
+</ul></li>
+ <li class='parent' data-controller="collapse">
+    <button name="button" type="button" data-action="click-&gt;collapse#toggle" aria-label="Toggle child pages" aria-controls="page-23537-children" aria-expanded="false" class="collapsed-icon collapsed"></button>
+
+        <a class="published " href="/adafruit-esp32-s2-tft-feather/arduino-ide-setup">Arduino IDE Setup</a>
+
+
+        <ul id="page-23537-children" class="collapse  page-child nav" data-collapse-target="content">
+          	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/using-with-arduino-ide">Using with Arduino IDE</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/arduino-blink">Arduino Blink</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/i2c-scan-test">I2C Scan Test</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/i2c-on-board-lc709203-battery-monitor">LC709203 Simple Data</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/max17048-simple-data">MAX17048 Simple Data</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/built-in-tft">Built-In TFT</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/wifi-test">WiFi Test</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/usage-with-adafruit-io">Usage with Adafruit IO</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/factory-shipped-demo">Factory Shipped Demo</a>
+
+</li>
+
+</ul></li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-esp32-s2-tft-feather/wippersnapper-setup">WipperSnapper Setup</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+    <button name="button" type="button" data-action="click-&gt;collapse#toggle" aria-label="Toggle child pages" aria-controls="page-25775-children" aria-expanded="false" class="collapsed-icon collapsed"></button>
+
+        <a class="published " href="/adafruit-esp32-s2-tft-feather/wippersnapper-essentials">WipperSnapper Essentials</a>
+
+
+        <ul id="page-25775-children" class="collapse  page-child nav" data-collapse-target="content">
+          	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/led-blink">LED Blink</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/neopixel-led-003d9cc4-4105-47eb-8a21-78ee37693a0d">NeoPixel LED</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/read-a-push-button">Read a Push-button</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/analog-input">Analog Input</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/i2c-sensors">I2C Sensors</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/battery-monitor-max17048">Battery Monitor (MAX17048)</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-esp32-s2-tft-feather/battery-monitor-lc709203f">Battery Monitor (LC709203F)</a>
+
+</li>
+
+</ul></li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published active" aria-current="page" href="/adafruit-esp32-s2-tft-feather/factory-reset">Factory Reset</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-esp32-s2-tft-feather/install-uf2-bootloader">Install UF2 Bootloader</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-esp32-s2-tft-feather/downloads">Downloads</a>
+
+
+</li>
+
+        </ul>
+
+        <div class="single-page-spacer"></div>
+        <ul class="nested-page-list" aria-label="Guide resources">
+          <li>
+              <a href="/adafruit-esp32-s2-tft-feather?view=all">Single page</a>
+          </li>
+          <li>
+                <div id="feedback_page_23553">
+      <a data-turbo-stream="true" class="feedback-link" title="Feedback? Corrections?" rel="nofollow" href="/feedback/new?page_id=23553">
+            Feedback?  Corrections?
+</a>    </div>
+
+          </li>
+          <li>
+            <a href="/adafruit-esp32-s2-tft-feather.md?view=all">Text View</a>
+          </li>
+        </ul>
+      </div>
+
+    
+
+      <section class="list-with-header">
+        <div class="list-header">
+          Guide Products
+          <span class="view-all">
+            <a class="featured-products-link" href="/adafruit-esp32-s2-tft-feather/featured_products">view all</a>
+          </span>
+        </div>
+
+        <ul class="small-product-list">
+            
+
+  <li class="small-product-content-card">
+    <input type="hidden" name="product_analytics_5300" id="product_analytics_5300" value="{
+  &quot;item_list_id&quot;: 3501,
+  &quot;item_list_name&quot;: &quot;adafruit-esp32-s2-tft-feather&quot;,
+  &quot;items&quot;: {
+    &quot;item_id&quot;: 5300,
+    &quot;item_name&quot;: &quot;Adafruit ESP32-S2 TFT Feather - 4MB Flash, 2MB PSRAM, STEMMA QT&quot;,
+    &quot;affiliation&quot;: &quot;Featured Product&quot;
+  }
+}" class="product-json" />
+
+    <div class="product-image">
+        <img class='image-preview product-asset' src='https://cdn-shop.adafruit.com/640x480/5300-06.jpg' loading='lazy' alt='Adafruit ESP32-S2 TFT Feather powered on by a USB- C power source displaying the product tittle in a red, yellow, green, white and blue. ' />
+
+    </div>
+
+    <div class="product-details">
+        <span class="primary-badge">Primary</span>
+
+      <div>
+        <a class="product-title" href="https://www.adafruit.com/product/5300">Adafruit ESP32-S2 TFT Feather - 4MB Flash, 2MB PSRAM, STEMMA QT</a>
+      </div>
+
+        <div class="product-price">$24.95</div>
+
+      <a id="5300-product" class="product-buy btn-primary " data-pid="5300" data-qty="1" data-name="Adafruit ESP32-S2 TFT Feather - 4MB Flash, 2MB PSRAM, STEMMA QT" target="_blank" aria-live="polite" rel="noopener noreferrer" href="https://www.adafruit.com/product/5300">Add  to Cart</a>
+    </div>
+  </li>
+
+            
+
+  <li class="small-product-content-card">
+    <input type="hidden" name="product_analytics_5027" id="product_analytics_5027" value="{
+  &quot;item_list_id&quot;: 4061,
+  &quot;item_list_name&quot;: &quot;adafruit-esp32-c6-feather&quot;,
+  &quot;items&quot;: {
+    &quot;item_id&quot;: 5027,
+    &quot;item_name&quot;: &quot;Adafruit MCP9808 High Accuracy I2C Temperature Sensor Breakout&quot;,
+    &quot;affiliation&quot;: &quot;Featured Product&quot;
+  }
+}" class="product-json" />
+
+    <div class="product-image">
+        <img class='image-preview product-asset' src='https://cdn-shop.adafruit.com/640x480/5027-04.jpg' loading='lazy' alt='Top view of temperature sensor breakout above an OLED display FeatherWing. The OLED display reads &quot;MCP9808 Temp: 24.19ºC&quot;' />
+
+    </div>
+
+    <div class="product-details">
+        <span class="featured-badge">Featured</span>
+
+      <div>
+        <a class="product-title" href="https://www.adafruit.com/product/5027">Adafruit MCP9808 High Accuracy I2C Temperature Sensor Breakout</a>
+      </div>
+
+        <div class="product-price">$4.95</div>
+
+      <a id="5027-product" class="product-buy btn-primary " data-pid="5027" data-qty="1" data-name="Adafruit MCP9808 High Accuracy I2C Temperature Sensor Breakout" target="_blank" aria-live="polite" rel="noopener noreferrer" href="https://www.adafruit.com/product/5027">Add  to Cart</a>
+    </div>
+  </li>
+
+            
+
+  <li class="small-product-content-card">
+    <input type="hidden" name="product_analytics_4399" id="product_analytics_4399" value="{
+  &quot;item_list_id&quot;: 4170,
+  &quot;item_list_name&quot;: &quot;adafruit-sparkle-motion-mini&quot;,
+  &quot;items&quot;: {
+    &quot;item_id&quot;: 4399,
+    &quot;item_name&quot;: &quot;STEMMA QT / Qwiic JST SH 4-Pin Cable - 50mm Long&quot;,
+    &quot;affiliation&quot;: &quot;Featured Product&quot;
+  }
+}" class="product-json" />
+
+    <div class="product-image">
+        <img class='image-preview product-asset' src='https://cdn-shop.adafruit.com/640x480/4399-00.jpg' loading='lazy' alt='Angled of of JST SH 4-Pin Cable.' />
+
+    </div>
+
+    <div class="product-details">
+        <span class="featured-badge">Featured</span>
+
+      <div>
+        <a class="product-title" href="https://www.adafruit.com/product/4399">STEMMA QT / Qwiic JST SH 4-Pin Cable - 50mm Long</a>
+      </div>
+
+        <div class="product-price">$0.95</div>
+
+      <a id="4399-product" class="product-buy btn-primary " data-pid="4399" data-qty="1" data-name="STEMMA QT / Qwiic JST SH 4-Pin Cable - 50mm Long" target="_blank" aria-live="polite" rel="noopener noreferrer" href="https://www.adafruit.com/product/4399">Add  to Cart</a>
+    </div>
+  </li>
+
+
+          <li>
+            <a class="full-size" href="/adafruit-esp32-s2-tft-feather/featured_products">
+              View product details
+              <i class="fa fa-chevron-right" aria-hidden="true"></i>
+</a>          </li>
+        </ul>
+      </section>
+
+  </nav>
+</div>
+
+
+    <div class="right-content" id="article-body" tabindex="-1">
+
+      <div class="badges headline-badges">
+      <div class="badge favorites-count " title="Saves" aria-label="This many users have saved this guide">
+        111
+      </div>
+
+
+    <div class="badge skill-level" title="Skill Level" aria-label="Guide skill level">
+      Beginner
+    </div>
+
+    <div class="badge skill-level" title="Guide Type" aria-label="Guide type">
+      Product guide
+    </div>
+
+  <turbo-frame id="display_reactions">
+    <span class="reactions">
+      <form action="/guides/3501/reactions/toggle_reaction" accept-charset="UTF-8" method="post"><input type="hidden" name="_method" value="put" /><input type="hidden" name="authenticity_token" value="sP7U8t8XEKw4to5K4uT8WP4MLy8MCX2F6r2KEHeMnElo6K_mRZjgKIpM9Gnxv_e0R7MgjybUy5gb68itQ-VtQA" />
+            <span class="reaction">
+              <span class="emoji">😍</span>
+              <span class="count">1</span>
+            </span>
+            <span class="reaction">
+              <span class="emoji">💖</span>
+              <span class="count">1</span>
+            </span>
+            <span class="reaction">
+              <span class="emoji">👍</span>
+              <span class="count">1</span>
+            </span>
+</form>    </span>
+</turbo-frame>
+</div>
+
+
+        <h2>
+          <span id="factory-reset">Factory Reset</span>
+        </h2>
+
+        <div class="page-content">
+            <div class="" role="region" aria-label="Page content">
+        <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>The Adafruit ESP32-S2 TFT Feather microcontroller ships running a diagnostic demo with data shown on the display, and a NeoPixel rainbow swirl. It's lovely, but you probably had other plans for the board. As you start working with your board, you may want to return to the original code to begin again, or you may find your board gets into a bad state. Either way, this page has you covered.</p>
+<p>You're probably used to seeing the <strong>FTHRS2BOOT</strong> drive when loading CircuitPython or Arduino. The&nbsp;<strong>FTHRS2BOOT</strong> drive is part of the UF2 bootloader, and allows you to drag and drop files, such as CircuitPython. However, on the ESP32-S2 the UF2 bootloader can become damaged.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h1><div class="anchor-anchor"><a href="#install-the-factory-reset-firmware-uf2-3107942" class="anchor-link"><span class="fa fa-link"></span></a><span id="install-the-factory-reset-firmware-uf2-3107942" class="anchor-link-target"></span></div>Install the Factory Reset Firmware UF2</h1>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>If you have a bootloader still installed - which means you can double-click to get the <strong>FTHRS2BOOT</strong> drive to appear, then you can simply drag this UF2 file over to the <strong>BOOT</strong> drive.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>To enter UF2 bootloader mode, plug in the board into a USB cable with data/sync capability. Press the reset button once, wait till the RGB LED turns purple, then quickly press the reset button again. (You are doing a "slow double-click"). Then drag this file over:</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <div id="element-3108939" class="button-element" data-github-release="">
+
+  <a href="https://github.com/adafruit/Adafruit-ESP32-S3-TFT-Feather-PCB/blob/main/factory-reset/Adafruit_Feather_ESP32S3_TFT_FactoryTest.uf2" class="btn btn-primary icon-" target="_self" rel="noopener noreferrer">
+    <span>
+      Adafruit Feather ESP32-S2 TFT Factory Reset UF2
+    </span>
+  </a>
+</div>
+
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>Your board is now back to its factory-shipped state, running again with the original factory program. You can now begin again with your plans for your board.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="alert-element alert-info" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a blue exclamation: </span>
+  <span class="alert-content">Re-loading the factory reset UF2 isn't necessary to start over with the board, but it's a good way to show the board is working.
+</span>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+        <h1><div class="anchor-anchor"><a href="#uf2-bootloader-installation-and-repair-3107941" class="anchor-link"><span class="fa fa-link"></span></a><span id="uf2-bootloader-installation-and-repair-3107941" class="anchor-link-target"></span></div>UF2 Bootloader Installation and Repair</h1>
+      
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>What if you tried double-tapping the reset button, and you still can't get into the UF2 bootloader? Whether your board shipped without the UF2 bootloader, or something damaged it, this section has you covered.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="alert-element alert-warning" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a yellow exclamation: </span>
+  <span class="alert-content">There is no protection for the UF2 bootloader. That means it is possible to erase or damage the UF2 bootloader, especially if you upload an Arduino sketch to an ESP32-S2/S3 board that doesn't "know" there's a bootloader it should not overwrite!
+</span>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p><span>It turns out, however, the ESP32-S2/S3 comes with a second, built-in, bootloader, the ROM bootloader, which cannot be erased or damaged. You can always reload the UF2 bootloader using</span><span>&nbsp;the ROM bootloader.</span></p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+        <p>There are three ways to do a factory reset and bootloader repair. The first and easiest is to <a href="https://learn.adafruit.com/using-open-installer-on-circuitpython-org">use the <strong>OPEN INSTALLER</strong> button</a> on the page for your board on <a href="https://circuitpython.org">circuitpython.org</a>. This method requires no manual downloads and guides you through the steps interactively. <strong>We highly recommend this method as your first choice.</strong></p>
+<p>The second method is to use&nbsp;the browser-based <strong>Adafruit WebSerial ESPTool</strong>, and the third is to use <code>esptool.py</code> via the command line.&nbsp;</p>
+<p>For both OPEN INSTALLER and the Adafruit WebSerial tool, you must use Firefox 151 or later, or Chrome 89 or later.</p>
+      
+</div>
+
+      <div class="alert-element alert-danger" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a red exclamation: </span>
+  <span class="alert-content">Installing the UF2 bootloader will erase everything on your board, including CircuitPython, any Arduino program, and any files stored in flash! Be sure to back up your data first.
+</span>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#open-installer-method-for-uf2-bootloader-installation-3208409" class="anchor-link"><span class="fa fa-link"></span></a><span id="open-installer-method-for-uf2-bootloader-installation-3208409" class="anchor-link-target"></span></div>OPEN INSTALLER Method for UF2 Bootloader Installation</h2>
+      
+
+
+
+
+</div>
+
+      <div class="side-element">
+    <div class="side-images">
+      <div class="anchor-anchor">
+        <a href="#step-3208411" class='anchor-link'><span class='fa fa-link'></span></a>
+      </div>
+      <span id="step-3208411"  class='anchor-link-target'></span>
+      <div class="side-image-display">
+    <img class='140085-asset medium-side-image' src='https://cdn-learn.adafruit.com/assets/assets/000/140/085/medium640/esp32_s2_s3_factory_reset_open-installer-hero.png?1759343276' alt='This image shows OPEN INSTALLER button for firmware installation available on some boards on circuitpython.org.' loading='lazy' />
+
+    <a class="side-image-link" aria-label="View larger image" href="/elements/3208411/assets/140085/exhibit#step-3208411">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M328 32c-13.3 0-24 10.7-24 24s10.7 24 24 24l70.1 0L256 222.1 113.9 80 184 80c13.3 0 24-10.7 24-24s-10.7-24-24-24L56 32C42.7 32 32 42.7 32 56l0 128c0 13.3 10.7 24 24 24s24-10.7 24-24l0-70.1L222.1 256 80 398.1 80 328c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 128c0 13.3 10.7 24 24 24l128 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-70.1 0L256 289.9 398.1 432 328 432c-13.3 0-24 10.7-24 24s10.7 24 24 24l128 0c13.3 0 24-10.7 24-24l0-128c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 70.1L289.9 256 432 113.9l0 70.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-128c0-13.3-10.7-24-24-24L328 32z"/></svg>
+
+</a></div>
+
+
+    </div>
+  <div class="side-text"><div class="text rich-text">
+            <p><span>The OPEN INSTALLER button on <a href="https://circuitpython.org/">circuitpython.org</a> is the easiest way to install or update the UF2 bootloader. See the Learn Guide </span><a href="https://learn.adafruit.com/using-open-installer-on-circuitpython-org">Using the OPEN INSTALLER Button on circuitpython.org</a><span> for all the details.</span></p>
+          </div></div>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#adafruit-webserial-esptool-and-esptool-dot-py-methods-for-uf2-bootloader-installation-3208410" class="anchor-link"><span class="fa fa-link"></span></a><span id="adafruit-webserial-esptool-and-esptool-dot-py-methods-for-uf2-bootloader-installation-3208410" class="anchor-link-target"></span></div>
+<span>Adafruit WebSerial ESPTool</span> and <code>esptool.py</code> Methods for UF2 Bootloader Installation</h2>
+<p>The other methods for bootloader installation require you to download the bootloader yourself. The next section walks you through the prerequisite steps needed for both of these methods.</p>
+      
+
+
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#step-1-download-the-uf2-bootloader-dot-bin-file-for-your-board-3108530" class="anchor-link"><span class="fa fa-link"></span></a><span id="step-1-download-the-uf2-bootloader-dot-bin-file-for-your-board-3108530" class="anchor-link-target"></span></div>Step 1. Download the UF2 Bootloader&nbsp;<strong>.bin</strong> File for your board</h2>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>Clik on the green button below to download the <strong>.bin</strong> file you need (there may be more than one listed), and save wherever is convenient for you. You will need to be able to access the file from the Adafruit WebSerial ESPTool or another upload method.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="alert-element alert-primary" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a green exclamation: </span>
+  <span class="alert-content">Note that this file is approximately 3MB. This is not because the bootloader is that large, but because the bootloader needs to write data at both the beginning and end of flash. Most of the file is empty.
+</span>
+</div>
+
+        <div class="text-element rich-text">
+  
+        <p><span>This TinyUF2 bootloader provides a single 2.8MB firmware partition, which is needed for CircuitPython 10.0.0-alpha.5 and later versions. For CircuitPython 9.1.x and 9.2.x, either version below will work. See&nbsp;</span><a class="published" href="https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/update-tinyuf2-bootloader-for-circuitpython-10-4mb-boards-only">Update TinyUF2 Bootloader for CircuitPython 10 (4MB boards only)</a><span> for an explanation of the firmware partition size.</span></p>
+      
+</div>
+
+  <div id="element-3203025" class="button-element" data-github-release="">
+
+  <a href="https://adafruit-circuit-python.s3.amazonaws.com/bootloaders/esp32/adafruit_feather_esp32s2_tft/tinyuf2-adafruit_feather_esp32s2_tft-0.33.0-combined.bin" class="btn btn-primary icon-" target="_self" rel="noopener noreferrer">
+    <span>
+      ESP32-S2 TFT Feather UF2 bootloader 0.33.0 combined.bin (required for CircuitPython 10.0.0 and later)
+    </span>
+  </a>
+</div>
+
+  <div class="text-element rich-text">
+  
+  
+  
+        <p><span>This TinyUF2 bootloader provides two 1.4MB firmware partitions, required for CircuitPython 9.0.x and earlier, to support</span><span>&nbsp;</span><code>dualbank</code><span>&nbsp;</span><span>functionality:</span></p>
+      
+
+
+</div>
+
+  <div id="element-3108940" class="button-element" data-github-release="">
+
+  <a href="https://adafruit-circuit-python.s3.amazonaws.com/bootloaders/esp32/adafruit_feather_esp32s2_tft/tinyuf2-adafruit_feather_esp32s2_tft-0.33.0-combined-ota.bin" class="btn btn-primary icon-" target="_self" rel="noopener noreferrer">
+    <span>
+      ESP32-S2 TFT Feather UF2 bootloader 0.33.0 combined-ota.bin (required for CircuitPython 9.0.x and earlier)
+    </span>
+  </a>
+</div>
+
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#step-2-enter-rom-bootloader-mode-3106832" class="anchor-link"><span class="fa fa-link"></span></a><span id="step-2-enter-rom-bootloader-mode-3106832" class="anchor-link-target"></span></div>Step 2. Enter ROM bootloader mode</h2>
+<p><span>Entering the ROM bootloader is easy. Complete the following steps.</span></p>
+<p><strong>Before you start, make sure your ESP32-S2/S3 is plugged into USB port to your computer using a data/sync cable.</strong><span>&nbsp;</span>Charge-only cables will not work!</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>To enter the bootloader:</p>
+<ol>
+<li style="text-align: left;">
+<strong>Press and hold the BOOT/DFU button down.</strong><span>&nbsp;</span>Don't let go of it yet!</li>
+<li>
+<strong>Press and release the Reset button.</strong><span>&nbsp;</span>You should still have the BOOT/DFU button pressed while you do this.</li>
+<li><strong>Now you can release the BOOT/DFU button.</strong></li>
+</ol>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>No USB drive will appear when you've entered the ROM bootloader. This is normal!</p>
+<p>Now that you've downloaded the <strong>.bin</strong> file and entered the ROM bootloader, you're ready to continue installing the UF2 bootloader. The next two sections walk you through using the Adafruit WebSerial ESPTool (Alternative A) or&nbsp;<code>esptool.py</code>&nbsp;(Alternative B).</p>
+<p>(There is also an Alternative C below, using the Arduino IDE, but it is less desirable, because it does not allow you to choose the bootloader that will be used.)</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#step-3-alternative-a-the-adafruit-webserial-esptool-method-3107291" class="anchor-link"><span class="fa fa-link"></span></a><span id="step-3-alternative-a-the-adafruit-webserial-esptool-method-3107291" class="anchor-link-target"></span></div>Step 3: Alternative A. The Adafruit WebSerial ESPTool Method</h2>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="alert-element alert-primary" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a green exclamation: </span>
+  <span class="alert-content">We highly recommend using the Adafruit  WebSerial ESPTool method to perform a factory reset and bootloader repair. However, if you'd rather use <strong>esptool.py</strong> via the command line, you can skip this section and use Alternative B instead.
+</span>
+</div>
+
+      <div class="text-element rich-text">
+  
+        <p>This method uses the Adafruit WebSerial ESPTool through a browser. Adafruit WebSerial ESPTool is a web-based option for programming ESP32-S2/S3 boards. It allows you to erase the the microcontroller flash and program up to four files at different offsets.</p>
+<p>You have to use a browser that supports WebSerial for this to work. FIrefox versions 151 or later and and Chrome versions 89 or later work. Safari and is <em>not</em> supported because they don't have support for Web Serial functionality.</p>
+<p>Follow the steps below to flash the UF2 bootloader.</p>
+      
+</div>
+
+      <div class="alert-element alert-warning" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a yellow exclamation: </span>
+  <span class="alert-content">If you're using Chrome 88 or older, see the Older Versions of Chrome section at the end of this page for instructions on enabling Web Serial.</span>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#connect-3106842" class="anchor-link"><span class="fa fa-link"></span></a><span id="connect-3106842" class="anchor-link-target"></span></div>Connect</h2>
+<p>You should have plugged in <strong>only the ESP32-S2/S3 that you intend to flash</strong>. That way there's no confusion in picking the proper port when it's time!</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="side-element">
+    <div class="side-images">
+      <div class="anchor-anchor">
+        <a href="#step-3106843" class='anchor-link'><span class='fa fa-link'></span></a>
+      </div>
+      <span id="step-3106843"  class='anchor-link-target'></span>
+      <div class="side-image-display">
+    <img class='138135-asset medium-side-image' src='https://cdn-learn.adafruit.com/assets/assets/000/138/135/medium640/esp32_s2_s3_factory_reset_adafruit.github.io_Adafruit_WebSerial_ESPTool_.png?1751474093' alt='' loading='lazy' />
+
+    <a class="side-image-link" aria-label="View larger image" href="/elements/3106843/assets/138135/exhibit#step-3106843">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M328 32c-13.3 0-24 10.7-24 24s10.7 24 24 24l70.1 0L256 222.1 113.9 80 184 80c13.3 0 24-10.7 24-24s-10.7-24-24-24L56 32C42.7 32 32 42.7 32 56l0 128c0 13.3 10.7 24 24 24s24-10.7 24-24l0-70.1L222.1 256 80 398.1 80 328c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 128c0 13.3 10.7 24 24 24l128 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-70.1 0L256 289.9 398.1 432 328 432c-13.3 0-24 10.7-24 24s10.7 24 24 24l128 0c13.3 0 24-10.7 24-24l0-128c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 70.1L289.9 256 432 113.9l0 70.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-128c0-13.3-10.7-24-24-24L328 32z"/></svg>
+
+</a></div>
+
+
+    </div>
+  <div class="side-text"><div class="text rich-text">
+            <p><span>In the <strong>Chrome browser</strong> visit <a href="https://adafruit.github.io/Adafruit_WebSerial_ESPTool/">https://adafruit.github.io/Adafruit_WebSerial_ESPTool/</a></span>. You should <span>see something like the image shown.<br></span></p>
+<p><span>Leave the <strong>No reset for Passthrough updates</strong> toggle <strong>off</strong>.</span></p>
+          </div></div>
+</div>
+
+      <div class="side-element">
+    <div class="side-images">
+      <div class="anchor-anchor">
+        <a href="#step-3106844" class='anchor-link'><span class='fa fa-link'></span></a>
+      </div>
+      <span id="step-3106844"  class='anchor-link-target'></span>
+      <div class="side-image-display">
+    <img class='116446-asset medium-side-image' src='https://cdn-learn.adafruit.com/assets/assets/000/116/446/medium640/factory_reset___esp32_s2_s3_Select_Device.png?1667580185' alt='factory_reset___esp32_s2_s3_Select_Device.png' loading='lazy' />
+
+    <a class="side-image-link" aria-label="View larger image" href="/elements/3106844/assets/116446/exhibit#step-3106844">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M328 32c-13.3 0-24 10.7-24 24s10.7 24 24 24l70.1 0L256 222.1 113.9 80 184 80c13.3 0 24-10.7 24-24s-10.7-24-24-24L56 32C42.7 32 32 42.7 32 56l0 128c0 13.3 10.7 24 24 24s24-10.7 24-24l0-70.1L222.1 256 80 398.1 80 328c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 128c0 13.3 10.7 24 24 24l128 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-70.1 0L256 289.9 398.1 432 328 432c-13.3 0-24 10.7-24 24s10.7 24 24 24l128 0c13.3 0 24-10.7 24-24l0-128c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 70.1L289.9 256 432 113.9l0 70.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-128c0-13.3-10.7-24-24-24L328 32z"/></svg>
+
+</a></div>
+
+
+    </div>
+  <div class="side-text"><div class="text rich-text">
+            
+            <p><span>Press the </span><strong>Connect</strong><span> button in the top right of the web browser. You will get a pop up asking you to select the COM or Serial port. </span></p>
+<p><span><strong>Remember, you should remove all other USB devices so </strong></span><strong><em>only</em> the ESP32-S2/S3 board is attached, that way there's no confusion over multiple ports!</strong></p>
+<p>On some systems, such as MacOS, there may be additional system ports that appear in the list.</p>
+          
+          </div></div>
+</div>
+
+      <div class="side-element">
+    <div class="side-images">
+      <div class="anchor-anchor">
+        <a href="#step-3106845" class='anchor-link'><span class='fa fa-link'></span></a>
+      </div>
+      <span id="step-3106845"  class='anchor-link-target'></span>
+      <div class="side-image-display">
+    <img class='110503-asset medium-side-image' src='https://cdn-learn.adafruit.com/assets/assets/000/110/503/medium640/factory_reset___esp32_s2_Screen_Shot_2022-04-04_at_3.16.00_PM.png?1649111586' alt='factory_reset___esp32_s2_Screen_Shot_2022-04-04_at_3.16.00_PM.png' loading='lazy' />
+
+    <a class="side-image-link" aria-label="View larger image" href="/elements/3106845/assets/110503/exhibit#step-3106845">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M328 32c-13.3 0-24 10.7-24 24s10.7 24 24 24l70.1 0L256 222.1 113.9 80 184 80c13.3 0 24-10.7 24-24s-10.7-24-24-24L56 32C42.7 32 32 42.7 32 56l0 128c0 13.3 10.7 24 24 24s24-10.7 24-24l0-70.1L222.1 256 80 398.1 80 328c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 128c0 13.3 10.7 24 24 24l128 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-70.1 0L256 289.9 398.1 432 328 432c-13.3 0-24 10.7-24 24s10.7 24 24 24l128 0c13.3 0 24-10.7 24-24l0-128c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 70.1L289.9 256 432 113.9l0 70.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-128c0-13.3-10.7-24-24-24L328 32z"/></svg>
+
+</a></div>
+
+
+    </div>
+  <div class="side-text"><div class="text rich-text">
+            
+            <p>The JavaScript code will now try to connect to the ROM bootloader. It may timeout for a bit until it succeeds. On success, you will see that it is <strong>Connected</strong><span> and will print out a unique <strong>MAC address</strong> identifying the board along with other information that was detected.</span></p>
+          
+          </div></div>
+</div>
+
+      <div class="side-element">
+    <div class="side-images">
+      <div class="anchor-anchor">
+        <a href="#step-3106846" class='anchor-link'><span class='fa fa-link'></span></a>
+      </div>
+      <span id="step-3106846"  class='anchor-link-target'></span>
+      <div class="side-image-display">
+    <img class='116447-asset medium-side-image' src='https://cdn-learn.adafruit.com/assets/assets/000/116/447/medium640/factory_reset___esp32_s2_s3_Connected.png?1667580336' alt='factory_reset___esp32_s2_s3_Connected.png' loading='lazy' />
+
+    <a class="side-image-link" aria-label="View larger image" href="/elements/3106846/assets/116447/exhibit#step-3106846">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M328 32c-13.3 0-24 10.7-24 24s10.7 24 24 24l70.1 0L256 222.1 113.9 80 184 80c13.3 0 24-10.7 24-24s-10.7-24-24-24L56 32C42.7 32 32 42.7 32 56l0 128c0 13.3 10.7 24 24 24s24-10.7 24-24l0-70.1L222.1 256 80 398.1 80 328c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 128c0 13.3 10.7 24 24 24l128 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-70.1 0L256 289.9 398.1 432 328 432c-13.3 0-24 10.7-24 24s10.7 24 24 24l128 0c13.3 0 24-10.7 24-24l0-128c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 70.1L289.9 256 432 113.9l0 70.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-128c0-13.3-10.7-24-24-24L328 32z"/></svg>
+
+</a></div>
+
+
+    </div>
+  <div class="side-text"><div class="text rich-text">
+            <p> </p>
+<p> </p>
+<p><span>Once you have successfully connected, the command toolbar will appear.</span></p>
+          </div></div>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#erase-the-contents-of-flash-3106847" class="anchor-link"><span class="fa fa-link"></span></a><span id="erase-the-contents-of-flash-3106847" class="anchor-link-target"></span></div>Erase the Contents of Flash</h2>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="alert-element alert-warning" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a yellow exclamation: </span>
+  <span class="alert-content">This will erase everything on your board! If you have access, and wish to keep any code, now is the time to ensure you've backed up everything.</span>
+</div>
+
+      <div class="side-element">
+    <div class="side-images">
+      <div class="anchor-anchor">
+        <a href="#step-3106848" class='anchor-link'><span class='fa fa-link'></span></a>
+      </div>
+      <span id="step-3106848"  class='anchor-link-target'></span>
+      <div class="side-image-display">
+    <img class='116448-asset medium-side-image' src='https://cdn-learn.adafruit.com/assets/assets/000/116/448/medium640/factory_reset___esp32_s2_s3_Erase.jpg?1667580381' alt='factory_reset___esp32_s2_s3_Erase.jpg' loading='lazy' />
+
+    <a class="side-image-link" aria-label="View larger image" href="/elements/3106848/assets/116448/exhibit#step-3106848">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M328 32c-13.3 0-24 10.7-24 24s10.7 24 24 24l70.1 0L256 222.1 113.9 80 184 80c13.3 0 24-10.7 24-24s-10.7-24-24-24L56 32C42.7 32 32 42.7 32 56l0 128c0 13.3 10.7 24 24 24s24-10.7 24-24l0-70.1L222.1 256 80 398.1 80 328c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 128c0 13.3 10.7 24 24 24l128 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-70.1 0L256 289.9 398.1 432 328 432c-13.3 0-24 10.7-24 24s10.7 24 24 24l128 0c13.3 0 24-10.7 24-24l0-128c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 70.1L289.9 256 432 113.9l0 70.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-128c0-13.3-10.7-24-24-24L328 32z"/></svg>
+
+</a></div>
+
+
+    </div>
+  <div class="side-text"><div class="text rich-text">
+            <p><span>To erase the contents, click the Erase button. You will be prompted whether you want to continue. Click OK to continue or if you changed your mind, just click cancel.</span></p>
+          </div></div>
+</div>
+
+      <div class="side-element">
+    <div class="side-images">
+      <div class="anchor-anchor">
+        <a href="#step-3106894" class='anchor-link'><span class='fa fa-link'></span></a>
+      </div>
+      <span id="step-3106894"  class='anchor-link-target'></span>
+      <div class="side-image-display">
+    <img class='106947-asset medium-side-image' src='https://cdn-learn.adafruit.com/assets/assets/000/106/947/medium640/factory_reset___esp32_s2_WebSerial_ESPTool_erase_board_text.png?1638491869' alt='factory_reset___esp32_s2_WebSerial_ESPTool_erase_board_text.png' loading='lazy' />
+
+    <a class="side-image-link" aria-label="View larger image" href="/elements/3106894/assets/106947/exhibit#step-3106894">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M328 32c-13.3 0-24 10.7-24 24s10.7 24 24 24l70.1 0L256 222.1 113.9 80 184 80c13.3 0 24-10.7 24-24s-10.7-24-24-24L56 32C42.7 32 32 42.7 32 56l0 128c0 13.3 10.7 24 24 24s24-10.7 24-24l0-70.1L222.1 256 80 398.1 80 328c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 128c0 13.3 10.7 24 24 24l128 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-70.1 0L256 289.9 398.1 432 328 432c-13.3 0-24 10.7-24 24s10.7 24 24 24l128 0c13.3 0 24-10.7 24-24l0-128c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 70.1L289.9 256 432 113.9l0 70.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-128c0-13.3-10.7-24-24-24L328 32z"/></svg>
+
+</a></div>
+
+
+    </div>
+  <div class="side-text"><div class="text rich-text">
+            <p> </p>
+<p>You'll see "Erasing flash memory. Please wait..." This will eventually be followed by "Finished." and the amount of time it took to erase.</p>
+<p><strong>Do not disconnect!</strong> Immediately continue on to programming the ESP32-S2/S3.</p>
+          </div></div>
+</div>
+
+      <div class="alert-element alert-danger" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a red exclamation: </span>
+  <span class="alert-content">Do not disconnect after erasing! Immediately continue on to the next step!</span>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#flash-the-bootloader-bin-file-3106849" class="anchor-link"><span class="fa fa-link"></span></a><span id="flash-the-bootloader-bin-file-3106849" class="anchor-link-target"></span></div>Flash the Bootloader <strong>.bin</strong> File</h2>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>Programming the ESP32-S2/S3 can be done with up to four files at different locations, but with the<span> board-specific bootloader </span><strong>.bin</strong><span> </span>file, which you should have downloaded under <strong>Step 1</strong> on this<span>&nbsp;</span>page, you only need to use one file.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="side-element">
+    <div class="side-images">
+      <div class="anchor-anchor">
+        <a href="#step-3106850" class='anchor-link'><span class='fa fa-link'></span></a>
+      </div>
+      <span id="step-3106850"  class='anchor-link-target'></span>
+      <div class="side-image-display">
+    <img class='101574-asset medium-side-image' src='https://cdn-learn.adafruit.com/assets/assets/000/101/574/medium640/install_uf2_bootloader_adafruit_products_image_%283%29.png?1618608677' alt='install_uf2_bootloader_adafruit_products_image_(3).png' loading='lazy' />
+
+    <a class="side-image-link" aria-label="View larger image" href="/elements/3106850/assets/101574/exhibit#step-3106850">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M328 32c-13.3 0-24 10.7-24 24s10.7 24 24 24l70.1 0L256 222.1 113.9 80 184 80c13.3 0 24-10.7 24-24s-10.7-24-24-24L56 32C42.7 32 32 42.7 32 56l0 128c0 13.3 10.7 24 24 24s24-10.7 24-24l0-70.1L222.1 256 80 398.1 80 328c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 128c0 13.3 10.7 24 24 24l128 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-70.1 0L256 289.9 398.1 432 328 432c-13.3 0-24 10.7-24 24s10.7 24 24 24l128 0c13.3 0 24-10.7 24-24l0-128c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 70.1L289.9 256 432 113.9l0 70.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-128c0-13.3-10.7-24-24-24L328 32z"/></svg>
+
+</a></div>
+
+
+    </div>
+  <div class="side-text"><div class="text rich-text">
+            <p>Click on the first<span> </span><strong>Choose a file...</strong>. (The tool will only attempt to program buttons with a file and a unique location.) Then, select the bootloader <strong>.bin</strong> file you downloaded in Step 1 that matches your board.</p>
+<p>Verify that the<span> </span><strong>Offset</strong><span> </span>box next to the file location you used is (0x) <strong>0</strong>.</p>
+          </div></div>
+</div>
+
+      <div class="side-element">
+    <div class="side-images">
+      <div class="anchor-anchor">
+        <a href="#step-3106851" class='anchor-link'><span class='fa fa-link'></span></a>
+      </div>
+      <span id="step-3106851"  class='anchor-link-target'></span>
+      <div class="side-image-display">
+    <img class='116449-asset medium-side-image' src='https://cdn-learn.adafruit.com/assets/assets/000/116/449/medium640/factory_reset___esp32_s2_s3_Program.jpg?1667580433' alt='factory_reset___esp32_s2_s3_Program.jpg' loading='lazy' />
+
+    <a class="side-image-link" aria-label="View larger image" href="/elements/3106851/assets/116449/exhibit#step-3106851">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M328 32c-13.3 0-24 10.7-24 24s10.7 24 24 24l70.1 0L256 222.1 113.9 80 184 80c13.3 0 24-10.7 24-24s-10.7-24-24-24L56 32C42.7 32 32 42.7 32 56l0 128c0 13.3 10.7 24 24 24s24-10.7 24-24l0-70.1L222.1 256 80 398.1 80 328c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 128c0 13.3 10.7 24 24 24l128 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-70.1 0L256 289.9 398.1 432 328 432c-13.3 0-24 10.7-24 24s10.7 24 24 24l128 0c13.3 0 24-10.7 24-24l0-128c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 70.1L289.9 256 432 113.9l0 70.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-128c0-13.3-10.7-24-24-24L328 32z"/></svg>
+
+</a></div>
+
+
+    </div>
+  <div class="side-text"><div class="text rich-text">
+            <p><span>Once you choose a file, the button text will change to match your filename. You can then select the <strong>Program</strong> button to begin flashing.</span></p>
+          </div></div>
+</div>
+
+      <div class="side-element">
+    <div class="side-images">
+      <div class="anchor-anchor">
+        <a href="#step-3106852" class='anchor-link'><span class='fa fa-link'></span></a>
+      </div>
+      <span id="step-3106852"  class='anchor-link-target'></span>
+      <div class="side-image-display">
+    <img class='116450-asset medium-side-image' src='https://cdn-learn.adafruit.com/assets/assets/000/116/450/medium640/factory_reset___esp32_s2_s3_Programming.jpg?1667580456' alt='factory_reset___esp32_s2_s3_Programming.jpg' loading='lazy' />
+
+    <a class="side-image-link" aria-label="View larger image" href="/elements/3106852/assets/116450/exhibit#step-3106852">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M328 32c-13.3 0-24 10.7-24 24s10.7 24 24 24l70.1 0L256 222.1 113.9 80 184 80c13.3 0 24-10.7 24-24s-10.7-24-24-24L56 32C42.7 32 32 42.7 32 56l0 128c0 13.3 10.7 24 24 24s24-10.7 24-24l0-70.1L222.1 256 80 398.1 80 328c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 128c0 13.3 10.7 24 24 24l128 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-70.1 0L256 289.9 398.1 432 328 432c-13.3 0-24 10.7-24 24s10.7 24 24 24l128 0c13.3 0 24-10.7 24-24l0-128c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 70.1L289.9 256 432 113.9l0 70.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-128c0-13.3-10.7-24-24-24L328 32z"/></svg>
+
+</a></div>
+
+
+    </div>
+  <div class="side-text"><div class="text rich-text">
+            <p>A progress bar will appear and after a minute or two, you will have written the firmware.</p>
+          </div></div>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>Once completed, you can skip down to the section titled Reset the Board.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#step-3-alternative-b-the-esptool-dot-py-method-for-advanced-users-3108544" class="anchor-link"><span class="fa fa-link"></span></a><span id="step-3-alternative-b-the-esptool-dot-py-method-for-advanced-users-3108544" class="anchor-link-target"></span></div>Step 3: Alternative B. The&nbsp;<code>esptool.py</code> Method (for advanced users)</h2>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="alert-element alert-danger" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a red exclamation: </span>
+  <span class="alert-content">If you used Adafruit WebSerial ESPTool, you do not need to complete the steps in this section!
+</span>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>Once you have entered ROM bootloader mode, you can then<span>&nbsp;</span><a href="https://github.com/espressif/esptool">use Espressif's esptool program</a><span>&nbsp;</span>to communicate with the chip!<span>&nbsp;</span><code>esptool</code><span>&nbsp;</span>is the 'official' programming tool and is the most common/complete way to program an ESP chip.</p>
+<h2><div class="anchor-anchor"><a href="#install-esptool-dot-py-3108534" class="anchor-link"><span class="fa fa-link"></span></a><span id="install-esptool-dot-py-3108534" class="anchor-link-target"></span></div>Install <code>esptool.py</code>
+</h2>
+<p>You will need to use the command line or Terminal to install and run<span>&nbsp;</span><code>esptool</code>.</p>
+<p>You will also need to have pip and Python installed (any version!).</p>
+<p>Install the latest version using pip (you may be able to run<span>&nbsp;</span><code>pip</code><span>&nbsp;</span>without the<span>&nbsp;</span><code>3</code><span>&nbsp;</span>depending on your setup):</p>
+<p><code>pip3 install --upgrade esptool</code></p>
+<p>Then, you can run:</p>
+<p><code>esptool.py</code></p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="alert-element alert-info" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a blue exclamation: </span>
+  <span class="alert-content">Make sure you are running esptool v3.0 or higher, which adds ESP32-S2/S3 support.</span>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#test-the-installation-3108537" class="anchor-link"><span class="fa fa-link"></span></a><span id="test-the-installation-3108537" class="anchor-link-target"></span></div>Test the Installation</h2>
+<p>Run<span>&nbsp;</span><code>esptool.py</code><span>&nbsp;</span>in a new terminal/command line and verify you get something like the below:</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/107692">
+        <img class="107692-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/107/692/small360/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image_%282%29.png?1641494911 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/692/medium640/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image_%282%29.png?1641494911 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/692/medium800/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image_%282%29.png?1641494911 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/692/large1024/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image_%282%29.png?1641494911 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/107/692/medium800/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image_%282%29.png?1641494911"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#find-the-serial-port-3201863" class="anchor-link"><span class="fa fa-link"></span></a><span id="find-the-serial-port-3201863" class="anchor-link-target"></span></div>Find the Serial Port</h2>
+<p>First, you need to determine the name of the serial port you board has when it's plugged in and ROM bootloader mode.</p>
+<ul>
+<li>For Windows, it will be a COM port, such as <code>COM5</code>. Look in Device Manager -&gt; Ports.</li>
+<li>For macOS, you can do <code>ls /dev/tty.*</code> in a Terminal to find the names of the serial ports.&nbsp;</li>
+<li>For Linux, you can do ls <code>/dev/tty*</code> in a terminal window. The name is often /dev/ttyACM0 or similar.</li>
+</ul>
+<p>If you are not sure you've found the right port, unplug the board, and see if the port disappears.</p>
+<p>For more information on determining serial ports, follow these links for help on <a href="https://learn.adafruit.com/welcome-to-circuitpython/advanced-serial-console-on-windows#whats-the-com-2977217">Windows</a>, <a href="https://learn.adafruit.com/welcome-to-circuitpython/advanced-serial-console-on-mac-and-linux#whats-the-port-2977243">macOS</a>, or <a href="https://learn.adafruit.com/welcome-to-circuitpython/advanced-serial-console-on-linux#whats-the-port-3104855">Linux</a>.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#connect-3108538" class="anchor-link"><span class="fa fa-link"></span></a><span id="connect-3108538" class="anchor-link-target"></span></div>Connect</h2>
+<p>Run the following command, replacing the identifier after<span>&nbsp;</span><code>--port</code><span>&nbsp;</span>with the<span>&nbsp;</span><code>COMxx</code>,<span>&nbsp;</span><code>/dev/cu.usbmodemxx</code><span>&nbsp;</span>or<span>&nbsp;</span><code>/dev/ttySxx</code><span>&nbsp;</span>you found above.</p>
+<p>For example, if you're using Windows, and you think the board is on COM88, type this following:</p>
+<p><code>esptool.py --port COM88 chip_id</code></p>
+<p>You should get a notice that it connected over that port and found an ESP32-S2/S3.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/107693">
+        <img class="107693-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/107/693/small360/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image_%283%29.png?1641495017 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/693/medium640/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image_%283%29.png?1641495017 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/693/medium800/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image_%283%29.png?1641495017 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/693/large1024/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image_%283%29.png?1641495017 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/107/693/medium800/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image_%283%29.png?1641495017"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+        <h2><div class="anchor-anchor"><a href="#erase-the-flash-3153402" class="anchor-link"><span class="fa fa-link"></span></a><span id="erase-the-flash-3153402" class="anchor-link-target"></span></div>Erase the Flash</h2>
+<p>Before programming the board, it is a good idea to erase the flash. Run the following command.</p>
+<p><code>esptool.py --port COM88 erase_flash</code></p>
+<p>You must be connected (by running the command in the previous section) for this command to work as shown.</p>
+      
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/123927">
+        <img class="123927-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/123/927/small360/factory_reset___esp32_s2_s3_esptool_erase_flash.png?1692912297 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/927/medium640/factory_reset___esp32_s2_s3_esptool_erase_flash.png?1692912297 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/927/medium800/factory_reset___esp32_s2_s3_esptool_erase_flash.png?1692912297 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/927/large1024/factory_reset___esp32_s2_s3_esptool_erase_flash.png?1692912297 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/123/927/medium800/factory_reset___esp32_s2_s3_esptool_erase_flash.png?1692912297"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+        <h2><div class="anchor-anchor"><a href="#flash-the-uf2-bootloader-3157089" class="anchor-link"><span class="fa fa-link"></span></a><span id="flash-the-uf2-bootloader-3157089" class="anchor-link-target"></span></div>Flash the UF2 Bootloader</h2>
+<p>Run this command and replace the serial port name with your matching port and the file you just downloaded</p>
+<p><code>esptool.py --port COM88 write_flash 0x0 tinyuf2-some-board-0.32.0-combined.bin</code></p>
+<p><span>Don't forget to change the </span><code>--port</code><span> name to match.</span></p>
+      
+
+</div>
+
+      <div class="alert-element alert-info" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a blue exclamation: </span>
+  <span class="alert-content">Adjust the bootloader filename accordingly if it differs from <code>tinyuf2-some-board-0.32.0-combined.bin</code>.
+</span>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>There might be a bit of a 'wait' when programming, where it doesn't seem like it's working. Give it a minute, it has to erase the old flash code which can cause it to seem like it's not running.</p>
+<p>You'll finally get an output like this:</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/107694">
+        <img class="107694-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/107/694/small360/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image.png?1641495051 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/694/medium640/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image.png?1641495051 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/694/medium800/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image.png?1641495051 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/694/large1024/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image.png?1641495051 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/107/694/medium800/factory_reset___esp32_s2_install_uf2_bootloader_adafruit_products_image.png?1641495051"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>Once completed, you can continue to the next section.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#step-4-reset-the-board-3106864" class="anchor-link"><span class="fa fa-link"></span></a><span id="step-4-reset-the-board-3106864" class="anchor-link-target"></span></div>Step 4. Reset the board</h2>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>The board should restart automatically, and start up the UF2 bootloader. If not, press the reset button to start the bootloader.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>The display will show colored text including the battery status and I2C port scan results, and the NeoPixel will light up&nbsp; in a rainbow swirl.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>You've successfully returned installed the UF2 bootloader on your board. If you now want to return the board to a factory reset state, follow the instructions at the top of the page to <strong>Install the Factory Reset Firmware UF2</strong>.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#older-versions-of-chrome-3106874" class="anchor-link"><span class="fa fa-link"></span></a><span id="older-versions-of-chrome-3106874" class="anchor-link-target"></span></div>Older Versions of Chrome</h2>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="alert-element alert-primary" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a green exclamation: </span>
+  <span class="alert-content">As of chrome 89, Web Serial is already enabled, so this step is only necessary on older browsers.</span>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>We suggest updating to Chrome 89 or newer, as Web Serial is enabled by default.</p>
+<p>If you must continue using an older version of Chrome, follow these steps to enable Web Serial.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="side-element">
+    <div class="side-images">
+      <div class="anchor-anchor">
+        <a href="#step-3106875" class='anchor-link'><span class='fa fa-link'></span></a>
+      </div>
+      <span id="step-3106875"  class='anchor-link-target'></span>
+      <div class="side-image-display">
+    <img class='106929-asset medium-side-image' src='https://cdn-learn.adafruit.com/assets/assets/000/106/929/medium640/factory_reset___esp32_s2_WebSerial_ESPTool_Not_Supported_Error.png?1638484333' alt='factory_reset___esp32_s2_WebSerial_ESPTool_Not_Supported_Error.png' loading='lazy' />
+
+    <a class="side-image-link" aria-label="View larger image" href="/elements/3106875/assets/106929/exhibit#step-3106875">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M328 32c-13.3 0-24 10.7-24 24s10.7 24 24 24l70.1 0L256 222.1 113.9 80 184 80c13.3 0 24-10.7 24-24s-10.7-24-24-24L56 32C42.7 32 32 42.7 32 56l0 128c0 13.3 10.7 24 24 24s24-10.7 24-24l0-70.1L222.1 256 80 398.1 80 328c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 128c0 13.3 10.7 24 24 24l128 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-70.1 0L256 289.9 398.1 432 328 432c-13.3 0-24 10.7-24 24s10.7 24 24 24l128 0c13.3 0 24-10.7 24-24l0-128c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 70.1L289.9 256 432 113.9l0 70.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-128c0-13.3-10.7-24-24-24L328 32z"/></svg>
+
+</a></div>
+
+
+    </div>
+  <div class="side-text"><div class="text rich-text">
+            <p>If you receive an error like the one shown when you visit the Adafruit WebSerial ESPTool site, you're likely running an older version of Chrome.</p>
+<p><strong>You must be using Chrome 78 or later to use Web Serial.</strong></p>
+          </div></div>
+</div>
+
+      <div class="side-element">
+    <div class="side-images">
+      <div class="anchor-anchor">
+        <a href="#step-3106841" class='anchor-link'><span class='fa fa-link'></span></a>
+      </div>
+      <span id="step-3106841"  class='anchor-link-target'></span>
+      <div class="side-image-display">
+    <img class='101562-asset medium-side-image' src='https://cdn-learn.adafruit.com/assets/assets/000/101/562/medium640/install_uf2_bootloader_adafruit_products_Enable_Features.jpg?1618608210' alt='install_uf2_bootloader_adafruit_products_Enable_Features.jpg' loading='lazy' />
+
+    <a class="side-image-link" aria-label="View larger image" href="/elements/3106841/assets/101562/exhibit#step-3106841">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M328 32c-13.3 0-24 10.7-24 24s10.7 24 24 24l70.1 0L256 222.1 113.9 80 184 80c13.3 0 24-10.7 24-24s-10.7-24-24-24L56 32C42.7 32 32 42.7 32 56l0 128c0 13.3 10.7 24 24 24s24-10.7 24-24l0-70.1L222.1 256 80 398.1 80 328c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 128c0 13.3 10.7 24 24 24l128 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-70.1 0L256 289.9 398.1 432 328 432c-13.3 0-24 10.7-24 24s10.7 24 24 24l128 0c13.3 0 24-10.7 24-24l0-128c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 70.1L289.9 256 432 113.9l0 70.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-128c0-13.3-10.7-24-24-24L328 32z"/></svg>
+
+</a></div>
+
+
+    </div>
+  <div class="side-text"><div class="text rich-text"><p>To enable Web Serial in Chrome versions 78 through 88:</p>
+<ul>
+<li>Visit <strong>chrome://flags</strong><span> </span>from within Chrome.</li>
+<li>Find and enable the<span> </span><strong>Experimental Web Platform features</strong>
+</li>
+<li><strong>Restart Chrome</strong></li>
+</ul></div></div>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h1><div class="anchor-anchor"><a href="#step-3-alternative-c-the-flash-an-arduino-sketch-method-3108546" class="anchor-link"><span class="fa fa-link"></span></a><span id="step-3-alternative-c-the-flash-an-arduino-sketch-method-3108546" class="anchor-link-target"></span></div>Step 3: Alternative C. The Flash an Arduino Sketch Method</h1>
+<p>This section outlines flashing an Arduino sketch onto your ESP32-S2/S3 board, which automatically installs the UF2 bootloader as well. However, it does not allow you to choose which UF2 bootloader to install, so Alternative A or B above are preferred.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#arduino-ide-setup-3108547" class="anchor-link"><span class="fa fa-link"></span></a><span id="arduino-ide-setup-3108547" class="anchor-link-target"></span></div>Arduino IDE Setup</h2>
+<p>If you don't already have the Arduino IDE installed, <span>the first thing you will need to do is to download the latest release of the Arduino IDE. ESP32-S2/S3 requires</span><span> </span><strong>version 1.8</strong><span>&nbsp;</span><span>or higher. Click the link to download the latest.</span></p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div id="element-3108548" class="button-element" data-github-release="">
+
+  <a href="https://www.arduino.cc/en/software" class="btn btn-primary icon-" target="_blank" rel="noopener noreferrer">
+    <span>
+      Arduino IDE Download
+    </span>
+  </a>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p><span>After you have downloaded and installed</span><strong><span>&nbsp;</span></strong>the latest version of Arduino IDE<span>, you will need to start the IDE&nbsp;and navigate to&nbsp;the&nbsp;</span><strong>Preferences</strong><span>&nbsp;menu. You can access it from the&nbsp;</span><strong>File &gt; Preferences</strong><span> menu in&nbsp;</span>Windows&nbsp;or&nbsp;Linux<span>, or the&nbsp;</span><strong>Arduino &gt; Preferences</strong><span> menu on&nbsp;</span>OS X.</p>
+<p>The <strong>Preferences</strong> window will open.</p>
+<p>In the <strong>Additional Boards Manager URLs</strong> field, you'll want to add a new URL. The list of URLs is comma separated, and<span>&nbsp;</span><em>you will only have to add each&nbsp;URL once.</em> The URLs point to index files that the Board Manager uses to build the list of available &amp; installed boards.</p>
+<p>Copy the following URL.</p>
+<p><code>https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_dev_index.json</code></p>
+<p>Add the URL to the the <strong>Additional Boards Manager URLs</strong> field (highlighted in red below).</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/107697">
+        <img class="107697-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/107/697/small360/factory_reset___esp32_s2_CP_Template_ESP32-S2_factory_reset_Arduino_preferences_window.png?1641495433 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/697/medium640/factory_reset___esp32_s2_CP_Template_ESP32-S2_factory_reset_Arduino_preferences_window.png?1641495433 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/697/medium800/factory_reset___esp32_s2_CP_Template_ESP32-S2_factory_reset_Arduino_preferences_window.png?1641495433 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/697/large1024/factory_reset___esp32_s2_CP_Template_ESP32-S2_factory_reset_Arduino_preferences_window.png?1641495433 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/107/697/medium800/factory_reset___esp32_s2_CP_Template_ESP32-S2_factory_reset_Arduino_preferences_window.png?1641495433"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>Click <strong>OK </strong>to save and close <strong>Preferences</strong>.</p>
+<p>In the <strong>Tools &gt; Boards</strong> menu you should see the <strong>ESP32 Arduino</strong> menu. In the expanded menu, it should contain the ESP32 boards along with all the latest ESP32-S2 boards.</p>
+<p>Now that your IDE is setup, you can continue on to loading the sketch.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <h2><div class="anchor-anchor"><a href="#load-the-blink-sketch-3108552" class="anchor-link"><span class="fa fa-link"></span></a><span id="load-the-blink-sketch-3108552" class="anchor-link-target"></span></div>Load the Blink Sketch</h2>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>In the <strong>Tools &gt; Boards</strong> menu you should see the <strong>ESP32 Arduino</strong> menu. In the expanded menu, look for the menu option for the <strong>Adafruit Feather ESP32-S2 TFT</strong>, and click on it to choose it.</p>
+      
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>Open the Blink sketch by clicking through <strong>File &gt; Examples &gt; 01.Basics &gt; Blink</strong>.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/107696">
+        <img class="107696-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/107/696/small360/factory_reset___esp32_s2_Arduino_Template_RP2040_open_Blink.png?1641495423 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/696/medium640/factory_reset___esp32_s2_Arduino_Template_RP2040_open_Blink.png?1641495423 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/696/medium800/factory_reset___esp32_s2_Arduino_Template_RP2040_open_Blink.png?1641495423 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/107/696/large1024/factory_reset___esp32_s2_Arduino_Template_RP2040_open_Blink.png?1641495423 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/107/696/medium800/factory_reset___esp32_s2_Arduino_Template_RP2040_open_Blink.png?1641495423"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p><span>For the Arduino IDE to upload TinyUF2 you must select a TinyUF2 partition layout, under the&nbsp;<strong>Tools &gt; Partition Scheme</strong>&nbsp;menu.</span></p>
+<p><span>If you have a </span><span>4</span><span>MB board, won</span><span>'t be doing Over-The-Air firmware updates (OTA), or are unsure, then choose the 'No</span><span> OTA' TinyUF2 entry.</span></p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/138883">
+        <img class="138883-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/138/883/small360/adafruit_products_pjIhorTc9w.png?1754610534 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/138/883/medium640/adafruit_products_pjIhorTc9w.png?1754610534 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/138/883/medium800/adafruit_products_pjIhorTc9w.png?1754610534 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/138/883/large1024/adafruit_products_pjIhorTc9w.png?1754610534 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/138/883/medium800/adafruit_products_pjIhorTc9w.png?1754610534"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>Finally, click Upload from the sketch window.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/138885">
+        <img class="138885-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/138/885/small360/adafruit_products_Bvj2oHayFn.png?1754610624 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/138/885/medium640/adafruit_products_Bvj2oHayFn.png?1754610624 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/138/885/medium800/adafruit_products_Bvj2oHayFn.png?1754610624 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/138/885/large1024/adafruit_products_Bvj2oHayFn.png?1754610624 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/138/885/medium800/adafruit_products_Bvj2oHayFn.png?1754610624"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>Once successfully uploaded, the little red LED will begin blinking once every second. At that point, you can now enter the bootloader.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+      
+  </div>
+
+
+          <div class="page-last-updated">
+  <p>Page last edited November 16, 2025</p>
+</div>
+
+        </div>
+
+        <div class="page-navigation">
+            <a class="previous-page btn-primary large" aria-label="Previous page" href="/adafruit-esp32-s2-tft-feather/battery-monitor-lc709203f">
+              <i class="fa fa-chevron-left"></i>&nbsp;Battery Monitor (LC709203F)
+</a>            <a class="next-page btn-primary large" aria-label="Next page" href="/adafruit-esp32-s2-tft-feather/install-uf2-bootloader">
+              Install UF2 Bootloader&nbsp;<i class="fa fa-chevron-right"></i>
+</a>        </div>
+    </div>
+  </div>
+</article>
+
+    <div class="related-guides-wrapper">
+  <section class="content-card-group-preview">
+  <div class="group-preview-headline">
+    <div class="title">
+      Related Guides
+    </div>
+
+    
+  </div>
+
+  <a class="scroll-back"><i class="fa fa-angle-left"></i></a>
+  <div class="content-card-group-container">
+    <div class="content-card-group">
+      <!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/adafruit-mcp9808-precision-i2c-temperature-sensor-guide">
+      <div class="image-container">
+        <img loading="lazy" alt="A black MCP9808 temperature sensor breakout board with labeled pins: VIN, GND, SCL, SDA, and ALERT. Features mounting holes at each corner and STEMMA QT I2C connectors on the right and left edges." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/000/551/medium640/MCP9808_top_angle.jpg?1624460675" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/adafruit-mcp9808-precision-i2c-temperature-sensor-guide">Adafruit MCP9808 Precision I2C Temperature Sensor Guide</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/adafruit2">
+        <span class="name">lady ada</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge product-guide" aria-label="Product guide">
+      Product Guide
+    </div>
+
+  <div class="badge favorites " title="Saved 58 times" aria-label="This guide has been saved 58 times">
+    <span>58</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/wordle-personal-esp32-s2-web-server">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/539/medium640thumb/wrdl_anim.gif?1646784456" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/539/medium640mp4/wrdl_anim.mp4?1646784456"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/539/medium640webm/wrdl_anim.webm?1646784456" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide Personal and Portable ESP32-S2 Web Server.
+  </video>
+<img loading="lazy" alt="A pocket-sized octagonal box contains a circuit board, small OLED screen, and toggle switch. The screen displays status information for a web server. Nearby, a mobile phone displays a web-based word-guessing game." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/539/medium640thumb/wrdl_anim.gif?1646784456" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/wordle-personal-esp32-s2-web-server">Personal and Portable ESP32-S2 Web Server</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/johnpark">
+        <span class="name">John Park</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 114 times" aria-label="This guide has been saved 114 times">
+    <span>114</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/no-code-snow-tracker-with-wippersnapper-and-adafruit-io">
+      <div class="image-container">
+        <img loading="lazy" alt="A white 3D-printed enclosure sitting on a wooden desk, featuring a blue glowing snowflake icon on the left and a blue 7-segment display showing &quot;3.2&quot; on the right." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/484/medium640/snow_tracker_project.png?1772142522" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/no-code-snow-tracker-with-wippersnapper-and-adafruit-io">No-Code Snowfall Tracker with WipperSnapper and...</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/tcooper">
+        <span class="name">Tyler Cooper</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 4 times" aria-label="This guide has been saved 4 times">
+    <span>4</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/llm-agent-embodiment-kit">
+      <div class="image-container">
+        <img loading="lazy" alt="Adafruit perma-proto breadboard with ESP32-S3 Feather Reverse TFT showing a smiling face, PDM MEMS microphone and buzzer module wired with jumper leads." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/537/medium640/guide_thumnail.png?1779311375" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/llm-agent-embodiment-kit">LLM Agent Embodiment Kit</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/Foamyguy">
+        <span class="name">Tim C</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      intermediate
+    </div>
+
+  <div class="badge favorites " title="Saved 10 times" aria-label="This guide has been saved 10 times">
+    <span>10</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/adafruit-metro-m7-with-airlift">
+      <div class="image-container">
+        <img loading="lazy" alt="Adafruit Metro M7 1011 with Airlift circuit board. It&#39;s purple with white lettering and black / silver components, dominated by the black M7 CPU and silver ESP32 WiFi coprocessor." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/744/medium640/4950-08.jpg?1678291592" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/adafruit-metro-m7-with-airlift">Adafruit Metro M7 1011 with AirLift</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/adafruit2">
+        <span class="name">lady ada</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge product-guide" aria-label="Product guide">
+      Product Guide
+    </div>
+
+  <div class="badge favorites " title="Saved 17 times" aria-label="This guide has been saved 17 times">
+    <span>17</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/faz-wrench">
+      <div class="image-container">
+        <img loading="lazy" alt="Person wearing a bear mask holds an orange electronic Faz-Wrench device with antennas, buttons, and a display screen showing text." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/891/medium640/hero-faz.jpg?1697425864" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/faz-wrench"> Faz-Wrench - Five Nights at Freddy&#39;s</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/pixil3d">
+        <span class="name">Ruiz Brothers</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      intermediate
+    </div>
+
+  <div class="badge favorites " title="Saved 9 times" aria-label="This guide has been saved 9 times">
+    <span>9</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/hid-reporter">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/092/medium640thumb/hidrep_dem02.gif?1727830107" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/092/medium640mp4/hidrep_dem02.mp4?1727830107"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/092/medium640webm/hidrep_dem02.webm?1727830107" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide HID Reporter.
+  </video>
+<img loading="lazy" alt="A pink and white mechanical keyboard is connected to a Feather ESP32-S2 TFT microcontroller with USB cables on a gray mat with a measurement grid. The microcontroller is linked to a small display module revealing the hex codes of up to six simultaneous key presses." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/092/medium640thumb/hidrep_dem02.gif?1727830107" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/hid-reporter">HID Reporter</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/johnpark">
+        <span class="name">John Park</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 9 times" aria-label="This guide has been saved 9 times">
+    <span>9</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/rpi-stock-alert-alarm">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/588/medium640thumb/pistockalarm_02.gif?1652301272" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/588/medium640mp4/pistockalarm_02.mp4?1652301272"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/588/medium640webm/pistockalarm_02.webm?1652301272" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide RPi Stock Alert Alarm.
+  </video>
+<img loading="lazy" alt="A red rotating beacon light is mounted on a black base with a small Feather ESP32-S2 TFT electronic board and a connected power cable." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/588/medium640thumb/pistockalarm_02.gif?1652301272" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/rpi-stock-alert-alarm">RPi Stock Alert Alarm</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/johnpark">
+        <span class="name">John Park</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 34 times" aria-label="This guide has been saved 34 times">
+    <span>34</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/ds3502-i2c-potentiometer">
+      <div class="image-container">
+        <img loading="lazy" alt="A black rectangular DS3502 I2C digital potentiometer breakout board with labeled pins: Vcc, GND, SDA, SCL, A0, A1, RL, RW, RH, V+. Features two STEMMA QT I2C connectors, 4 mounting holes and a central chip." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/002/594/medium640/4286-03.jpg?1564789861" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/ds3502-i2c-potentiometer">Adafruit DS3502 I2C Digital Potentiometer</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/siddacious">
+        <span class="name">Bryan Siepert</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge product-guide" aria-label="Product guide">
+      Product Guide
+    </div>
+
+  <div class="badge favorites " title="Saved 21 times" aria-label="This guide has been saved 21 times">
+    <span>21</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/no-code-no-solder-temperature-monitoring-with-wippersnapper-offline">
+      <div class="image-container">
+        <img loading="lazy" alt="A ball of dough on a wooden board with an Adafruit microcontroller and two sensors connected by wires nearby." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/217/medium640/lead_img_proving.JPG?1743069237" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/no-code-no-solder-temperature-monitoring-with-wippersnapper-offline">No-Code, No-Solder Monitoring For Perfect Bread</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/benev">
+        <span class="name">Ben Everard</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 13 times" aria-label="This guide has been saved 13 times">
+    <span>13</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/adafruit-qt-py-esp32-s2">
+      <div class="image-container">
+        <img loading="lazy" alt="A small purple QT Py ESP32-S2 circuit board with a USB-C connector and multiple gold pin connections. Features include a microcontroller, STEMMA QT I2C connector and a reset button." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/494/medium640/QTESP_top_angle.jpg?1640035399" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/adafruit-qt-py-esp32-s2">Adafruit QT Py ESP32-S2 and QT Py ESP32-S2 with uFL...</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/kattni">
+        <span class="name">Kattni Rembor</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge product-guide" aria-label="Product guide">
+      Product Guide
+    </div>
+
+  <div class="badge favorites " title="Saved 76 times" aria-label="This guide has been saved 76 times">
+    <span>76</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/pixeldust-digital-sand-for-circuitpython">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/619/medium640thumb/metro_rp2350_sand_simulation.gif?1789652557" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/619/medium640mp4/metro_rp2350_sand_simulation.mp4?1789652557"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/619/medium640webm/metro_rp2350_sand_simulation.webm?1789652557" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide PixelDust Digital Sand for CircuitPython.
+  </video>
+<img loading="lazy" alt="Metro RP2350 with TFT Shield and accelerometer breakout, running the sand simulation being turned over to show particles flowing in the direction of gravity" class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/619/medium640thumb/metro_rp2350_sand_simulation.gif?1789652557" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/pixeldust-digital-sand-for-circuitpython">PixelDust Digital Sand for CircuitPython</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/Foamyguy">
+        <span class="name">Tim C</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 5 times" aria-label="This guide has been saved 5 times">
+    <span>5</span>
+  </div>
+
+    <div class="badge new" aria-label="This is a new guide">
+      New
+    </div>
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/led-noodle-tree">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/899/medium640thumb/guide-loop.gif?1699040882" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/899/medium640mp4/guide-loop.mp4?1699040882"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/899/medium640webm/guide-loop.webm?1699040882" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide LED Noodle Holiday Tree.
+  </video>
+<img loading="lazy" alt="LED strands twist around a conical frame, forming a holiday tree shape with a star on top. The lights alternate between red and green." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/899/medium640thumb/guide-loop.gif?1699040882" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/led-noodle-tree">LED Noodle Holiday Tree</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/pixil3d">
+        <span class="name">Ruiz Brothers</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      advanced
+    </div>
+
+  <div class="badge favorites " title="Saved 29 times" aria-label="This guide has been saved 29 times">
+    <span>29</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/walkmellotron">
+      <div class="image-container">
+        <img loading="lazy" alt="A cassette labeled &quot;WALKMELLOTRON&quot; is in a portable player connected to a keyboard. A hand is pressing a key on the keyboard." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/617/medium640/walkbeauty.jpg?1656520668" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/walkmellotron">Walkmellotron: Cassette Player Mods</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/johnpark">
+        <span class="name">John Park</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      intermediate
+    </div>
+
+  <div class="badge favorites " title="Saved 34 times" aria-label="This guide has been saved 34 times">
+    <span>34</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/toddler-timer">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/174/medium640thumb/hero-loop.gif?1738638243" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/174/medium640mp4/hero-loop.mp4?1738638243"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/174/medium640webm/hero-loop.webm?1738638243" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide Toddler Timer.
+  </video>
+<img loading="lazy" alt="Silver rectangular 3D printed box device with seven blue star-shaped LEDs and a small screen displaying &quot;START!&quot; indicating a simple timer. A knob is on the right side." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/174/medium640thumb/hero-loop.gif?1738638243" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/toddler-timer">Toddler Timer</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/pixil3d">
+        <span class="name">Ruiz Brothers</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 9 times" aria-label="This guide has been saved 9 times">
+    <span>9</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/midi-cyber-cat-keyboard">
+      <div class="image-container">
+        <img loading="lazy" alt="Cat face shaped children&#39;s keyboard that has been painted black with colorful buttons and converted to a MIDI keyboard. A tablet with a musical manipulation program on it is in the background." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/762/medium640/cybercat01.jpg?1678296065" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/midi-cyber-cat-keyboard">Cyber Cat MIDI Keyboard</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/johnpark">
+        <span class="name">John Park</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      advanced
+    </div>
+
+  <div class="badge favorites " title="Saved 18 times" aria-label="This guide has been saved 18 times">
+    <span>18</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+
+    </div>
+  </div>
+  <a class="scroll-forward"><i class="fa fa-angle-right"></i></a>
+</section>
+
+</div>
+
+
+
+
+<div class="dialog-container modal"
+     id="create-wishlist-modal"
+     data-modals-target="modal"
+     aria-labelledby="dialog-title"
+     aria-hidden="true">
+  <div class="dialog-overlay" data-a11y-dialog-hide></div>
+  <div class="dialog-content">
+    <div class="dialog-header">
+      <h5 class="dialog-title">Create Wishlist</h5>
+      <a href="#" class="dialog-close" data-a11y-dialog-hide="create-wishlist-modal" aria-label="Close this dialog window">&times;</a>
+    </div>
+    <form>
+      <div class="dialog-body">
+        <div class="form-group">
+          <label for="wishlist_title">Title</label>
+          <input type="text" name="wishlist_title" id="wishlist_title" />
+        </div>
+
+        <div class="form-group">
+          <label for="wishlist_description">Description</label>
+          <textarea name="wishlist_description" id="wishlist_description">
+</textarea>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <input type="submit" name="commit" value="Create Wishlist" class="btn-primary" id="create-wishlist" data-disable-with="Create Wishlist" />
+        <a href="#" class="dialog-close" data-a11y-dialog-hide="create-wishlist-modal" aria-label="Close this dialog window">Close</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+        </div>
+
+        <div id="search-container">
+  <div class="toolbar-primary">
+    <div class="content">
+      <div class="left-content">
+        <div class="breadcrumbs">
+          <a href="https://learn.adafruit.com" aria-label="Home page"><i class='fa fa-home'></i></a>
+          <i class="fa fa-chevron-right separator"></i> Search <i class="fa fa-chevron-right separator"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-header">
+    <div class="header-intro">
+      <h1 class="title">Search</h1>
+    </div>
+
+    <div class="header-main-content-wrapper">
+      <div class="header-main-content">
+        <div id="search-refinements" class="breakdown">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-content left-sidebar-layout">
+    <div>
+      <div class="facets-wrapper">
+        <h5 class="search-refinement-header">Categories</h5>
+        <div id="search-categories"></div>
+      </div>
+    </div>
+
+    <div>
+      <div id="search-results" class="search-content-card-group"></div>
+
+      <div id="search-pagination" class="pagination"></div>
+    </div>
+  </div>
+</div>
+
+
+        <div id='main-content-overlay'></div>
+      </main>
+        <footer id="adafruit-footer">
+    <div class="footer-container">
+      <div>
+        <ul>
+          <li>
+            <a href="https://www.adafruit.com/contact_us">Contact Us</a>
+          </li>
+          <li>
+            <a href="https://forums.adafruit.com/">Tech Support Forums</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/faq">FAQs</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/shippinginfo">Shipping &amp; Returns</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/free">Freebies</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/terms_of_service">Terms of Service</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/privacy">Privacy &amp; Legal</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/accessibility">Website Accessibility</a>
+          </li>
+          <li>
+            <a href="/llms.txt">LLMs.txt</a>
+          </li>
+        </ul>
+        <button type="button" class="theme-toggle "
+  data-controller="theme" data-action="theme#cycle"
+  data-theme-domain-value="adafruit.com"
+  aria-label="Change color theme (current: system)">
+  <i class="fa fa-circle-half-stroke" aria-hidden="true" data-theme-target="icon"></i>
+    <span data-theme-target="label">Theme: System</span>
+</button>
+
+      </div>
+      <div>
+        <ul>
+          <li>
+            <a href="https://www.adafruit.com/about">About Us</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/press">Press</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/educators">Educators</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/distributors">Distributors</a>
+          </li>
+          <li>
+            <a href="https://jobs.adafruit.com">Jobs</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/category/14">Gift Cards</a>
+          </li>
+        </ul>
+      </div>
+      <aside>
+        <div class="quote">"Adversity is revealing of character"</div>
+        <div class="quote-attribution"><a href="https://www.adafruit.com/quotes">Unknown</a></div>
+      </aside>
+    </div>
+    <div class="footer-container bottom">
+      <a title="About Adafruit" id="footer-logo" href="https://learn.adafruit.com">
+        <img alt="Adafruit Logo" src="/logos/adafruit_logo_small.png?2957086246914004817" />
+</a>
+      <div class="social-links">
+        <a href="https://www.instagram.com/adafruit/" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+
+        <a href="https://twitter.com/adafruit/" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+
+        <a class="mastodon-logo" href="https://fosstodon.org/@adafruit" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Mastodon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216.4144 232.00976"><path class="logo" d="M211.80734 139.0875c-3.18125 16.36625-28.4925 34.2775-57.5625 37.74875-15.15875 1.80875-30.08375 3.47125-45.99875 2.74125-26.0275-1.1925-46.565-6.2125-46.565-6.2125 0 2.53375.15625 4.94625.46875 7.2025 3.38375 25.68625 25.47 27.225 46.39125 27.9425 21.11625.7225 39.91875-5.20625 39.91875-5.20625l.8675 19.09s-14.77 7.93125-41.08125 9.39c-14.50875.7975-32.52375-.365-53.50625-5.91875C9.23234 213.82 1.40609 165.31125.20859 116.09125c-.365-14.61375-.14-28.39375-.14-39.91875 0-50.33 32.97625-65.0825 32.97625-65.0825C49.67234 3.45375 78.20359.2425 107.86484 0h.72875c29.66125.2425 58.21125 3.45375 74.8375 11.09 0 0 32.975 14.7525 32.975 65.0825 0 0 .41375 37.13375-4.59875 62.915" fill="currentColor"/><path d="M177.50984 80.077v60.94125h-24.14375v-59.15c0-12.46875-5.24625-18.7975-15.74-18.7975-11.6025 0-17.4175 7.5075-17.4175 22.3525v32.37625H96.20734V85.42325c0-14.845-5.81625-22.3525-17.41875-22.3525-10.49375 0-15.74 6.32875-15.74 18.7975v59.15H38.90484V80.077c0-12.455 3.17125-22.3525 9.54125-29.675 6.56875-7.3225 15.17125-11.07625 25.85-11.07625 12.355 0 21.71125 4.74875 27.8975 14.2475l6.01375 10.08125 6.015-10.08125c6.185-9.49875 15.54125-14.2475 27.8975-14.2475 10.6775 0 19.28 3.75375 25.85 11.07625 6.36875 7.3225 9.54 17.22 9.54 29.675" fill="#000"/></svg></a>
+
+        <a href="https://www.facebook.com/adafruitindustries" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+
+        <a href="https://www.youtube.com/adafruit" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on YouTube"><i class="fa fa-youtube" aria-hidden="true"></i></a>
+
+        <a href="https://github.com/adafruit" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Github"><i class="fa fa-github" aria-hidden="true"></i></a>
+
+        <a class="tiktok-logo" aria-label="Adafruit on TikTok" href="https://www.tiktok.com/@adafruit"  target="_blank" rel="noopener noreferrer"><svg viewBox="3 2 20 22" xmlns="http://www.w3.org/2000/svg"><path class="logo" d="M19.8059 7.50695C18.7771 7.50695 17.8278 7.16612 17.0655 6.59113C16.1912 5.93198 15.5631 4.9651 15.3412 3.85069C15.2863 3.57534 15.2567 3.29119 15.2539 3H12.3149V11.0308L12.3114 15.4297C12.3114 16.6057 11.5455 17.6029 10.4839 17.9536C10.1758 18.0553 9.8431 18.1036 9.49663 18.0846C9.05438 18.0603 8.63995 17.9268 8.27975 17.7113C7.51322 17.2529 6.99351 16.4212 6.97942 15.4698C6.95724 13.9829 8.15933 12.7706 9.64522 12.7706C9.93852 12.7706 10.2202 12.8185 10.4839 12.9054V10.7104V9.92134C10.2058 9.88015 9.92268 9.85867 9.63641 9.85867C8.01004 9.85867 6.48894 10.5347 5.40164 11.7526C4.57982 12.6731 4.08687 13.8473 4.01082 15.0786C3.91117 16.6962 4.50306 18.2339 5.65093 19.3683C5.81959 19.5349 5.9967 19.6895 6.1819 19.8321C7.16604 20.5894 8.36919 21 9.63641 21C9.92268 21 10.2058 20.9789 10.4839 20.9377C11.6677 20.7623 12.7599 20.2204 13.6219 19.3683C14.681 18.3215 15.2662 16.9318 15.2726 15.4526L15.2574 8.88369C15.7627 9.27347 16.3152 9.596 16.9081 9.84635C17.8303 10.2354 18.8081 10.4326 19.8144 10.4322V8.29814V7.50625C19.8151 7.50695 19.8066 7.50695 19.8059 7.50695Z" fill="currentColor"/></svg></a>
+
+        <a class="tumblr-logo" aria-label="Adafruit on Tumblr" href="https://adafruit.tumblr.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-tumblr" aria-hidden="true"></i></a>
+
+        <a class="threads-logo" href="https://www.threads.net/@adafruit" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Threads"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8c29.2 14.1 50.6 35.2 61.8 61.4c15.7 36.5 17.2 95.8-30.3 143.2c-36.2 36.2-80.3 52.5-142.6 53h-.3c-70.2-.5-124.1-24.1-160.4-70.2c-32.3-41-48.9-98.1-49.5-169.6V256v-.2C17 184.3 33.6 127.2 65.9 86.2C102.2 40.1 156.2 16.5 226.4 16h.3c70.3 .5 124.9 24 162.3 69.9c18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4c-29.2-35.8-73-54.2-130.5-54.6c-57 .5-100.1 18.8-128.2 54.4C72.1 146.1 58.5 194.3 58 256c.5 61.7 14.1 109.9 40.3 143.3c28 35.6 71.2 53.9 128.2 54.4c51.4-.4 85.4-12.6 113.7-40.9c32.3-32.2 31.7-71.8 21.4-95.9c-6.1-14.2-17.1-26-31.9-34.9c-3.7 26.9-11.8 48.3-24.7 64.8c-17.1 21.8-41.4 33.6-72.7 35.3c-23.6 1.3-46.3-4.4-63.9-16c-20.8-13.8-33-34.8-34.3-59.3c-2.5-48.3 35.7-83 95.2-86.4c21.1-1.2 40.9-.3 59.2 2.8c-2.4-14.8-7.3-26.6-14.6-35.2c-10-11.7-25.6-17.7-46.2-17.8H227c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1h.8c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3c25.6-1.4 54.6-11.4 59.5-73.2c-13.2-2.9-27.8-4.4-43.4-4.4c-4.8 0-9.6 .1-14.4 .4c-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"/></svg></span></a>
+
+        <a class="discord-logo" aria-label="Adafruit on Discord" href="https://adafru.it/discord" target="_blank" rel="noopener noreferrer"><svg style="height: 1em; margin-bottom: -0.15em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg></a>
+
+        <a class="bluesky-logo" aria-label="Adafruit on Bluesky" href="https://bsky.app/profile/adafruit.com" target="_blank" rel="noopener noreferrer"><svg style="height: 1em; margin-bottom: -0.15em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9l0 0c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8l0 0c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z"/></svg>
+</a>
+      </div>
+      <div class="footer-messaging">
+        <a href="https://www.adafruit.com/about">A Minority and Woman-owned Business Enterprise (M/WBE)</a>
+      </div>
+    </div>
+  </footer>
+
+    </div>
+  </div>
+
+  <div id="remote-modal-wrapper"></div>
+</body>
+</html>

@@ -630,22 +630,25 @@ def _ground_from_field_sources(fm: dict, brand: str, missing: list[str], extract
     todo = [f for f in missing if f in sources and f not in extracted]
     if not todo or any(f in GATED_FIELDS for f in extracted):
         return out
+    raw = text = None
     for field in todo:
         src = sources[field]
         candidates = src.candidates(fm)
-        if out["read"] and out["url"] not in candidates:
-            continue  # another page: a later run
-        if not candidates:
+        if out["read"]:
+            if out["url"] not in candidates:
+                continue  # another page: a later run
+        elif not candidates:
             out["reasons"].setdefault(src.name, {})[field] = NO_SOURCE_PAGE
             continue
-        res, u = _fetch_first(candidates, fetch)
-        out["url"] = u or out["url"]
-        if res is None:
-            out["reasons"].setdefault(src.name, {})[field] = DOC_UNREACHABLE
-            continue
-        out["read"] = True
-        raw = res.get("text", "")
-        text = _visible_text(raw)
+        else:
+            res, u = _fetch_first(candidates, fetch)
+            out["url"] = u or out["url"]
+            if res is None:
+                out["reasons"].setdefault(src.name, {})[field] = DOC_UNREACHABLE
+                continue
+            out["read"] = True  # the one page of this run: a later field reads it or waits
+            raw = res.get("text", "")
+            text = _visible_text(raw)
         value = src.extract(text)
         if value is None:
             out["reasons"].setdefault(src.name, {})[field] = _vendor_miss_reason(field, text, raw)
