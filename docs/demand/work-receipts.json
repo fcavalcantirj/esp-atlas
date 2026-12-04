@@ -3114,6 +3114,34 @@
     },
     "reserved_by": "jr/demand_run.py"
    }
+  },
+  {
+   "key": "2e75f1b7d54cd6e0",
+   "branch": "jr/research-2e75f1b7d54cd6e0",
+   "term": "esp c6",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-04",
+   "source": "gsc_query",
+   "linked_work": [],
+   "window": {
+    "start": "2026-11-05",
+    "end": "2026-12-02"
+   },
+   "metrics": {
+    "impressions": 10,
+    "position": 10.3
+   },
+   "provenance": {
+    "snapshot": "docs/demand/2026-12-04.json",
+    "opened_on": "2026-12-04",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
   }
  ]
 }
