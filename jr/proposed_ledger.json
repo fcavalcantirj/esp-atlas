@@ -6823,12 +6823,13 @@
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
     "launcher-1897200000000000271": {
+      "expired_at": "2026-12-04T18:00:57.008630+00:00",
       "expires": "2026-12-04T18:00:33.572951+00:00",
       "id": "launcher-1897200000000000271",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'zigbee off light nanoc6 user:m5stack'",
       "repo": "launcher:1897200000000000271",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
     },
     "launcher-1897200000000000274": {
@@ -6951,12 +6952,13 @@
       "timestamp": "2026-11-27T08:00:32.923383+00:00"
     },
     "launcher-1897200000000000344": {
+      "expired_at": "2026-12-04T18:00:57.008630+00:00",
       "expires": "2026-12-04T18:00:33.572951+00:00",
       "id": "launcher-1897200000000000344",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'buster user:buster'",
       "repo": "launcher:1897200000000000344",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
     },
     "launcher-1897200000000000358": {
@@ -7025,12 +7027,13 @@
       "timestamp": "2026-11-29T21:00:33.353524+00:00"
     },
     "launcher-1897200000000000418": {
+      "expired_at": "2026-12-04T18:00:57.008630+00:00",
       "expires": "2026-12-04T17:00:33.686133+00:00",
       "id": "launcher-1897200000000000418",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'manual flash calculator user:anibarro'",
       "repo": "launcher:1897200000000000418",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T17:00:33.686133+00:00"
     },
     "launcher-1897200000000000419": {
@@ -7897,12 +7900,13 @@
       "timestamp": "2026-11-25T20:00:33.782794+00:00"
     },
     "launcher-1897200000000001040": {
+      "expired_at": "2026-12-04T18:00:57.008630+00:00",
       "expires": "2026-12-04T18:00:33.572951+00:00",
       "id": "launcher-1897200000000001040",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'gl1tch user:gl1tch'",
       "repo": "launcher:1897200000000001040",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
     },
     "launcher-1897200000000001047": {
@@ -8120,12 +8124,13 @@
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "launcher-1897200000000001184": {
+      "expired_at": "2026-12-04T18:00:57.008630+00:00",
       "expires": "2026-12-04T17:00:33.686133+00:00",
       "id": "launcher-1897200000000001184",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'airquality log visualizer user:javicar31'",
       "repo": "launcher:1897200000000001184",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T17:00:33.686133+00:00"
     },
     "launcher-1897200000000001189": {
@@ -8322,12 +8327,13 @@
       "timestamp": "2026-11-28T05:00:39.927083+00:00"
     },
     "launcher-1897200000000001289": {
+      "expired_at": "2026-12-04T18:00:57.008630+00:00",
       "expires": "2026-12-04T17:00:33.686133+00:00",
       "id": "launcher-1897200000000001289",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'ffg bruce remix11 user:sl1ght'",
       "repo": "launcher:1897200000000001289",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T17:00:33.686133+00:00"
     },
     "launcher-1897200000000001301": {
@@ -9364,12 +9370,13 @@
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "launcher-1897200000000001999": {
+      "expired_at": "2026-12-04T18:00:57.008630+00:00",
       "expires": "2026-12-04T18:00:33.572951+00:00",
       "id": "launcher-1897200000000001999",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stack chan avatarex user:sabokoha'",
       "repo": "launcher:1897200000000001999",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
     },
     "launcher-1897200000000002019": {
@@ -9930,12 +9937,13 @@
       "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "launcher-1897200000000002470": {
+      "expired_at": "2026-12-04T18:00:57.008630+00:00",
       "expires": "2026-12-04T17:00:33.686133+00:00",
       "id": "launcher-1897200000000002470",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'galaxy collision user:andjiang'",
       "repo": "launcher:1897200000000002470",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T17:00:33.686133+00:00"
     },
     "launcher-1897200000000002476": {
@@ -9948,12 +9956,13 @@
       "timestamp": "2026-11-29T21:00:33.353524+00:00"
     },
     "launcher-1897200000000002521": {
+      "expired_at": "2026-12-04T18:00:57.008630+00:00",
       "expires": "2026-12-04T18:00:33.572951+00:00",
       "id": "launcher-1897200000000002521",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'atomnyan argh miss ver user:goooood-san'",
       "repo": "launcher:1897200000000002521",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
     },
     "launcher-1897200000000002536": {
@@ -10505,12 +10514,13 @@
       "timestamp": "2026-12-01T07:00:46.873470+00:00"
     },
     "launcher-1897200000000002937": {
+      "expired_at": "2026-12-04T18:00:57.008630+00:00",
       "expires": "2026-12-04T18:00:33.572951+00:00",
       "id": "launcher-1897200000000002937",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'sailing alone user:maoamao'",
       "repo": "launcher:1897200000000002937",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
     },
     "launcher-1897200000000002952": {
@@ -11092,12 +11102,13 @@
       "timestamp": "2026-11-27T06:00:33.568785+00:00"
     },
     "launcher-1897200000000003417": {
+      "expired_at": "2026-12-04T18:00:57.008630+00:00",
       "expires": "2026-12-04T18:00:33.572951+00:00",
       "id": "launcher-1897200000000003417",
       "pr_ref": null,
       "reason": "no_source_repo: 2 matches for 'stack chan bit user:akita11'",
       "repo": "launcher:1897200000000003417",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
     },
     "launcher-1897200000000003419": {
@@ -15975,7 +15986,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-04T16:00:56.872667+00:00"
+      "timestamp": "2026-12-04T18:00:57.008630+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
