@@ -8377,12 +8377,13 @@
       "timestamp": "2026-11-29T16:00:33.233603+00:00"
     },
     "launcher-1897200000000001357": {
+      "expired_at": "2026-12-04T13:00:57.622917+00:00",
       "expires": "2026-12-04T13:00:33.764787+00:00",
       "id": "launcher-1897200000000001357",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'coreinkmate user:elephas'",
       "repo": "launcher:1897200000000001357",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "launcher-1897200000000001369": {
@@ -8882,12 +8883,13 @@
       "timestamp": "2026-11-08T21:00:55.166276+00:00"
     },
     "launcher-1897200000000001682": {
+      "expired_at": "2026-12-04T13:00:57.622917+00:00",
       "expires": "2026-12-04T13:00:33.764787+00:00",
       "id": "launcher-1897200000000001682",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'chatoffgrid user:gabrielwlucio'",
       "repo": "launcher:1897200000000001682",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "launcher-1897200000000001686": {
@@ -9023,12 +9025,13 @@
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "launcher-1897200000000001757": {
+      "expired_at": "2026-12-04T13:00:57.622917+00:00",
       "expires": "2026-12-04T13:00:33.764787+00:00",
       "id": "launcher-1897200000000001757",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'meshtastic unofficial user:onimahoni'",
       "repo": "launcher:1897200000000001757",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "launcher-1897200000000001759": {
@@ -10609,12 +10612,13 @@
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "launcher-1897200000000003044": {
+      "expired_at": "2026-12-04T13:00:57.622917+00:00",
       "expires": "2026-12-04T13:00:33.764787+00:00",
       "id": "launcher-1897200000000003044",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'unit camera factory test user:m5stack'",
       "repo": "launcher:1897200000000003044",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "launcher-1897200000000003045": {
@@ -10803,12 +10807,13 @@
       "timestamp": "2026-11-29T09:00:33.401688+00:00"
     },
     "launcher-1897200000000003176": {
+      "expired_at": "2026-12-04T13:00:57.622917+00:00",
       "expires": "2026-12-04T13:00:33.764787+00:00",
       "id": "launcher-1897200000000003176",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'unit miniscales weighti2c calibration user:chzj'",
       "repo": "launcher:1897200000000003176",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "launcher-1897200000000003178": {
@@ -11361,12 +11366,13 @@
       "timestamp": "2026-11-27T06:00:33.568785+00:00"
     },
     "launcher-2103066956948828162": {
+      "expired_at": "2026-12-04T13:00:57.622917+00:00",
       "expires": "2026-12-04T13:00:33.764787+00:00",
       "id": "launcher-2103066956948828162",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'unit 8servos i2c chain user:m5stack'",
       "repo": "launcher:2103066956948828162",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "launcher-2105022563020042241": {
@@ -15949,7 +15955,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-04T12:00:56.822015+00:00"
+      "timestamp": "2026-12-04T13:00:57.622917+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
