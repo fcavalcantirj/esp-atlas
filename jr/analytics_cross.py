@@ -85,28 +85,57 @@ def fetch_gsc_queries(start: str, end: str):
     return None if data is None else data.get("rows", [])
 
 
+# Google answers 429 to the runner's first Trends call and accepts a retry a minute later (measured on the runner,
+# 2026-12-04: 429, then 31 rows after 60 s). Every snapshot from 2026-12-03 had lost Trends to this, silently.
+TRENDS_RETRY_WAIT_S = 60
+TRENDS_RETRIES = 2
+
+
+def fetch_trends_checked(queries: list, sleep=None, client_factory=None) -> tuple[dict, str | None]:
+    """`fetch_trends` plus WHY it is empty: (scores, None) on success, ({}, reason) on any failure. A 429 is retried
+    after TRENDS_RETRY_WAIT_S, up to TRENDS_RETRIES times; any other failure is not retried. Never raises."""
+    if not queries:
+        return {}, None
+    if TrendReq is None and client_factory is None:
+        return {}, "pytrends not installed"
+    import time
+    sleep = sleep or time.sleep
+    factory = client_factory or (lambda: TrendReq(hl="en-US", tz=0))
+    terms = queries[:TRENDS_KW_LIST_CAP]
+    reason = None
+    for attempt in range(TRENDS_RETRIES + 1):
+        try:
+            client = factory()
+            client.build_payload(terms, timeframe=TRENDS_TIMEFRAME)
+            df = client.interest_over_time()
+            if df is None or df.empty:
+                return {}, "empty response"
+            if "isPartial" in df.columns:
+                df = df[~df["isPartial"].astype(bool)]
+            if df.empty:
+                return {}, "only partial rows"
+            latest = df.iloc[-1]
+            return {term: int(latest[term]) for term in terms if term in latest}, None
+        except Exception as e:  # noqa: BLE001 -- an unofficial source: report, never raise
+            reason = f"{type(e).__name__}: {str(e)[:160]}"
+            if "429" not in reason or attempt == TRENDS_RETRIES:
+                return {}, reason
+            sleep(TRENDS_RETRY_WAIT_S)
+    return {}, reason
+
+
+LAST_TRENDS_ERROR: str | None = None   # why the last fetch_trends() came back empty; None after a success
+
+
 def fetch_trends(queries: list) -> dict:
     """Latest non-partial Google Trends relative-interest score (0-100) per query, over the
     trailing month. Trends is an unofficial, blockable source outside telemetry.py's Composio
     convention (SPEC §7) -- ANY failure (import, network, empty frame) degrades to {} so a
-    Trends outage never breaks the tick, matching the other fetch_* functions."""
-    if not queries or TrendReq is None:
-        return {}
-    try:
-        terms = queries[:TRENDS_KW_LIST_CAP]
-        client = TrendReq(hl="en-US", tz=0)
-        client.build_payload(terms, timeframe=TRENDS_TIMEFRAME)
-        df = client.interest_over_time()
-        if df is None or df.empty:
-            return {}
-        if "isPartial" in df.columns:
-            df = df[~df["isPartial"].astype(bool)]
-        if df.empty:
-            return {}
-        latest = df.iloc[-1]
-        return {term: int(latest[term]) for term in terms if term in latest}
-    except Exception:
-        return {}
+    Trends outage never breaks the tick, matching the other fetch_* functions. Why it failed is kept in
+    LAST_TRENDS_ERROR (demand snapshots record it as trends_error)."""
+    global LAST_TRENDS_ERROR
+    scores, LAST_TRENDS_ERROR = fetch_trends_checked(queries)
+    return scores
 
 
 # --- parsing: raw API rows -> {normalized_page: stats} -------------------------------------
