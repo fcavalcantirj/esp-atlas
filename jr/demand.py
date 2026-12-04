@@ -219,6 +219,14 @@ def _rank_or_covered(metrics: dict) -> str:
     return GAP_COVERED_OK
 
 
+def _pairing_covered(board: str, firmware_token: str, recipe_pairs: set[str]) -> bool:
+    """A recipe for this board, or for a variant of its family (an id that extends it by a whole `-` segment: the term
+    `advanceos cardputer` names `m5cardputer`, and the firmware's recipe is `m5cardputer-adv`, the variant the project
+    targets). `m5stick-c` never matches `m5stick-cplus2`: the family match is on a segment boundary, not a prefix."""
+    suffix = f"__{firmware_token}"
+    return any(p == f"{board}{suffix}" or (p.endswith(suffix) and p.startswith(f"{board}-")) for p in recipe_pairs)
+
+
 def classify_gap(resolved: dict, firmware_ids: set[str], recipe_pairs: set[str], metrics: dict,
                  part_ids: set[str] | None = None) -> str:
     """§4 gap classification — the crux of the miner.
@@ -236,8 +244,9 @@ def classify_gap(resolved: dict, firmware_ids: set[str], recipe_pairs: set[str],
     - not in `firmware_ids` -> UNCOVERED (defensive: in the live pipeline the token universe
       IS `firmware_ids`, so this can't fire today, but classify_gap is a pure function tested
       on its own contract, not just the live pipeline's reachable paths).
-    - `board` given and `{board}__{firmware_token}` has no recipe -> UNCOVERED (the firmware is
-      catalogued, but not for this board — a genuine populate/pairing gap, §6).
+    - `board` given and neither `{board}__{firmware_token}` nor a recipe on a variant of that board's family
+      (`{board}-...`, `_pairing_covered`) exists -> UNCOVERED (the firmware is catalogued, but not for this board — a
+      genuine populate/pairing gap, §6).
     - otherwise the entity already exists -> RANKS_POORLY or COVERED_OK by the D1 metrics
       (§4's high-impression/low-CTR/weak-position test, `_rank_or_covered`).
 
@@ -256,7 +265,7 @@ def classify_gap(resolved: dict, firmware_ids: set[str], recipe_pairs: set[str],
         if firmware_token not in firmware_ids:
             return GAP_UNCOVERED
         board = resolved.get("board")
-        if board and f"{board}__{firmware_token}" not in recipe_pairs:
+        if board and not _pairing_covered(board, firmware_token, recipe_pairs):
             return GAP_UNCOVERED
         return _rank_or_covered(metrics)
 
