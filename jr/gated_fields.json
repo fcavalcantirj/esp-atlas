@@ -3,6 +3,7 @@
   "fields": [
     "usb_serial",
     "download_mode",
-    "getting_started"
+    "getting_started",
+    "dimensions_mm"
   ]
 }

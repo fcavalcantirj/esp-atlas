@@ -42,7 +42,7 @@ COOLDOWN_REASONS = ("doc-unreachable", "nothing-groundable", "needs-review")
 # What the stage writes: only the fields the trusted `claims` check re-derives before jr-data-merge merges a
 # backfill PR (scripts/check_claims.BACKFILL_FIELDS, owner-only). `images` waits for its own adversarial suite;
 # written here it turned every backfill PR red by construction (incident 0a6272058890, PR #2146).
-PUBLISHED_FIELDS = ("download_mode", "usb_serial", "getting_started")
+PUBLISHED_FIELDS = ("download_mode", "usb_serial", "getting_started", "dimensions_mm")
 
 
 def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None):
@@ -158,7 +158,7 @@ def _doc_candidates(path, data_root) -> list[str]:
     soc = board_backfill.resolve_soc(fm, data_root) if resolver else None
     if not soc:
         return []
-    missing = board_backfill._missing_fields(fm)
+    missing = board_backfill._missing_fields(fm, brand)
     sourced = [u for field, src in board_backfill.FIELD_SOURCES.get(brand, {}).items() if field in missing
                for u in src.candidates(fm)]
     return resolver(fm.get("id") or path.parent.name, soc) + sourced

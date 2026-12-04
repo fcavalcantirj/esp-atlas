@@ -56,9 +56,11 @@ FETCH_USER_AGENT = "esp-atlas-jr/0.1 (+https://esp-atlas.com; board-backfill bot
 FETCH_MAX_BYTES = 8_000_000
 
 # The fields this backfill can ground, in write order (also the frontmatter order).
-BACKFILL_FIELDS = ("download_mode", "usb_serial", "getting_started", "images")
+BACKFILL_FIELDS = ("download_mode", "usb_serial", "getting_started", "images", "dimensions_mm")
 # A field source whose board record cites no page for it: nothing was fetched (not doc_unreachable).
 NO_SOURCE_PAGE = "no_source_page"
+# Fields only a vendor FIELD source grounds (jr/vendor_extractors): on a board's worklist only when its brand has one.
+SOURCED_FIELDS = ("dimensions_mm",)
 
 
 # ─── vendor doc-URL resolver layer (moved to jr/board_doc_resolvers.py) ────────
@@ -412,8 +414,10 @@ def _is_present(value) -> bool:
     return True
 
 
-def _missing_fields(fm: dict) -> list[str]:
-    return [f for f in BACKFILL_FIELDS if not _is_present(fm.get(f))]
+def _missing_fields(fm: dict, brand: str | None = None) -> list[str]:
+    sourced = FIELD_SOURCES.get(brand, {})
+    return [f for f in BACKFILL_FIELDS
+            if not _is_present(fm.get(f)) and (f not in SOURCED_FIELDS or f in sourced)]
 
 
 # ─── per-vendor image extractors (moved to jr/board_image_extractors.py) ──────
@@ -539,7 +543,7 @@ def backfill_board(path: Path, data_root: Path, fetch, today: str, write: bool =
     if resolver is None:
         return {**base, "status": "skipped", "reason": "no-resolver", "url": None}
 
-    missing = [f for f in _missing_fields(fm) if f in fields]
+    missing = [f for f in _missing_fields(fm, brand) if f in fields]
     if not missing:
         return {**base, "status": "complete"}
 
@@ -658,6 +662,7 @@ def _ground_from_field_sources(fm: dict, brand: str, missing: list[str], extract
 # needed). Deliberately broad: it only labels a miss, it never writes a value.
 _TOPIC_RES = {
     "download_mode": re.compile(r"download mode|upload mode|bootloader|\bboot\b", re.I),
+    "dimensions_mm": re.compile(r"\bdimensions?\b", re.I),
     "usb_serial": re.compile(r"\busb\b.{0,40}\b(?:serial|uart|jtag|bridge|cdc)\b"
                              r"|\b(?:serial|uart|jtag|bridge)\b.{0,40}\busb\b", re.I),
 }
