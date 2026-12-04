@@ -16,6 +16,7 @@ popularity:
   as_of: '2026-11-28'
 socs:
 - esp32-c5
+- esp32-s3
 logo:
   kind: "readme-image"
   url: "https://raw.githubusercontent.com/soyboitech/beacons/fe30f61bd8fb6b452cfcf3fea9f5b473b533417e/docs/img/banner.webp"
@@ -38,6 +39,9 @@ sources:
   verified: '2026-11-28'
 - field: popularity.downloads_as_of
   url: https://api.launcherhub.net/giveMeTheList
+  verified: '2026-11-28'
+- field: socs
+  url: https://github.com/soyboitech/beacons/releases/download/firmware-v2.2.2/manifest-mesh-detect.json
   verified: '2026-11-28'
 - field: logo
   url: "https://github.com/soyboitech/beacons/blob/fe30f61bd8fb6b452cfcf3fea9f5b473b533417e/README.md"
