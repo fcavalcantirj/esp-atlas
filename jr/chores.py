@@ -581,7 +581,32 @@ def daily(gh, store: ci_watch.Store, prs: list, now: str) -> str | None:
     verdict = (f"self-sufficient {min(streak, SELF_SUFFICIENT_DAYS)}/{SELF_SUFFICIENT_DAYS} days"
                + (" — SELF-SUFFICIENT" if streak >= SELF_SUFFICIENT_DAYS else ""))
     growth = (span if grew is None else f"catalog {grew:+d} ({span})" if grew else f"catalog did not grow ({span})")
-    return f"🧹 Jr daily {day} (last 24 h): {merges} · {growth} · {held} · {jrq} · {people} · {lab_line()} · {verdict}"
+    return f"🧹 Jr daily {day} (last 24 h): {merges} · {growth} · {held} · {jrq} · {people} · {lab_line()} · {jobs_line(when)} · {verdict}"
+
+
+def jobs_line(now: datetime) -> str:
+    """How many of Jr's runner jobs run as the unprivileged runner user (ops/runner/README.md): each of its units leaves
+    `<job>.ran` in the shared receipts directory (JR_RUNNER_RECEIPTS). A scheduled job counts when its receipt is newer
+    than its `fresh_hours`; the long-running lab service when its receipt says it is running. `?` when this host has no
+    receipts directory. Never raises: a watch line is never lost to it."""
+    try:
+        jobs = json.loads((REPO / "ops" / "runner" / "jobs.json").read_text(encoding="utf-8"))["jobs"]
+    except (OSError, ValueError, KeyError):
+        return "jobs as jr: unavailable"
+    where = os.environ.get("JR_RUNNER_RECEIPTS")
+    if not where or not Path(where).is_dir():
+        return f"jobs as jr: ?/{len(jobs)}"
+    n = 0
+    for j in jobs:
+        p = Path(where) / f"{j['name']}.ran"
+        try:
+            if j.get("long_running"):
+                n += p.read_text(encoding="utf-8").startswith("running ")
+            else:
+                n += now.timestamp() - p.stat().st_mtime <= float(j["fresh_hours"]) * 3600
+        except (OSError, ValueError, KeyError):
+            continue
+    return f"jobs as jr: {n}/{len(jobs)}"
 
 
 def lab_line() -> str:
