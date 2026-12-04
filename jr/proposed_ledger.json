@@ -703,13 +703,14 @@
       "timestamp": "2026-11-05T19:01:17.341039+00:00"
     },
     "atoms3r-cam-userdemo": {
+      "expired_at": "2026-12-04T21:00:57.047352+00:00",
       "expires": "2026-12-04T20:00:59.893271+00:00",
       "id": "atoms3r-cam-userdemo",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 1 forks",
       "repo": "m5stack/atoms3r-cam-userdemo",
       "repo_id": 966581146,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-04T20:00:59.893271+00:00"
     },
     "atoms3r-intercom": {
@@ -7599,12 +7600,13 @@
       "timestamp": "2026-11-29T17:00:33.723744+00:00"
     },
     "launcher-1897200000000000859": {
+      "expired_at": "2026-12-04T21:00:57.047352+00:00",
       "expires": "2026-12-04T21:00:33.512014+00:00",
       "id": "launcher-1897200000000000859",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bitcoin ticker user:kwindapp'",
       "repo": "launcher:1897200000000000859",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "launcher-1897200000000000875": {
@@ -7701,12 +7703,13 @@
       "timestamp": "2026-11-29T10:00:33.431659+00:00"
     },
     "launcher-1897200000000000959": {
+      "expired_at": "2026-12-04T21:00:57.047352+00:00",
       "expires": "2026-12-04T21:00:33.512014+00:00",
       "id": "launcher-1897200000000000959",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bpm eng pulsometer user:aliense44'",
       "repo": "launcher:1897200000000000959",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "launcher-1897200000000000960": {
@@ -7767,12 +7770,13 @@
       "timestamp": "2026-11-27T12:00:33.105729+00:00"
     },
     "launcher-1897200000000000990": {
+      "expired_at": "2026-12-04T21:00:57.047352+00:00",
       "expires": "2026-12-04T21:00:33.512014+00:00",
       "id": "launcher-1897200000000000990",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'rain chamber user:andjiang'",
       "repo": "launcher:1897200000000000990",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "launcher-1897200000000000994": {
@@ -8316,12 +8320,13 @@
       "timestamp": "2026-11-28T00:00:33.314981+00:00"
     },
     "launcher-1897200000000001274": {
+      "expired_at": "2026-12-04T21:00:57.047352+00:00",
       "expires": "2026-12-04T21:00:33.512014+00:00",
       "id": "launcher-1897200000000001274",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'easylauncher user:pkolbas'",
       "repo": "launcher:1897200000000001274",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "launcher-1897200000000001281": {
@@ -8975,12 +8980,13 @@
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "launcher-1897200000000001729": {
+      "expired_at": "2026-12-04T21:00:57.047352+00:00",
       "expires": "2026-12-04T21:00:33.512014+00:00",
       "id": "launcher-1897200000000001729",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 unit poe user:m5stack'",
       "repo": "launcher:1897200000000001729",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "launcher-1897200000000001733": {
@@ -9762,12 +9768,13 @@
       "timestamp": "2026-11-26T00:00:33.415656+00:00"
     },
     "launcher-1897200000000002338": {
+      "expired_at": "2026-12-04T21:00:57.047352+00:00",
       "expires": "2026-12-04T21:00:33.512014+00:00",
       "id": "launcher-1897200000000002338",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'buzzer user:gabrielwlucio'",
       "repo": "launcher:1897200000000002338",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "launcher-1897200000000002354": {
@@ -10695,12 +10702,13 @@
       "timestamp": "2026-11-29T10:00:33.431659+00:00"
     },
     "launcher-1897200000000003071": {
+      "expired_at": "2026-12-04T21:00:57.047352+00:00",
       "expires": "2026-12-04T21:00:33.512014+00:00",
       "id": "launcher-1897200000000003071",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'relativity toys user:andjiang'",
       "repo": "launcher:1897200000000003071",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "launcher-1897200000000003076": {
@@ -11814,12 +11822,13 @@
       "timestamp": "2026-11-25T13:00:33.432902+00:00"
     },
     "launcher-2113563234542100481": {
+      "expired_at": "2026-12-04T21:00:57.047352+00:00",
       "expires": "2026-12-04T21:00:33.512014+00:00",
       "id": "launcher-2113563234542100481",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'm5unit dof userdemo user:m5stack'",
       "repo": "launcher:2113563234542100481",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "launcher-2113900593171210241": {
@@ -11841,12 +11850,13 @@
       "timestamp": "2026-11-28T03:00:33.452622+00:00"
     },
     "launcher-2114554019936804866": {
+      "expired_at": "2026-12-04T21:00:57.047352+00:00",
       "expires": "2026-12-04T21:00:33.512014+00:00",
       "id": "launcher-2114554019936804866",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'nova strike user:m5stack'",
       "repo": "launcher:2114554019936804866",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "launcher-2114725415522476034": {
@@ -13254,12 +13264,13 @@
       "timestamp": "2026-11-05T00:00:59.720006+00:00"
     },
     "launcher-78b1ffce115a35308b558323d323778b": {
+      "expired_at": "2026-12-04T21:00:57.047352+00:00",
       "expires": "2026-12-04T20:00:59.893271+00:00",
       "id": "launcher-78b1ffce115a35308b558323d323778b",
       "pr_ref": null,
       "reason": "resolved: m5stack/AtomS3R-CAM-UserDemo",
       "repo": "launcher:78b1ffce115a35308b558323d323778b",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-04T20:00:59.893271+00:00"
     },
     "launcher-79bfc1fb6702f9347b429c44d3edb3c7": {
@@ -13293,12 +13304,13 @@
       "timestamp": "2026-11-04T02:00:59.526867+00:00"
     },
     "launcher-7f6c7acb9cfd3d0aa051ba3830a75fd5": {
+      "expired_at": "2026-12-04T21:00:57.047352+00:00",
       "expires": "2026-12-04T20:00:59.893271+00:00",
       "id": "launcher-7f6c7acb9cfd3d0aa051ba3830a75fd5",
       "pr_ref": null,
       "reason": "resolved: m5stack/AtomS3R-CAM-UserDemo",
       "repo": "launcher:7f6c7acb9cfd3d0aa051ba3830a75fd5",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-04T20:00:59.893271+00:00"
     },
     "launcher-7fd26487cff4749001b90ed3b29ff2cc": {
@@ -16003,7 +16015,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-04T20:00:56.977269+00:00"
+      "timestamp": "2026-12-04T21:00:57.047352+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
