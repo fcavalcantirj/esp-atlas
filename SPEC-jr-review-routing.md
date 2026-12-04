@@ -76,6 +76,20 @@ requested on a `review` route. If labelling still fails, the result says so
 `TickReport.review_prs` lists every open `jr-review` PR with its age; the one-line report renders
 `jr-review open N: #12 30h, …`. A tick that opens a review PR notifies Telegram like `needs_human`.
 
+**The review queue, visible (2026-12-04).** From 2026-12-02 09:03Z (#2355, the tenth open review PR) every tick
+dropped its content stages at the cap, and for about 60 hours nothing in a tick PR or the daily line said so: the
+cap warning lived only in the Telegram line, and the PR's stage log was simply empty. The count the cap check already
+uses is now printed, as one line from `review_routing.queue_line`, in two places: the tick PR's "Autonomy audit"
+block and the GUARD daily line (`jr/judge_store.py daily`, which reads the open PRs from GitHub; an unreadable list
+says `review queue: unreadable`):
+
+- under the cap: `review queue N/10 · content stages dropped: no`
+- at or over it: `review queue N/10 · content stages dropped: yes since the <date> <HH>:00 UTC tick (#P filled the
+  queue)`. #P is the open review PR that brought the queue to the cap: the cap-th oldest by creation time. The first
+  tick that ran without content stages is the first :00 tick at or after #P's creation.
+
+No new threshold, switch or state: the cap, the count and the skip are unchanged.
+
 ### 5. Durable owner-review decisions — never re-ask an unchanged target
 
 **The bug (2026-11-06, #1478 … #1488, #1490).** The admit stage met

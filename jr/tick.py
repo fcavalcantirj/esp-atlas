@@ -334,7 +334,7 @@ def _open_review_prs(prs: list, now: datetime) -> list[dict]:
         if review_routing.has_review_label(pr):
             age = _pr_age_hours(pr, now)
             out.append({"number": pr.get("number"), "headRefName": pr.get("headRefName"),
-                        "age_hours": None if age is None else round(age, 1),
+                        "createdAt": pr.get("createdAt"), "age_hours": None if age is None else round(age, 1),
                         "conflicting": pr.get("mergeable") == "CONFLICTING"})
     return out
 
@@ -810,6 +810,7 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
         if open_prs is None:
             raise TickAbort("gh pr list failed (cannot see open Jr PRs)")
         r.review_prs = _open_review_prs(open_prs, now)
+        r.review_cap = review_cap          # the queue line prints the count the cap check (5b) uses
         slug = repo_slug or _repo_slug(git)
         if ci_watcher is not None:      # SPEC-jr-self-heal.md: before anything that may abort; never aborts
             r.ci_watch = ci_watcher(gh_c, slug, now, dry_run) or {}
