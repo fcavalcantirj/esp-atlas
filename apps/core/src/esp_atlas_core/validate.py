@@ -37,6 +37,25 @@ def _load_schema(kind):
     return json.loads((SCHEMA_DIR / SCHEMA_FILES[kind]).read_text(encoding="utf-8"))
 
 
+# One checked validator per schema text (2026-12-04): jsonschema.validate() re-checks the schema against its metaschema
+# and builds a new validator on every call, ~700 times per scripts/validate.py run, which was most of its ~10 s and
+# made each Jr test that runs the real guard take 10-20 s. Keyed by the file's text, so an edited schema is always used.
+_VALIDATORS: dict = {}
+
+
+def _validator(kind):
+    if kind not in SCHEMA_FILES:
+        raise ValueError(f"unknown or missing kind {kind!r}, expected one of {sorted(SCHEMA_FILES)}")
+    text = (SCHEMA_DIR / SCHEMA_FILES[kind]).read_text(encoding="utf-8")
+    validator = _VALIDATORS.get(text)
+    if validator is None:
+        schema = json.loads(text)
+        cls = jsonschema.validators.validator_for(schema)
+        cls.check_schema(schema)
+        validator = _VALIDATORS[text] = cls(schema)
+    return validator
+
+
 def _read_fm(path):
     try:
         fm, _body = parse_frontmatter_text(path.read_text(encoding="utf-8"))
@@ -219,15 +238,15 @@ def validate_frontmatter(fm, kind, ids=None):
         return {"ok": False, "errors": [f"frontmatter must be a mapping, got {type(fm).__name__}"]}
 
     try:
-        schema = _load_schema(kind)
+        validator = _validator(kind)
     except ValueError as e:
         return {"ok": False, "errors": [str(e)]}
 
     errors = []
-    try:
-        jsonschema.validate(fm, schema)
-    except jsonschema.ValidationError as e:
-        errors.append(e.message)
+    # The same error jsonschema.validate() would raise: best_match over every violation.
+    error = jsonschema.exceptions.best_match(validator.iter_errors(fm))
+    if error is not None:
+        errors.append(error.message)
 
     errors.extend(_check_inheritance(fm, kind, known_ids() if ids is None else ids))
     if kind == "recipe":
