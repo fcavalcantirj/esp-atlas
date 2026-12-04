@@ -216,7 +216,11 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
             raise Defer("ls-remote does not equal TIP after the push")
         body = (f"Demand work: {key}\n\nRelayed by jr/relay.py at TIP `{tip}` (validate.py and "
                 f"work_record.py check passed there). Never merged by the relay.")
-        url = gh("pr", "create", "--repo", repo_slug, "--base", "main", "--head", branch, "--draft",
+        # A resolver PR is code: it opens ready so the agent reviewer (which never looks at drafts) and the code canary
+        # take it (2026-12-04: #2204/#2253 waited as drafts since Nov 28). Board and hygiene PRs stay drafts: the
+        # demand canary's D6 marks them ready itself once its gates pass.
+        draft = [] if kind == "resolver" else ["--draft"]
+        url = gh("pr", "create", "--repo", repo_slug, "--base", "main", "--head", branch, *draft,
                  "--title", title, "--body", body, "--label", LABEL).splitlines()[-1].strip()
         out.update(action="relayed", pr=url)
         if not receipt.get("pr_url") and kind != "settle":

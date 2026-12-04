@@ -269,8 +269,8 @@ def test_pr_fix_dispatch_needs_the_reviewed_flag_and_no_kill_variable(tmp_path):
     assert cw.pr_fix_dispatch_allowed(tmp_path / "missing.json", {}) is False
 
 
-def test_heal_prs_are_reviewed_by_the_agent_too():
-    assert not any(p == "jr/heal-" for p in ar.SKIP_PREFIXES)
+def test_heal_and_resolver_prs_are_reviewed_by_the_agent_too():
+    assert "heal" not in ar.SKIP_KINDS and "resolver" not in ar.SKIP_KINDS
 
 
 # --- the hourly tick runs the chores ---------------------------------------------------------------------
