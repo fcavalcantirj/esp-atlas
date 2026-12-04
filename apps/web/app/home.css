@@ -102,7 +102,8 @@
 /* The path FIRMWARE → RECIPE → BOARD: three columns and two dotted links; the dot runs only while a recipe exists. */
 .console-path {
   display: grid;
-  grid-template-columns: auto minmax(3rem, 1fr) minmax(0, 21rem) minmax(3rem, 1fr) auto;
+  /* Fixed shares, never content-sized: the board pickers' names (Cardputer, Core2…) must not move the row (owner, 2026-12-04). */
+  grid-template-columns: minmax(0, 1.15fr) minmax(2.5rem, 0.5fr) minmax(0, 1fr) minmax(2.5rem, 0.5fr) minmax(0, 1.35fr);
   align-items: center;
   margin-top: 0.6rem;
 }
@@ -365,7 +366,7 @@
   .console-slot--board select { padding-inline: 0.3em 1.15em; }
   .console-caret { right: 0.3em; }
   .console-wheel { width: 1.1rem; height: 1.1rem; }
-  .console-path { grid-template-columns: minmax(0, 0.8fr) 0.7rem minmax(0, 1fr) 0.7rem minmax(0, 1.45fr); margin-top: 0.75rem; }
+  .console-path { grid-template-columns: minmax(0, 0.8fr) 1.4rem minmax(0, 1fr) 1.4rem minmax(0, 1.4fr); margin-top: 0.75rem; }
   .console-col { gap: 0.4rem; }
   .console-pane-title { font-size: var(--t-xs); }
   .console-fw { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
