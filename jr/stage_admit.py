@@ -433,6 +433,20 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
         if err:
             source_lines.append(f"{admit_sources.EWT}: search failed ({err})")
         catalog = list(catalog) + ewt
+    # The zero-firmware board source (§3b): one counted search for one board with no recipe, rotating by hour.
+    discover_cfg = admit_sources.load().get("discover_board")      # no section: the source is not configured
+    if str((ctx.env or {}).get(admit_sources.DISCOVER_SWITCH, "")).strip() == "0":
+        source_lines.append(f"{admit_sources.DISCOVER}: off ({admit_sources.DISCOVER_SWITCH}=0)")
+    elif discover_cfg:
+        try:
+            found, board, err = admit_sources.fetch_discover(ctx.gh, ctx.now, ctx.root, discover_cfg)
+        except BudgetExceeded as e:
+            found, board, err = [], None, f"stopped: {e}"
+        if err:
+            source_lines.append(f"{admit_sources.DISCOVER}: {board + ' ' if board else ''}search failed ({err})")
+        elif board:
+            source_lines.append(f"{admit_sources.DISCOVER}: {board} ({len(found)} hits)")
+        catalog = list(catalog) + found
 
     pending = pending_prs.of(ctx)   # what an open or vetoed tick PR holds (from its own file list)
     led = memory.load(ctx.ledger_path)   # read-only here; writes below honor dry-run
@@ -781,7 +795,9 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
                 break
             if pre_ev.get("ok"):
                 atlas = atlas or board_alias.atlas_boards(ctx.root)
-                built_board, built_signal = device_evidence.board_from_targets(pre_ev, atlas)
+                src = entry.get("source") or ""
+                prefer = src.split(":", 1)[1] if _family(entry) == admit_sources.DISCOVER else None
+                built_board, built_signal = device_evidence.board_from_targets(pre_ev, atlas, prefer=prefer)
                 if built_board:
                     hint_board, evidence = built_board, built_signal
                     res = scorer.score_entry(entry, meta, cat_repos, cat_toks, cat_ids,

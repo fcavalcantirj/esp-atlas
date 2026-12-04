@@ -23,11 +23,12 @@ def _isolated_tick_lock(tmp_path, monkeypatch):
 
 @pytest.fixture(autouse=True)
 def _no_ewt_source(request, monkeypatch):
-    """The admit lane's esp-web-tools manifest source (jr/admit_sources.py) costs one search call per tick:
-    off for every test except jr/test_admit_sources.py, which tests it, so the other suites keep their exact
-    call counts and summaries."""
+    """The admit lane's extra sources (jr/admit_sources.py) each cost one search call per tick: off for every
+    test except the module that tests each one (jr/test_admit_sources.py, jr/test_admit_discover.py's
+    `live_discover` fixture), so the other suites keep their exact call counts and summaries."""
     if request.module.__name__ != "test_admit_sources":
         monkeypatch.setattr(admit_sources, "fetch_ewt", lambda gh, now, src: ([], None))
+    monkeypatch.setattr(admit_sources, "fetch_discover", lambda gh, now, root, src: ([], None, None))   # test_admit_discover undoes it
 
 
 @pytest.fixture(autouse=True)

@@ -12,11 +12,12 @@ from datetime import timedelta
 import pytest
 
 import admit_sources
+import board_alias
 import device_evidence
 import stage_admit
 import tools
 from budget import Budget
-from test_stage_admit import NOW, _counting_ctx, _entry, _meta, _pio_tree, root  # noqa: F401 — `root` is a fixture
+from test_stage_admit import REPO, NOW, _counting_ctx, _entry, _meta, _pio_tree, root  # noqa: F401 — `root` is a fixture
 
 pytestmark = pytest.mark.usefixtures("esp_sketch_raw")
 
@@ -49,8 +50,10 @@ def _hits(*fulls):
 
 @pytest.fixture
 def live_discover(monkeypatch):
-    """This module tests the source itself: undo conftest's stub."""
+    """This module tests the source itself: undo conftest's stub. The board this tick searches is pinned to
+    lolin-s3 (the order and the rotation have their own tests above)."""
     monkeypatch.setattr(admit_sources, "fetch_discover", admit_sources._fetch_discover_impl)
+    monkeypatch.setattr(admit_sources, "discover_boards", lambda root, now: [("lolin-s3", "LOLIN S3")])
 
 
 def test_the_source_and_its_cap_are_committed():
@@ -77,12 +80,13 @@ def test_the_slot_rotates_by_utc_hour_through_every_board():
 
 
 def test_board_from_targets_prefers_the_named_board_only_when_a_target_names_it():
-    boards = {"esp32-s3-devkitc-1": {"soc": "esp32-s3"}, "lolin-s3": {"soc": "esp32-s3"}}
+    boards = board_alias.atlas_boards(REPO)
     res = {"targets": [{"kind": "platformio", "token": "esp32-s3-devkitc-1", "url": "u1"},
                        {"kind": "platformio", "token": "lolin_s3", "url": "u2"}]}
     assert device_evidence.board_from_targets(res, boards)[0] == "esp32-s3-devkitc-1"           # today's choice
     assert device_evidence.board_from_targets(res, boards, prefer="lolin-s3") == (
-        "lolin-s3", {"rank": 1, "kind": "platformio", "token": "lolin_s3", "url": "u2", "soc": "esp32-s3", "line": None, "extra": {}})
+        "lolin-s3", {"rank": 1, "kind": "platformio", "token": "lolin_s3", "url": "u2", "soc": boards["lolin-s3"]["soc"],
+                     "line": None, "extra": {}})
     assert device_evidence.board_from_targets(res, boards, prefer="heltec-wifi-lora-32-v4")[0] == "esp32-s3-devkitc-1"
 
 
