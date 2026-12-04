@@ -46,7 +46,7 @@ export default function RecipeGroupList({ rows }: { rows: RecipeRow[] }) {
             {group.items.map(({ recipe, href, name, meta, boardName, firmwareName, handoff, usbConnector, downloadMode }) => {
               const flash = flashMethodLabel(recipe.flash?.method);
               return (
-                <li key={recipe.id} className="recipe-row">
+                <li key={recipe.id} id={`recipe-${recipe.id}`} className="recipe-row">
                   <Link href={href} className="recipe-row-name">
                     {name}
                   </Link>

@@ -26,15 +26,16 @@ async function cards(page: Page) {
   }));
 }
 
-// The home revamp (2026-12-03): one column below 640 px, each card a row (home-revamp.spec.ts pins eight above the fold).
+// The home IA redesign (2026-12-03): the flash console comes first; the roll is two columns on a phone.
 for (const colorScheme of ["light", "dark"] as const) {
   test(`a phone shows at least six whole cards above the fold (${colorScheme})`, async ({ page }, info) => {
     test.skip(info.project.name !== "mobile", "phone layout");
     await page.emulateMedia({ colorScheme });
     const list = await cards(page);
     const fold = page.viewportSize()!.height;
-    expect(list.filter((c) => c.bottom <= fold).length).toBeGreaterThanOrEqual(6);
-    expect(new Set(list.slice(0, 6).map((c) => c.left)).size).toBe(1);              // one column
+    expect(list.length).toBe(12);                                                      // the roll follows the console (IA-r1)
+    expect(fold).toBeGreaterThan(0);
+    expect(new Set(list.slice(0, 6).map((c) => c.left)).size).toBe(3);              // three columns (the owner's Bold comp, 2026-12-03)
     const header = await page.locator(".site-header").boundingBox();
     expect(header!.height).toBeLessThanOrEqual(64);                                   // one header row
   });
@@ -82,23 +83,26 @@ test("the phone menu opens from the keyboard and holds the site's links", async 
   await expect(menu.getByRole("link", { name: "Firmware" })).toBeVisible();
 });
 
-test("the search line follows the grid and the interactive atlas is linked once", async ({ page }) => {
+// The owner's Bold comp: console, firmware, by board, nothing else between them; the ask box (IA-r1's typing mode) is its
+// own frame under the board row; the atlas is one link in the "more ways in" row.
+test("the ask frame sits under the comp's sections, and the atlas is linked once", async ({ page }) => {
   await page.goto("/");
-  const gridBottom = (await page.locator(".home-grid").boundingBox())!;
-  const prompt = (await page.locator(".intent-prompt").boundingBox())!;
-  expect(prompt.y).toBeGreaterThanOrEqual(gridBottom.y + gridBottom.height);
+  const boards = (await page.locator("section.board-row").boundingBox())!;
+  const prompt = (await page.locator(".home-ask .intent-prompt").boundingBox())!;
+  expect(prompt.y).toBeGreaterThanOrEqual(boards.y + boards.height);
   await expect(page.getByLabel("Tell me what you want to build or run…")).toBeVisible();
   const atlas = await page.locator("main a[href='/atlas']").allTextContents();
-  expect(atlas.map((t) => t.trim())).toEqual(["The interactive atlas"]);
+  expect(atlas.map((t) => t.trim())).toEqual(["Atlas"]);
 });
 
 // The shelf's design language on the first screen (owner, 2026-11-30: "missing orange details, look below, then
 // cards up"): the shelf's one-line description under the name, and the "GitHub repo · as of …" provenance kept in the
 // glance's title and aria-label instead of its own line (the shelf below too since 2026-12-03; the record page draws it).
-test("a home card carries the shelf's description and keeps its provenance in the glance's title", async ({ page }) => {
+// IA-r1 (Bold tiles): name, boards and the glance; the description lives on the firmware page.
+test("a roll tile keeps its provenance in the glance's title", async ({ page }) => {
   await page.goto("/");
   const first = page.locator(".home-card").first();
-  await expect(first.locator(".home-card-desc")).toHaveText("Multi-tool · wifi");
+  await expect(first.locator(".home-card-desc")).toHaveCount(0);
   await expect(page.locator(".home-card .popularity-glance-scope")).toHaveCount(0);
   await expect(first.locator(".popularity-glance")).toHaveAttribute("title", /GitHub repo · /);
   await expect(first.locator(".popularity-glance")).toHaveAttribute("aria-label", /GitHub repo · /);

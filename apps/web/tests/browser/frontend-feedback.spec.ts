@@ -217,20 +217,9 @@ test("a stalled guide times out visibly and re-enables submit", async ({ page })
   await expect(page.getByRole("button", { name: "Go", exact: true })).toBeEnabled();
 });
 
-test("home shelf renders only the revealed cards and moves focus to the first new one", async ({ page }) => {
-  // SPEC-firmware-popularity.md §5 home amendment (2026-11-18): overflow is not in the DOM at all, so it can
-  // be neither seen nor focused; the full list stays crawlable on /firmware.
-  // The home revamp (2026-12-03): the shelf lists only the firmware the grid above does not, 49 - 12 = 37.
-  await page.goto("/");
-  const cards = page.locator(".example-card");
-  await expect(cards).toHaveCount(24);
-  await expect(page.locator(".example-card:visible")).toHaveCount(24);
-  await page.getByRole("button", { name: "Show more", exact: true }).click();
-  await expect(cards).toHaveCount(37);
-  await expect(cards.nth(24)).toBeFocused();
-  await expect(page.getByRole("button", { name: "Show more", exact: true })).toHaveCount(0);
-  await noOverflow(page);
-});
+// The home IA redesign (2026-12-03, IA-r1) moved the "Run a firmware" shelf off the home: the full ranked list and its
+// reveal live on /firmware, covered by "all five sorts preserve the complete API order, reset the cap and preserve
+// focus on final reveal" below.
 
 test("all five sorts preserve the complete API order, reset the cap and preserve focus on final reveal", async ({ page, request }) => {
   await page.goto("/firmware");
@@ -269,15 +258,8 @@ test("all five sorts preserve the complete API order, reset the cap and preserve
 });
 
 
-test("the actual spec wizard can precede a guide without leaving stale results", async ({ page }) => {
-  await page.goto("/");
-  await page.locator(".spec-wizard-summary").click();
-  await page.getByRole("button", { name: "Find parts", exact: true }).click();
-  await expect(result(page).getByRole("link", { name: "Fixture board", exact: true })).toBeVisible();
-  await ask(page);
-  await expect(tracker(page)).toBeInViewport();
-  await expect(result(page)).toHaveCount(0);
-});
+// The home IA redesign (2026-12-03, IA-r1) moved the spec wizard off the home to /wizard; the home's typing line still
+// clears earlier results on every submission (HomeView.begin, unchanged).
 
 test("repository dates remain visible on the home shelf, index and firmware detail", async ({ page }) => {
   // The home revamp (2026-12-03, handover constraint 2): on the home the provenance sits in the glance's title and

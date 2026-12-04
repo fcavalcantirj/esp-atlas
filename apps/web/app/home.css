@@ -1,163 +1,378 @@
-/* The home page, mobile first (home revamp, docs/handovers/2026-12-01-home-revamp, PLAN-r1 approved 2026-12-03),
+/* The home, an information-architecture redesign in the owner's "Bold" Flash Console world (IA-r1, 2026-12-03),
    and the phone header every page shares. Imported from app/layout.tsx after globals.css.
-   lib/home-card-accent.test.ts recomputes every text pair below from the tokens (AA, both themes). */
+   The world: the old e2b.dev home the owner pointed at, made of this site's own tokens. Mono capitals, thin frames
+   titled like terminal panes, one orange (--accent) for the active state, the travelling dots and the flash button.
+   Motion reports state only (components/home/FlashConsole.tsx); globals.css stops every animation under
+   prefers-reduced-motion. lib/home-card-accent.test.ts recomputes every text pair below from the tokens (AA). */
 
-/* ---- The first screen: a one-line headline, then the most-wanted firmware ---------------------------------------
-   One card per row on a phone (each card a row: mark, full name, one-line description, then a meta row with the
-   "Flash guide · N boards" line and the GitHub glance), 2 columns from 640 px, 3 from 1024, 4 from 1400. A name is
-   never clamped: a long one wraps. */
-.home-intro--grid {
-  padding-block: clamp(0.75rem, 2vw, 1.75rem) clamp(0.5rem, 1.2vw, 1rem);
-  margin-bottom: clamp(0.5rem, 1.2vw, 1rem);
-  border-bottom: 0;
-}
-.home-intro--grid h1 { max-width: none; margin-bottom: 0; font-size: clamp(1.35rem, 4.2vw, 2.4rem); }
-@media (min-width: 1024px) { .home-intro--grid { display: block; } }
-
-.home-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.home-console {
   display: grid;
-  gap: 0.35rem;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);   /* no child (a long select, a flash summary) may widen the page */
+  gap: 1.5rem;
+  padding-block: 1.25rem 2rem;
 }
-@media (min-width: 640px) { .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; } }
-@media (min-width: 1024px) { .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1400px) { .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Nothing above the header (the owner's Bold comp, every page, 2026-12-03): the caption strip is gone site-wide. */
+.site-header-caption { display: none; }
 
-.home-card {
-  position: relative;               /* the corner chevron (.home-card::after) */
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  grid-template-areas: "mark name" "mark desc" "meta meta";
-  align-items: center;
-  gap: 0.05rem 0.75rem;
-  height: 100%;
-  padding: 0.45rem 0.75rem;
+/* ---- 1. The flash console: the first thing under the header ---------------------------------------------------- */
+.flash-console {
+  border: 1px solid var(--fg);
+  background: var(--bg);
   color: var(--fg);
-  text-decoration: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: 1rem 1.25rem 1.1rem;
 }
-.home-card:hover,
-.home-card:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
-
-.home-card-mark {
-  grid-area: mark;
-  position: relative;
-  width: 2.25rem;
-  height: 2.25rem;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: calc(var(--radius) * 0.75);
-}
-/* A logo is scaled to fit, never cropped (a banner stays whole), on a light tile in both themes: projects draw
-   their marks for light backgrounds (Tasmota's dark wordmark vanished on the dark theme, 2026-11-30). */
-.home-card-mark--image { background: #fff; border: 1px solid var(--border); }
-.home-card-img { object-fit: contain; padding: 3px; }
-.home-card-mark--emoji { font-size: 1.5rem; line-height: 1; }
-/* The monogram's ink mixes 15% toward --fg, as the hover line does: --accent on --accent-soft was 4.08:1 in light. */
-.home-card-mark--monogram {
-  background: var(--accent-soft);
-  color: color-mix(in srgb, var(--accent) 85%, var(--fg));
-  font-family: var(--font-data);
-  font-size: var(--t-sm);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-.home-card-name {
-  grid-area: name;
-  font-size: var(--t-body);
-  font-weight: 600;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-  padding-right: 1rem;             /* room for the corner chevron, beside the name only */
-}
-/* the shelf's one-line description under the name (.example-card-desc) */
-.home-card-desc {
-  grid-area: desc;
-  font-size: var(--t-xs);
-  line-height: var(--lead-snug);
-  color: var(--muted);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-/* The meta row spans the whole card: the count line, then the glance; it wraps only when both cannot fit. */
-.home-card-meta {
-  grid-area: meta;
+.console-titlebar { display: none; color: var(--fg); }   /* the phone's pane title, below */
+.console-head { display: flex; align-items: flex-start; gap: 1rem; }
+.console-sentence {
+  flex: 1;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 0.75rem;
-  row-gap: 0.1rem;
-  margin-top: 0.15rem;
-}
-/* The count line and a corner chevron carry the accent, as on the "Run a firmware" shelf below (.example-card-reason,
-   .example-card::after; owner, 2026-11-30: "where's the orange details?"). On the hover tile (--accent-soft) the line
-   mixes 15% toward --fg so it stays AA in both themes: light 4.92:1, dark 6.51:1 (at rest 5.02 / 6.99 on --surface). */
-.home-card-line {
+  align-items: center;
+  gap: 0.3rem 0.55rem;
+  margin: 0;
   font-family: var(--font-data);
-  font-size: var(--t-xs);
-  color: var(--accent);
-  margin-right: auto;
-  white-space: nowrap;
+  font-size: clamp(1.5rem, 3.4vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
-.home-card:hover .home-card-line,
-.home-card:focus-visible .home-card-line { color: color-mix(in srgb, var(--accent) 85%, var(--fg)); }
-.home-card::after {
-  content: "›";
+.console-bracket { font-weight: 300; }
+.console-slot { position: relative; display: inline-flex; min-width: 0; max-width: 100%; }
+.console-caret { position: absolute; right: 0.3em; top: 50%; transform: translateY(-50%); font-size: 0.45em; pointer-events: none; }
+.console-slot--board .console-caret { color: var(--bg); }
+.console-slot select {
+  field-sizing: content;          /* as wide as the chosen name, never the longest option */
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.05em 1.05em 0.05em 0.2em;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+  appearance: none;
+}
+/* The board slot is the reference's inverted box. */
+.console-slot--board select { background-color: var(--fg); color: var(--bg); padding-inline: 0.35em 1.3em; }
+.console-slot select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.console-slot select:disabled { cursor: progress; opacity: 0.7; }
+.console-wheel { flex: none; width: 2rem; height: 2rem; fill: var(--fg); font-family: var(--font-data); }
+.console-wheel.is-busy { animation: console-spin 0.9s steps(12) infinite; transform-origin: 50% 50%; }
+@keyframes console-spin { to { transform: rotate(360deg); } }
+
+/* The path FIRMWARE → RECIPE → BOARD: three columns and two dotted links; the dot runs only while a recipe exists. */
+.console-path {
+  display: grid;
+  grid-template-columns: auto minmax(3rem, 1fr) minmax(0, 21rem) minmax(3rem, 1fr) auto;
+  align-items: center;
+  margin-top: 1rem;
+}
+.console-col { display: grid; gap: 0.6rem; align-content: start; align-self: start; min-width: 0; }
+.console-pane-title {
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--t-lede);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.console-fw { display: flex; align-items: center; gap: 1.25rem; color: var(--fg); text-decoration: none; min-width: 0; }
+.console-mark {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  overflow: hidden;
+  border: 1px solid var(--fg);
+}
+.console-mark--image { background: #fff; }
+.console-mark--image .home-card-img { padding: 0.35rem; }
+.console-mark--emoji { font-size: 3.5rem; line-height: 1; }
+.console-mark--monogram { color: var(--fg); background: var(--bg); font-family: var(--font-data); font-size: 2.6rem; font-weight: 700; }
+.console-fw-text, .console-recipe-line, .console-leaders, .console-board-caption {
+  font-family: var(--font-data);
+  font-size: var(--t-sm);
+  line-height: 1.55;
+  color: var(--fg);
+}
+.console-fw-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.console-fw:hover .console-fw-text, .console-fw:focus-visible .console-fw-text,
+.console-board:hover .console-board-caption, .console-board:focus-visible .console-board-caption { text-decoration: underline; }
+.console-recipe { display: grid; gap: 0.35rem; padding: 0.75rem 1rem; border: 1px dashed var(--fg); }
+.console-status { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; font-family: var(--font-data); font-size: var(--t-body); font-weight: 500; text-transform: uppercase; color: var(--fg); }
+.console-check { width: 1em; height: 1em; color: var(--fg); }
+.console-recipe-line { margin: 0; overflow-wrap: anywhere; }
+
+.console-board { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 0; color: var(--fg); text-decoration: none; }
+.console-board-picture { display: grid; place-items: center; width: 9.5rem; height: 7.5rem; border: 1px dashed var(--border-strong); }
+.console-board-picture .board-photo { max-width: 100%; max-height: 7.5rem; width: auto; height: auto; object-fit: contain; }
+.console-leaders { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; min-width: 0; }
+.console-leaders li { position: relative; padding-left: 2.6rem; overflow-wrap: anywhere; }
+.console-leaders li::before { content: ""; position: absolute; left: 0.3rem; top: 0.8em; width: 2rem; border-top: 1px dashed var(--fg); }
+.console-leader--narrow { display: none; }
+.console-board-caption { display: none; grid-column: 1 / -1; margin-top: 0.4rem; }
+
+.console-link { position: relative; align-self: center; height: 0; margin: 1.6rem 0.75rem 0; border-top: 2px dotted var(--fg); }
+.console-link i {
   position: absolute;
-  top: 0.45rem;
-  right: 0.65rem;
+  top: -6px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.35;
+}
+.console-link.is-live i { opacity: 1; animation: console-dot 2.4s ease-in-out infinite; }
+@keyframes console-dot { 0%, 100% { transform: translateX(-0.6rem); } 50% { transform: translateX(0.6rem); } }
+
+/* The action: the firmware pages' own flash control (FlashAction), drawn as the comp's solid orange button. */
+.console-action { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; margin-top: 1.25rem; }
+.flash-console .flash-action { max-width: 100%; }
+.flash-console .flash-action .flash-action-summary,
+.flash-console .flash-action:not(.flash-action--browser) .flash-action-summary {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.55rem 1.4rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  box-shadow: none;
+  animation: none;
+}
+.flash-console .flash-action-summary::before,
+.flash-console .flash-action-tags,
+.flash-console .flash-action-help { display: none; }
+.flash-console .flash-action .flash-action-summary:hover,
+.flash-console .flash-action[open] .flash-action-summary { background: color-mix(in srgb, var(--accent) 85%, var(--fg)); color: var(--bg); }
+.console-open-recipe {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-data);
+  font-size: var(--t-sm);
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.console-error { margin: 0.5rem 0 0; color: var(--fg); font-size: var(--t-sm); }
+
+.console-live {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0;
+  margin: 1.1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-strong);
+  font-family: var(--font-data);
+  font-size: var(--t-sm);
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+.console-live span + span::before { content: "·"; margin-inline: 0.9rem; }
+
+/* The light comp fills the monograms as solid blocks; the dark comp outlines them. */
+:root:not([data-theme="dark"]) .home-card-mark--monogram,
+:root:not([data-theme="dark"]) .console-mark--monogram { background: var(--fg); color: var(--bg); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .home-card-mark--monogram,
+  :root:not([data-theme="light"]) .console-mark--monogram { background: var(--bg); color: var(--fg); }
+}
+
+/* ---- 2 and 3. The firmware roll and the board row: titled frames like the console ------------------------------ */
+.console-section { border: 1px solid var(--fg); }
+.console-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 1rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+.console-section-title {
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.console-section-title::before { content: "┤ "; }
+.console-section-title::after { content: " ├"; }
+.console-section-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-data);
   font-size: var(--t-body);
-  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg);
+  text-decoration: none;
 }
-.home-card:hover::after,
-.home-card:focus-visible::after { color: var(--accent); }
-.home-card .popularity-glance { font-size: var(--t-xs); }
-.home-grid-more { margin-top: 0.25rem; text-align: right; }
+.console-section-all:hover, .console-section-all:focus-visible { text-decoration: underline; }
 
-.intent-prompt--compact { gap: 0; margin-top: clamp(1rem, 2.5vw, 1.75rem); }
-.intent-prompt--compact .intent-prompt-input { padding: 0.6rem 0.9rem; font-size: var(--t-body); }
-
-.home-standfirst {
-  margin-block: clamp(1.25rem, 3vw, 2.25rem);
-  padding-block: clamp(0.9rem, 2vw, 1.4rem);
-  border-block: 1px solid var(--border);
+.home-grid { list-style: none; margin: 0; padding: 0.6rem 0.75rem 0.75rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1200px) { .home-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.home-grid > li { min-width: 0; }
+.home-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "mark name" "mark meta";
+  align-items: center;
+  align-content: center;
+  gap: 0.2rem 0.7rem;
+  height: 100%;
+  padding: 0.85rem 0.6rem;
+  color: var(--fg);
+  text-decoration: none;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  margin: -0.5px;
 }
-.home-standfirst p { color: var(--muted); max-width: 62ch; line-height: 1.55; }
-.home-standfirst a { color: var(--fg); text-decoration: underline; text-underline-offset: 0.2em; }
+.home-card:hover,
+.home-card:focus-visible { border-color: var(--accent); }
+.home-card-mark { grid-area: mark; position: relative; width: 3.25rem; height: 3.25rem; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--fg); }
+.home-card-mark--image { background: #fff; }
+.home-card-img { object-fit: contain; padding: 3px; }
+.home-card-mark--emoji { font-size: 2rem; line-height: 1; }
+.home-card-mark--monogram { color: var(--fg); background: var(--bg); font-family: var(--font-data); font-size: 1.7rem; font-weight: 700; }
+.home-card-name { grid-area: name; align-self: end; font-family: var(--font-data); font-size: var(--t-sm); line-height: 1.3; overflow-wrap: anywhere; }
+.home-card-meta { grid-area: meta; align-self: start; display: flex; flex-wrap: nowrap; white-space: nowrap; align-items: center; gap: 0 0.4rem; min-width: 0; font-family: var(--font-data); font-size: 0.7rem; color: var(--fg); }
+/* The comp's "12 boards · ⚡ · ★ 7.5k". */
+.home-card-meta { gap: 0 0.3rem; }
+.home-card-line::after { content: "·"; margin-left: 0.3rem; }
+.home-card-stats .rail-mark { order: -1; }
+.home-card-stats .rail-mark::after { content: "·"; margin-left: 0.3rem; color: var(--fg); }
+.home-card-line, .home-card-stats { gap: 0.3rem; }
+.home-card .popularity-glance { font-size: inherit; }
+.home-card-line, .home-card-stats { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.rail-mark { display: inline-flex; color: var(--accent); }
+.home-card .popularity-glance { font-size: var(--t-xs); color: var(--fg); }
+/* The tile shows the stars; forks and the "as of" stay in the glance's title and aria-label. */
+.home-card .popularity-glance > :not(:first-child) { display: none; }
 
-/* ---- Tap targets: 44 px for the home's own controls (WCAG 2.5.8; a link inside a sentence is exempt) ---------- */
-.home-grid-more .example-group-seeall,
-.home .example-group-head .example-group-seeall { display: inline-flex; align-items: center; min-height: 44px; }
-.home .reveal-footer .btn { min-height: 44px; }
-.home .spec-wizard-summary { align-items: center; min-height: 44px; }
-
-/* ---- The "Run a firmware" shelf: only the firmware the grid does not show, as compact cards ---------------------
-   Label, a one-line description, then "Recipes for N boards" and the glance on one row; the glance's "GitHub repo ·
-   as of …" provenance stays in its title and aria-label (PopularityGlance scopeInTitle), as on the grid. */
-.example-group--firmware .example-card {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 0.75rem;
-  row-gap: 0.15rem;
-  padding-block: 0.6rem;
+.board-row-list { list-style: none; margin: 0; padding: 0.6rem 0.75rem 0.75rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.board-row-list > li { min-width: 0; }
+.board-tile {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: center;
+  height: 100%;
+  padding: 0.75rem 0.5rem;
+  color: var(--fg);
+  text-decoration: none;
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  margin: -0.5px;
 }
-.example-group--firmware .example-card-label,
-.example-group--firmware .example-card-desc { flex: 1 0 100%; }
-.example-group--firmware .example-card-desc { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.example-group--firmware .example-card-reason { margin: 0 auto 0 0; white-space: nowrap; }
-@media (max-width: 639px) { .example-group--firmware .example-grid { gap: 0.4rem; } }
-/* --accent on the hover tile (--accent-soft) was 4.08:1 in light; the same 15% mix as the grid's line keeps it AA. */
-.example-card:hover .example-card-reason,
-.example-card:focus-visible .example-card-reason { color: color-mix(in srgb, var(--accent) 85%, var(--fg)); }
+.board-tile:hover, .board-tile:focus-visible { border-color: var(--accent); }
+.board-tile-picture { display: grid; place-items: center; width: 100%; height: 8rem; }
+.board-tile-picture .board-photo { max-width: 100%; max-height: 8rem; width: auto; height: auto; object-fit: contain; }
+.board-tile-name { font-family: var(--font-data); font-size: var(--t-sm); overflow-wrap: anywhere; }
+.board-tile-count { font-family: var(--font-data); font-size: var(--t-xs); color: var(--fg); }
+
+.home-ask-body { padding: 0.75rem 1rem 1rem; }
+.home-ask-body .intent-prompt--compact { margin-top: 0; }
+.home-ask-body .intent-prompt-input, .home-ask-body .btn { min-height: 44px; }
+
+.home-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; padding-top: 1rem; border-top: 1px solid var(--border-strong); }
+.home-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-data);
+  font-size: var(--t-sm);
+  color: var(--fg);
+  text-decoration: none;
+}
+.home-more a + a::before { content: "·"; margin-inline: 0.8rem; }
+.home-more a:hover, .home-more a:focus-visible { text-decoration: underline; }
+
+/* ---- Phones: the comp's phone frame. Same composition, smaller type: three columns stay side by side. ---------- */
+@media (max-width: 767px) {
+  .home-console { gap: 1rem; padding-block: 0.75rem 1.5rem; }
+  .flash-console { padding: 0 0.75rem 0.85rem; }
+  .console-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    font-family: var(--font-data);
+    font-size: var(--t-xs);
+    color: var(--fg);
+  }
+  .console-titlebar-label { flex: 1; display: flex; align-items: center; gap: 0.5rem; }
+  .console-titlebar-label::before, .console-titlebar-label::after { content: ""; flex: 1; border-top: 1px solid var(--fg); }
+  .console-head { align-items: center; gap: 0.5rem; }
+  .console-sentence { font-size: clamp(0.9rem, 4.2vw, 1.6rem); gap: 0.2rem 0.15rem; letter-spacing: 0; }
+  .console-slot select { padding: 0.05em 1.05em 0.05em 0.15em; }
+  .console-slot--board select { padding-inline: 0.3em 1.15em; }
+  .console-caret { right: 0.3em; }
+  .console-wheel { width: 1.1rem; height: 1.1rem; }
+  .console-path { grid-template-columns: minmax(0, 0.8fr) 0.7rem minmax(0, 1fr) 0.7rem minmax(0, 1.45fr); margin-top: 0.75rem; }
+  .console-col { gap: 0.4rem; }
+  .console-pane-title { font-size: var(--t-xs); }
+  .console-fw { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  .console-mark { width: 100%; height: auto; aspect-ratio: 1; max-width: 6rem; }
+  .console-mark--monogram { font-size: 1.8rem; }
+  .console-fw-text, .console-recipe-line, .console-leaders, .console-board-caption { font-size: 0.6875rem; line-height: 1.45; }
+  .console-recipe { padding: 0.4rem 0.3rem; }
+  .console-status { font-size: 0.625rem; gap: 0.2rem; white-space: nowrap; }
+  .console-board { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .console-board-picture { width: 100%; height: 4.5rem; border: 0; }
+  .console-board-picture .board-photo { max-height: 4.5rem; }
+  .console-leaders { gap: 0.15rem; }
+  .console-leaders li { padding-left: 0.85rem; }
+  .console-leaders li::before { left: 0.1rem; width: 0.6rem; }
+  .console-board-caption { display: block; }
+  .console-leader--wide { display: none; }
+  .console-leader--narrow { display: list-item; }
+  .console-link { margin: 1.2rem 0.1rem 0; border-top-width: 1px; }
+  .console-link i { width: 7px; height: 7px; top: -4px; left: calc(50% - 3.5px); }
+  @keyframes console-dot { 0%, 100% { transform: translateX(-0.25rem); } 50% { transform: translateX(0.25rem); } }
+  .console-action { gap: 0.4rem 1rem; margin-top: 0.9rem; }
+  .flash-console .flash-action .flash-action-summary,
+  .flash-console .flash-action:not(.flash-action--browser) .flash-action-summary { padding: 0.5rem 0.7rem; font-size: 0.6875rem; letter-spacing: 0.02em; }
+  .console-open-recipe { font-size: var(--t-xs); }
+  .console-live { font-size: 0.6875rem; margin-top: 0.75rem; padding-top: 0.6rem; }
+  .console-live span + span::before { margin-inline: 0.45rem; }
+  .console-section-head { padding: 0.2rem 0.6rem; }
+  .console-section-title { font-size: var(--t-body); }
+  .console-section-all { font-size: var(--t-xs); }
+  .home-grid { padding: 0.4rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "mark" "name" "meta"; justify-items: start; padding: 0.5rem 0.4rem; gap: 0.25rem; }
+  .home-card-mark { width: 2.5rem; height: 2.5rem; }
+  .home-card-mark--monogram { font-size: 1.1rem; }
+  .home-card-name { font-size: 0.6875rem; }
+  .home-card-meta { font-size: 0.625rem; flex-direction: column; align-items: flex-start; white-space: normal; }
+  .home-card-line::after, .home-card-stats .rail-mark::after { content: none; }
+  .board-row-list { padding: 0.4rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .board-tile-picture { height: 4.5rem; }
+  .board-tile-picture .board-photo { max-height: 4.5rem; }
+  .board-tile-name { font-size: 0.6875rem; }
+  .board-tile-count { font-size: 0.625rem; }
+  .home-more a { font-size: var(--t-xs); }
+  .home-more a + a::before { margin-inline: 0.4rem; }
+}
+
+/* ---- The header nav, every page (the owner's Bold comp): mono links joined by dots --------------------------------- */
+@media (min-width: 768px) {
+  .site-header .site-nav .nav-link { font-family: var(--font-data); font-size: var(--t-sm); }
+  .site-header .site-nav .nav-link + .nav-link::before { content: "·"; margin-right: 0.9rem; color: var(--fg); }
+  .site-header .site-nav .nav-cta { border-color: transparent; background: transparent; padding-inline: 0; }
+}
 
 /* ---- Phones (< 768 px), every page: one header row of logo and Menu ---------------------------------------------
    The caption, the wrapped nav and the display settings (A− / A+, theme) give way to the menu; the panel holds the
