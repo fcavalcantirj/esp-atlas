@@ -400,7 +400,27 @@ def test_delegate_background_prints_launched_with_pid_and_log(repo, tmp_path, ca
                           env={}, policy=POLICY, spawn=lambda argv, log: spawned.append((argv, log)) or 4242)
     out = json.loads(capsys.readouterr().out)
     assert rc == 0 and out["verdict"] == "LAUNCHED" and out["pid"] == 4242 and out["log"] == str(spawned[0][1])
-    assert "--background" not in spawned[0][0]
+    assert "--background" not in spawned[0][0] and "--spawned" in spawned[0][0]
+
+
+def test_the_spawned_child_hands_the_claude_delegate_background_so_it_is_not_refused(repo, tmp_path, capsys):
+    """The runner's Claude delegate refuses a foreground run (it prints REFUSED_FOREGROUND as multi-line JSON and
+    exits 3); the spawned child must give it --background and wait for it, as the launcher intended."""
+    done = subprocess.Popen(["true"]); done.wait()
+    log = tmp_path / "claude.log"
+    log.write_text('{"verdict": "PASS", "reason": "claude in the background"}\n')
+    fake = tmp_path / "delegate.py"
+    fake.write_text("import json, sys\n"
+                    "if '--background' not in sys.argv:\n"
+                    "    print(json.dumps({'verdict': 'REFUSED_FOREGROUND', 'reason': 'foreground'}, indent=2)); sys.exit(3)\n"
+                    f"print(json.dumps({{'verdict': 'LAUNCHED', 'pid': {done.pid}, 'log': {str(log)!r}}}))\n")
+    rc = ml.delegate_main(["--fallback-python", sys.executable, "--fallback-delegate", str(fake),
+                           "--state-dir", str(tmp_path / "s"), "--spawned", "--",
+                           "--repo", str(repo), "--branch", "b1", "--task", "T"],
+                          env={"PATH": os.environ["PATH"]}, policy=POLICY,
+                          providers={("coding", "openai"): _fail("auth")})
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert rc == 0 and last["provider"] == "anthropic" and last["reason"] == "claude in the background"
 
 
 def test_delegate_is_busy_while_another_run_holds_the_lock(repo, tmp_path, capsys):
