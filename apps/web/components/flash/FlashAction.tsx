@@ -40,6 +40,8 @@ interface FlashActionProps {
   usbConnector?: string | null;
   /** The board's cited `download_mode` (board page), for the plug-in hint. Absent -> generic BOOT line. */
   downloadMode?: DownloadMode | null;
+  /** The summary's own words where the caller names the action differently (the home console's button). */
+  summaryTitle?: string;
 }
 
 function chips(manifest: Manifest): string {
@@ -99,6 +101,7 @@ export default function FlashAction({
   handoff,
   usbConnector = null,
   downloadMode = null,
+  summaryTitle,
 }: FlashActionProps) {
   const [preflight, setPreflight] = useState<FlashPhase>({ kind: "closed" });
   const [consent, setConsent] = useState(false);
@@ -240,7 +243,7 @@ export default function FlashAction({
       }}
     >
       <summary className="flash-action-summary">
-        <span className="flash-action-title">{broken ? `${targetName} — not installable` : `Flash ${targetName}`}</span>
+        <span className="flash-action-title">{broken ? `${targetName} — not installable` : summaryTitle ?? `Flash ${targetName}`}</span>
         <span className="flash-action-tags">
           {!broken && (
             <span className="flash-action-tag">

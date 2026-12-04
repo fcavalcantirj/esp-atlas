@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import FirmwareMark from "@/components/FirmwareMark";
 import FlashAction from "@/components/flash/FlashAction";
 import BoardPhoto, { consoleBoard, type ConsoleBoard } from "@/components/home/BoardPhoto";
@@ -42,19 +42,18 @@ function Wheel({ busy }: { busy: boolean }) {
     <svg className={`console-wheel${busy ? " is-busy" : ""}`} viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
       {Array.from({ length: 12 }, (_, i) => {
         const a = (i / 12) * 2 * Math.PI;
-        return <text key={i} x={12 + 9 * Math.cos(a)} y={12 + 9 * Math.sin(a) + 2.5} fontSize="7" textAnchor="middle" opacity={0.3 + (i / 12) * 0.7}>*</text>;
+        return <text key={i} x={(12 + 9 * Math.cos(a)).toFixed(2)} y={(12 + 9 * Math.sin(a) + 2.5).toFixed(2)} fontSize="7" textAnchor="middle" opacity={0.3 + (i / 12) * 0.7}>*</text>;
       })}
     </svg>
   );
 }
 
-export default function FlashConsole({ firmware, initial, firmwareCounts, boardNames, live, children }: {
+export default function FlashConsole({ firmware, initial, firmwareCounts, boardNames, live }: {
   firmware: FirmwareExample[];
   initial: ConsoleState | null;
   firmwareCounts: Record<string, number>;
   boardNames: Record<string, string>;
   live: ConsoleLive;
-  children: ReactNode;
 }) {
   const counts = useMemo(() => new Map(Object.entries(firmwareCounts)), [firmwareCounts]);
   const [state, setState] = useState<ConsoleState | null>(initial);
@@ -119,75 +118,99 @@ export default function FlashConsole({ firmware, initial, firmwareCounts, boardN
 
   const live_ = recipe !== null;
   const facts = board ? [board.soc?.toUpperCase(), board.flashMb ? `${board.flashMb} MB flash` : null].filter(Boolean).join(" · ") : "";
+  const method = recipe ? flashMethodLabel(recipe.flash?.method) : null;
+  const inBrowser = recipe ? inBrowserRail(recipe, "closed") : false;
+  // "Bruce's web flasher" when the method is the project's own flasher and the record cites one; the records' words otherwise.
+  const flashWords = !recipe ? null : inBrowser ? "in this browser"
+    : method === "web flasher" && state?.handoff.flasherUrls.length ? `${fwName}'s web flasher` : method;
+  const buttonTitle = inBrowser ? `Flash ${fwName} in the browser` : flashWords ? `Flash with ${flashWords}` : `Flash ${fwName}`;
 
   return (
     <section className="flash-console" aria-labelledby="home-title"
       onPointerDownCapture={() => setTouched(true)} onKeyDownCapture={() => setTouched(true)}>
       <div className="console-titlebar" aria-hidden="true">
         <span className="console-titlebar-label">esp/atlas · flash</span>
+      </div>
+
+      <div className="console-head">
+        {state ? (
+          <h1 id="home-title" className="console-sentence">
+            <span className="console-word">Run</span>{" "}
+            <span className="console-bracket" aria-hidden="true">[</span>
+            <span className="console-slot">
+              <select aria-label="Firmware" value={state.firmware} disabled={busy}
+                onChange={(e) => void chooseFirmware(e.target.value)}>
+                {firmware.map((f) => <option key={f.firmware} value={f.firmware}>{nameOf(f, f.firmware)}</option>)}
+              </select>
+              <span className="console-caret" aria-hidden="true">▼</span>
+            </span>
+            <span className="console-bracket" aria-hidden="true">]</span>{" "}
+            <span className="console-word">on</span>{" "}
+            <span className="console-bracket" aria-hidden="true">[</span>
+            <span className="console-slot console-slot--board">
+              <select aria-label="Board" value={boardId ?? ""} disabled={busy || choices.length === 0}
+                onChange={(e) => void chooseBoard(e.target.value)}>
+                {choices.map((r) => <option key={r.board} value={r.board}>{boardNames[r.board] ?? r.board}</option>)}
+              </select>
+              <span className="console-caret" aria-hidden="true">▼</span>
+            </span>
+            <span className="console-bracket" aria-hidden="true">]</span>
+          </h1>
+        ) : (
+          <h1 id="home-title" className="console-sentence">Run a firmware on your ESP32</h1>
+        )}
         <Wheel busy={busy} />
       </div>
 
-      {state ? (
-        <h1 id="home-title" className="console-sentence">
-          <span className="console-word">Run</span>{" "}
-          <span className="console-slot">
-            <select aria-label="Firmware" value={state.firmware} disabled={busy}
-              onChange={(e) => void chooseFirmware(e.target.value)}>
-              {firmware.map((f) => <option key={f.firmware} value={f.firmware}>{nameOf(f, f.firmware)}</option>)}
-            </select>
-          </span>{" "}
-          <span className="console-word">on</span>{" "}
-          <span className="console-slot console-slot--board">
-            <select aria-label="Board" value={boardId ?? ""} disabled={busy || choices.length === 0}
-              onChange={(e) => void chooseBoard(e.target.value)}>
-              {choices.map((r) => <option key={r.board} value={r.board}>{boardNames[r.board] ?? r.board}</option>)}
-            </select>
-          </span>
-        </h1>
-      ) : (
-        <h1 id="home-title" className="console-sentence">Run a firmware on your ESP32</h1>
-      )}
-
       {state && (
         <div className="console-path" aria-live="polite">
-          <Link href={`/firmware/${encodeURIComponent(state.firmware)}`} className="console-pane console-pane--firmware console-pane--link">
+          <div className="console-col console-col--firmware">
             <h2 className="console-pane-title">Firmware</h2>
-            <FirmwareMark name={fwName} logo={example?.logo} className="console-mark" sizes="64px" />
-            <p className="console-pane-name">{fwName}</p>
-            <p className="console-pane-meta">
-              {example?.stars ? <>★ {compactCount(example.stars)} · </> : null}runs on {plural(choices.length, "board", "boards")}
-            </p>
-          </Link>
-          <span className={`console-link${live_ ? " is-live" : ""}`} aria-hidden="true"><i /><i /></span>
-          <article className="console-pane console-pane--recipe">
+            <Link href={`/firmware/${encodeURIComponent(state.firmware)}`} className="console-fw">
+              <FirmwareMark name={fwName} logo={example?.logo} className="console-mark" sizes="128px" />
+              <span className="console-fw-text">
+                <span>{fwName}{example?.stars ? <> · ★ {compactCount(example.stars)}</> : null} ·</span>
+                <span>runs on {plural(choices.length, "board", "boards")}</span>
+              </span>
+            </Link>
+          </div>
+          <span className={`console-link${live_ ? " is-live" : ""}`} aria-hidden="true"><i /></span>
+          <div className="console-col console-col--recipe">
             <h2 className="console-pane-title">Recipe</h2>
-            {recipe ? (
-              <>
-                <p className={`console-status console-status--${recipe.status}`}>
-                  {recipe.status === "known-good" && <Check />}{recipe.status}
-                </p>
-                <p className="console-pane-meta">
-                  {inBrowserRail(recipe, "closed") ? "flashes in the browser"
-                    : flashMethodLabel(recipe.flash?.method) ? `flash: ${flashMethodLabel(recipe.flash?.method)}` : "no flash method recorded"}
-                </p>
-              </>
-            ) : <p className="console-pane-meta">No recipe recorded for this pair.</p>}
-          </article>
-          <span className={`console-link${live_ ? " is-live" : ""}`} aria-hidden="true"><i /><i /></span>
-          <Link href={`/parts/${encodeURIComponent(boardId ?? "")}`} className="console-pane console-pane--board console-pane--link">
+            <div className="console-recipe">
+              {recipe ? (
+                <>
+                  <p className={`console-status console-status--${recipe.status}`}>
+                    {recipe.status === "known-good" && <Check />}{recipe.status}
+                  </p>
+                  <p className="console-recipe-line">{flashWords ? `flash: ${flashWords}` : "no flash method recorded"}</p>
+                </>
+              ) : <p className="console-recipe-line">No recipe recorded for this pair.</p>}
+            </div>
+          </div>
+          <span className={`console-link${live_ ? " is-live" : ""}`} aria-hidden="true"><i /></span>
+          <div className="console-col console-col--board">
             <h2 className="console-pane-title">Board</h2>
-            {board && <span className="console-board-picture"><BoardPhoto board={board} eager /></span>}
-            <p className="console-pane-name">{boardName}</p>
-            {facts && <p className="console-pane-meta">{facts}</p>}
-          </Link>
+            <Link href={`/parts/${encodeURIComponent(boardId ?? "")}`} className="console-board">
+              {board && <span className="console-board-picture"><BoardPhoto board={board} eager /></span>}
+              <ul className="console-leaders">
+                <li className="console-leader--wide">{boardName}{board?.soc ? ` · ${board.soc.toUpperCase()}` : ""}</li>
+                {board?.soc && <li className="console-leader--narrow">{board.soc.toUpperCase()}</li>}
+                {board?.flashMb ? <li>{board.flashMb} MB flash</li> : null}
+                {recipe && <li className="console-leader--narrow">{recipe.status.toUpperCase()}</li>}
+              </ul>
+              <span className="console-board-caption">{[boardName, facts].filter(Boolean).join(" · ")}</span>
+            </Link>
+          </div>
         </div>
       )}
 
       {state && recipe && (
         <div className="console-action">
           <FlashAction key={recipe.id} recipe={recipe} targetName={`${fwName} on ${boardName}`} boardName={boardName}
-            firmwareName={fwName} handoff={state.handoff} />
+            firmwareName={fwName} handoff={state.handoff} summaryTitle={`${buttonTitle}${inBrowser ? "" : " ↗"}`} />
+          <Link href={`/firmware/${encodeURIComponent(state.firmware)}#recipe-${encodeURIComponent(recipe.id)}`}
+            className="console-open-recipe">open recipe ›</Link>
         </div>
       )}
       {error && <p className="console-error" role="alert">{error}</p>}
@@ -199,7 +222,6 @@ export default function FlashConsole({ firmware, initial, firmwareCounts, boardN
         {live.newest && <span>newest: {live.newest.id} · verified {live.newest.verified}</span>}
       </p>
 
-      <div className="console-ask">{children}</div>
     </section>
   );
 }

@@ -42,8 +42,8 @@ test("the console is pre-filled from data: the first firmware with a known-good 
   const console_ = page.locator(".flash-console");
   await expect(console_.getByLabel("Firmware", { exact: true })).toHaveValue("fixture-00");
   await expect(console_.getByLabel("Board", { exact: true })).toHaveValue("fixture-board");
-  await expect(console_.locator(".console-pane--recipe")).toContainText("known-good");
-  await expect(console_.locator(".console-pane--board")).toContainText("Fixture board");
+  await expect(console_.locator(".console-col--recipe")).toContainText("known-good");
+  await expect(console_.locator(".console-col--board")).toContainText("Fixture board");
   await expect(console_.locator("summary.flash-action-summary")).toContainText("Flash");   // FlashAction, as on firmware pages
 });
 
@@ -91,20 +91,20 @@ test("the live line reports the catalog's own counts", async ({ page }) => {
   await expect(live).toContainText("1 RECIPE");
 });
 
-test("a phone shows the console with its action in the first screen, and the roll in two columns", async ({ page }, info) => {
+test("a phone shows the console with its action in the first screen, and the roll in three columns (the Bold comp)", async ({ page }, info) => {
   test.skip(info.project.name !== "mobile", "phone layout");
   await open(page);
   const action = await page.locator(".flash-console summary.flash-action-summary").boundingBox();
   expect(action!.y + action!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
   const lefts = await page.locator("section.firmware-roll .home-card").evaluateAll((els) =>
-    els.slice(0, 4).map((el) => Math.round(el.getBoundingClientRect().left)));
-  expect(new Set(lefts).size).toBe(2);
+    els.slice(0, 6).map((el) => Math.round(el.getBoundingClientRect().left)));
+  expect(new Set(lefts).size).toBe(3);
 });
 
 test("a desktop reads the console left to right, firmware → recipe → board, and the roll in six columns", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "desktop layout");
   await open(page);
-  const panes = await page.locator(".console-pane").evaluateAll((els) => els.map((el) => {
+  const panes = await page.locator(".console-col").evaluateAll((els) => els.map((el) => {
     const r = el.getBoundingClientRect(); return { top: Math.round(r.top), left: Math.round(r.left) };
   }));
   expect(panes).toHaveLength(3);
@@ -128,10 +128,10 @@ test("motion reports real state, and stops for prefers-reduced-motion", async ({
   expect(await running()).toBe(0);
 });
 
-test("typing a question in the console still answers on the home (the ask box moved, it did not go)", async ({ page }) => {
+test("typing a question still answers on the home (the ask frame under the comp's sections)", async ({ page }) => {
   await open(page);
   await hydrated(page);
-  const box = page.locator(".flash-console").getByLabel("Tell me what you want to build or run…");
+  const box = page.locator(".home-ask").getByLabel("Tell me what you want to build or run…");
   await box.fill("satellite tracker");
   await box.press("Enter");
   await expect.poll(() => seen.some((e) => e.startsWith("[analytics] intent_submit"))).toBe(true);

@@ -81,13 +81,16 @@ export default async function Home() {
           recipes: recipes.length,
           newest: status.status === "ok" ? parseNewest(status.data) : null,
         }}
-      >
-        <HomeView />
-      </FlashConsole>
+      />
       <FirmwareGrid cards={cards} rails={[...railFirmware(recipes)]} total={firmwareExamples.length} />
       <BoardRow boards={rowBoards} total={boardTotal} />
+      {/* The console's typing mode (IA-r1): a question typed here is answered on the home, under the comp's sections. */}
+      <section className="home-ask console-section" aria-labelledby="ask-title">
+        <div className="console-section-head"><h2 id="ask-title" className="console-section-title">Ask</h2></div>
+        <div className="home-ask-body"><HomeView /></div>
+      </section>
       <nav className="home-more" aria-label="More ways in">
-        <Link href="/wizard">Spec wizard</Link>
+        <Link href="/wizard">Wizard</Link>
         <Link href="/compare">Compare</Link>
         <Link href="/atlas">Atlas</Link>
         <Link href="/socs">Chips</Link>

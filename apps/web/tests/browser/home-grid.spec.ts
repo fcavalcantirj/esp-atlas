@@ -35,7 +35,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     const fold = page.viewportSize()!.height;
     expect(list.length).toBe(12);                                                      // the roll follows the console (IA-r1)
     expect(fold).toBeGreaterThan(0);
-    expect(new Set(list.slice(0, 4).map((c) => c.left)).size).toBe(2);              // two columns (owner, 2026-12-03)
+    expect(new Set(list.slice(0, 6).map((c) => c.left)).size).toBe(3);              // three columns (the owner's Bold comp, 2026-12-03)
     const header = await page.locator(".site-header").boundingBox();
     expect(header!.height).toBeLessThanOrEqual(64);                                   // one header row
   });
@@ -83,12 +83,13 @@ test("the phone menu opens from the keyboard and holds the site's links", async 
   await expect(menu.getByRole("link", { name: "Firmware" })).toBeVisible();
 });
 
-// IA-r1: the ask box is the console's typing line, above the roll; the atlas is one link in the "more ways in" row.
-test("the search line sits inside the console above the roll, and the atlas is linked once", async ({ page }) => {
+// The owner's Bold comp: console, firmware, by board, nothing else between them; the ask box (IA-r1's typing mode) is its
+// own frame under the board row; the atlas is one link in the "more ways in" row.
+test("the ask frame sits under the comp's sections, and the atlas is linked once", async ({ page }) => {
   await page.goto("/");
-  const grid = (await page.locator(".home-grid").boundingBox())!;
-  const prompt = (await page.locator(".flash-console .intent-prompt").boundingBox())!;
-  expect(prompt.y + prompt.height).toBeLessThanOrEqual(grid.y);
+  const boards = (await page.locator("section.board-row").boundingBox())!;
+  const prompt = (await page.locator(".home-ask .intent-prompt").boundingBox())!;
+  expect(prompt.y).toBeGreaterThanOrEqual(boards.y + boards.height);
   await expect(page.getByLabel("Tell me what you want to build or run…")).toBeVisible();
   const atlas = await page.locator("main a[href='/atlas']").allTextContents();
   expect(atlas.map((t) => t.trim())).toEqual(["Atlas"]);

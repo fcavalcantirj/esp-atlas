@@ -73,42 +73,40 @@ test("the home's rules live in their own sheet, imported by the layout", () => {
   assert.doesNotMatch(globals, /^\.home-card\b/m, "a .home-card rule is still in globals.css");
 });
 
-test("the card's count line is the accent, and stays readable on the hover tile", () => {
-  assert.match(rule(".home-card-line"), /color:\s*var\(--accent\)/);
-  const hover = rule(".home-card:hover .home-card-line,\n.home-card:focus-visible .home-card-line");
-  const mix = hover.match(/color-mix\(in srgb, var\(--accent\) (\d+)%, var\(--fg\)\)/);
-  assert.ok(mix, hover);
+test("the roll's tiles read like the owner's Bold comp: '12 boards · ⚡ · ★ 7.5k', no corner chevron", () => {
+  assert.match(rule(".home-card-line::after"), /content:\s*"·"/);
+  assert.match(rule(".home-card-stats .rail-mark"), /order:\s*-1/);
+  assert.doesNotMatch(css, /(?:^|\n)\.home-card::after\s*\{/, "the comp's tiles carry no chevron");
 });
 
-test("the card carries the shelf's corner chevron, accent on hover", () => {
-  assert.match(rule(".home-card::after"), /content:\s*"›"/);
-  assert.match(rule(".home-card:hover::after,\n.home-card:focus-visible::after"), /color:\s*var\(--accent\)/);
-  assert.match(rule(".home-card"), /position:\s*relative/);
+test("the console's flash button is the comp's solid orange block", () => {
+  const button = rule(".flash-console .flash-action .flash-action-summary,\n.flash-console .flash-action:not(.flash-action--browser) .flash-action-summary");
+  assert.match(button, /background:\s*var\(--accent\)/);
+  assert.match(button, /color:\s*var\(--bg\)/);
 });
 
 const CARD = ".home-card";
-const CARD_HOVER = ".home-card:hover,\n.home-card:focus-visible";
 const CONSOLE = ".flash-console";
 const BOARD_TILE = ".board-tile";
-// [what, foreground (selector, property), background (selector, property) or a token] — the home after IA-r1 (2026-12-03).
+const BUTTON = ".flash-console .flash-action .flash-action-summary,\n.flash-console .flash-action:not(.flash-action--browser) .flash-action-summary";
+const PATH_TEXT = ".console-fw-text, .console-recipe-line, .console-leaders, .console-board-caption";
+// [what, foreground (selector, property), background (selector, property) or a token]: the owner's Bold comp (2026-12-03).
 const PAIRS: [string, [string, string], [string, string] | string][] = [
   ["console sentence", [CONSOLE, "color"], [CONSOLE, "background"]],
   ["console titlebar", [".console-titlebar", "color"], [CONSOLE, "background"]],
   ["console board slot (inverted box)", [".console-slot--board select", "color"], [".console-slot--board select", "background-color"]],
   ["console pane title", [".console-pane-title", "color"], [CONSOLE, "background"]],
-  ["console pane meta", [".console-pane-meta", "color"], [CONSOLE, "background"]],
+  ["console path text", [PATH_TEXT, "color"], [CONSOLE, "background"]],
   ["console status", [".console-status", "color"], [CONSOLE, "background"]],
   ["console monogram", [".console-mark--monogram", "color"], [".console-mark--monogram", "background"]],
+  ["console flash button", [BUTTON, "color"], [BUTTON, "background"]],
+  ["console open recipe", [".console-open-recipe", "color"], [CONSOLE, "background"]],
   ["console live line", [".console-live", "color"], [CONSOLE, "background"]],
-  ["console pane link on hover", [".console-pane--link", "color"], [".console-pane--link:hover, .console-pane--link:focus-visible", "background"]],
   ["section \"All\" link", [".console-section-all", "color"], "bg"],
   ["roll tile name", [CARD, "color"], [CARD, "background"]],
-  ["roll tile name on hover", [CARD, "color"], [CARD_HOVER, "background"]],
-  ["roll tile count line", [".home-card-line", "color"], [CARD, "background"]],
-  ["roll tile count line on hover", [".home-card:hover .home-card-line,\n.home-card:focus-visible .home-card-line", "color"], [CARD_HOVER, "background"]],
+  ["roll tile meta", [".home-card-meta", "color"], [CARD, "background"]],
   ["roll rail mark", [".rail-mark", "color"], [CARD, "background"]],
   ["roll glance", [".popularity-glance", "color"], [CARD, "background"]],
-  ["roll glance on hover", [".popularity-glance", "color"], [CARD_HOVER, "background"]],
   ["roll monogram", [".home-card-mark--monogram", "color"], [".home-card-mark--monogram", "background"]],
   ["board tile name", [BOARD_TILE, "color"], [BOARD_TILE, "background"]],
   ["board tile count", [".board-tile-count", "color"], [BOARD_TILE, "background"]],
