@@ -1,0 +1,23 @@
+{
+ "about": "The admit lane's candidate sources beyond the Launcher catalog (SPEC-espatlas-jr.md \u00a73b, 'The esp-web-tools manifest source'). Changing a query or the cap is a reviewed PR. JR_ADMIT_EWT=0 and JR_ADMIT_DISCOVER=0 turn a source off.",
+ "ewt_manifest": {
+  "queries": [
+   {
+    "id": "manifest-json",
+    "q": "\"chipFamily\" \"parts\" filename:manifest.json"
+   },
+   {
+    "id": "install-button",
+    "q": "esp-web-install-button extension:html"
+   }
+  ],
+  "search_calls_per_tick": 1,
+  "per_page": 100,
+  "max_pages": 10
+ },
+ "discover_board": {
+  "qualifiers": "in:name,description,readme",
+  "search_calls_per_tick": 1,
+  "per_page": 30
+ }
+}

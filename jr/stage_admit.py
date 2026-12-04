@@ -22,6 +22,7 @@ from pathlib import Path
 
 import re
 
+import admit_sources
 import board_alias
 import derive
 import device_evidence
@@ -320,7 +321,8 @@ def launcher_queue(catalog: list, led: dict, cat_repos: set, now, pending=None,
         groups.setdefault(key, []).append(e)
     undecided, decided, tail = [], [], []
     for (kind, k), es in groups.items():
-        rep = sorted(es, key=lambda e: (-_downloads(e), e.get("name") or "", e.get("github") or ""))[0]
+        rep = sorted(es, key=lambda e: (-_downloads(e), bool(e.get("source")), e.get("name") or "",
+                                       e.get("github") or ""))[0]   # a launcher entry represents its repo
         item = (-sum(_downloads(e) for e in es), rep.get("name") or "", rep.get("github") or "", k, rep)
         if kind == "unkeyed":
             decided.append(item)
@@ -349,6 +351,19 @@ def launcher_queue(catalog: list, led: dict, cat_repos: set, now, pending=None,
     tail.sort(key=lambda t: t[:3])
     top = f"{undecided[0][3]}, {-undecided[0][0]} downloads" if undecided else "none"
     return [t[4] for t in undecided + decided + tail], len(undecided), top
+
+
+LAUNCHER = "launcher"
+
+
+def _family(entry: dict) -> str:
+    """The source family a candidate prints: `launcher` (the default, also a submission), else the part of its
+    `source` before the colon (`ewt-manifest:manifest-json` -> `ewt-manifest`)."""
+    return (entry.get("source") or LAUNCHER).split(":", 1)[0]
+
+
+def _family_order(fam: str):
+    return (fam != LAUNCHER, fam)
 
 
 def _catalogued_ids(led: dict, now) -> dict:
@@ -404,6 +419,34 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
     if not isinstance(catalog, list):
         return tick.StageResult("admit", paths=[], summary="catalog unreadable: not a list",
                                 admitted=0, rejects={}, needs_human=True)
+
+    # The esp-web-tools manifest source (SPEC-espatlas-jr.md §3b): one counted search page per tick, its hits
+    # joined to the launcher catalog so the queue below groups, dedupes and orders them with it.
+    source_lines = []
+    if str((ctx.env or {}).get(admit_sources.SWITCH, "")).strip() == "0":
+        source_lines.append(f"{admit_sources.EWT}: off ({admit_sources.SWITCH}=0)")
+    else:
+        try:
+            ewt, err = admit_sources.fetch_ewt(ctx.gh, ctx.now, admit_sources.load()["ewt_manifest"])
+        except BudgetExceeded as e:
+            ewt, err = [], f"stopped: {e}"
+        if err:
+            source_lines.append(f"{admit_sources.EWT}: search failed ({err})")
+        catalog = list(catalog) + ewt
+    # The zero-firmware board source (§3b): one counted search for one board with no recipe, rotating by hour.
+    discover_cfg = admit_sources.load().get("discover_board")      # no section: the source is not configured
+    if str((ctx.env or {}).get(admit_sources.DISCOVER_SWITCH, "")).strip() == "0":
+        source_lines.append(f"{admit_sources.DISCOVER}: off ({admit_sources.DISCOVER_SWITCH}=0)")
+    elif discover_cfg:
+        try:
+            found, board, err = admit_sources.fetch_discover(ctx.gh, ctx.now, ctx.root, discover_cfg)
+        except BudgetExceeded as e:
+            found, board, err = [], None, f"stopped: {e}"
+        if err:
+            source_lines.append(f"{admit_sources.DISCOVER}: {board + ' ' if board else ''}search failed ({err})")
+        elif board:
+            source_lines.append(f"{admit_sources.DISCOVER}: {board} ({len(found)} hits)")
+        catalog = list(catalog) + found
 
     pending = pending_prs.of(ctx)   # what an open or vetoed tick PR holds (from its own file list)
     led = memory.load(ctx.ledger_path)   # read-only here; writes below honor dry-run
@@ -559,12 +602,23 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
     atlas = board_alias.atlas_boards(ctx.root) if submissions else {}
     queue, backlog, top = launcher_queue(catalog, led, cat_repos, ctx.now, pending,
                                          seed=ctx.now.strftime("%Y-%m-%dT%H"))
-    lines.append(f"backlog {backlog} undecided (top: {top})")
+    by_source: dict = {}
+    for e in queue[:backlog]:
+        fam = _family(e)
+        by_source[fam] = by_source.get(fam, 0) + 1
+    mixed = any(k != LAUNCHER for k in by_source)
+    lines.append(f"backlog {backlog} undecided (top: {top})"
+                 + (" · by source: " + ", ".join(f"{k} {by_source[k]}" for k in sorted(by_source, key=_family_order))
+                    if mixed else ""))
+    lines.extend(source_lines)
+    skips_by_family: dict = {}
     entries = [dict(e) for e in submissions] + [dict(e) for e in queue]
 
     for entry in entries:
         flush_note()          # the previous entry reached a decision (a break never gets here)
         issue = entry.get("issue")
+        launcher_skips = skips_by_family.setdefault(_family(entry), {})   # the skip aggregate is per source
+        src_note = f" (source: {entry['source']})" if entry.get("source") and not issue else ""
         if issue and not entry.get("github"):
             reject("invalid")
             _answer(ctx, slug, issue, _verdict_text("invalid: no github.com/owner/repo URL in the issue", False, False))
@@ -741,7 +795,9 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
                 break
             if pre_ev.get("ok"):
                 atlas = atlas or board_alias.atlas_boards(ctx.root)
-                built_board, built_signal = device_evidence.board_from_targets(pre_ev, atlas)
+                src = entry.get("source") or ""
+                prefer = src.split(":", 1)[1] if _family(entry) == admit_sources.DISCOVER else None
+                built_board, built_signal = device_evidence.board_from_targets(pre_ev, atlas, prefer=prefer)
                 if built_board:
                     hint_board, evidence = built_board, built_signal
                     res = scorer.score_entry(entry, meta, cat_repos, cat_toks, cat_ids,
@@ -832,7 +888,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
             needs_human = True
         if ctx.dry_run:
             lines.append(f"{out_id}: would admit{' (needs_human)' if res.get('needs_human') else ''}"
-                         + (f" (submission #{issue})" if issue else ""))
+                         + (f" (submission #{issue})" if issue else "") + src_note)
             would_admit += 1
             would(str(fmd.relative_to(ctx.root)), "*", out_id)
             rdir = ctx.root / "data" / "recipes" / f"{rec['board']}__{out_id}"
@@ -906,14 +962,16 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
                       "evidence": ev, "needs_human": bool(res.get("needs_human")), "submission": issue})
         admitted += 1
         lines.append(f"{out_id}: +record{' (needs_human)' if res.get('needs_human') else ''}"
-                     + (f" (submission #{issue})" if issue else ""))
+                     + (f" (submission #{issue})" if issue else "") + src_note)
         if issue:
             _answer(ctx, slug, issue, _verdict_text(None, True, bool(res.get("needs_human")), f"{rec['board']}__{out_id}"))
     else:
         flush_note()          # the last entry reached a decision
-    if launcher_skips:
-        total = sum(launcher_skips.values())
-        lines.append(f"skipped {total} launcher repos: " + ", ".join(f"{k} {v}" for k, v in sorted(launcher_skips.items(), key=lambda kv: (-kv[1], kv[0]))))
+    for fam in sorted(skips_by_family, key=_family_order):
+        skips = skips_by_family[fam]
+        if skips:
+            lines.append(f"skipped {sum(skips.values())} {fam} repos: "
+                         + ", ".join(f"{k} {v}" for k, v in sorted(skips.items(), key=lambda kv: (-kv[1], kv[0]))))
     summary = "; ".join(lines) if lines else "no candidates"
     if decided and lines:
         summary += f" ({decided} already decided, skipped)"

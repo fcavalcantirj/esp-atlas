@@ -269,8 +269,8 @@ def test_pr_fix_dispatch_needs_the_reviewed_flag_and_no_kill_variable(tmp_path):
     assert cw.pr_fix_dispatch_allowed(tmp_path / "missing.json", {}) is False
 
 
-def test_heal_prs_are_reviewed_by_the_agent_too():
-    assert not any(p == "jr/heal-" for p in ar.SKIP_PREFIXES)
+def test_heal_and_resolver_prs_are_reviewed_by_the_agent_too():
+    assert "heal" not in ar.SKIP_KINDS and "resolver" not in ar.SKIP_KINDS
 
 
 # --- the hourly tick runs the chores ---------------------------------------------------------------------
@@ -1380,3 +1380,24 @@ def test_a_persons_pr_is_only_commented_on_never_closed():
     gh = GiveUpGh()
     chores._give_up_on_pr(gh, _abandoned("feat/x", n=1822))
     assert [c[:2] for c in gh.calls] == [("pr", "comment")] and "jr-timeout" not in str(gh.calls)
+
+
+# ops/runner/ (docs/handovers/2026-11-30-jr-runner-job-user): the daily line counts the jobs that run as the unprivileged
+# runner user, from the receipts its units leave in a shared, group-readable directory.
+def test_the_daily_line_counts_the_jobs_that_ran_as_the_runner_user(tmp_path, monkeypatch):
+    import os
+    from datetime import datetime, timezone
+    now = datetime(2026, 12, 3, 12, tzinfo=timezone.utc)
+    (tmp_path / "tick.ran").write_text("success 2026-12-03T11:00:05Z\n")
+    (tmp_path / "counts.ran").write_text("success 2026-12-01T11:07:05Z\n")
+    stale = now.timestamp() - 3 * 3600                                  # counts is hourly: 3 h old is not running
+    os.utime(tmp_path / "counts.ran", (stale, stale))
+    os.utime(tmp_path / "tick.ran", (now.timestamp() - 600, now.timestamp() - 600))
+    (tmp_path / "lab.ran").write_text("running 2026-11-30T10:00:00Z\n")  # the long-running service: started, not stopped
+    os.utime(tmp_path / "lab.ran", (stale - 86400 * 3, stale - 86400 * 3))
+    monkeypatch.setenv("JR_RUNNER_RECEIPTS", str(tmp_path))
+    assert chores.jobs_line(now) == "jobs as jr: 2/10"
+    (tmp_path / "lab.ran").write_text("failed stopped 2026-12-03T09:00:00Z\n")
+    assert chores.jobs_line(now) == "jobs as jr: 1/10"
+    monkeypatch.delenv("JR_RUNNER_RECEIPTS")
+    assert chores.jobs_line(now) == "jobs as jr: ?/10"

@@ -538,6 +538,33 @@ def test_the_home_order_rides_the_commit_when_written_and_never_aborts(wt_dir):
     assert called == []                                                               # never on a dry run
 
 
+def test_the_recipes_seen_file_rides_the_commit_when_written_and_never_aborts(wt_dir):
+    """SPEC-monetization.md §7: docs/telemetry/recipes-seen.json joins the tick's commit like the home order."""
+    calls = []
+    def seen(root, date):
+        calls.append((root, date))
+        (root / "docs" / "telemetry").mkdir(parents=True, exist_ok=True)
+        (root / "docs" / "telemetry" / "recipes-seen.json").write_text("{}\n")
+        return "docs/telemetry/recipes-seen.json"
+    r = run(git=git_ok(wt_dir), gh=gh_ok(), recipes_seen=seen)
+    assert not r.aborted and calls == [(wt_dir, "2026-09-05")]
+    assert "docs/telemetry/recipes-seen.json" in r.paths
+    r = run(git=git_ok(wt_dir), gh=gh_ok(), recipes_seen=lambda root, date: None)      # nothing new: nothing joins
+    assert "docs/telemetry/recipes-seen.json" not in r.paths
+    def boom(root, date):
+        raise RuntimeError("unreadable")
+    r = run(git=git_ok(wt_dir), gh=gh_ok(), recipes_seen=boom)
+    assert not r.aborted and any("recipes seen failed" in w for w in r.warnings)
+    called = []
+    run(dry_run=True, git=git_ok(wt_dir), gh=gh_ok(), recipes_seen=lambda root, date: called.append(1))
+    assert called == []                                                               # never on a dry run
+
+
+def test_main_wires_the_recipes_seen_hook():
+    import inspect
+    assert "recipes_seen=default_recipes_seen" in inspect.getsource(tick.main)
+
+
 # --- demand steering (SPEC-demand-steering.md) -------------------------------------------------
 
 def _demand_snap(stale=False, age_days=0, items=None, date="2026-09-05"):

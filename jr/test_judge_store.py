@@ -1,0 +1,103 @@
+"""GUARD store, report and act (jr/judge_store.py) on fakes: no network, no git, no posting."""
+from __future__ import annotations
+
+import json
+from datetime import date, timedelta
+
+import judge_detect as jd
+import judge_store as js
+
+TODAY = date(2026, 12, 4)
+END = TODAY - timedelta(days=3)
+TH = {**jd.load_thresholds()}
+
+
+def fake_ex(clicks_per_day=lambda i: 20):
+    def ex(slug, args):
+        if slug == "GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY":
+            dims, start = args["dimensions"], date.fromisoformat(args["startDate"])
+            n = (date.fromisoformat(args["endDate"]) - start).days + 1
+            if dims == ["date"]:
+                return {"rows": [{"keys": [(start + timedelta(i)).isoformat()], "clicks": clicks_per_day(i), "impressions": 300} for i in range(n)]}
+            if dims == ["page"]:
+                return {"rows": [{"keys": ["https://esp-atlas.com/firmware/bruce"], "clicks": 90, "impressions": 900, "ctr": 0.1, "position": 6.2},
+                                 {"keys": ["https://esp-atlas.com/parts/quiet/"], "clicks": 0, "impressions": 3, "ctr": 0, "position": 40}]}
+            if dims == ["query"]:
+                return {"rows": [{"keys": ["bruce esp"], "clicks": 30, "impressions": 300, "ctr": 0.1, "position": 8.6}]}
+            if dims == ["page", "date"]:
+                return {"rows": [{"keys": ["https://esp-atlas.com/firmware/bruce", (start + timedelta(i)).isoformat()], "clicks": 3} for i in range(n)]}
+            if dims == ["page", "query"]:
+                return {"rows": [{"keys": ["https://esp-atlas.com/firmware/bruce", "bruce esp"], "impressions": 306},
+                                 {"keys": ["https://esp-atlas.com/firmware/bruce", "bruce flasher"], "impressions": 7}]}
+        if slug == "GOOGLE_ANALYTICS_RUN_REPORT":
+            dims = [d["name"] for d in args["dimensions"]]
+            start = date.fromisoformat(args["dateRanges"][0]["startDate"])
+            if dims == ["date"]:
+                flashes = "andGroup" in args["dimensionFilter"]
+                vals = ["2"] if flashes else ["15", "12"]
+                days = [i for i in range(63) if not (flashes and i == 10)]   # no row on day 10: no flash that day
+                return {"rows": [{"dimensionValues": [{"value": (start + timedelta(i)).strftime("%Y%m%d")}],
+                                  "metricValues": [{"value": v} for v in vals]} for i in days]}
+            return {"rows": [{"dimensionValues": [{"value": "/firmware/bruce"}], "metricValues": [{"value": "40"}, {"value": "33"}]}]}
+        raise AssertionError(slug)
+    return ex
+
+
+def fake_fetch(url):
+    if url.endswith("/broken"):
+        return 500, ""
+    return 200, "<html><title>Bruce — flash guide, 12 boards · esp-atlas</title></html>"
+
+
+def test_the_snapshot_holds_the_site_series_pages_queries_and_status():
+    snap = js.snapshot(fake_ex(), TODAY, "sc-domain:esp-atlas.com", "properties/1", fetch=fake_fetch, th=TH)
+    assert snap["gsc_end"] == END.isoformat() and len(snap["site_daily"]) == 63
+    assert snap["site_daily"][END.isoformat()] == {"clicks": 20, "impressions": 300, "engaged": 15, "users": 12, "flashes": 2}
+    assert snap["site_daily"][(END - timedelta(days=52)).isoformat()]["flashes"] == 0     # a quiet day is 0, not missing
+    assert [p["page"] for p in snap["pages_28d"]] == ["/firmware/bruce", "/parts/quiet"]
+    assert list(snap["page_daily"]) == ["/firmware/bruce"] and snap["page_top_query"] == {"/firmware/bruce": ["bruce esp", 306]}
+    assert snap["indexed_proxy"] == 2
+    assert {c["url"]: c["status"] for c in snap["status"]} == {"/": 200, "/firmware/bruce": 200, "/parts/quiet": 200}
+    assert snap["status"][1]["title"].startswith("Bruce")
+
+
+def test_a_real_drop_alarms_freezes_align_for_the_day_and_says_what_moved(tmp_path):
+    drop = js.snapshot(fake_ex(lambda i: 30 if i < 56 else 12), TODAY, "s", "p", fetch=fake_fetch, th=TH)
+    recent = [{"sha": "a1", "day": "2026-11-30", "subject": "feat(jr): tick", "paths": ["data/firmware/bruce/firmware.md"],
+               "pages": ["/firmware/bruce"]}]
+    result = js.evaluate(drop, None, recent, TH, set())
+    assert result["level"] == "ALARM" and result["site"]["metrics"]["clicks"]["level"] == "ALARM"
+    actions = js.act(result, TODAY, tmp_path, dry_run=False)
+    assert (tmp_path / "align-freeze-2026-12-04.json").exists() and actions[0].startswith("ALIGN frozen for 2026-12-04")
+    text = js.daily_text(drop, result, actions, [])
+    assert "ALARM -20% (both comparisons)" in text and "min base 100/7d" in text
+    assert "ALIGN detection: no page whose top query differs" in text and "shipped yesterday: nothing" in text
+
+
+def test_a_dry_run_or_a_calm_day_acts_on_nothing(tmp_path):
+    calm = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH)
+    result = js.evaluate(calm, None, [], TH, set())
+    assert result["level"] == "OK" and js.act(result, TODAY, tmp_path, dry_run=False) == []
+    assert not list(tmp_path.iterdir())
+
+
+def test_changes_map_records_to_pages_and_flag_web_deploys():
+    log = ("@@ a1 2026-11-30T10:00:00+00:00 feat(jr): tick 2026-11-30\ndata/firmware/bruce/firmware.md\n"
+           "@@ b2 2026-11-29T09:00:00+00:00 feat(web): home\napps/web/app/page.tsx\n")
+    got = js.changes(log)
+    assert got[0]["pages"] == ["/firmware/bruce"] and got[1]["paths"] == ["apps/web/app/page.tsx"] and got[1]["day"] == "2026-11-29"
+
+
+def test_the_weekly_report_gives_the_curve_and_a_one_line_verdict():
+    up = js.snapshot(fake_ex(lambda i: 10 if i < 56 else 30), TODAY, "s", "p", fetch=fake_fetch, th=TH)
+    text = js.weekly_text(up, [], TH)
+    assert text.splitlines()[0].startswith("GUARD weekly 2026-12-04: the week is ") and "8 weeks:" in text
+
+
+def test_the_tick_copies_each_missing_snapshot_into_git(tmp_path):
+    state, repo = tmp_path / "state", tmp_path / "repo"
+    state.mkdir(); repo.mkdir()
+    (state / "judge-2026-12-03.json").write_text("{}")
+    (state / "judge-2026-12-04.json").write_text("{}")
+    (repo / "2026-12-03.json").write_text("{}")
+    assert [(s.name, d.name) for s, d in js.pending_snapshots(repo, state)] == [("judge-2026-12-04.json", "2026-12-04.json")]

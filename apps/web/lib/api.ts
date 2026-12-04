@@ -168,6 +168,8 @@ export interface RecipeClaim {
   platformio_version: string;
 }
 
+import type { RecipeTested } from "./lab-badge";
+
 export interface RecipeFlash {
   method: string | null;
   manifest_url: string | null;
@@ -194,6 +196,8 @@ export interface Recipe {
   sources: SourceEntry[];
   /** Present only on status "build-target". */
   claim?: RecipeClaim | null;
+  /** The hardware lab's cited fact (jr/lab): this exact version booted on a listed board. lib/lab-badge.ts. */
+  tested?: RecipeTested | null;
 }
 
 export type PartType = "soc" | "module" | "board";

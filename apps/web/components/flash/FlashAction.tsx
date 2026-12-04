@@ -3,7 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import HelpTip from "@/components/HelpTip";
 import TrackedLink from "@/components/TrackedLink";
+import LabTestedBadge from "@/components/LabTestedBadge";
 import TrustTierBadge from "@/components/TrustTierBadge";
+import { labBadge } from "@/lib/lab-badge";
 import type { Recipe } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { ensureEspWebTools, isManifest, manifestUrlFor, type FlashHandoff, type Manifest } from "@/lib/esp-web-tools";
@@ -38,6 +40,8 @@ interface FlashActionProps {
   usbConnector?: string | null;
   /** The board's cited `download_mode` (board page), for the plug-in hint. Absent -> generic BOOT line. */
   downloadMode?: DownloadMode | null;
+  /** The summary's own words where the caller names the action differently (the home console's button). */
+  summaryTitle?: string;
 }
 
 function chips(manifest: Manifest): string {
@@ -97,6 +101,7 @@ export default function FlashAction({
   handoff,
   usbConnector = null,
   downloadMode = null,
+  summaryTitle,
 }: FlashActionProps) {
   const [preflight, setPreflight] = useState<FlashPhase>({ kind: "closed" });
   const [consent, setConsent] = useState(false);
@@ -238,7 +243,7 @@ export default function FlashAction({
       }}
     >
       <summary className="flash-action-summary">
-        <span className="flash-action-title">{broken ? `${targetName} — not installable` : `Flash ${targetName}`}</span>
+        <span className="flash-action-title">{broken ? `${targetName} — not installable` : summaryTitle ?? `Flash ${targetName}`}</span>
         <span className="flash-action-tags">
           {!broken && (
             <span className="flash-action-tag">
@@ -277,6 +282,12 @@ export default function FlashAction({
             ? `${phase.claim} esp-atlas offers no install for it — no in-browser flash, no terminal command, no flasher handoff.`
             : DISCLAIMER}
         </p>
+
+        {!broken && labBadge(recipe, boardName) && (
+          <p className="flash-lab-tested">
+            <LabTestedBadge recipe={recipe} boardName={boardName} />
+          </p>
+        )}
 
         {caveat && (
           <p className="flash-caveat" role="note" aria-label="Caveat from this recipe">

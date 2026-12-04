@@ -85,3 +85,30 @@ name-match is imprecise both directions:
 ## Order (Felipe: coverage first)
 1. **Phase 1** — remove the gate + recipe `tested` field + replacement test → **CI green**.
 2. **Phase 2** — routing precision → resolves the wifi6 hijack + the 3 unroutable names.
+
+## Amendment 2026-11-30: the hardware lab's `tested` (supersedes the sketch above)
+
+The sketch above (`works|broken|untested`, `via: website-flash|physical|report`) never entered the schema. The first
+writer of `tested` is the hardware lab (`jr/lab/`, docs/handovers/2026-11-30-jr-hardware-lab). Its shape is the one
+in `schema/recipe.schema.json`:
+- `status` is `boots | broken`. **`boots` means it booted, never "works"**, and the lab never writes `works`.
+- `via` is `lab`.
+- The fields are `as_of`, `version`, `asset_url`, `sha256`, `offset`, `board_serial`, `log_url` (a raw URL at a
+  40-hex commit sha in this repository: the immutable capture), `capture_seconds` and `resets`.
+
+Rules:
+- **Cite-or-omit.** `tested.asset_url` and `tested.log_url` each need a sources[] row whose url IS that value
+  (`esp_atlas_core.validate`).
+- **The recipe's `status` tier is never changed by `tested`.**
+- **Re-check from trusted code.** Every `tested` that a PR adds or changes is re-checked by `scripts/check_lab.py`
+  (human-only), from main's and the jr-trusted tag's code. It re-fetches the asset and re-hashes it, re-fetches the
+  log and re-judges its capture, and checks the board serial against `jr/lab_boards.json`.
+- **A fetch failure is INCONCLUSIVE, never a verdict.**
+- **What a lab PR may change.** A `jr/lab-*` PR (kind `lab`, switch `lab_automerge`, kill `JR_LAB`) may change only:
+  - `tested`;
+  - `flash` (adding a release-bin rail equal to the tested asset);
+  - appended sources[] rows for those fields;
+  - `verified_at`;
+  - files under `docs/lab/`.
+- **`broken` needs more.** It requires the parking image to boot before and after, and a second flash that
+  reproduces the failure.

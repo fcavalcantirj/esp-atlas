@@ -84,10 +84,11 @@ def test_verdict_for_head_takes_the_newest_comment_naming_that_head():
 def test_candidates_are_open_non_draft_code_prs_without_a_verdict_for_their_head_oldest_first():
     prs = [pr(5, updated="2026-11-18T02:00:00Z"), pr(6, branch="jr/tick-20261118-0100"), pr(7, branch="jr/research-abc"),
            pr(8, draft=True), pr(9, labels=("review-fallback",)), pr(10, updated="2026-11-18T00:30:00Z"),
-           pr(11, head=HEAD2, updated="2026-11-18T00:00:00Z"), pr(12, branch="jr/heal-deadbeef")]
+           pr(11, head=HEAD2, updated="2026-11-18T00:00:00Z"), pr(12, branch="jr/heal-deadbeef"),
+           pr(13, branch="jr/research-resolver-0cc6631792bcf99e9934f54b", updated="2026-11-18T03:00:00Z")]
     comments = {11: [{"user": BOT, "body": ar.render_comment(verdict("PASS", head=HEAD2), "subscription")}],
                 10: [{"user": BOT, "body": ar.render_comment(verdict("PASS", head="d" * 40), "subscription")}]}   # stale: another head
-    assert [p["number"] for p in ar.candidates(prs, comments)] == [10, 12, 5]       # a heal PR is code too
+    assert [p["number"] for p in ar.candidates(prs, comments)] == [10, 12, 5, 13]   # heal and resolver PRs are code too
 
 
 def test_a_pr_reviewed_before_whose_head_moved_is_reviewed_before_the_ones_never_looked_at():
@@ -424,12 +425,13 @@ def test_once_json_emits_structured_stdout_and_routes_human_output_to_stderr(mon
     # Case 1: reviewed -> stdout is clean JSON without internal state, human line goes to stderr
     monkeypatch.setattr(ar, "default_gh", FakeGh([pr(5)]))
     monkeypatch.setattr(ar, "make_git", lambda _c: fake_git)
+    monkeypatch.setattr(ar, "make_model_review", lambda **_k: (lambda n, h, wt: None))   # the delegate lane alone
     monkeypatch.setattr(ar, "make_delegate", lambda _d, _p: delegate_answering({"verdict": "PASS"}, verdict("PASS")))
     rc = ar.main(["once", "--json", "--checkout", str(checkout), "--delegate", str(delegate_path), "--state", str(state_path)])
     assert rc == 0
     cap = capsys.readouterr()
     doc = json.loads(cap.out)
-    assert doc == {"outcome": "reviewed", "pr": 5, "head": HEAD, "verdict": "PASS"}
+    assert doc == {"outcome": "reviewed", "pr": 5, "head": HEAD, "verdict": "PASS", "provider": "anthropic"}
     assert "state" not in doc
     assert "posted (subscription lane)" in cap.err
 
@@ -438,7 +440,7 @@ def test_once_json_emits_structured_stdout_and_routes_human_output_to_stderr(mon
     rc = ar.main(["once", "--json", "--checkout", str(checkout), "--delegate", str(delegate_path), "--state", str(state_path)])
     assert rc == 0
     cap = capsys.readouterr()
-    assert json.loads(cap.out) == {"outcome": "noop", "pr": None, "head": None, "verdict": None}
+    assert json.loads(cap.out) == {"outcome": "noop", "pr": None, "head": None, "verdict": None, "provider": None}
     assert "nothing to review" in cap.err
 
     # Case 3: busy
@@ -447,13 +449,14 @@ def test_once_json_emits_structured_stdout_and_routes_human_output_to_stderr(mon
     rc = ar.main(["once", "--json", "--checkout", str(checkout), "--delegate", str(delegate_path), "--state", str(state_path)])
     assert rc == 0
     cap = capsys.readouterr()
-    assert json.loads(cap.out) == {"outcome": "busy", "pr": 6, "head": HEAD2, "verdict": None}
+    assert json.loads(cap.out) == {"outcome": "busy", "pr": 6, "head": HEAD2, "verdict": None, "provider": None}
     assert "busy" in cap.err
 
 
-def test_skip_prefixes_come_from_kinds_registry():
+def test_skipped_kinds_come_from_the_kinds_registry_and_resolver_prs_are_reviewed():
     import kinds
-    assert ar.SKIP_PREFIXES == (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.DEMAND_PREFIX)
+    assert ar.SKIP_KINDS == ("tick", "bf", "bt", "research", "demand", "lab")
+    assert all(k in kinds.KINDS for k in ar.SKIP_KINDS) and "resolver" not in ar.SKIP_KINDS
     # Verify agent_review actually imports kinds instead of keeping its own literals
     assert getattr(ar, "kinds", None) is kinds
 

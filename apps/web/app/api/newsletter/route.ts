@@ -14,6 +14,6 @@ export async function POST(request: Request): Promise<Response> {
   } catch {
     return Response.json({ error: "invalid" }, { status: 400 });
   }
-  const reply = await signup(body, nl.cfg, nl.provider);
+  const reply = await signup(body, nl.cfg, nl.mailer);
   return Response.json(reply.body, { status: reply.status, headers: { "cache-control": "private, no-store" } });
 }

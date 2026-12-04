@@ -1,0 +1,207 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x403cd9c7
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30c0
+entry 0x403c88b8
+[PSRAM] init=0 found=0 total=0 free=0 | internal free=108628 largest=61428
+E (1241) esp_littlefs: ./managed_components/joltwallet__littlefs/src/littlefs/lfs.c:1383:error: Corrupted dir pair at {0x1, 0x0}
+
+E (1242) esp_littlefs: mount failed,  (-84)
+E (1246) esp_littlefs: Failed to initialize LittleFS
+SDCard in a different Bus, sdcardSPI failed to mount
+SDCard in a different Bus, using sdcardSPI instance
+SDCARD NOT mounted, check wiring and format
+Pins: SCK=40, MISO=39, MOSI=14, CS=12
+{
+  "priColor": "a80f",
+  "secColor": "880f",
+  "bgColor": "0",
+  "themeFile": "",
+  "themeOnSd": 0,
+  "dimmerSet": 60,
+  "bright": 100,
+  "automaticTimeUpdateViaNTP": true,
+  "tmz": 0,
+  "dst": false,
+  "clock24hr": true,
+  "soundEnabled": 1,
+  "soundVolume": 100,
+  "wifiAtStartup": 0,
+  "instantBoot": 0,
+  "keyboardLang": "QWERTY",
+  "ledBright": 50,
+  "ledColor": "960064",
+  "ledBlinkEnabled": 1,
+  "ledEffect": 0,
+  "ledEffectSpeed": 5,
+  "ledEffectDirection": 1,
+  "webUI": {
+    "user": "admin",
+    "pwd": "bruce"
+  },
+  "webUISessions": {},
+  "wifiAp": {
+    "ssid": "BruceNet",
+    "pwd": "brucenet"
+  },
+  "wifiMAC": "",
+  "TerminalLog": true,
+  "evilWifiNames": [],
+  "evilWifiEndpoints": {
+    "getCredsEndpoint": "/creds",
+    "setSsidEndpoint": "/ssid",
+    "showEndpoints": true,
+    "allowSetSsid": true,
+    "allowGetCreds": true,
+    "gatewayIp": "172.0.0.1"
+  },
+  "evilWifiPasswordMode": 0,
+  "wifi": {},
+  "startupApp": "",
+  "startupAppJSInterpreterFile": "",
+  "wigleBasicToken": "",
+  "wdgwarsApiKey": "your 64-char hex key from wdgwars.pl/profile",
+  "devMode": 0,
+  "colorInverted": 1,
+  "mainMenuStyle": 0,
+  "badUSBBLEKeyboardLayout": 0,
+  "badUSBBLEKeyDelay": 10,
+  "badUSBBLEShowOutput": true,
+  "disabledMenus": [],
+  "qrCodes": [
+    {
+      "menuName": "Bruce AP",
+      "content": "WIFI:T:WPA;S:BruceNet;P:brucenet;;"
+    },
+    {
+      "menuName": "Bruce Wiki",
+      "content": "https://github.com/pr3y/Bruce/wiki"
+    },
+    {
+      "menuName": "Bruce Site",
+      "content": "https://bruce.computer"
+    },
+    {
+      "menuName": "Rickroll",
+      "content": "https://youtu.be/dQw4w9WgXcQ"
+    }
+  ]
+}SDCard in a different Bus, sdcardSPI failed to mount
+SDCard in a different Bus, using sdcardSPI instance
+SDCARD NOT mounted, check wiring and format
+Pins: SCK=40, MISO=39, MOSI=14, CS=12
+{
+  "70:AF:09:DF:B4:FC": {
+    "rot": 1,
+    "irTx": 44,
+    "irTxRepeats": 0,
+    "irRx": 1,
+    "rfTx": 2,
+    "rfRx": 1,
+    "rfModule": 0,
+    "rfFreq": 433.92,
+    "rfFxdFreq": 1,
+    "rfScanRange": 3,
+    "bleName": "Keyboard_b4",
+    "rfidModule": 0,
+    "gpsBaudrate": 9600,
+    "iButton": 0,
+    "CC1101_Pins": {
+      "sck": 40,
+      "miso": 39,
+      "mosi": 14,
+      "cs": 1,
+      "io0": 2,
+      "io2": -1
+    },
+    "NRF24_Pins": {
+      "sck": 40,
+      "miso": 39,
+      "mosi": 14,
+      "cs": 1,
+      "io0": 2,
+      "io2": -1
+    },
+    "PN532_Pins": {
+      "sck": 40,
+      "miso": 39,
+      "mosi": 14,
+      "cs": 1,
+      "io0": -1,
+      "io2": -1
+    },
+    "SDCard_Pins": {
+      "sck": 40,
+      "miso": 39,
+      "mosi": 14,
+      "cs": 12,
+      "io0": -1,
+      "io2": -1
+    },
+    "W5500_Pins": {
+      "sck": 40,
+      "miso": 39,
+      "mosi": 14,
+      "cs": 1,
+      "io0": 2,
+      "io2": -1
+    },
+    "LoRa_Pins": {
+      "sck": 40,
+      "miso": 39,
+      "mosi": 14,
+      "cs": 5,
+      "io0": 3,
+      "io2": 4
+    },
+    "ST25R_Pins": {
+      "sck": -1,
+      "miso": -1,
+      "mosi": -1,
+      "cs": -1,
+      "io0": -1,
+      "io2": -1
+    },
+    "i2c_bus": {
+      "sda": 2,
+      "scl": 1
+    },
+    "uart_bus": {
+      "rx": -1,
+      "tx": -1
+    },
+    "GPS_bus": {
+      "rx": -1,
+      "tx": -1
+    },
+    "badusb_bus": {
+      "rx": 1,
+      "tx": 2
+    },
+    "speaker_bus": {
+      "bclk": 41,
+      "ws": 43,
+      "dout": 42,
+      "mclk": -1
+    },
+    "mic_bus": {
+      "clk": 43,
+      "ws": -1,
+      "data": 46,
+      "type": 0
+    },
+    "buzzer": -1
+  }
+}DEBUG: Cardputer ADV - Initializing TCA8418 keyboard
+DEBUG: Initializing I2C with SDA=8, SCL=9
+DEBUG: Scanning I2C bus...
+DEBUG: Found I2C device at address 0x18
+DEBUG: Found I2C device at address 0x34
+DEBUG: Found I2C device at address 0x69
+DEBUG: Found 3 I2C devices
+DEBUG: Attempting to initialize TCA8418 at address 0x34

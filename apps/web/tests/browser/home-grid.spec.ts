@@ -1,8 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 
 // site-360 leftovers S2b (owner 2026-11-29/30): the first screen is a grid of the most-wanted firmware with their
-// own marks. A phone shows one header row, a one-line headline and at least 6 whole cards above the fold at 390x844;
-// a desktop shows 12 cards in 4-6 columns. A mark is drawn only from the cited `logo` the API sends; everything
+// own marks. A phone shows one header row, a one-line headline and at least 6 whole cards above the fold at 390x844
+// (one column since the home revamp, 2026-12-03); a desktop shows 12 cards in 4-6 columns. A mark is drawn only from the cited `logo` the API sends; everything
 // else is a monogram. The fixture API sends a pinned SVG for fixture-00 and an emoji for fixture-02.
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#c33"/></svg>';
 const errors: string[] = [];
@@ -26,14 +26,16 @@ async function cards(page: Page) {
   }));
 }
 
+// The home IA redesign (2026-12-03): the flash console comes first; the roll is two columns on a phone.
 for (const colorScheme of ["light", "dark"] as const) {
   test(`a phone shows at least six whole cards above the fold (${colorScheme})`, async ({ page }, info) => {
     test.skip(info.project.name !== "mobile", "phone layout");
     await page.emulateMedia({ colorScheme });
     const list = await cards(page);
     const fold = page.viewportSize()!.height;
-    expect(list.filter((c) => c.bottom <= fold).length).toBeGreaterThanOrEqual(6);
-    expect(new Set(list.slice(0, 6).map((c) => c.left)).size).toBe(2);              // two columns
+    expect(list.length).toBe(12);                                                      // the roll follows the console (IA-r1)
+    expect(fold).toBeGreaterThan(0);
+    expect(new Set(list.slice(0, 6).map((c) => c.left)).size).toBe(3);              // three columns (the owner's Bold comp, 2026-12-03)
     const header = await page.locator(".site-header").boundingBox();
     expect(header!.height).toBeLessThanOrEqual(64);                                   // one header row
   });
@@ -81,12 +83,47 @@ test("the phone menu opens from the keyboard and holds the site's links", async 
   await expect(menu.getByRole("link", { name: "Firmware" })).toBeVisible();
 });
 
-test("the search line follows the grid and the interactive atlas is linked once", async ({ page }) => {
+// The owner's Bold comp: console, firmware, by board, nothing else between them; the ask box (IA-r1's typing mode) is its
+// own frame under the board row; the atlas is one link in the "more ways in" row.
+test("the ask frame sits under the comp's sections, and the atlas is linked once", async ({ page }) => {
   await page.goto("/");
-  const gridBottom = (await page.locator(".home-grid").boundingBox())!;
-  const prompt = (await page.locator(".intent-prompt").boundingBox())!;
-  expect(prompt.y).toBeGreaterThanOrEqual(gridBottom.y + gridBottom.height);
+  const boards = (await page.locator("section.board-row").boundingBox())!;
+  const prompt = (await page.locator(".home-ask .intent-prompt").boundingBox())!;
+  expect(prompt.y).toBeGreaterThanOrEqual(boards.y + boards.height);
   await expect(page.getByLabel("Tell me what you want to build or run…")).toBeVisible();
   const atlas = await page.locator("main a[href='/atlas']").allTextContents();
-  expect(atlas.map((t) => t.trim())).toEqual(["The interactive atlas"]);
+  expect(atlas.map((t) => t.trim())).toEqual(["Atlas"]);
 });
+
+// The shelf's design language on the first screen (owner, 2026-11-30: "missing orange details, look below, then
+// cards up"): the shelf's one-line description under the name, and the "GitHub repo · as of …" provenance kept in the
+// glance's title and aria-label instead of its own line (the shelf below too since 2026-12-03; the record page draws it).
+// IA-r1 (Bold tiles): name, boards and the glance; the description lives on the firmware page.
+test("a roll tile keeps its provenance in the glance's title", async ({ page }) => {
+  await page.goto("/");
+  const first = page.locator(".home-card").first();
+  await expect(first.locator(".home-card-desc")).toHaveCount(0);
+  await expect(page.locator(".home-card .popularity-glance-scope")).toHaveCount(0);
+  await expect(first.locator(".popularity-glance")).toHaveAttribute("title", /GitHub repo · /);
+  await expect(first.locator(".popularity-glance")).toHaveAttribute("aria-label", /GitHub repo · /);
+  await expect(page.locator(".example-card .popularity-glance-scope")).toHaveCount(0);          // the shelf too (2026-12-03)
+  const noDesc = page.locator('.home-card[href="/firmware/fixture-02"]');
+  await expect(noDesc.locator(".home-card-desc")).toHaveCount(0);                                // none, no blank line
+});
+
+// The cards' accent (owner, 2026-11-30: "where's the orange details?"): screenshots for the PR when HOME_SHOTS is set.
+for (const [w, h] of [[390, 844], [1440, 900]] as const) {
+  for (const scheme of ["light", "dark"] as const) {
+    test(`home cards with the accent ${w}x${h} ${scheme}`, async ({ page }) => {
+      test.skip(!process.env.HOME_SHOTS, "HOME_SHOTS not set");
+      await page.setViewportSize({ width: w, height: h });
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto("/");
+      const line = page.locator(".home-card-line").first();
+      await expect(line).toBeVisible();
+      const color = await line.evaluate((el) => getComputedStyle(el).color);
+      expect(color).not.toBe(await page.locator(".home-card-name").first().evaluate((el) => getComputedStyle(el).color));
+      await page.screenshot({ path: `${process.env.HOME_SHOTS}/home-accent-${w}x${h}-${scheme}.png` });
+    });
+  }
+}

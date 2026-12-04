@@ -151,6 +151,50 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 -I trusted/scripts/check_claims.py --pr-dir pr --state-root main --base origin/${{ github.base_ref }}
 
+  check-lab:
+    # The hardware lab's tested facts (scripts/check_lab.py, human-only; docs/handovers/2026-11-30-jr-hardware-lab):
+    # every `tested` a PR adds or changes is re-checked by the CHECKER from the jr-trusted tag (trusted/), against
+    # main's board list (main/); the PR is only data (pr/). The asset is re-fetched and re-hashed, the log re-fetched
+    # and its capture re-judged. A fetch failure is INCONCLUSIVE (a warning, never a failure); a FAIL fails the job.
+    # jr-data-merge re-runs the same check before it merges a jr/lab-* PR.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: pr
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml jsonschema && pip install -r trusted/jr/requirements-image.txt
+      - name: Re-check the lab's tested facts this PR adds or changes (PASS / FAIL / INCONCLUSIVE)
+        # Until a person moves jr-trusted to a commit holding check_lab.py, the gate does not exist at the tag: say so
+        # and pass, rather than a red check on every PR. jr-data-merge (also from the tag) merges no jr/lab-* PR
+        # before then either. Once the gate is at the tag, its FAIL fails this job.
+        run: |
+          if [ ! -f trusted/scripts/check_lab.py ]; then
+            echo "::warning::check_lab is not at jr-trusted yet; the lab's gate (this job and jr-data-merge's lab path) turns on when the tag moves (DEPLOY.md, Moving jr-trusted)"
+            exit 0
+          fi
+          python3 -I trusted/scripts/check_lab.py --pr-dir pr --state-root main
+
   quotes:
     # Every quoted span in a record this PR adds or changes must appear verbatim on a page the record
     # cites (scripts/check_quotes.py): the part of a human review that was still done by hand on

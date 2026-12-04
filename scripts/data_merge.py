@@ -56,6 +56,7 @@ HELD_HOURS = 6     # a held-back AUTO tick/demand PR (auto-merge never armed) is
 _RECIPE = re.compile(r"^data/recipes/([^/]+)/recipe\.md$")
 _FIRMWARE = re.compile(r"^data/firmware/([^/]+)/firmware\.md$")
 _SIGNALS = re.compile(r"^data/firmware/([^/]+)/signals\.json$")
+_LAB_FILE = re.compile(r"^docs/lab/.+$")
 _TELEMETRY_DAY = re.compile(r"^docs/telemetry/data-\d{4}-\d{2}-\d{2}\.md$")
 BOOKKEEPING = {"jr/proposed_ledger.json": ("by_id", "by_repo"), "jr/board_cooldown.json": ("by_board",)}
 APPEND_ONLY = ("docs/telemetry/yield.jsonl", "docs/telemetry/data-trend.jsonl")
@@ -75,6 +76,22 @@ def _hours(since: str, now: str) -> float:
     a = datetime.fromisoformat(since.replace("Z", "+00:00"))
     b = datetime.fromisoformat(now.replace("Z", "+00:00"))
     return (b - a).total_seconds() / 3600
+
+
+def _lab_scope(files: list[dict]) -> tuple[list[str], int]:
+    """A jr/lab-* PR (the hardware lab, 2026-11-30): MODIFIED recipe.md files (their fields re-checked by
+    scripts/check_lab.check_recipe) and files under docs/lab/ (logs, results, the queue). Nothing else."""
+    problems, recipes = [], 0
+    for f in files:
+        p, st = f["path"], f["status"]
+        if _RECIPE.match(p):
+            if st != "modified":
+                problems.append(f"scope: a lab PR only modifies existing recipes ({st} {p})")
+            else:
+                recipes += 1
+        elif not _LAB_FILE.match(p):
+            problems.append(f"scope: {st} {p}")
+    return problems, recipes
 
 
 def _scope(kind: str, files: list[dict]) -> tuple[list[str], int]:
@@ -123,7 +140,8 @@ def decide(pr: dict, st: dict, *, switches: dict, now: str) -> dict:
         return out("skip", "a fork's PR is never merged")
     if pr.get("baseRefName") != "main":
         return out("skip", "base is not main")
-    prefix = kinds.TICK_PREFIX if kind == DATA_LABEL else kinds.QUARANTINE_PREFIX
+    lab = kind == DATA_LABEL and kinds.kind_of(branch) == "lab"
+    prefix = kinds.LAB_PREFIX if lab else kinds.TICK_PREFIX if kind == DATA_LABEL else kinds.QUARANTINE_PREFIX
     if not branch.startswith(prefix):
         return out("skip", f"branch {branch} does not match the {kind} label")
     branch_kind = kinds.kind_of(branch)
@@ -131,13 +149,13 @@ def decide(pr: dict, st: dict, *, switches: dict, now: str) -> dict:
         return out("skip", f"no machine path: a person merges {branch_kind} PRs (jr/kinds.py)")
     backfill = kind == DATA_LABEL and kinds.kind_of(branch) == "bf"
     # Slice 1 keeps today's rule: every other jr-data PR is judged as a build-target (bt) PR.
-    switch_kind = "bf" if backfill else "bt" if kind == DATA_LABEL else "quarantine"
+    switch_kind = "bf" if backfill else "lab" if lab else "bt" if kind == DATA_LABEL else "quarantine"
     on, why = kinds.switch_on(switch_kind, switches.get("autonomy"), switches.get("env"))
     if not on:
         return out("skip", why)
     checks = st.get("checks") or {}
     stale = _hours(pr.get("createdAt") or now, now) > STALE_HOURS
-    owned = switch_kind in ("bf", "bt")      # jr-data-merge is the one owner of -bf and -bt (slice 1, 2026-11-29)
+    owned = switch_kind in ("bf", "bt", "lab")   # jr-data-merge is the one owner of -bf, -bt and lab PRs
 
     def gate(why: str) -> dict:
         """A gate this PR fails. An owned PR past its kind's timeout that still cannot merge is closed as a timeout
@@ -170,6 +188,29 @@ def decide(pr: dict, st: dict, *, switches: dict, now: str) -> dict:
             return gate(f"{bf['fields']} fields, more than {MAX_FIELDS_PER_PR} per PR")
         if st.get("fields_today", 0) + bf["fields"] > MAX_FIELDS_PER_DAY:
             return out("skip", f"would pass {MAX_FIELDS_PER_DAY} fields per day")      # a daily cap: never a timeout
+        return out("merge")
+    if lab:
+        problems, recipes = _lab_scope(st.get("files") or [])
+        if problems:
+            return gate("; ".join(problems)[:300])
+        lr = st.get("lab") or {}
+        if not recipes or not lr.get("recipes"):
+            return gate("no recipe re-checked by check_lab: zero is never a merge")
+        if lr.get("recipes") != recipes:
+            return gate(f"check_lab saw {lr.get('recipes')} recipes, the PR changes {recipes}")
+        if lr.get("inconclusive"):
+            # a fetch failed or the image parser is missing: a lab, network or setup failure is never a verdict. Wait; past the kind's timeout the PR is
+            # closed as jr-timeout (a re-queue, never a veto)
+            hours = kinds.KINDS["lab"].timeout_hours
+            if _hours(pr.get("createdAt") or now, now) > hours:
+                return out("close-timeout", "check_lab stayed INCONCLUSIVE past the timeout: " + "; ".join(lr.get("problems") or [])[:200])
+            return out("wait", "check_lab INCONCLUSIVE: " + "; ".join(lr.get("problems") or [])[:200])
+        if lr.get("pass") != recipes:
+            return gate("check_lab does not pass every recipe: " + "; ".join(lr.get("problems") or [])[:240])
+        if recipes > MAX_FACTS_PER_PR:
+            return gate(f"{recipes} recipes, more than {MAX_FACTS_PER_PR} per PR")
+        if st.get("lab_today", 0) + recipes > MAX_FACTS_PER_DAY:
+            return out("skip", f"would pass {MAX_FACTS_PER_DAY} lab facts per day")   # a daily cap: never a timeout
         return out("merge")
     problems, facts = _scope(kind, st.get("files") or [])
     if problems:
@@ -252,6 +293,9 @@ def gather(gh, slug: str, pr: dict, repo: Path = REPO) -> dict:
     if kinds.kind_of(str(pr.get("headRefName") or "")) == "bf":
         out["backfill"] = _rederive(files, show, n, today)
         out["fields_today"] = _fields_today(repo, today)
+    elif kinds.kind_of(str(pr.get("headRefName") or "")) == "lab":
+        out["lab"] = _lab_check(files, show, n)
+        out["lab_today"] = _lab_today(repo, today)
     elif {l.get("name") for l in pr.get("labels") or []} & {DATA_LABEL}:
         out["recheck"] = _recheck(files, show, n)
     return out
@@ -306,6 +350,33 @@ def _recheck(files: list, show, n: int) -> dict:
         else:
             res["problems"].append(f"{r['id']}: {r['verdict']} {'; '.join(r['reasons'][:2])}"[:200])
     return res
+
+
+def _lab_check(files: list, show, n: int) -> dict:
+    """Every recipe a lab PR modifies, re-checked by main's check_lab (this checkout) against main's lab_boards.json:
+    the lab's fields only, the asset re-fetched and re-hashed, the log re-fetched and re-judged."""
+    import check_lab
+    res = {"recipes": 0, "pass": 0, "inconclusive": 0, "problems": []}
+    boards = json.loads((STATE / "jr" / "lab_boards.json").read_text(encoding="utf-8"))
+    for f in files:
+        if not (_RECIPE.match(f["path"]) and f["status"] == "modified"):
+            continue
+        res["recipes"] += 1
+        r = check_lab.check_recipe(show("origin/main", f["path"]) or "", show(f"pr/{n}", f["path"]) or "",
+                                   boards=boards, fetch=check_lab.default_fetch)
+        if r["result"] == check_lab.PASS:
+            res["pass"] += 1
+        else:
+            res["inconclusive"] += r["result"] == check_lab.INCONCLUSIVE
+            res["problems"].append(f"{f['path']}: {r['result']} {'; '.join(r['problems'][:2])}"[:200])
+    return res
+
+
+def _lab_today(repo: Path, today: str) -> int:
+    """Recipes main's lab PRs changed today (the daily cap): commits touching docs/lab/*/result.json since 00:00Z."""
+    out = subprocess.run(["git", "log", "--since", f"{today}T00:00:00Z", "--name-only", "--format=", "origin/main",
+                          "--", "docs/lab"], cwd=repo, capture_output=True, text=True).stdout
+    return sum(1 for line in out.split() if line.endswith("/result.json"))
 
 
 def _rederive(files: list, show, n: int, today: str) -> dict:

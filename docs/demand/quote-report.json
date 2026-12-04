@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-11-30",
+ "date": "2026-12-03",
  "complete": true,
  "records": [
   {
@@ -169,32 +169,6 @@
     "1x OV3660 camera sensor",
     "The OV2640 camera has been discontinued, and the subsequent XIAO ESP32-S3 Sense uses the OV3660 camera model.",
     "Detachable OV2640 camera sensor for 1600x1200 resolution and OV3660 camera sensor for 2048x1536 compatible with OV5640 camera sensor"
-   ]
-  },
-  {
-   "record": "data/boards/waveshare/waveshare-esp32-s3-rlcd-42/board.md",
-   "id": "waveshare-esp32-s3-rlcd-42",
-   "urls": [
-    "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.waveshare.com/ESP32-S3-RLCD-4.2",
-    "https://docs.waveshare.com/assets/images/ESP32-S3-RLCD-4.2-IntfIntro-e8c3e55b4a4e70e8df616f3c7682ae6a.webp"
-   ],
-   "quotes": [
-    "waveshare_rlcd42"
-   ]
-  },
-  {
-   "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
-   "id": "waveshare-esp32-s3-touch-lcd-349",
-   "urls": [
-    "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49",
-    "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp"
-   ],
-   "quotes": [
-    "waveshare_touch_lcd_349"
    ]
   },
   {
@@ -385,31 +359,6 @@
    ]
   },
   {
-   "record": "data/boards/lilygo/lilygo-t-embed/board.md",
-   "id": "lilygo-t-embed",
-   "urls": [
-    "https://www.lilygo.cc/products/t-embed",
-    "https://github.com/Xinyuan-LilyGO/T-Embed/blob/main/schematic/schematic.pdf",
-    "https://lilygo.cc/products/t-embed",
-    "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Embed/main/image/T-Embed1.png"
-   ],
-   "quotes": [
-    "2.54 x 8pin GPIO interface"
-   ]
-  },
-  {
-   "record": "data/boards/lilygo/lilygo-t-qt-pro/board.md",
-   "id": "lilygo-t-qt-pro",
-   "urls": [
-    "https://www.lilygo.cc/products/t-qt-pro",
-    "https://lilygo.cc/products/t-qt-pro",
-    "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-QT/main/image/pinmap_en.jpg"
-   ],
-   "quotes": [
-    "Onboard functions"
-   ]
-  },
-  {
    "record": "data/boards/lilygo/lilygo-t-watch-s3/board.md",
    "id": "lilygo-t-watch-s3",
    "urls": [
@@ -491,14 +440,54 @@
    "quotes": [
     "*GPIO: Port Input Only"
    ]
+  },
+  {
+   "record": "data/boards/waveshare/waveshare-esp32-s3-rlcd-42/board.md",
+   "id": "waveshare-esp32-s3-rlcd-42",
+   "urls": [
+    "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.waveshare.com/ESP32-S3-RLCD-4.2",
+    "https://docs.waveshare.com/assets/images/ESP32-S3-RLCD-4.2-IntfIntro-e8c3e55b4a4e70e8df616f3c7682ae6a.webp"
+   ],
+   "quotes": [
+    "RLCD AIoT development board based on ESP32-S3",
+    "Built-in 512KB Static RAM, 384KB ROM, with integrated 16MB Flash and 8MB PSRAM",
+    "4.2inch RLCD, 300 x 400 resolution, features reflective imaging and no backlight required",
+    "black, white",
+    "PCF85063 RTC chip and SHTC3 temperature & humidity sensor",
+    "18650 Lithium Batt holder",
+    "Lithium Batt charging and discharging management circuit",
+    "programmable KEY and BOOT side buttons",
+    "waveshare_rlcd42"
+   ]
+  },
+  {
+   "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
+   "id": "waveshare-esp32-s3-touch-lcd-349",
+   "urls": [
+    "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49",
+    "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp"
+   ],
+   "quotes": [
+    "Equipped with ESP32-S3R8 high-performance Xtensa 32-bit LX7 dual-core processor, up to 240MHz",
+    "stacked with 8MB PSRAM and external 16MB Flash",
+    "3.49inch high-definition capacitive touch IPS screen with a resolution of 172x640, 16.7M colors",
+    "3.7V MX1.25 lithium battery recharge/discharge header",
+    "22PIN 2.54mm pitch through-hole pads",
+    "Type-C port for program flashing and log printing",
+    "waveshare_touch_lcd_349"
+   ]
   }
  ],
  "counts": {
-  "with_quotes": 90,
-  "judged": 90,
-  "fail": 17,
+  "with_quotes": 91,
+  "judged": 91,
+  "fail": 15,
   "inconclusive": 18,
-  "pages": 368,
-  "pages_read": 329
+  "pages": 370,
+  "pages_read": 331
  }
 }

@@ -1,37 +1,39 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import FirmwareMark from "@/components/FirmwareMark";
 import PopularityGlance from "@/components/PopularityGlance";
 import { track } from "@/lib/analytics";
-import { firmwareMark } from "@/lib/firmware-mark";
 import type { HomeCard } from "@/lib/home-order";
 import { exampleHref, SHELF_SEE_ALL } from "@/lib/routes";
 
-// The home's first screen (site-360 leftovers S2b, owner 2026-11-29/30): the most-wanted firmware as small cards,
-// each with the project's own mark (cited, jr/firmware_logo.py) or a monogram of its name. Two columns on a phone
-// (6 cards above the fold at 390x844), 4-6 on a desktop. Text is the record's name and its recipe count; the mark
-// links with the card to the firmware page.
-function Mark({ name, card }: { name: string; card: HomeCard }) {
-  const mark = firmwareMark(name, card.example.logo);
-  if (mark.type === "image") {
-    return (
-      <span className="home-card-mark home-card-mark--image">
-        <Image src={mark.src} alt={mark.alt} fill sizes="48px" unoptimized={mark.unoptimized} className="home-card-img" />
-      </span>
-    );
-  }
-  if (mark.type === "emoji") {
-    return <span className="home-card-mark home-card-mark--emoji" role="img" aria-label={`${mark.label} emoji`}>{mark.text}</span>;
-  }
-  return <span className="home-card-mark home-card-mark--monogram" aria-hidden="true">{mark.text}</span>;
+// The home's firmware roll (IA-r1 job 2, "show me what I can run"): the 12 most-wanted firmware in home-order.json's
+// order (8 by search demand, 4 by stars). Each tile carries data, never decoration: the cited mark, the name, how many
+// boards have a recipe, a rail mark when the browser itself can flash it (lib/flash-rail), and the GitHub glance with its
+// "as of" provenance in the title. Two columns on a phone, six on a desktop (app/home.css).
+function RailMark() {
+  return (
+    <span className="rail-mark" role="img" aria-label="Flashes in the browser" title="Flashes in the browser">
+      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+        <path d="M9.5 1 3 9h4.2L6 15l7-8.4H8.6L9.5 1Z" fill="currentColor" />
+      </svg>
+    </span>
+  );
 }
 
-export default function FirmwareGrid({ cards, labelledBy }: { cards: HomeCard[]; labelledBy: string }) {
+export default function FirmwareGrid({ cards, rails, total }: { cards: HomeCard[]; rails: string[]; total: number }) {
   if (cards.length === 0) return null;
   const all = SHELF_SEE_ALL["run-firmware"];
+  const rail = new Set(rails);
   return (
-    <section className="home-grid-section" aria-labelledby={labelledBy}>
+    <section className="firmware-roll console-section" aria-labelledby="roll-title">
+      <div className="console-section-head">
+        <h2 id="roll-title" className="console-section-title">Firmware</h2>
+        <Link href={all.href} className="console-section-all"
+          onClick={() => track("shelf_see_all", { shelf: "home_grid", href: all.href })}>
+          All {total} ›
+        </Link>
+      </div>
       <ul className="home-grid">
         {cards.map((card) => {
           const { example } = card;
@@ -44,23 +46,22 @@ export default function FirmwareGrid({ cards, labelledBy }: { cards: HomeCard[];
                 data-slot={card.source ?? "api"}
                 onClick={() => track("example_click", { example: example.id, kind: example.kind })}
               >
-                <Mark name={name} card={card} />
+                <FirmwareMark name={name} logo={example.logo} />
                 <span className="home-card-name">{name}</span>
-                <span className="home-card-line">
-                  Flash guide · {example.count} {example.count === 1 ? "board" : "boards"}
+                <span className="home-card-meta">
+                  <span className="home-card-line">
+                    <span className="home-card-count">{example.count} {example.count === 1 ? "board" : "boards"}</span>
+                  </span>
+                  <span className="home-card-stats">
+                    <PopularityGlance popularity={example} scopeInTitle />
+                    {rail.has(example.firmware) && <RailMark />}
+                  </span>
                 </span>
-                <PopularityGlance popularity={example} />
               </Link>
             </li>
           );
         })}
       </ul>
-      <p className="home-grid-more">
-        <Link href={all.href} className="example-group-seeall"
-          onClick={() => track("shelf_see_all", { shelf: "home_grid", href: all.href })}>
-          {all.label} ›
-        </Link>
-      </p>
     </section>
   );
 }

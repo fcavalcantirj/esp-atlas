@@ -1,0 +1,171 @@
+"""scripts/check_lab.py — the trusted re-check of a jr/lab-* PR's recipe (docs/handovers/2026-11-30-jr-hardware-lab, S2).
+
+From main's (the tag's) code, for each recipe the PR changes: only the lab's fields changed; the board and its serial
+are listed in main's jr/lab_boards.json; the asset re-fetched hashes to `tested.sha256` and is a merged image for the
+board; the log re-fetched names that sha and that recipe, and its capture re-judged gives `tested.status`. A fetch
+that fails is INCONCLUSIVE (never a FAIL, never a veto)."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+
+import check_lab
+
+FIX = Path(__file__).resolve().parent / "fixtures" / "lab"
+JRFIX = Path(__file__).resolve().parents[1] / "jr" / "fixtures"
+BASE = (FIX / "base_recipe.md").read_text()
+HEAD_T = (FIX / "head_recipe.md").read_text()
+IMAGE = (JRFIX / "esp_image" / "merged_s3_md5.bin").read_bytes()
+SHA = hashlib.sha256(IMAGE).hexdigest()
+HEAD = HEAD_T.replace("3" * 64, SHA)
+ASSET = "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5_cardputer_adv.bin"
+LOGURL = ("https://raw.githubusercontent.com/fcavalcantirj/esp-atlas/" + "a" * 40
+          + "/docs/lab/m5cardputer-adv/m5cardputer-adv__unigeek/20261201T000000Z.log")
+CLEAN = (JRFIX / "lab" / "cardputer-adv-launcher-2.8.0-clean.log").read_text()
+LOOP = (JRFIX / "lab" / "cardputer-adv-corrupted-bootloop.log").read_text()
+BOARDS = {"boards": [{"serial": "70:AF:09:DF:B4:FC", "board": "m5cardputer-adv", "soc": "esp32-s3", "flash_mb": 8}]}
+
+
+def log_text(status="boots", sha=SHA, recipe="m5cardputer-adv__unigeek", capture=CLEAN):
+    return (f"# esp-atlas lab capture\n# recipe {recipe} board m5cardputer-adv serial 70:AF:09:DF:B4:FC\n# asset {ASSET}\n"
+            f"# sha256 {sha}\n# run 20261201T000000Z status {status} resets 1 capture 30s\n" + capture)
+
+
+def fetch_from(table):
+    def fetch(url):
+        v = table.get(url)
+        if v is None:
+            raise check_lab.FetchFailed(f"no answer for {url}")
+        return v if isinstance(v, bytes) else v.encode()
+    return fetch
+
+
+def check(base=BASE, head=HEAD, table=None, boards=BOARDS):
+    return check_lab.check_recipe(base, head, boards=boards,
+                                  fetch=fetch_from(table if table is not None else {ASSET: IMAGE, LOGURL: log_text()}))
+
+
+def test_a_true_boots_record_passes():
+    r = check()
+    assert r["result"] == check_lab.PASS, r
+
+
+def test_a_broken_record_passes_when_the_log_shows_the_loop():
+    head = HEAD.replace("status: boots", "status: broken")
+    r = check(head=head, table={ASSET: IMAGE, LOGURL: log_text("broken", capture=LOOP)})
+    assert r["result"] == check_lab.PASS, r
+
+
+def test_a_status_the_log_does_not_show_fails():
+    r = check(table={ASSET: IMAGE, LOGURL: log_text(capture=LOOP)})
+    assert r["result"] == check_lab.FAIL and "log" in " ".join(r["problems"])
+
+
+@pytest.mark.parametrize("table,why", [({LOGURL: log_text()}, "asset"), ({ASSET: IMAGE}, "log")])
+def test_a_fetch_failure_is_inconclusive_never_a_fail(table, why):
+    r = check(table=table)
+    assert r["result"] == check_lab.INCONCLUSIVE and why in " ".join(r["problems"])
+
+
+def test_bytes_that_do_not_hash_to_the_record_fail():
+    r = check(table={ASSET: IMAGE + b"x", LOGURL: log_text()})
+    assert r["result"] == check_lab.FAIL and "sha256" in " ".join(r["problems"])
+
+
+def test_a_log_for_another_asset_or_recipe_fails():
+    assert check(table={ASSET: IMAGE, LOGURL: log_text(sha="f" * 64)})["result"] == check_lab.FAIL
+    assert check(table={ASSET: IMAGE, LOGURL: log_text(recipe="m5cardputer-adv__other")})["result"] == check_lab.FAIL
+
+
+def test_an_unlisted_board_serial_fails():
+    r = check(boards={"boards": [{**BOARDS["boards"][0], "serial": "00:00:00:00:00:00"}]})
+    assert r["result"] == check_lab.FAIL and "listed" in " ".join(r["problems"])
+
+
+@pytest.mark.parametrize("edit,why", [
+    (lambda t: t.replace("status: unverified", "status: known-good"), "status"),
+    (lambda t: t.replace("chip_family: esp32-s3\n", "chip_family: esp32-s3\nfirmware_version: '9'\n"), "firmware_version"),
+    (lambda t: t.replace("unigeek on the M5Stack", "Totally tested on the M5Stack"), "body"),
+    (lambda t: t.replace("  url: https://github.com/lshaf/unigeek\n", "  url: https://github.com/lshaf/other\n", 1), "sources"),
+    (lambda t: t.replace("  method: release-bin\n  bin_url", "  method: esp-web-tools\n  bin_url"), "flash"),
+])
+def test_anything_but_the_labs_own_fields_fails(edit, why):
+    r = check(head=edit(HEAD))
+    assert r["result"] == check_lab.FAIL and why in " ".join(r["problems"]), r
+
+
+def test_a_bin_url_that_is_not_the_tested_asset_fails():
+    head = HEAD.replace(f"  bin_url: {ASSET}", "  bin_url: https://github.com/x/y/releases/download/1/other.bin")
+    assert check(head=head)["result"] == check_lab.FAIL
+
+
+def test_check_lab_is_human_only():
+    import code_canary
+    assert code_canary.is_human_only("scripts/check_lab.py")
+
+
+def test_the_host_allowlist_is_flash_s_own():
+    from esp_atlas_core.flash import ALLOWED_BIN_HOSTS
+    assert check_lab.BIN_HOSTS == ALLOWED_BIN_HOSTS
+
+
+@pytest.mark.parametrize("drop", ["tested.asset_url", "tested.log_url"])
+def test_a_tested_fact_without_its_source_row_fails(drop):
+    head = "\n".join(l for l in HEAD.splitlines())
+    lines = HEAD.split("\n")
+    i = lines.index(f"- field: {drop}")
+    head = "\n".join(lines[:i] + lines[i + 3:])
+    r = check(head=head)
+    assert r["result"] == check_lab.FAIL and drop in " ".join(r["problems"])
+
+
+def _job_step():
+    import yaml
+    wf = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github" / "workflows" / "validate.yml").read_text())
+    return next(st["run"] for st in wf["jobs"]["check-lab"]["steps"] if "check_lab.py" in str(st.get("run", "")))
+
+
+def test_before_the_tag_holds_check_lab_the_job_warns_and_passes(tmp_path):
+    import subprocess
+    r = subprocess.run(["bash", "-c", _job_step()], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == 0 and "::warning::check_lab is not at jr-trusted yet" in r.stdout
+
+
+@pytest.mark.parametrize("code,rc", [("raise SystemExit(1)", 1), ("raise SystemExit(0)", 0)])
+def test_once_the_tag_holds_check_lab_its_answer_is_the_jobs(tmp_path, code, rc):
+    import subprocess
+    (tmp_path / "trusted" / "scripts").mkdir(parents=True)
+    (tmp_path / "trusted" / "scripts" / "check_lab.py").write_text(code + "\n")
+    r = subprocess.run(["bash", "-c", _job_step()], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == rc and "::warning::" not in r.stdout
+
+
+# --- #2298 review: a missing image parser is INCONCLUSIVE, never an exception that skips the PR forever ---------------
+
+def test_a_missing_image_parser_is_inconclusive_with_its_reason(monkeypatch):
+    import sys
+    monkeypatch.setitem(sys.modules, "esptool", None)          # `import esptool` raises ImportError
+    r = check()
+    assert r["result"] == check_lab.INCONCLUSIVE, r
+    assert "jr/requirements-image.txt" in r["problems"][0], r
+
+
+def test_data_merge_s_lab_check_counts_a_missing_parser_as_inconclusive(monkeypatch, tmp_path):
+    """The reviewer's path: data_merge._lab_check on a lab PR whose board is listed and whose sha matches, with no
+    esptool importable. Before the fix the ImportError escaped gather() and main() skipped the PR as 'state unreadable'
+    on every run (never merged, never timed out); now it is one INCONCLUSIVE recipe, which waits then times out."""
+    import sys
+    import data_merge as dm
+    (tmp_path / "jr").mkdir()
+    (tmp_path / "jr" / "lab_boards.json").write_text(json.dumps(BOARDS))
+    monkeypatch.setattr(dm, "STATE", tmp_path)
+    monkeypatch.setattr(check_lab, "default_fetch", fetch_from({ASSET: IMAGE, LOGURL: log_text()}))
+    monkeypatch.setitem(sys.modules, "esptool", None)
+    path = "data/recipes/m5cardputer-adv__unigeek/recipe.md"
+    res = dm._lab_check([{"path": path, "status": "modified"}],
+                        lambda ref, p: BASE if ref == "origin/main" else HEAD, 7)
+    assert res["recipes"] == 1 and res["pass"] == 0 and res["inconclusive"] == 1, res
+    assert "jr/requirements-image.txt" in res["problems"][0], res

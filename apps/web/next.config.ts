@@ -28,8 +28,13 @@ const nextConfig: NextConfig = {
   experimental: { inlineCss: true },
   // The sitemap reads the git-dated <lastmod> file that scripts/data-lastmod.mjs writes during the build
   // (lib/sitemap-lastmod.ts); it is read with fs at request time, so it is traced into the function explicitly.
-  // The home reads its card order (lib/home-order.ts) the same way: copied from docs/telemetry at build.
-  outputFileTracingIncludes: { "/sitemap.xml": ["./lib/generated/data-lastmod.json"], "/": ["./lib/generated/home-order.json"] },
+  // The home reads its card order (lib/home-order.ts) the same way: copied from docs/telemetry at build. So does the
+  // weekly newsletter cron (lib/newsletter/digest.ts, SPEC-monetization.md §7) with the recipes' first-seen dates.
+  outputFileTracingIncludes: {
+    "/sitemap.xml": ["./lib/generated/data-lastmod.json"],
+    "/": ["./lib/generated/home-order.json"],
+    "/api/cron/newsletter-digest": ["./lib/generated/recipes-seen.json"],
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "raw.githubusercontent.com", pathname: "/**" },

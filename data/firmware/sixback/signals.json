@@ -1,0 +1,510 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-12-02",
+ "notes": [],
+ "ref": "master",
+ "repo": "tostmann/SixBack",
+ "resolved": {
+  "boards": [],
+  "socs": [
+   "esp32-c3",
+   "esp32-c5",
+   "esp32-c6",
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "c3-factory",
+   "c3-firmware",
+   "c3-littlefs",
+   "c5-16mb-factory",
+   "c5-16mb-firmware",
+   "c5-16mb-littlefs",
+   "c5-16mb-max-factory",
+   "c5-16mb-max-firmware",
+   "c5-16mb-max-littlefs",
+   "c5-factory",
+   "c5-firmware",
+   "c5-littlefs",
+   "c6-factory",
+   "c6-firmware",
+   "c6-littlefs",
+   "esp32-c3-devkitm-1",
+   "esp32-c5-devkitc1-n16r4",
+   "esp32-c5-devkitc1-n4",
+   "esp32-c6-devkitc-1",
+   "esp32-factory",
+   "esp32-firmware",
+   "esp32-littlefs",
+   "esp32-s3-devkitc-1",
+   "esp32dev",
+   "s3-8mb-factory",
+   "s3-8mb-firmware",
+   "s3-8mb-littlefs",
+   "s3-factory",
+   "s3-firmware",
+   "s3-littlefs",
+   "s3-max-factory",
+   "s3-max-firmware",
+   "s3-max-littlefs"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "sixback-c3-factory.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c3-factory",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c3-factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c3-firmware.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c3-firmware",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c3-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c3-littlefs.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c3-littlefs",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c3-littlefs.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c5-16mb-factory.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c5-16mb-factory",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c5-16mb-factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c5-16mb-firmware.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c5-16mb-firmware",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c5-16mb-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c5-16mb-littlefs.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c5-16mb-littlefs",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c5-16mb-littlefs.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c5-16mb-max-factory.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c5-16mb-max-factory",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c5-16mb-max-factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c5-16mb-max-firmware.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c5-16mb-max-firmware",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c5-16mb-max-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c5-16mb-max-littlefs.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c5-16mb-max-littlefs",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c5-16mb-max-littlefs.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c5-factory.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c5-factory",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c5-factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c5-firmware.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c5-firmware",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c5-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c5-littlefs.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c5-littlefs",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c5-littlefs.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c6-factory.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c6-factory",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c6-factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c6-firmware.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c6-firmware",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c6-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-c6-littlefs.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c6-littlefs",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-c6-littlefs.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-esp32-factory.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-factory",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-esp32-factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-esp32-firmware.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-firmware",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-esp32-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-esp32-littlefs.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-littlefs",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-esp32-littlefs.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-s3-8mb-factory.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "s3-8mb-factory",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-s3-8mb-factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-s3-8mb-firmware.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "s3-8mb-firmware",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-s3-8mb-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-s3-8mb-littlefs.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "s3-8mb-littlefs",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-s3-8mb-littlefs.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-s3-factory.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "s3-factory",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-s3-factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-s3-firmware.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "s3-firmware",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-s3-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-s3-littlefs.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "s3-littlefs",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-s3-littlefs.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-s3-max-factory.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "s3-max-factory",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-s3-max-factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-s3-max-firmware.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "s3-max-firmware",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-s3-max-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "sixback-s3-max-littlefs.bin",
+    "release": "v0.8.53"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "s3-max-littlefs",
+   "url": "https://github.com/tostmann/SixBack/releases/download/v0.8.53/sixback-s3-max-littlefs.bin"
+  },
+  {
+   "extra": {
+    "env": "esp32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 64,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/tostmann/SixBack/blob/master/platformio.ini#L64"
+  },
+  {
+   "extra": {
+    "env": "s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 93,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/tostmann/SixBack/blob/master/platformio.ini#L93"
+  },
+  {
+   "extra": {
+    "env": "s3-8mb",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 142,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/tostmann/SixBack/blob/master/platformio.ini#L142"
+  },
+  {
+   "extra": {
+    "env": "c3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 169,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/tostmann/SixBack/blob/master/platformio.ini#L169"
+  },
+  {
+   "extra": {
+    "env": "c6",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 195,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c6-devkitc-1",
+   "url": "https://github.com/tostmann/SixBack/blob/master/platformio.ini#L195"
+  },
+  {
+   "extra": {
+    "env": "c5",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 268,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c5-devkitc1-n4",
+   "url": "https://github.com/tostmann/SixBack/blob/master/platformio.ini#L268"
+  },
+  {
+   "extra": {
+    "env": "c5-16mb",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 317,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c5-devkitc1-n16r4",
+   "url": "https://github.com/tostmann/SixBack/blob/master/platformio.ini#L317"
+  },
+  {
+   "extra": {
+    "env": "c5-16mb-probe",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 317,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c5-devkitc1-n16r4",
+   "url": "https://github.com/tostmann/SixBack/blob/master/platformio.ini#L317"
+  },
+  {
+   "extra": {
+    "env": "s3-probe",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 93,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/tostmann/SixBack/blob/master/platformio.ini#L93"
+  },
+  {
+   "extra": {
+    "env": "s3-max",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 93,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/tostmann/SixBack/blob/master/platformio.ini#L93"
+  },
+  {
+   "extra": {
+    "env": "c5-16mb-max",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 402,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c5-devkitc1-n16r4",
+   "url": "https://github.com/tostmann/SixBack/blob/master/platformio.ini#L402"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FactoryBlock from "@/components/FactoryBlock";
 import StatusPanel from "@/components/StatusPanel";
 import { OG_IMAGE, SITE_NAME } from "@/lib/site";
 
@@ -26,6 +27,7 @@ export default function StatusPage() {
       <h1>Status</h1>
       <p className="lead">{DESCRIPTION}</p>
       <StatusPanel />
+      <FactoryBlock />
     </main>
   );
 }

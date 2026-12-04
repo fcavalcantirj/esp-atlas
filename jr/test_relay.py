@@ -141,7 +141,7 @@ def test_an_existing_pr_or_a_rewritten_remote_defers(repo):
         _relay(repo, RKEY, dry_run=True)
 
 
-def test_a_full_relay_pushes_tip_opens_one_draft_pr_and_links_it(repo):
+def test_a_full_relay_pushes_tip_opens_one_ready_resolver_pr_and_links_it(repo):
     _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
     tip = _g(repo, "rev-parse", f"refs/heads/{rw.branch_for(RKEY)}")
     gh = FakeGh()
@@ -151,7 +151,7 @@ def test_a_full_relay_pushes_tip_opens_one_draft_pr_and_links_it(repo):
 
     r = _relay(repo, RKEY, gh=gh, link=link)
     create = [c for c in gh.calls if c[:2] == ("pr", "create")]
-    assert len(create) == 1 and "--draft" in create[0] and "jr-review" in create[0] and tip in create[0][create[0].index("--body") + 1]
+    assert len(create) == 1 and "--draft" not in create[0] and "jr-review" in create[0] and tip in create[0][create[0].index("--body") + 1]
     remote = _g(repo, "ls-remote", "origin", f"refs/heads/{rw.branch_for(RKEY)}").split()[0]
     assert r["tip2"] == remote == _g(repo, "rev-parse", f"refs/heads/{rw.branch_for(RKEY)}") != tip
     assert _g(repo, "worktree", "list").count("\n") == 0                                    # throwaway worktree removed

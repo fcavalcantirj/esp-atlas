@@ -63,8 +63,10 @@ export type EventName =
   | "board_flash_cta_click"
   // Where to buy (SPEC-monetization.md §2): a click on the maker's store link in the part page's buy card.
   | "buy_click"
-  // Newsletter "new firmware for your board" (SPEC-monetization.md §4): the form came into view, was submitted (202),
+  // Newsletter "new firmware for your board" (SPEC-monetization.md §4): the top CTA was clicked, the form came into
+  // view, was submitted (202),
   // and the emailed link was confirmed. One name per step, like flash_*: jr/feature_usage.py counts by event name.
+  | "newsletter_cta_click"
   | "newsletter_shown"
   | "newsletter_signup"
   | "newsletter_confirmed"

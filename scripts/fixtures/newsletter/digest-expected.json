@@ -1,0 +1,66 @@
+{
+ "_about": "The weekly digest email, byte for byte, shared by scripts/test_newsletter_digest.py and apps/web/lib/newsletter-digest.test.ts (SPEC-monetization.md §7).",
+ "cases": [
+  {
+   "board": "board-a",
+   "digest": {
+    "board_name": "Board A",
+    "firmware": [
+     {
+      "id": "fw-1",
+      "name": "Alpha",
+      "status": "known-good"
+     },
+     {
+      "id": "fw-2",
+      "name": "Beta",
+      "status": "reported"
+     }
+    ]
+   },
+   "expected": {
+    "subject": "New firmware for Board A: Alpha, Beta",
+    "text": "New this week on esp-atlas for Board A:\n\n- Alpha (trust tier: known-good) https://esp-atlas.com/firmware/fw-1\n- Beta (trust tier: reported) https://esp-atlas.com/firmware/fw-2\n\nEvery firmware for Board A, with how to flash it: https://esp-atlas.com/parts/board-a\n\nYou get this because you confirmed it for this board. One click to stop: {{{RESEND_UNSUBSCRIBE_URL}}}",
+    "html": "<p>New this week on esp-atlas for <strong>Board A</strong>:</p><ul><li><a href=\"https://esp-atlas.com/firmware/fw-1\">Alpha</a> (trust tier: known-good)</li><li><a href=\"https://esp-atlas.com/firmware/fw-2\">Beta</a> (trust tier: reported)</li></ul><p><a href=\"https://esp-atlas.com/parts/board-a\">Every firmware for Board A, with how to flash it</a></p><p>You get this because you confirmed it for this board. <a href=\"{{{RESEND_UNSUBSCRIBE_URL}}}\">Unsubscribe</a></p>"
+   }
+  },
+  {
+   "board": "m5stack-core",
+   "digest": {
+    "board_name": "M5Stack <Core> & Co",
+    "firmware": [
+     {
+      "id": "fw-0",
+      "name": "Bruce",
+      "status": "reported"
+     },
+     {
+      "id": "fw-1",
+      "name": "ESPHome",
+      "status": "reported"
+     },
+     {
+      "id": "fw-2",
+      "name": "Marauder & Friends",
+      "status": "reported"
+     },
+     {
+      "id": "fw-3",
+      "name": "Tasmota",
+      "status": "reported"
+     },
+     {
+      "id": "fw-4",
+      "name": "WLED",
+      "status": "reported"
+     }
+    ]
+   },
+   "expected": {
+    "subject": "New firmware for M5Stack <Core> & Co: Bruce, ESPHome, Marauder & Friends and 2 more",
+    "text": "New this week on esp-atlas for M5Stack <Core> & Co:\n\n- Bruce (trust tier: reported) https://esp-atlas.com/firmware/fw-0\n- ESPHome (trust tier: reported) https://esp-atlas.com/firmware/fw-1\n- Marauder & Friends (trust tier: reported) https://esp-atlas.com/firmware/fw-2\n- Tasmota (trust tier: reported) https://esp-atlas.com/firmware/fw-3\n- WLED (trust tier: reported) https://esp-atlas.com/firmware/fw-4\n\nEvery firmware for M5Stack <Core> & Co, with how to flash it: https://esp-atlas.com/parts/m5stack-core\n\nYou get this because you confirmed it for this board. One click to stop: {{{RESEND_UNSUBSCRIBE_URL}}}",
+    "html": "<p>New this week on esp-atlas for <strong>M5Stack &lt;Core&gt; &amp; Co</strong>:</p><ul><li><a href=\"https://esp-atlas.com/firmware/fw-0\">Bruce</a> (trust tier: reported)</li><li><a href=\"https://esp-atlas.com/firmware/fw-1\">ESPHome</a> (trust tier: reported)</li><li><a href=\"https://esp-atlas.com/firmware/fw-2\">Marauder &amp; Friends</a> (trust tier: reported)</li><li><a href=\"https://esp-atlas.com/firmware/fw-3\">Tasmota</a> (trust tier: reported)</li><li><a href=\"https://esp-atlas.com/firmware/fw-4\">WLED</a> (trust tier: reported)</li></ul><p><a href=\"https://esp-atlas.com/parts/m5stack-core\">Every firmware for M5Stack &lt;Core&gt; &amp; Co, with how to flash it</a></p><p>You get this because you confirmed it for this board. <a href=\"{{{RESEND_UNSUBSCRIBE_URL}}}\">Unsubscribe</a></p>"
+   }
+  }
+ ]
+}

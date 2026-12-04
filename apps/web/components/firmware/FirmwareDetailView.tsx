@@ -4,7 +4,7 @@ import DonateLink from "@/components/DonateLink";
 import FirmwareReadme from "@/components/firmware/FirmwareReadme";
 import FirmwareViewTracker from "@/components/firmware/FirmwareViewTracker";
 import JsonLd from "@/components/JsonLd";
-import NewsletterSignup, { type SignupBoard } from "@/components/NewsletterSignup";
+import NewsletterSignup, { NewsletterCta, type SignupBoard } from "@/components/NewsletterSignup";
 import RecipeGroupList from "@/components/RecipeGroupList";
 import TrackedLink from "@/components/TrackedLink";
 import type { Firmware, PartRecord, Recipe } from "@/lib/api";
@@ -78,6 +78,7 @@ export default function FirmwareDetailView({
           View the repo
         </TrackedLink>
       </p>
+      <NewsletterCta boards={newsletterBoards} surface="firmware" />
       {dek && dek.length > 0 && (
         <>
           <p className="firmware-dek">{dek}</p>

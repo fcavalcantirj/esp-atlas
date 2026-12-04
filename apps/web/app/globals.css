@@ -2993,128 +2993,6 @@ html { scroll-behavior: smooth; }
   padding-left: 1.2rem;
 }
 
-/* ---- The home's first screen (site-360 leftovers S2b, 2026-11-30) -------------------------------------------------
-   A one-line headline, then the most-wanted firmware as small cards with their own marks: 2 columns on a phone
-   (6 cards above the fold at 390x844), 4-6 on a desktop; the search line, standfirst and shelves follow. */
-.home-intro--grid {
-  padding-block: clamp(0.75rem, 2vw, 1.75rem) clamp(0.5rem, 1.2vw, 1rem);
-  margin-bottom: clamp(0.5rem, 1.2vw, 1rem);
-  border-bottom: 0;
-}
-.home-intro--grid h1 { max-width: none; margin-bottom: 0; font-size: clamp(1.35rem, 4.2vw, 2.4rem); }
-@media (min-width: 1024px) { .home-intro--grid { display: block; } }
-
-.home-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.5rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-@media (min-width: 720px) { .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; } }
-@media (min-width: 1200px) { .home-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-
-.home-card {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  grid-template-areas: "mark name" "mark line" "glance glance";
-  align-items: center;
-  gap: 0.15rem 0.6rem;
-  height: 100%;
-  padding: 0.6rem 0.7rem;
-  color: var(--fg);
-  text-decoration: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-.home-card:hover,
-.home-card:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
-
-.home-card-mark {
-  grid-area: mark;
-  position: relative;
-  width: 2.5rem;
-  height: 2.5rem;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: calc(var(--radius) * 0.75);
-}
-/* A logo is scaled to fit, never cropped (a banner stays whole), on a light tile in both themes: projects draw
-   their marks for light backgrounds (Tasmota's dark wordmark vanished on the dark theme, 2026-11-30). */
-.home-card-mark--image { background: #fff; border: 1px solid var(--border); }
-.home-card-img { object-fit: contain; padding: 3px; }
-.home-card-mark--emoji { font-size: 1.6rem; line-height: 1; }
-.home-card-mark--monogram {
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-family: var(--font-data);
-  font-size: var(--t-sm);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-.home-card-name {
-  grid-area: name;
-  font-size: var(--t-sm);
-  font-weight: 600;
-  line-height: 1.25;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-.home-card-line { grid-area: line; font-family: var(--font-data); font-size: var(--t-xs); color: var(--muted); }
-.home-card .popularity-glance { grid-area: glance; font-size: var(--t-xs); }
-.home-grid-more { margin-top: 0.6rem; text-align: right; }
-
-.intent-prompt--compact { gap: 0; margin-top: clamp(1rem, 2.5vw, 1.75rem); }
-.intent-prompt--compact .intent-prompt-input { padding: 0.6rem 0.9rem; font-size: var(--t-body); }
-
-.home-standfirst {
-  margin-block: clamp(1.25rem, 3vw, 2.25rem);
-  padding-block: clamp(0.9rem, 2vw, 1.4rem);
-  border-block: 1px solid var(--border);
-}
-.home-standfirst p { color: var(--muted); max-width: 62ch; line-height: 1.55; }
-.home-standfirst a { color: var(--fg); text-decoration: underline; text-underline-offset: 0.2em; }
-
-/* Phones: one header row (logo, controls, menu); the caption and the wrapped nav give way to the menu. */
-.site-menu { display: none; }
-@media (max-width: 767px) {
-  .site-header-caption, .site-header .site-nav { display: none; }
-  .site-header-inner { min-height: 0; padding-block: 0.4rem; flex-wrap: nowrap; }
-  .site-logo { font-size: 1.5rem; }
-  .site-menu { display: block; position: relative; }
-  .site-menu-button {
-    list-style: none;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0.4rem 0.8rem;
-    border: 1px solid var(--border-strong);
-    font-family: var(--font-language);
-    font-size: var(--t-sm);
-    cursor: pointer;
-  }
-  .site-menu-button::-webkit-details-marker { display: none; }
-  .site-menu[open] .site-menu-button { border-color: var(--accent); color: var(--accent); }
-  .site-menu-nav {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 0.4rem);
-    z-index: 30;
-    min-width: 14rem;
-    display: flex;
-    flex-direction: column;
-    padding: 0.4rem;
-    background: var(--bg);
-    border: 1px solid var(--border-strong);
-  }
-  .site-menu-nav .nav-link { justify-content: flex-start; }
-}
-
 /* Donations (SPEC-monetization.md §3): the firmware page's closing line. */
 .donate-inline {
   margin-top: 2rem;
@@ -3187,4 +3065,53 @@ html { scroll-behavior: smooth; }
 .newsletter-error {
   color: var(--danger, #b42318);
   font-size: 0.85rem;
+}
+
+/* The newsletter's top CTA (NewsletterCta, owner 2026-12-01): one line in the page flow (never fixed, so it covers
+   nothing), its button glowing like the lab badge: a soft accent halo that pulses, static under reduced motion.
+   Accent token only, no banner. Ink on --accent-soft as .flash-action-summary (AA in both themes). */
+.newsletter-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.newsletter-cta .newsletter-cta-btn {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: color-mix(in srgb, var(--accent) 80%, var(--fg));
+  font-weight: 600;
+  box-shadow: 0 0 0.3rem color-mix(in srgb, var(--accent) 40%, transparent), 0 0 0.7rem color-mix(in srgb, var(--accent) 30%, transparent);
+  animation: newsletter-cta-glow 2.6s ease-in-out infinite;
+}
+
+.newsletter-cta .newsletter-cta-btn:hover,
+.newsletter-cta .newsletter-cta-btn:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.newsletter-cta .newsletter-cta-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes newsletter-cta-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0.3rem color-mix(in srgb, var(--accent) 40%, transparent), 0 0 0.7rem color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0.5rem color-mix(in srgb, var(--accent) 45%, transparent), 0 0 1.4rem color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-cta .newsletter-cta-btn {
+    animation: none;
+  }
 }

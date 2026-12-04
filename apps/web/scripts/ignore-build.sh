@@ -12,7 +12,10 @@
 # this branch (VERCEL_GIT_PREVIOUS_SHA, so a failed or skipped content change is never lost). The site is
 # built from apps/web (the project's Root Directory) plus what its `vercel-build` script copies into the API
 # bundle: data/, schema/, apps/core/src, apps/api/src; the root llms.txt its /llms.txt route reads at build
-# time; and .github/FUNDING.yml, the donation handles next.config.ts reads at build. Every doubt builds.
+# time; .github/FUNDING.yml, the donation handles next.config.ts reads at build; and
+# docs/telemetry/home-order.json, the home's card order its `vercel-build` copies (scripts/home-order.mjs,
+# written weekly by the tick); and docs/telemetry/recipes-seen.json, which the weekly newsletter cron reads from the
+# deployed bundle (SPEC-monetization.md §7; it changes only when Jr's tick first sees a new recipe). Every doubt builds.
 set -u
 top=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "ignore-build: not a git checkout: build"; exit 1; }
 cd "$top" || exit 1
@@ -29,7 +32,8 @@ if ! git cat-file -e "${prev}^{commit}" 2>/dev/null; then
   echo "ignore-build: cannot read the last deployed commit $prev: build"
   exit 1
 fi
-if git diff --quiet "$prev" HEAD -- apps/web data schema apps/core/src apps/api/src llms.txt .github/FUNDING.yml; then
+if git diff --quiet "$prev" HEAD -- apps/web data schema apps/core/src apps/api/src llms.txt .github/FUNDING.yml \
+    docs/telemetry/home-order.json docs/telemetry/recipes-seen.json; then
   echo "ignore-build: nothing the site is built from changed since $prev: skip"
   exit 0
 fi

@@ -68,12 +68,42 @@ cannot read Actions variables.) A FUNDING.yml change redeploys the site (`apps/w
 
 Double opt-in, one-click unsubscribe, a signup that says what is sent and how often; no third-party script or cookie (a
 server route calls the provider); explicit consent checkbox in EEA/UK/CH; no email in the repo, logs or GA4. Provider:
-**Resend** (owner's pick, 2026-11-30), behind an adapter: one segment for every subscriber plus one Topic per board; our
-own HMAC-signed confirmation link (Resend has no built-in double opt-in); one Broadcast per board scoped by `topic_id`,
-which carries Resend's one-click unsubscribe headers. A refused Topic sends nothing (fail closed). The weekly content is
-generated deterministically from the catalog diff (recipes added that week, per board). Events `newsletter_shown`,
+**Resend** (owner's pick, 2026-11-30), **send-only** (2026-12-01: the key Vercel's Resend integration made answers
+`401 restricted_api_key` to anything but sending, and the owner cannot make a Full-access one; owner: "we shouldn't need
+one"). Resend therefore only sends: the confirmation email (`POST /emails`) and the digest (`POST /emails/batch`).
+
+- **Signup** stores nothing: it mails our own HMAC-signed confirmation link (48 h).
+  Its consent box is required. It starts unticked and ticks itself only on the visitor's own action: the top CTA's
+  "Subscribe" click, or typing in the email field (owner 2026-12-02). It stays visible, an untick sticks (neither more
+  typing nor another CTA click ticks it again), and the emailed confirmation link remains the real consent.
+- **Confirm** stores the subscriber in **our own private store**: Upstash Redis Free through the Vercel Marketplace
+  (owner's pick 2026-12-01), over its REST API (`KV_REST_API_URL`, `KV_REST_API_TOKEN`, server-side only;
+  `lib/newsletter/store.ts`). The store never holds an address in clear: the key is an HMAC id of the lowercased address,
+  and the value is the address AES-256-GCM sealed. Both keys are derived from `NEWSLETTER_SIGNING_SECRET`. A store that
+  refuses stores nothing, and the confirmed page says so (fail closed).
+- **Unsubscribe** is ours, one click (RFC 8058). Every digest email carries `List-Unsubscribe:
+  <https://esp-atlas.com/api/newsletter/unsubscribe?t=…>` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`.
+  - A mail client's POST there removes that board. The last board also deletes the sealed address.
+  - The body's "Unsubscribe" link opens `/newsletter/unsubscribe`, one button that sends the same POST.
+  - A GET never changes anything, so a link scanner cannot unsubscribe anyone.
+  - The token names the store id and the board, never the address, is signed apart from the confirm token, and does
+    not expire.
+- **The feature is off** (no form renders, routes 503) unless the Resend key, the signing secret, the sender and the
+  store are all set.
+
+The weekly digest is §7 (on Vercel, deterministic, from the recipes first seen that week). Events `newsletter_shown`,
 `newsletter_signup`, `newsletter_confirmed`, each with `part_id`. Baseline: 76 returning users (GA4 `newVsReturning`,
 2026-11-02..29). Feature row `newsletter`.
+
+**Top call to action (owner, 2026-12-01: "ONLY on bottom? … on top").** Wherever the form renders (board pages, and the
+firmware page when it offers boards), a one-line CTA sits near the top: on a board page right under the header and the
+flash CTA, above the picture and Specifications; on a firmware page right under the lead line. It is in the page flow
+(never fixed or sticky, so it never covers content) and must sit above the fold at 390×844. Its link is a real anchor to
+`#newsletter` (works without JS); with JS a click scrolls to the form (smoothly, or instantly under
+`prefers-reduced-motion: reduce`) and moves focus to the first field still to fill (the board select when one must be
+chosen, else the email field), and fires `newsletter_cta_click` with `part_id` (when the board is known) and `surface`.
+The button glows like the lab badge (a soft accent halo that pulses; static under reduced motion), no banner. Feature row
+`newsletter_cta`. Copy is a proposal for the owner, like the form's.
 
 ## 5. M4 — the guard (`scripts/monetization_guard.py`)
 
@@ -91,3 +121,44 @@ the guard.
 
 Affiliate program membership and tags, the newsletter provider account and sending domain, Sponsors/Ko-fi handles, and every
 public string. Each PR body lists exactly what to create and where to paste it.
+
+## 7. The weekly digest (owner, 2026-12-01: "no second Resend key, ever")
+
+The digest runs where the one key already is: a **Vercel Cron** in `apps/web/vercel.json` calls
+`GET /api/cron/newsletter-digest` on Mondays at 12:00 UTC, plus a catch-up call at 18:00 UTC (Vercel can miss or repeat
+a run; the second call only finishes what the first did not). Nothing runs on the runner and nothing sends from CI.
+
+- **Gate.** The route answers 404 unless `VERCEL_ENV` is `production`, and 401 unless the `Authorization` header is
+  exactly `Bearer <CRON_SECRET>`; an unset or shorter-than-16 `CRON_SECRET` rejects everything. The newsletter's own
+  config must also be on (`RESEND_API_KEY`, `NEWSLETTER_SIGNING_SECRET`, `NEWSLETTER_FROM`, the store), else 503.
+- **Input.** `docs/telemetry/recipes-seen.json` (`{"version": 1, "recipes": {recipe_id: first_seen_date}}`), written by
+  Jr's tick (`jr/recipes_seen.py`): append-only, every recipe directory on main that the file lacks gets the tick's UTC
+  date; nothing is ever removed or redated. It rides the hourly tick commit as a `docs/telemetry/` bookkeeping path
+  (like `home-order.json`), the build copies it (`scripts/recipes-seen.mjs`), and a change to it deploys the site
+  (`scripts/ignore-build.sh`) so the cron reads the current file. The first file was seeded from main's first-parent
+  history (`python3 jr/recipes_seen.py --seed`: the UTC date of the commit that added each `recipe.md`).
+- **The week.** The run's week is the Monday (UTC) of the day it runs; it covers recipes first seen in
+  `[that Monday − 7 days, that Monday)`. A recipe counts when the site serves it (the API's `/recipes`, so quarantined
+  ones are out) and its status is not `build-target`. Grouped by board, firmware ordered by name.
+- **Output.** For each board with new firmware, one email per subscriber following it in our store, sent with
+  `POST /emails/batch` (up to 100 per call, with an `Idempotency-Key` from the week, the board and the batch's subscribers).
+  - `from` is `NEWSLETTER_FROM`; `reply_to` is `NEWSLETTER_REPLY_TO` if set.
+  - Each email carries its own unsubscribe link (§4) in place of the compose placeholder.
+  - Same digest, same bytes: the subject, text and HTML (before that substitution) match
+    `scripts/fixtures/newsletter/digest-expected.json` in both the TS route and the Python preview.
+- **Never twice in a week (a marker in our store).** Before sending, the run claims `nl:sent:<monday>:<board>:<id>` with
+  `SET NX` (kept 35 days) for each subscriber, and sends only the ones it claimed. Two concurrent runs therefore send each
+  subscriber one email, and a re-run sends nothing.
+  - A batch Resend refuses gives its claims back, so the next run (the 18:00 catch-up) sends them. The reply names
+    Resend's status and error code.
+  - A run that dies between the claim and the send leaves those subscribers without that week's email. At most once,
+    never twice.
+- **Dry run.** `?dry_run=1` (same gate) returns the week, `store_subscribers` (how many confirmed subscribers the store
+  holds across every board; a number only, 2026-12-03) and, per board, the subject, the firmware, the number of
+  subscribers and how many already got this week's email. It never sends and never claims.
+- **Resend Free's limit.** 100 transactional emails a day and 3,000 a month; a refused batch (`429 daily_quota_exceeded`)
+  is not queued by Resend. Not handled beyond the release above (owner, 2026-12-01: one subscriber today; not built).
+- **Preview offline.** `python3 scripts/newsletter_digest.py [--week YYYY-MM-DD]` prints the same plan from the
+  committed files (dry run only; it has no `--send`).
+- **Residual.** A recipe whose seen entry reaches the deployed site only after Monday's runs (a tick outage longer than
+  the ~12 h between Sunday and the Monday run) is never announced; it is never announced twice either.

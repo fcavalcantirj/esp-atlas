@@ -1,13 +1,23 @@
-// Server wiring for the newsletter (SPEC-monetization.md §4): the config from env and the Resend adapter built from it.
-// Null when the owner has not set the env secrets: then no form renders and both routes answer 503.
+// Server wiring for the newsletter (SPEC-monetization.md §4): the config from env, the Resend mailer (send-only) and the
+// subscriber store built from it. Null when the owner has not set the env secrets or the store: then no form renders
+// and the routes answer 503 (or land on the error page).
 import { createResend } from "./resend";
+import { createStore } from "./store";
 import { newsletterConfig, type NewsletterConfig } from "./handlers";
 import { signBoard } from "./token";
 
-export function serverNewsletter(): { cfg: NewsletterConfig; provider: ReturnType<typeof createResend> } | null {
+export function serverNewsletter(): {
+  cfg: NewsletterConfig;
+  mailer: ReturnType<typeof createResend>;
+  subscribers: ReturnType<typeof createStore>;
+} | null {
   const cfg = newsletterConfig(process.env);
   if (!cfg) return null;
-  return { cfg, provider: createResend({ apiKey: cfg.apiKey, from: cfg.from, replyTo: cfg.replyTo, base: cfg.base }) };
+  return {
+    cfg,
+    mailer: createResend({ apiKey: cfg.apiKey, from: cfg.from, replyTo: cfg.replyTo, base: cfg.base }),
+    subscribers: createStore({ url: cfg.store.url, token: cfg.store.token, secret: cfg.secret }),
+  };
 }
 
 export interface SignupBoard {

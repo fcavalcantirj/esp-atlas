@@ -1,14 +1,31 @@
 {
   "lanes": {
     "review": [
-      {"provider": "openai", "model": "gpt-6.2-astra", "effort": "high"},
-      {"provider": "anthropic", "model": "claude-opus-5-5"}
+      {
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "effort": "high"
+      },
+      {
+        "provider": "anthropic",
+        "model": "claude-opus-5-5"
+      }
     ],
     "coding": [
-      {"provider": "openai", "model": "gpt-6.2-astra", "effort": "high"},
-      {"provider": "anthropic", "model": "claude-opus-5-5"}
+      {
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "effort": "high"
+      },
+      {
+        "provider": "anthropic",
+        "model": "claude-opus-5-5"
+      }
     ]
   },
-  "max_runs_per_day": {"review": 30, "coding": 8},
+  "max_runs_per_day": {
+    "review": 12,
+    "coding": 3
+  },
   "max_proxy_requests_per_day": 1000
 }

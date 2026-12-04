@@ -139,9 +139,10 @@ def test_the_verdict_is_posted_by_the_shared_comment_renderer_and_the_label_rele
     assert job["outputs"]["verdict"] == "${{ steps.review.outputs.structured_output }}"
     post_job = jobs["agent-review-post"]
     post = next(s for s in post_job["steps"] if "jr/agent_review.py comment" in str(s.get("run", "")))
-    assert "--lane api" in post["run"] and post["env"]["VERDICT_JSON"] == "${{ needs.agent-review.outputs.verdict }}"
-    assert post_job["if"] == "always() && needs.agent-review.result != 'skipped'"
-    assert post["if"] == "needs.agent-review.outputs.verdict != ''"
+    # OpenAI first (SPEC-model-providers.md, amended 2026-11-30): whichever provider's verdict came back is posted
+    assert "--lane api" in post["run"] and post["env"]["VERDICT_JSON"] == "${{ needs.agent-review-openai.outputs.verdict || needs.agent-review.outputs.verdict }}"
+    assert post_job["if"] == "always() && needs.agent-review-openai.result != 'skipped'"
+    assert post["if"] == "(needs.agent-review-openai.outputs.verdict || needs.agent-review.outputs.verdict) != ''"
 
 
 def test_the_code_canary_runs_on_marker_comments_reads_them_and_respects_the_kill_variable(wf, jobs):
@@ -166,13 +167,14 @@ def test_the_api_lane_posts_from_a_fresh_job_that_never_ran_the_prs_code(jobs):
     assert step["env"]["GH_TOKEN"] == "${{ github.token }}" and step["env"]["CLAUDE_CODE_SUBPROCESS_ENV_SCRUB"] == "1"
     assert not any("agent_review.py comment" in str(s.get("run", "")) for s in review["steps"])
     assert "verdict" in review["outputs"]
-    assert post["needs"] == "agent-review" and post["permissions"]["pull-requests"] == "write"
-    assert any("--remove-label review-fallback" in str(s.get("run", "")) and s.get("if") == "needs.agent-review.outputs.verdict == ''"
+    assert post["needs"] == ["agent-review-openai", "agent-review"] and post["permissions"]["pull-requests"] == "write"
+    assert any("--remove-label review-fallback" in str(s.get("run", "")) and s.get("if") ==
+               "(needs.agent-review-openai.outputs.verdict || needs.agent-review.outputs.verdict) == ''"
                for s in post["steps"])                                       # no verdict: the label is released
     co = [s for s in post["steps"] if "actions/checkout" in str(s.get("uses", ""))]
     assert len(co) == 1 and co[0]["with"]["ref"] == "refs/tags/jr-trusted" and co[0]["with"]["path"] == "trusted"  # slice 4
     step = next(s for s in post["steps"] if "agent_review.py comment" in str(s.get("run", "")))
-    assert step["env"]["VERDICT_JSON"] == "${{ needs.agent-review.outputs.verdict }}"
+    assert step["env"]["VERDICT_JSON"] == "${{ needs.agent-review-openai.outputs.verdict || needs.agent-review.outputs.verdict }}"
     assert "${{" not in step["run"]                                        # nothing pasted into the shell
 
 
@@ -251,7 +253,9 @@ def test_no_other_job_runs_on_a_dispatch(jobs):
         if name == "code-canary":
             continue
         cond = str(job.get("if", "")).replace("\n", " ")
-        assert "github.event_name == 'pull_request'" in cond or "needs.agent-review.result != 'skipped'" in cond, name
+        # a job that needs a pull-request-only job is skipped with it on a dispatch
+        assert "github.event_name == 'pull_request'" in cond or re.search(
+            r"needs\.(review-tests|agent-review-openai|agent-review)\.result != 'skipped'", cond), name
 
 
 def test_the_api_lane_proves_its_shell_sandbox_starts_before_it_reviews(jobs):
@@ -306,3 +310,20 @@ def test_demand_snapshot_prs_are_neither_reviewed_nor_disarmed(jobs):
     assert "!startsWith(github.head_ref, 'jr/demand-')" in jobs["agent-review"]["if"]
     cond = jobs["disarm-on-push"]["if"]
     assert "!(startsWith(github.head_ref, 'jr/demand-') && !contains(github.event.pull_request.labels.*.name, 'jr-review'))" in cond
+
+
+def test_every_review_lane_skips_every_branch_the_subscription_lane_skips(jobs):
+    """#2298 review: a lab PR belongs to data_merge alone. Each Actions review job's condition excludes every kind in
+    jr/agent_review.SKIP_KINDS, so no lane reviews (and no code canary merges) what another merger owns. A resolver
+    key under the research prefix is code (jr/kinds.py, 2026-12-04): the one exception, spelled out in the condition."""
+    import agent_review
+    import kinds
+    assert agent_review.SKIP_KINDS == ("tick", "bf", "bt", "research", "demand", "lab")
+    reviewers = [n for n, j in jobs.items() if "github.event.label.name == 'review-fallback'" in str(j.get("if", ""))]
+    assert len(reviewers) >= 2, reviewers
+    for name in reviewers:
+        cond = jobs[name]["if"]
+        for prefix in (kinds.TICK_PREFIX, kinds.DEMAND_PREFIX, kinds.LAB_PREFIX):
+            assert f"!startsWith(github.head_ref, '{prefix}')" in cond, (name, prefix)
+        assert ("(!startsWith(github.head_ref, 'jr/research-') || startsWith(github.head_ref, 'jr/research-resolver-'))"
+                in cond), name

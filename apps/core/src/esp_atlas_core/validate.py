@@ -37,6 +37,25 @@ def _load_schema(kind):
     return json.loads((SCHEMA_DIR / SCHEMA_FILES[kind]).read_text(encoding="utf-8"))
 
 
+# One checked validator per schema text (2026-12-04): jsonschema.validate() re-checks the schema against its metaschema
+# and builds a new validator on every call, ~700 times per scripts/validate.py run, which was most of its ~10 s and
+# made each Jr test that runs the real guard take 10-20 s. Keyed by the file's text, so an edited schema is always used.
+_VALIDATORS: dict = {}
+
+
+def _validator(kind):
+    if kind not in SCHEMA_FILES:
+        raise ValueError(f"unknown or missing kind {kind!r}, expected one of {sorted(SCHEMA_FILES)}")
+    text = (SCHEMA_DIR / SCHEMA_FILES[kind]).read_text(encoding="utf-8")
+    validator = _VALIDATORS.get(text)
+    if validator is None:
+        schema = json.loads(text)
+        cls = jsonschema.validators.validator_for(schema)
+        cls.check_schema(schema)
+        validator = _VALIDATORS[text] = cls(schema)
+    return validator
+
+
 def _read_fm(path):
     try:
         fm, _body = parse_frontmatter_text(path.read_text(encoding="utf-8"))
@@ -156,6 +175,25 @@ def _check_recipe_part_sources(fm):
     return errors
 
 
+def _check_tested_cited(fm):
+    """Cite-or-omit for the hardware lab's `tested` fact (jr/lab, 2026-11-30): `tested.asset_url` and `tested.log_url`
+    each need a sources[] row with that field whose url IS that value (check_sources_live.py then proves both live)."""
+    tested = fm.get("tested")
+    if not isinstance(tested, dict):
+        return []
+    cited = {}
+    for source in fm.get("sources") or []:
+        if isinstance(source, dict) and isinstance(source.get("field"), str):
+            cited.setdefault(source["field"], set()).add(source.get("url"))
+    errors = []
+    for key in ("asset_url", "log_url"):
+        field = f"tested.{key}"
+        if tested.get(key) not in cited.get(field, set()):
+            errors.append(f"{field} has no source citing that url (add a sources[] entry with field '{field}' and "
+                          f"url {tested.get(key)!r})")
+    return errors
+
+
 def _check_platformio_definitions_cited(fm):
     """Cite-or-omit for a board's `platformio_definitions` (Jr redesign plan, 2026-11-22): the list is the only link
     from a build-target fact to the board, so it needs a sources[] entry with field 'platformio_definitions'."""
@@ -200,19 +238,20 @@ def validate_frontmatter(fm, kind, ids=None):
         return {"ok": False, "errors": [f"frontmatter must be a mapping, got {type(fm).__name__}"]}
 
     try:
-        schema = _load_schema(kind)
+        validator = _validator(kind)
     except ValueError as e:
         return {"ok": False, "errors": [str(e)]}
 
     errors = []
-    try:
-        jsonschema.validate(fm, schema)
-    except jsonschema.ValidationError as e:
-        errors.append(e.message)
+    # The same error jsonschema.validate() would raise: best_match over every violation.
+    error = jsonschema.exceptions.best_match(validator.iter_errors(fm))
+    if error is not None:
+        errors.append(error.message)
 
     errors.extend(_check_inheritance(fm, kind, known_ids() if ids is None else ids))
     if kind == "recipe":
         errors.extend(_check_recipe_part_sources(fm))
+        errors.extend(_check_tested_cited(fm))
     if kind == "board":
         errors.extend(_check_platformio_definitions_cited(fm))
     if kind == "firmware":

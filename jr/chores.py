@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import time
 from datetime import datetime, timedelta
+import os
 from pathlib import Path
 
 import agent_review
@@ -227,6 +228,8 @@ def canary_retry(gh, slug: str, prs: list, store: ci_watch.Store, now: str, dry_
         if len(out["update_branch"]) + len(out["rerun"]) + len(out["failed"]) >= RETRY_PER_TICK:
             break
         n, head, branch = p.get("number"), p.get("headRefOid"), str(p.get("headRefName") or "")
+        if kinds.kind_of(branch) == "resolver":
+            continue                        # code under the research prefix: the code lane's, no canary to retry (2026-12-04)
         prefix = next((x for x in lanes if branch.startswith(x)), None)
         rollup = [c for c in p.get("statusCheckRollup") or [] if c.get("name")]          # check runs, not statuses
         if (prefix is None or not head or p.get("isCrossRepository") or p.get("baseRefName") != "main"
@@ -580,7 +583,43 @@ def daily(gh, store: ci_watch.Store, prs: list, now: str) -> str | None:
     verdict = (f"self-sufficient {min(streak, SELF_SUFFICIENT_DAYS)}/{SELF_SUFFICIENT_DAYS} days"
                + (" — SELF-SUFFICIENT" if streak >= SELF_SUFFICIENT_DAYS else ""))
     growth = (span if grew is None else f"catalog {grew:+d} ({span})" if grew else f"catalog did not grow ({span})")
-    return f"🧹 Jr daily {day} (last 24 h): {merges} · {growth} · {held} · {jrq} · {people} · {verdict}"
+    return f"🧹 Jr daily {day} (last 24 h): {merges} · {growth} · {held} · {jrq} · {people} · {lab_line()} · {jobs_line(when)} · {verdict}"
+
+
+def jobs_line(now: datetime) -> str:
+    """How many of Jr's runner jobs run as the unprivileged runner user (ops/runner/README.md): each of its units leaves
+    `<job>.ran` in the shared receipts directory (JR_RUNNER_RECEIPTS). A scheduled job counts when its receipt is newer
+    than its `fresh_hours`; the long-running lab service when its receipt says it is running. `?` when this host has no
+    receipts directory. Never raises: a watch line is never lost to it."""
+    try:
+        jobs = json.loads((REPO / "ops" / "runner" / "jobs.json").read_text(encoding="utf-8"))["jobs"]
+    except (OSError, ValueError, KeyError):
+        return "jobs as jr: unavailable"
+    where = os.environ.get("JR_RUNNER_RECEIPTS")
+    if not where or not Path(where).is_dir():
+        return f"jobs as jr: ?/{len(jobs)}"
+    n = 0
+    for j in jobs:
+        p = Path(where) / f"{j['name']}.ran"
+        try:
+            if j.get("long_running"):
+                n += p.read_text(encoding="utf-8").startswith("running ")
+            else:
+                n += now.timestamp() - p.stat().st_mtime <= float(j["fresh_hours"]) * 3600
+        except (OSError, ValueError, KeyError):
+            continue
+    return f"jobs as jr: {n}/{len(jobs)}"
+
+
+def lab_line() -> str:
+    """The hardware lab's segment (jr/lab/status.py): its results on this checkout, its stranded boards from the
+    runner's lab state (`?` when there is none here). Never raises: a watch line is never lost to it."""
+    try:
+        from lab import service, status
+        state = service._load(Path(os.environ.get("JR_LAB_STATE") or service.DEFAULT_STATE)) or None
+        return status.line(REPO, state)
+    except Exception as e:  # noqa: BLE001
+        return f"lab: unavailable ({type(e).__name__})"
 
 
 def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False,
