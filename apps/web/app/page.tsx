@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { connection } from "next/server";
 import FirmwareGrid from "@/components/FirmwareGrid";
 import HomeView from "@/components/HomeView";
@@ -89,14 +88,6 @@ export default async function Home() {
         <div className="console-section-head"><h2 id="ask-title" className="console-section-title">Ask</h2></div>
         <div className="home-ask-body"><HomeView /></div>
       </section>
-      <nav className="home-more" aria-label="More ways in">
-        <Link href="/wizard">Wizard</Link>
-        <Link href="/compare">Compare</Link>
-        <Link href="/atlas">Atlas</Link>
-        <Link href="/socs">Chips</Link>
-        <Link href="/brands">Brands</Link>
-        <Link href="/how-we-work">How we work</Link>
-      </nav>
     </main>
   );
 }

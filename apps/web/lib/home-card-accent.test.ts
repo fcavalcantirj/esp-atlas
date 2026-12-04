@@ -110,7 +110,6 @@ const PAIRS: [string, [string, string], [string, string] | string][] = [
   ["roll monogram", [".home-card-mark--monogram", "color"], [".home-card-mark--monogram", "background"]],
   ["board tile name", [BOARD_TILE, "color"], [BOARD_TILE, "background"]],
   ["board tile count", [".board-tile-count", "color"], [BOARD_TILE, "background"]],
-  ["more-links row", [".home-more a", "color"], "bg"],
   ["menu panel controls", [".icon-btn", "color"], [".site-menu-panel", "background"]],
 ];
 
