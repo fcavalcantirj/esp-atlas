@@ -6500,12 +6500,13 @@
       "timestamp": "2026-11-25T20:00:33.782794+00:00"
     },
     "launcher-1897200000000000067": {
+      "expired_at": "2026-12-04T16:00:56.872667+00:00",
       "expires": "2026-12-04T16:00:33.080425+00:00",
       "id": "launcher-1897200000000000067",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'galaxy collision user:andjiang'",
       "repo": "launcher:1897200000000000067",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "launcher-1897200000000000068": {
@@ -6803,12 +6804,13 @@
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "launcher-1897200000000000238": {
+      "expired_at": "2026-12-04T16:00:56.872667+00:00",
       "expires": "2026-12-04T16:00:33.080425+00:00",
       "id": "launcher-1897200000000000238",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'robotic eyes user:leonidtsk'",
       "repo": "launcher:1897200000000000238",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "launcher-1897200000000000243": {
@@ -8256,12 +8258,13 @@
       "timestamp": "2026-11-29T09:00:33.401688+00:00"
     },
     "launcher-1897200000000001253": {
+      "expired_at": "2026-12-04T16:00:56.872667+00:00",
       "expires": "2026-12-04T16:00:33.080425+00:00",
       "id": "launcher-1897200000000001253",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'ibutton user:morik'",
       "repo": "launcher:1897200000000001253",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "launcher-1897200000000001254": {
@@ -8356,12 +8359,13 @@
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "launcher-1897200000000001329": {
+      "expired_at": "2026-12-04T16:00:56.872667+00:00",
       "expires": "2026-12-04T16:00:33.080425+00:00",
       "id": "launcher-1897200000000001329",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'airquality logger plotter user:javicar31'",
       "repo": "launcher:1897200000000001329",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "launcher-1897200000000001339": {
@@ -9796,12 +9800,13 @@
       "timestamp": "2026-11-22T08:00:33.362264+00:00"
     },
     "launcher-1897200000000002385": {
+      "expired_at": "2026-12-04T16:00:56.872667+00:00",
       "expires": "2026-12-04T16:00:33.080425+00:00",
       "id": "launcher-1897200000000002385",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'vesc pocket display user:jeremyam'",
       "repo": "launcher:1897200000000002385",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "launcher-1897200000000002390": {
@@ -10865,12 +10870,13 @@
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
     "launcher-1897200000000003219": {
+      "expired_at": "2026-12-04T16:00:56.872667+00:00",
       "expires": "2026-12-04T16:00:33.080425+00:00",
       "id": "launcher-1897200000000003219",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'ibutton user:geo-tp'",
       "repo": "launcher:1897200000000003219",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "launcher-1897200000000003222": {
@@ -15969,7 +15975,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-04T15:00:57.508782+00:00"
+      "timestamp": "2026-12-04T16:00:56.872667+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
