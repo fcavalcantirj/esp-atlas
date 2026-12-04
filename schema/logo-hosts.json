@@ -1,0 +1,6 @@
+{
+    "_comment": "Hosts whose pages and images may supply a firmware logo (jr/firmware_logo.py rule 2, next.config.ts images). A host joins only by a reviewed PR.",
+    "hosts": [
+        "bruce.computer"
+    ]
+}

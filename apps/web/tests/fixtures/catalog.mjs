@@ -46,3 +46,23 @@ export const boardWithGuide = { ...boardDetail, id: "fixture-board-guide", name:
   sources: [{ field: "getting_started", url: GETTING_STARTED_URL, verified: "2026-11-28" }] };
 export const boardUncitedGuide = { ...boardDetail, id: "fixture-board-uncited", name: "Fixture board uncited",
   frontmatter: { getting_started: GETTING_STARTED_URL }, sources: [{ field: "*", url: "https://example.com", verified: "2026-11-28" }] };
+// The hardware lab's badge (2026-11-30, S4): fixture-board-lab's recipe carries a cited `tested: boots` from the lab.
+export const LAB_ASSET = "https://github.com/o/fixture-00/releases/download/1.9.0/fixture-00-board.bin";
+export const LAB_LOG = `https://raw.githubusercontent.com/fcavalcantirj/esp-atlas/${"a".repeat(40)}/docs/lab/fixture-board-lab/fixture-board-lab__fixture-00/20261201T000000Z.log`;
+export const boardLab = { ...boardDetail, id: "fixture-board-lab", name: "Fixture board lab" };
+export const labRecipe = { ...flashRecipe, id: "fixture-board-lab__fixture-00", board: "fixture-board-lab", status: "unverified",
+  flash: { ...flashRecipe.flash, bin_url: LAB_ASSET },
+  tested: { status: "boots", via: "lab", as_of: "2026-12-01", version: "1.9.0", asset_url: LAB_ASSET, sha256: "3".repeat(64),
+            offset: "0x0", board_serial: "70:AF:09:DF:B4:FC", log_url: LAB_LOG, capture_seconds: 30, resets: 1 },
+  sources: [{ field: "tested.asset_url", url: LAB_ASSET, verified: "2026-12-01" },
+            { field: "tested.log_url", url: LAB_LOG, verified: "2026-12-01" }] };
+
+// Where to buy (SPEC-monetization.md §2), synthetic: one store with an affiliate variable set by the Playwright config
+// (AFFILIATE_EXAMPLE_COM) and one without, so both the labelled and the plain link render.
+export const buyFixtureBoard = { board: "fixture-board", entries: [
+  { vendor: "Fixture Maker", url: "https://shop.example.com/products/fixture-board", kind: "maker-store",
+    proof: "cited-product-page", evidence: { cited_url: "https://shop.example.com/products/fixture-board" }, verified: "2026-11-30" },
+  { vendor: "Other Maker", url: "https://store.example.org/p/fixture-board", kind: "maker-store",
+    proof: "doc-sku", evidence: { cited_url: "https://docs.example.org/fixture-board", sku: "FX1" }, verified: "2026-11-30" },
+] };
+

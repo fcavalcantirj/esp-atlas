@@ -168,6 +168,8 @@ export interface RecipeClaim {
   platformio_version: string;
 }
 
+import type { RecipeTested } from "./lab-badge";
+
 export interface RecipeFlash {
   method: string | null;
   manifest_url: string | null;
@@ -194,6 +196,8 @@ export interface Recipe {
   sources: SourceEntry[];
   /** Present only on status "build-target". */
   claim?: RecipeClaim | null;
+  /** The hardware lab's cited fact (jr/lab): this exact version booted on a listed board. lib/lab-badge.ts. */
+  tested?: RecipeTested | null;
 }
 
 export type PartType = "soc" | "module" | "board";
@@ -254,6 +258,20 @@ export interface FirmwareExample {
   forks?: number | null;
   as_of?: string | null;
   github_as_of?: string | null;
+  /** The firmware's own name (the home card's title). */
+  name?: string | null;
+  /** The firmware's cited mark (jr/firmware_logo.py); the API sends it only with its `field: logo` source row. */
+  logo?: FirmwareLogo | null;
+}
+
+/** A firmware's cited mark: a repository image pinned to a commit, an allowlisted website image, or an emoji. */
+export interface FirmwareLogo {
+  kind: "file" | "readme-image" | "site" | "emoji" | string;
+  url?: string | null;
+  emoji?: string | null;
+  sha?: string | null;
+  sha256?: string | null;
+  fetched?: string | null;
 }
 
 export interface NeedsExample {

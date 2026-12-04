@@ -11,6 +11,10 @@ popularity:
   as_of: '2026-09-20'
 socs:
 - esp32-s3
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/benbaker76/Pigtail/2f3e262be7665e9a4194ae1120084b01a3094004/images/PigtailLogo.png"
+  sha: "2f3e262be7665e9a4194ae1120084b01a3094004"
 sources:
 - field: '*'
   url: https://github.com/benbaker76/Pigtail
@@ -21,6 +25,9 @@ sources:
 - field: summary
   url: https://github.com/benbaker76/Pigtail
   verified: '2026-09-20'
+- field: logo
+  url: "https://github.com/benbaker76/Pigtail/blob/2f3e262be7665e9a4194ae1120084b01a3094004/README.md"
+  verified: '2026-11-30'
 summary: "Pigtail is an ESP32\u2011S3 firmware that passively scans nearby Wi\u2011\
   Fi and BLE signals, tracks devices over time, assigns a suspicion/interest score,\
   \ and visualizes them on a 240\xD7135 display using distinct icons, colors and retro\

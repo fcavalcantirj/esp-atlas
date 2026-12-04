@@ -15,7 +15,8 @@ REPO = Path(__file__).resolve().parent.parent
     ("jr/tick-20261128-1500", "tick"),
     ("jr/tick-20261128-0800-bf", "bf"),
     ("jr/tick-20261126-1930-bt", "bt"),
-    ("jr/research-resolver-0cc6631792bcf99e9934f54b", "research"),
+    ("jr/research-resolver-0cc6631792bcf99e9934f54b", "resolver"),
+    ("jr/research-resolver-0cc6631792bcf99e9934f54", "research"),      # 23 hex: not a resolver key
     ("jr/research-pam-0fb4ec9f138e2a6f989bcb03", "research"),
     ("jr/demand-20261127", "demand"),
     ("jr/heal-fix-1234", "heal"),
@@ -23,7 +24,8 @@ REPO = Path(__file__).resolve().parent.parent
 ])
 def test_every_real_branch_shape_has_exactly_its_kind(branch, kind):
     assert kinds.kind_of(branch) == kind
-    assert [k for k in kinds.KINDS.values() if k.matches(branch)] in ([kinds.KINDS[kind]], [kinds.KINDS[kind], kinds.KINDS["tick"]])
+    assert [k for k in kinds.KINDS.values() if k.matches(branch)] in ([kinds.KINDS[kind]], [kinds.KINDS[kind], kinds.KINDS["tick"]],
+                                                                       [kinds.KINDS[kind], kinds.KINDS["research"]])
 
 
 @pytest.mark.parametrize("branch", ["", "main", "jr/tick-", "jr/tick-2026112-1500", "jr/tick-20261128-1500-xx",
@@ -33,9 +35,13 @@ def test_an_unknown_shape_is_no_kind(branch):
     assert kinds.kind_of(branch) is None
 
 
-def test_the_seven_kinds_and_their_policies_are_todays():
+def test_the_nine_kinds_and_their_policies_are_todays():
     k = kinds.KINDS
-    assert sorted(k) == ["bf", "bt", "demand", "heal", "quarantine", "research", "tick"]
+    assert sorted(k) == ["bf", "bt", "demand", "heal", "lab", "quarantine", "research", "resolver", "tick"]
+    assert (k["resolver"].switch_flag, k["resolver"].kill_variable, k["resolver"].owner_label) == \
+        ("code_automerge", "JR_CODE_AUTOMERGE", None)         # resolver work is code (2026-12-04)
+    assert (k["lab"].owner_label, k["lab"].switch_flag, k["lab"].kill_variable, k["lab"].timeout_hours) == \
+        ("jr-data", "lab_automerge", "JR_LAB", 6)            # the hardware lab (2026-11-30)
     assert (k["bf"].owner_label, k["bf"].switch_flag, k["bf"].kill_variable, k["bf"].timeout_hours) == \
         ("jr-data", "backfill_automerge", "JR_TICK_AUTOMERGE", 6)
     assert (k["bt"].owner_label, k["bt"].switch_flag, k["bt"].kill_variable, k["bt"].timeout_hours) == \

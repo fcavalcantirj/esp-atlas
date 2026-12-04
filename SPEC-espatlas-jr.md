@@ -269,6 +269,69 @@ that's a coverage hole to close, not a silent gap.
     holds even while a review question waits.
   - Second firmware source in the same family: **M5Burner API** (`m5burner-api.m5stack.com`,
     live) for the M5Stack ecosystem.
+  - **The esp-web-tools manifest source (2026-12-04).** The launcher backlog has been 0 undecided since 2026-12-02,
+    so admit has run with no new candidates. A second candidate list now feeds the **same** lane: GitHub
+    repositories that ship an esp-web-tools manifest. An in-browser flash is the site's strongest rail. Only
+    the candidate list grows; every guard, memory rule, hold and receipt above applies unchanged. No LLM is
+    involved.
+    - **The queries are committed** in `jr/admit_sources.json` (`ewt_manifest.queries`, each with an `id` and
+      a GitHub code-search `q`), with `per_page`, `max_pages` and `search_calls_per_tick`.
+    - **One search call per tick, counted in the tick's budget.** The slot it reads is set by the UTC hour:
+      for `hours since epoch mod (queries × max_pages)`, the query is the remainder mod `queries` and the page
+      is the quotient + 1. Every page of every query is read once per cycle (20 h for 2 × 10).
+    - **What a hit becomes.** Each hit is a candidate entry `{name: <repo>, github: <repo url>, download: 0,
+      source: "ewt-manifest:<query id>"}`. Code search already leaves forks out.
+    - **Same queue.** The entries join the launcher catalog in `launcher_queue`, which groups them by repo:
+      - A repo that is in both lists is one candidate. The launcher entry represents it.
+      - Having no download count, these candidates rank after launcher candidates with downloads.
+      - A decided repo (ledger by repo or repo id, catalogued, or held by a tick PR) is skipped with no call.
+    - **Every candidate prints its source:**
+      - an admission line ends `(source: ewt-manifest:<id>)`;
+      - the backlog line adds `by source: launcher N, ewt-manifest M`;
+      - skips aggregate per source (`skipped N ewt-manifest repos: …`).
+
+      The launcher remains the default source and its lines are unchanged.
+    - **A failed search is not a blind stage.** The tick prints `ewt-manifest: search failed (<stderr>)` and
+      the launcher lane runs as before. `JR_ADMIT_EWT=0` turns the source off with no call.
+    - **Measured 2026-12-04 [REAL]:**
+      - **Search:** the two committed queries returned 3,800 and 2,200 hits. GitHub serves at most 1,000 per
+        query, and 967 distinct repos came back.
+      - **Dedupe:** 51 of them are already decided by repo in `jr/proposed_ledger.json`, 21 by repo id, and
+        11 are catalogued. That leaves 916 new repos.
+      - **Floor:** 171 of the new repos clear the floor.
+      - **Dry run:** a dry run of this stage over those 171 would admit 16. It rejected 120 as
+        `no_board_evidence`.
+      - **Not yet read:** the rest of the hits behind the 1,000-hit cap. A narrower committed query is the
+        way to reach them.
+  - **The zero-firmware board source (2026-12-04).** 59 of 123 boards have no recipe, so their pages offer no
+    firmware. This source searches GitHub for each such board's name and hands the hits to the **same** admit lane.
+    - **One search call per tick, for one board.** The boards are those with no recipe in this tree, ordered by
+      their impressions in the newest `docs/demand/<date>.json` (items that resolve to the board, plus its
+      `/parts/<id>` page), then by id. The UTC hour picks the board: `hours since epoch mod boards`. The query is
+      `"<board name>" in:name,description,readme`. The name is cut at its first `"` or `(`. Results are sorted by
+      stars, 30 per page. The settings are committed in `jr/admit_sources.json` (`discover_board`).
+    - **What a hit becomes.** Each hit is a candidate entry `{name, github, download: 0, source: "discover:<board>"}`.
+      It is judged exactly like any other candidate: floor, device evidence, board evidence, memory, holds.
+    - **The one difference.** When this source's candidate takes its board from the build evidence
+      (`device_evidence.board_from_targets`), the first recipe goes on `<board>` **if a build target names
+      `<board>`**. Otherwise it goes on the first catalogued target, as today. This is a preference among boards
+      the evidence already names, never a new gate. A README that merely mentions the board is not evidence
+      ("LOLIN S3" also matches a "LOLIN S3 Mini" README).
+    - **Prints:**
+      - `discover: <board> (N hits)` for the board searched;
+      - an admission ends `(source: discover:<board>)`;
+      - skips aggregate as `skipped N discover repos: …`;
+      - a failed search prints `discover: <board> search failed (<stderr>)` and the lane runs on.
+
+      `JR_ADMIT_DISCOVER=0` turns the source off with no call.
+    - **Measured 2026-12-04 [REAL]:**
+      - **Search:** for the 10 zero-firmware boards with the most impressions, the searches returned 47 new
+        repos whose README names the board.
+      - **Dry run:** this stage over those 47 would admit 10 new firmware.
+      - **Target boards:** today's choice put none of the 10 first recipes on the target board. Only 2 of the 10
+        repos name the target board in a build file; the other 8 only mention it in the README.
+      - **Expected yield:** this source grows firmware first, and adds about 1 or 2 recipes on the target board
+        per sweep of 10 boards.
   - **Only after the launcher backlog is drained** do the long-tail sources (below) matter for
     *new* firmware — they catch what never made it into the Launcher catalog.
 - **Manufacturer watch (Espressif, M5Stack, …):** the `espressif-products` /

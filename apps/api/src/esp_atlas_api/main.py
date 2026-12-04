@@ -11,6 +11,7 @@ from typing import Optional, Union
 
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi import Path as ApiPath
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from slowapi import _rate_limit_exceeded_handler
@@ -19,6 +20,7 @@ from slowapi.middleware import SlowAPIMiddleware
 
 from esp_atlas_core import db as dbmod
 from esp_atlas_core.boot import list_boot_modes as core_list_boot_modes
+from esp_atlas_core.buy import entries_for as core_buy_entries
 from esp_atlas_core.build_guide import build_guide as core_build_guide
 from esp_atlas_core.clarify import clarify as core_clarify
 from esp_atlas_core.intent import parse_intent as core_parse_intent
@@ -51,6 +53,7 @@ from esp_atlas_core.wizard import wizard as core_wizard
 from esp_atlas_api.models import (
     BootBoard,
     BrandPageResponse,
+    BuyResponse,
     BuildGuideRequest,
     BuildGuideResponse,
     ClarifyRequest,
@@ -294,6 +297,13 @@ def create_app(db_path=None, llm_client=None, cors_origins=None, rate_limits=Non
         if record is None:
             raise HTTPException(status_code=404, detail=f"part not found: {part_id}")
         return record
+
+    @app.get("/buy/{board_id}", response_model=BuyResponse, response_model_exclude_none=True)
+    def buy_links(board_id: str = ApiPath(pattern=r"^[a-z0-9][a-z0-9-]{0,80}$")):
+        """Where to buy a board (SPEC-monetization.md §2): the maker-store pages scripts/buy_resolver.py proved are
+        this exact product, from data/buy.json only (no index, no search). [] when the board has none or the file
+        cannot be served; the part page then simply shows no card."""
+        return BuyResponse(board=board_id, entries=core_buy_entries(board_id))
 
     @app.get("/boards/boot", response_model=list[BootBoard])
     def boards_boot():

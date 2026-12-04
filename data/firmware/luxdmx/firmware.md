@@ -20,6 +20,10 @@ popularity:
   as_of: '2026-11-27'
 socs:
 - esp32-s3
+logo:
+  kind: "file"
+  url: "https://raw.githubusercontent.com/tombueng/LuxDMX/5592441865abddf879971755c1fbe75203a0c44c/docs/logo.png"
+  sha: "5592441865abddf879971755c1fbe75203a0c44c"
 sources:
 - field: '*'
   url: https://github.com/tombueng/LuxDMX
@@ -45,6 +49,9 @@ sources:
 - field: popularity.editorial_home_as_of
   url: https://luxdmx.org
   verified: '2026-11-27'
+- field: logo
+  url: "https://github.com/tombueng/LuxDMX/blob/5592441865abddf879971755c1fbe75203a0c44c/docs/logo.png"
+  verified: '2026-11-30'
 ---
 
 Open-source Art-Net / sACN (E1.31) → DMX512 gateway for ESP32 / ESP32-S3 / Ethernet. Live web UI shows all 512 channels in real time, flags console conflicts, and drives galvanically-isolated DMX. Flash from your browser, no toolchain.

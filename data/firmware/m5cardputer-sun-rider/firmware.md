@@ -14,6 +14,10 @@ popularity:
   github_as_of: '2026-11-07T11:00:55Z'
 socs:
 - esp32-s3
+logo:
+  kind: "emoji"
+  emoji: "☀️"
+  sha: "6c970825f0a33d90a449314c68a5048cc64706e8"
 sources:
 - field: '*'
   url: https://github.com/Treblewolf/M5Cardputer-Sun-Rider
@@ -36,6 +40,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/Treblewolf/M5Cardputer-Sun-Rider
   verified: '2026-11-07'
+- field: logo
+  url: "https://github.com/Treblewolf/M5Cardputer-Sun-Rider/blob/6c970825f0a33d90a449314c68a5048cc64706e8/README.md"
+  verified: '2026-11-30'
 summary: "Sun Rider is a 2D physics\u2011based side\u2011scrolling driving game for\
   \ the M5Stack Cardputer. It features a custom physics engine, endless procedurally\
   \ generated terrain, and dynamic parallax backgrounds."

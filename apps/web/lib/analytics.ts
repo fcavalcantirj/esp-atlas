@@ -41,6 +41,8 @@ export type EventName =
   | "theme_change"
   | "font_size_change"
   | "outbound_click"
+  // Donations (SPEC-monetization.md §3): a click on the GitHub Sponsors / Ko-fi link, footer or firmware page.
+  | "donate_click"
   | "api_error"
   | "not_found"
   | "shelf_see_all"
@@ -59,6 +61,15 @@ export type EventName =
   // Above-the-fold board-page CTA that jumps to #board-firmware (see BoardFlashCta) --
   // distinct from flash_open (fired per-recipe by FlashAction further down the page).
   | "board_flash_cta_click"
+  // Where to buy (SPEC-monetization.md §2): a click on the maker's store link in the part page's buy card.
+  | "buy_click"
+  // Newsletter "new firmware for your board" (SPEC-monetization.md §4): the top CTA was clicked, the form came into
+  // view, was submitted (202),
+  // and the emailed link was confirmed. One name per step, like flash_*: jr/feature_usage.py counts by event name.
+  | "newsletter_cta_click"
+  | "newsletter_shown"
+  | "newsletter_signup"
+  | "newsletter_confirmed"
   // Verify rail (SPEC-verify.md): connect, result, and serial monitor use.
   | "verify_connect"
   | "verify_result"

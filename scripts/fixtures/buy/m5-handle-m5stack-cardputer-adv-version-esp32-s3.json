@@ -1,0 +1,11 @@
+{
+ "handle": "m5stack-cardputer-adv-version-esp32-s3",
+ "title": "M5Stack Cardputer Adv Version (ESP32-S3)",
+ "variants": [
+  {
+   "available": true,
+   "sku": "K132-ADV",
+   "title": "Default Title"
+  }
+ ]
+}

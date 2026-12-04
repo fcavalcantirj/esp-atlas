@@ -1,0 +1,4 @@
+# jr/model_lanes.py: the OpenAI coding lane (an Agents SDK loop through jr/key_proxy.py). The review lane is stdlib.
+# Exact versions: the 2026-11-30 spike ran on these (SPEC-model-providers.md, amendment 2026-11-30).
+openai==3.60.0
+openai-agents==0.26.0

@@ -1,0 +1,150 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-11-30",
+ "notes": [],
+ "ref": "main",
+ "repo": "FluidFortune/pisces-moon-os",
+ "resolved": {
+  "boards": [
+   "m5cardputer-adv"
+  ],
+  "socs": [
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "esp32-s3-devkitc-1",
+   "firmware-cardputer-adv",
+   "firmware-t-deck-plus",
+   "firmware-t-lora-pager"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "firmware-cardputer-adv.bin",
+    "release": "v-1.2.0-Multi-Device"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-cardputer-adv",
+   "url": "https://github.com/FluidFortune/pisces-moon-os/releases/download/v-1.2.0-Multi-Device/firmware-cardputer-adv.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-t-deck-plus.bin",
+    "release": "v-1.2.0-Multi-Device"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-t-deck-plus",
+   "url": "https://github.com/FluidFortune/pisces-moon-os/releases/download/v-1.2.0-Multi-Device/firmware-t-deck-plus.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-t-lora-pager.bin",
+    "release": "v-1.2.0-Multi-Device"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-t-lora-pager",
+   "url": "https://github.com/FluidFortune/pisces-moon-os/releases/download/v-1.2.0-Multi-Device/firmware-t-lora-pager.bin"
+  },
+  {
+   "extra": {
+    "env": "tdeck_plus",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 43,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/FluidFortune/pisces-moon-os/blob/main/platformio.ini#L43"
+  },
+  {
+   "extra": {
+    "env": "tlorapager",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 43,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/FluidFortune/pisces-moon-os/blob/main/platformio.ini#L43"
+  },
+  {
+   "extra": {
+    "env": "cardputer_adv",
+    "file": "platformio.ini",
+    "product_markers": [
+     "cardputer"
+    ]
+   },
+   "kind": "platformio",
+   "line": 43,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/FluidFortune/pisces-moon-os/blob/main/platformio.ini#L43"
+  },
+  {
+   "extra": {
+    "env": "c28p",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 43,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/FluidFortune/pisces-moon-os/blob/main/platformio.ini#L43"
+  },
+  {
+   "extra": {
+    "env": "maxine",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 43,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/FluidFortune/pisces-moon-os/blob/main/platformio.ini#L43"
+  },
+  {
+   "extra": {
+    "env": "tembed_cc1101",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 43,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/FluidFortune/pisces-moon-os/blob/main/platformio.ini#L43"
+  },
+  {
+   "extra": {
+    "env": "cardputer_hydra433",
+    "file": "platformio.ini",
+    "product_markers": [
+     "cardputer"
+    ]
+   },
+   "kind": "platformio",
+   "line": 43,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/FluidFortune/pisces-moon-os/blob/main/platformio.ini#L43"
+  }
+ ]
+}

@@ -5,6 +5,7 @@ import json
 import pytest
 
 import data_merge as dm
+import kinds
 
 NOW = "2026-11-22T18:00:00Z"
 ON = {"autonomy": {"build_target_automerge": True}, "env": {}}
@@ -139,8 +140,33 @@ def test_the_workflow_installs_what_the_script_imports():
     steps = wf["jobs"]["decide"]["steps"]
     run_at = next(i for i, s in enumerate(steps) if "scripts/data_merge.py" in str(s.get("run", "")))
     installs = " ".join(str(s.get("run", "")) for s in steps[:run_at])
-    for need in ("pyyaml", "jsonschema", "-e apps/core"):
+    for need in ("pyyaml", "jsonschema", "-e trusted/apps/core"):     # slice 4: core comes from the jr-trusted tag
         assert need in installs, need
+
+
+def test_the_workflow_installs_the_image_parser_the_lab_check_needs():
+    """#2298 review: the lab path (check_lab -> esp_image.validate_merged) imports the pinned esptool. Installed from the
+    tag (trusted form), like core, before data_merge runs."""
+    import yaml
+    from pathlib import Path
+    wf = yaml.safe_load((Path(__file__).resolve().parent.parent / ".github" / "workflows" / "jr-data-merge.yml").read_text())
+    steps = wf["jobs"]["decide"]["steps"]
+    run_at = next(i for i, s in enumerate(steps) if "scripts/data_merge.py" in str(s.get("run", "")))
+    installs = " ".join(str(s.get("run", "")) for s in steps[:run_at])
+    assert "-r trusted/jr/requirements-image.txt" in installs
+
+
+def test_every_kill_variable_of_the_kinds_data_merge_merges_reaches_its_step():
+    """#2298 review: load_switches reads each kind's kill variable from the environment; a variable the step does not
+    export is always '' there, so `JR_LAB=0` would not stop lab merges."""
+    import yaml
+    from pathlib import Path
+    wf = yaml.safe_load((Path(__file__).resolve().parent.parent / ".github" / "workflows" / "jr-data-merge.yml").read_text())
+    step = next(s for s in wf["jobs"]["decide"]["steps"] if "scripts/data_merge.py" in str(s.get("run", "")))
+    merged = [k for k in kinds.KINDS.values() if k.owner_label in (kinds.DATA_LABEL, kinds.QUARANTINE_LABEL)]
+    assert {k.name for k in merged} >= {"bf", "bt", "lab", "quarantine"}
+    for k in merged:
+        assert step["env"].get(k.kill_variable) == f"${{{{ vars.{k.kill_variable} }}}}", k.name
 
 
 # --- backfill PRs (root-cause plan, 2026-11-26): own switch, board-only scope, re-derived, fields counted ------------
@@ -387,3 +413,34 @@ def test_a_held_back_auto_tick_or_demand_pr_times_out_after_six_hours():
 ])
 def test_anything_else_is_never_closed_as_held_back(over):
     assert dm.decide_held(held(**over), now=NOW)["action"] == "skip"
+
+
+# --- Jr autonomy slice 4 (2026-11-30): the merger runs from the jr-trusted tag; switches and catalog from main --------
+SKEW = {"differ": ["jr/board_backfill.py"], "own": "aaaa1111", "main": "bbbb2222", "files": ["jr/board_backfill.py"]}
+BOARD = "data/boards/acme/b/board.md"
+
+
+def _rederive_with(monkeypatch, verdict, skew):
+    import check_claims
+    monkeypatch.setattr(check_claims, "check_board_backfill",
+                        lambda *a, **k: {"id": BOARD, "verdict": verdict, "reasons": ["usb_serial differs"]})
+    monkeypatch.setitem(dm._SKEW, "v", skew)
+    return dm._rederive([{"path": BOARD, "status": "modified"}], lambda ref, path: "---\nid: b\n---\n", 7, "2026-11-30")
+
+
+def test_a_fail_while_the_tag_and_main_differ_is_inconclusive_with_both_closure_hashes(monkeypatch):
+    res = _rederive_with(monkeypatch, "FAIL", SKEW)
+    assert res["pass"] == 0 and len(res["problems"]) == 1              # still not mergeable: held, then jr-timeout
+    assert "INCONCLUSIVE" in res["problems"][0] and "FAIL" not in res["problems"][0]
+
+
+def test_the_same_code_at_both_keeps_the_fail(monkeypatch):
+    res = _rederive_with(monkeypatch, "FAIL", {**SKEW, "differ": [], "main": "aaaa1111"})
+    assert res["problems"][0].startswith(f"{BOARD}: FAIL")
+
+
+def test_the_switches_come_from_the_state_root(tmp_path):
+    (tmp_path / "jr").mkdir()
+    (tmp_path / "jr" / "autonomy.json").write_text('{"tick_automerge": true}')
+    sw = dm.load_switches(tmp_path, {"JR_TICK_AUTOMERGE": "0"})
+    assert sw["autonomy"] == {"tick_automerge": True} and sw["env"]["JR_TICK_AUTOMERGE"] == "0"

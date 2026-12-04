@@ -96,7 +96,7 @@ export function publicCloneUrl(env) {
 }
 
 /** Full history or a reason it is not there. */
-function ensureFullHistory(root, env) {
+export function ensureFullHistory(root, env) {
   if (git(root, ["rev-parse", "--is-shallow-repository"]).trim() !== "true") return null;
   const url = publicCloneUrl(env);
   if (!url) return "shallow clone and no public clone URL to deepen it from";

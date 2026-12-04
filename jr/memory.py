@@ -380,6 +380,25 @@ def _refuse(led: dict, existing: dict, firmware_id: str, repo_key: str, repo_id:
     return led
 
 
+def alias_path(repo: str, repo_id: int, path: Path | None = None) -> dict:
+    """Index `repo` (owner/repo) onto the record that owns `repo_id`, after a live fetch PROVED the path
+    resolves to that id (a repo renamed or transferred upstream AFTER its decision was written). The
+    decision itself is untouched; only the path index and the record's aliases change, so the zero-call
+    queue finds it next tick (2026-11-30: jsaludes/spaceu-cardcomm, decided as urieldeveloper/...,
+    led the admit backlog every tick). A no-op when no record owns the id or the path is already indexed."""
+    path = _path(path)
+    led = load(path)
+    fid = led.get("by_repo_id", {}).get(int(repo_id))
+    rec = led["by_id"].get(fid) if fid else None
+    repo_key = str(repo or "").strip().lower()
+    if rec is None or not repo_key or rec.get("repo_id") != int(repo_id) or led["by_repo"].get(repo_key) == fid:
+        return led
+    led["by_repo"][repo_key] = fid
+    rec["aliases"] = _with_alias(rec, fid, repo_key)
+    _save(led, path)
+    return led
+
+
 def record_rejected(firmware_id: str, repo: str, reason: str, ttl_days: int | None = PERMANENT,
                     repo_id: int | None = None, evidence_url: str | None = None,
                     pr_ref: str | None = None, path: Path | None = None,

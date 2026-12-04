@@ -11,6 +11,7 @@ resolving to a real record.
 """
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import jsonschema
 import yaml
@@ -34,6 +35,25 @@ def _load_schema(kind):
     if kind not in SCHEMA_FILES:
         raise ValueError(f"unknown or missing kind {kind!r}, expected one of {sorted(SCHEMA_FILES)}")
     return json.loads((SCHEMA_DIR / SCHEMA_FILES[kind]).read_text(encoding="utf-8"))
+
+
+# One checked validator per schema text (2026-12-04): jsonschema.validate() re-checks the schema against its metaschema
+# and builds a new validator on every call, ~700 times per scripts/validate.py run, which was most of its ~10 s and
+# made each Jr test that runs the real guard take 10-20 s. Keyed by the file's text, so an edited schema is always used.
+_VALIDATORS: dict = {}
+
+
+def _validator(kind):
+    if kind not in SCHEMA_FILES:
+        raise ValueError(f"unknown or missing kind {kind!r}, expected one of {sorted(SCHEMA_FILES)}")
+    text = (SCHEMA_DIR / SCHEMA_FILES[kind]).read_text(encoding="utf-8")
+    validator = _VALIDATORS.get(text)
+    if validator is None:
+        schema = json.loads(text)
+        cls = jsonschema.validators.validator_for(schema)
+        cls.check_schema(schema)
+        validator = _VALIDATORS[text] = cls(schema)
+    return validator
 
 
 def _read_fm(path):
@@ -155,6 +175,25 @@ def _check_recipe_part_sources(fm):
     return errors
 
 
+def _check_tested_cited(fm):
+    """Cite-or-omit for the hardware lab's `tested` fact (jr/lab, 2026-11-30): `tested.asset_url` and `tested.log_url`
+    each need a sources[] row with that field whose url IS that value (check_sources_live.py then proves both live)."""
+    tested = fm.get("tested")
+    if not isinstance(tested, dict):
+        return []
+    cited = {}
+    for source in fm.get("sources") or []:
+        if isinstance(source, dict) and isinstance(source.get("field"), str):
+            cited.setdefault(source["field"], set()).add(source.get("url"))
+    errors = []
+    for key in ("asset_url", "log_url"):
+        field = f"tested.{key}"
+        if tested.get(key) not in cited.get(field, set()):
+            errors.append(f"{field} has no source citing that url (add a sources[] entry with field '{field}' and "
+                          f"url {tested.get(key)!r})")
+    return errors
+
+
 def _check_platformio_definitions_cited(fm):
     """Cite-or-omit for a board's `platformio_definitions` (Jr redesign plan, 2026-11-22): the list is the only link
     from a build-target fact to the board, so it needs a sources[] entry with field 'platformio_definitions'."""
@@ -167,6 +206,30 @@ def _check_platformio_definitions_cited(fm):
             "pointing at each definition's manifest at its pinned platform version)"]
 
 
+LOGO_HOSTS_PATH = SCHEMA_DIR / "logo-hosts.json"
+
+
+def _check_logo_cited(fm):
+    """Cite-or-omit for a firmware's `logo` (site-360 leftovers S2a, 2026-11-29): a `field: logo` source row; a
+    repository image pinned to the commit the record names; a website image only from schema/logo-hosts.json."""
+    logo = fm.get("logo")
+    if not isinstance(logo, dict):
+        return []
+    errors = []
+    if not any(isinstance(s, dict) and s.get("field") == "logo" for s in fm.get("sources") or []):
+        errors.append("logo has no source (add a sources[] entry with field 'logo': the file or README at the "
+                      "pinned commit, or the website page)")
+    url = logo.get("url") or ""
+    if logo.get("kind") in ("file", "readme-image") and logo.get("sha") and f"/{logo['sha']}/" not in url:
+        errors.append(f"logo url is not at the record's pinned commit {logo['sha']}")
+    if logo.get("kind") == "site":
+        hosts = set(json.loads(LOGO_HOSTS_PATH.read_text(encoding="utf-8")).get("hosts") or [])
+        host = (urlsplit(url).hostname or "").lower()
+        if host not in hosts:
+            errors.append(f"logo host {host!r} is not in schema/logo-hosts.json (a host joins by reviewed PR)")
+    return errors
+
+
 def validate_frontmatter(fm, kind, ids=None):
     """Validate one record's frontmatter dict against schema/<kind>.schema.json and
     inheritance references. There is no folder here, so id/brand-vs-folder is not checked
@@ -175,21 +238,24 @@ def validate_frontmatter(fm, kind, ids=None):
         return {"ok": False, "errors": [f"frontmatter must be a mapping, got {type(fm).__name__}"]}
 
     try:
-        schema = _load_schema(kind)
+        validator = _validator(kind)
     except ValueError as e:
         return {"ok": False, "errors": [str(e)]}
 
     errors = []
-    try:
-        jsonschema.validate(fm, schema)
-    except jsonschema.ValidationError as e:
-        errors.append(e.message)
+    # The same error jsonschema.validate() would raise: best_match over every violation.
+    error = jsonschema.exceptions.best_match(validator.iter_errors(fm))
+    if error is not None:
+        errors.append(error.message)
 
     errors.extend(_check_inheritance(fm, kind, known_ids() if ids is None else ids))
     if kind == "recipe":
         errors.extend(_check_recipe_part_sources(fm))
+        errors.extend(_check_tested_cited(fm))
     if kind == "board":
         errors.extend(_check_platformio_definitions_cited(fm))
+    if kind == "firmware":
+        errors.extend(_check_logo_cited(fm))
     return {"ok": not errors, "errors": errors}
 
 

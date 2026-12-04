@@ -93,6 +93,8 @@ import demand_signal  # noqa: E402
 import review_routing  # noqa: E402
 import steering  # noqa: E402
 import yield_ledger  # noqa: E402
+import judge_store  # noqa: E402
+import lane_yield  # noqa: E402
 import admit_progress  # noqa: E402
 import ci_watch  # noqa: E402
 import review_memory  # noqa: E402
@@ -249,6 +251,18 @@ def default_guard(root: Path) -> dict:
 def default_notifier(text: str) -> dict:
     import notify
     return notify.send_telegram(text)
+
+
+def default_home_order(root: Path, today_str: str) -> str | None:
+    """The weekly home card order (jr/home_order.py); the written path, or None when not due."""
+    import home_order  # noqa: E402  (jr/ is already on sys.path)
+    return home_order.maybe_write(root, today_str)
+
+
+def default_recipes_seen(root: Path, today_str: str) -> str | None:
+    """The recipes' first-seen dates for the newsletter digest (jr/recipes_seen.py); the written path, or None."""
+    import recipes_seen  # noqa: E402  (jr/ is already on sys.path)
+    return recipes_seen.update(root, today_str)
 
 
 def default_demand(root: Path, today_str: str) -> dict | None:
@@ -414,6 +428,12 @@ def _note_abort_watch(r: report.TickReport) -> None:
         r.warnings.append(f"abort incident {i}: the same abort twice in a row; the heal delegate gets it")
     for i in w.get("resolved") or []:
         r.warnings.append(f"abort incident {i} resolved")
+
+def default_lab_queue(root: Path, now: datetime, dry_run: bool) -> bool:
+    """The hardware lab's queue, once a UTC day (jr/lab/feeder.py). True when docs/lab/queue.json changed."""
+    from lab import feeder as lab_feeder
+    return lab_feeder.maybe_write(root, now, dry_run=dry_run)
+
 
 def default_chores_runner(gh, now: datetime, dry_run: bool) -> dict:
     """The chores (SPEC-jr-self-heal.md §1d): the same runner-local incident store as the CI watch."""
@@ -752,7 +772,8 @@ def _dry_run_strays(r: report.TickReport, baseline: dict, scratch: Path) -> None
 def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.default_gh,
              now: datetime | None = None, env: dict | None = None, stages: list | None = None,
              gauge=default_gauge, guard=default_guard, notifier=default_notifier,
-             snapshot=default_snapshot, demand=default_demand,
+             snapshot=default_snapshot, demand=default_demand, home_order: Callable | None = None,
+             recipes_seen: Callable | None = None,
              pr_state=None, revalidate=publish.revalidate_catalog, budget: Budget | None = None,
              repo_slug: str | None = None, min_rate_limit: int = MIN_RATE_LIMIT,
              stale_pr_hours: float = STALE_PR_HOURS, telegram: bool = True,
@@ -764,7 +785,8 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
              abort_watcher: Callable | None = None,
              refresher: Callable | None = None,
              backfill_publisher: Callable | None = None,
-             chores_runner: Callable | None = None) -> report.TickReport:
+             chores_runner: Callable | None = None,
+             lab_queue: Callable | None = None) -> report.TickReport:
     now = now or datetime.now(timezone.utc)
     env = os.environ if env is None else env
     budget = budget or Budget()
@@ -944,6 +966,28 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
             r.dry_writes += [{"path": p, "field": f"row {today}" if p.endswith(".jsonl") else "*", "value": None}
                              for p in data_snapshot.snapshot_paths(today)]
 
+        # 4c. the home's card order (jr/home_order.py, site-360 leftovers S2b): rewritten once a week, a bookkeeping path
+        #     under docs/telemetry/ that rides this commit like the trend snapshot. Best-effort: never aborts the tick.
+        #     Injected by main() only (it reads the runtime star counts over the network).
+        if home_order is not None and not dry_run:
+            try:
+                written = home_order(root, now.strftime("%Y-%m-%d"))
+                if written and written not in r.extra_paths:
+                    r.extra_paths.append(written)
+            except Exception as e:  # noqa: BLE001 — a report step must never abort the tick
+                r.warnings.append(f"home order failed: {type(e).__name__}: {e}")
+
+        # 4d. the recipes' first-seen dates (jr/recipes_seen.py, SPEC-monetization.md §7): every recipe on main the file
+        #     lacks gets today's date, append-only; the weekly newsletter digest (a Vercel cron) reads it. A bookkeeping
+        #     path under docs/telemetry/ that rides this commit like the home order. Best-effort: never aborts the tick.
+        if recipes_seen is not None and not dry_run:
+            try:
+                written = recipes_seen(root, now.strftime("%Y-%m-%d"))
+                if written and written not in r.extra_paths:
+                    r.extra_paths.append(written)
+            except Exception as e:  # noqa: BLE001 — a report step must never abort the tick
+                r.warnings.append(f"recipes seen failed: {type(e).__name__}: {e}")
+
         # 5. allocation — hourly: the gauge-driven A/B split, TILTED by demand; manual (--track):
         #    the override text. The demand steer (SPEC-demand-steering.md) is best-effort like the
         #    snapshot/hydrate steps: any failure warns and leaves bias=0 (allocator behaves exactly
@@ -981,8 +1025,17 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
             except Exception as e:  # noqa: BLE001 — a report/steer step must never abort the tick
                 r.yields = None
                 r.warnings.append(f"yield ledger unreadable: {type(e).__name__}: {e}")
+            # 5a'. the lane yield wire (jr/lane_yield.py): COMPLETE vs GROW by their measured 14-day impressions, once
+            #      both have a row in docs/telemetry/lane-yield.jsonl; until then the gauge band stands. Never aborts.
+            lane_latest, yield_share = {}, None
+            try:
+                lane_latest = lane_yield.latest(lane_yield.read_rows(root / lane_yield.RELPATH))
+                yield_share = lane_yield.backfill_share(lane_latest)
+            except Exception as e:  # noqa: BLE001
+                r.warnings.append(f"lane yield unreadable: {type(e).__name__}: {e}")
             split = allocator.allocate(r.boards_pct, steer_cfg["hourly_units"], bias=bias, yields=r.yields,
-                                       window_ticks=ycfg["window_ticks"], floor_units=ycfg["floor_units"])
+                                       window_ticks=ycfg["window_ticks"], floor_units=ycfg["floor_units"],
+                                       yield_share=yield_share)
             steer = f" · demand bias {bias:+g}" if bias else ""
             ytxt = ""
             if r.yields and r.yields.get("ticks_in_window"):      # no rows yet: nothing to steer by, nothing claimed
@@ -992,8 +1045,10 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
                 if r.stall:
                     r.warnings.append("stall: " + ", ".join(f"{lane} produced nothing over {n} ticks"
                                                             for lane, n in r.stall["stall_ticks"].items()))
+            lane_txt = lane_yield.report(lane_latest, yield_share)
             r.allocation = (f"boards {r.boards_pct:.1f}% -> "
-                            f"backfill {split['backfill']} / firmware {split['firmware']} (hourly){steer}{ytxt}")
+                            f"backfill {split['backfill']} / firmware {split['firmware']} (hourly){steer}{ytxt}"
+                            + (f" · {lane_txt}" if lane_txt else ""))
             r.split = dict(split)
             stages = list(stages) + hourly_stages(split)
         else:
@@ -1035,6 +1090,20 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
                 except Exception as e:  # noqa: BLE001
                     r.warnings.append(f"admit progress unavailable: {type(e).__name__}: {e}")
 
+        # 6a. the hardware lab's queue (jr/lab/feeder.py, 2026-11-30): once a UTC day, deterministic rules, no model;
+        #     docs/lab/queue.json is tick bookkeeping (review_routing.BOOKKEEPING_FILES) riding this commit. A feeder
+        #     failure warns and never aborts.
+        if hourly and lab_queue is not None:
+            try:
+                if lab_queue(root, now, dry_run):
+                    from lab import feeder as lab_feeder
+                    if dry_run:
+                        r.dry_writes.append({"path": lab_feeder.RELPATH, "field": "lab queue", "value": None})
+                    elif lab_feeder.RELPATH not in r.extra_paths:
+                        r.extra_paths.append(lab_feeder.RELPATH)
+            except Exception as e:  # noqa: BLE001
+                r.warnings.append(f"lab queue failed: {type(e).__name__}: {e}"[:200])
+
         # 6b. yield ledger (SPEC-data-completion.md "Yield"): one row per content stage this tick, an AUTO
         #     bookkeeping path (docs/telemetry/) that rides the tick's commit like the trend snapshot. A ledger
         #     failure warns and never aborts; the dry run lists the would-be rows.
@@ -1052,6 +1121,33 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
                                          "value": None})
             except Exception as e:  # noqa: BLE001
                 r.warnings.append(f"yield ledger write failed: {type(e).__name__}: {e}")
+            # 6b'. the lane yield ledger (jr/lane_yield.py): this ISO week's rows from the outcome loop's newest cohort
+            #      file in the runner's state dir, once a week; it rides the tick's commit like the ledger above.
+            try:
+                lane_rows = lane_yield.pending_rows(root / lane_yield.RELPATH, lane_yield.state_dir(), now.date())
+                if lane_rows and not dry_run:
+                    lane_yield.append_week(root / lane_yield.RELPATH, lane_rows)
+                    if lane_yield.RELPATH not in r.extra_paths:
+                        r.extra_paths.append(lane_yield.RELPATH)
+                elif lane_rows:
+                    r.dry_writes.append({"path": lane_yield.RELPATH, "field": f"{len(lane_rows)} lane row(s) {lane_rows[0]['week']}",
+                                         "value": None})
+            except Exception as e:  # noqa: BLE001
+                r.warnings.append(f"lane yield write failed: {type(e).__name__}: {e}")
+            # 6b''. GUARD's daily snapshots (jr/judge_store.py): each day's file from the runner's state dir that is not in
+            #       docs/telemetry/judge/ yet rides the tick's commit, so git is the judge's time series.
+            try:
+                for src, dest in judge_store.pending_snapshots(root / judge_store.RELDIR, judge_store.state_dir()):
+                    rel = f"{judge_store.RELDIR}/{dest.name}"
+                    if dry_run:
+                        r.dry_writes.append({"path": rel, "field": "GUARD snapshot", "value": None})
+                        continue
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    dest.write_text(src.read_text())
+                    if rel not in r.extra_paths:
+                        r.extra_paths.append(rel)
+            except Exception as e:  # noqa: BLE001
+                r.warnings.append(f"GUARD snapshot copy failed: {type(e).__name__}: {e}")
             # 6d. the audit block's demand-work counts (SPEC-espatlas-jr.md §3d rule 5): receipts by class/state
             try:
                 r.work_audit = work_audit(root / "docs" / "demand" / "work-receipts.json")
@@ -1237,7 +1333,8 @@ def main(argv=None) -> int:
                  ci_watcher=default_ci_watcher, stall_watcher=default_stall_watcher, admit_watcher=default_admit_watcher,
                  abort_watcher=default_abort_watcher, refresher=review_refresh.refresh,
                  backfill_publisher=default_backfill_publisher,
-                 chores_runner=default_chores_runner)
+                 chores_runner=default_chores_runner, home_order=default_home_order, lab_queue=default_lab_queue,
+                 recipes_seen=default_recipes_seen)
     return 1 if r.aborted else 0
 
 

@@ -563,13 +563,27 @@ def _result(ok, verdict, calls, notes, hit: _Hit | None = None, ambiguous=()) ->
             "targets": [dict(t) for t in (hit.targets if hit and ok else ())]}
 
 
-def board_from_targets(result: dict, boards: dict) -> tuple[str | None, dict | None]:
+def _target_board(t: dict, boards: dict) -> str | None:
+    token = str(t.get("token") or "")
+    if not token or board_alias.chip_only(token):
+        return None
+    atlas_id = (board_alias.resolve_token(token, boards=boards) or {}).get("atlas_id")
+    return atlas_id if atlas_id in boards else None
+
+
+def board_from_targets(result: dict, boards: dict, prefer: str | None = None) -> tuple[str | None, dict | None]:
     """(catalogued board, the signal that named it) from a check result's `targets`: the first target,
     in file order, that board_alias.resolve_token maps to a board in `boards` (atlas_boards). A chip-only
     target (`esp32s3`, `esp32dev`'s generic module) is a chip, not a board: never a board here, no devkit
     is guessed. (None, None) when nothing resolves. The signal is shaped like a derive signal, for the
-    first recipe's citation: the build file and line that names the board."""
-    for t in result.get("targets") or []:
+    first recipe's citation: the build file and line that names the board. `prefer` (a board id): that board
+    when a target names it, else the first one as above (the zero-firmware board source, jr/admit_sources.py)."""
+    targets = list(result.get("targets") or [])
+    if prefer:
+        hit = [t for t in targets if _target_board(t, boards) == prefer]
+        if hit:
+            targets = hit
+    for t in targets:
         token = str(t.get("token") or "")
         if not token or board_alias.chip_only(token):
             continue
