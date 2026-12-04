@@ -275,6 +275,32 @@ label. Publication also requires the repository Actions variable
 `POPULARITY_RUNTIME_ENABLED=1`; setting it to `0` skips publish requests while the
 timer keeps running, which is the GitHub-side stop.
 
+## Who runs Jr on the runner (2026-12-03)
+
+Every Jr job on the runner runs as a dedicated unprivileged user, `jr`. That user has its own group plus `dialout` for
+the lab's serial ports: no sudo, no docker, and no read access to the operator's home. The operator's account keeps
+hermes and the host's operations. This is what lets the key user of "Model providers on the runner" (below) hide the
+OpenAI key from every process that runs PR or branch code (`SPEC-model-providers.md` rule 5).
+
+- **The jobs** are listed once in `ops/runner/jobs.json`: counts, telemetry, demand, build-targets, lab, review, tick,
+  heal, daily and relay. Each one is a systemd user unit of `jr` (a timer, or a service for the lab), rendered by
+  `ops/runner/render.py` from a values file that stays on the runner. `scripts/test_runner_units.py` keeps the list
+  honest: every unit verifies, every entry point exists, every environment name a job reads is listed, and no job gets
+  a model provider key.
+- **Secrets** live in `jr`'s home, mode 0600:
+  - `keys.env` holds the bot token, Groq, OpenRouter, the revalidate secret and Telegram;
+  - `delegate.env` holds the Claude delegate's own login, and only review, heal and daily load it;
+  - the composio key and the Solvr rooms file are separate files.
+- **Locks** that a hermes run and a `jr` timer may both take live in one shared directory, never in `/tmp`. With
+  `fs.protected_regular`, a lock that one user created in sticky `/tmp` cannot be opened by the other.
+- **Watching:** each unit leaves `<job>.ran` in a receipts directory the operator can read. The tick's daily line
+  counts them as `jobs as jr: N/10`.
+- **Stopping:**
+  - one job: `systemctl --user disable --now jr-<job>.timer` as `jr`;
+  - all of them: disable `jr`'s linger and stop its user manager.
+
+  Moving a job back means resuming its hermes job (step-by-step rollback in `ops/runner/README.md`).
+
 ## Model providers on the runner: OpenAI first, Anthropic second (2026-11-30)
 
 `SPEC-model-providers.md` (and its 2026-11-30 amendment) sets the order: the OpenAI API answers first and the Claude
