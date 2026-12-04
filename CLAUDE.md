@@ -33,8 +33,10 @@ searching, and how, is the north star.** The loop, in the owner's words:
 Curated: every record cited, every change measured. Atlas Jr runs the loop by itself; parts of the pipeline may be
 recursive. Everything it needs exists (hermes, the Pi, the subscription, the API key, the internet). No step of the loop
 requires an LLM; an LLM only writes code when a lane stalls, under a committed daily cap (API first, then the
-subscription). Progress is judged by the tripwire numbers (records a day, the scoreboard's consecutive ok days, search
-impressions the shipped pages earn), never by a new layer. The pipeline itself: `docs/DARK-FACTORY.md`.
+subscription). **The judge is the data: Search Console (impressions, clicks) and GA4 (engaged sessions, flashes) must
+keep increasing week over week; a week they do not is a week we did it wrong**, whatever else shipped. Below that, the
+tripwire numbers (records a day, the scoreboard's consecutive ok days, impressions the shipped pages earn); never a new
+layer. The pipeline itself: `docs/DARK-FACTORY.md`.
 
 ## How to work here
 - **Contributor mechanics** (data model, schema, validate, one-pass record authoring): see `AGENTS.md`.

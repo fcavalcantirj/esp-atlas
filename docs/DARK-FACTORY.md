@@ -112,7 +112,16 @@ Deterministic, from the catalog's own git data and the lab: the home's live line
 6. Image resolver (COMPLETE).
 7. ⑦ ALIVE: changed-this-week, `/status`, `jr/report_360.py` weekly.
 
-## The tripwire (the only judge)
+## The judge (owner, 2026-12-04): GA and GSC must always increase
+
+Every week the factory is judged by two curves, read from the same pulls the weekly telemetry already makes
+(`jr/telemetry.py`): **Search Console impressions and clicks (28-day window)** and **GA4 engaged sessions and flash
+users (28-day window)**. Up week over week = the loop works. Flat or down = we did it wrong, whatever else shipped; the
+week's changes are the first suspects and the ALIGN lane's are reverted first. The weekly 360 prints both curves with
+the week's changes beside them. Baseline on 2026-12-04: 28-day GSC clicks 372 (vs 129 the window before), GA4 adjusted
+engaged sessions 494 (vs 220), flash users 107 (vs 43).
+
+## The tripwire (below the judge)
 
 Records a day > 0 for 7 consecutive days (scoreboard 7/7); the weekly added-files table rising; each new source ≥ 1
 candidate a day on average; ALIGN changes measured at 14 d with losers reverted; LLM spend ≤ the cap every day and the
