@@ -1278,13 +1278,14 @@
       "timestamp": "2026-11-21T05:00:32.251837+00:00"
     },
     "bus-aunty-mini": {
+      "expired_at": "2026-12-04T20:00:56.977269+00:00",
       "expires": "2026-12-04T19:00:59.711024+00:00",
       "id": "bus-aunty-mini",
       "pr_ref": null,
       "reason": "below_floor: 8 stars / 2 forks",
       "repo": "awesomelionel/bus-aunty-mini",
       "repo_id": 1354875275,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-04T19:00:59.711024+00:00"
     },
     "bus-feed": {
@@ -7065,12 +7066,13 @@
       "timestamp": "2026-11-29T20:00:33.388002+00:00"
     },
     "launcher-1897200000000000428": {
+      "expired_at": "2026-12-04T20:00:56.977269+00:00",
       "expires": "2026-12-04T20:00:33.130566+00:00",
       "id": "launcher-1897200000000000428",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'nexuxpad user:gabrielwlucio'",
       "repo": "launcher:1897200000000000428",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T20:00:33.130566+00:00"
     },
     "launcher-1897200000000000443": {
@@ -7413,12 +7415,13 @@
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "launcher-1897200000000000675": {
+      "expired_at": "2026-12-04T20:00:56.977269+00:00",
       "expires": "2026-12-04T20:00:33.130566+00:00",
       "id": "launcher-1897200000000000675",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'unit miniscales weighti2c calibration user:chzj'",
       "repo": "launcher:1897200000000000675",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T20:00:33.130566+00:00"
     },
     "launcher-1897200000000000684": {
@@ -7932,12 +7935,13 @@
       "timestamp": "2026-11-25T12:00:33.512563+00:00"
     },
     "launcher-1897200000000001050": {
+      "expired_at": "2026-12-04T20:00:56.977269+00:00",
       "expires": "2026-12-04T20:00:33.130566+00:00",
       "id": "launcher-1897200000000001050",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stack chan bit basic user:akita11'",
       "repo": "launcher:1897200000000001050",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T20:00:33.130566+00:00"
     },
     "launcher-1897200000000001058": {
@@ -10351,12 +10355,13 @@
       "timestamp": "2026-11-15T00:00:55.378741+00:00"
     },
     "launcher-1897200000000002802": {
+      "expired_at": "2026-12-04T20:00:56.977269+00:00",
       "expires": "2026-12-04T20:00:33.130566+00:00",
       "id": "launcher-1897200000000002802",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bitcoin price ticker user:kwindapp'",
       "repo": "launcher:1897200000000002802",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T20:00:33.130566+00:00"
     },
     "launcher-1897200000000002805": {
@@ -10998,12 +11003,13 @@
       "timestamp": "2026-12-01T07:00:46.873470+00:00"
     },
     "launcher-1897200000000003279": {
+      "expired_at": "2026-12-04T20:00:56.977269+00:00",
       "expires": "2026-12-04T20:00:33.130566+00:00",
       "id": "launcher-1897200000000003279",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'chessclock pro rel gio user:gabrielwlucio'",
       "repo": "launcher:1897200000000003279",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T20:00:33.130566+00:00"
     },
     "launcher-1897200000000003286": {
@@ -11513,12 +11519,13 @@
       "timestamp": "2026-11-22T08:00:33.362264+00:00"
     },
     "launcher-2106113395784032257": {
+      "expired_at": "2026-12-04T20:00:56.977269+00:00",
       "expires": "2026-12-04T20:00:33.130566+00:00",
       "id": "launcher-2106113395784032257",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'brucepilot user:sancakpilot'",
       "repo": "launcher:2106113395784032257",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T20:00:33.130566+00:00"
     },
     "launcher-2106114352131481602": {
@@ -13494,12 +13501,13 @@
       "timestamp": "2026-11-27T23:00:33.239975+00:00"
     },
     "launcher-CFW0de2eb75e703b015e685ce5651de2": {
+      "expired_at": "2026-12-04T20:00:56.977269+00:00",
       "expires": "2026-12-04T20:00:33.130566+00:00",
       "id": "launcher-CFW0de2eb75e703b015e685ce5651de2",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'factory user:lilygo'",
       "repo": "launcher:cfw0de2eb75e703b015e685ce5651de2",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T20:00:33.130566+00:00"
     },
     "launcher-CFW1d9f6ad6df11bfae5129121bdfab6": {
@@ -15995,7 +16003,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-04T19:00:57.962419+00:00"
+      "timestamp": "2026-12-04T20:00:56.977269+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
