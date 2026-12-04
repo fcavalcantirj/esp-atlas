@@ -72,23 +72,25 @@
       "timestamp": "2026-11-08T20:00:54.954530+00:00"
     },
     "2-player-tilt-pong-m5stickc-plus-1-2": {
+      "expired_at": "2026-12-04T00:00:57.078161+00:00",
       "expires": "2026-12-03T23:00:59.739871+00:00",
       "id": "2-player-tilt-pong-m5stickc-plus-1-2",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "coreymillia/2-player-tilt-pong-m5stickc-plus-1-2",
       "repo_id": 1080795300,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-03T23:00:59.739871+00:00"
     },
     "2048-m5stack": {
+      "expired_at": "2026-12-04T00:00:57.078161+00:00",
       "expires": "2026-12-03T23:00:59.739871+00:00",
       "id": "2048-m5stack",
       "pr_ref": null,
       "reason": "below_floor: 8 stars / 0 forks",
       "repo": "phillowcompiler/2048_m5stack",
       "repo_id": 181185005,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-03T23:00:59.739871+00:00"
     },
     "20questions": {
@@ -5185,11 +5187,12 @@
       "timestamp": "2026-11-06T21:00:55.650872+00:00"
     },
     "gpu-duet": {
+      "expired_at": "2026-12-04T00:00:57.078161+00:00",
       "expires": "2026-12-03T23:00:59.739871+00:00",
       "id": "gpu-duet",
       "pr_ref": null,
       "repo": "korexil/gpu-duet",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-03T23:00:59.739871+00:00"
     },
     "grajek": {
@@ -6108,12 +6111,13 @@
       "timestamp": "2026-11-07T08:00:55.079521+00:00"
     },
     "launcher-00f51d5d4b94fd46c46a017f9b0964f8": {
+      "expired_at": "2026-12-04T00:00:57.078161+00:00",
       "expires": "2026-12-03T23:00:59.739871+00:00",
       "id": "launcher-00f51d5d4b94fd46c46a017f9b0964f8",
       "pr_ref": null,
       "reason": "resolved: Coreymillia/2-Player-Tilt-Pong-M5StickC-Plus-1-2",
       "repo": "launcher:00f51d5d4b94fd46c46a017f9b0964f8",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-03T23:00:59.739871+00:00"
     },
     "launcher-0108d9ac943687bbcde26452540d4aee": {
@@ -12785,12 +12789,13 @@
       "timestamp": "2026-11-04T19:00:59.711024+00:00"
     },
     "launcher-3d40af9dec44d395b6056fda4de43191": {
+      "expired_at": "2026-12-04T00:00:57.078161+00:00",
       "expires": "2026-12-03T23:00:59.739871+00:00",
       "id": "launcher-3d40af9dec44d395b6056fda4de43191",
       "pr_ref": null,
       "reason": "resolved: phillowcompiler/2048_M5Stack",
       "repo": "launcher:3d40af9dec44d395b6056fda4de43191",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-03T23:00:59.739871+00:00"
     },
     "launcher-3f609bae56511658dddfd59a47e8a631": {
@@ -15889,7 +15894,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-03T23:00:56.848389+00:00"
+      "timestamp": "2026-12-04T00:00:57.078161+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
