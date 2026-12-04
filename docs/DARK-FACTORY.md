@@ -104,7 +104,7 @@ Deterministic, from the catalog's own git data and the lab: the home's live line
 
 ## Build order (each a PR off main: spec section → RED test with its count → build → exact-head review)
 
-1. `jr/llm_budget.json` cap + lane order; cancel-after-2-days rule for resolver reservations; checkup job daily.
+1. LLM cap in `jr/providers.json` (coding 3, review 12 a day) + lane order; cancel-after-2-days rule for resolver reservations; checkup job daily.
 2. S3 Trends discovery stage (official API application prepared for the owner; pytrends+retry until approved).
 3. S4 web-flasher source (builder, in flight) and the recipe discovery for zero-firmware boards.
 4. ⑥→③ wire: `yield.jsonl` written weekly, read by the allocator.
