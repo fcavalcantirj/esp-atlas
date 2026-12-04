@@ -1396,8 +1396,8 @@ def test_the_daily_line_counts_the_jobs_that_ran_as_the_runner_user(tmp_path, mo
     (tmp_path / "lab.ran").write_text("running 2026-11-30T10:00:00Z\n")  # the long-running service: started, not stopped
     os.utime(tmp_path / "lab.ran", (stale - 86400 * 3, stale - 86400 * 3))
     monkeypatch.setenv("JR_RUNNER_RECEIPTS", str(tmp_path))
-    assert chores.jobs_line(now) == "jobs as jr: 2/10"
+    assert chores.jobs_line(now) == "jobs as jr: 2/11"
     (tmp_path / "lab.ran").write_text("failed stopped 2026-12-03T09:00:00Z\n")
-    assert chores.jobs_line(now) == "jobs as jr: 1/10"
+    assert chores.jobs_line(now) == "jobs as jr: 1/11"
     monkeypatch.delenv("JR_RUNNER_RECEIPTS")
-    assert chores.jobs_line(now) == "jobs as jr: ?/10"
+    assert chores.jobs_line(now) == "jobs as jr: ?/11"
