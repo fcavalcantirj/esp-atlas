@@ -313,12 +313,17 @@ def test_demand_snapshot_prs_are_neither_reviewed_nor_disarmed(jobs):
 
 
 def test_every_review_lane_skips_every_branch_the_subscription_lane_skips(jobs):
-    """#2298 review: a lab PR belongs to data_merge alone. Each Actions review job's condition excludes every prefix in
-    jr/agent_review.SKIP_PREFIXES, so no lane reviews (and no code canary merges) what another merger owns."""
+    """#2298 review: a lab PR belongs to data_merge alone. Each Actions review job's condition excludes every kind in
+    jr/agent_review.SKIP_KINDS, so no lane reviews (and no code canary merges) what another merger owns. A resolver
+    key under the research prefix is code (jr/kinds.py, 2026-12-04): the one exception, spelled out in the condition."""
     import agent_review
-    reviewers = [n for n, j in jobs.items() if "github.event.label.name == 'review-fallback'" in str(j.get("if", ""))
-                 or "startsWith(github.head_ref, 'jr/research-')" in str(j.get("if", ""))]
+    import kinds
+    assert agent_review.SKIP_KINDS == ("tick", "bf", "bt", "research", "demand", "lab")
+    reviewers = [n for n, j in jobs.items() if "github.event.label.name == 'review-fallback'" in str(j.get("if", ""))]
     assert len(reviewers) >= 2, reviewers
     for name in reviewers:
-        for prefix in agent_review.SKIP_PREFIXES:
-            assert f"!startsWith(github.head_ref, '{prefix}')" in jobs[name]["if"], (name, prefix)
+        cond = jobs[name]["if"]
+        for prefix in (kinds.TICK_PREFIX, kinds.DEMAND_PREFIX, kinds.LAB_PREFIX):
+            assert f"!startsWith(github.head_ref, '{prefix}')" in cond, (name, prefix)
+        assert ("(!startsWith(github.head_ref, 'jr/research-') || startsWith(github.head_ref, 'jr/research-resolver-'))"
+                in cond), name

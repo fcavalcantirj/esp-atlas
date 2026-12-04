@@ -11,6 +11,7 @@ Slice 1 records TODAY's behaviour; it decides nothing new. Stdlib only: the trus
   tick        jr/tick-<YYYYMMDD>-<HHMM>     (routed)        tick_automerge, JR_TICK_AUTOMERGE            72 h
   bf          jr/tick-<stamp>-bf            jr-data         backfill_automerge, JR_TICK_AUTOMERGE        6 h
   bt          jr/tick-<stamp>-bt            jr-data         build_target_automerge, JR_TICK_AUTOMERGE    6 h
+  resolver    jr/research-resolver-<24 hex> (code)          code_automerge, JR_CODE_AUTOMERGE            none
   research    jr/research-<key>             (routed)        demand_automerge, JR_DEMAND_AUTOMERGE        none
   demand      jr/demand-<date>              (routed)        demand_automerge, JR_DEMAND_AUTOMERGE        none
   heal        jr/heal-<id>                  (routed)        code_automerge, JR_CODE_AUTOMERGE            none
@@ -65,6 +66,11 @@ KINDS: dict[str, Kind] = {k.name: k for k in (
     Kind("tick", re.compile(rf"jr/tick-{_STAMP}"), TICK_PREFIX, None, "tick_automerge", "JR_TICK_AUTOMERGE", 72),
     Kind("bf", re.compile(rf"jr/tick-{_STAMP}-bf"), TICK_PREFIX, DATA_LABEL, "backfill_automerge", "JR_TICK_AUTOMERGE", 6),
     Kind("bt", re.compile(rf"jr/tick-{_STAMP}-bt"), TICK_PREFIX, DATA_LABEL, "build_target_automerge", "JR_TICK_AUTOMERGE", 6),
+    # resolver work is CODE (a vendor × field extractor with its fixture and tests, SPEC-jr-review-routing §7b): the code
+    # reviewer judges it and the code canary merges it; as a "research" kind nothing ever reviewed it (#2204, #2253 sat
+    # as drafts from 2026-11-28). Most specific first: this pattern is also a jr/research-… branch.
+    Kind("resolver", re.compile(r"jr/research-resolver-[0-9a-f]{24}"), RESEARCH_PREFIX, None, "code_automerge",
+         "JR_CODE_AUTOMERGE", None),
     Kind("research", re.compile(r"jr/research-[A-Za-z0-9._-]+"), RESEARCH_PREFIX, None, "demand_automerge",
          "JR_DEMAND_AUTOMERGE", None),
     Kind("demand", re.compile(r"jr/demand-[A-Za-z0-9._-]+"), DEMAND_PREFIX, None, "demand_automerge",
@@ -78,7 +84,7 @@ KINDS: dict[str, Kind] = {k.name: k for k in (
 )}
 
 # The most specific pattern first: a backfill or build-target branch is also a "jr/tick-…" branch.
-_ORDER = ("bf", "bt", "tick", "research", "demand", "heal", "quarantine", "lab")
+_ORDER = ("bf", "bt", "tick", "resolver", "research", "demand", "heal", "quarantine", "lab")
 
 
 def kind_of(branch: str) -> str | None:

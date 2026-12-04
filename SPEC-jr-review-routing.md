@@ -343,6 +343,13 @@ rule "subscription and api as fallback":**
   The one taken back for its age is decided again by the next sweep, not the same one, so it cannot take the
   hour it just gave back. A merge that could not be taken back still counts.
 
+- **Resolver PRs are code (2026-12-04).** A `jr/research-resolver-<key>` branch (a vendor × field extractor with
+  its fixture page and tests, demand class `resolver`) is kind `resolver` in `jr/kinds.py`: the relay opens it
+  **ready** (not draft), the subscription lane reviews it like any code PR, and the code canary merges it under
+  `code_automerge`. `jr/vendor_extractors/` is a TAG_PINNED directory, so a new vendor's extractor needs no list
+  edit by a person. Before this, #2204 and #2253 sat as drafts from 2026-11-28: the reviewer skips drafts and the
+  research prefix, the demand canary never saw a code PR, and the trusted-closure test failed on the new module.
+
 This is the one place an LLM sits in the loop, and it decides nothing the catalog shows: a wrong PASS is
 caught by the same after-the-fact audit as a wrong human approval, and the switch turns it off in one
 command. The action's agent mode is documented as experimental; the primary lane does not depend on it.

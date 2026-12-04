@@ -228,6 +228,8 @@ def canary_retry(gh, slug: str, prs: list, store: ci_watch.Store, now: str, dry_
         if len(out["update_branch"]) + len(out["rerun"]) + len(out["failed"]) >= RETRY_PER_TICK:
             break
         n, head, branch = p.get("number"), p.get("headRefOid"), str(p.get("headRefName") or "")
+        if kinds.kind_of(branch) == "resolver":
+            continue                        # code under the research prefix: the code lane's, no canary to retry (2026-12-04)
         prefix = next((x for x in lanes if branch.startswith(x)), None)
         rollup = [c for c in p.get("statusCheckRollup") or [] if c.get("name")]          # check runs, not statuses
         if (prefix is None or not head or p.get("isCrossRepository") or p.get("baseRefName") != "main"

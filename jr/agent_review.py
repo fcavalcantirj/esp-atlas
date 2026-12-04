@@ -43,7 +43,9 @@ FALLBACK_PER_DAY = 3
 # a heal PR is code: the agent reviews it too (§1d, 2026-11-18). A demand snapshot is bookkeeping whose owner is the
 # publisher's auto-merge: reviewing it handed it to the code canary's sweep, which disarmed it hourly (#2057,
 # 2026-11-26), so it is skipped like a tick PR
-SKIP_PREFIXES = (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.DEMAND_PREFIX, kinds.LAB_PREFIX)   # lab: data_merge owns it
+# Jr's data and content PRs have their own gates (the canaries, data_merge); code PRs come here. By KIND, not prefix:
+# a resolver PR shares the jr/research- prefix with board research but is code (jr/kinds.py, 2026-12-04).
+SKIP_KINDS = ("tick", "bf", "bt", "research", "demand", "lab")
 # Only the reviewers' own accounts carry a verdict: the Jr bot (subscription lane, the runner's GH_TOKEN) and
 # GitHub Actions (API lane, the workflow token). The repo is public: a marker comment from anyone else — a
 # PR's author included — is ignored, never a PASS (review BLOCK of #1809, 2026-11-19). A fork's workflow
@@ -170,7 +172,7 @@ def candidates(prs: list[dict], comments_by_pr: dict, state: dict | None = None)
         branch = str(pr.get("headRefName") or "")
         # a fork's PR never reaches the runner: its own tests would run there with the bot's credentials
         # (review BLOCK of #1809, 2026-11-19); a human reviews forks
-        if pr.get("isDraft") or pr.get("isCrossRepository") or branch.startswith(SKIP_PREFIXES) or not pr.get("headRefOid"):
+        if pr.get("isDraft") or pr.get("isCrossRepository") or kinds.kind_of(branch) in SKIP_KINDS or not pr.get("headRefOid"):
             continue
         if not _machine_path(branch):
             continue                        # e.g. quarantine (jr/kinds.py): a person merges it, nothing reviews it
@@ -272,7 +274,7 @@ def run_once(*, gh, git, delegate, slug: str, now: datetime, state: dict, dry_ru
                         "--json", "number,headRefOid,headRefName,isDraft,labels,updatedAt,isCrossRepository") or "[]")
     comments = {}
     for pr in prs:
-        if not pr.get("isDraft") and not str(pr.get("headRefName") or "").startswith(SKIP_PREFIXES):
+        if not pr.get("isDraft") and kinds.kind_of(str(pr.get("headRefName") or "")) not in SKIP_KINDS:
             comments[pr["number"]] = json.loads(gh("api", f"repos/{slug}/issues/{pr['number']}/comments",
                                                    "--paginate") or "[]")
     todo = candidates(prs, comments, state)

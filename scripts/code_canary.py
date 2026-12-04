@@ -76,7 +76,10 @@ TAG_PINNED = ("apps/core/src/esp_atlas_core/__init__.py", "apps/core/src/esp_atl
               "jr/pam_leads.py", "jr/pending_prs.py", "jr/publish.py", "jr/research_queue.py", "jr/research_work.py",
               "jr/review_routing.py", "jr/tools.py",
               # scripts/check_lab.py's (the hardware lab, 2026-11-30): the image validator and the capped fetch
-              "jr/esp_image.py", "jr/safe_fetch.py")
+              "jr/esp_image.py", "jr/safe_fetch.py",
+              # the vendor × field extractors the resolver lane adds (jr/board_backfill imports them): a directory, so a
+              # new vendor needs no list edit by a person; the gates still run it from the tag (2026-12-04)
+              "jr/vendor_extractors/")
 
 
 def autonomy_path_for(state_root: Path | None) -> Path:
