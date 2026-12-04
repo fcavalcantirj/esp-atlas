@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test": "node --test lib/*.test.ts",
     "test:browser": "playwright test",
-    "vercel-build": "node scripts/data-lastmod.mjs && node scripts/changes-this-week.mjs && node scripts/home-order.mjs && node scripts/board-images.mjs && node scripts/recipes-seen.mjs && rm -rf api/_bundle && mkdir -p api/_bundle && cp -r ../../data ../../schema api/_bundle/ && cp -r ../../apps/core/src/esp_atlas_core ../../apps/api/src/esp_atlas_api api/_bundle/ && next build && node scripts/check-prerender.mjs"
+    "vercel-build": "node scripts/data-lastmod.mjs && node scripts/api-requirements.mjs && node scripts/changes-this-week.mjs && node scripts/home-order.mjs && node scripts/board-images.mjs && node scripts/recipes-seen.mjs && rm -rf api/_bundle && mkdir -p api/_bundle && cp -r ../../data ../../schema api/_bundle/ && cp -r ../../apps/core/src/esp_atlas_core ../../apps/api/src/esp_atlas_api api/_bundle/ && next build && node scripts/check-prerender.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.4.6",

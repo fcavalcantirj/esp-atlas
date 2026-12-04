@@ -14,7 +14,8 @@ needs are co-located inside `apps/web`:
 ```
 apps/web/
   vercel.json         # functions.includeFiles + the /api/(.*) -> /api/index rewrite
-  requirements.txt    # deps for the Python function (fastapi, pyyaml, httpx, jsonschema)
+  requirements.txt    # deps for the Python function, GENERATED from apps/api + apps/core pyproject.toml
+                      # by scripts/api-requirements.mjs (first steps of vercel-build; npm test fails on drift)
   package.json        # "vercel-build" copies the repo pieces the function needs into api/_bundle
   api/
     index.py          # ASGI entrypoint the Python function runs

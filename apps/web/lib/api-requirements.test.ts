@@ -63,7 +63,7 @@ test("the committed apps/web/requirements.txt is exactly what the pyprojects gen
   assert.match(want, /^opentelemetry-api<1\.46$/m, "the outage cap reaches the function");
 });
 
-test("vercel-build regenerates the function's requirements before Vercel installs them", () => {
+test("vercel-build regenerates the function's requirements (Vercel installs them after the build command)", () => {
   const build: string = JSON.parse(read("apps/web/package.json")).scripts["vercel-build"];
-  assert.match(build, /^node scripts\/api-requirements\.mjs && /);
+  assert.match(build, /^node scripts\/data-lastmod\.mjs && node scripts\/api-requirements\.mjs && /);
 });
