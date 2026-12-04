@@ -14,6 +14,10 @@ popularity:
 socs:
 - esp32
 - esp32-s3
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/PlummersSoftwareLLC/NightDriverStrip/971c066b37dbe3dbb9ac1096d9e72f32ab5b3452/assets/NightDriverLogo-small.png"
+  sha: "971c066b37dbe3dbb9ac1096d9e72f32ab5b3452"
 sources:
 - field: '*'
   url: https://github.com/PlummersSoftwareLLC/NightDriverStrip
@@ -48,6 +52,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/PlummersSoftwareLLC/NightDriverStrip
   verified: '2026-11-07'
+- field: logo
+  url: "https://github.com/PlummersSoftwareLLC/NightDriverStrip/blob/971c066b37dbe3dbb9ac1096d9e72f32ab5b3452/README.md"
+  verified: '2026-11-30'
 ---
 
 NightDriver client for ESP32

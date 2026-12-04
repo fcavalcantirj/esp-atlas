@@ -2,5 +2,9 @@
   "git": { "deploymentEnabled": { "runtime-popularity": false } },
   "ignoreCommand": "bash scripts/ignore-build.sh",
   "functions": { "api/index.py": { "includeFiles": "api/_bundle/**" } },
-  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }]
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }],
+  "crons": [
+    { "path": "/api/cron/newsletter-digest", "schedule": "0 12 * * 1" },
+    { "path": "/api/cron/newsletter-digest", "schedule": "0 18 * * 1" }
+  ]
 }

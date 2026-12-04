@@ -36,6 +36,9 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 import demand_canary  # noqa: E402
 
+sys.path.insert(0, str(REPO / "jr"))
+import kinds  # noqa: E402  (jr/kinds.py: a kind with no machine path is never merged here)
+
 FLAG, VARIABLE = "code_automerge", "JR_CODE_AUTOMERGE"
 PASS_LABEL, HUMAN_LABEL = "agent-pass", "needs-human"
 HOURLY_CAP = 1
@@ -43,10 +46,50 @@ STUCK_AFTER = timedelta(hours=1)      # an armed merge still open after this is 
 MERGEABLE_TRIES, MERGEABLE_WAIT = 3, 3   # GitHub computes `mergeable` lazily: UNKNOWN first, the answer seconds later
 # never merged by the machine, whatever the verdict: the switches, CI itself, the canaries and guards, the reviewer
 # and its contract (4th review of #1809, 2026-11-19: an agent-PASSed PR could otherwise switch automation on)
-HUMAN_ONLY = ("jr/autonomy.json", ".github/", "scripts/code_canary.py", "scripts/demand_canary.py",
+HUMAN_ONLY = ("jr/autonomy.json", "jr/kinds.py", ".github/", "scripts/code_canary.py", "scripts/demand_canary.py",
               "scripts/tick_canary.py", "scripts/demand_guard.py", "scripts/receipt_guard.py", "scripts/ledger_guard.py",
               "scripts/jr_pr_guard.py", "scripts/validate_main.py", "jr/agent_review.py", "docs/REVIEW-CONTRACT.md",
-              "docs/ops/REVIEW-PROMPT.md", "scripts/check_claims.py", "scripts/data_merge.py")
+              "docs/ops/REVIEW-PROMPT.md", "scripts/check_claims.py", "scripts/data_merge.py", "jr/gated_fields.json",
+              # Jr autonomy slice 4 (2026-11-30): the modules only the gates use (scripts/trusted_closure.py measures it)
+              "scripts/check_quotes.py", "scripts/g2_guard.py", "scripts/firmware_floor_audit.py", "jr/autoreview.py",
+              "scripts/trusted_closure.py",
+              # the hardware lab writes to real boards; the board list says which (docs/handovers/2026-11-30-jr-hardware-lab)
+              "jr/lab/", "jr/lab_boards.json", "scripts/check_lab.py",
+              # the model providers (SPEC-model-providers.md): the order, the no-shopping rule, the scrub, the key proxy
+              "jr/providers.json", "jr/model_lanes.py", "jr/key_proxy.py",
+              # SPEC-monetization.md §5: the guard that keeps money off facts is itself a trusted gate
+              "scripts/monetization_guard.py",
+              # SPEC-monetization.md §3: FUNDING.yml agrees with the owner's repo variables
+              "scripts/funding_check.py")
+# Human-only modules that no gate imports (each runs as its own process); the trusted-closure drift test keeps them out
+# of its "stale" check and fails if one of them ever enters a gate's import closure (then it belongs in the check).
+HUMAN_ONLY_NOT_IMPORTED = ("jr/key_proxy.py",)              # model_lanes: agent_review imports it
+# Modules the gates import that Jr also uses and fixes (self-heal keeps its reach): agents edit them on main, and the
+# gates run them from the `jr-trusted` tag, so a change reaches a gate only when a person moves the tag after reading
+# `scripts/trusted_closure.py --diff jr-trusted origin/main` (DEPLOY.md "Moving jr-trusted"). Not merge-blocking;
+# scripts/test_trusted_closure.py keeps HUMAN_ONLY + TAG_PINNED equal to the gates' import closure.
+TAG_PINNED = ("apps/core/src/esp_atlas_core/__init__.py", "apps/core/src/esp_atlas_core/floor.py",
+              "apps/core/src/esp_atlas_core/frontmatter.py", "apps/core/src/esp_atlas_core/paths.py",
+              "jr/board_alias.py", "jr/board_arduino.py", "jr/board_backfill.py", "jr/board_corroboration.py",
+              "jr/board_doc_resolvers.py", "jr/board_image_extractors.py", "jr/board_manifest.py", "jr/claims_pio.py",
+              "jr/claims_pio_sources.py", "jr/ledger.py", "jr/memory.py", "jr/normalize.py", "jr/notify.py",
+              "jr/pam_leads.py", "jr/pending_prs.py", "jr/publish.py", "jr/research_queue.py", "jr/research_work.py",
+              "jr/review_routing.py", "jr/tools.py",
+              # scripts/check_lab.py's (the hardware lab, 2026-11-30): the image validator and the capped fetch
+              "jr/esp_image.py", "jr/safe_fetch.py",
+              # the vendor × field extractors the resolver lane adds (jr/board_backfill imports them): a directory, so a
+              # new vendor needs no list edit by a person; the gates still run it from the tag (2026-12-04)
+              "jr/vendor_extractors/")
+
+
+def autonomy_path_for(state_root: Path | None) -> Path:
+    """The switch file: main's (the state root's) when given, else this checkout's (local runs, tests)."""
+    return Path(state_root) / "jr" / "autonomy.json" if state_root else demand_canary.AUTONOMY
+
+
+def is_human_only(path: str) -> bool:
+    """One rule for every canary and guard: a path in HUMAN_ONLY, or under one of its directories."""
+    return any(path == h or (h.endswith("/") and path.startswith(h)) for h in HUMAN_ONLY)
 
 
 def human_only_paths(gh, repo_slug: str, pr: int) -> list[str] | None:
@@ -58,7 +101,7 @@ def human_only_paths(gh, repo_slug: str, pr: int) -> list[str] | None:
     files = [f.get("path", "") for f in (doc.get("files") or []) if isinstance(f, dict)]
     if not files or int(doc.get("changedFiles") or 0) != len(files):
         return None
-    return [p for p in files if any(p == h or (h.endswith("/") and p.startswith(h)) for h in HUMAN_ONLY)]
+    return [p for p in files if is_human_only(p)]
 Unreadable = demand_canary.Unreadable
 
 
@@ -121,6 +164,21 @@ def merged_last_hour(gh, repo_slug: str, now: datetime, ignore=frozenset()) -> l
         raise Unreadable(f"merged list unparsable: {e}") from e
 
 
+def pr_branch(gh, repo_slug: str, pr: int) -> str | None:
+    """The PR's head branch, or None when it cannot be read."""
+    try:
+        name = json.loads(gh("pr", "view", str(pr), "--repo", repo_slug, "--json", "headRefName") or "").get("headRefName")
+    except (json.JSONDecodeError, TypeError, AttributeError, demand_canary.Unreadable):
+        return None
+    return name if isinstance(name, str) and name else None
+
+
+def _no_machine_path(gh, repo_slug: str, pr: int) -> bool:
+    branch = pr_branch(gh, repo_slug, pr)
+    kind = kinds.kind_of(branch) if branch else None
+    return bool(kind) and not kinds.KINDS[kind].machine_path
+
+
 def decide(*, pr: int, head: str, verdict_json: str | None, repo_slug: str, now: datetime, env: dict,
            autonomy_path: Path = demand_canary.AUTONOMY, gh=demand_canary.default_gh, dry_run: bool = False,
            out=None, cap_used: tuple = (), released=frozenset(), pause=time.sleep) -> str:
@@ -143,6 +201,21 @@ def decide(*, pr: int, head: str, verdict_json: str | None, repo_slug: str, now:
             gh("pr", "edit", str(pr), "--repo", repo_slug, "--add-label", HUMAN_LABEL)
         return "block"
     say(f"C3 PASS at exact head {head}; checked: {', '.join(v.get('checked') or [])[:200]}")
+    branch = pr_branch(gh, repo_slug, pr)
+    if branch is None:
+        say("C3c the PR's branch cannot be read: no merge on a guess, no label (decided again next run)")
+        return "unreadable"
+    branch_kind = kinds.kind_of(branch)
+    if branch_kind and not kinds.KINDS[branch_kind].machine_path:
+        say(f"C3c {branch} is a {branch_kind} PR, which has no machine path: a human merges this one; label {HUMAN_LABEL}")
+        if not dry_run:
+            gh("pr", "edit", str(pr), "--repo", repo_slug, "--add-label", HUMAN_LABEL)
+        return "no_machine_path"
+    if branch_kind and kinds.KINDS[branch_kind].owner_label == kinds.DATA_LABEL:
+        # #2298 review: a jr-data kind (bf, bt, lab) has its own switch, kill and checks in scripts/data_merge.py; a PASS
+        # here would merge it under code_automerge instead. No merge, no label: data_merge decides it
+        say(f"C3c {branch} is a {branch_kind} PR: scripts/data_merge.py owns it; the code canary never merges it")
+        return "data_merge_owns"
     held = human_only_paths(gh, repo_slug, pr)
     if held is None or held:
         say("C3b " + ("the changed files cannot be listed whole" if held is None else
@@ -275,6 +348,8 @@ def sweep(*, repo_slug: str, now: datetime, env: dict, autonomy_path: Path = dem
                 results[n] = "block_known"
             elif is_pass and HUMAN_LABEL in labels[n] and human_only_paths(gh, repo_slug, n) != []:
                 results[n] = "human_only_known"
+            elif is_pass and HUMAN_LABEL in labels[n] and _no_machine_path(gh, repo_slug, n):
+                results[n] = "no_machine_path_known"
             else:
                 print(f"sweep: #{n} at {head[:8]}", file=out)
                 try:
@@ -303,13 +378,17 @@ def main(argv=None) -> int:
     ap.add_argument("--from-comments", action="store_true",
                     help="read the newest marker verdict comment for the PR's current head instead of VERDICT_JSON")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--state-root", type=Path, default=None,
+                    help="main's checkout: the switch file jr/autonomy.json (CI: main/, while this code runs from the "
+                         "jr-trusted tag; slice 4, 2026-11-30). Default: this checkout")
     a = ap.parse_args(argv)
+    autonomy = autonomy_path_for(a.state_root)
     if a.sweep == (a.pr is not None):
         ap.error("give exactly one of --pr and --sweep")
     if a.sweep:
         try:
             results = sweep(repo_slug=a.repo_slug, now=datetime.now(timezone.utc), env=dict(os.environ),
-                            autonomy_path=demand_canary.AUTONOMY, gh=demand_canary.default_gh, dry_run=a.dry_run)
+                            autonomy_path=autonomy, gh=demand_canary.default_gh, dry_run=a.dry_run)
         except Exception as e:  # noqa: BLE001 — a catch-up that cannot read GitHub tries again next hour
             print(f"sweep: unavailable: {str(e)[:200]}")
             return 0
@@ -330,7 +409,7 @@ def main(argv=None) -> int:
             return 2
         outcome = decide(pr=a.pr, head=head, verdict_json=verdict_json, repo_slug=a.repo_slug,
                          now=datetime.now(timezone.utc), env=dict(os.environ), dry_run=a.dry_run,
-                         autonomy_path=demand_canary.AUTONOMY, gh=demand_canary.default_gh)
+                         autonomy_path=autonomy, gh=demand_canary.default_gh)
     except Unreadable as e:
         print(f"code canary: cannot act: {e}", file=sys.stderr)
         return 2

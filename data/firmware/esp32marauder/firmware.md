@@ -36,6 +36,10 @@ popularity:
   stars: 12411
   forks: 1486
   as_of: '2026-09-20'
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/justcallmekoko/ESP32Marauder/d9197cf063cede379104ca8673c2d952d66575a3/pictures/marauder_skull_patch_04_full_final.png"
+  sha: "d9197cf063cede379104ca8673c2d952d66575a3"
 sources:
 - field: '*'
   url: https://github.com/justcallmekoko/ESP32Marauder
@@ -52,6 +56,9 @@ sources:
 - field: summary
   url: https://github.com/justcallmekoko/ESP32Marauder
   verified: '2026-09-20'
+- field: logo
+  url: "https://github.com/justcallmekoko/ESP32Marauder/blob/d9197cf063cede379104ca8673c2d952d66575a3/README.md"
+  verified: '2026-11-30'
 summary: "ESP32 Marauder is a firmware suite that provides a collection of offensive\
   \ and defensive Wi\u2011Fi and Bluetooth tools for ESP32 devices. It can be downloaded\
   \ as a release or purchased as a pre\u2011built unit."

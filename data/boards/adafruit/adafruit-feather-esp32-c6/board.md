@@ -34,8 +34,8 @@ notes:
   the 3.3V regulator, they can supply 500mA peak."'
 - 'usb_serial derived from usb.bridge (native) + soc usb.type serial-jtag: the ESP32-C6
   flashes over its built-in USB Serial/JTAG core, not a UART bridge. Vendor overview:
-  "built in USB Serial core" for debugging only, "cannot run UF2" and cannot act as
-  an HID or mass-storage device'
+  "It does have a ''built in'' USB Serial core that can be used for debugging, but it
+  cannot act like a mouse, keyboard, or disk drive" and "cannot run UF2"'
 - 'dimensions_mm OMITTED: no board dimensions stated on the vendor overview or pinouts
   pages'
 - 'io.gpio_exposed/gpio_free OMITTED: vendor pinouts page does not print an explicit

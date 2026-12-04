@@ -1,0 +1,328 @@
+<!doctype html>
+<!-- trimmed fixture: real page fetched 2026-11-30; head metadata, tables, anchors and the SKU line kept verbatim -->
+<html><head>
+<title data-rh=true>Getting Started with Seeed Studio XIAO ESP32-S3 Series | Seeed Studio Wiki</title>
+<link data-rh=true rel=canonical href=https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/>
+<script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://wiki.seeedstudio.com/SeeedStudio_XIAO_Series_Introduction","name":"XIAO","position":1},{"@type":"ListItem","item":"https://wiki.seeedstudio.com/xiao_esp32s3_getting_started","name":"Getting Started with Seeed Studio XIAO ESP32-S3 Series","position":2}]}</script>
+</head><body>
+<h1>Getting Started with Seeed Studio XIAO ESP32-S3 Series</h1></header>
+<table align=center><tr><th>Seeed Studio XIAO ESP32-S3<th>Seeed Studio XIAO ESP32-S3 Sense<th>Seeed Studio XIAO ESP32-S3 Plus<tr><td><div style=text-align:center></div><td><div style=text-align:center></div><td><div style=text-align:center></div><tr><td><div class=get_one_now_container style=text-align:center><a class=get_one_now_item href=https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html target=_blank><strong><span><font color=FFFFFF size=4> Get One Now 🖱️</font></span></strong></a></div><td><div class=get_one_now_container style=text-align:center><a class=get_one_now_item href=https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html target=_blank><strong><span><font color=FFFFFF size=4> Get One Now 🖱️</font></span></strong></a></div><td><div class=get_one_now_container style=text-align:center><a class=get_one_now_item href=https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32S3-Plus-p-6361.html target=_blank><strong><span><font color=FFFFFF size=4> Get One Now 🖱️</font></span></strong></a></div></table>
+
+<table><tr><th>Product<td><a href=https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html>XIAO ESP32-S3</a><td><a href=https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html>XIAO ESP32-S3 Sense</a><td><a href=https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32S3-Plus-p-6361.html>XIAO ESP32-S3 Plus</a><tr><th>Processor<td colspan=3>ESP32-S3R8<br>Xtensa LX7 dual-core, 32-bit processor that operates at up to 240 MHz<tr><th>Wireless<td colspan=3>Complete 2.4GHz Wi-Fi subsystem<br>Bluetooth Low Energy 5.0 / Bluetooth Mesh<tr><th>Built-in Sensors<td>/<td>1x OV5640 camera sensor (fixed-focus)<br>1x Digital Microphone<td>/<tr><th>Memory<td>On-chip 8MB PSRAM & 8MB Flash<td>On-chip 8MB PSRAM & 8MB Flash<br>Onboard SD Card Slot, supporting 32GB FAT<td>On-chip 8MB PSRAM & 16MB Flash<tr><th>Interface<td>1x UART<br>1x IIC<br>1x SPI<br>11x GPIO(PWM)<br>9x ADC<br>1x User LED<br>1x Charge LED<br>1x Reset button<br>1x Boot button<td>1x UART<br>1x IIC<br>1x IIS<br>1x SPI<br>11x GPIOs (PWM)<br>9x ADC<br>1x User LED<br>1x Charge LED<br>1x B2B Connector (with 2 additional GPIOs)<br>1x Reset button<br>1x Boot button<td>2x UART<br>1x IIC<br>1x IIS<br>2x SPI<br>18x GPIOs (PWM)<br>9x ADC<br>1x User LED<br>1x Charge LED<br>1x B2B Connector<br>1x Reset button<br>1x Boot button<tr><th>Dimensions<td>21 x 17.8mm<td>21 x 17.8 x 15mm (with expansion board)<td>21 x 17.8mm<tr><th>Power(Typ.)<td colspan=3>Input voltage (Type-C): 5V<br>Input voltage (BAT): 3.7V<tr><th rowspan=4>Power Consumption<td>Circuit operating Voltage:<br>- Type-C: 5V@19mA<br>- BAT: 3.8V@22mA<td>Circuit operating Voltage:<br><code>- Type-C: 5V@38.3mA</code><br><code>- BAT: 3.8V@43.2mA (with expansion board)</code><td>Circuit operating Voltage:<br>- Type-C: 5V@28mA<br>- BAT: 3.8V@35mA<tr><td>/<td>Webcam Web application:<br>- Type-C:<br>-- Average power Consumption: 5V/~140mA<br>-- Peak power consumption(Image Capture): 5V/~347mA<br>- Battery:<br>-- Average power Consumption: 3.8V/~155mA<br>-- Peak power consumption(Image Capture): 3.8V/~366mA<td>/<tr><td>/<td>Microphone recording & SD card writing:<br>- Type-C:<br>-- Average power consumption: 5V/54.58mA<br>-- Peak power consumption: 5V/86.7mA<br>- Battery:<br>-- Average power consumption: 3.8V/64.5mA<br>-- Peak power consumption: 3.8V/109.3mA<td>/<tr><td>50mA(Fast) / 3.8mA(Trickle)<td>/<td>Charging current:<br>100mA(Fast) / 0.9mA(Trickle)<tr><th>Low Power Consumption Model(Typ.)<br>(Supply Power: 3.8V)<td>Modem-sleep Mode: 27mA<br>Light-sleep Mode: 2mA<br>Deep Sleep Mode: 14μA<td>Modem-sleep Mode: 44mA<br>Light-sleep Mode: 5mA<br>Deep Sleep Mode: 3mA<td>Modem-sleep Mode: 3.8V/31.6 mA<br>Light-sleep Mode: 3.8V/2.45 mA<br>Deep Sleep Mode: 3.8V/33.51 μA<tr><th>Wi-Fi Enabled Power Consumption(Typ.)<td>Active Mode: 100 mA<td>Active Mode: 110 mA (with expansion board)<td>Active Mode: 81 mA<tr><th>BLE Enabled Power Consumption(Typ.)<td>Active Mode: 85 mA<td>Active Mode: 102 mA (with expansion board)<td>Active Mode: 101 mA<tr><th>Working Temperature<td colspan=3>-20°C ~ 65°C</table>
+<table align=center><tr><th>Item<th style=width:300px;height:auto>OV5640 Camera<th style=width:300px;height:auto>OV3660 Camera<th style=width:300px;height:auto>OV2640 Camera<tr><th>MAX Power Consumption on (640*480)<td align=center>Active Model: <strong>~ TBD</strong><td align=center>Active Model: <strong>~ 0.6A</strong><td align=center>Active Model: <strong>~ 0.65A</strong><tr><th>AVG Power Consumption on (640*480)<td align=center>Active Model: <strong>~ TBD</strong><td align=center>Active Model: <strong>~ 0.12A</strong><td align=center>Active Model: <strong>~ 0.24A</strong><tr><th>MIN Power Consumption on (640*480)<td align=center>Active Model: <strong>~ TBD</strong><td align=center>Active Model: <strong>~ 0.12A</strong><td align=center>Active Model: <strong>~ 0.15A</strong></table>
+<table><thead><tr><th style=text-align:center>XIAO Pin<th style=text-align:center>Function<th style=text-align:center>Chip Pin<th style=text-align:center>Alternate Functions<th style=text-align:left>Description<tbody><tr><td style=text-align:center>5V<td style=text-align:center>VBUS<td style=text-align:center><td style=text-align:center><td style=text-align:left>Power Input/Output<tr><td style=text-align:center>GND<td style=text-align:center><td style=text-align:center><td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>3V3<td style=text-align:center>3V3_OUT<td style=text-align:center><td style=text-align:center><td style=text-align:left>Power Output<tr><td style=text-align:center>D0<td style=text-align:center>Analog<td style=text-align:center>GPIO1<td style=text-align:center>TOUCH1<td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D1<td style=text-align:center>Analog<td style=text-align:center>GPIO2<td style=text-align:center>TOUCH2<td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D2<td style=text-align:center>Analog<td style=text-align:center>GPIO3<td style=text-align:center>TOUCH3<td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D3<td style=text-align:center>Analog<td style=text-align:center>GPIO4<td style=text-align:center>TOUCH4<td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D4<td style=text-align:center>Analog, SDA<td style=text-align:center>GPIO5<td style=text-align:center>TOUCH5<td style=text-align:left>GPIO, I2C Data, ADC<tr><td style=text-align:center>D5<td style=text-align:center>Analog, SCL<td style=text-align:center>GPIO6<td style=text-align:center>TOUCH6<td style=text-align:left>GPIO, I2C Clock, ADC<tr><td style=text-align:center>D6<td style=text-align:center>TX<td style=text-align:center>GPIO43<td style=text-align:center><td style=text-align:left>GPIO, UART Transmit<tr><td style=text-align:center>D7<td style=text-align:center>RX<td style=text-align:center>GPIO44<td style=text-align:center><td style=text-align:left>GPIO, UART Receive<tr><td style=text-align:center>D8<td style=text-align:center>Analog, SCK<td style=text-align:center>GPIO7<td style=text-align:center>TOUCH7<td style=text-align:left>GPIO, SPI Clock, ADC<tr><td style=text-align:center>D9<td style=text-align:center>Analog, MISO<td style=text-align:center>GPIO8<td style=text-align:center>TOUCH8<td style=text-align:left>GPIO, SPI Data, ADC<tr><td style=text-align:center>D10<td style=text-align:center>Analog, MOSI<td style=text-align:center>GPIO9<td style=text-align:center>TOUCH9<td style=text-align:left>GPIO, SPI Data, ADC<tr><td style=text-align:center>D11<td style=text-align:center>Analog<td style=text-align:center>GPIO42<td style=text-align:center>TOUCH12<td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D12<td style=text-align:center>Analog<td style=text-align:center>GPIO41<td style=text-align:center>TOUCH13<td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>MTDO<td style=text-align:center><td style=text-align:center>GPIO40<td style=text-align:center><td style=text-align:left>JTAG<tr><td style=text-align:center>MTDI<td style=text-align:center><td style=text-align:center>GPIO41<td style=text-align:center><td style=text-align:left>JTAG, ADC<tr><td style=text-align:center>MTCK<td style=text-align:center><td style=text-align:center>GPIO39<td style=text-align:center><td style=text-align:left>JTAG, ADC<tr><td style=text-align:center>MTMS<td style=text-align:center><td style=text-align:center>GPIO42<td style=text-align:center><td style=text-align:left>JTAG, ADC<tr><td style=text-align:center>Reset<td style=text-align:center><td style=text-align:center>CHIP_PU<td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>Boot<td style=text-align:center><td style=text-align:center>GPIO0<td style=text-align:center><td style=text-align:left>Enter Boot Mode<tr><td style=text-align:center>U.FL-R-SMT1<td style=text-align:center><td style=text-align:center>LNA_IN<td style=text-align:center><td style=text-align:left>UFL antenna<tr><td style=text-align:center>CHARGE_LED<td style=text-align:center><td style=text-align:center><td style=text-align:center><td style=text-align:left>CHG-LED<tr><td style=text-align:center>USER_LED<td style=text-align:center><td style=text-align:center>GPIO21<td style=text-align:center><td style=text-align:left>User Light</table>
+<table><thead><tr><th style=text-align:center>XIAO Pin<th style=text-align:center>Function<th style=text-align:center>Chip Pin<th style=text-align:center>Alternate Functions<th style=text-align:left>Description<tbody><tr><td style=text-align:center>5V<td style=text-align:center>VBUS<td style=text-align:center><td style=text-align:center><td style=text-align:left>Power Input/Output<tr><td style=text-align:center>GND<td style=text-align:center><td style=text-align:center><td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>3V3<td style=text-align:center>3V3_OUT<td style=text-align:center><td style=text-align:center><td style=text-align:left>Power Output<tr><td style=text-align:center>D0<td style=text-align:center>Analog<td style=text-align:center>GPIO1<td style=text-align:center>TOUCH1<td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D1<td style=text-align:center>Analog<td style=text-align:center>GPIO2<td style=text-align:center>TOUCH2<td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D2<td style=text-align:center>Analog<td style=text-align:center>GPIO3<td style=text-align:center>TOUCH3<td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D3<td style=text-align:center>Analog<td style=text-align:center>GPIO4<td style=text-align:center>TOUCH4<td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D4<td style=text-align:center>Analog, SDA<td style=text-align:center>GPIO5<td style=text-align:center>TOUCH5<td style=text-align:left>GPIO, I2C Data, ADC<tr><td style=text-align:center>D5<td style=text-align:center>Analog, SCL<td style=text-align:center>GPIO6<td style=text-align:center>TOUCH6<td style=text-align:left>GPIO, I2C Clock, ADC<tr><td style=text-align:center>D6<td style=text-align:center>TX<td style=text-align:center>GPIO43<td style=text-align:center><td style=text-align:left>GPIO, UART Transmit<tr><td style=text-align:center>D7<td style=text-align:center>RX<td style=text-align:center>GPIO44<td style=text-align:center><td style=text-align:left>GPIO, UART Receive<tr><td style=text-align:center>D8<td style=text-align:center>Analog, SCK<td style=text-align:center>GPIO7<td style=text-align:center>TOUCH7<td style=text-align:left>GPIO, SPI Clock, ADC<tr><td style=text-align:center>D9<td style=text-align:center>Analog, MISO<td style=text-align:center>GPIO8<td style=text-align:center>TOUCH8<td style=text-align:left>GPIO, SPI Data, ADC<tr><td style=text-align:center>D10<td style=text-align:center>Analog, MOSI<td style=text-align:center>GPIO9<td style=text-align:center>TOUCH9<td style=text-align:left>GPIO, SPI Data, ADC<tr><td style=text-align:center>D11<td style=text-align:center>Analog<td style=text-align:center>GPIO42<td style=text-align:center>TOUCH12<td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D12<td style=text-align:center>Analog<td style=text-align:center>GPIO41<td style=text-align:center>TOUCH13<td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>MTDO<td style=text-align:center><td style=text-align:center>GPIO40<td style=text-align:center><td style=text-align:left>JTAG<tr><td style=text-align:center>MTDI<td style=text-align:center><td style=text-align:center>GPIO41<td style=text-align:center><td style=text-align:left>JTAG, ADC<tr><td style=text-align:center>MTCK<td style=text-align:center><td style=text-align:center>GPIO39<td style=text-align:center><td style=text-align:left>JTAG, ADC<tr><td style=text-align:center>MTMS<td style=text-align:center><td style=text-align:center>GPIO42<td style=text-align:center><td style=text-align:left>JTAG, ADC<tr><td style=text-align:center>Reset<td style=text-align:center><td style=text-align:center>CHIP_PU<td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>Boot<td style=text-align:center><td style=text-align:center>GPIO0<td style=text-align:center><td style=text-align:left>Enter Boot Mode<tr><td style=text-align:center>U.FL-R-SMT1<td style=text-align:center><td style=text-align:center>LNA_IN<td style=text-align:center><td style=text-align:left>UFL antenna<tr><td style=text-align:center>CHARGE_LED<td style=text-align:center><td style=text-align:center><td style=text-align:center><td style=text-align:left>CHG-LED<tr><td style=text-align:center>USER_LED<td style=text-align:center><td style=text-align:center>GPIO21<td style=text-align:center><td style=text-align:left>User Light<tr><td style=text-align:center>Digital microphone_CLK<td style=text-align:center><td style=text-align:center>GPIO42<td style=text-align:center><td style=text-align:left>PDM clock pin for MIC<tr><td style=text-align:center>Digital microphone_DATA<td style=text-align:center><td style=text-align:center>GPIO41<td style=text-align:center><td style=text-align:left>PDM data pin for MIC<tr><td style=text-align:center>Onboard SD Card__CS<td style=text-align:center><td style=text-align:center>GPIO21<td style=text-align:center><td style=text-align:left>SD card chip select pin<tr><td style=text-align:center>Onboard SD Card_SCK<td style=text-align:center><td style=text-align:center>GPIO7<td style=text-align:center><td style=text-align:left>SD card clock pin<tr><td style=text-align:center>Onboard SD Card_MISO<td style=text-align:center><td style=text-align:center>GPIO8<td style=text-align:center><td style=text-align:left>SD card data input pin<tr><td style=text-align:center>Onboard SD Card Slot_MOSI<td style=text-align:center><td style=text-align:center>GPIO9<td style=text-align:center><td style=text-align:left>SD card data output pin</table>
+<table><thead><tr><th style=text-align:center>Chip Pin<th style=text-align:left>Description<tbody><tr><td style=text-align:center>GPIO10<td style=text-align:left>Camera-related clock pin<tr><td style=text-align:center>GPIO11<td style=text-align:left>Camera video data pin (Y8)<tr><td style=text-align:center>GPIO12<td style=text-align:left>Camera video data pin (Y7)<tr><td style=text-align:center>GPIO13<td style=text-align:left>Camera pixel clock pin<tr><td style=text-align:center>GPIO14<td style=text-align:left>Camera video data pin (Y6)<tr><td style=text-align:center>GPIO15<td style=text-align:left>Camera video data pin (Y2)<tr><td style=text-align:center>GPIO16<td style=text-align:left>Camera video data pin (Y5)<tr><td style=text-align:center>GPIO17<td style=text-align:left>Camera video data pin (Y3)<tr><td style=text-align:center>GPIO18<td style=text-align:left>Camera video data pin (Y4)<tr><td style=text-align:center>GPIO40<td style=text-align:left>I2C data pin for Camera<tr><td style=text-align:center>GPIO39<td style=text-align:left>I2C clock pin for Camera<tr><td style=text-align:center>GPIO38<td style=text-align:left>Camera vertical sync pin<tr><td style=text-align:center>GPIO47<td style=text-align:left>Camera horizontal sync pin<tr><td style=text-align:center>GPIO48<td style=text-align:left>Camera video data pin (Y9)</table>
+<table><thead><tr><th style=text-align:center>XIAO Pin<th style=text-align:center>Function<th style=text-align:center>Chip Pin<th style=text-align:center>Alternate Functions<th style=text-align:left>Description<tbody><tr><td style=text-align:center>5V<td style=text-align:center>VBUS<td style=text-align:center><td style=text-align:center><td style=text-align:left>Power Input/Output<tr><td style=text-align:center>GND<td style=text-align:center><td style=text-align:center><td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>3V3<td style=text-align:center>3V3_OUT<td style=text-align:center><td style=text-align:center><td style=text-align:left>Power Output<tr><td style=text-align:center>D0<td style=text-align:center>Analog<td style=text-align:center>GPIO1<td style=text-align:center><td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D1<td style=text-align:center>Analog<td style=text-align:center>GPIO2<td style=text-align:center><td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D2<td style=text-align:center>Analog<td style=text-align:center>GPIO3<td style=text-align:center><td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D3<td style=text-align:center>Analog<td style=text-align:center>GPIO4<td style=text-align:center><td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D4<td style=text-align:center>Analog, SDA<td style=text-align:center>GPIO5<td style=text-align:center><td style=text-align:left>GPIO, I2C Data, ADC<tr><td style=text-align:center>D5<td style=text-align:center>Analog, SCL<td style=text-align:center>GPIO6<td style=text-align:center><td style=text-align:left>GPIO, I2C Clock, ADC<tr><td style=text-align:center>D6<td style=text-align:center>TX<td style=text-align:center>GPIO43<td style=text-align:center><td style=text-align:left>GPIO, UART Transmit<tr><td style=text-align:center>D7<td style=text-align:center>RX<td style=text-align:center>GPIO44<td style=text-align:center><td style=text-align:left>GPIO, UART Receive<tr><td style=text-align:center>D8<td style=text-align:center>Analog, SCK<td style=text-align:center>GPIO7<td style=text-align:center><td style=text-align:left>GPIO, SPI Clock, ADC<tr><td style=text-align:center>D9<td style=text-align:center>Analog, MISO<td style=text-align:center>GPIO8<td style=text-align:center><td style=text-align:left>GPIO, SPI Data, ADC<tr><td style=text-align:center>D10<td style=text-align:center>Analog, MOSI<td style=text-align:center>GPIO9<td style=text-align:center><td style=text-align:left>GPIO, SPI Data, ADC<tr><td style=text-align:center>D11<td style=text-align:center><td style=text-align:center>GPIO38<td style=text-align:center><td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D12<td style=text-align:center><td style=text-align:center>GPIO39<td style=text-align:center><td style=text-align:left>GPIO, ADC<tr><td style=text-align:center>D13<td style=text-align:center><td style=text-align:center>GPIO40<td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>D14<td style=text-align:center><td style=text-align:center>GPIO41<td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>D15<td style=text-align:center><td style=text-align:center>GPIO42<td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>D16<td style=text-align:center><td style=text-align:center>GPIO10<td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>D17<td style=text-align:center><td style=text-align:center>GPIO13<td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>D18<td style=text-align:center><td style=text-align:center>GPIO12<td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>D19<td style=text-align:center><td style=text-align:center>GPIO11<td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>MTDO<td style=text-align:center><td style=text-align:center>GPIO40<td style=text-align:center><td style=text-align:left>JTAG<tr><td style=text-align:center>MTDI<td style=text-align:center><td style=text-align:center>GPIO41<td style=text-align:center><td style=text-align:left>JTAG, ADC<tr><td style=text-align:center>MTCK<td style=text-align:center><td style=text-align:center>GPIO39<td style=text-align:center><td style=text-align:left>JTAG, ADC<tr><td style=text-align:center>MTMS<td style=text-align:center><td style=text-align:center>GPIO42<td style=text-align:center><td style=text-align:left>JTAG, ADC<tr><td style=text-align:center>Reset<td style=text-align:center><td style=text-align:center>CHIP_PU<td style=text-align:center><td style=text-align:left><tr><td style=text-align:center>Boot<td style=text-align:center><td style=text-align:center>GPIO0<td style=text-align:center><td style=text-align:left>Enter Boot Mode<tr><td style=text-align:center>ADC_BAT<td style=text-align:center><td style=text-align:center>GPIO10<td style=text-align:center><td style=text-align:left>Read the BAT voltage value<tr><td style=text-align:center>U.FL-R-SMT1<td style=text-align:center><td style=text-align:center>LNA_IN<td style=text-align:center><td style=text-align:left>UFL antenna<tr><td style=text-align:center>CHARGE_LED<td style=text-align:center><td style=text-align:center>VCC_3V3<td style=text-align:center><td style=text-align:left>CHG-LED<tr><td style=text-align:center>USER_LED<td style=text-align:center><td style=text-align:center>GPIO21<td style=text-align:center><td style=text-align:left>User Light</table>
+<table><thead><tr><th>Test Sample<th>Peak Temperature on Backside<tbody><tr><td><strong>Without Heat Sink</strong><td>63.6°C<tr><td><strong>With dual Heat Sinks</strong><td>53.5°C (🔻10°C)</table>
+<table align=center><tr><td><div style=text-align:center></div><td><div style=text-align:center></div></table>
+<table align=center><tr><td><div style=text-align:center></div><td><div style=text-align:center></div></table>
+<a class=skipToContent_G6ar href=#__docusaurus_skipToContent_fallback>Skip to main content</a>
+<a target=_blank href=https://www.seeedstudio.com/blog/affiliate-program/>Creator</a>
+<a target=_blank href=https://www.seeedstudio.com/ranger-program/>Ranger</a>
+<a target=_blank href=https://wiki.seeedstudio.com/contributors/>Contributor</a>
+<a class=navbar__brand href=/></a>
+<a class="navbar__link navbar_dorp_items js_getting_started" aria-haspopup=true aria-expanded=false role=button href=/Getting_Started/>Quick Links</a>
+<a class=dropdown__link href=/Sensor_Network/>Sensor and Sensing</a>
+<a class=dropdown__link href=/Network/>Networking</a>
+<a class=dropdown__link href=/Edge_Computing/>Edge Computing</a>
+<a class=dropdown__link href=/Cloud/>Cloud</a>
+<a class="navbar__link navbar_dorp_items js_explore_learn" aria-haspopup=true aria-expanded=false role=button href=/topicintroduction/>Explore with Topics</a>
+<a class=dropdown__link href=/tinyml_topic/>TinyML</a>
+<a class=dropdown__link href=/ModelAssistant_Introduce_Overview/>SenseCraft Model Assistant</a>
+<a class=dropdown__link href=/home_assistant_topic/>Home Assistant</a>
+<a class=dropdown__link href=/open_source_topic/>Open Source</a>
+<a class=dropdown__link href=/edge_ai_topic/>Edge AI</a>
+<a href=https://wiki.seeedstudio.com/cn/Getting_Started target=_blank rel="noopener noreferrer" class=dropdown__link>Wiki 矽递科技 (中文)</a>
+<a href=https://wiki.seeedstudio.com/ja/Getting_Started target=_blank rel="noopener noreferrer" class=dropdown__link>Wiki SeeedStudio (日本語)</a>
+<a href=https://wiki.seeedstudio.com/es/Getting_Started target=_blank rel="noopener noreferrer" class=dropdown__link>Wiki SeeedStudio (Español)</a>
+<a class="navbar__link navbar_dorp_items" aria-haspopup=true aria-expanded=false role=button href=/knowledgebase/>FAQs</a>
+<a class=dropdown__link href=/Jetson_FAQ/>NVIDIA Jetson Series</a>
+<a class=dropdown__link href=/XIAO_FAQ/>Seeed Studio XIAO Series</a>
+<a class=dropdown__link href=/reComputer_R1000_FAQ/>reComputer R1000 Series</a>
+<a class=dropdown__link href=/reTerminal-new_FAQ/>reTerminal</a>
+<a class=dropdown__link href=/FAQs_For_openWrt/>reRouter</a>
+<a class=dropdown__link href=/ODYSSEY_FAQ/>Odyssey</a>
+<a class=dropdown__link href=/wio_terminal_faq/>Wio Terminal</a>
+<a href=https://discord.com/invite/eWkprNDMU7 target=_blank rel="noopener noreferrer" class=dropdown__link>Discord</a>
+<a href=https://www.seeedstudio.com/contacts target=_blank rel="noopener noreferrer" class=dropdown__link>Email</a>
+<a href=https://forum.seeedstudio.com/ target=_blank rel="noopener noreferrer" class=dropdown__link>Forum</a>
+<a href=https://github.com/Seeed-Studio/wiki-documents/discussions/69 target=_blank rel="noopener noreferrer" class=dropdown__link>Have Suggestions?</a>
+<a href=https://www.seeedstudio.com/ranger-program target=_blank rel="noopener noreferrer" aria-haspopup=true aria-expanded=false role=button class="navbar__link navbar_dorp_items">Get Involved</a>
+<a href=https://www.seeedstudio.com/blog/affiliate-program/ target=_blank rel="noopener noreferrer" class=dropdown__link>Affiliate & Creator</a>
+<a href=https://www.seeedstudio.com/ranger-program/ target=_blank rel="noopener noreferrer" class=dropdown__link>Rangers</a>
+<a class=dropdown__link href=/contributors/>Contributors</a>
+<a href=https://docs.google.com/forms/d/e/1FAIpQLSdiAWHmRJqgVNTJyJDkzhufc1dygFyhWFyEtUTm-mrgSKaEgg/viewform target=_blank rel="noopener noreferrer" class=dropdown__link>Apply for Rangers</a>
+<a href=https://github.com/orgs/Seeed-Studio/projects/6 target=_blank rel="noopener noreferrer" class=dropdown__link>Direct to Assignments</a>
+<a href=https://www.seeedstudio.com/blog/2023/09/15/join-the-seeed-ranger-program-empowering-developers-and-building-communities/ target=_blank rel="noopener noreferrer" class=dropdown__link>More about Rangers</a>
+<a href=https://wiki.seeedstudio.com/Contributor target=_blank rel="noopener noreferrer" class=dropdown__link>More about Contributors</a>
+<a href=https://www.seeedstudio.com/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link navbar_doc_right_items">Bazaar 🛍️</a>
+<a href=# aria-haspopup=true aria-expanded=false role=button class="navbar__link navbar_doc_right_items ai-platform-dropdown">AI Platform</a>
+<a href=https://sensecraft.seeed.cc/ai/#/home target=_blank rel="noopener noreferrer" class="dropdown__link ai-platform-menu-item sensecraft-ai-menu-item">SenseCraft AI</a>
+<a href=https://sensecraft.seeed.cc/ai-lab target=_blank rel="noopener noreferrer" class="dropdown__link ai-platform-menu-item recomputer-ai-lab-menu-item">reComputer AI Lab</a>
+<a href=https://github.com/Seeed-Studio/wiki-documents target=_blank rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a>
+<a class=menu__link href=/Getting_Started/>Getting Started</a>
+<a class=menu__link href=/weekly_wiki/>Weekly Wiki</a>
+<a class=menu__link href=/Sensor_Network/>Sensing</a>
+<a class="menu__link menu__link--sublist" href=/Grove_System/>Grove</a>
+<a class="menu__link menu__link--sublist" href=/SenseCAP_introduction/>SenseCAP</a>
+<a class="menu__link menu__link--sublist" href=/watcher/>SenseCAP Watcher</a>
+<a class="menu__link menu__link--sublist" href=/mmwave_radar_Intro/>mmWave Radar Sensor</a>
+<a class="menu__link menu__link--sublist menu__link--active" href=/SeeedStudio_XIAO_Series_Introduction/>XIAO</a>
+<a class=menu__link tabindex=0 href=/xiao_topic_page/>Exhibition for XIAO Series</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/Seeeduino-XIAO/>XIAO SAMD21 Series</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/getting_started_xiao_ra4m1/>XIAO RA4M1</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/xiao_mg24_getting_started/>XIAO MG24</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/XIAO-RP2040/>XIAO RP2040 Series</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/xiao_rp2350_arduino/>XIAO RP2350</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/XIAO_BLE/>XIAO nRF52840 Series</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/xiao_nrf54l15_sense_getting_started/>XIAO nRF54L15 Series</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/xiao_nrf54lm20a_getting_started/>XIAO nRF54LM20A Series</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/XIAO_ESP32C3_Getting_Started/>XIAO ESP32C3</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/xiao_esp32c5_getting_started/>XIAO ESP32C5</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/xiao_esp32c6_getting_started/>XIAO ESP32C6</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role=button aria-expanded=true tabindex=0 href=/xiao_esp32s3_getting_started/>XIAO ESP32S3 Series</a>
+<a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/xiao_esp32s3_getting_started/>Getting Started with Seeed Studio XIAO ESP32-S3 Series</a>
+<a class=menu__link tabindex=0 href=/xiao_esp32s3_pin_multiplexing/>Pin Multiplexing with Seeed Studio XIAO ESP32-S3 (Sense)</a>
+<a class=menu__link tabindex=0 href=/XIAO_ESP32S3_Consumption/>XIAO ESP32S3 Sense Sleep Modes</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/xiao_esp32s3_wifi_usage/>Wireless Connection</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/xiao_esp32s3_with_micropython/>Programming Language</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/xiao_esp32s3_zephyr_rtos/>RTOS</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/xiao_esp32s3_sense_mic/>Hardware Usage</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/edgeimpulse/>Applications</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/xiao_stm32c5_getting_started/>XIAO STM32C5</a>
+<a class="menu__link menu__link--sublist" tabindex=0 href=/getting_started_with_xiao_debug_mate/>XIAO Debug Mate</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/get_start_l76k_gnss/>Expansion Boards for XIAO</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/xiao_idf/>XIAO + ESP-IDF + ESP-Matter</a>
+<a class=menu__link tabindex=0 href=/xiao_espnow/>ESP-NOW on XIAO ESP32 Series</a>
+<a class=menu__link tabindex=0 href=/PCB_Design_XIAO/>PCB Design for XIAO</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false tabindex=0 href=/XIAO-Kit-Courses/>Kit with Courses</a>
+<a class=menu__link tabindex=0 href=/XIAO_FAQ/>FAQs for XIAO Series</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/xiao_w5500_ethernet_adapter/>XIAO Gadgets</a>
+<a class="menu__link menu__link--sublist" href=/seeed_epaper_displays/>ePaper Displays</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/reterminal_d10xx_main_page/>LCD Displays</a>
+<a class="menu__link menu__link--sublist" href=/Wio_Terminal_Intro/>Wio Terminal</a>
+<a class="menu__link menu__link--sublist" href=/respeaker/>reSpeaker</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/Ultra_Sonic_range_measurement_module/>Other Sensing Modules</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/Wio/>Other Microcontrollers</a>
+<a class=menu__link href=/Network/>Network</a>
+<a class="menu__link menu__link--sublist" href=/meshtastic_introduction/>Mesh Network</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/wio_sx1262_class/>LoRa Wio Series</a>
+<a class="menu__link menu__link--sublist" href=/Network/SenseCAP_Network/SenseCAP_Gateway_Intro/>SenseCAP Gateway</a>
+<a class="menu__link menu__link--sublist" href=/SenseCAP_K1100_Intro/>SenseCAP K1100</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/M2_Kit_Getting_Started/>SenseCAP LoRaWAN Starter Kit</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/reRouter_Intro/>Raspberry Pi Solutions</a>
+<a class="menu__link menu__link--sublist" href=/Rockchip_network_solutions/>Rockchip Solutions</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/The-Things-Indoor-Gateway/>Other Network Devices</a>
+<a class=menu__link href=/Edge_Computing/>Edge Computing</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/object_detection_with_yolov11_on_recomputer_rk/>RK Devices</a>
+<a class="menu__link menu__link--sublist" href=/raspberry-pi-devices/>Raspberry Pi Devices</a>
+<a class=menu__link href=/NVIDIA_Jetson/>NVIDIA® Jetson™</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/Edgebox-ESP-100-Arduino/>ESP Devices</a>
+<a class="menu__link menu__link--sublist" href=/BeagleBone/>BeagleBone®</a>
+<a class="menu__link menu__link--sublist" href=/ODYSSEY_Intro/>ODYSSEY</a>
+<a class="menu__link menu__link--sublist" href=/recamera/>reCamera</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/reServer-Getting-Started/>Other Edge Devices</a>
+<a class=menu__link href=/robotics_page/>Robotics Page</a>
+<a class=menu__link href=/Cloud/>SenseCraft & Cloud</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/sensecraft-ai/overview/>SenseCraft AI</a>
+<a class="menu__link menu__link--sublist" href=/codecraft/codecraft-overview/>CodeCraft</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/sensecraft-app/overview/>SenseCraft APP</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/cloud/sensecraft-data/sensecraft-data-platform/overview/>SenseCraft Data Platform</a>
+<a class="menu__link menu__link--sublist" href=/sensecraft_hmi_overview/>SenseCraft Seeedash</a>
+<a class="menu__link menu__link--sublist" href=/sensecraft_robotics/>SenseCraft Robotics</a>
+<a href=https://www.seeed.cc/category/solutions target=_blank rel="noopener noreferrer" class="menu__link menuExternalLink_xK2O">Solutions</a>
+<a class="menu__link menu__link--sublist" href=/intelligent-video-analytics/>Vision & Video AI</a>
+<a class="menu__link menu__link--sublist" href=/acoustic-audio-ai/>Acoustic & Audio AI</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/ha_dify_watcher_llms/>Home & Building Automation</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/solutions/agri-env-monitoring/>Environmental Sensing</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/solutions/indoor-positioning-bluetooth-lorawan-tracker/>Indoor Positioning & Tracking</a>
+<a class="menu__link menu__link--sublist" href=/off-grid-mesh-communication/>Off-Grid Communication</a>
+<a href=https://www.seeedstudio.com/fusion.html target=_blank rel="noopener noreferrer" class="menu__link menuExternalLink_xK2O">Fusion</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/Service_for_Fusion_PCB/>PCB & PCBA</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/service_for_fusion_light_customization/>Light Customization</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/service_for_fusion_one_stop/>One-Stop Services</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/service_for_fusion_pcba_testing_solutions/>PCBA Testing Solutions</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/service_for_fusion_manufacturing_documents/>Manufacturing Preparation</a>
+<a class=menu__link href=/topicintroduction/>Technology Topics</a>
+<a class="menu__link menu__link--sublist" href=/home_assistant_topic/>Home Assistant</a>
+<a class="menu__link menu__link--sublist" href=/tinyml_topic/>TinyML</a>
+<a class=menu__link href=/open_source_topic/>Open Source</a>
+<a class=menu__link href=/edge_ai_topic/>Edge AI</a>
+<a class=menu__link href=/Contributor/>Contributions</a>
+<a class="menu__link menu__link--sublist" href=/Contribution-Guide/>Github Contributions Guide</a>
+<a class=menu__link href=/Scale-up-Your-Creation-with-Fusion/>Scale up Your Creation with Seeed Studio Fusion</a>
+<a class=menu__link href=/popularplatforms/>Popular Platforms</a>
+<a class="menu__link menu__link--sublist" href=/Arduino/>Arduino</a>
+<a class="menu__link menu__link--sublist" href=/Raspberry_Pi/>Raspberry Pi</a>
+<a class="menu__link menu__link--sublist" href=/microbit_wiki_page/>Micro:bit</a>
+<a class=menu__link href=/discontinuedproducts/>Discontinued Products</a>
+<a class="menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/ReSpeaker_Product_Guide/>Product List</a>
+<a class=menu__link href=/About/>About Seeed</a>
+<a class=menu__link href=/License/>License</a>
+<a aria-label="Home page" class=breadcrumbs__link href=/></a>
+<a class=breadcrumbs__link href=/SeeedStudio_XIAO_Series_Introduction/>XIAO</a>
+<a class=get_one_now_item href=https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html target=_blank> Get One Now 🖱️</a>
+<a class=get_one_now_item href=https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html target=_blank> Get One Now 🖱️</a>
+<a class=get_one_now_item href=https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32S3-Plus-p-6361.html target=_blank> Get One Now 🖱️</a>
+<a href=#introduction class=hash-link aria-label="Direct link to Introduction" title="Direct link to Introduction">​</a>
+<a href=#specification class=hash-link aria-label="Direct link to Specification" title="Direct link to Specification">​</a>
+<a href=https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html>XIAO ESP32-S3</a>
+<a href=https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html>XIAO ESP32-S3 Sense</a>
+<a href=https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32S3-Plus-p-6361.html>XIAO ESP32-S3 Plus</a>
+<a href=#features class=hash-link aria-label="Direct link to Features" title="Direct link to Features">​</a>
+<a href=#hardware-overview class=hash-link aria-label="Direct link to Hardware Overview" title="Direct link to Hardware Overview">​</a>
+<a class=interactive_pinout_btn href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3" target=_blank rel="noopener noreferrer">Explore the Interactive Pinout</a>
+<a href=#xiao-esp32-s3-front class=hash-link aria-label="Direct link to XIAO ESP32-S3 Front" title="Direct link to XIAO ESP32-S3 Front">​</a>
+<a href=#xiao-esp32-s3-back class=hash-link aria-label="Direct link to XIAO ESP32-S3 Back" title="Direct link to XIAO ESP32-S3 Back">​</a>
+<a class=interactive_pinout_btn href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3sense" target=_blank rel="noopener noreferrer">Explore the Interactive Pinout</a>
+<a href=#xiao-esp32-s3-sense-front class=hash-link aria-label="Direct link to XIAO ESP32-S3 Sense Front" title="Direct link to XIAO ESP32-S3 Sense Front">​</a>
+<a href=#xiao-esp32-s3-sense-back class=hash-link aria-label="Direct link to XIAO ESP32-S3 Sense Back" title="Direct link to XIAO ESP32-S3 Sense Back">​</a>
+<a class=interactive_pinout_btn href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3plus" target=_blank rel="noopener noreferrer">Explore the Interactive Pinout</a>
+<a href=#xiao-esp32-s3-plus-front class=hash-link aria-label="Direct link to XIAO ESP32-S3 Plus Front" title="Direct link to XIAO ESP32-S3 Plus Front">​</a>
+<a href=#xiao-esp32-s3-plus-back class=hash-link aria-label="Direct link to XIAO ESP32-S3 Plus Back" title="Direct link to XIAO ESP32-S3 Plus Back">​</a>
+<a href=https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html target=_blank rel="noopener noreferrer">Wio-SX1262 extension board</a>
+<a href=#power-pins class=hash-link aria-label="Direct link to Power Pins" title="Direct link to Power Pins">​</a>
+<a href=#strapping-pins class=hash-link aria-label="Direct link to Strapping Pins" title="Direct link to Strapping Pins">​</a>
+<a href=#getting-started class=hash-link aria-label="Direct link to Getting Started" title="Direct link to Getting Started">​</a>
+<a href=https://wiki.seeedstudio.com/xiao_esp32s3_camera_usage#project-ii-video-streaming target=_blank rel="noopener noreferrer">Video Streaming</a>
+<a href=#hardware-preparation class=hash-link aria-label="Direct link to Hardware Preparation" title="Direct link to Hardware Preparation">​</a>
+<a href=#solder-header class=hash-link aria-label="Direct link to Solder header" title="Direct link to Solder header">​</a>
+<a href=#installation-of-antenna class=hash-link aria-label="Direct link to Installation of antenna" title="Direct link to Installation of antenna">​</a>
+<a href=#installation-of-expansion-boards-for-sense class=hash-link aria-label="Direct link to Installation of expansion boards (for Sense)" title="Direct link to Installation of expansion boards (for Sense)">​</a>
+<a class=get_one_now_item href=https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html target=_blank> Get One Now 🖱️</a>
+<a href=#removing-the-expansion-board class=hash-link aria-label="Direct link to Removing the expansion board" title="Direct link to Removing the expansion board">​</a>
+<a href=#installing-the-upgraded-heat-sink class=hash-link aria-label="Direct link to Installing the Upgraded Heat Sink" title="Direct link to Installing the Upgraded Heat Sink">​</a>
+<a href=#software-preparation class=hash-link aria-label="Direct link to Software Preparation" title="Direct link to Software Preparation">​</a>
+<a href=https://wiki.seeedstudio.com/Getting_Started_with_Arduino/ target=_blank rel="noopener noreferrer">Getting Started with Arduino</a>
+<a class=download_arduino_item href=https://www.arduino.cc/en/software>Download Arduino IDE</a>
+<a href=#bootloader-mode class=hash-link aria-label="Direct link to BootLoader Mode" title="Direct link to BootLoader Mode">​</a>
+<a href=#reset class=hash-link aria-label="Direct link to Reset" title="Direct link to Reset">​</a>
+<a href=#run-your-first-blink-program class=hash-link aria-label="Direct link to Run your first Blink program" title="Direct link to Run your first Blink program">​</a>
+<a href=#software-preparation>Software Preparation</a>
+<a href=#battery-usage class=hash-link aria-label="Direct link to Battery Usage" title="Direct link to Battery Usage">​</a>
+<a href=#uf2-bootloader class=hash-link aria-label="Direct link to UF2 BootLoader" title="Direct link to UF2 BootLoader">​</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/xiaos3-bin2uf2.zip target=_blank rel="noopener noreferrer">https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/xiaos3-bin2uf2.zip</a>
+<a class=get_one_now_item href=https://github.com/adafruit/tinyuf2/tree/master/ports/espressif target=_blank rel="noopener noreferrer">📚 Learn More</a>
+<a href=#troubleshooting class=hash-link aria-label="Direct link to Troubleshooting" title="Direct link to Troubleshooting">​</a>
+<a href=#q1-what-should-i-do-if-the-upload-program-failsthe-program-runs-abnormallythe-device-port-is-not-found class=hash-link aria-label="Direct link to Q1: What should I do if the upload program fails/the program runs abnormally/the device port is not found?" title="Direct link to Q1: What should I do if the upload program fails/the program runs abnormally/the device port is not found?">​</a>
+<a href=#bootloader-mode>BootLoader Mode</a>
+<a href=#q2-why-does-my-xiao-have-the-problem-of-not-being-flush-at-the-rounded-corners-is-this-a-quality-problem class=hash-link aria-label="Direct link to Q2: Why does my XIAO have the problem of not being flush at the rounded corners? Is this a quality problem?" title="Direct link to Q2: Why does my XIAO have the problem of not being flush at the rounded corners? Is this a quality problem?">​</a>
+<a href=#q3-how-to-flash-the-factory-firmware-to-xiao-esp32-s3-provided-on-the-resource-section class=hash-link aria-label="Direct link to Q3: How to Flash the Factory Firmware to XIAO ESP32-S3 Provided on the Resource Section?" title="Direct link to Q3: How to Flash the Factory Firmware to XIAO ESP32-S3 Provided on the Resource Section?">​</a>
+<a href=#resources class=hash-link aria-label="Direct link to Resources" title="Direct link to Resources">​</a>
+<a href=#for-seeed-studio-xiao-esp32-s3 class=hash-link aria-label="Direct link to For Seeed Studio XIAO ESP32-S3" title="Direct link to For Seeed Studio XIAO ESP32-S3">​</a>
+<a href=https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf target=_blank rel="noopener noreferrer">Seeed Studio XIAO ESP32-S3 Series Datasheet</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf target=_blank rel="noopener noreferrer">Espressif ESP32-S3 Datasheet</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH_260226.pdf.pdf target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Schematic</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH&PCB_260226.zip target=_blank rel="noopener noreferrer">XIAO ESP32-S3 KiCad Project</a>
+<a href=https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip target=_blank rel="noopener noreferrer">XIAO Series KiCad Footprints</a>
+<a href=https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip target=_blank rel="noopener noreferrer">XIAO Series KiCad SCH Symbols</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Pinout Sheet</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_v1.1_Dimensioning.dxf target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Dimension in DXF</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip target=_blank rel="noopener noreferrer">XIAO ESP32-S3 3D Model</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-firmware-20240814.zip target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Factory Firmware</a>
+<a href=#for-seeed-studio-xiao-esp32-s3-sense class=hash-link aria-label="Direct link to For Seeed Studio XIAO ESP32-S3 Sense" title="Direct link to For Seeed Studio XIAO ESP32-S3 Sense">​</a>
+<a href=https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf target=_blank rel="noopener noreferrer">Seeed Studio XIAO ESP32-S3 Series Datasheet</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf target=_blank rel="noopener noreferrer">Espressif ESP32-S3 Datasheet</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003753_XIAO%20ESP32S3%20Sense_V1.51_SCH_260611.pdf target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Sense Schematic</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Exp_Board_v1.2_SCH_PDF_260810.pdf target=_blank rel="noopener noreferrer">XIAO ESP32-S3 ExpBoard Schematic</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3-Sense_V1.51_SCH&PCB_260611.zip target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Sense KiCad Project</a>
+<a href=https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip target=_blank rel="noopener noreferrer">XIAO Series KiCad Footprints</a>
+<a href=https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip target=_blank rel="noopener noreferrer">XIAO Series KiCad SCH Symbols</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Sense Pinout Sheet</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_top.dxf target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Sense Dimension in DXF (Top)</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_bot.dxf target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Sense Dimension in DXF (Bottom)</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Sense 3D Model</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Sense 3D Printing Purple Enclosure (Top)</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Sense 3D Printing Purple Enclosure (Bottom)</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-firmware-20240814.zip target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Sense Factory Firmware</a>
+<a href=#for-seeed-studio-xiao-esp32-s3-plus class=hash-link aria-label="Direct link to For Seeed Studio XIAO ESP32-S3 Plus" title="Direct link to For Seeed Studio XIAO ESP32-S3 Plus">​</a>
+<a href=https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf target=_blank rel="noopener noreferrer">Seeed Studio XIAO ESP32-S3 Series Datasheet</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf target=_blank rel="noopener noreferrer">Espressif ESP32-S3 Datasheet</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Plus_V1.1_SCH_260115.pdf target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Plus Schematic</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Plus_V1.1_KiCad_260115.zip target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Plus KiCad Project</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_Plus_Base_with_botton_pad_lead_out_V1.0.zip target=_blank rel="noopener noreferrer">XIAO Plus Base （with bottom pad lead out） KiCad Project</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_Plus_Base_without_botton_pad_lead_out_V1.0.zip target=_blank rel="noopener noreferrer">XIAO Plus Base （without bottom pad lead out） KiCad Project</a>
+<a href=https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip target=_blank rel="noopener noreferrer">XIAO Series KiCad Footprints</a>
+<a href=https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip target=_blank rel="noopener noreferrer">XIAO Series KiCad SCH Symbols</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/Seeed_Studio_XIAO_ESP32S3_Plus_Pinout.xlsx target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Plus Pinout Sheet</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/TOP.dxf target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Plus Dimension in DXF (Top)</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/BOTTOM.dxf target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Plus Dimension in DXF (Bottom)</a>
+<a href=https://grabcad.com/library/seeed-studio-xiao-esp32s3-plus-1/files target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Plus 3D Model</a>
+<a href=#for-seeed-studio-xiao-esp32-s3-sense-camera class=hash-link aria-label="Direct link to For Seeed Studio XIAO ESP32-S3 Sense Camera" title="Direct link to For Seeed Studio XIAO ESP32-S3 Sense Camera">​</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV3660_Camera_Module_Specification.pdf target=_blank rel="noopener noreferrer">OV3660 Camera Module Specification</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV3660_datasheet.pdf target=_blank rel="noopener noreferrer">OV3660 CMOS Sensor Datasheet</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV5640_Camera_Module_Specification.pdf target=_blank rel="noopener noreferrer">OV5640 Camera Module Specification</a>
+<a href=https://files.seeedstudio.com/wiki/xiaos3-sscma/OV5640-8225N-120.pdf target=_blank rel="noopener noreferrer">New OV5640 Camera Module Specification</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV5640_datasheet.pdf target=_blank rel="noopener noreferrer">OV5640 CMOS Sensor Datasheet</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV2640_datasheet.pdf target=_blank rel="noopener noreferrer">OV2640 CMOS Sensor Datasheet</a>
+<a href=#course-resources class=hash-link aria-label="Direct link to Course Resources" title="Direct link to Course Resources">​</a>
+<a href=https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/ target=_blank rel="noopener noreferrer">XIAO: Big Power, Small Board Mastering Arduino and TinyML</a>
+<a href=#other class=hash-link aria-label="Direct link to Other" title="Direct link to Other">​</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Sense housing design (top)</a>
+<a href=https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp target=_blank rel="noopener noreferrer">XIAO ESP32-S3 Sense housing design (bottom)</a>
+<a href=#tech-support--product-discussion class=hash-link aria-label="Direct link to Tech Support & Product Discussion" title="Direct link to Tech Support & Product Discussion">​</a>
+<a href=https://forum.seeedstudio.com/ class=button_forum></a>
+<a href=https://www.seeedstudio.com/contacts class=button_email></a>
+<a href=https://discord.gg/eWkprNDMU7 class=button_discord></a>
+<a href=https://github.com/Seeed-Studio/wiki-documents/discussions/69 class=button_discussion></a>
+<a href=https://github.com/Seeed-Studio/wiki-documents/blob/docusaurus-version/sites/en/docs/Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_ESP32S3/XIAO_ESP32S3_Getting_Started.md target=_blank rel="noopener noreferrer" class=theme-edit-this-page>Edit this page</a>
+<a class="pagination-nav__link pagination-nav__link--prev" href=/xiao_esp32c6_kafka/>PreviousReal-time IoT Data Processing Node Powered By Apache Kafka</a>
+<a class="pagination-nav__link pagination-nav__link--next" href=/xiao_esp32s3_pin_multiplexing/>NextPin Multiplexing with Seeed Studio XIAO ESP32-S3 (Sense)</a>
+<a href=#introduction class="table-of-contents__link toc-highlight">Introduction</a>
+<a href=#specification class="table-of-contents__link toc-highlight">Specification</a>
+<a href=#features class="table-of-contents__link toc-highlight">Features</a>
+<a href=#hardware-overview class="table-of-contents__link toc-highlight">Hardware Overview</a>
+<a href=#xiao-esp32-s3-front class="table-of-contents__link toc-highlight">XIAO ESP32-S3 Front</a>
+<a href=#xiao-esp32-s3-back class="table-of-contents__link toc-highlight">XIAO ESP32-S3 Back</a>
+<a href=#xiao-esp32-s3-sense-front class="table-of-contents__link toc-highlight">XIAO ESP32-S3 Sense Front</a>
+<a href=#xiao-esp32-s3-sense-back class="table-of-contents__link toc-highlight">XIAO ESP32-S3 Sense Back</a>
+<a href=#xiao-esp32-s3-plus-front class="table-of-contents__link toc-highlight">XIAO ESP32-S3 Plus Front</a>
+<a href=#xiao-esp32-s3-plus-back class="table-of-contents__link toc-highlight">XIAO ESP32-S3 Plus Back</a>
+<a href=#power-pins class="table-of-contents__link toc-highlight">Power Pins</a>
+<a href=#strapping-pins class="table-of-contents__link toc-highlight">Strapping Pins</a>
+<a href=#getting-started class="table-of-contents__link toc-highlight">Getting Started</a>
+<a href=#hardware-preparation class="table-of-contents__link toc-highlight">Hardware Preparation</a>
+<a href=#solder-header class="table-of-contents__link toc-highlight">Solder header</a>
+<a href=#installation-of-antenna class="table-of-contents__link toc-highlight">Installation of antenna</a>
+<a href=#installation-of-expansion-boards-for-sense class="table-of-contents__link toc-highlight">Installation of expansion boards (for Sense)</a>
+<a href=#removing-the-expansion-board class="table-of-contents__link toc-highlight">Removing the expansion board</a>
+<a href=#installing-the-upgraded-heat-sink class="table-of-contents__link toc-highlight">Installing the Upgraded Heat Sink</a>
+<a href=#software-preparation class="table-of-contents__link toc-highlight">Software Preparation</a>
+<a href=#bootloader-mode class="table-of-contents__link toc-highlight">BootLoader Mode</a>
+<a href=#reset class="table-of-contents__link toc-highlight">Reset</a>
+<a href=#run-your-first-blink-program class="table-of-contents__link toc-highlight">Run your first Blink program</a>
+<a href=#battery-usage class="table-of-contents__link toc-highlight">Battery Usage</a>
+<a href=#uf2-bootloader class="table-of-contents__link toc-highlight">UF2 BootLoader</a>
+<a href=#troubleshooting class="table-of-contents__link toc-highlight">Troubleshooting</a>
+<a href=#q1-what-should-i-do-if-the-upload-program-failsthe-program-runs-abnormallythe-device-port-is-not-found class="table-of-contents__link toc-highlight">Q1: What should I do if the upload program fails/the program runs abnormally/the device port is not found?</a>
+<a href=#q2-why-does-my-xiao-have-the-problem-of-not-being-flush-at-the-rounded-corners-is-this-a-quality-problem class="table-of-contents__link toc-highlight">Q2: Why does my XIAO have the problem of not being flush at the rounded corners? Is this a quality problem?</a>
+<a href=#q3-how-to-flash-the-factory-firmware-to-xiao-esp32-s3-provided-on-the-resource-section class="table-of-contents__link toc-highlight">Q3: How to Flash the Factory Firmware to XIAO ESP32-S3 Provided on the Resource Section?</a>
+<a href=#resources class="table-of-contents__link toc-highlight">Resources</a>
+<a href=#for-seeed-studio-xiao-esp32-s3 class="table-of-contents__link toc-highlight">For Seeed Studio XIAO ESP32-S3</a>
+<a href=#for-seeed-studio-xiao-esp32-s3-sense class="table-of-contents__link toc-highlight">For Seeed Studio XIAO ESP32-S3 Sense</a>
+<a href=#for-seeed-studio-xiao-esp32-s3-plus class="table-of-contents__link toc-highlight">For Seeed Studio XIAO ESP32-S3 Plus</a>
+<a href=#for-seeed-studio-xiao-esp32-s3-sense-camera class="table-of-contents__link toc-highlight">For Seeed Studio XIAO ESP32-S3 Sense Camera</a>
+<a href=#course-resources class="table-of-contents__link toc-highlight">Course Resources</a>
+<a href=#other class="table-of-contents__link toc-highlight">Other</a>
+<a href=#tech-support--product-discussion class="table-of-contents__link toc-highlight">Tech Support & Product Discussion</a>
+<a class=footer__link-item href=/Getting_Started/>Getting Started</a>
+<a class=footer__link-item href=/Sensor_Network/>Sensor and Sensing</a>
+<a class=footer__link-item href=/Network/>Network</a>
+<a class=footer__link-item href=/Edge_Computing/>Edge Computing</a>
+<a class=footer__link-item href=/Cloud/>Cloud</a>
+<a href=https://solution.seeed.cc/ target=_blank rel="noopener noreferrer" class=footer__link-item>Solutions</a>
+<a href=https://discord.com/invite/QqMgVwHT3X target=_blank rel="noopener noreferrer" class=footer__link-item>Discord</a>
+<a href=https://project.seeedstudio.com/ target=_blank rel="noopener noreferrer" class=footer__link-item>Project Hub</a>
+<a href=https://www.seeedstudio.com/ecosystem/ target=_blank rel="noopener noreferrer" class=footer__link-item>Partners</a>
+<a href=https://www.seeedstudio.com/distributors.html target=_blank rel="noopener noreferrer" class=footer__link-item>Distributors</a>
+<a href=https://www.seeedstudio.com/ target=_blank rel="noopener noreferrer" class=footer__link-item>Bazaar</a>
+<a href=https://www.seeedstudio.com/get_help/HowToGetHelp target=_blank rel="noopener noreferrer" class=footer__link-item>How to get help</a>
+<a href=https://support.seeedstudio.com/knowledgebase target=_blank rel="noopener noreferrer" class=footer__link-item>FAQs</a>
+<a href=https://forum.seeedstudio.com/ target=_blank rel="noopener noreferrer" class=footer__link-item>Forum</a>
+<a href=https://www.seeedstudio.com/get_help/TechnicalSupport target=_blank rel="noopener noreferrer" class=footer__link-item>Technical Support</a>
+<a href=https://www.seeedstudio.com/about-us/ target=_blank rel="noopener noreferrer" class=footer__link-item>About Seeed</a>
+<a href=https://www.seeedstudio.com/join-us/ target=_blank rel="noopener noreferrer" class=footer__link-item>Join us</a>
+<a href=https://www.seeedstudio.com/contacts target=_blank rel="noopener noreferrer" class=footer__link-item>Contact Us</a>
+<a href=https://www.seeedstudio.com/blog/2020/04/22/seeed-in-the-news/ target=_blank rel="noopener noreferrer" class=footer__link-item>Press</a>
+</body></html>

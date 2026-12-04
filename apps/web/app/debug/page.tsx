@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import VerifyBoard from "@/components/verify/VerifyBoard";
 import { fetchBootBoards } from "@/lib/api-server";
@@ -26,12 +27,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: `${TITLE} · ${SITE_NAME}`, description: DESCRIPTION, images: [OG_IMAGE.url] },
 };
 
-// The boot-board list is catalog data. Its refresh period must be declared here: with no catalog read during
-// `next build` (lib/api-server.ts isBuildPhase), Next would otherwise bake this page static with an empty list
-// (review BLOCK on #1984). 3600 s is the fetch's own period (catalogCachePolicy for /boards/boot).
-export const revalidate = 3600;
+// The boot-board list is catalog data; its fetch keeps its own one-hour period (catalogCachePolicy for /boards/boot).
+// With `revalidate = 3600` the empty build page was served for up to an hour after every deploy.
+// Rendered at request time (connection()), never the build page: `next build` reads no catalog, and the build
+// page was served to every visitor until `revalidate` expired after each deploy (2026-11-28, measured on a fresh
+// deployment). Vercel's CDN caches each render per deployment (next.config.ts headers), and the catalog fetches
+// keep their Data Cache entries, so this stays as fast as the old ISR page.
 
 export default async function DebugPage() {
+  await connection();
   const bootBoards = await fetchBootBoards();
   return (
     <main id="main" className="container container--narrow" tabIndex={-1}>

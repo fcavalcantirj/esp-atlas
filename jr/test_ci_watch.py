@@ -573,3 +573,60 @@ def test_a_dry_run_counts_no_blind_tick(tmp_path):
     for h in range(1, 5):
         assert "nudges" not in blind_tick(cw.Store(p), f"2026-11-13T0{h}:00:00+00:00", dry_run=True)
     assert not p.exists()
+
+
+def test_peek_claim_matches_claim_without_mutating_store(tmp_path):
+    # Non-existent store stays absent on disk
+    missing = tmp_path / "missing.json"
+    assert cw.Store(missing).peek_claim(NOW) is None
+    assert not missing.exists()
+
+    # Record CI, stall, and PR-fix incidents
+    store_path = tmp_path / "incidents.json"
+    store = cw.Store(store_path)
+    stall_v = cw.Verdict(kind="incident", source="yield", check="stall:backfill",
+                         fingerprint=cw.stall_fingerprint("backfill"), failed="backfill stalled", kind_detail="stall")
+    pr_v = cw.pr_fix_verdict("conflict", 42, "feat/x", "a" * 40)
+    rec_stall = store.record(stall_v, "2026-11-12T10:00:00+00:00")
+    rec_pr = store.record(pr_v, "2026-11-12T11:00:00+00:00")
+    rec_ci = store.record(incident(), "2026-11-12T12:00:00+00:00")
+
+    before_bytes = store_path.read_bytes()
+    assert store.peek_claim(NOW, allow_stall=True, allow_pr_fix=False)["id"] == rec_stall["id"]
+    assert store.peek_claim(NOW, allow_stall=False, allow_pr_fix=True)["id"] == rec_pr["id"]
+    assert store.peek_claim(NOW, allow_stall=False, allow_pr_fix=False)["id"] == rec_ci["id"]
+    assert store_path.read_bytes() == before_bytes
+
+    # Claim matches peek_claim
+    claimed = store.claim(NOW, allow_stall=False, allow_pr_fix=True)
+    assert claimed["id"] == rec_pr["id"]
+    # Second PR-fix on same PR #42 is blocked as busy
+    pr_v2 = cw.pr_fix_verdict("review-fix", 42, "feat/x", "a" * 40)
+    store.record(pr_v2, "2026-11-12T11:30:00+00:00")
+    before_bytes2 = store_path.read_bytes()
+    assert store.peek_claim(NOW, allow_stall=False, allow_pr_fix=True)["id"] == rec_ci["id"]
+    assert store_path.read_bytes() == before_bytes2
+
+    # Halted today -> None; next UTC day -> resets in peek without mutating store
+    data = store._load()
+    data.update(auto_since_ack=cw.MAX_AUTO_WITHOUT_ACK, halted=True, halted_day="2026-11-12")
+    store._save(data)
+    before_halted = store_path.read_bytes()
+    assert store.peek_claim("2026-11-12T20:00:00+00:00", allow_stall=False, allow_pr_fix=False) is None
+    assert store.peek_claim("2026-11-13T01:00:00+00:00", allow_stall=False, allow_pr_fix=False)["id"] == rec_ci["id"]
+    assert store_path.read_bytes() == before_halted
+
+
+def test_tick_and_heal_branch_prefixes_come_from_kinds_registry():
+    import kinds
+    assert cw.TICK_BRANCH == kinds.TICK_PREFIX
+    assert cw.HEAL_BRANCH == kinds.HEAL_PREFIX
+    assert getattr(cw, "kinds", None) is kinds
+
+
+def test_ci_watch_isolated_mode_help():
+    import sys
+    script = Path(__file__).resolve().parent / "ci_watch.py"
+    p = subprocess.run([sys.executable, "-I", str(script), "--help"], capture_output=True, text=True)
+    assert p.returncode == 0
+    assert "claim" in p.stdout and "relay-check" in p.stdout

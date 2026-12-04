@@ -278,3 +278,30 @@ def test_a_report_that_ran_out_of_budget_is_incomplete_and_fetches_each_page_onc
     assert len(log) == len(set(log))          # one fetch per url
     full = cq.report([RECORD, RECORD], fake_fetch(_pages(fm)), today="2026-11-17")
     assert full["complete"] is True and full["counts"]["judged"] == 2
+
+
+# --- the PR as data (Jr autonomy slice 4, 2026-11-30): CI runs this checker from the jr-trusted tag, so the records
+#     it judges come from --repo (pr/), never from the tree the code runs from ----------------------------------------
+def test_repo_points_the_check_at_the_pr_checkout_not_the_code_tree(tmp_path, capsys):
+    import subprocess
+    import check_quotes as cq
+    repo = tmp_path / "pr"
+    rec = repo / "data" / "boards" / "x" / "b" / "board.md"
+    rec.parent.mkdir(parents=True)
+    git = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=repo,   # noqa: E731
+                                    check=True, capture_output=True)
+    rec.write_text("---\nid: b\ntype: board\nsources: []\n---\n")
+    git("init", "-q", "-b", "main")
+    git("add", "-A")
+    git("commit", "-qm", "base")
+    git("branch", "base")
+    rec.write_text('---\nid: b\ntype: board\nnotes: \'"a quoted span"\'\nsources:\n- field: notes\n  url: https://example.com/p\n  verified: "2026-11-30"\n---\n')
+    git("commit", "-qam", "pr")
+    seen = []
+    def fetch(url):
+        seen.append(url)
+        return cq.Page(url=url, text=cq.normalize("a quoted span is here"), detail="fixture")
+    code = cq.main(["--repo", str(repo), "--base", "base"], fetch=fetch)
+    out = capsys.readouterr().out
+    assert seen == ["https://example.com/p"] and code == 0
+    assert "data/boards/x/b/board.md" in out

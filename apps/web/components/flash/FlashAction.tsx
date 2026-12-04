@@ -3,7 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import HelpTip from "@/components/HelpTip";
 import TrackedLink from "@/components/TrackedLink";
+import LabTestedBadge from "@/components/LabTestedBadge";
 import TrustTierBadge from "@/components/TrustTierBadge";
+import { labBadge } from "@/lib/lab-badge";
 import type { Recipe } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { ensureEspWebTools, isManifest, manifestUrlFor, type FlashHandoff, type Manifest } from "@/lib/esp-web-tools";
@@ -12,7 +14,7 @@ import { flashOpenPlan, flashPanelContent, inBrowserRail, installBlocked, type F
 import { flashMethodLabel } from "@/lib/format";
 import { hostOf } from "@/lib/analytics";
 import { downloadModeView, type DownloadMode } from "@/lib/troubleshooter";
-import { elapsedBucket, flashOutcome, isInstallDialogFor } from "@/lib/flash-outcome";
+import { dialogStep, elapsedBucket, flashOutcome, isInstallDialogFor } from "@/lib/flash-outcome";
 
 // The Flash Wizard's per-recipe action (SPEC-wizard "The Flash Wizard" + P2b).
 // Opening the panel decides the rail: the manifest URL is preflighted and only a
@@ -38,6 +40,8 @@ interface FlashActionProps {
   usbConnector?: string | null;
   /** The board's cited `download_mode` (board page), for the plug-in hint. Absent -> generic BOOT line. */
   downloadMode?: DownloadMode | null;
+  /** The summary's own words where the caller names the action differently (the home console's button). */
+  summaryTitle?: string;
 }
 
 function chips(manifest: Manifest): string {
@@ -97,6 +101,7 @@ export default function FlashAction({
   handoff,
   usbConnector = null,
   downloadMode = null,
+  summaryTitle,
 }: FlashActionProps) {
   const [preflight, setPreflight] = useState<FlashPhase>({ kind: "closed" });
   const [consent, setConsent] = useState(false);
@@ -190,8 +195,31 @@ export default function FlashAction({
         elapsed: started === null ? undefined : elapsedBucket(Date.now() - started),
       });
     };
+    // The steps between the click and a closed dialog (lib/flash-outcome dialogStep): the install dialog opening
+    // (a port was picked and opened), or the "no port selected" dialog (the picker was cancelled; connect() then
+    // opens no install dialog, so `closed` never fires and this is the attempt's only outcome).
+    const observer = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          const step = dialogStep(node as Parameters<typeof dialogStep>[0], readyManifest, connectedAt.current !== null);
+          if (step === "dialog") track("flash_dialog", { recipe_id: recipe.id, method });
+          if (step === "no_port") {
+            const started = connectedAt.current;
+            connectedAt.current = null;
+            track("flash_outcome", {
+              recipe_id: recipe.id, method, result: "no_port", stage: "port_picker",
+              elapsed: started === null ? undefined : elapsedBucket(Date.now() - started),
+            });
+          }
+        }
+      }
+    });
+    observer.observe(document.body, { childList: true });
     document.addEventListener("closed", onClosed);
-    return () => document.removeEventListener("closed", onClosed);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("closed", onClosed);
+    };
   }, [readyManifest, recipe.id, method]);
 
   // A <details> toggled open before hydration never fires onToggle: catch up on mount.
@@ -215,7 +243,7 @@ export default function FlashAction({
       }}
     >
       <summary className="flash-action-summary">
-        <span className="flash-action-title">{broken ? `${targetName} — not installable` : `Flash ${targetName}`}</span>
+        <span className="flash-action-title">{broken ? `${targetName} — not installable` : summaryTitle ?? `Flash ${targetName}`}</span>
         <span className="flash-action-tags">
           {!broken && (
             <span className="flash-action-tag">
@@ -254,6 +282,12 @@ export default function FlashAction({
             ? `${phase.claim} esp-atlas offers no install for it — no in-browser flash, no terminal command, no flasher handoff.`
             : DISCLAIMER}
         </p>
+
+        {!broken && labBadge(recipe, boardName) && (
+          <p className="flash-lab-tested">
+            <LabTestedBadge recipe={recipe} boardName={boardName} />
+          </p>
+        )}
 
         {caveat && (
           <p className="flash-caveat" role="note" aria-label="Caveat from this recipe">

@@ -212,6 +212,18 @@ ExampleKind = Literal["firmware", "needs"]
 ExampleGroup = Literal["run-firmware", "build-project", "just-show-me"]
 
 
+class FirmwareLogo(BaseModel):
+    """A firmware's cited mark (data/firmware/<id>/firmware.md `logo`, jr/firmware_logo.py): a repository image pinned
+    to a commit, an allowlisted website image with its sha256, or the README H1's emoji. Absent = a monogram."""
+
+    kind: str
+    url: Optional[str] = None
+    sha: Optional[str] = None
+    emoji: Optional[str] = None
+    sha256: Optional[str] = None
+    fetched: Optional[str] = None
+
+
 class ExampleRecord(BaseModel):
     """A generated home example — a computed projection of the dataset, never a
     stored entity (the `example` data entity is SPEC-discovery's G2, unspecced).
@@ -228,6 +240,8 @@ class ExampleRecord(BaseModel):
     #: needs-examples, whose query already says what they select for.
     description: Optional[str] = None
     firmware: Optional[str] = None
+    #: The firmware's own name (the home card's title); absent on needs-examples.
+    name: Optional[str] = None
     needs: Optional[WizardNeeds] = None
     count: int
     #: A firmware-kind example's popularity, carried through from its
@@ -240,6 +254,8 @@ class ExampleRecord(BaseModel):
     origin: Optional[str] = None
     snapshot_version: Optional[str] = None
     stale: Optional[bool] = None
+    #: The firmware's cited `logo`, carried through like `stars` so the home card draws its mark.
+    logo: Optional[FirmwareLogo] = None
 
 
 class ExamplesResponse(BaseModel):
@@ -466,6 +482,8 @@ class FirmwareRecord(BaseModel):
     #: firmwareMetaTitle(). Absent for every firmware except the rare high-demand
     #: page where the generic flash-guide formula buries the identity.
     seo_title: Optional[str] = None
+    #: The cited mark (jr/firmware_logo.py); absent = a monogram on the home card.
+    logo: Optional[FirmwareLogo] = None
     #: The cached English translation from data/firmware/<id>/readme.en.md, read straight off
     #: disk by the API when that file exists -- never stored in frontmatter (see
     #: esp_atlas_api.main._with_readme_en). None when readme_lang is already "en" or absent.
@@ -524,6 +542,23 @@ class RecipeClaim(BaseModel):
     platformio_version: str
 
 
+class RecipeTested(BaseModel):
+    """The hardware lab's cited fact (jr/lab, schema/recipe.schema.json `tested`): this exact release asset booted
+    (`boots`) or boot-looped (`broken`) on the listed board `board_serial`; `log_url` is the immutable capture."""
+
+    status: str
+    via: str
+    as_of: str
+    version: str
+    asset_url: str
+    sha256: str
+    offset: str
+    board_serial: str
+    log_url: str
+    capture_seconds: int
+    resets: int
+
+
 class RecipeRecord(BaseModel):
     """A recipe record straight from data/recipes/<id>/recipe.md — see
     esp_atlas_core.firmware. First-class like a brand: never in /search, /wizard,
@@ -543,6 +578,8 @@ class RecipeRecord(BaseModel):
     sources: list[SourceEntry]
     #: present only on status "build-target"
     claim: Optional[RecipeClaim] = None
+    #: the hardware lab's cited fact; the web shows "REAL TESTED BY ATLAS JR" only for a cited `boots`
+    tested: Optional[RecipeTested] = None
 
 
 class RecipeListResponse(BaseModel):
@@ -610,3 +647,26 @@ class RunGuideResponse(BaseModel):
     grounded: bool
     constraint: Optional[RunGuideConstraint] = None
     excluded_boards: list[RunGuideExcludedBoard] = []
+
+
+class BuyEvidence(BaseModel):
+    """How the resolver proved the store page is this exact product (SPEC-monetization.md §2)."""
+    cited_url: str
+    sku: Optional[str] = None
+    column: Optional[str] = None
+
+
+class BuyEntry(BaseModel):
+    """One where-to-buy link: the maker's own store page for exactly this board (data/buy.json)."""
+    vendor: str
+    url: str
+    kind: Literal["maker-store", "distributor"]
+    proof: Literal["cited-product-page", "doc-table-column", "doc-sku"]
+    evidence: BuyEvidence
+    verified: str
+
+
+class BuyResponse(BaseModel):
+    board: str
+    entries: list[BuyEntry] = []
+

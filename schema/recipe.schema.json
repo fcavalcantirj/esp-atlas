@@ -271,6 +271,74 @@
           }
         }
       }
+    },
+    "tested": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The hardware lab's cited fact (jr/lab, 2026-11-30): this exact release asset, written at `offset` on the board with USB serial `board_serial`, booted (or boot-looped) in a `capture_seconds` serial capture with `resets` resets. `boots` means booted, never 'works'; the recipe's `status` tier is never changed by it. Cite-or-omit: sources[] rows `tested.asset_url` and `tested.log_url` whose url IS that value (esp_atlas_core.validate). The log is immutable: a raw URL at a commit sha of this repository.",
+      "required": [
+        "status",
+        "via",
+        "as_of",
+        "version",
+        "asset_url",
+        "sha256",
+        "offset",
+        "board_serial",
+        "log_url",
+        "capture_seconds",
+        "resets"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "boots",
+            "broken"
+          ]
+        },
+        "via": {
+          "enum": [
+            "lab"
+          ]
+        },
+        "as_of": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "offset": {
+          "type": "string",
+          "pattern": "^0x[0-9a-f]+$"
+        },
+        "board_serial": {
+          "type": "string",
+          "minLength": 1
+        },
+        "log_url": {
+          "type": "string",
+          "pattern": "^https://raw\\.githubusercontent\\.com/fcavalcantirj/esp-atlas/[0-9a-f]{40}/docs/lab/"
+        },
+        "capture_seconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 120
+        },
+        "resets": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
     }
   },
   "allOf": [

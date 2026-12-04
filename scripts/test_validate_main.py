@@ -101,18 +101,14 @@ def test_validate_can_be_started_by_hand_or_by_a_workflow_token():
     assert "workflow_dispatch" in _on(_wf(VALIDATE))
 
 
-@pytest.mark.parametrize("path,job,script", [(AGENT_REVIEW, "code-canary", "scripts/validate_main.py"),
+@pytest.mark.parametrize("path,job,script", [(AGENT_REVIEW, "code-canary", "trusted/scripts/validate_main.py"),
                                              (VALIDATE, "demand-canary", "trusted/scripts/validate_main.py"),
                                              (VALIDATE, "tick-canary", "trusted/scripts/validate_main.py")])
 def test_every_canary_ends_by_making_sure_main_has_its_ci(path, job, script):
     j = _wf(path)["jobs"][job]
     last = j["steps"][-1]
     run = last["run"].strip()
-    if script.startswith("trusted/"):                     # main's copy; a PR whose base predates it says so, loudly
-        assert run == (f'if [ -f {script} ]; then python3 {script}; else echo "validate-main: this PR\'s base '
-                       'predates the script; skipped"; fi')
-    else:
-        assert run == f"python3 {script}"
+    assert run == f"python3 -I {script}"                  # slice 4: the jr-trusted tag's copy, which always has it
     assert last["if"] == "always()"                       # also when the canary step refused or crashed
     assert last["env"]["GH_TOKEN"] == "${{ github.token }}"   # the workflow token may dispatch; a PAT is not needed
     assert j["permissions"]["actions"] == "write"

@@ -23,12 +23,19 @@ sha256 is printed. An unreadable page is INCONCLUSIVE.
 Verdicts: PASS (all hold) · FAIL (any differs) · INCONCLUSIVE (a source could not be read; never a pass).
 Exit 0 only when every checked recipe PASSes; 1 on any FAIL; 3 on INCONCLUSIVE without FAIL.
 
+Producer/checker skew (Jr autonomy slice 4, 2026-11-30): CI runs this checker from the `jr-trusted` tag while the
+tick produced the values with main's resolvers. `--state-root <main checkout>` compares the checker's import
+closure (scripts/trusted_closure.py) with main's; while they differ, a FAIL can only mean "main's code changed",
+so it is INCONCLUSIVE with both closure hashes in the verdict (the PR times out as jr-timeout and is regenerated
+after the tag moves). A PASS stays a PASS: the reviewed tag code re-derived the same value.
+
     python3 scripts/check_claims.py                  # recipes the branch adds/changes vs origin/main
     python3 scripts/check_claims.py --all            # every build-target recipe in the catalog
 """
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -36,9 +43,10 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(REPO / "jr"), str(REPO / "apps" / "core" / "src")]
+sys.path[:0] = [str(REPO / "jr"), str(REPO / "apps" / "core" / "src"), str(REPO / "scripts")]
 
 import claims_pio_sources as src  # noqa: E402
+import trusted_closure  # noqa: E402
 
 PASS, FAIL, INCONCLUSIVE = "PASS", "FAIL", "INCONCLUSIVE"
 _GITHUB = re.compile(r"^https?://github\.com/([^/\s]+)/([^/\s#?]+)")
@@ -92,9 +100,9 @@ def check_recipe(recipe: dict, firmware: dict, catalog: dict, http, platform_ind
     return {"id": rid, "verdict": FAIL if reasons else PASS, "reasons": reasons}
 
 
-import board_backfill as _bb  # noqa: E402
-
-BACKFILL_FIELDS = _bb.GATED_FIELDS        # one source of truth with the producer (jr/board_backfill.py)
+# The trusted gate reads its human-only file itself (2026-11-28): never through the producer module, which a
+# machine-merged PR may change. The producer reads the same file (jr/board_backfill.GATED_FIELDS).
+BACKFILL_FIELDS = tuple(json.loads((REPO / "jr" / "gated_fields.json").read_text(encoding="utf-8"))["fields"])
 
 
 def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, today: str) -> dict | None:
@@ -178,14 +186,32 @@ def _targets(all_: bool, base: str, pr_dir: Path) -> list[Path]:
     return [pr_dir / p for p in out if p.endswith("recipe.md")]
 
 
+def apply_skew(results: list[dict], skew: dict | None) -> list[dict]:
+    """FAIL -> INCONCLUSIVE while the checker's closure differs from main's (see the module docstring)."""
+    if not skew or not skew.get("differ"):
+        return results
+    note = (f"checker skew: the tag's code (closure {skew['own']}) differs from main's (closure {skew['main']}) in "
+            f"{', '.join(skew['differ'])}; main produced this value, the tag re-derived it: re-judged after the tag moves")
+    return [{**r, "verdict": INCONCLUSIVE, "reasons": [*r["reasons"], note]} if r["verdict"] == FAIL else r
+            for r in results]
+
+
 def main(argv=None) -> int:
     from esp_atlas_core.frontmatter import parse_frontmatter
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--base", default="origin/main")
-    ap.add_argument("--data-dir", default=str(REPO / "data"), help="catalog the board links are read from (trusted: main's)")
+    ap.add_argument("--data-dir", default=None, help="catalog the board links are read from (default: the state root's)")
     ap.add_argument("--pr-dir", default=str(REPO), help="checkout whose recipes and firmware are judged (CI: the PR, as data)")
+    ap.add_argument("--state-root", default=None,
+                    help="main's checkout (CI): its catalog, and the closure this checker's skew is measured against")
     args = ap.parse_args(argv)
+    state = Path(args.state_root) if args.state_root else None
+    args.data_dir = args.data_dir or str((state or REPO) / "data")
+    skew = trusted_closure.verdict_skew("scripts/check_claims.py", REPO, trusted_closure.read_dir(state)) if state else None
+    if skew:
+        print(f"checker closure {skew['own']} {'=' if not skew['differ'] else '!='} main {skew['main']}"
+              + (f" ({len(skew['differ'])} differ: {', '.join(skew['differ'])})" if skew["differ"] else ""))
     boards, _ = _catalog(Path(args.data_dir))
     names = src.product_names(Path(args.data_dir))
     _, firmware = _catalog(Path(args.pr_dir) / "data")
@@ -212,6 +238,7 @@ def main(argv=None) -> int:
                                      board_backfill.default_fetch, _dt.date.today().isoformat())
             if r is not None:
                 backfills.append(r)
+    results, backfills = apply_skew(results, skew), apply_skew(backfills, skew)
     for r in results + backfills:
         print(f"{r['verdict']:12s} {r['id']}" + "".join(f"\n    {x}" for x in r["reasons"]))
     counts = {v: sum(1 for r in results + backfills if r["verdict"] == v) for v in (PASS, FAIL, INCONCLUSIVE)}

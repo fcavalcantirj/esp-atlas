@@ -1974,6 +1974,23 @@ input[type="checkbox"]:checked::after {
   color: var(--accent);
 }
 
+/* Where to buy (SPEC-monetization.md §2): the affiliate disclosure sits next to its link. */
+.buy-affiliate {
+  margin-left: 0.5rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.buy-note {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 .sources-list {
   list-style: none;
   display: flex;
@@ -2960,4 +2977,141 @@ html { scroll-behavior: smooth; }
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
+}
+
+/* Same-chip siblings on a board with no recipe: navigation only (site-360 leftovers S4, 2026-11-29). */
+.board-siblings {
+  margin-top: 1.25rem;
+}
+
+.board-siblings h3 {
+  margin-bottom: 0.35rem;
+}
+
+.board-siblings ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+/* Donations (SPEC-monetization.md §3): the firmware page's closing line. */
+.donate-inline {
+  margin-top: 2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.donate-inline .donate-link {
+  color: var(--fg);
+}
+
+/* Newsletter "new firmware for your board" (SPEC-monetization.md §4). */
+.newsletter {
+  margin-top: 2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  max-width: 34rem;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.newsletter-what,
+.newsletter-done {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.newsletter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.newsletter-field input,
+.newsletter-field select {
+  font: inherit;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.newsletter-consent {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-size: 0.85rem;
+}
+
+.newsletter-form button {
+  align-self: flex-start;
+}
+
+.newsletter-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.newsletter-error {
+  color: var(--danger, #b42318);
+  font-size: 0.85rem;
+}
+
+/* The newsletter's top CTA (NewsletterCta, owner 2026-12-01): one line in the page flow (never fixed, so it covers
+   nothing), its button glowing like the lab badge: a soft accent halo that pulses, static under reduced motion.
+   Accent token only, no banner. Ink on --accent-soft as .flash-action-summary (AA in both themes). */
+.newsletter-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.newsletter-cta .newsletter-cta-btn {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: color-mix(in srgb, var(--accent) 80%, var(--fg));
+  font-weight: 600;
+  box-shadow: 0 0 0.3rem color-mix(in srgb, var(--accent) 40%, transparent), 0 0 0.7rem color-mix(in srgb, var(--accent) 30%, transparent);
+  animation: newsletter-cta-glow 2.6s ease-in-out infinite;
+}
+
+.newsletter-cta .newsletter-cta-btn:hover,
+.newsletter-cta .newsletter-cta-btn:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.newsletter-cta .newsletter-cta-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes newsletter-cta-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0.3rem color-mix(in srgb, var(--accent) 40%, transparent), 0 0 0.7rem color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0.5rem color-mix(in srgb, var(--accent) 45%, transparent), 0 0 1.4rem color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-cta .newsletter-cta-btn {
+    animation: none;
+  }
 }

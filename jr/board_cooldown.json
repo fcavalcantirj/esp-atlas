@@ -15,7 +15,7 @@
     },
     "adafruit-feather-esp32-s2": {
       "board": "adafruit-feather-esp32-s2",
-      "expires": "2026-11-29T04:00:33.436471+00:00",
+      "expires": "2026-12-06T04:00:33.498795+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -31,12 +31,12 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-11-22T04:00:33.436471+00:00",
+      "timestamp": "2026-11-29T04:00:33.498795+00:00",
       "url": null
     },
     "adafruit-feather-esp32-s2-reverse-tft": {
       "board": "adafruit-feather-esp32-s2-reverse-tft",
-      "expires": "2026-11-29T03:00:33.646310+00:00",
+      "expires": "2026-12-06T03:00:33.845029+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -49,12 +49,12 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-11-22T03:00:33.646310+00:00",
+      "timestamp": "2026-11-29T03:00:33.845029+00:00",
       "url": null
     },
     "adafruit-feather-esp32-s2-tft": {
       "board": "adafruit-feather-esp32-s2-tft",
-      "expires": "2026-11-29T03:00:33.646310+00:00",
+      "expires": "2026-12-06T03:00:33.845029+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -67,7 +67,7 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-11-22T03:00:33.646310+00:00",
+      "timestamp": "2026-11-29T03:00:33.845029+00:00",
       "url": null
     },
     "adafruit-feather-esp32-s3": {
@@ -85,7 +85,7 @@
     },
     "adafruit-feather-esp32-s3-no-psram": {
       "board": "adafruit-feather-esp32-s3-no-psram",
-      "expires": "2026-11-29T04:00:33.436471+00:00",
+      "expires": "2026-12-06T04:00:33.498795+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -93,12 +93,12 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-11-22T04:00:33.436471+00:00",
+      "timestamp": "2026-11-29T04:00:33.498795+00:00",
       "url": null
     },
     "adafruit-feather-esp32-s3-reverse-tft": {
       "board": "adafruit-feather-esp32-s3-reverse-tft",
-      "expires": "2026-11-29T06:00:34.928059+00:00",
+      "expires": "2026-12-06T06:00:35.690782+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -106,12 +106,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-11-22T06:00:34.928059+00:00",
+      "timestamp": "2026-11-29T06:00:35.690782+00:00",
       "url": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather"
     },
     "adafruit-feather-esp32-s3-tft": {
       "board": "adafruit-feather-esp32-s3-tft",
-      "expires": "2026-11-29T06:00:34.928059+00:00",
+      "expires": "2026-12-06T06:00:35.690782+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -119,7 +119,7 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-11-22T06:00:34.928059+00:00",
+      "timestamp": "2026-11-29T06:00:35.690782+00:00",
       "url": null
     },
     "adafruit-funhouse": {
@@ -470,7 +470,7 @@
     },
     "freenove-fnk0104s": {
       "board": "freenove-fnk0104s",
-      "expires": "2026-11-29T20:00:33.232813+00:00",
+      "expires": "2026-12-06T20:00:33.388002+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -483,12 +483,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-11-22T20:00:33.232813+00:00",
+      "timestamp": "2026-11-29T20:00:33.388002+00:00",
       "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
     },
     "heltec-wifi-kit-32-v3": {
       "board": "heltec-wifi-kit-32-v3",
-      "expires": "2026-11-29T20:00:33.232813+00:00",
+      "expires": "2026-12-06T20:00:33.388002+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -496,7 +496,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-11-22T20:00:33.232813+00:00",
+      "timestamp": "2026-11-29T20:00:33.388002+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wifi_kit_32/index.html"
     },
     "heltec-wifi-lora-32-v3": {
@@ -975,24 +975,21 @@
     },
     "m5stack-fire": {
       "board": "m5stack-fire",
-      "expires": "2026-12-05T06:00:33.760683+00:00",
+      "expires": "2026-12-07T08:00:33.470417+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
-          "vendor": "doc_unreachable"
-        },
-        "getting_started": {
-          "vendor": "doc_unreachable"
+          "vendor": "field_absent"
         },
         "usb_serial": {
           "boards_txt": "field_absent",
           "manifest": "field_absent",
-          "vendor": "doc_unreachable"
+          "vendor": "no_pattern_match"
         }
       },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-11-28T06:00:33.760683+00:00",
-      "url": null
+      "reason": "nothing-groundable",
+      "timestamp": "2026-11-30T08:00:33.470417+00:00",
+      "url": "https://docs.m5stack.com/en/core/fire"
     },
     "m5stamp-c3": {
       "board": "m5stamp-c3",
@@ -1041,24 +1038,21 @@
     },
     "m5stick-cplus": {
       "board": "m5stick-cplus",
-      "expires": "2026-12-05T06:00:33.760683+00:00",
+      "expires": "2026-12-07T08:00:33.470417+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
-          "vendor": "doc_unreachable"
-        },
-        "getting_started": {
-          "vendor": "doc_unreachable"
+          "vendor": "field_absent"
         },
         "usb_serial": {
           "boards_txt": "field_absent",
           "manifest": "field_absent",
-          "vendor": "doc_unreachable"
+          "vendor": "no_pattern_match"
         }
       },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-11-28T06:00:33.760683+00:00",
-      "url": null
+      "reason": "nothing-groundable",
+      "timestamp": "2026-11-30T08:00:33.470417+00:00",
+      "url": "https://docs.m5stack.com/en/core/m5stickc_plus"
     },
     "m5stick-cplus2": {
       "board": "m5stick-cplus2",

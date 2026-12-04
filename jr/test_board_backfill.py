@@ -3058,4 +3058,4 @@ def test_the_checker_reads_the_same_gate_as_the_producer():
     import sys
     sys.path.insert(0, str(bb.REPO / "scripts"))
     import check_claims
-    assert check_claims.BACKFILL_FIELDS is bb.GATED_FIELDS
+    assert check_claims.BACKFILL_FIELDS == bb.GATED_FIELDS        # both read jr/gated_fields.json

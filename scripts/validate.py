@@ -21,7 +21,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "apps" / "core" / "src"))
 
-from esp_atlas_core.frontmatter import iter_data_files  # noqa: E402
+import json  # noqa: E402
+
+from esp_atlas_core import buy  # noqa: E402
+from esp_atlas_core.frontmatter import iter_data_files, parse_frontmatter  # noqa: E402
 from esp_atlas_core.paths import REPO_ROOT  # noqa: E402
 from esp_atlas_core.validate import check_orphan_firmware, known_ids, validate_file  # noqa: E402
 
@@ -44,6 +47,31 @@ def check_popularity_floor(data_dir=None):
     ]
 
 
+def check_buy(data_dir=None):
+    """data/buy.json (SPEC-monetization.md §2), when present: its schema, real board ids, and every maker-store URL
+    on its brand's own domain over https. Returns error strings prefixed with the file path; a missing file is fine."""
+    data_dir = Path(data_dir) if data_dir is not None else REPO_ROOT / "data"
+    path = data_dir / buy.BUY_FILE
+    if not path.exists():
+        return []
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        return [f"data/buy.json: not valid JSON ({e})"]
+    board_brands, brand_urls = {}, {}
+    for kind, rec_path in iter_data_files(data_dir):
+        if kind not in ("board", "brand"):
+            continue
+        fm, _ = parse_frontmatter(rec_path)
+        if not isinstance(fm, dict) or not fm.get("id"):
+            continue
+        if kind == "board":
+            board_brands[fm["id"]] = fm.get("brand")
+        else:
+            brand_urls[fm["id"]] = fm.get("url")
+    return [f"data/buy.json: {e}" for e in buy.validate(doc, board_brands, brand_urls)]
+
+
 def main():
     total = errors = 0
     ids = known_ids()
@@ -62,6 +90,10 @@ def main():
         print(f"  ✗ {msg}")
 
     for msg in check_popularity_floor():
+        errors += 1
+        print(f"  ✗ {msg}")
+
+    for msg in check_buy():
         errors += 1
         print(f"  ✗ {msg}")
 

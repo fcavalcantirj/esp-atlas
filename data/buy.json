@@ -1,0 +1,1050 @@
+{
+  "_about": "Where to buy each board (SPEC-monetization.md §2). Written only by scripts/buy_resolver.py from the pages each record cites; never edit by hand. Not a fact: no index, search, ranking or record reads this file.",
+  "version": 1,
+  "boards": {
+    "adafruit-feather-esp32-c6": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5933",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5933"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-feather-esp32-s2": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5000",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5000"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-feather-esp32-s2-reverse-tft": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5345",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5345"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-feather-esp32-s2-tft": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5300",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5300"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-feather-esp32-s3": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5477",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5477"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-feather-esp32-s3-no-psram": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5323",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5323"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-feather-esp32-s3-reverse-tft": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5691",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5691"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-feather-esp32-s3-tft": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5483",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5483"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-feather-esp32-v2": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5400",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5400"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-huzzah32-esp32-feather": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/3591",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/3591"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-itsybitsy-esp32": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5889",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5889"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-matrixportal-s3": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5778",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5778"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-metro-esp32-s3": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5500",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5500"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-qt-py-esp32-c3": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5405",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5405"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-qt-py-esp32-s2": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5325",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5325"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-qt-py-esp32-s3": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5426",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5426"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "adafruit-qt-py-esp32-s3-no-psram": [
+      {
+        "vendor": "Adafruit",
+        "url": "https://www.adafruit.com/product/5426",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.adafruit.com/product/5426"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "elecrow-crowpanel-esp32-s3-579-epaper": [
+      {
+        "vendor": "Elecrow",
+        "url": "https://www.elecrow.com/crowpanel-esp32-5-79-e-paper-hmi-display-with-272-792-resolution-black-white-color-driven-by-spi-interface.html",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.elecrow.com/crowpanel-esp32-5-79-e-paper-hmi-display-with-272-792-resolution-black-white-color-driven-by-spi-interface.html"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "freenove-fnk0104a": [
+      {
+        "vendor": "Freenove",
+        "url": "https://store.freenove.com/products/fnk0104",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://store.freenove.com/products/fnk0104"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "freenove-fnk0104b": [
+      {
+        "vendor": "Freenove",
+        "url": "https://store.freenove.com/products/fnk0104",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://store.freenove.com/products/fnk0104"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "freenove-fnk0104s": [
+      {
+        "vendor": "Freenove",
+        "url": "https://store.freenove.com/products/fnk0104",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://store.freenove.com/products/fnk0104"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "heltec-wifi-kit-32-v3": [
+      {
+        "vendor": "Heltec",
+        "url": "https://heltec.org/project/wifi-kit32-v3",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://heltec.org/project/wifi-kit32-v3/"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "heltec-wifi-lora-32-v3": [
+      {
+        "vendor": "Heltec",
+        "url": "https://heltec.org/project/wifi-lora-32-v3",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://heltec.org/project/wifi-lora-32-v3/"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "heltec-wifi-lora-32-v4": [
+      {
+        "vendor": "Heltec",
+        "url": "https://heltec.org/project/wifi-lora-32-v4",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://heltec.org/project/wifi-lora-32-v4/"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "heltec-wireless-paper": [
+      {
+        "vendor": "Heltec",
+        "url": "https://heltec.org/project/wireless-paper",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://heltec.org/project/wireless-paper/"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "heltec-wireless-stick-v3": [
+      {
+        "vendor": "Heltec",
+        "url": "https://heltec.org/project/wireless-stick-v3",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://heltec.org/project/wireless-stick-v3/"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "heltec-wireless-tracker": [
+      {
+        "vendor": "Heltec",
+        "url": "https://heltec.org/project/wireless-tracker",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://heltec.org/project/wireless-tracker/"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "lilygo-t-beam": [
+      {
+        "vendor": "LILYGO",
+        "url": "https://lilygo.cc/products/t-beam",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.lilygo.cc/products/t-beam"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "lilygo-t-beam-supreme": [
+      {
+        "vendor": "LILYGO",
+        "url": "https://lilygo.cc/products/t-beam-supreme",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://lilygo.cc/products/t-beam-supreme"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "lilygo-t-deck": [
+      {
+        "vendor": "LILYGO",
+        "url": "https://lilygo.cc/products/t-deck",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.lilygo.cc/products/t-deck"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "lilygo-t-display": [
+      {
+        "vendor": "LILYGO",
+        "url": "https://lilygo.cc/products/t-display",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.lilygo.cc/products/t-display"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "lilygo-t-display-s3": [
+      {
+        "vendor": "LILYGO",
+        "url": "https://lilygo.cc/products/t-display-s3",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.lilygo.cc/products/t-display-s3"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "lilygo-t-display-s3-amoled": [
+      {
+        "vendor": "LILYGO",
+        "url": "https://lilygo.cc/products/t-display-s3-amoled",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.lilygo.cc/products/t-display-s3-amoled"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "lilygo-t-dongle-s3": [
+      {
+        "vendor": "LILYGO",
+        "url": "https://lilygo.cc/products/t-dongle-s3",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.lilygo.cc/products/t-dongle-s3"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "lilygo-t-embed": [
+      {
+        "vendor": "LILYGO",
+        "url": "https://lilygo.cc/products/t-embed",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.lilygo.cc/products/t-embed"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "lilygo-t-qt-pro": [
+      {
+        "vendor": "LILYGO",
+        "url": "https://lilygo.cc/products/t-qt-pro",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.lilygo.cc/products/t-qt-pro"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "lilygo-t-watch-s3": [
+      {
+        "vendor": "LILYGO",
+        "url": "https://lilygo.cc/products/t-watch-s3",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.lilygo.cc/products/t-watch-s3"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "lilygo-t5-epaper-s3-pro": [
+      {
+        "vendor": "LILYGO",
+        "url": "https://lilygo.cc/products/t5-e-paper-s3-pro",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://lilygo.cc/products/t5-e-paper-s3-pro"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "m5atom-lite": [
+      {
+        "vendor": "M5Stack",
+        "url": "https://shop.m5stack.com/products/atom-lite-esp32-development-kit",
+        "kind": "maker-store",
+        "proof": "doc-sku",
+        "evidence": {
+          "cited_url": "https://docs.m5stack.com/en/core/ATOM%20Lite",
+          "sku": "C008"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "m5atoms3-lite": [
+      {
+        "vendor": "M5Stack",
+        "url": "https://shop.m5stack.com/products/atoms3-lite-esp32s3-dev-kit",
+        "kind": "maker-store",
+        "proof": "doc-sku",
+        "evidence": {
+          "cited_url": "https://docs.m5stack.com/en/core/AtomS3%20Lite",
+          "sku": "C124"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "m5nanoc6": [
+      {
+        "vendor": "M5Stack",
+        "url": "https://shop.m5stack.com/products/m5stack-nanoc6-dev-kit",
+        "kind": "maker-store",
+        "proof": "doc-sku",
+        "evidence": {
+          "cited_url": "https://docs.m5stack.com/en/core/M5NanoC6",
+          "sku": "C125"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "m5stack-cores3": [
+      {
+        "vendor": "M5Stack",
+        "url": "https://shop.m5stack.com/products/m5stack-cores3-esp32s3-iotdevelopment-kit",
+        "kind": "maker-store",
+        "proof": "doc-sku",
+        "evidence": {
+          "cited_url": "https://docs.m5stack.com/en/core/CoreS3",
+          "sku": "K128"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "m5stack-cores3-se": [
+      {
+        "vendor": "M5Stack",
+        "url": "https://shop.m5stack.com/products/m5stack-cores3-se-iot-controller-w-o-battery-bottom",
+        "kind": "maker-store",
+        "proof": "doc-sku",
+        "evidence": {
+          "cited_url": "https://docs.m5stack.com/en/products/sku/K128-SE",
+          "sku": "K128-SE"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "m5stamp-c3": [
+      {
+        "vendor": "M5Stack",
+        "url": "https://shop.m5stack.com/products/m5stamp-c3-5pcs",
+        "kind": "maker-store",
+        "proof": "doc-sku",
+        "evidence": {
+          "cited_url": "https://docs.m5stack.com/en/core/Stamp_C3",
+          "sku": "C056-B"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "m5stick-cplus": [
+      {
+        "vendor": "M5Stack",
+        "url": "https://shop.m5stack.com/products/m5stickc-plus-esp32-pico-mini-iot-development-kit",
+        "kind": "maker-store",
+        "proof": "doc-sku",
+        "evidence": {
+          "cited_url": "https://docs.m5stack.com/en/core/m5stickc_plus",
+          "sku": "K016-P"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "m5stick-s3": [
+      {
+        "vendor": "M5Stack",
+        "url": "https://shop.m5stack.com/products/m5sticks3-esp32s3-mini-iot-dev-kit",
+        "kind": "maker-store",
+        "proof": "doc-sku",
+        "evidence": {
+          "cited_url": "https://docs.m5stack.com/en/core/StickS3",
+          "sku": "K150"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "soldered-inkplate-10": [
+      {
+        "vendor": "Soldered",
+        "url": "https://soldered.com/products/inkplate-10",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://soldered.com/products/inkplate-10"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "soldered-inkplate-2": [
+      {
+        "vendor": "Soldered",
+        "url": "https://soldered.com/products/inkplate-2",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://soldered.com/products/inkplate-2"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "soldered-inkplate-6": [
+      {
+        "vendor": "Soldered",
+        "url": "https://soldered.com/products/inkplate-6-6-e-paper-board",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://soldered.com/products/inkplate-6-6-e-paper-board"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "soldered-inkplate-6color": [
+      {
+        "vendor": "Soldered",
+        "url": "https://soldered.com/products/inkplate-6color-e-paper-display",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://soldered.com/products/inkplate-6color-e-paper-display"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "sparkfun-esp32-thing": [
+      {
+        "vendor": "SparkFun",
+        "url": "https://www.sparkfun.com/sparkfun-esp32-thing.html",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.sparkfun.com/sparkfun-esp32-thing.html"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "sparkfun-iot-redboard-esp32": [
+      {
+        "vendor": "SparkFun",
+        "url": "https://www.sparkfun.com/sparkfun-iot-redboard-esp32-development-board.html",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.sparkfun.com/sparkfun-iot-redboard-esp32-development-board.html"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "sparkfun-micromod-esp32-processor": [
+      {
+        "vendor": "SparkFun",
+        "url": "https://www.sparkfun.com/sparkfun-micromod-esp32-processor.html",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.sparkfun.com/sparkfun-micromod-esp32-processor.html"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "sparkfun-thing-plus-esp32-s2-wroom": [
+      {
+        "vendor": "SparkFun",
+        "url": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-s2-wroom.html",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-s2-wroom.html"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "sparkfun-thing-plus-esp32-s3": [
+      {
+        "vendor": "SparkFun",
+        "url": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-s3.html",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-s3.html"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "sparkfun-thing-plus-esp32-wroom": [
+      {
+        "vendor": "SparkFun",
+        "url": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html",
+        "kind": "maker-store",
+        "proof": "cited-product-page",
+        "evidence": {
+          "cited_url": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "xiao-esp32c5": [
+      {
+        "vendor": "Seeed Studio",
+        "url": "https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C5-p-6609.html",
+        "kind": "maker-store",
+        "proof": "doc-table-column",
+        "evidence": {
+          "cited_url": "https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/",
+          "column": "Seeed Studio XIAO ESP32-C5"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "xiao-esp32c6": [
+      {
+        "vendor": "Seeed Studio",
+        "url": "https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html",
+        "kind": "maker-store",
+        "proof": "doc-table-column",
+        "evidence": {
+          "cited_url": "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/",
+          "column": "Seeed Studio XIAO ESP32C6"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "xiao-esp32s3": [
+      {
+        "vendor": "Seeed Studio",
+        "url": "https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html",
+        "kind": "maker-store",
+        "proof": "doc-table-column",
+        "evidence": {
+          "cited_url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+          "column": "Seeed Studio XIAO ESP32-S3"
+        },
+        "verified": "2026-11-30"
+      }
+    ],
+    "xiao-esp32s3-sense": [
+      {
+        "vendor": "Seeed Studio",
+        "url": "https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html",
+        "kind": "maker-store",
+        "proof": "doc-table-column",
+        "evidence": {
+          "cited_url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+          "column": "Seeed Studio XIAO ESP32-S3 Sense"
+        },
+        "verified": "2026-11-30"
+      }
+    ]
+  },
+  "refusals": {
+    "adafruit-funhouse": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "adafruit-magtag": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "adafruit-metro-esp32-s2": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "adafruit-pycamera-s3": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "adafruit-qt-py-esp32": {
+      "reason": "no-proof",
+      "detail": "2 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "adafruit-qualia-esp32-s3": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "adafruit-sparkle-motion": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "adafruit-sparkle-motion-mini": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "adafruit-sparkle-motion-stick": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "arduino-nano-esp32": {
+      "reason": "no-proof",
+      "detail": "brand 'arduino' has no url",
+      "checked": "2026-11-30"
+    },
+    "beetle-esp32-c3": {
+      "reason": "no-proof",
+      "detail": "2 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "beetle-esp32-c6": {
+      "reason": "no-proof",
+      "detail": "2 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp-wrover-kit": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-c3-devkitc-02": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-c3-devkitm-1": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-c5-devkitc-1": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-c6-devkitc-1": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-c6-devkitm-1": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-c61-devkitc-1": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-devkitc-v4": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-devkitm-1": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-ethernet-kit": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-h2-devkitm-1": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-lyrat": {
+      "reason": "no-proof",
+      "detail": "2 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-p4-function-ev-board": {
+      "reason": "no-proof",
+      "detail": "2 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-pico-kit": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-s2-devkitc-1": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-s2-devkitm-1": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-s2-saola-1": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-s3-devkitc-1": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "esp32-s3-devkitm-1": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "firebeetle-2-esp32-c6": {
+      "reason": "no-proof",
+      "detail": "2 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "firebeetle-2-esp32-e": {
+      "reason": "no-proof",
+      "detail": "3 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "firebeetle-2-esp32-s3": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "firebeetle-esp32": {
+      "reason": "no-proof",
+      "detail": "2 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "freenove-esp32-wrover": {
+      "reason": "no-proof",
+      "detail": "2 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "lcdwiki-es3c28p": {
+      "reason": "no-proof",
+      "detail": "2 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "lolin-c3-mini": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "lolin-d32": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "lolin-d32-pro": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "lolin-s2-mini": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "lolin-s3": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "lolin-s3-mini": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "m5atoms3": {
+      "reason": "eol",
+      "detail": "doc-sku C123: https://shop.m5stack.com/products/atoms3-dev-kit-w-0-85-inch-screen is titled '[EOL] ATOMS3 Dev Kit with 0.85-inch Screen'",
+      "checked": "2026-11-30"
+    },
+    "m5cardputer": {
+      "reason": "eol",
+      "detail": "doc-sku K132: https://shop.m5stack.com/products/m5stack-cardputer-kit-w-m5stamps3 is titled '[EOL] M5Stack Cardputer Kit w/ M5StampS3'",
+      "checked": "2026-11-30"
+    },
+    "m5cardputer-adv": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "m5dial": {
+      "reason": "eol",
+      "detail": "doc-sku K130: https://shop.m5stack.com/products/m5stack-dial-esp32-s3-smart-rotary-knob-w-1-28-round-touch-screen is titled '[EOL] M5Stack Dial - ESP32-S3 Smart Rotary Knob w/ 1.28\" Round Touch Screen'",
+      "checked": "2026-11-30"
+    },
+    "m5stack-core": {
+      "reason": "eol",
+      "detail": "doc-sku K001: https://shop.m5stack.com/products/basic-core-iot-development-kit is titled '[EOL] ESP32 Basic Core IoT Development Kit'",
+      "checked": "2026-11-30"
+    },
+    "m5stack-core-aws": {
+      "reason": "eol",
+      "detail": "doc-sku K010-AWS: https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit-for-aws-iot-edukit is titled '[EOL] M5Stack Core2 ESP32 IoT Development Kit for AWS IoT Kit'",
+      "checked": "2026-11-30"
+    },
+    "m5stack-core2": {
+      "reason": "eol",
+      "detail": "doc-sku K010: https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit is titled '[EOL] M5Stack Core2 ESP32 IoT Development Kit'",
+      "checked": "2026-11-30"
+    },
+    "m5stack-fire": {
+      "reason": "eol",
+      "detail": "doc-sku K007: https://shop.m5stack.com/products/fire-iot-development-kit is titled '[EOL] M5Stack FIRE IoT Development Kit (PSRAM 2.0)'",
+      "checked": "2026-11-30"
+    },
+    "m5stack-papers3": {
+      "reason": "eol",
+      "detail": "doc-sku C139: https://shop.m5stack.com/products/m5papers3-esp32s3-development-kit is titled '[EOL] M5PaperS3 ESP32S3 Development Kit (960x540, 4.7\" eInk Display, 235 ppi)'",
+      "checked": "2026-11-30"
+    },
+    "m5stamp-s3": {
+      "reason": "eol",
+      "detail": "doc-sku S007: https://shop.m5stack.com/products/m5stamp-esp32s3-module is titled '[EOL] M5Stamp ESP32S3 Module'",
+      "checked": "2026-11-30"
+    },
+    "m5stick-c": {
+      "reason": "eol",
+      "detail": "doc-sku K016-C: https://shop.m5stack.com/products/stick-c is titled '[EOL] M5StickC ESP32-PICO Mini IoT Development Kit'",
+      "checked": "2026-11-30"
+    },
+    "m5stick-cplus2": {
+      "reason": "eol",
+      "detail": "doc-sku K016-P2: https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit is titled '[EOL] M5StickC PLUS2 ESP32 Mini IoT Development Kit'",
+      "checked": "2026-11-30"
+    },
+    "um-feathers3": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "um-nanos3": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "um-pros3": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "um-tinys3": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "waveshare-esp32-s3-rlcd-42": {
+      "reason": "no-proof",
+      "detail": "2 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "waveshare-esp32-s3-touch-lcd-349": {
+      "reason": "no-proof",
+      "detail": "2 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    },
+    "xiao-esp32c3": {
+      "reason": "no-proof",
+      "detail": "1 cited vendor page(s), no proof matched",
+      "checked": "2026-11-30"
+    }
+  }
+}

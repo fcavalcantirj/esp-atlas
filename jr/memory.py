@@ -53,6 +53,7 @@ memory.record_seen instead, and the legacy lane is deleted in Phase 6.
 from __future__ import annotations
 
 import copy
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -379,6 +380,25 @@ def _refuse(led: dict, existing: dict, firmware_id: str, repo_key: str, repo_id:
     return led
 
 
+def alias_path(repo: str, repo_id: int, path: Path | None = None) -> dict:
+    """Index `repo` (owner/repo) onto the record that owns `repo_id`, after a live fetch PROVED the path
+    resolves to that id (a repo renamed or transferred upstream AFTER its decision was written). The
+    decision itself is untouched; only the path index and the record's aliases change, so the zero-call
+    queue finds it next tick (2026-11-30: jsaludes/spaceu-cardcomm, decided as urieldeveloper/...,
+    led the admit backlog every tick). A no-op when no record owns the id or the path is already indexed."""
+    path = _path(path)
+    led = load(path)
+    fid = led.get("by_repo_id", {}).get(int(repo_id))
+    rec = led["by_id"].get(fid) if fid else None
+    repo_key = str(repo or "").strip().lower()
+    if rec is None or not repo_key or rec.get("repo_id") != int(repo_id) or led["by_repo"].get(repo_key) == fid:
+        return led
+    led["by_repo"][repo_key] = fid
+    rec["aliases"] = _with_alias(rec, fid, repo_key)
+    _save(led, path)
+    return led
+
+
 def record_rejected(firmware_id: str, repo: str, reason: str, ttl_days: int | None = PERMANENT,
                     repo_id: int | None = None, evidence_url: str | None = None,
                     pr_ref: str | None = None, path: Path | None = None,
@@ -685,34 +705,133 @@ def reconcile_removed(catalogued_ids: set[str], path: Path | None = None,
     return flipped
 
 
+# A machine close is a timeout, never a permanent rejection (Jr full-autonomy slice 2 PR A, 2026-11-29): only a
+# person's close vetoes. jr/pending_prs.py decides which close is a coordinator timeout (the jr-timeout label plus the
+# marker comment from a coordinator login) and which is Jr's own 72 h expiry (also reason=expired). Their records
+# carry `closed_at`, which scripts/ledger_guard.py bounds: a timeout may hold at most 7 days from the close.
+TIMED_OUT_PREFIX = "PR timed out"
+LEGACY_EXPIRY_TEXT = "Jr closes this tick PR after"      # jr/chores.py's expiry comment before #2214 (2026-11-29)
+_LEGACY_CLOSE = re.compile(r"^PR closed unmerged: (#\d+)$")
+
+
+def _info(answer) -> dict:
+    """A pr_state answer as a dict: the string readers ("open", "merged", "closed", "unknown") keep working."""
+    return answer if isinstance(answer, dict) else {"state": answer}
+
+
+def _settle_timeout(rec: dict, info: dict, now: datetime) -> None:
+    """A proposed record whose PR closed as a timeout: a hold of EXPIRED_HOLD_DAYS from the close for Jr's expiry,
+    an already-lapsed one (a re-queue) for any other coordinator timeout."""
+    import pending_prs
+    closed = _aware(info.get("closed_at")) if info.get("closed_at") else now
+    expired = info["state"] == "expired"
+    rec["status"] = "rejected"
+    rec["reason"] = f"{TIMED_OUT_PREFIX}{' (expired)' if expired else ''}: {rec['pr_ref']}"
+    rec["closed_at"] = _iso(closed)
+    rec["expires"] = _iso(closed + timedelta(days=pending_prs.EXPIRED_HOLD_DAYS) if expired else closed)
+    rec["timestamp"] = _iso(now)
+
+
 def reconcile_prs(pr_state, path: Path | None = None,
                   now: datetime | None = None) -> dict:
-    """Settle every `proposed` record that has a `pr_ref` by asking `pr_state(pr_ref)` — an
-    injectable callable returning "open", "merged" or "closed" (the real one wraps `gh pr view`).
-    "closed" (unmerged) is a human veto → PERMANENT rejection; "merged" → merged; "open" or an
-    unknown answer → untouched. Returns {"merged": [...], "rejected": [...]}."""
+    """Settle every `proposed` record that has a `pr_ref` by asking `pr_state(pr_ref)`: a string ("open", "merged",
+    "closed", "unknown") or gh_pr_close_info's dict. "merged" -> merged. "closed" (unmerged, by a person) is a veto ->
+    PERMANENT rejection. "expired" / "timeout" (a machine close, the dict reader only) -> a bounded hold, never a
+    veto. "open" or an unknown answer -> untouched.
+
+    One explicit exception to "a permanent rejection is never overwritten", for one proven shape: a permanent
+    "PR closed unmerged: #N" record whose PR jr/chores.py's old expiry closed (its comment, by a coordinator login,
+    without the timeout marker) was a machine close written permanent by mistake before #2214; it becomes the
+    expiry hold it should have been, dated from that close. Every other permanent record is asked once (the dict
+    reader only) and marked `close_checked`, never asked again. Returns {"merged", "rejected"} and, when any,
+    "repaired"."""
     now = _aware(now)
     path = _path(path)
     led = load_ledger(path)
-    out = {"merged": [], "rejected": []}
+    out = {"merged": [], "rejected": [], "repaired": []}
+    changed = False
     for fid, rec in led["by_id"].items():
+        if rec.get("status") == "rejected" and not rec.get("expires") and not rec.get("close_checked"):
+            m = _LEGACY_CLOSE.match(str(rec.get("reason") or ""))
+            if not m:
+                continue
+            info = pr_state(m.group(1))
+            if not isinstance(info, dict) or info.get("state") not in ("closed", "expired", "timeout"):
+                continue                                   # a string reader, or unreadable: never repair on a guess
+            if info.get("legacy_expiry") and info.get("closed_at"):
+                rec["pr_ref"] = rec.get("pr_ref") or m.group(1)
+                _settle_timeout(rec, {**info, "state": "expired"}, now)
+                rec["reason"] = f"{TIMED_OUT_PREFIX} (legacy expiry): {m.group(1)}"
+                out["repaired"].append(fid)
+            rec["close_checked"] = _iso(now)
+            changed = True
+            continue
         if rec.get("status") != "proposed" or not rec.get("pr_ref"):
             continue
-        state = pr_state(rec["pr_ref"])
+        info = _info(pr_state(rec["pr_ref"]))
+        state = info.get("state")
         if state == "merged":
             rec["status"] = "merged"
             rec["timestamp"] = _iso(now)
             rec.pop("expires", None)
             out["merged"].append(fid)
+        elif state in ("expired", "timeout"):
+            _settle_timeout(rec, info, now)
+            out["rejected"].append(fid)
         elif state == "closed":
             rec["status"] = "rejected"
             rec["reason"] = f"PR closed unmerged: {rec['pr_ref']}"
             rec["timestamp"] = _iso(now)
             rec.pop("expires", None)
             out["rejected"].append(fid)
-    if out["merged"] or out["rejected"]:
+    if out["merged"] or out["rejected"] or changed:
         _save(led, path)
+    if not out["repaired"]:
+        del out["repaired"]                              # the long-standing shape when nothing was repaired
     return out
+
+
+def gh_pr_close_info(pr_ref: str, gh=None) -> dict:
+    """reconcile_prs' reader in the tick: {"state": open | merged | closed | timeout | expired | unknown, "closed_at":
+    datetime | None, "legacy_expiry": bool}. "timeout" / "expired" are jr/pending_prs.py's coordinator_timeout /
+    expired_timeout; "legacy_expiry" marks a close by jr/chores.py's pre-#2214 expiry (its comment, posted by a
+    coordinator login). Never raises: any failure is "unknown"."""
+    import json
+    import subprocess
+    import pending_prs
+    if gh is None:
+        def gh(*args):
+            return subprocess.run(["gh", *args], cwd=REPO, capture_output=True, text=True)
+    unknown = {"state": "unknown", "closed_at": None, "legacy_expiry": False}
+    p = gh("pr", "view", pr_ref, "--json", "state,mergedAt,closedAt,labels,comments")
+    if getattr(p, "returncode", 1) != 0:
+        return unknown
+    try:
+        d = json.loads(p.stdout)
+    except (json.JSONDecodeError, TypeError):
+        return unknown
+    if not isinstance(d, dict):
+        return unknown
+    state = (d.get("state") or "").upper()
+    if state == "MERGED" or d.get("mergedAt"):
+        return {**unknown, "state": "merged"}
+    if state == "OPEN":
+        return {**unknown, "state": "open"}
+    if state != "CLOSED":
+        return unknown
+    try:
+        closed = datetime.fromisoformat(str(d.get("closedAt")).replace("Z", "+00:00")) if d.get("closedAt") else None
+    except ValueError:
+        closed = None
+    if pending_prs.expired_timeout(d):
+        return {"state": "expired", "closed_at": closed, "legacy_expiry": False}
+    if pending_prs.coordinator_timeout(d):
+        return {"state": "timeout", "closed_at": closed, "legacy_expiry": False}
+    legacy = any(str((c or {}).get("body") or "").startswith(LEGACY_EXPIRY_TEXT)
+                 and pending_prs.TIMEOUT_MARKER not in str((c or {}).get("body") or "")
+                 and ((c or {}).get("author") or {}).get("login") in pending_prs.COORDINATOR_LOGINS
+                 for c in d.get("comments") or [])
+    return {"state": "closed", "closed_at": closed, "legacy_expiry": legacy}
 
 
 def gh_pr_state(pr_ref: str, gh=None) -> str:

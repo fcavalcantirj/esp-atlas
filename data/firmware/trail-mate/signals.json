@@ -1,14 +1,15 @@
 {
- "calls": 19,
+ "calls": 20,
  "errors": 0,
- "fetched": "2026-11-15",
+ "fetched": "2026-11-29",
  "notes": [],
  "ref": "main",
  "repo": "vicliu624/trail-mate",
  "resolved": {
   "boards": [
    "lilygo-t-deck",
-   "lilygo-t-watch-s3"
+   "lilygo-t-watch-s3",
+   "m5stack-core"
   ],
   "socs": [],
   "unresolved": [
@@ -20,8 +21,10 @@
    "c6-companion",
    "cardputer-zero",
    "clang++",
+   "consumer",
    "g++",
    "gat562_mesh_evb_pro",
+   "ifac",
    "lilygo-t-lora-pager",
    "lilygo-twatch-s3-webflash",
    "t-display-cm0",
@@ -564,6 +567,39 @@
    "soc": null,
    "token": "t-display-cm0",
    "url": "https://github.com/vicliu624/trail-mate/blob/main/.github/workflows/linux-device-packages.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/rns-lxmf-source.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "core",
+   "url": "https://github.com/vicliu624/trail-mate/blob/main/.github/workflows/rns-lxmf-source.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/rns-lxmf-source.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "consumer",
+   "url": "https://github.com/vicliu624/trail-mate/blob/main/.github/workflows/rns-lxmf-source.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/rns-lxmf-source.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "ifac",
+   "url": "https://github.com/vicliu624/trail-mate/blob/main/.github/workflows/rns-lxmf-source.yml"
   },
   {
    "extra": {

@@ -384,6 +384,37 @@ def _feature_lines() -> list:
         return [f"*Feature usage* — unavailable ({error})"]
 
 
+NOT_REGISTERED = "⚡ Flash outcomes: `result`/`stage` are not registered as GA4 custom dimensions yet"
+
+
+def _flash_outcome_lines(start: str, end: str, ex=None) -> list[str]:
+    """apps/web's flash_outcome events by `result` (site-360 leftovers S6, 2026-11-29): no_port, not_started,
+    success, failed, aborted, unknown. Reportable only once `result` and `stage` are GA4 event-scoped custom
+    dimensions; until then GA4 refuses the report and this says so. Never stops the digest."""
+    ex = ex or _ex
+    try:
+        resp = ex("GOOGLE_ANALYTICS_RUN_REPORT", {
+            "property": GA4_PROPERTY, "dateRanges": [{"startDate": start, "endDate": end}],
+            "dimensions": [{"name": "customEvent:result"}, {"name": "customEvent:stage"}],
+            "metrics": [{"name": "eventCount"}], "limit": 100,
+            "dimensionFilter": {"filter": {"fieldName": "eventName", "stringFilter": {"value": "flash_outcome"}}}})
+    except Exception:  # noqa: BLE001 — an unregistered dimension is a refused report, not a broken digest
+        return [NOT_REGISTERED]
+    if not isinstance(resp, dict) or not ("rows" in resp or "dimensionHeaders" in resp):
+        return [NOT_REGISTERED]
+    counts: dict = {}
+    for row in resp.get("rows") or []:
+        try:
+            result = row["dimensionValues"][0]["value"]
+            counts[result] = counts.get(result, 0) + int(float(row["metricValues"][0]["value"]))
+        except (KeyError, IndexError, TypeError, ValueError):
+            continue
+    if not counts:
+        return ["⚡ Flash outcomes: none this window"]
+    parts = " · ".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
+    return [f"⚡ Flash outcomes: {parts} ({sum(counts.values())})"]
+
+
 def _outcome_lines() -> list[str]:
     """SPEC-outcome-attribution.md: what Jr's shipped changes did to impressions (+28 d, DiD vs untouched pages).
     Measurement only; a failure never stops the digest."""
@@ -424,7 +455,7 @@ def weekly_digest(days: int = 7) -> str:
         lines.append("  (no query above the miner's impression floor this week)")
     for r in queries:
         lines.append(f"  • `{r['keys'][0]}` — imp {r.get('impressions')}, pos {round(r.get('position', 0), 1)}")
-    lines += ["", *_feature_lines(), "", *_outcome_lines()]
+    lines += ["", *_feature_lines(), *_flash_outcome_lines(S, E), "", *_outcome_lines()]
     msg = "\n".join(lines)
 
     snap = Path(__file__).resolve().parent.parent / "docs" / "telemetry" / f"{E}.md"

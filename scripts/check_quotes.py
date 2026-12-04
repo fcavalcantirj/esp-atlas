@@ -265,7 +265,8 @@ class RecordReport:
 def check_record(path: Path, frontmatter: dict, pages: dict[str, Page], fetch, known: set | None = None) -> RecordReport:
     """`fetch(url) -> Page` is called once per URL per run (`pages` is the cache across records). A span in
     `known` (already in this record on main) that would FAIL is reported as KNOWN instead."""
-    rel = str(Path(path).resolve().relative_to(REPO)) if Path(path).resolve().is_relative_to(REPO) else str(path)
+    root = _ROOT[0]
+    rel = str(Path(path).resolve().relative_to(root)) if Path(path).resolve().is_relative_to(root) else str(path)
     report = RecordReport(rel)
     urls = cited_urls(frontmatter)
     for url in urls:
@@ -287,6 +288,11 @@ def check_record(path: Path, frontmatter: dict, pages: dict[str, Page], fetch, k
         else:
             report.quotes.append(QuoteVerdict(q, FAIL, f"on none of the {len(urls)} cited page(s)"))
     return report
+
+
+# The checkout whose records are judged: this one by default; CI passes the PR's (--repo pr/) while the code runs from
+# the jr-trusted tag (Jr autonomy slice 4, 2026-11-30). Report paths are relative to it.
+_ROOT = [REPO]
 
 
 def changed_records(base: str, repo: Path = REPO) -> list[Path] | None:
@@ -421,18 +427,21 @@ def main(argv=None, fetch=None) -> int:
     ap.add_argument("paths", nargs="*", help="records to check (default: the branch's changed data/**/*.md)")
     ap.add_argument("--all", action="store_true", help="every data/**/*.md")
     ap.add_argument("--base", default=None, help="diff base (default: origin/$GITHUB_BASE_REF or origin/main)")
+    ap.add_argument("--repo", type=Path, default=REPO, help="the checkout whose records are judged (CI: the PR, as data)")
     args = ap.parse_args(argv)
+    repo = args.repo.resolve()
+    _ROOT[0] = repo
     if args.all:
-        paths = [p for _kind, p in iter_data_files()]
+        paths = [p for _kind, p in iter_data_files(repo / "data")]
     elif args.paths:
         paths = [Path(p) for p in args.paths]
     known = None
     if not args.all and not args.paths:
-        paths = changed_records(args.base or default_base())
+        paths = changed_records(args.base or default_base(), repo)
         if paths is None:
             print("could not take the diff against the base", file=sys.stderr)
             return 2
-        known = base_quotes(args.base or default_base(), paths)
+        known = base_quotes(args.base or default_base(), paths, repo)
     if fetch is None:
         if httpx is None:
             print("httpx is required to fetch the cited pages", file=sys.stderr)

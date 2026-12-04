@@ -45,6 +45,11 @@ def parse_frontmatter_text(text):
 # and Google held back crawling new pages). Anywhere else (Jr, local runs, tests) every call reads the disk.
 _PARSED: dict = {}
 _FILES: dict = {}
+# Everywhere else (Jr, local runs, CI) the file is still read on every call, but the YAML parse is reused when the
+# text is byte-for-byte the same, so a changed file is always re-parsed and an unchanged one is never parsed twice
+# (2026-12-04: CI re-parsed ~550 files per name lookup; three intent tests took 6+ min of a 31 min run).
+_BY_TEXT: dict = {}
+_BY_TEXT_MAX = 20000
 
 
 def _immutable() -> bool:
@@ -59,12 +64,19 @@ def parse_frontmatter(path):
         fm, body = _PARSED[key]
         return copy.deepcopy(fm), body
     text = Path(path).read_text(encoding="utf-8")
+    if not _immutable() and text in _BY_TEXT:
+        fm, body = _BY_TEXT[text]
+        return copy.deepcopy(fm), body
     try:
         fm, body = parse_frontmatter_text(text)
     except ValueError as e:
         raise ValueError(f"{path}: {e}") from e
     if _immutable():
         _PARSED[key] = (copy.deepcopy(fm), body)
+    else:
+        if len(_BY_TEXT) >= _BY_TEXT_MAX:
+            _BY_TEXT.clear()
+        _BY_TEXT[text] = (copy.deepcopy(fm), body)
     return fm, body
 
 

@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { fetchAllPartsResult, fetchFirmwareList } from "@/lib/api-server";
 import { SITE_URL } from "@/lib/site";
-import { staticContentRoutes } from "@/lib/sitemap-routes";
+import { catalogRoutes, staticContentRoutes } from "@/lib/sitemap-routes";
+import { readDataLastmod } from "@/lib/sitemap-lastmod";
 import { isFirmware, isPart, validateCatalogCollection } from "@/lib/atlas-load";
 
 // Rendered on request (never at build time — the Python API is not running
@@ -27,27 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     throw new Error("Catalog API returned an empty collection; refusing to publish an incomplete sitemap");
   }
 
-  const partRoutes: MetadataRoute.Sitemap = parts.map((part) => ({
-    url: `${SITE_URL}/parts/${encodeURIComponent(part.id)}`,
-    changeFrequency: "weekly",
-    priority: part.type === "board" ? 0.8 : 0.7,
-  }));
-
-  // One hub per vendor/brand slug found in the records.
-  const brands = [...new Set(parts.map((part) => part.vendor_or_brand))];
-  const brandRoutes: MetadataRoute.Sitemap = brands
-    .sort((a, b) => a.localeCompare(b))
-    .map((brand) => ({
-      url: `${SITE_URL}/brands/${encodeURIComponent(brand)}`,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    }));
-
-  const firmwareRoutes: MetadataRoute.Sitemap = firmware.map((fw) => ({
-    url: `${SITE_URL}/firmware/${encodeURIComponent(fw.id)}`,
-    changeFrequency: "weekly",
-    priority: 0.6,
-  }));
+  const { partRoutes, brandRoutes, firmwareRoutes } = catalogRoutes(SITE_URL, parts, firmware, readDataLastmod());
 
   // /compare is noindex (a client-rendered tool), so it is no longer listed here.
   const staticRoutes: MetadataRoute.Sitemap = [

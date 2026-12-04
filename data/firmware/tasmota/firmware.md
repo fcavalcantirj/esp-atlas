@@ -38,6 +38,10 @@ popularity:
   as_of: '2026-11-07'
   github_repo_id: 80286288
   github_as_of: '2026-11-07T15:00:55Z'
+logo:
+  kind: "readme-image"
+  url: "https://raw.githubusercontent.com/arendst/Tasmota/cf3e2595eb3cb86908c8c6ed515e0a424e2c79fc/tools/logo/TASMOTA_FullLogo_Vector.svg"
+  sha: "cf3e2595eb3cb86908c8c6ed515e0a424e2c79fc"
 sources:
 - field: '*'
   url: https://github.com/arendst/Tasmota
@@ -78,6 +82,9 @@ sources:
 - field: popularity.stars
   url: https://github.com/arendst/Tasmota
   verified: '2026-11-07'
+- field: logo
+  url: "https://github.com/arendst/Tasmota/blob/cf3e2595eb3cb86908c8c6ed515e0a424e2c79fc/README.md"
+  verified: '2026-11-30'
 summary: "Tasmota is an alternative open\u2011source firmware for ESP8266 and ESP32\
   \ based devices that offers easy web\u2011UI configuration, OTA updates, automation\
   \ via timers or rules, and fully local control through MQTT, HTTP, Serial or KNX."

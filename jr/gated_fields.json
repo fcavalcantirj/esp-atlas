@@ -1,0 +1,8 @@
+{
+  "_doc": "The board fields a machine may publish without a person: each one's resolver passed its adversarial suite. Read by jr/board_backfill.GATED_FIELDS and so by scripts/check_claims.BACKFILL_FIELDS. HUMAN-ONLY (scripts/code_canary.HUMAN_ONLY): widening it widens the trusted gate.",
+  "fields": [
+    "usb_serial",
+    "download_mode",
+    "getting_started"
+  ]
+}

@@ -841,3 +841,53 @@ def test_a_timeout_marker_from_the_coordinator_on_the_runner_counts():
     pr = {"labels": [{"name": "jr-timeout"}],
           "comments": [{"body": "<!-- jr-data-merge timeout -->\nClosed by jr-data-merge", "author": {"login": "espatlas-jr"}}]}
     assert pending_prs.coordinator_timeout(pr) is True
+
+
+# --- Jr's own 72 h expiry: a 7-day cooldown, not a veto and not an immediate re-queue (slice 1, 2026-11-29) -------
+EXPIRED = "<!-- jr-timeout reason=expired -->"
+
+
+def _expired(days_ago, **kw):
+    return _timed_out(closedAt=_iso(NOW - timedelta(days=days_ago)),
+                      comments=[{"author": {"login": "espatlas-jr"},
+                                 "body": MARKER + "\n" + EXPIRED + "\nJr closes this tick PR after 72 h."}], **kw)
+
+
+def test_an_expired_close_holds_its_firmware_for_seven_days_as_a_cooldown():
+    hold = pending_prs.build([], [_expired(1)], NOW).hold("newtool")
+    assert hold and hold.state == pending_prs.COOLDOWN and hold.reason == "cooldown" and hold.pr_ref == "#1990"
+    assert hold.until == NOW - timedelta(days=1) + timedelta(days=pending_prs.EXPIRED_HOLD_DAYS)
+    assert "cooldown until" in hold.note
+    assert pending_prs.EXPIRED_HOLD_DAYS == 7
+
+
+def test_the_cooldown_releases_on_day_eight():
+    assert pending_prs.build([], [_expired(7, )], NOW - timedelta(seconds=1)).hold("newtool") is not None
+    assert pending_prs.build([], [_expired(7)], NOW + timedelta(seconds=1)).hold("newtool") is None
+    assert pending_prs.build([], [_expired(8)], NOW).hold("newtool") is None
+
+
+def test_a_coordinator_timeout_without_the_reason_still_re_queues_at_once():
+    assert pending_prs.build([], [_timed_out()], NOW).hold("newtool") is None
+    assert not pending_prs.expired_timeout(_timed_out())
+
+
+def test_the_reason_counts_only_inside_the_coordinators_own_marker_comment():
+    person = _timed_out(comments=[{"author": {"login": "github-actions"}, "body": MARKER},
+                                  {"author": {"login": "fcavalcantirj"}, "body": EXPIRED}])
+    assert pending_prs.build([], [person], NOW).hold("newtool") is None         # a plain re-queue
+    unlabelled = _expired(1, labels=[])
+    hold = pending_prs.build([], [unlabelled], NOW).hold("newtool")
+    assert hold and hold.state == pending_prs.VETOED                             # no label: a person's close
+
+
+def test_a_persons_close_is_still_a_thirty_day_veto_and_outlasts_a_cooldown():
+    veto = _pr(1478, NEWTOOL_PR_FILES, closedAt=_iso(NOW - timedelta(days=2)), mergedAt=None)
+    hold = pending_prs.build([], [_expired(1), veto], NOW).hold("newtool")
+    assert hold.state == pending_prs.VETOED and hold.pr_ref == "#1478"
+    assert hold.until == NOW - timedelta(days=2) + timedelta(days=pending_prs.VETO_TTL_DAYS)
+
+
+def test_an_open_pr_wins_over_a_cooldown():
+    hold = pending_prs.build([OPEN], [_expired(1)], NOW).hold("newtool")
+    assert hold.state == pending_prs.OPEN and hold.pr_ref == "#1500"

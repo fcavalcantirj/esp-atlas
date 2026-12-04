@@ -71,6 +71,25 @@ def test_dead_and_stalled_lanes_from_the_measured_shape():
     assert yl.summary(y) == "yield backfill 0/72u firmware 24/72u topics 0/48u (24 ticks)"
 
 
+# --- each lane judged over its own stall window (stall:topics 6dc6d10ac1fe-2, 2026-11-29) ----------------
+# steering.json sets yield.topics_stall_ticks 48, but every lane was judged over stall_ticks 24: topics, which
+# authors about one record a day (produced 11-27T10, 11-28T09, 11-29T10), opened a stall on a 24-tick gap.
+YCFG = {"window_ticks": 24, "floor_units": 1, "stall_ticks": 24, "topics_stall_ticks": 48}
+
+
+def test_topics_is_judged_over_topics_stall_ticks_and_the_others_over_stall_ticks():
+    rows = ledger(50)
+    next(r for r in rows if r["stage"] == "admit_topics" and r["tick"] == "2026-11-16T22:00Z")["produced"] = 1   # 25 ticks ago
+    s = yl.stall(rows, NOW, YCFG)
+    assert s["lanes"] == ["backfill", "firmware"] and s["stall_ticks"] == {"backfill": 24, "firmware": 24}
+    assert s["yields"]["backfill"] == {"ticks": 24, "units": 72, "produced": 0} and s["yields"]["ticks_in_window"] == {"backfill": 24, "firmware": 24}
+    assert yl.stall(ledger(47), NOW, YCFG)["lanes"] == ["backfill", "firmware"]          # topics' window not full yet
+    silent = yl.stall(ledger(48), NOW, YCFG)
+    assert silent["lanes"] == ["backfill", "firmware", "topics"] and silent["stall_ticks"]["topics"] == 48
+    assert silent["yields"]["topics"] == {"ticks": 48, "units": 96, "produced": 0} and silent["yields"]["ticks_in_window"]["topics"] == 48
+    assert yl.stall(ledger(30, boardmap=1, backfill=1, topics=1), NOW, YCFG) is None
+
+
 # --- rows an open tick PR holds (stall:topics, 2026-11-19) ---------------------------------------------
 # A tick that produced opens a jr-review PR and its yield row waits there with it; main's ledger only ever
 # saw the silent ticks, so topics read 0/48u while #1828, #1875 and #1895 had authored 4 records.

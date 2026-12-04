@@ -27,6 +27,10 @@ popularity:
   stars: 6
   forks: 1
   as_of: '2026-09-20'
+logo:
+  kind: "emoji"
+  emoji: "🦆"
+  sha: "6ca3017b67168a1d82217a66f92f0e1015b07ed2"
 sources:
 - field: '*'
   url: https://github.com/M5RogueOps/M5StickS3-RogueDuck
@@ -37,6 +41,9 @@ sources:
 - field: summary
   url: https://github.com/M5RogueOps/M5StickS3-RogueDuck
   verified: '2026-09-20'
+- field: logo
+  url: "https://github.com/M5RogueOps/M5StickS3-RogueDuck/blob/6ca3017b67168a1d82217a66f92f0e1015b07ed2/README.md"
+  verified: '2026-11-30'
 summary: "RogueDuck V2.1 is a custom firmware for the M5Stack StickS3 that turns the\
   \ device into a dual\u2011mode (AP\u202F+\u202FSTA) USB HID BadUSB platform with\
   \ a mobile\u2011first web interface for uploading, editing, and executing DuckyScript\

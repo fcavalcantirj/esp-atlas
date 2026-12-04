@@ -919,3 +919,37 @@ def test_a_build_file_naming_only_a_generic_target_is_still_no_board_evidence(ro
     res = stage_admit.run(ctx, budget=3, raw=_ini_raw(GENERIC_INI))
     assert res.admitted == 0 and res.rejects.get("no_board_evidence") == 1
     assert not (root / "data/firmware/any").exists()
+
+
+def test_a_repo_renamed_upstream_after_its_decision_is_paid_once_then_never_again(root, monkeypatch):
+    """2026-11-30, "Jr admit stalled: backlog 1 undecided (top: jsaludes/spaceu-cardcomm, 80 downloads)":
+    the record was written under the OLD path (urieldeveloper/spaceu-cardcomm, below_floor, live) and the
+    Launcher now lists the NEW path; both resolve to GitHub id 904138510. The queue looks the new path up,
+    finds nothing, pays one meta fetch; the id gate sees the live decision and records nothing, so the same
+    repo led the backlog every tick. The paid fetch PROVES the identity (same repo_id): the new path is
+    aliased onto the record, and the next tick decides it for free."""
+    path = root / "jr" / "proposed_ledger.json"
+    memory.record_rejected("spaceu", "old/spaceu", "below_floor: 2 stars / 0 forks", ttl_days=30,
+                           repo_id=4242, path=path, now=NOW)
+    monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Spaceu", "https://github.com/new/spaceu", download=80)])
+    metas = {"repos/new/spaceu": _meta("new/spaceu", stars=2, forks=0, rid=4242)}
+    ctx, asked = _counting_ctx(root, metas, Budget(max_calls=150, clock=lambda: 0.0))
+    first = stage_admit.run(ctx, budget=3)
+    assert _paid(asked, "new/spaceu") == 1 and first.backlog == 1
+    ctx, asked = _counting_ctx(root, metas, Budget(max_calls=150, clock=lambda: 0.0))
+    second = stage_admit.run(ctx, budget=3)
+    assert _paid(asked, "new/spaceu") == 0 and second.backlog == 0
+    rec = memory.lookup(memory.load(path), repo="new/spaceu")
+    assert rec and rec["id"] == "spaceu" and rec["status"] == "rejected"      # the decision itself is unchanged
+
+
+def test_a_namesake_under_another_repo_id_is_never_aliased(root, monkeypatch):
+    path = root / "jr" / "proposed_ledger.json"
+    memory.record_rejected("spaceu", "old/spaceu", "below_floor: 2 stars / 0 forks", ttl_days=30,
+                           repo_id=4242, path=path, now=NOW)
+    monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Spaceu", "https://github.com/other/spaceu", download=80)])
+    metas = {"repos/other/spaceu": _meta("other/spaceu", stars=2, forks=0, rid=777)}
+    ctx, _asked = _counting_ctx(root, metas, Budget(max_calls=150, clock=lambda: 0.0))
+    stage_admit.run(ctx, budget=3)
+    rec = memory.lookup(memory.load(path), repo="other/spaceu")
+    assert rec is None or rec.get("repo_id") != 4242

@@ -139,3 +139,12 @@ def test_the_switch_is_read_from_main_never_from_the_prs_tree(tmp_path):
     p = demand_canary.trusted_autonomy("main", tmp_path)
     assert __import__("json").loads(p.read_text()) == {"demand_automerge": False, "tick_automerge": False}
     assert not demand_canary.trusted_autonomy("no-such-ref", tmp_path).exists()
+
+
+def test_every_tick_bookkeeping_path_is_inside_the_canary_scope():
+    """#2301 review: a path the tick writes as bookkeeping (jr/review_routing.py) rides review-routed tick PRs too; one
+    missing from TICK_SCOPE made every such PR out_of_scope for the canary (docs/lab/queue.json)."""
+    import review_routing as rr
+    import tick_canary as tc
+    for p in rr.BOOKKEEPING_FILES + rr.BOOKKEEPING_DIRS:
+        assert any(p == s or p.startswith(s) for s in tc.TICK_SCOPE if s.endswith("/")) or p in tc.TICK_SCOPE, p

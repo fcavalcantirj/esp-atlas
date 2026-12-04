@@ -1,0 +1,458 @@
+{
+ "calls": 13,
+ "errors": 0,
+ "fetched": "2026-12-02",
+ "notes": [],
+ "ref": "main",
+ "repo": "Builty/TonexOneController",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": [
+   "bootloader_polar-max",
+   "bootloader_polar-max-v2",
+   "bootloader_polar-mini",
+   "bootloader_polar-mini-v2",
+   "bootloader_polar-pico",
+   "bootloader_polar-plus",
+   "bootloader_polar-plus-v2",
+   "bootloader_polar-pro",
+   "ota_polar-max",
+   "ota_polar-max-v2",
+   "ota_polar-mini",
+   "ota_polar-mini-v2",
+   "ota_polar-pico",
+   "ota_polar-plus",
+   "ota_polar-plus-v2",
+   "ota_polar-pro",
+   "partitions_polar-max",
+   "partitions_polar-max-v2",
+   "partitions_polar-mini",
+   "partitions_polar-mini-v2",
+   "partitions_polar-pico",
+   "partitions_polar-plus",
+   "partitions_polar-plus-v2",
+   "partitions_polar-pro",
+   "polar-max",
+   "polar-max-v2",
+   "polar-mini",
+   "polar-mini-v2",
+   "polar-pico",
+   "polar-plus",
+   "polar-plus-v2",
+   "polar-pro",
+   "skins_polar-max",
+   "skins_polar-max-v2"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "bootloader_polar-max-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader_polar-max-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/bootloader_polar-max-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "bootloader_polar-max_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader_polar-max",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/bootloader_polar-max_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "bootloader_polar-mini-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader_polar-mini-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/bootloader_polar-mini-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "bootloader_polar-mini_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader_polar-mini",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/bootloader_polar-mini_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "bootloader_polar-pico_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader_polar-pico",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/bootloader_polar-pico_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "bootloader_polar-plus-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader_polar-plus-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/bootloader_polar-plus-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "bootloader_polar-plus_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader_polar-plus",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/bootloader_polar-plus_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "bootloader_polar-pro_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader_polar-pro",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/bootloader_polar-pro_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "ota_polar-max-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ota_polar-max-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/ota_polar-max-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "ota_polar-max_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ota_polar-max",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/ota_polar-max_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "ota_polar-mini-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ota_polar-mini-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/ota_polar-mini-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "ota_polar-mini_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ota_polar-mini",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/ota_polar-mini_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "ota_polar-pico_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ota_polar-pico",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/ota_polar-pico_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "ota_polar-plus-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ota_polar-plus-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/ota_polar-plus-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "ota_polar-plus_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ota_polar-plus",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/ota_polar-plus_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "ota_polar-pro_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ota_polar-pro",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/ota_polar-pro_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "partitions_polar-max-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "partitions_polar-max-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/partitions_polar-max-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "partitions_polar-max_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "partitions_polar-max",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/partitions_polar-max_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "partitions_polar-mini-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "partitions_polar-mini-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/partitions_polar-mini-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "partitions_polar-mini_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "partitions_polar-mini",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/partitions_polar-mini_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "partitions_polar-pico_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "partitions_polar-pico",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/partitions_polar-pico_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "partitions_polar-plus-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "partitions_polar-plus-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/partitions_polar-plus-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "partitions_polar-plus_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "partitions_polar-plus",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/partitions_polar-plus_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "partitions_polar-pro_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "partitions_polar-pro",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/partitions_polar-pro_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "polar-max-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "polar-max-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/polar-max-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "polar-max_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "polar-max",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/polar-max_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "polar-mini-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "polar-mini-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/polar-mini-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "polar-mini_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "polar-mini",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/polar-mini_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "polar-pico_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "polar-pico",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/polar-pico_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "polar-plus-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "polar-plus-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/polar-plus-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "polar-plus_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "polar-plus",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/polar-plus_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "polar-pro_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "polar-pro",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/polar-pro_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "skins_polar-max-v2_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "skins_polar-max-v2",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/skins_polar-max-v2_2.5.0.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "skins_polar-max_2.5.0.2.bin",
+    "release": "V2.5.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "skins_polar-max",
+   "url": "https://github.com/Builty/TonexOneController/releases/download/V2.5.0.2/skins_polar-max_2.5.0.2.bin"
+  }
+ ]
+}

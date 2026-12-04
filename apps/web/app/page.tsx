@@ -1,119 +1,97 @@
 import type { Metadata } from "next";
-import BrowseSection, { type BrowseItem } from "@/components/BrowseSection";
+import Link from "next/link";
+import { connection } from "next/server";
+import FirmwareGrid from "@/components/FirmwareGrid";
 import HomeView from "@/components/HomeView";
 import JsonLd from "@/components/JsonLd";
-import { fetchAllParts, fetchExamples, fetchFacets, fetchFirmwareList } from "@/lib/api-server";
-import { boardsLabel, compactCount, repositorySnapshot } from "@/lib/format";
-import { selectPopularFirmware } from "@/lib/popular-firmware";
-
+import BoardRow from "@/components/home/BoardRow";
+import { boardPicture, consoleBoard, type ConsoleBoard } from "@/components/home/BoardPhoto";
+import FlashConsole, { type ConsoleState } from "@/components/home/FlashConsole";
+import type { FirmwareExample } from "@/lib/api";
+import {
+  fetchAllParts, fetchAllRecipes, fetchExamples, fetchFacets, fetchFirmware, fetchPartDetail, fetchStatus,
+} from "@/lib/api-server";
+import { readChanges, weekCounts } from "@/lib/changes";
+import { handoffFor, UNKNOWN_HANDOFF } from "@/lib/esp-web-tools";
+import { boardChoices, boardFirmwareCounts, defaultPair, parseNewest, railFirmware, topBoards } from "@/lib/home-console";
+import { orderHomeFirmware, readHomeOrder } from "@/lib/home-order";
 import { homeGraph } from "@/lib/structured-data";
 
-// Incremental static: the example chips and the browse links below the wizard
-// are rendered from the
-// API's examples, facets (counts) and part list (names), all cached underneath, and the
-// page is regenerated every five minutes. At build time the API is not running,
-// so the first static render omits the section; the first request after deploy
-// fills it in. Nothing here throws — a cold API degrades to "no browse links".
-export const revalidate = 300;
-
+// The home, an information-architecture redesign (docs/handovers/2026-12-01-home-revamp/IA-r1.md; the owner chose the
+// "Bold" Flash Console, 2026-12-03). Three jobs, one section each, and nothing on top:
+//   1. the flash console: run firmware X on board Y (the pre-filled pair comes from the records, lib/home-console.ts);
+//   2. the firmware roll: the 12 most-wanted firmware (home-order.json, unchanged);
+//   3. by board: the boards with the most firmware, with their cited pictures.
+// What left the home is one link away: the shelves (/firmware), the spec wizard (/wizard), chips (/socs), brands (/brands).
+// Rendered at request time (connection()), never the build page; every catalog fetch keeps its Data Cache entry, and a
+// cold API degrades section by section, never by throwing.
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-function pluralParts(n: number, where: string): string {
-  return `${n} ${n === 1 ? "part" : "parts"} ${where}`;
-}
+const CONSOLE_BOARDS = 6;
+const ROW_BOARDS = 6;
 
 export default async function Home() {
-  const [facets, parts, examples, firmwareResult] = await Promise.all([
-    fetchFacets(),
-    fetchAllParts(),
-    fetchExamples(),
-    fetchFirmwareList(),
+  await connection();
+  const [examples, facets, parts, recipesResult, status] = await Promise.all([
+    fetchExamples(), fetchFacets(), fetchAllParts(), fetchAllRecipes(), fetchStatus(),
   ]);
+  const exampleList = examples.status === "ok" ? examples.data.results : [];
+  const firmwareExamples = exampleList.filter((e): e is FirmwareExample => e.kind === "firmware");
+  const recipes = recipesResult.status === "ok" ? recipesResult.data.results : [];
+  const cards = orderHomeFirmware(exampleList, readHomeOrder());
+  const counts = boardFirmwareCounts(recipes);
+  const boardNames = Object.fromEntries(parts.filter((p) => p.type === "board").map((p) => [p.id, p.name]));
+  const changes = readChanges();
+  const boardTotal = facets.status === "ok" ? facets.data.type.find((f) => f.value === "board")?.count ?? null : null;
 
-  // /facets.soc_ref is the core's count per chip (the chip's own record and its
-  // modules included — hence "parts", never "boards"), already sorted by count;
-  // the part list supplies the display name for each id.
-  const socName = new Map(parts.filter((p) => p.type === "soc").map((p) => [p.id, p.name]));
-  const chips: BrowseItem[] =
-    facets.status === "ok"
-      ? facets.data.soc_ref
-          .filter((f) => socName.has(f.value))
-          .map((f) => ({
-            href: `/parts/${encodeURIComponent(f.value)}`,
-            name: socName.get(f.value)!,
-            note: pluralParts(f.count, "on this chip"),
-            partId: f.value,
-            partType: "soc",
-          }))
-      : [];
+  // The console's pre-filled pair and the boards it steps through before anyone touches it.
+  const pair = defaultPair(cards.map((c) => c.example.firmware), recipes, counts);
+  let initial: ConsoleState | null = null;
+  if (pair) {
+    const choices = boardChoices(recipes.filter((r) => r.firmware === pair.firmware), counts);
+    const order = [pair.board, ...choices.map((r) => r.board).filter((b) => b !== pair.board)].slice(0, CONSOLE_BOARDS);
+    const [record, ...details] = await Promise.all([fetchFirmware(pair.firmware), ...order.map((id) => fetchPartDetail(id))]);
+    const boards: ConsoleBoard[] = details.flatMap((d) => (d.status === "ok" ? [consoleBoard(d.data)] : []));
+    if (boards[0]?.id === pair.board) {
+      initial = { firmware: pair.firmware, recipes: recipes.filter((r) => r.firmware === pair.firmware), boards,
+        handoff: record.status === "ok" ? handoffFor(record.data) : UNKNOWN_HANDOFF };
+    }
+  }
 
-  // /facets.vendor_or_brand → the brand hubs (F5); counts are the core's.
-  const brands: BrowseItem[] =
-    facets.status === "ok"
-      ? facets.data.vendor_or_brand.map((f) => ({
-          href: `/brands/${encodeURIComponent(f.value)}`,
-          name: f.display_name,
-          note: pluralParts(f.count, "from this brand"),
-          partId: f.value,
-          partType: "brand",
-        }))
-      : [];
-
-  // Above-the-fold passive discovery for the home visitor who never types
-  // into HomeView's search box: the API's own firmware list, ranked by cited
-  // popularity (never fabricated -- selectPopularFirmware excludes anything
-  // with no stars and no boards signal). A cold/empty fetch degrades to no
-  // shelf, same idiom as the chip/brand sections below.
-  const popularFirmware: BrowseItem[] =
-    firmwareResult.status === "ok"
-      ? selectPopularFirmware(firmwareResult.data.results).map((fw) => {
-          const stars = fw.popularity?.stars;
-          const boards = boardsLabel(fw.boards);
-          const starsNote = stars != null && stars > 0 ? `★ ${compactCount(stars)}` : null;
-          return {
-            href: `/firmware/${encodeURIComponent(fw.id)}`,
-            name: fw.name,
-            note: [starsNote, boards, starsNote && fw.popularity ? repositorySnapshot(fw.popularity) : null].filter(Boolean).join(" · "),
-            partId: fw.id,
-            partType: "firmware",
-          };
-        })
-      : [];
+  // By board: the boards with the most firmware, each with its cited picture (or none).
+  const rowIds = topBoards(counts, ROW_BOARDS);
+  const rowDetails = await Promise.all(rowIds.map((id) => fetchPartDetail(id)));
+  const rowBoards = rowIds.flatMap((id, i) => {
+    const d = rowDetails[i];
+    const name = boardNames[id] ?? (d.status === "ok" ? d.data.name : id);
+    return [{ ...boardPicture(id, name, d.status === "ok" ? d.data.frontmatter : null), firmware: counts.get(id) ?? 0 }];
+  });
 
   return (
-    <main id="main" className="container container--wide" tabIndex={-1}>
+    <main id="main" className="container container--wide home-console" tabIndex={-1}>
       <JsonLd data={homeGraph()} />
-      <div className="home-intro">
-        <h1>What do you want to build with ESP32?</h1>
-        <p>
-          Every ESP32 SoC, module and dev board in one place, every spec cited to an official datasheet. Say what you
-          want to build or run and get the parts that fit — nothing guessed, nothing invented.
-        </p>
-      </div>
-      <HomeView examples={examples.status === "ok" ? examples.data.results : []} />
-      <BrowseSection
-        id="browse-firmware"
-        title="Popular firmware"
-        hint="The most-starred flashable projects in the atlas, with the boards they have recipes for, each labelled by trust tier."
-        items={popularFirmware}
-        origin="popular_firmware"
+      <FlashConsole
+        firmware={cards.map((c) => c.example)}
+        initial={initial}
+        firmwareCounts={Object.fromEntries(counts)}
+        boardNames={boardNames}
+        live={{
+          firmware: firmwareExamples.length,
+          boards: boardTotal,
+          recipes: recipes.length,
+          newest: status.status === "ok" ? parseNewest(status.data) : null,
+          week: changes ? weekCounts(changes) : null,
+        }}
       />
-      <BrowseSection
-        id="browse-chip"
-        title="Browse by chip"
-        hint="Every SoC in the atlas, with the modules and boards built on it."
-        items={chips}
-        origin="browse"
-      />
-      <BrowseSection
-        id="browse-brand"
-        title="Browse by brand"
-        hint="Every vendor and brand in the atlas, with the boards and modules they make."
-        items={brands}
-        origin="brand"
-      />
+      <FirmwareGrid cards={cards} rails={[...railFirmware(recipes)]} total={firmwareExamples.length} />
+      <BoardRow boards={rowBoards} total={boardTotal} />
+      {/* The console's typing mode (IA-r1): a question typed here is answered on the home, under the comp's sections. */}
+      <section className="home-ask console-section" aria-labelledby="ask-title">
+        <div className="console-section-head"><h2 id="ask-title" className="console-section-title">Ask</h2></div>
+        <div className="home-ask-body"><HomeView /></div>
+      </section>
     </main>
   );
 }

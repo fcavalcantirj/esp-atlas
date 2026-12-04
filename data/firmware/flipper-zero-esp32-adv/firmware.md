@@ -2,6 +2,7 @@
 id: flipper-zero-esp32-adv
 type: firmware
 name: Flipper Zero Meets Cardputers
+seo_title: "Flipper Zero ESP32 Port \u2014 Flipper Zero Meets Cardputers"
 url: https://github.com/Sor3nt/Flipper-Zero-ESP32-Port
 category: badusb
 maintainer: sor3nt

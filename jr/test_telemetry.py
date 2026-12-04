@@ -801,8 +801,9 @@ def test_breakdown_at_the_row_limit_fails_closed(monkeypatch, tmp_path):
     assert "60 sessions · spam-adjusted unavailable" in message
     assert "📈 28d adjusted engaged sessions: unavailable" in message
     assert not any(line.startswith("🧹") for line in message.splitlines())
-    assert all(a["limit"] == len(WEEK_ROWS) for s, a in calls
-               if s == "GOOGLE_ANALYTICS_RUN_REPORT" and a["dimensions"])
+    breakdowns = [a for s, a in calls if s == "GOOGLE_ANALYTICS_RUN_REPORT"
+                  and [d["name"] for d in a["dimensions"]] == list(telemetry.GA4_SOURCE_DIMS)]
+    assert breakdowns and all(a["limit"] == len(WEEK_ROWS) for a in breakdowns)   # the spam breakdowns, not other reports
 
 
 def test_breakdown_whose_row_count_exceeds_the_returned_rows_fails_closed(monkeypatch, tmp_path):
@@ -816,3 +817,37 @@ def test_breakdown_with_a_matching_row_count_is_used(monkeypatch, tmp_path):
     fake = _rule_fake_ex([], EVERY_WINDOW, row_count=len(WEEK_ROWS))
     message = _run_digest(monkeypatch, tmp_path, fake)
     assert "spam-adjusted 20 sessions / 16 engaged sessions" in message
+
+
+# --- flash outcomes by result and stage (site-360 leftovers S6, 2026-11-29) ---------------------------------------
+# apps/web sends flash_outcome {result, stage} (#2201). Its values are reportable only once `result` and `stage` are
+# GA4 custom dimensions; until then GA4 refuses the report, and the digest says so instead of failing.
+
+def _flash_report(rows):
+    return {"rows": [{"dimensionValues": [{"value": r}, {"value": s}], "metricValues": [{"value": str(n)}]}
+                     for r, s, n in rows]}
+
+
+def test_flash_outcomes_are_counted_by_result(monkeypatch):
+    import telemetry
+    calls = []
+    def ex(slug, args):
+        calls.append(args)
+        return _flash_report([("no_port", "port_picker", 5), ("success", "finished", 3), ("not_started", "none", 2),
+                              ("success", "finished", 1)])
+    line = telemetry._flash_outcome_lines("2026-11-22", "2026-11-28", ex=ex)
+    assert line == ["⚡ Flash outcomes: no_port 5 · success 4 · not_started 2 (11)"]
+    req = calls[0]
+    assert [d["name"] for d in req["dimensions"]] == ["customEvent:result", "customEvent:stage"]
+    assert req["dimensionFilter"]["filter"] == {"fieldName": "eventName", "stringFilter": {"value": "flash_outcome"}}
+
+
+def test_unregistered_dimensions_or_no_outcome_read_as_a_line_never_a_failure():
+    import telemetry
+    def refused(slug, args):
+        raise RuntimeError("Field customEvent:result is not a valid dimension")
+    assert telemetry._flash_outcome_lines("a", "b", ex=refused) == [
+        "⚡ Flash outcomes: `result`/`stage` are not registered as GA4 custom dimensions yet"]
+    assert telemetry._flash_outcome_lines("a", "b", ex=lambda s, a: {"rows": []}) == ["⚡ Flash outcomes: none this window"]
+    assert telemetry._flash_outcome_lines("a", "b", ex=lambda s, a: None) == [
+        "⚡ Flash outcomes: `result`/`stage` are not registered as GA4 custom dimensions yet"]

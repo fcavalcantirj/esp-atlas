@@ -56,6 +56,18 @@ def test_the_launcher_claims_a_stall_incident_like_a_ci_one(tmp_path):
     assert rec["context"]["failed"] == "backfill produced nothing over 24 ticks"
 
 
+def test_a_lane_with_its_own_stall_window_says_that_window(tmp_path):
+    """jr/yield_ledger.stall gives stall_ticks and ticks_in_window per lane (topics: topics_stall_ticks 48)."""
+    store = cw.Store(tmp_path / "incidents.json")
+    topics = {"ticks": 48, "units": 96, "produced": 0}
+    stall = {"lanes": ["topics"], "stall_ticks": {"topics": 48}, "yields": {"topics": topics, "ticks_in_window": {"topics": 48}}}
+    cw.stall_watch(store, stall, Y, NOW, stages=STAGES)
+    rec = store.claim(LATER)
+    assert rec["context"]["failed"] == "topics produced nothing over 48 ticks"
+    ev = rec["context"]["evidence"]
+    assert ev["stall_ticks"] == 48 and ev["window"] == 48 and ev["yield"] == topics
+
+
 def test_dry_run_records_nothing_and_no_stall_records_nothing(tmp_path):
     store = cw.Store(tmp_path / "incidents.json")
     out = cw.stall_watch(store, STALL, Y, NOW, dry_run=True)

@@ -77,7 +77,7 @@ def yield_caps(yields: dict | None, window_ticks: int, floor_units: int = 1) -> 
 
 def allocate(boards_pct: float, budget_units: int, need_backfill: int | None = None,
              need_firmware: int | None = None, bias: float = 0.0, yields: dict | None = None,
-             window_ticks: int = 24, floor_units: int = 1) -> dict:
+             window_ticks: int = 24, floor_units: int = 1, yield_share: float | None = None) -> dict:
     """Split `budget_units` between finite backfill and the infinite firmware drain.
 
     The band sets the first split (backfill gets round(units * share), firmware the rest, so
@@ -96,7 +96,10 @@ def allocate(boards_pct: float, budget_units: int, need_backfill: int | None = N
     allocation so it only ever *restrains the steer* and never raises the gauge's base split —
     which keeps `bias=0.0` identical to today. At 100% (no finite work) the floor is released."""
     units = max(0, int(budget_units))
-    share = _backfill_share(boards_pct)
+    # The lane yield wire (jr/lane_yield.py, docs/DARK-FACTORY.md §③): once COMPLETE and GROW both have a measured
+    # 14-day yield, their proportion (already clamped to [FLOOR_SHARE, CAP_SHARE]) replaces the gauge band as the base
+    # share; everything below (the steer, the finite floor, the yield and demand caps) applies unchanged. None = the band.
+    share = _backfill_share(boards_pct) if yield_share is None else float(yield_share)
     base_backfill = round(units * share)
 
     bias = max(-TILT_MAX, min(TILT_MAX, float(bias)))       # clamp: the steer can never exceed TILT_MAX
