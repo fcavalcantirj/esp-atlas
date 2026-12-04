@@ -5,6 +5,7 @@ import shutil
 
 import pytest
 
+import admit_sources
 import demand_closure
 import derive
 import device_evidence
@@ -18,6 +19,15 @@ def _isolated_tick_lock(tmp_path, monkeypatch):
     """Every real-run tick under pytest takes its overlap lock in tmp_path, never the box's lock
     file: a test run must neither block nor be blocked by a live hourly tick on the same machine."""
     monkeypatch.setattr(tick, "DEFAULT_TICK_LOCK", tmp_path / "jr-tick-run.lock")
+
+
+@pytest.fixture(autouse=True)
+def _no_ewt_source(request, monkeypatch):
+    """The admit lane's esp-web-tools manifest source (jr/admit_sources.py) costs one search call per tick:
+    off for every test except jr/test_admit_sources.py, which tests it, so the other suites keep their exact
+    call counts and summaries."""
+    if request.module.__name__ != "test_admit_sources":
+        monkeypatch.setattr(admit_sources, "fetch_ewt", lambda gh, now, src: ([], None))
 
 
 @pytest.fixture(autouse=True)
