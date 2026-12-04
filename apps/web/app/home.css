@@ -58,9 +58,45 @@
 /* The board slot is the reference's inverted box. */
 .console-slot--board select { background-color: var(--fg); color: var(--bg); padding-inline: 0.35em 1.3em; }
 .console-slot select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The open menu (owner, 2026-12-04: the native macOS menu inherited the sentence's 3 rem capitals). Where the browser
+   supports a styleable select (Chrome 135+), the menu is the comp's framed mono list; elsewhere the platform's own
+   picker stays (iOS sheet, Safari, Firefox). */
+@supports (appearance: base-select) {
+  .console-slot select, .console-slot select::picker(select) { appearance: base-select; }
+  .console-slot select::picker-icon { display: none; }
+  .console-slot select::picker(select) {
+    min-width: 16rem;
+    max-height: min(60vh, 26rem);
+    overflow-y: auto;
+    margin-top: 0.4rem;
+    padding: 0.3rem 0;
+    border: 1px solid var(--fg);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: 0 0.6rem 1.6rem color-mix(in srgb, var(--fg) 18%, transparent);
+  }
+  .console-slot select option {
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+    font-family: var(--font-data);
+    font-size: var(--t-sm);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .console-slot select option::checkmark { content: "▸"; color: var(--accent); }
+  .console-slot select option:hover, .console-slot select option:focus-visible { background: var(--fg); color: var(--bg); outline: 0; }
+  .console-slot select option:checked { font-weight: 700; }
+}
 .console-slot select:disabled { cursor: progress; opacity: 0.7; }
 .console-wheel { flex: none; width: 2rem; height: 2rem; fill: var(--fg); font-family: var(--font-data); }
-.console-wheel.is-busy { animation: console-spin 0.9s steps(12) infinite; transform-origin: 50% 50%; }
+/* The reference's ASCII wheel turns all the time (owner, 2026-12-04: a still wheel read as "out of nowhere"); a request in
+   flight makes it turn faster. prefers-reduced-motion stops it (globals.css). */
+.console-wheel { animation: console-spin 2.4s steps(12) infinite; transform-origin: 50% 50%; }
+.console-wheel.is-busy { animation-duration: 0.9s; }
 @keyframes console-spin { to { transform: rotate(360deg); } }
 
 /* The path FIRMWARE → RECIPE → BOARD: three columns and two dotted links; the dot runs only while a recipe exists. */
@@ -118,7 +154,7 @@
 .console-leader--narrow { display: none; }
 .console-board-caption { display: none; grid-column: 1 / -1; margin-top: 0.4rem; }
 
-.console-link { position: relative; align-self: center; height: 0; margin: 1.6rem 0.75rem 0; border-top: 2px dotted var(--fg); }
+.console-link { position: relative; align-self: center; height: 0; margin: 1.6rem 0 0; border-top: 2px dotted var(--fg); }
 .console-link i {
   position: absolute;
   top: -6px;
@@ -129,8 +165,9 @@
   background: var(--accent);
   opacity: 0.35;
 }
-.console-link.is-live i { opacity: 1; animation: console-dot 2.4s ease-in-out infinite; }
-@keyframes console-dot { 0%, 100% { transform: translateX(-0.6rem); } 50% { transform: translateX(0.6rem); } }
+.console-link.is-live i { opacity: 1; animation: console-dot 3.2s ease-in-out infinite; }
+/* The dot travels the whole link: touching the left box, then the right one (owner, 2026-12-04). */
+@keyframes console-dot { 0%, 100% { left: 0; } 50% { left: calc(100% - 10px); } }
 
 /* The action: the firmware pages' own flash control (FlashAction), drawn as the comp's solid orange button. */
 .console-action { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; margin-top: 1.25rem; }
@@ -339,9 +376,9 @@
   .console-board-caption { display: block; }
   .console-leader--wide { display: none; }
   .console-leader--narrow { display: list-item; }
-  .console-link { margin: 1.2rem 0.1rem 0; border-top-width: 1px; }
+  .console-link { margin: 1.2rem 0 0; border-top-width: 1px; }
   .console-link i { width: 7px; height: 7px; top: -4px; left: calc(50% - 3.5px); }
-  @keyframes console-dot { 0%, 100% { transform: translateX(-0.25rem); } 50% { transform: translateX(0.25rem); } }
+  @keyframes console-dot { 0%, 100% { left: 0; } 50% { left: calc(100% - 7px); } }
   .console-action { gap: 0.4rem 1rem; margin-top: 0.9rem; }
   .flash-console .flash-action .flash-action-summary,
   .flash-console .flash-action:not(.flash-action--browser) .flash-action-summary { padding: 0.5rem 0.7rem; font-size: 0.6875rem; letter-spacing: 0.02em; }
