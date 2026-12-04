@@ -269,6 +269,40 @@ that's a coverage hole to close, not a silent gap.
     holds even while a review question waits.
   - Second firmware source in the same family: **M5Burner API** (`m5burner-api.m5stack.com`,
     live) for the M5Stack ecosystem.
+  - **The esp-web-tools manifest source (2026-12-04).** The launcher backlog has been 0 undecided since 2026-12-02,
+    so admit has run with no new candidates. A second candidate list now feeds the **same** lane: GitHub
+    repositories that ship an esp-web-tools manifest. An in-browser flash is the site's strongest rail. Only
+    the candidate list grows; every guard, memory rule, hold and receipt above applies unchanged. No LLM is
+    involved.
+    - **The queries are committed** in `jr/admit_sources.json` (`ewt_manifest.queries`, each with an `id` and
+      a GitHub code-search `q`), with `per_page`, `max_pages` and `search_calls_per_tick`.
+    - **One search call per tick, counted in the tick's budget.** The slot it reads is set by the UTC hour:
+      for `hours since epoch mod (queries × max_pages)`, the query is the remainder mod `queries` and the page
+      is the quotient + 1. Every page of every query is read once per cycle (20 h for 2 × 10).
+    - **What a hit becomes.** Each hit is a candidate entry `{name: <repo>, github: <repo url>, download: 0,
+      source: "ewt-manifest:<query id>"}`. Code search already leaves forks out.
+    - **Same queue.** The entries join the launcher catalog in `launcher_queue`, which groups them by repo:
+      - A repo that is in both lists is one candidate. The launcher entry represents it.
+      - Having no download count, these candidates rank after launcher candidates with downloads.
+      - A decided repo (ledger by repo or repo id, catalogued, or held by a tick PR) is skipped with no call.
+    - **Every candidate prints its source:**
+      - an admission line ends `(source: ewt-manifest:<id>)`;
+      - the backlog line adds `by source: launcher N, ewt-manifest M`;
+      - skips aggregate per source (`skipped N ewt-manifest repos: …`).
+
+      The launcher remains the default source and its lines are unchanged.
+    - **A failed search is not a blind stage.** The tick prints `ewt-manifest: search failed (<stderr>)` and
+      the launcher lane runs as before. `JR_ADMIT_EWT=0` turns the source off with no call.
+    - **Measured 2026-12-04 [REAL]:**
+      - **Search:** the two committed queries returned 3,800 and 2,200 hits. GitHub serves at most 1,000 per
+        query, and 967 distinct repos came back.
+      - **Dedupe:** 51 of them are already decided by repo in `jr/proposed_ledger.json`, 21 by repo id, and
+        11 are catalogued. That leaves 916 new repos.
+      - **Floor:** 171 of the new repos clear the floor.
+      - **Dry run:** a dry run of this stage over those 171 would admit 16. It rejected 120 as
+        `no_board_evidence`.
+      - **Not yet read:** the rest of the hits behind the 1,000-hit cap. A narrower committed query is the
+        way to reach them.
   - **Only after the launcher backlog is drained** do the long-tail sources (below) matter for
     *new* firmware — they catch what never made it into the Launcher catalog.
 - **Manufacturer watch (Espressif, M5Stack, …):** the `espressif-products` /
