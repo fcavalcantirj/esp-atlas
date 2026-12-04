@@ -84,10 +84,11 @@ def test_verdict_for_head_takes_the_newest_comment_naming_that_head():
 def test_candidates_are_open_non_draft_code_prs_without_a_verdict_for_their_head_oldest_first():
     prs = [pr(5, updated="2026-11-18T02:00:00Z"), pr(6, branch="jr/tick-20261118-0100"), pr(7, branch="jr/research-abc"),
            pr(8, draft=True), pr(9, labels=("review-fallback",)), pr(10, updated="2026-11-18T00:30:00Z"),
-           pr(11, head=HEAD2, updated="2026-11-18T00:00:00Z"), pr(12, branch="jr/heal-deadbeef")]
+           pr(11, head=HEAD2, updated="2026-11-18T00:00:00Z"), pr(12, branch="jr/heal-deadbeef"),
+           pr(13, branch="jr/research-resolver-0cc6631792bcf99e9934f54b", updated="2026-11-18T03:00:00Z")]
     comments = {11: [{"user": BOT, "body": ar.render_comment(verdict("PASS", head=HEAD2), "subscription")}],
                 10: [{"user": BOT, "body": ar.render_comment(verdict("PASS", head="d" * 40), "subscription")}]}   # stale: another head
-    assert [p["number"] for p in ar.candidates(prs, comments)] == [10, 12, 5]       # a heal PR is code too
+    assert [p["number"] for p in ar.candidates(prs, comments)] == [10, 12, 5, 13]   # heal and resolver PRs are code too
 
 
 def test_a_pr_reviewed_before_whose_head_moved_is_reviewed_before_the_ones_never_looked_at():
@@ -452,9 +453,10 @@ def test_once_json_emits_structured_stdout_and_routes_human_output_to_stderr(mon
     assert "busy" in cap.err
 
 
-def test_skip_prefixes_come_from_kinds_registry():
+def test_skipped_kinds_come_from_the_kinds_registry_and_resolver_prs_are_reviewed():
     import kinds
-    assert ar.SKIP_PREFIXES == (kinds.TICK_PREFIX, kinds.RESEARCH_PREFIX, kinds.DEMAND_PREFIX, kinds.LAB_PREFIX)
+    assert ar.SKIP_KINDS == ("tick", "bf", "bt", "research", "demand", "lab")
+    assert all(k in kinds.KINDS for k in ar.SKIP_KINDS) and "resolver" not in ar.SKIP_KINDS
     # Verify agent_review actually imports kinds instead of keeping its own literals
     assert getattr(ar, "kinds", None) is kinds
 

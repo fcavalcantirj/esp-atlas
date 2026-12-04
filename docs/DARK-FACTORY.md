@@ -53,12 +53,12 @@ report (as today). Deterministic, reproducible from the two committed files.
 | Lane | Does | Mechanism (exists → change) | Yield metric |
 |---|---|---|---|
 | **GROW** | new firmware, new boards, new recipes | admit lane + guards + receipts + veto memory (exists) fed by S3+S4; executor one cited board a day (exists); **recipe discovery for the 59 zero-firmware boards**: for each board name/aka, the GitHub search the topics source already uses, matched on the repo's own README naming the board, into the same admit lane | impressions at 14 d per record added |
-| **COMPLETE** | fill the gauge's gaps: pinout, download_mode, usb_serial, dimensions, pictures | backfill stage + resolver lane (exist). Rule change: a resolver reservation with no PR after 2 days is **cancelled and the field moves to the next vendor** (today 4 Adafruit reservations sit since Nov 27 with 0 PRs); the delegate's budget is spent on the vendor with the most boards lacking the field; **image resolver** from the vendor page's product image, cited like `images.photo` | gauge points gained per unit; impressions at 14 d per completed page |
+| **COMPLETE** | fill the gauge's gaps: pinout, download_mode, usb_serial, dimensions, pictures | backfill stage + resolver lane (exist). Measured 2026-12-04: the resolver lane is a structural dead end, not a delegate failure: the relay opens `jr/research-resolver-*` PRs as **drafts**; the agent reviewer skips drafts and that prefix, the code canary skips drafts, the demand gates do not run on a draft code PR (#2204 open since Nov 28 with only Vercel checks), and a new `jr/vendor_extractors/<vendor>.py` fails the trusted-closure test until a person lists it (#2253). Fix: resolver PRs open ready and route to the code reviewer; `jr/vendor_extractors/` becomes a TAG_PINNED directory (the gates already run it from the trusted tag); a reservation with no PR after 2 days is cancelled and the field moves to the next vendor; **image resolver** from the vendor page's product image, cited like `images.photo` | gauge points gained per unit; impressions at 14 d per completed page |
 | **ALIGN** | catalog and URL slugs match how people search | **new stage** `jr/stage_align.py`: for a page whose top search phrase (≥ 50 impressions/28 d) differs from its slug or title, derive the new slug/title deterministically from the record's cited `name`/`aka` plus the phrase; write the 301 to `data/redirects.json`; keep canonical; sitemap `lastmod`; never touch a page changed in the last 14 d; the outcome loop judges it at 14 d and **reverts a loser automatically**. First targets: the 4 chip pages (`esp32 s2/c5/c6/s3`, 313 impressions at positions 20–58) and `advanceos cardputer` (pos 8, no record) | clicks and position at 14 d vs the page's own 14 d before |
 
 No lane needs an LLM. The only LLM use is `coding`: writing a resolver (code + fixture + RED test) when COMPLETE stalls,
-or a self-heal fix. Cap: `jr/llm_budget.json` `{"usd_per_day": 3}`, OpenAI API first, then the subscription login on
-the Pi, then stop for the day; `JR_LLM=0` kills it. A coding run is measured by PRs delivered (today: 0 in 8 days).
+or a self-heal fix. Cap: the existing `jr/providers.json` `max_runs_per_day` (coding 3, review 12 a UTC day; no new file), OpenAI
+API first, then the subscription login on the Pi, then stop for the day; `JR_PROVIDER_<NAME>=0` kills a provider. A coding run is measured by PRs delivered (today: 0 in 8 days).
 
 ## ⑤ SHIP — unchanged
 
@@ -104,7 +104,7 @@ Deterministic, from the catalog's own git data and the lab: the home's live line
 
 ## Build order (each a PR off main: spec section → RED test with its count → build → exact-head review)
 
-1. `jr/llm_budget.json` cap + lane order; cancel-after-2-days rule for resolver reservations; checkup job daily.
+1. LLM cap in `jr/providers.json` (coding 3, review 12 a day) + lane order; cancel-after-2-days rule for resolver reservations; checkup job daily.
 2. S3 Trends discovery stage (official API application prepared for the owner; pytrends+retry until approved).
 3. S4 web-flasher source (builder, in flight) and the recipe discovery for zero-firmware boards.
 4. ⑥→③ wire: `yield.jsonl` written weekly, read by the allocator.
@@ -120,6 +120,42 @@ users (28-day window)**. Up week over week = the loop works. Flat or down = we d
 week's changes are the first suspects and the ALIGN lane's are reverted first. The weekly 360 prints both curves with
 the week's changes beside them. Baseline on 2026-12-04: 28-day GSC clicks 372 (vs 129 the window before), GA4 adjusted
 engaged sessions 494 (vs 220), flash users 107 (vs 43).
+
+## When the judge moves: GUARD (the feeling a person has, made deterministic)
+
+Owner, 2026-12-04: "when GA/GSC numbers drop, what's the plan? a week of strong analysis, store data so we can compare
+over time, and do something if it happens. Spikes up and down must be taken into consideration. A daily and a weekly
+report, in the afternoon."
+
+**Store** (daily, `jr-telemetry`, committed): `docs/telemetry/judge/<date>.json` with Search Console clicks,
+impressions, CTR, position for the site and the top 300 pages and top 300 queries; GA4 engaged sessions, users, flash
+events, per landing page; the sitemap's indexed-page count; the uptime checks. Git is the time series: any day can be
+compared with any other, forever.
+
+**Detect** (daily, deterministic, both directions): 7-day sums against the previous 7 days and against the same 7 days
+four weeks ago, plus a per-day spike test (a day more than 2.5× or less than 0.4× its trailing 28-day median).
+Clicks or engaged sessions **−10 % = WATCH**, **−20 % = ALARM**; any page with ≥ 20 clicks/28 d losing ≥ 50 % of
+its 28-day mean = **page alarm**; indexed pages −5 % = ALARM; two uptime failures in a day = ALARM. **An upward spike is
+investigated the same way** (which page, which query, what we changed before it), because a win we can explain is a
+win we can repeat. Thresholds live in a committed file and are printed with every verdict.
+
+**Diagnose** (same run, from our own records): the suspects are what WE changed in the 14 days before the move, joined
+with the pages that moved: ALIGN renames/redirects, deploys of `apps/web` (commit list), records added or changed on
+those pages, sitemap/robots/canonical changes, 404 and 5xx counts from the uptime checks. The verdict names each
+suspect with its evidence, or says "no change on our side in the window" (then the cause is external: index,
+algorithm, season, a mention somewhere).
+
+**Act** (automatic, only what we can prove and undo): ALARM → freeze the ALIGN lane (`align_automerge` off for the
+day), revert every ALIGN change in the window (the 301s stay, the names go back), post the incident with the suspects
+table. A deploy in the window with 404/5xx rising → the incident asks for a Vercel rollback (the owner's token; one
+command, named in the message). Nothing else is automatic: records are never removed by a drop; a WATCH only reports.
+An upward spike with a suspect on our side → that change's kind gets more units next tick (the yield wire).
+
+**Report** (deterministic, to the ledger room and Telegram, afternoon owner time, 17:00 −03 = 20:00Z):
+- **daily**: yesterday's clicks, impressions, engaged sessions, flashes vs the day before and vs the 28-day median;
+  spikes either way with their page/query; open WATCH/ALARM; what shipped yesterday.
+- **weekly** (Sunday): the two curves over 8 weeks, the week's changes beside them, per-page winners and losers,
+  incidents and what the curve did after each; the week's verdict in one line: up / flat / down, and why.
 
 ## The tripwire (below the judge)
 

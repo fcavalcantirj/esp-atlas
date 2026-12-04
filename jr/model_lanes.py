@@ -551,6 +551,10 @@ def delegate_main(argv: list[str], *, env: dict | None = None, policy: dict | No
     ap = argparse.ArgumentParser(prog="model_lanes.py delegate")
     ap.add_argument("--fallback-python", required=True)
     ap.add_argument("--fallback-delegate", required=True)
+    # set by the background spawn on its child: the child runs the lane in the foreground, but the Claude delegate it
+    # falls back to is given --background again (the delegate refuses a foreground run: 2026-11-30..12-04 every
+    # resolver run ended "no verdict (exit 3)" because the child had stripped it)
+    ap.add_argument("--spawned", action="store_true")
     ap.add_argument("--state-dir", type=Path, default=DEFAULT_STATE_DIR)
     a = ap.parse_args(ours)
     dp = argparse.ArgumentParser(add_help=False)
@@ -565,7 +569,7 @@ def delegate_main(argv: list[str], *, env: dict | None = None, policy: dict | No
     if d.background:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         log = a.state_dir / "logs" / f"coding-{stamp}-{re.sub(r'[^A-Za-z0-9._-]', '_', d.branch or 'run')}.log"
-        child = [sys.executable, str(Path(__file__).resolve()), "delegate", *ours, "--",
+        child = [sys.executable, str(Path(__file__).resolve()), "delegate", *ours, "--spawned", "--",
                  *[x for x in theirs if x != "--background"]]
         pid = (spawn or _spawn)(child, log)
         print(json.dumps({"verdict": "LAUNCHED", "pid": pid, "log": str(log)}))
@@ -590,7 +594,8 @@ def delegate_main(argv: list[str], *, env: dict | None = None, policy: dict | No
                        capture_output=True, text=True)
         start = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True).stdout.strip()
         ctx = {"start": start, **task_context(d.task)}
-        claude = claude_delegate(a.fallback_python, a.fallback_delegate, list(theirs))
+        claude = claude_delegate(a.fallback_python, a.fallback_delegate,
+                                 list(theirs) + (["--background"] if a.spawned else []))
 
         def claude_from_the_callers_head(entry, prompt, workdir, env_, context):
             # the Claude delegate gets the clone as the caller left it: the same checkout, and no branch of ours

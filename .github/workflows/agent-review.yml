@@ -40,7 +40,7 @@ jobs:
       github.event_name == 'pull_request' &&
       github.event.label.name == 'review-fallback' &&
       !startsWith(github.head_ref, 'jr/tick-') &&
-      !startsWith(github.head_ref, 'jr/research-') &&
+      (!startsWith(github.head_ref, 'jr/research-') || startsWith(github.head_ref, 'jr/research-resolver-')) &&
       !startsWith(github.head_ref, 'jr/demand-') &&
       !startsWith(github.head_ref, 'jr/lab-') &&
       github.event.pull_request.draft == false
@@ -205,7 +205,7 @@ jobs:
       github.event_name == 'pull_request' &&
       github.event.label.name == 'review-fallback' &&
       !startsWith(github.head_ref, 'jr/tick-') &&
-      !startsWith(github.head_ref, 'jr/research-') &&
+      (!startsWith(github.head_ref, 'jr/research-') || startsWith(github.head_ref, 'jr/research-resolver-')) &&
       !startsWith(github.head_ref, 'jr/demand-') &&
       !startsWith(github.head_ref, 'jr/lab-') &&
       github.event.pull_request.draft == false
