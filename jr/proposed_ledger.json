@@ -7651,12 +7651,13 @@
       "timestamp": "2026-11-28T04:00:32.974252+00:00"
     },
     "launcher-1897200000000000940": {
+      "expired_at": "2026-12-04T09:00:57.206013+00:00",
       "expires": "2026-12-04T09:00:33.423338+00:00",
       "id": "launcher-1897200000000000940",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'gravitational lens web user:andjiang'",
       "repo": "launcher:1897200000000000940",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
     "launcher-1897200000000000949": {
@@ -8046,12 +8047,13 @@
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "launcher-1897200000000001166": {
+      "expired_at": "2026-12-04T09:00:57.206013+00:00",
       "expires": "2026-12-04T09:00:33.423338+00:00",
       "id": "launcher-1897200000000001166",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'calc from string user:vladtheraven'",
       "repo": "launcher:1897200000000001166",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
     "launcher-1897200000000001167": {
@@ -8220,12 +8222,13 @@
       "timestamp": "2026-11-25T23:00:35.749165+00:00"
     },
     "launcher-1897200000000001240": {
+      "expired_at": "2026-12-04T09:00:57.206013+00:00",
       "expires": "2026-12-04T09:00:33.423338+00:00",
       "id": "launcher-1897200000000001240",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'timercam user:peien'",
       "repo": "launcher:1897200000000001240",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
     "launcher-1897200000000001244": {
@@ -9416,12 +9419,13 @@
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
     "launcher-1897200000000002063": {
+      "expired_at": "2026-12-04T09:00:57.206013+00:00",
       "expires": "2026-12-04T09:00:33.423338+00:00",
       "id": "launcher-1897200000000002063",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'epub reader usb disk user:erikbotta'",
       "repo": "launcher:1897200000000002063",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
     "launcher-1897200000000002066": {
@@ -9497,12 +9501,13 @@
       "timestamp": "2026-11-29T21:00:33.353524+00:00"
     },
     "launcher-1897200000000002163": {
+      "expired_at": "2026-12-04T09:00:57.206013+00:00",
       "expires": "2026-12-04T09:00:33.423338+00:00",
       "id": "launcher-1897200000000002163",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'shen user:oya'",
       "repo": "launcher:1897200000000002163",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
     "launcher-1897200000000002172": {
@@ -9847,12 +9852,13 @@
       "timestamp": "2026-11-21T05:00:32.251837+00:00"
     },
     "launcher-1897200000000002447": {
+      "expired_at": "2026-12-04T09:00:57.206013+00:00",
       "expires": "2026-12-04T09:00:33.423338+00:00",
       "id": "launcher-1897200000000002447",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'timercam client user:peien'",
       "repo": "launcher:1897200000000002447",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
     "launcher-1897200000000002456": {
@@ -9865,12 +9871,13 @@
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "launcher-1897200000000002463": {
+      "expired_at": "2026-12-04T09:00:57.206013+00:00",
       "expires": "2026-12-04T09:00:33.423338+00:00",
       "id": "launcher-1897200000000002463",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'xiaozhi moban smart assistant user:m5stack'",
       "repo": "launcher:1897200000000002463",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
     "launcher-1897200000000002466": {
@@ -10743,12 +10750,13 @@
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "launcher-1897200000000003146": {
+      "expired_at": "2026-12-04T09:00:57.206013+00:00",
       "expires": "2026-12-04T09:00:33.423338+00:00",
       "id": "launcher-1897200000000003146",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'easylauncher cardputeradv user:pkolbas'",
       "repo": "launcher:1897200000000003146",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
     "launcher-1897200000000003148": {
@@ -15917,7 +15925,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-04T08:00:56.797013+00:00"
+      "timestamp": "2026-12-04T09:00:57.206013+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
