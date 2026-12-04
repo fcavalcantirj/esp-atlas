@@ -7030,12 +7030,13 @@
       "timestamp": "2026-11-27T17:00:33.686133+00:00"
     },
     "launcher-1897200000000000419": {
+      "expired_at": "2026-12-04T14:01:08.762418+00:00",
       "expires": "2026-12-04T14:00:33.464823+00:00",
       "id": "launcher-1897200000000000419",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'electronic pet tyrannosaurus machine user:bianlius'",
       "repo": "launcher:1897200000000000419",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "launcher-1897200000000000423": {
@@ -7384,12 +7385,13 @@
       "timestamp": "2026-11-28T01:00:34.210679+00:00"
     },
     "launcher-1897200000000000662": {
+      "expired_at": "2026-12-04T14:01:08.762418+00:00",
       "expires": "2026-12-04T14:00:33.464823+00:00",
       "id": "launcher-1897200000000000662",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'cores3xiaoling voice assistant user:m5stack'",
       "repo": "launcher:1897200000000000662",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "launcher-1897200000000000672": {
@@ -10688,12 +10690,13 @@
       "timestamp": "2026-11-27T07:00:33.350544+00:00"
     },
     "launcher-1897200000000003087": {
+      "expired_at": "2026-12-04T14:01:08.762418+00:00",
       "expires": "2026-12-04T14:00:33.464823+00:00",
       "id": "launcher-1897200000000003087",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'littlefs formatter user:rouxinho'",
       "repo": "launcher:1897200000000003087",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "launcher-1897200000000003091": {
@@ -10761,12 +10764,13 @@
       "timestamp": "2026-11-16T08:00:31.910120+00:00"
     },
     "launcher-1897200000000003139": {
+      "expired_at": "2026-12-04T14:01:08.762418+00:00",
       "expires": "2026-12-04T14:00:33.464823+00:00",
       "id": "launcher-1897200000000003139",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'minimalist user:swacksun'",
       "repo": "launcher:1897200000000003139",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "launcher-1897200000000003146": {
@@ -12346,12 +12350,13 @@
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "launcher-2125514577616351233": {
+      "expired_at": "2026-12-04T14:01:08.762418+00:00",
       "expires": "2026-12-04T14:00:33.464823+00:00",
       "id": "launcher-2125514577616351233",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'atomic voice base satellite user:m5stack'",
       "repo": "launcher:2125514577616351233",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "launcher-2125515371610681346": {
@@ -15955,7 +15960,7 @@
       "pr_ref": "#2269",
       "repo": "chistokhinsv/m5pomodoro",
       "status": "proposed",
-      "timestamp": "2026-12-04T13:00:57.622917+00:00"
+      "timestamp": "2026-12-04T14:01:08.762418+00:00"
     },
     "m5porkchop": {
       "id": "m5porkchop",
