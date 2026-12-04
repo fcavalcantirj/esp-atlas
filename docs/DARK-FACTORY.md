@@ -57,8 +57,8 @@ report (as today). Deterministic, reproducible from the two committed files.
 | **ALIGN** | catalog and URL slugs match how people search | **new stage** `jr/stage_align.py`: for a page whose top search phrase (≥ 50 impressions/28 d) differs from its slug or title, derive the new slug/title deterministically from the record's cited `name`/`aka` plus the phrase; write the 301 to `data/redirects.json`; keep canonical; sitemap `lastmod`; never touch a page changed in the last 14 d; the outcome loop judges it at 14 d and **reverts a loser automatically**. First targets: the 4 chip pages (`esp32 s2/c5/c6/s3`, 313 impressions at positions 20–58) and `advanceos cardputer` (pos 8, no record) | clicks and position at 14 d vs the page's own 14 d before |
 
 No lane needs an LLM. The only LLM use is `coding`: writing a resolver (code + fixture + RED test) when COMPLETE stalls,
-or a self-heal fix. Cap: `jr/llm_budget.json` `{"usd_per_day": 3}`, OpenAI API first, then the subscription login on
-the Pi, then stop for the day; `JR_LLM=0` kills it. A coding run is measured by PRs delivered (today: 0 in 8 days).
+or a self-heal fix. Cap: the existing `jr/providers.json` `max_runs_per_day` (coding 3, review 12 a UTC day; no new file), OpenAI
+API first, then the subscription login on the Pi, then stop for the day; `JR_PROVIDER_<NAME>=0` kills a provider. A coding run is measured by PRs delivered (today: 0 in 8 days).
 
 ## ⑤ SHIP — unchanged
 
