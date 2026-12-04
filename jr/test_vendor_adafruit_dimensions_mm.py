@@ -183,8 +183,11 @@ def test_what_the_stage_publishes_passes_the_trusted_claims_gate(tmp_path):
 
 
 def test_a_board_cooled_without_a_doc_url_wakes_once_its_product_page_is_a_source(tmp_path):
+    # This record misses download_mode as well as dimensions_mm, and cites its Learn guide: since #2253's download_mode
+    # field source, its guide's Factory Reset page is a candidate too, after the product page (FIELD_SOURCES order).
     path = _board(tmp_path, FIX / "adafruit-feather-esp32-s2-tft.board.md")
-    assert stage_backfill._doc_candidates(path, tmp_path / "data") == [S2_TFT]
+    assert stage_backfill._doc_candidates(path, tmp_path / "data") == [
+        S2_TFT, "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset"]
 
 
 # ─── adversarial review fixes (2026-11-28) ───────────────────────────────────────────────────────
