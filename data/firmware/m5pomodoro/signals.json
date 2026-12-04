@@ -1,0 +1,29 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-04",
+ "notes": [],
+ "ref": "main",
+ "repo": "ChistokhinSV/M5Pomodoro",
+ "resolved": {
+  "boards": [
+   "m5stack-core2"
+  ],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "m5stack-core2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core2",
+   "url": "https://github.com/ChistokhinSV/M5Pomodoro/blob/main/platformio.ini#L13"
+  }
+ ]
+}
