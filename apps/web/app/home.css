@@ -102,8 +102,10 @@
 /* The path FIRMWARE → RECIPE → BOARD: three columns and two dotted links; the dot runs only while a recipe exists. */
 .console-path {
   display: grid;
-  /* Fixed shares, never content-sized: the board pickers' names (Cardputer, Core2…) must not move the row (owner, 2026-12-04). */
-  grid-template-columns: minmax(0, 1.15fr) minmax(2.5rem, 0.5fr) minmax(0, 1fr) minmax(2.5rem, 0.5fr) minmax(0, 1.35fr);
+  /* The firmware block hugs its content so its dotted line starts where its text ends; the recipe and board columns
+     have fixed widths so a cycling board name (Cardputer, Core2…) never moves the row; the two links take the rest and
+     touch both neighbours (owner, 2026-12-04). */
+  grid-template-columns: auto minmax(3rem, 1fr) clamp(13rem, 21vw, 21rem) minmax(3rem, 1fr) clamp(15rem, 26vw, 24rem);
   align-items: center;
   margin-top: 0.6rem;
 }
