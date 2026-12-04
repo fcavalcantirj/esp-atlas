@@ -51,9 +51,11 @@ export default function FirmwareGrid({ cards, rails, total }: { cards: HomeCard[
                 <span className="home-card-meta">
                   <span className="home-card-line">
                     <span className="home-card-count">{example.count} {example.count === 1 ? "board" : "boards"}</span>
+                  </span>
+                  <span className="home-card-stats">
+                    <PopularityGlance popularity={example} scopeInTitle />
                     {rail.has(example.firmware) && <RailMark />}
                   </span>
-                  <PopularityGlance popularity={example} scopeInTitle />
                 </span>
               </Link>
             </li>

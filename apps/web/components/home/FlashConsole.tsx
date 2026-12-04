@@ -151,15 +151,14 @@ export default function FlashConsole({ firmware, initial, firmwareCounts, boardN
 
       {state && (
         <div className="console-path" aria-live="polite">
-          <article className="console-pane console-pane--firmware">
+          <Link href={`/firmware/${encodeURIComponent(state.firmware)}`} className="console-pane console-pane--firmware console-pane--link">
             <h2 className="console-pane-title">Firmware</h2>
             <FirmwareMark name={fwName} logo={example?.logo} className="console-mark" sizes="64px" />
             <p className="console-pane-name">{fwName}</p>
             <p className="console-pane-meta">
               {example?.stars ? <>★ {compactCount(example.stars)} · </> : null}runs on {plural(choices.length, "board", "boards")}
             </p>
-            <Link href={`/firmware/${encodeURIComponent(state.firmware)}`} className="console-pane-link">firmware page ›</Link>
-          </article>
+          </Link>
           <span className={`console-link${live_ ? " is-live" : ""}`} aria-hidden="true"><i /><i /></span>
           <article className="console-pane console-pane--recipe">
             <h2 className="console-pane-title">Recipe</h2>
@@ -176,13 +175,12 @@ export default function FlashConsole({ firmware, initial, firmwareCounts, boardN
             ) : <p className="console-pane-meta">No recipe recorded for this pair.</p>}
           </article>
           <span className={`console-link${live_ ? " is-live" : ""}`} aria-hidden="true"><i /><i /></span>
-          <article className="console-pane console-pane--board">
+          <Link href={`/parts/${encodeURIComponent(boardId ?? "")}`} className="console-pane console-pane--board console-pane--link">
             <h2 className="console-pane-title">Board</h2>
             {board && <span className="console-board-picture"><BoardPhoto board={board} eager /></span>}
             <p className="console-pane-name">{boardName}</p>
             {facts && <p className="console-pane-meta">{facts}</p>}
-            {boardId && <Link href={`/parts/${encodeURIComponent(boardId)}`} className="console-pane-link">specs ›</Link>}
-          </article>
+          </Link>
         </div>
       )}
 

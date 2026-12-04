@@ -5,7 +5,12 @@
    Motion reports state only (components/home/FlashConsole.tsx); globals.css stops every animation under
    prefers-reduced-motion. lib/home-card-accent.test.ts recomputes every text pair below from the tokens (AA). */
 
-.home-console { display: grid; gap: clamp(1rem, 3vw, 1.75rem); padding-block: clamp(0.75rem, 2.5vw, 1.75rem) 2rem; }
+.home-console {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* no child (a long select, a flash summary) may widen the page */
+  gap: clamp(1rem, 3vw, 1.75rem);
+  padding-block: clamp(0.75rem, 2.5vw, 1.75rem) 2rem;
+}
 
 /* ---- 1. The flash console: the first thing under the header ---------------------------------------------------- */
 .flash-console {
@@ -46,7 +51,9 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
+.console-slot { display: inline-flex; min-width: 0; max-width: 100%; }
 .console-slot select {
+  field-sizing: content;          /* as wide as the chosen name, never the longest option */
   min-height: 44px;
   max-width: 100%;
   padding: 0.2rem 1.6rem 0.2rem 0.55rem;
@@ -80,7 +87,7 @@
   flex-direction: column;
   gap: 0.3rem;
   min-width: 0;
-  padding: 0.55rem;
+  padding: 0.5rem;
   border: 1px dashed var(--border-strong);
 }
 .console-pane-title {
@@ -94,17 +101,11 @@
 }
 .console-pane-name { margin: 0; font-weight: 600; font-size: var(--t-sm); line-height: 1.25; overflow-wrap: anywhere; }
 .console-pane-meta { margin: 0; font-family: var(--font-data); font-size: var(--t-xs); line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
-.console-pane-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: auto;
-  font-family: var(--font-data);
-  font-size: var(--t-xs);
-  color: var(--fg);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
+/* The FIRMWARE and BOARD panes are links to their pages: the whole pane is the target, a corner chevron says so. */
+.console-pane--link { position: relative; color: var(--fg); text-decoration: none; }
+.console-pane--link::after { content: "›"; position: absolute; top: 0.35rem; right: 0.5rem; font-family: var(--font-data); color: var(--muted); }
+.console-pane--link:hover, .console-pane--link:focus-visible { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+.console-pane--link:hover::after, .console-pane--link:focus-visible::after { color: var(--accent); }
 .console-mark {
   position: relative;
   display: grid;
@@ -120,7 +121,7 @@
 .console-status { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; font-family: var(--font-data); font-size: var(--t-sm); font-weight: 600; text-transform: uppercase; color: var(--fg); }
 .console-check { color: var(--fg); }
 .console-board-picture { display: grid; place-items: center; height: 5.5rem; }
-.console-board-picture .board-photo { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.console-board-picture .board-photo { max-width: 100%; max-height: 5.5rem; width: auto; height: auto; object-fit: contain; }
 
 .console-link { position: relative; align-self: center; height: 0; border-top: 1px dashed var(--border-strong); }
 .console-link i {
@@ -136,18 +137,27 @@
 .console-link.is-live i { opacity: 1; animation: console-dot 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
 .console-link.is-live i + i { animation-delay: 1.2s; }
 @keyframes console-dot { from { transform: translateX(-2px); } to { transform: translateX(calc(1rem - 3px)); } }
+@media (max-width: 639px) {
+  .console-path { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1rem auto 1rem auto; }
+  .console-pane { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.15rem 0.7rem; }
+  .console-pane > :not(.console-mark):not(.console-board-picture) { grid-column: 2; }
+  .console-pane .console-mark, .console-pane .console-board-picture { grid-column: 1; grid-row: 1 / span 4; }
+  .console-pane .console-mark { width: 3rem; height: 3rem; }
+  .console-board-picture { width: 4.5rem; height: 4rem; }
+  .console-board-picture .board-photo { max-height: 4rem; }
+  .console-pane { padding: 0.4rem 0.5rem; }
+  .console-sentence { padding-top: 0.6rem; }
+  .console-link { justify-self: center; width: 0; height: 100%; border-top: 0; border-left: 1px dashed var(--border-strong); }
+  .console-link i { top: 0; left: -3px; }
+  .console-link.is-live i { animation-name: console-dot-down; }
+  @keyframes console-dot-down { from { transform: translateY(-2px); } to { transform: translateY(calc(1rem - 3px)); } }
+}
 
 .console-action { padding: 0.25rem clamp(0.75rem, 2.5vw, 1.25rem) 0.5rem; }
-/* The primary action is the firmware pages' own flash control, set as the console's one orange button. */
-.flash-console .flash-action-summary {
-  min-height: 44px;
-  border-color: var(--accent);
-  border-radius: 0;
-  background: var(--accent);
-  color: var(--bg);
-}
-.flash-console .flash-action-summary:hover,
-.flash-console .flash-action-summary:focus-visible { background: color-mix(in srgb, var(--accent) 85%, var(--fg)); }
+/* The action is the firmware pages' own flash control (FlashAction) with its own colour rule (app/flash-wizard.css): only
+   a recipe that flashes in this browser gets the orange fill; a guided handoff stays a quiet dashed outline. The console
+   only squares its corners into the frame. */
+.flash-console .flash-action-summary { min-height: 44px; max-width: 100%; flex-wrap: wrap; border-radius: 0; }
 .console-error { margin: 0 clamp(0.75rem, 2.5vw, 1.25rem); color: var(--fg); font-size: var(--t-sm); }
 
 .console-live {
@@ -233,6 +243,8 @@
   font-weight: 600;
 }
 .home-card-name { grid-area: name; font-size: var(--t-sm); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+/* Phones: a 29-character name stays within two lines at the site's text size 1.125 (measured on a 375 px Android). */
+@media (max-width: 639px) { .home-card-name { font-size: 0.875rem; } }
 .home-card-meta { grid-area: meta; display: flex; flex-direction: column; justify-content: center; gap: 0.1rem; min-width: 0; padding-right: 0.9rem; }
 .home-card-line {
   display: inline-flex;
@@ -246,6 +258,7 @@
 .home-card:hover .home-card-line,
 .home-card:focus-visible .home-card-line { color: color-mix(in srgb, var(--accent) 85%, var(--fg)); }
 .rail-mark { display: inline-flex; color: var(--accent); }
+.home-card-stats { display: inline-flex; align-items: center; gap: 0.4rem; }
 .home-card .popularity-glance { font-size: var(--t-xs); }
 /* The tile shows the stars; forks and the "as of" stay in the glance's title and aria-label. */
 .home-card .popularity-glance > :not(:first-child) { display: none; }
@@ -278,7 +291,7 @@
 }
 .board-tile:hover, .board-tile:focus-visible { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
 .board-tile-picture { display: grid; place-items: center; width: 100%; height: 6rem; }
-.board-tile-picture .board-photo { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.board-tile-picture .board-photo { max-width: 100%; max-height: 6rem; width: auto; height: auto; object-fit: contain; }
 .board-tile-name { font-weight: 600; font-size: var(--t-sm); }
 .board-tile-count { font-family: var(--font-data); font-size: var(--t-xs); color: var(--muted); }
 
