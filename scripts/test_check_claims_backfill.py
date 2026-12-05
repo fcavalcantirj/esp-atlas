@@ -52,7 +52,8 @@ def test_a_value_jrs_resolver_re_derives_from_the_cited_page_passes():
     (_head(url="https://example.test/other"), "cited URL"),             # cited somewhere else
     (_head(name="Renamed"), "existing field"),                          # an existing value changed
     (_head(body="# devkitc\nnew prose\n"), "body"),                     # prose changed
-    (_head(extra="images:\n  photo: https://x/p.jpg\n"), "not under the backfill gate"),
+    # an editorial field no resolver ever grounds (was `images` until 2026-12-04, when its resolver joined the gate)
+    (_head(extra="price_tier: low\n"), "not under the backfill gate"),
 ])
 def test_anything_the_re_derivation_does_not_cover_fails(head, why):
     r = check(head)

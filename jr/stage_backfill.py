@@ -40,9 +40,10 @@ SECONDS_PER_BOARD = 30.0   # up to four fetches (boards.txt is ~3 MB) + parse
 # fetched nothing: it is fixed by editing the record, so it must not wait out a cooldown.
 COOLDOWN_REASONS = ("doc-unreachable", "nothing-groundable", "needs-review")
 # What the stage writes: only the fields the trusted `claims` check re-derives before jr-data-merge merges a
-# backfill PR (scripts/check_claims.BACKFILL_FIELDS, owner-only). `images` waits for its own adversarial suite;
-# written here it turned every backfill PR red by construction (incident 0a6272058890, PR #2146).
-PUBLISHED_FIELDS = ("download_mode", "usb_serial", "getting_started", "dimensions_mm")
+# backfill PR (scripts/check_claims.BACKFILL_FIELDS, owner-only). `images` waited for its own adversarial suite (written
+# here before it, it turned every backfill PR red by construction: incident 0a6272058890, PR #2146); since 2026-12-04
+# it is the cited-page photo resolver's (jr/test_vendor_images_photo.py), and a person adds it to jr/gated_fields.json.
+PUBLISHED_FIELDS = ("download_mode", "usb_serial", "getting_started", "images", "dimensions_mm")
 
 
 def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None):

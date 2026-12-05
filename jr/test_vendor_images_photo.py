@@ -102,6 +102,13 @@ def _product(*images) -> str:
                    for im in images)
 
 
+def _group(*variant_images) -> str:
+    # lilygo's shape: a ProductGroup naming no image, one Product per radio variant, each with its own photo
+    import json
+    group = {"@type": "ProductGroup", "hasVariant": [{"@type": "Product", "image": im} for im in variant_images]}
+    return '<script type="application/ld+json">' + json.dumps(group) + "</script>"
+
+
 @pytest.mark.parametrize("raw", [
     "",
     _og("https://www.example.com/a.jpg", "https://www.example.com/b.jpg"),         # two photos: which one?
@@ -112,6 +119,9 @@ def _product(*images) -> str:
     _og("https://www.example.com/a.jpg") + _product(["https://www.example.com/b.jpg"]),           # Product disagrees
     _og("https://www.example.com/a.jpg") + _product("https://www.example.com/a.jpg",
                                                     "https://www.example.com/c.jpg"),              # two products
+    _og("https://www.example.com/a.jpg") + _group("https://www.example.com/b.jpg",
+                                                  "https://www.example.com/a.jpg"),               # group leads with b
+    _og("https://www.example.com/a.jpg") + '<script type="application/ld+json">{"@type": "Product",</script>',  # unreadable
 ])
 def test_anything_but_one_stated_product_image_is_omitted(raw):
     assert _mod("page_image").og_photo(raw, PAGE, OWN) is None
@@ -124,6 +134,9 @@ def test_anything_but_one_stated_product_image_is_omitted(raw):
     (_og("https://cdn.example.com/x/a.jpg") + _product({"@type": "ImageObject", "url": "https://cdn.example.com/y/a.jpg"}),
      "https://cdn.example.com/x/a.jpg"),                                            # Product agrees (same file)
     (_og("https://www.example.com/a.webp?width=265&amp;height=265"), "https://www.example.com/a.webp"),
+    (_og("https://www.example.com/a.jpg") + _group("https://www.example.com/a.jpg?w=1920",
+                                                   "https://www.example.com/b.jpg"),
+     "https://www.example.com/a.jpg"),                                              # variants' own photos: one board
 ])
 def test_one_stated_image_is_the_photo(raw, photo):
     assert _mod("page_image").og_photo(raw, PAGE, OWN) == photo
@@ -281,6 +294,10 @@ def test_the_vendor_doc_page_never_grounds_images(tmp_path):
     doc = board_backfill.VENDOR_DOC_RESOLVERS["m5stack"]("m5stack-core2", "esp32")[0]
     page = (REPO / "jr" / "fixtures" / "board_backfill" / "m5stack-core2.html").read_text(encoding="utf-8")
     entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({doc: page}), TODAY, write=False)
+    assert "images" not in (entry.get("values") or {})
+    # alone on the worklist (no gated field grounded first, so the field source runs): it has no page to read
+    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({doc: page}), TODAY, write=False,
+                                          fields=("images",))
     assert "images" not in (entry.get("values") or {})
     assert entry["field_reasons"]["images"]["doc_page"] == board_backfill.NO_SOURCE_PAGE
 

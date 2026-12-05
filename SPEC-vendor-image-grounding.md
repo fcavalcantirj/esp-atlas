@@ -10,6 +10,44 @@
 > context**, one vendor at a time. Verified against real fixtures on `origin/main`, 2026-09-11.
 > (Extends SPEC-board-backfill-vendors.md; sibling to the doc-URL resolver registry.)
 
+## Cited-page photo resolver (2026-12-04, docs/DARK-FACTORY.md build order item 6) — supersedes the registry below
+
+The doc-page registry (the Architecture section below) is **no longer wired into the backfill**: it read a
+*constructed* doc URL and picked one of several images (and pinouts) by filename or position, which a trusted gate
+cannot publish. `images` is now a SOURCED field (`jr/board_backfill.SOURCED_FIELDS`): only a vendor FIELD source
+(`jr/vendor_extractors/`) grounds it, from the one page the board record itself cites for the whole record
+(`field: '*'`), and only `photo` is ever written. `jr/board_image_extractors.py` stays, unwired, with its unit tests.
+
+**The rule: the page states exactly one product image for this board, or `images` is omitted.**
+- **m5stack** (`docs.m5stack.com/en/...`, `vendor_extractors/m5stack.py`): no og:image; the photo is the first
+  `<img alt="Preview">` of the gallery that directly follows the page's only `<h1>` (and its `SKU:` line). Two
+  titles, a gallery that is not the title's, a first image that is no preview, or a foreign host: omitted.
+- **adafruit** (`www.adafruit.com/product/<n>`), **lilygo** (`lilygo.cc/products/<slug>`), **sparkfun**
+  (`www.sparkfun.com/<slug>.html`) (`vendor_extractors/page_image.og_photo`): the photo is the page's og:image
+  (og:image and og:image:secure_url are one image when they name the same file; https, query dropped) when it is
+  the only one, its host is the vendor's domain or a subdomain, its path names an image file (`.jpg .jpeg .png .webp
+  .gif .avif`), and every schema.org Product / ProductGroup the page declares leads with that same file (a group
+  naming no image leads with its first variant's). Two images, a foreign or lookalike host, an og:image with no file
+  type, a product leading with another image, two products, an unreadable JSON-LD block: omitted.
+- **Candidates**: the one page of the vendor's pattern cited for `*` (or `images`); a page cited for another field
+  (an accessory's) or two distinct pages: none, and nothing is fetched (`no_source_page`).
+- **One cited document per board per run** (as for every field source): when the vendor doc page grounds a gated
+  field, the photo waits for a later run; a product page that states both size and photo is read once for both.
+- **Not registered**, measured 2026-12-04: heltec (every og:image is on `static.langshuai.site:6443`, and its
+  Product leads with another photo), waveshare (both cited pages answer the bot 403 "Just a moment…").
+
+**Measured on the catalog** (every cited page, 2026-12-04): m5stack 19 photos, 13 of them identical to the photo
+the record already has (m5stamp-s3 cites two pages: none); lilygo 10 photos (8 identical), 1 omitted (t-display-s3-amoled: og:image and its first
+variant name different files); sparkfun 6; adafruit 14 photos, 3 omitted (og:image with no file type), 9 boards
+cite no product page. Of the 13 boards with no `images`, 8 get a photo: 6 m5stack, lilygo-t-beam-supreme,
+sparkfun-thing-plus-esp32-s3.
+
+**Publishing**: `stage_backfill.PUBLISHED_FIELDS` includes `images`; the trusted gate re-derives it once a person
+adds `images` to `jr/gated_fields.json` (human-only) and moves `jr-trusted`. A board whose `images` already holds
+a pinout is not on the worklist: the gate judges whole fields, so adding `photo` to it would change an existing
+field (a gate change of its own, `images.photo` as its own key, not this resolver). Suite:
+`jr/test_vendor_images_photo.py`; fixtures `jr/fixtures/vendor_images/` (SOURCES.md).
+
 ## Safety first — this field is flash-/wiring-critical
 A wrong `images.pinout` is worse than a missing one: a maker wires from it and can fry a board.
 So the bar is **high-confidence-or-omit**, stricter than ordinary cite-or-omit:
