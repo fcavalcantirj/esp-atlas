@@ -88,7 +88,10 @@ def _s2_tft_page() -> str:
 def test_backfill_writes_the_dimensions_cited_to_the_product_page(tmp_path):
     path = _board(tmp_path, FIX / "adafruit-feather-esp32-s2-tft.board.md")
     before = path.read_text()
-    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({S2_TFT: _s2_tft_page()}), TODAY)
+    # this board's images block has a pinout and no photo: since 2026-12-05 the same page also grounds its photo
+    # (jr/test_vendor_images_photo.py); here only the size is under test
+    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({S2_TFT: _s2_tft_page()}), TODAY,
+                                          fields=("dimensions_mm",))
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["dimensions_mm"]
     assert entry["url"] == S2_TFT and entry["citations"] == {"dimensions_mm": S2_TFT}
@@ -106,7 +109,8 @@ def test_a_product_page_without_dimensions_is_a_read_doc_with_nothing_groundable
     path = _board(tmp_path, FIX / "adafruit-feather-esp32-s2-tft.board.md")
     before = path.read_text()
     page = (FIX / "adafruit-feather-esp32-c6.html").read_text()
-    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({S2_TFT: page}), TODAY)
+    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({S2_TFT: page}), TODAY,
+                                          fields=("dimensions_mm",))      # (that page also states a photo)
     assert entry["status"] == "skipped" and entry["reason"] == "nothing-groundable"
     assert entry["url"] == S2_TFT                       # the cooldown remembers the page it read
     assert path.read_text() == before
@@ -184,10 +188,11 @@ def test_what_the_stage_publishes_passes_the_trusted_claims_gate(tmp_path):
 
 def test_a_board_cooled_without_a_doc_url_wakes_once_its_product_page_is_a_source(tmp_path):
     # This record misses download_mode as well as dimensions_mm, and cites its Learn guide: since #2253's download_mode
-    # field source, its guide's Factory Reset page is a candidate too, after the product page (FIELD_SOURCES order).
+    # field source, its guide's Factory Reset page is a candidate too, after the product page (FIELD_SOURCES order);
+    # since 2026-12-05 its pinout-only images block misses a photo, so the product page is listed again for images.
     path = _board(tmp_path, FIX / "adafruit-feather-esp32-s2-tft.board.md")
     assert stage_backfill._doc_candidates(path, tmp_path / "data") == [
-        S2_TFT, "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset"]
+        S2_TFT, "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset", S2_TFT]
 
 
 # ─── adversarial review fixes (2026-11-28) ───────────────────────────────────────────────────────

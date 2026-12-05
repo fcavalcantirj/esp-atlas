@@ -43,9 +43,18 @@ cite no product page. Of the 13 boards with no `images`, 8 get a photo: 6 m5stac
 sparkfun-thing-plus-esp32-s3.
 
 **Publishing**: `stage_backfill.PUBLISHED_FIELDS` includes `images`; the trusted gate re-derives it once a person
-adds `images` to `jr/gated_fields.json` (human-only) and moves `jr-trusted`. A board whose `images` already holds
-a pinout is not on the worklist: the gate judges whole fields, so adding `photo` to it would change an existing
-field (a gate change of its own, `images.photo` as its own key, not this resolver). Suite:
+adds `images` to `jr/gated_fields.json` (human-only) and moves `jr-trusted`.
+
+**A photo beside an existing pinout** (2026-12-05): `images` counts as missing while it has no `photo`, so the 60
+boards whose block holds only a pinout are on the worklist (for a brand with an images source). The photo is written
+INTO the existing block (`{pinout, photo}`, the pinout untouched and first), cited `field: images`. The tick's
+publisher (`board_backfill.gated_only`) and the trusted gate (`scripts/check_claims.py`) take a head whose block equals
+the base's plus `photo` as the gated addition `images`, re-derived like a new block; a head that adds a photo and
+changes or removes anything else in the block FAILs "existing field changed or removed: images" (before this, such a
+head added no gated field and was not judged as a backfill at all). Measured with the real modules on 2026-12-05:
+11 of the 60 get a photo (adafruit 6, sparkfun 5); 9 cite no product page, 1 states an og:image with no file type, 39
+are on brands with no images source yet (dfrobot 6, lolin 6, seeed 5, heltec 5, freenove 4, soldered 4,
+unexpected-maker 4, espressif 3, waveshare 2, elecrow 1). Suite:
 `jr/test_vendor_images_photo.py`; fixtures `jr/fixtures/vendor_images/` (SOURCES.md).
 
 ## Safety first — this field is flash-/wiring-critical
