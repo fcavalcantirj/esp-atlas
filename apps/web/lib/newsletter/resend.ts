@@ -54,8 +54,10 @@ export function createResend(cfg: ResendConfig) {
   }
 
   return {
-    /** The double opt-in email (transactional; Resend Free allows 100 a day). True when Resend accepted it. */
-    async sendConfirmation(email: string, board: string, boardName: string, link: string): Promise<boolean> {
+    /** The double opt-in email (transactional; Resend Free allows 100 a day). True when Resend accepted it, or answered
+     *  409 for its idempotency key: the hour's first email for this address exists (a repeat with other content, or one
+     *  still in flight), so nothing new is sent. */
+    async sendConfirmation(email: string, board: string, boardName: string, link: string, idempotencyKey: string): Promise<boolean> {
       const text = [
         `Confirm that you want an email when new firmware for ${boardName} appears on esp-atlas.`,
         "",
@@ -77,8 +79,8 @@ export function createResend(cfg: ResendConfig) {
         html,
         tags: [{ name: "kind", value: "newsletter_confirm" }, { name: "board", value: board }],
         ...(cfg.replyTo ? { reply_to: cfg.replyTo } : {}),
-      });
-      return ok(r.status);
+      }, { "Idempotency-Key": idempotencyKey });
+      return ok(r.status) || r.status === 409;
     },
 
     /** The weekly digest's emails, up to 100 in one call (SPEC-monetization.md §7). The idempotency key makes Resend

@@ -73,6 +73,9 @@ server route calls the provider); explicit consent checkbox in EEA/UK/CH; no ema
 one"). Resend therefore only sends: the confirmation email (`POST /emails`) and the digest (`POST /emails/batch`).
 
 - **Signup** stores nothing: it mails our own HMAC-signed confirmation link (48 h).
+  A repeat signup for the same address within the same UTC hour sends nothing new: the confirmation send carries a
+  Resend idempotency key derived from the address (HMAC) and the hour, and the link is signed at the hour's start (so it
+  lives 47-48 h); nothing is stored on our side (2026-12-05).
   Its consent box is required. It starts unticked and ticks itself only on the visitor's own action: the top CTA's
   "Subscribe" click, or typing in the email field (owner 2026-12-02). It stays visible, an untick sticks (neither more
   typing nor another CTA click ticks it again), and the emailed confirmation link remains the real consent.

@@ -3,6 +3,7 @@
 // stores nothing: it mails a signed link. Confirm stores the subscriber in our own store (lib/newsletter/store.ts; the
 // Resend key is send-only). Unsubscribe removes one board. The address is never logged; errors name a reason, never
 // the input.
+import { createHmac } from "node:crypto";
 import { BOARD_ID, signConfirmToken, validEmail, verifyBoard, verifyConfirmToken, verifyUnsubscribeToken } from "./token.ts";
 
 export interface NewsletterConfig {
@@ -17,7 +18,8 @@ export interface NewsletterConfig {
 }
 
 export interface Mailer {
-  sendConfirmation(email: string, board: string, boardName: string, link: string): Promise<boolean>;
+  /** `idempotencyKey`: Resend sends one email per key (kept 24 h), see confirmKey. */
+  sendConfirmation(email: string, board: string, boardName: string, link: string, idempotencyKey: string): Promise<boolean>;
 }
 
 export interface Subscribers {
@@ -46,7 +48,16 @@ export function newsletterConfig(env: Record<string, string | undefined>): Newsl
 type Reply = { status: number; body: { status?: string; error?: string } };
 const CHECK_INBOX: Reply = { status: 202, body: { status: "check_inbox" } };
 
-export async function signup(input: unknown, cfg: NewsletterConfig, mailer: Mailer): Promise<Reply> {
+const HOUR_MS = 3_600_000;
+
+/** The confirmation send's Resend idempotency key: one email per address per UTC hour. An HMAC of the address and the
+ * hour, so the key names no address; nothing is stored on our side (Resend keeps a key 24 h). */
+export function confirmKey(email: string, hour: number, secret: string): string {
+  const mac = createHmac("sha256", secret).update(`newsletter-confirm:v1\n${email.toLowerCase()}\n${hour}`).digest("hex");
+  return `newsletter-confirm/v1/${mac}`;
+}
+
+export async function signup(input: unknown, cfg: NewsletterConfig, mailer: Mailer, now = Date.now()): Promise<Reply> {
   if (!input || typeof input !== "object") return { status: 400, body: { error: "invalid" } };
   const b = input as Record<string, unknown>;
   // Honeypot: a field people never see. A bot that fills it is told "check your inbox" and nothing is sent.
@@ -57,9 +68,12 @@ export async function signup(input: unknown, cfg: NewsletterConfig, mailer: Mail
   if (!BOARD_ID.test(board.id) || !verifyBoard(board, String(b.board_sig ?? ""), cfg.secret)) {
     return { status: 400, body: { error: "board" } };
   }
-  const token = signConfirmToken({ email: b.email, board: board.id }, cfg.secret);
+  // One confirmation per address per UTC hour (2026-12-05): the token is signed at the hour's start, so a repeat within
+  // the hour builds the same email byte for byte (its link lives 47-48 h), and the hour's key makes Resend send it once.
+  const hour = Math.floor(now / HOUR_MS) * HOUR_MS;
+  const token = signConfirmToken({ email: b.email, board: board.id }, cfg.secret, hour);
   const link = `${cfg.siteUrl}/api/newsletter/confirm?t=${encodeURIComponent(token)}`;
-  const sent = await mailer.sendConfirmation(b.email, board.id, board.name, link);
+  const sent = await mailer.sendConfirmation(b.email, board.id, board.name, link, confirmKey(b.email, hour, cfg.secret));
   return sent ? CHECK_INBOX : { status: 503, body: { error: "unavailable" } };
 }
 

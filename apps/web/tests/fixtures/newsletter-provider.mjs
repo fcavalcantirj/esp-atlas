@@ -78,9 +78,19 @@ export function createFakeResend() {
       return [401, { statusCode: 401, message: "Missing API Key", name: "missing_api_key" }];
     }
     if (p === "/emails" && method === "POST") {
+      // Resend keeps an Idempotency-Key 24 h: the same key and body replay the first reply (nothing sent); the same key
+      // with another body is 409 invalid_idempotent_request.
+      const key = headers["idempotency-key"];
+      const seen = key ? state.idempotency[key] : undefined;
+      if (seen) {
+        return seen.body === JSON.stringify(body) ? seen.reply
+          : [409, { statusCode: 409, message: "same idempotency key, different payload", name: "invalid_idempotent_request" }];
+      }
       if (missing(body)) return [422, { statusCode: 422, message: "missing field", name: "validation_error" }];
+      const reply = [200, { id: id("email") }];
       state.emails.push(body);
-      return [200, { id: id("email") }];
+      if (key) state.idempotency[key] = { body: JSON.stringify(body), reply };
+      return reply;
     }
     if (p === "/emails/batch" && method === "POST") {
       const key = headers["idempotency-key"];

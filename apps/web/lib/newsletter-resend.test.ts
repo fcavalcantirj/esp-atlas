@@ -17,14 +17,14 @@ const mail = (to: string) => ({ from: "esp-atlas <news@example.com>", to: [to], 
 test("a wrong key is a refusal, never a silent success", async () => {
   const fake = createFakeResend();
   const resend = createResend({ apiKey: "re_wrong", base: "https://fake.resend", from: "x <x@example.com>", fetch: fake.fetch });
-  assert.equal(await resend.sendConfirmation("a@example.com", "b1", "Board One", "https://esp-atlas.com/c?t=x"), false);
+  assert.equal(await resend.sendConfirmation("a@example.com", "b1", "Board One", "https://esp-atlas.com/c?t=x", "k-confirm"), false);
   assert.equal(await resend.sendBatch([mail("a@example.com")], "k1"), "HTTP 401 missing_api_key");
   assert.equal(fake.state.emails.length, 0);
 });
 
 test("the confirmation email names the board, the cadence and the link, and goes to that address only", async () => {
   const { fake, resend } = setup();
-  assert.equal(await resend.sendConfirmation("a@example.com", "m5stick-s3", "M5StickS3", "https://esp-atlas.com/api/newsletter/confirm?t=abc"), true);
+  assert.equal(await resend.sendConfirmation("a@example.com", "m5stick-s3", "M5StickS3", "https://esp-atlas.com/api/newsletter/confirm?t=abc", "k-confirm"), true);
   const [m] = fake.state.emails;
   assert.deepEqual(m.to, ["a@example.com"]);
   assert.equal(m.from, "esp-atlas <news@example.com>");
