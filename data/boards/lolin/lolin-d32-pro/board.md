@@ -54,6 +54,7 @@ notes:
 getting_started: https://www.wemos.cc/en/latest/d32/d32_pro.html
 images:
   pinout: https://www.wemos.cc/en/latest/_images/d32_pro_v2.0.0_1_16x16.jpg
+  photo: https://www.wemos.cc/en/latest/_images/d32_pro_v2.0.0_1_16x16.jpg
 platformio_definitions:
 - id: lolin_d32_pro
   platform_package: platformio/espressif32@8.0.0
@@ -95,6 +96,9 @@ sources:
 - field: platformio_definitions
   url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/lolin_d32_pro.json
   verified: '2026-11-22'
+- field: images
+  url: https://www.wemos.cc/en/latest/d32/d32_pro.html
+  verified: '2026-12-05'
 ---
 
 # LOLIN D32 Pro
