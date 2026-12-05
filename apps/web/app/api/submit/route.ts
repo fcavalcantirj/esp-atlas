@@ -7,7 +7,7 @@
 // serverless instance), Cloudflare Turnstile verified server-side (the real bot gate), the repo
 // must exist and be public, and an open submission for the same repo is returned instead of
 // duplicated. Inert (503) until SUBMIT_GITHUB_TOKEN and TURNSTILE_SECRET_KEY are set.
-import { cleanBoardsHint, clientIp, issueBody, issueTitle, parseRepoUrl, rateLimited, type Bucket } from "@/lib/submit";
+import { cleanBoardsHint, clientIp, issueBody, issueTitle, parseRepoUrl, rateLimited, type Bucket } from "../../../lib/submit.ts";
 
 const REPO_SLUG = process.env.SUBMIT_REPO_SLUG || "fcavalcantirj/esp-atlas";
 const LABEL = "submission";
@@ -44,16 +44,29 @@ async function gh(path: string, token: string, init: RequestInit = {}): Promise<
 }
 
 export async function POST(request: Request) {
+  try {
+    return await submit(request);
+  } catch {
+    // Network timeouts and malformed provider responses must not expose upstream details.
+    return json({ error: "submission service unavailable; try again later" }, 502);
+  }
+}
+
+async function submit(request: Request) {
   const token = process.env.SUBMIT_GITHUB_TOKEN;
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!token || !secret) return json({ error: "submissions not configured" }, 503);
 
-  let payload: { repo?: unknown; boards?: unknown; turnstile?: unknown };
+  let parsed: unknown;
   try {
-    payload = (await request.json()) as typeof payload;
+    parsed = await request.json();
   } catch {
     return json({ error: "expected a JSON body" }, 400);
   }
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return json({ error: "expected a JSON object" }, 400);
+  }
+  const payload = parsed as { repo?: unknown; boards?: unknown; turnstile?: unknown };
   const ref = parseRepoUrl(typeof payload.repo === "string" ? payload.repo : "");
   if (!ref) return json({ error: "that is not a GitHub repository URL (https://github.com/owner/repo)" }, 400);
   const boards = cleanBoardsHint(typeof payload.boards === "string" ? payload.boards : "");
@@ -65,11 +78,13 @@ export async function POST(request: Request) {
     return json({ error: "the anti-bot check did not pass; reload and try again" }, 403);
   }
 
-  // The repo must exist and be public (the bot's token sees only public repos anyway).
+  // Enforce visibility even if the deployment token's permissions change.
   const meta = await gh(`repos/${ref.owner}/${ref.repo}`, token);
   if (meta.status === 404) return json({ error: "no public GitHub repository at that URL" }, 404);
   if (!meta.ok) return json({ error: "GitHub did not answer; try again later" }, 502);
-  const repo = (await meta.json()) as { full_name?: string; archived?: boolean; fork?: boolean };
+  const repo = (await meta.json()) as { full_name?: string; archived?: boolean; fork?: boolean; private?: boolean } | null;
+  if (repo?.private === true) return json({ error: "no public GitHub repository at that URL" }, 404);
+  if (repo?.private !== false) return json({ error: "GitHub did not answer; try again later" }, 502);
   if (repo.archived) return json({ error: "archived repositories are not catalogued" }, 422);
 
   // One open submission per repo: hand back the existing issue instead of a duplicate.
