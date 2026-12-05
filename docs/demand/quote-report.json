@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-03",
+ "date": "2026-12-05",
  "complete": true,
  "records": [
   {
@@ -59,6 +59,19 @@
     "8 MB Flash, 8 MB PSRAM",
     "BAT interface (SH1.0-2P connector)",
     "elecrow_crowpanel_579"
+   ]
+  },
+  {
+   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
+   "id": "lilygo-t5-epaper-s3-pro",
+   "urls": [
+    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://lilygo.cc/products/t5-e-paper-s3-pro",
+    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
+   ],
+   "quotes": [
+    "lilygo_t5_epd_s3_pro"
    ]
   },
   {
@@ -359,6 +372,31 @@
    ]
   },
   {
+   "record": "data/boards/lilygo/lilygo-t-embed/board.md",
+   "id": "lilygo-t-embed",
+   "urls": [
+    "https://www.lilygo.cc/products/t-embed",
+    "https://github.com/Xinyuan-LilyGO/T-Embed/blob/main/schematic/schematic.pdf",
+    "https://lilygo.cc/products/t-embed",
+    "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Embed/main/image/T-Embed1.png"
+   ],
+   "quotes": [
+    "2.54 x 8pin GPIO interface"
+   ]
+  },
+  {
+   "record": "data/boards/lilygo/lilygo-t-qt-pro/board.md",
+   "id": "lilygo-t-qt-pro",
+   "urls": [
+    "https://www.lilygo.cc/products/t-qt-pro",
+    "https://lilygo.cc/products/t-qt-pro",
+    "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-QT/main/image/pinmap_en.jpg"
+   ],
+   "quotes": [
+    "Onboard functions"
+   ]
+  },
+  {
    "record": "data/boards/lilygo/lilygo-t-watch-s3/board.md",
    "id": "lilygo-t-watch-s3",
    "urls": [
@@ -369,19 +407,6 @@
    ],
    "quotes": [
     "Free: (cross mark)"
-   ]
-  },
-  {
-   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
-   "id": "lilygo-t5-epaper-s3-pro",
-   "urls": [
-    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://lilygo.cc/products/t5-e-paper-s3-pro",
-    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
-   ],
-   "quotes": [
-    "lilygo_t5_epd_s3_pro"
    ]
   },
   {
@@ -485,9 +510,9 @@
  "counts": {
   "with_quotes": 91,
   "judged": 91,
-  "fail": 15,
-  "inconclusive": 18,
-  "pages": 370,
-  "pages_read": 331
+  "fail": 16,
+  "inconclusive": 19,
+  "pages": 371,
+  "pages_read": 332
  }
 }

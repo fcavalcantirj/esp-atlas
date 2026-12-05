@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-11-28",
+ "date": "2026-12-05",
  "complete": true,
  "records": [
   {
@@ -42,7 +42,7 @@
   {
    "vendor": "adafruit",
    "field": "download_mode",
-   "missing": 20,
+   "missing": 19,
    "records": 26,
    "boards": [
     "adafruit-feather-esp32-c6",
@@ -57,7 +57,6 @@
     "adafruit-magtag",
     "adafruit-matrixportal-s3",
     "adafruit-metro-esp32-s2",
-    "adafruit-metro-esp32-s3",
     "adafruit-pycamera-s3",
     "adafruit-qt-py-esp32",
     "adafruit-qt-py-esp32-c3",
@@ -779,8 +778,8 @@
   }
  ],
  "counts": {
-  "vendors": 16,
+  "vendors": 17,
   "gaps": 45,
-  "boards_missing_total": 324
+  "boards_missing_total": 323
  }
 }

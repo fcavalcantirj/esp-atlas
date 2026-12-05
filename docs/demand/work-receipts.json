@@ -2976,7 +2976,7 @@
    "branch": "jr/research-resolver-b7dbcf64741062388fc3713b",
    "term": "resolver adafruit form_factor",
    "phase": "research",
-   "state": "reserved",
+   "state": "abandoned",
    "started_on": "2026-12-01",
    "source": "gauge_gap",
    "linked_work": [],
@@ -3022,6 +3022,14 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
+   },
+   "resolution": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-01)",
+    "closed_on": "2026-12-05",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
    }
   },
   {
@@ -3029,7 +3037,7 @@
    "branch": "jr/research-resolver-1d1127c7d0ee8233d01a8427",
    "term": "resolver adafruit pinout",
    "phase": "research",
-   "state": "reserved",
+   "state": "abandoned",
    "started_on": "2026-12-03",
    "source": "gauge_gap",
    "linked_work": [],
@@ -3121,6 +3129,14 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
+   },
+   "resolution": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-03)",
+    "closed_on": "2026-12-05",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
    }
   },
   {
@@ -3143,6 +3159,59 @@
    "provenance": {
     "snapshot": "docs/demand/2026-12-04.json",
     "opened_on": "2026-12-04",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "resolver-3c85c6dc44efd38765becd29",
+   "branch": "jr/research-resolver-3c85c6dc44efd38765becd29",
+   "term": "resolver adafruit form_factor",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-05",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "form_factor",
+    "missing": 3,
+    "records": 26,
+    "boards": [
+     "adafruit-sparkle-motion",
+     "adafruit-sparkle-motion-mini",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-12-05"
+   },
+   "candidate": {
+    "term": "resolver adafruit form_factor",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-12-05",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "adafruit",
+     "field": "form_factor",
+     "missing": 3,
+     "records": 26,
+     "boards": [
+      "adafruit-sparkle-motion",
+      "adafruit-sparkle-motion-mini",
+      "adafruit-sparkle-motion-stick"
+     ],
+     "report_date": "2026-12-05"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-12-05",
     "status": "new",
     "remote": {
      "branch": false,
