@@ -10,10 +10,12 @@ own PR — the tick opens the single PR from every stage's paths (board_backfill
 main()/open_backfill_pr() is the standalone manual lane; the stage reuses only its pure
 per-board writer).
 
-Budget = boards ATTEMPTED; "complete" boards cost no fetch and don't count. A board on which
-every source failed (status "skipped") is cooled down for board_cooldown.COOLDOWN_DAYS
-(jr/board_cooldown.json, shipped with the tick): while cooling it is passed over for free, so
-the budget moves to boards that can still be filled. Each skip line names its per-field
+Budget = boards ATTEMPTED, taken from the worklist: the boards still missing a published field,
+read from the records alone before any fetch. A board on which every source failed (status
+"skipped") is cooled down for board_cooldown.COOLDOWN_DAYS (jr/board_cooldown.json, shipped with
+the tick): while cooling it is off the worklist, so the budget moves to boards that can still be filled.
+The summary's "cooling N" counts every board needing work that is off the worklist for a cooldown (before
+2026-12-05 it counted only the cooling boards the walk passed before the budget ran out). Each skip line names its per-field
 reasons, vendor/manifest/boards_txt (no_pattern_match, field_absent, doc_unreachable,
 no_manifest, no_board_key, corroboration_only, conflicts, needs_review).
 
@@ -64,27 +66,36 @@ def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None):
          for p in (boards_dir / brand).glob("*/board.md")),
         key=lambda p: str(p.relative_to(ctx.root)),
     )
+    cooldown_path = ctx.root / board_cooldown.RELPATH
+    cooldown = board_cooldown.load(cooldown_path)
+    # The WORKLIST first, from the records alone (no fetch): the boards still missing a published field, cooling
+    # ones left out (every source failed for them recently). Rotating over every board instead let the start fall in
+    # a run of complete boards, which cost nothing, so the tick walked on to the same first boards needing work hour
+    # after hour (2026-12-05 03Z-07Z: one pair, 0 filled), and a tick's cooldown, shipped in its own still-open tick
+    # PR, never protected the next tick.
+    worklist, cooling = [], 0
+    for path in boards:
+        if not _needs_work(path):
+            continue
+        if _is_cooling(cooldown, path, data_root, ctx.now):
+            cooling += 1
+            continue
+        worklist.append(path)
     # ROTATE the start each tick so the worklist ADVANCES instead of re-hitting the same
-    # first-N boards every hour (which left backfill stuck on a few un-groundable boards and
-    # never progressing). Deterministic + stateless — no skip-cache file, so no churny
-    # cache-only PRs. Consecutive hourly ticks cover disjoint windows: full coverage every
-    # ceil(N/budget) ticks; a genuinely un-groundable board is retried only once per cycle.
-    n = len(boards)
+    # first-N boards every hour. Deterministic + stateless — no skip-cache file, so no churny
+    # cache-only PRs. Consecutive hourly ticks cover disjoint windows of the worklist: full coverage
+    # every ceil(N/budget) ticks; a genuinely un-groundable board is retried only once per cycle.
+    n = len(worklist)
     if n:
         hour_index = ctx.now.toordinal() * 24 + ctx.now.hour
         start = (hour_index * max(1, budget)) % n
-        boards = boards[start:] + boards[:start]
+        worklist = worklist[start:] + worklist[:start]
 
-    cooldown_path = ctx.root / board_cooldown.RELPATH
-    cooldown = board_cooldown.load(cooldown_path)
-    paths, would_write, lines, filled, skipped, attempted, cooling, cooled = [], [], [], 0, 0, 0, 0, 0
+    paths, would_write, lines, filled, skipped, attempted, cooled = [], [], [], 0, 0, 0, 0
     needs_human = False
-    for path in boards:
+    for path in worklist:
         if attempted >= budget:
             break
-        if _is_cooling(cooldown, path, data_root, ctx.now):
-            cooling += 1
-            continue  # every source failed for it recently; no fetch spent
         if ctx.budget.remaining_calls() < CALLS_PER_BOARD or ctx.budget.remaining_seconds() < SECONDS_PER_BOARD:
             lines.append(f"stopped: tick budget low ({ctx.budget.remaining_calls()} calls left)")
             break
@@ -92,7 +103,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None):
                                               fields=PUBLISHED_FIELDS)
         status = entry["status"]
         if status == "complete":
-            continue  # not on the worklist; no fetch spent
+            continue  # the pre-pass and the writer agree on this (test_stage_backfill); never counted
         attempted += 1
         if status == "backfilled":
             rel = str(path.relative_to(ctx.root))
@@ -135,6 +146,14 @@ def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None):
     return tick.StageResult("backfill", paths=paths, summary=summary, needs_human=needs_human,
                             would_write=would_write, produced=0 if ctx.dry_run else filled,
                             counts={"filled": filled, "skipped": skipped, "cooled": cooled, "cooling": cooling})
+
+
+def _needs_work(path) -> bool:
+    """Whether backfill_board would find a published field missing on this board: its "complete" test, read from the
+    record alone (no fetch)."""
+    fm, _ = board_backfill.parse_frontmatter(path)
+    brand = fm.get("brand") or path.parent.parent.name
+    return any(f in PUBLISHED_FIELDS for f in board_backfill._missing_fields(fm, brand))
 
 
 def _is_cooling(cooldown: dict, path, data_root, now) -> bool:
