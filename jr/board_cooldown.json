@@ -246,6 +246,19 @@
       "timestamp": "2026-12-05T10:00:59.614013+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wireless_stick/index.html"
     },
+    "m5cardputer": {
+      "board": "m5cardputer",
+      "expires": "2026-12-12T16:00:59.511033+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-05T16:00:59.511033+00:00",
+      "url": "https://docs.m5stack.com/en/core/Cardputer"
+    },
     "m5nanoc6": {
       "board": "m5nanoc6",
       "expires": "2026-12-12T12:00:59.795370+00:00",
@@ -263,6 +276,42 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-05T12:00:59.795370+00:00",
       "url": "https://docs.m5stack.com/en/core/M5NanoC6"
+    },
+    "m5stack-core": {
+      "board": "m5stack-core",
+      "expires": "2026-12-12T16:00:59.511033+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-05T16:00:59.511033+00:00",
+      "url": "https://docs.m5stack.com/en/core/basic"
+    },
+    "m5stack-core-aws": {
+      "board": "m5stack-core-aws",
+      "expires": "2026-12-12T16:00:59.511033+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-05T16:00:59.511033+00:00",
+      "url": "https://docs.m5stack.com/en/core/core2_for_aws"
     },
     "m5stack-fire": {
       "board": "m5stack-fire",
