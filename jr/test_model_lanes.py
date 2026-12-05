@@ -329,6 +329,7 @@ def test_a_command_outside_the_allowlist_is_refused_without_running(repo, tmp_pa
     assert _ws(repo, tmp_path).run(argv).startswith("REFUSED")
 
 
+@pytest.mark.sandbox                # run_command executes only inside bubblewrap
 def test_pytest_runs_with_the_configured_python_and_no_credential_in_its_environment(repo, tmp_path):
     (repo / "test_env.py").write_text(
         "import os\n\ndef test_env():\n"
@@ -339,6 +340,7 @@ def test_pytest_runs_with_the_configured_python_and_no_credential_in_its_environ
     assert "1 failed" in _ws(repo, tmp_path).run(["pytest", "-q", "test_m.py"])
 
 
+@pytest.mark.sandbox                # run_command executes only inside bubblewrap
 def test_git_add_and_commit_are_allowed_and_commit_on_the_branch(repo, tmp_path):
     ws = _ws(repo, tmp_path)
     ws.write_file("m.py", "def f():\n    return 2\n")
@@ -352,6 +354,7 @@ def test_the_total_time_cap_refuses_further_commands(repo, tmp_path):
     assert ws.run(["git", "status"]).startswith("REFUSED: the run's time cap")
 
 
+@pytest.mark.sandbox                # run_command executes only inside bubblewrap
 def test_a_slow_command_is_killed_at_the_per_call_cap(repo, tmp_path):
     (repo / "test_slow.py").write_text("import time\n\ndef test_slow():\n    time.sleep(30)\n")
     out = _ws(repo, tmp_path, per_call=2).run(["pytest", "-q", "test_slow.py"])
@@ -465,6 +468,19 @@ def test_a_model_written_test_cannot_reach_the_hosts_loopback(escape):
 @pytest.mark.sandbox
 def test_the_per_call_timeout_kills_every_process_the_command_started(escape):
     assert escape["alive"] == [], escape["alive"]
+
+
+@pytest.mark.sandbox
+def test_a_linked_worktree_commits_through_the_sandbox(repo, tmp_path):
+    # the coding worker runs in a `git worktree` checkout: its objects and refs live in the main repository's .git,
+    # outside the root, and are bound writable so add/commit work
+    wt = tmp_path / "wt"
+    _git(repo, "worktree", "add", "-q", "-b", "model-lanes/x", str(wt))
+    ws = _ws(wt, tmp_path)
+    ws.write_file("m.py", "def f():\n    return 2\n")
+    assert ws.run(["git", "add", "m.py"]).startswith("exit 0")
+    assert ws.run(["git", "commit", "-m", "fix f in the worktree"]).startswith("exit 0")
+    assert _git(repo, "log", "-1", "--format=%s", "model-lanes/x").strip() == "fix f in the worktree"
 
 
 def test_without_bubblewrap_a_command_is_refused_never_run_bare(repo, tmp_path, monkeypatch):

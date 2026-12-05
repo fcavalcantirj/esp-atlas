@@ -27,8 +27,10 @@ import fcntl
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -55,6 +57,13 @@ CODING_TOTAL_SECONDS = 40 * 60
 CODING_PER_CALL_SECONDS = 300
 CODING_MAX_TURNS = 40
 TOOL_OUTPUT_CHARS = 20_000
+# run_command executes worktree files the model writes (pytest runs its tests and conftest.py, scripts/validate.py
+# runs scripts/): the argv runs under bubblewrap, like jr/image_sandbox.py, with the worktree the only writable host
+# directory (2026-12-05, an external security review). No bubblewrap: the command is refused, never run bare.
+BWRAP = "/usr/bin/bwrap"
+SANDBOX_REFUSED = "REFUSED: sandbox unavailable: bubblewrap required"
+SANDBOX_HOME = "/tmp/home"
+SANDBOX_OS = ("/usr", "/lib", "/lib64", "/lib32", "/bin", "/sbin", "/etc/ld.so.cache", "/etc/alternatives")
 CHILD_ENV_KEYS = ("PATH", "HOME", "LANG", "LC_ALL", "LC_CTYPE", "TMPDIR", "PYTHONPATH", "GIT_AUTHOR_NAME",
                   "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL")
 
@@ -364,6 +373,49 @@ class Workspace:
             return ["git", "--no-pager", *rest]
         return f"REFUSED: {a0!r} is not an allowed command (pytest, python -m pytest, scripts/validate.py, git)"
 
+    def _python_prefixes(self) -> list[str]:
+        """sys.prefix and sys.base_prefix of the interpreter the commands run with (a venv and the install it links
+        to), asked of that interpreter once, isolated and outside the worktree."""
+        if getattr(self, "_prefixes", None) is None:
+            p = subprocess.run([self.python, "-I", "-c", "import sys; print(sys.prefix); print(sys.base_prefix)"],
+                               cwd="/", env={"PATH": self.env.get("PATH", "/usr/bin:/bin")}, capture_output=True,
+                               text=True, stdin=subprocess.DEVNULL, timeout=60)
+            self._prefixes = sorted({ln.strip() for ln in p.stdout.splitlines() if ln.strip() and os.path.isdir(ln.strip())})
+        return self._prefixes
+
+    def _git_common_dir(self) -> Path | None:
+        """A `git worktree` checkout keeps its objects and refs in the main repository's .git, outside the root: that
+        directory is bound writable too, or git add/commit fail inside the sandbox."""
+        p = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=self.root,
+                           env=self.env, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60)
+        common = Path(p.stdout.strip()).resolve() if p.returncode == 0 and p.stdout.strip() else None
+        if common is None or common == self.root or self.root in common.parents:
+            return None
+        return common
+
+    def sandbox_argv(self, cmd: list[str], passwd: str) -> list[str]:
+        """The bwrap argv running `cmd` in the worktree: every namespace unshared (no network, not even the host's
+        loopback), no capability, an empty environment but the scrubbed keys, a private /tmp and HOME, the OS and the
+        interpreter read-only, the worktree (and a linked worktree's git directory) read-write, nothing else."""
+        argv = [BWRAP, "--unshare-all", "--die-with-parent", "--new-session", "--cap-drop", "ALL", "--clearenv"]
+        for key, value in sorted(self.env.items()):
+            if key not in ("HOME", "TMPDIR"):
+                argv += ["--setenv", key, value]
+        argv += ["--setenv", "HOME", SANDBOX_HOME, "--setenv", "TMPDIR", "/tmp"]
+        for path in SANDBOX_OS:
+            if os.path.islink(path):
+                argv += ["--symlink", os.readlink(path), path]
+            elif os.path.exists(path):
+                argv += ["--ro-bind", path, path]
+        argv += ["--ro-bind", passwd, "/etc/passwd", "--tmpfs", "/tmp", "--dir", SANDBOX_HOME]
+        for prefix in self._python_prefixes():
+            argv += ["--ro-bind", prefix, prefix]
+        argv += ["--bind", str(self.root), str(self.root)]
+        common = self._git_common_dir()
+        if common is not None:
+            argv += ["--bind", str(common), str(common)]
+        return argv + ["--dev", "/dev", "--proc", "/proc", "--chdir", str(self.root), "--", *cmd]
+
     def run(self, argv) -> str:
         remaining = self.deadline - time.monotonic()
         if remaining <= 0:
@@ -371,14 +423,28 @@ class Workspace:
         cmd = self._allowed(argv)
         if isinstance(cmd, str):
             return cmd
+        if not os.path.isfile(BWRAP):
+            return SANDBOX_REFUSED
         cap = max(1, int(min(self.per_call, remaining)))
-        try:
-            p = subprocess.run(cmd, cwd=self.root, env=self.env, capture_output=True, text=True,
-                               stdin=subprocess.DEVNULL, timeout=cap)
-        except subprocess.TimeoutExpired as e:
-            tail = ((e.stdout or "") if isinstance(e.stdout, str) else "")[-2000:]
-            return f"TIMEOUT after {cap}s\n{tail}"
-        return f"exit {p.returncode}\n" + (p.stdout + p.stderr)[-TOOL_OUTPUT_CHARS:]
+        with tempfile.TemporaryDirectory(prefix="jr-coding-sandbox-") as private:
+            passwd = os.path.join(private, "passwd")
+            with open(passwd, "w") as f:
+                f.write(f"jr:x:{os.getuid()}:{os.getgid()}::{SANDBOX_HOME}:/usr/sbin/nologin\n")
+            p = subprocess.Popen(self.sandbox_argv(cmd, passwd), cwd=self.root, env={}, stdout=subprocess.PIPE,
+                                 stderr=subprocess.PIPE, text=True, stdin=subprocess.DEVNULL, start_new_session=True)
+            try:
+                out, err = p.communicate(timeout=cap)
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(p.pid, signal.SIGKILL)       # bwrap's group; its pid namespace takes every process in it
+                except ProcessLookupError:
+                    pass
+                out, _err = p.communicate()
+                return f"TIMEOUT after {cap}s\n{(out or '')[-2000:]}"
+        first = next((ln for ln in (err or "").splitlines() if ln.strip()), "")
+        if p.returncode != 0 and first.startswith("bwrap: ") and not out:
+            return f"REFUSED: sandbox unavailable: {first[:200]}"
+        return f"exit {p.returncode}\n" + ((out or "") + (err or ""))[-TOOL_OUTPUT_CHARS:]
 
 
 CODER_INSTRUCTIONS = (
