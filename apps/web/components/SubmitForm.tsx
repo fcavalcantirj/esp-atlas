@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SUBMIT_ACTION } from "@/lib/submit";
 
 // Cloudflare Turnstile renders into #turnstile-slot once its script (loaded by the page) is ready.
 declare global {
@@ -28,6 +29,7 @@ export default function SubmitForm({ siteKey }: { siteKey: string | undefined })
       if (window.turnstile && slot.current && widget.current === null) {
         widget.current = window.turnstile.render(slot.current, {
           sitekey: siteKey,
+          action: SUBMIT_ACTION,
           callback: (t: string) => setToken(t),
           "expired-callback": () => setToken(null),
           "error-callback": () => setToken(null),
