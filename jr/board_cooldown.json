@@ -253,7 +253,7 @@
     },
     "heltec-wireless-paper": {
       "board": "heltec-wireless-paper",
-      "expires": "2026-12-12T09:00:59.824021+00:00",
+      "expires": "2026-12-12T10:00:59.614013+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -261,12 +261,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-05T09:00:59.824021+00:00",
+      "timestamp": "2026-12-05T10:00:59.614013+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wireless_paper/index.html"
     },
     "heltec-wireless-stick-v3": {
       "board": "heltec-wireless-stick-v3",
-      "expires": "2026-12-12T09:00:59.824021+00:00",
+      "expires": "2026-12-12T10:00:59.614013+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -274,7 +274,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-05T09:00:59.824021+00:00",
+      "timestamp": "2026-12-05T10:00:59.614013+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wireless_stick/index.html"
     },
     "lilygo-t-beam-supreme": {
