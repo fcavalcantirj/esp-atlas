@@ -12,6 +12,9 @@ END = TODAY - timedelta(days=3)
 TH = {**jd.load_thresholds()}
 
 
+SEARCH_ROWS = [("(not set)", "4"), ("ESP32-C6", "2")]
+
+
 def fake_ex(clicks_per_day=lambda i: 20):
     def ex(slug, args):
         if slug == "GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY":
@@ -38,6 +41,9 @@ def fake_ex(clicks_per_day=lambda i: 20):
                 days = [i for i in range(63) if not (flashes and i == 10)]   # no row on day 10: no flash that day
                 return {"rows": [{"dimensionValues": [{"value": (start + timedelta(i)).strftime("%Y%m%d")}],
                                   "metricValues": [{"value": v} for v in vals]} for i in days]}
+            if dims == ["customEvent:q"]:                 # site search submits; q only for a known public model token
+                return {"rows": [{"dimensionValues": [{"value": v}], "metricValues": [{"value": n}]}
+                                 for v, n in SEARCH_ROWS]}
             return {"rows": [{"dimensionValues": [{"value": "/firmware/bruce"}], "metricValues": [{"value": "40"}, {"value": "33"}]}]}
         raise AssertionError(slug)
     return ex
@@ -101,3 +107,58 @@ def test_the_tick_copies_each_missing_snapshot_into_git(tmp_path):
     (state / "judge-2026-12-04.json").write_text("{}")
     (repo / "2026-12-03.json").write_text("{}")
     assert [(s.name, d.name) for s, d in js.pending_snapshots(repo, state)] == [("judge-2026-12-04.json", "2026-12-04.json")]
+
+
+# --- S2 site search (docs/DARK-FACTORY.md ①, 2026-12-05) ---------------------------------------------------------
+# [REAL] spike 2026-12-05, GA4 properties/551132215, 2026-11-06..12-03: search_submit 6, search_empty 3, search_results 4;
+# every submit's customEvent:q is "(not set)" (the site sends q only for a known public model token).
+
+def _queue_file(tmp_path, statuses):
+    p = tmp_path / "research-queue.json"
+    rows = {f"t{i}": {"term": f"t{i}", "source": src, "status": st} for i, (src, st) in enumerate(statuses)}
+    p.write_text(json.dumps({"version": 1, "candidates": rows}))
+    return p
+
+
+def test_the_snapshot_counts_site_search_submits_and_the_open_zero_result_queue(tmp_path):
+    q = _queue_file(tmp_path, [("ga4 search_empty", "new"), ("ga4 search_submit (unknown word)", "closed"),
+                               ("gsc_query", "new")])
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH, research_queue=q)
+    assert snap["site_search"] == {"events_28d": 6, "with_term_28d": 2, "zero_result_queue": 1}
+
+
+def test_the_site_search_query_is_search_submit_over_28_days_without_automation_countries(tmp_path):
+    seen = []
+    ex = fake_ex()
+
+    def spy(slug, args):
+        if slug == "GOOGLE_ANALYTICS_RUN_REPORT" and [d["name"] for d in args["dimensions"]] == ["customEvent:q"]:
+            seen.append(args)
+        return ex(slug, args)
+    js.snapshot(spy, TODAY, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []))
+    (args,) = seen
+    rng = args["dateRanges"][0]
+    assert (date.fromisoformat(rng["endDate"]) - date.fromisoformat(rng["startDate"])).days == 27
+    flt = json.dumps(args["dimensionFilter"])
+    assert '"search_submit"' in flt and "China" in flt and "Singapore" in flt
+
+
+def test_the_daily_post_carries_the_site_search_line(tmp_path):
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []))
+    result = js.evaluate(snap, None, [], TH, set())
+    text = js.daily_text(snap, result, [], [])
+    assert "\nsite search: 6 submits/28 d (2 with a term), queue 0" in text
+
+
+def test_no_submit_in_28_days_says_the_ask_box_is_unused(tmp_path, monkeypatch):
+    monkeypatch.setattr(__import__(__name__), "SEARCH_ROWS", [])
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []))
+    assert snap["site_search"]["events_28d"] == 0
+    text = js.daily_text(snap, js.evaluate(snap, None, [], TH, set()), [], [])
+    assert "\nsite search: ask box unused (0 submits/28 d), queue 0" in text
+
+
+def test_an_older_snapshot_without_site_search_posts_no_line():
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH)
+    snap.pop("site_search", None)
+    assert "site search" not in js.daily_text(snap, js.evaluate(snap, None, [], TH, set()), [], [])

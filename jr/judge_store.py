@@ -34,6 +34,8 @@ REPO = Path(__file__).resolve().parent.parent
 RELDIR = "docs/telemetry/judge"
 SITE_URL = "https://esp-atlas.com"
 FLASH_EVENT = "flash_open"
+SEARCH_EVENT = "search_submit"                       # the ask box (apps/web/lib/use-explorer.ts); S2 in docs/DARK-FACTORY.md
+RESEARCH_QUEUE = REPO / "docs" / "demand" / "research-queue.json"
 STATUS_TOP_PAGES = 10
 EXCLUDED_COUNTRIES = ["China", "Singapore"]          # automation, not an audience (memory of the 2026-11-28 360)
 
@@ -87,7 +89,21 @@ def status_checks(paths: list[str], fetch=None) -> list[dict]:
     return out
 
 
-def snapshot(ex, today: date, site: str, prop: str, fetch=None, th: dict | None = None) -> dict:
+def site_search(ex, prop: str, start: date, end: date, research_queue: Path | None = None) -> dict:
+    """S2 (2026-12-05): the ask box's `search_submit` events in the window, how many carried a term (the site
+    sends `q` only for a known public model token, so "(not set)" is a withheld term, not a broken wire), and
+    the open GA4-sourced candidates in the zero-result research queue (jr/research_queue.py)."""
+    rows = _ga4(ex, prop, start, end, ["customEvent:q"], ["eventCount"], event=SEARCH_EVENT)
+    count = lambda r: int(r["metricValues"][0]["value"])
+    queue = (_load(research_queue or RESEARCH_QUEUE) or {}).get("candidates") or {}
+    return {"events_28d": sum(count(r) for r in rows),
+            "with_term_28d": sum(count(r) for r in rows if r["dimensionValues"][0]["value"] != "(not set)"),
+            "zero_result_queue": sum(1 for c in queue.values() if isinstance(c, dict)
+                                     and str(c.get("source") or "").startswith("ga4") and c.get("status") != "closed")}
+
+
+def snapshot(ex, today: date, site: str, prop: str, fetch=None, th: dict | None = None,
+             research_queue: Path | None = None) -> dict:
     """The day's measures. Search Console is read up to today - 3 (final data)."""
     th = th or jd.load_thresholds()
     end = today - timedelta(days=3)
@@ -126,7 +142,8 @@ def snapshot(ex, today: date, site: str, prop: str, fetch=None, th: dict | None 
     return {"date": today.isoformat(), "gsc_end": end.isoformat(), "site_daily": dict(sorted(site_daily.items())),
             "pages_28d": pages, "queries_28d": queries, "page_daily": page_daily, "page_top_query": top_query,
             "ga4_landing_28d": sorted(landing, key=lambda x: -x["engaged"])[:300],
-            "indexed_proxy": sum(1 for r in all_pages if int(r.get("impressions") or 0) >= 1), "status": checks}
+            "indexed_proxy": sum(1 for r in all_pages if int(r.get("impressions") or 0) >= 1), "status": checks,
+            "site_search": site_search(ex, prop, start28, end, research_queue)}
 
 
 def series(snap: dict, metric: str) -> list:
@@ -266,6 +283,12 @@ def daily_text(snap: dict, result: dict, actions: list[str], shipped: list[dict]
         lines.append("suspects: no change on our side in the window (external: index, algorithm, season)")
     lines += [f"act: {a}" for a in actions]
     lines.append("shipped yesterday: " + (", ".join(f"{c['sha']} {c['subject']}" for c in shipped) or "nothing"))
+    ss = snap.get("site_search")
+    if isinstance(ss, dict):
+        lines.append(f"site search: ask box unused (0 submits/28 d), queue {ss['zero_result_queue']}"
+                     if not ss["events_28d"] else
+                     f"site search: {ss['events_28d']} submits/28 d ({ss['with_term_28d']} with a term), "
+                     f"queue {ss['zero_result_queue']}")
     if queue:
         lines.append(queue)
     return "\n".join(lines)
