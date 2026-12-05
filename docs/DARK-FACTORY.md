@@ -29,7 +29,7 @@ board's gauge, which DECIDE re-splits on; a GROW record becomes a MEASURE row th
 | S2 site search | GA4 `search_submit`, zero-result queue (`jr/demand_research.py`) | term, events, zero-result | daily | queue 0 entries | verify the event reaches the queue (6 ask-box users/28 d is low, 0 is suspicious) |
 | S3 Trends discovery | **rising related queries** for a committed seed list (`cardputer firmware`, `m5stick firmware`, `t-deck firmware`, `esp32 firmware`, `esp32 web flasher`, each board's name) | new names with `source: trends:<seed>`; interest score | daily, one call per seed, capped | re-weights 5 terms only; empty since Dec 3 (429) | **new**: official Trends API once approved; `pytrends` with the 429 retry (#2435) until then |
 | S4 supply | GitHub topics (29 seeds), **GitHub repos shipping an esp-web-tools manifest**, Launcher (weekly poll), pamfinds products/specs (identity leads only) | firmware/board candidates with `source:` | hourly / daily | Launcher 0 left; topics 2/48 units; PAM 2 gaps | **new**: the web-flasher source (builder, in flight) |
-| S5 our own gauge | data-completion gauge (`docs/telemetry/data-*.md`), pages with 0 impressions at 28 d | field gaps per board; pages earning nothing | daily | pinout 17 %, download_mode 31 %, 59 of 123 boards with zero firmware, 13 without a picture | add the 0-impression page list |
+| S5 our own gauge | data-completion gauge (`docs/telemetry/data-*.md`), pages with 0 impressions at 28 d | field gaps per board; pages earning nothing | daily | pinout 17 %, download_mode 31 %, 59 of 123 boards with zero firmware, 13 without a picture | 0-impression list built 2026-12-05: the judge snapshot's `zero_impression_28d` (catalog `/parts/*` and `/firmware/*` pages minus Search Console's 28-day pages) and the daily line `S5: N pages earned nothing in 28 d` |
 
 A sense never asserts a fact. Trends, PAM, topics and stars are leads; the record is built from a cited primary source
 by the existing admit/executor paths or it is omitted.
@@ -37,7 +37,9 @@ by the existing admit/executor paths or it is omitted.
 ## ② LEDGER — one table
 
 `docs/demand/<date>.json` stays the ledger. Each item gains `sources: [gsc|ga4|trends|github|pam]` (an item may come
-from several), the yield of its lane (§⑥) and a `trends_ok` flag with the error when Trends was not read. Git-tracked,
+from several), the yield of its lane (§⑥) and a `trends_ok` flag with the error when Trends was not read. Built
+2026-12-05: `sources` (gsc, ga4, trends: what the demand miner reads) and `lane_yield` (the `demand` lane's newest row
+of `lane-yield.jsonl`, or null) on every item; `trends_ok` on the snapshot. Git-tracked,
 diffable, read by the hourly tick exactly as today (`jr/demand_signal.py`).
 
 ## ③ DECIDE — split by measured yield, not by units attempted
@@ -54,7 +56,16 @@ report (as today). Deterministic, reproducible from the two committed files.
 |---|---|---|---|
 | **GROW** | new firmware, new boards, new recipes | admit lane + guards + receipts + veto memory (exists) fed by S3+S4; executor one cited board a day (exists); **recipe discovery for the 59 zero-firmware boards**: for each board name/aka, the GitHub search the topics source already uses, matched on the repo's own README naming the board, into the same admit lane | impressions at 14 d per record added |
 | **COMPLETE** | fill the gauge's gaps: pinout, download_mode, usb_serial, dimensions, pictures | backfill stage + resolver lane (exist). Measured 2026-12-04: the resolver lane is a structural dead end, not a delegate failure: the relay opens `jr/research-resolver-*` PRs as **drafts**; the agent reviewer skips drafts and that prefix, the code canary skips drafts, the demand gates do not run on a draft code PR (#2204 open since Nov 28 with only Vercel checks), and a new `jr/vendor_extractors/<vendor>.py` fails the trusted-closure test until a person lists it (#2253). Fix: resolver PRs open ready and route to the code reviewer; `jr/vendor_extractors/` becomes a TAG_PINNED directory (the gates already run it from the trusted tag); a reservation with no PR after 2 days is cancelled and the field moves to the next vendor; **image resolver** from the vendor page's product image, cited like `images.photo` | gauge points gained per unit; impressions at 14 d per completed page |
-| **ALIGN** | catalog and URL slugs match how people search | **new stage** `jr/stage_align.py`: for a page whose top search phrase (≥ 50 impressions/28 d) differs from its slug or title, derive the new slug/title deterministically from the record's cited `name`/`aka` plus the phrase; write the 301 to `data/redirects.json`; keep canonical; sitemap `lastmod`; never touch a page changed in the last 14 d; the outcome loop judges it at 14 d and **reverts a loser automatically**. First targets: the 4 chip pages (`esp32 s2/c5/c6/s3`, 313 impressions at positions 20–58) and `advanceos cardputer` (pos 8, no record) | clicks and position at 14 d vs the page's own 14 d before |
+| **ALIGN** | catalog and URL slugs match how people search | **new stage** `jr/stage_align.py`: for a page whose top search phrase (≥ 50 impressions/28 d) differs from its slug or title, derive the new slug/title deterministically from the record's cited `name`/`aka` plus the phrase; write the 301 to `data/redirects.json`; keep canonical; sitemap `lastmod`; never touch a page changed in the last 14 d; the outcome loop judges it at 14 d and **reverts a loser automatically**. First targets: the 4 chip pages (`esp32 s2/c5/c6/s3`, 313 impressions at positions 20–58) and `advanceos cardputer` (pos 8, no record). **Measured 2026-12-05: detection live since Dec 5; redirects wait for the first covering name** (1 candidate, `/firmware/area512` ← "term512", 71 impressions, and no cited name carries it: TERM512 is a separate display-and-case project named in Area512's README; the chip pages' slugs already name the chip and no single query reaches 50; `advanceos cardputer` has no record, which is GROW) | clicks and position at 14 d vs the page's own 14 d before |
+
+**The ALIGN rule (2026-12-05, `jr/judge_store.align_changes`).** A candidate is a page whose top query over 28 days
+(≥ `align_min_impressions`, 50) names a word its slug and title do not (`judge_detect.align_mismatches`). It becomes a
+change only when one of the record's **cited names** carries every missing word (case, hyphen and space insensitive):
+`name`, then each `aka` entry when a source cites the `aka` field. The new slug is that name slugified; the old URL
+becomes a 301. No covering name = no change, with the reason. Slug only: a title is SEO text, the owner's. The daily
+judge post prints `align: N candidates, M changes (…)`. The redirect file, the alias routing, the no-404 test, the
+revert rule, the `align` kind and the allocator lane are built against the first day M ≥ 1: a stage that cannot
+change a page is unverified.
 
 No lane needs an LLM. The only LLM use is `coding`: writing a resolver (code + fixture + RED test) when COMPLETE stalls,
 or a self-heal fix. Cap: the existing `jr/providers.json` `max_runs_per_day` (coding 3, review 12 a UTC day; no new file), OpenAI

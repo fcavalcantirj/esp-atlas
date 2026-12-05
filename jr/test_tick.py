@@ -1046,7 +1046,8 @@ def test_default_backfill_publisher_waits_while_one_backfill_pr_is_open(monkeypa
 def test_default_backfill_publisher_publishes_owner_labelled_without_the_ledger(monkeypatch, tmp_path):
     from types import SimpleNamespace as P
     (tmp_path / "src" / BOARD).parent.mkdir(parents=True)
-    (tmp_path / "src" / BOARD).write_text("---\nid: x\nusb_serial: ch340\nimages:\n  photo: https://p\nsources:\n"
+    # the ungated field: an editorial one no resolver grounds (it was `images` until 2026-12-04, when its resolver joined)
+    (tmp_path / "src" / BOARD).write_text("---\nid: x\nusb_serial: ch340\nprice_tier: low\nsources:\n"
                                            "- field: usb_serial\n  url: https://u\n  verified: '2026-11-27'\n---\n")
     wt2 = P(path=tmp_path / "wt2")
     (wt2.path / BOARD).parent.mkdir(parents=True)
@@ -1057,7 +1058,7 @@ def test_default_backfill_publisher_publishes_owner_labelled_without_the_ledger(
     def fake_publish(wt, paths, subject, body, **kw):
         seen.update(paths=paths, **kw)
         text = (wt.path / BOARD).read_text()                                 # only the gated field went in
-        assert "usb_serial: ch340" in text and "images" not in text
+        assert "usb_serial: ch340" in text and "price_tier" not in text
         return P(as_dict=lambda: {"pr_url": "https://github.com/o/r/pull/77"})
     monkeypatch.setattr(tick.publish, "publish", fake_publish)
     gh = lambda *a: P(returncode=0, stdout="[]", stderr="")

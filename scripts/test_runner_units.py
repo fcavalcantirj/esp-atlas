@@ -173,3 +173,105 @@ def test_a_job_whose_delegate_detaches_is_not_killed_when_its_entry_point_exits(
     for j in JOBS:
         svc = (out / f"jr-{j['name']}.service").read_text()
         assert ("KillMode=process" in svc) == bool(j.get("detaches")), j["name"]
+
+
+# ─── every unit runs main's code: its clone is updated before it starts (2026-12-05) ─────────────────────────────────
+# Nothing else updates a clone under the runner: the operator's hermes wrappers fetched and detached the telemetry clone,
+# and only the tick fast-forwards its own clone in code (scripts/jr-tick.sh). Without these lines the judge, relay and
+# uptime units would run the commit the clone was made at, forever. A `-` prefix: a failed fetch (GitHub down) never
+# stops the job, which then runs the last code it has.
+PRE_GIT = "/usr/bin/timeout 90 /usr/bin/git -C {clone} "  # a stalled fetch costs 90 s, never the job's whole budget
+TICK_LOCK = "/usr/bin/flock -n @SHARED@/jr-tick.lock "        # what jr-tick.sh holds (runner_gates.tick_lock_path)
+DELEGATE_LOCK = "/usr/bin/flock -n @SHARED@/jr-delegate.lock "  # what the daily launcher holds while a delegate runs
+CLONE_UPDATE = {
+    # the tick's clone stays on branch main (jr-tick.sh fast-forwards it; tools.py's PR helpers `git checkout main` in
+    # it), so it is fast-forwarded, never detached; skipped while a tick runs in it
+    "@JR_CLONE@": (TICK_LOCK, "merge -q --ff-only origin/main"),
+    # the delegate works on a branch IN this clone; moving its HEAD mid-run would put the delegate's commits on a
+    # detached HEAD, so the update waits for the delegate lock (skipped while one runs)
+    "@EXEC_CLONE@": (DELEGATE_LOCK, "checkout -q --detach origin/main"),
+    # the operator's jr-telemetry.sh sequence, verbatim
+    "@TELEMETRY_CLONE@": ("", "checkout -q --detach origin/main"),
+}
+SELF_UPDATING = {"tick"}            # scripts/jr-tick.sh: fetch + merge --ff-only on a clean tree before the tick runs
+OWN_CLONE = {"lab"}                 # long-running, its own clone (jr/lab/service.py --clone)
+
+
+def _pre_lines(service_text: str) -> list[str]:
+    return [line for line in service_text.splitlines() if line.startswith("ExecStartPre=")]
+
+
+def test_every_clone_unit_updates_its_clone_from_main_before_it_runs():
+    want_jobs = [j for j in JOBS if j["workdir"] in CLONE_UPDATE and j["name"] not in SELF_UPDATING | OWN_CLONE]
+    assert {j["name"] for j in want_jobs} == {"counts", "demand", "build-targets", "review", "heal", "uptime",
+                                              "daily", "relay", "telemetry", "judge-snapshot", "judge-daily",
+                                              "judge-weekly"}
+    for job in want_jobs:
+        lock, update = CLONE_UPDATE[job["workdir"]]
+        git = PRE_GIT.format(clone=job["workdir"])
+        text = render.service(job)
+        assert _pre_lines(text) == [f"ExecStartPre=-{lock}{git}fetch -q origin main",
+                                    f"ExecStartPre=-{lock}{git}{update}"], job["name"]
+        lines = text.splitlines()
+        assert lines.index(_pre_lines(text)[-1]) + 1 == lines.index(f"ExecStart={job['exec']}"), job["name"]
+
+
+def test_the_tick_clone_is_never_detached():
+    for job in JOBS:
+        if job["workdir"] == "@JR_CLONE@":
+            assert "--detach" not in render.service(job), job["name"]
+
+
+def test_a_self_updating_or_own_clone_job_gets_no_update_step():
+    for job in JOBS:
+        if job["name"] in SELF_UPDATING | OWN_CLONE:
+            assert _pre_lines(render.service(job)) == [], job["name"]
+    tick_sh = (REPO / "scripts/jr-tick.sh").read_text()
+    assert "git fetch -q origin main" in tick_sh and "git merge -q --ff-only origin/main" in tick_sh
+
+
+def test_a_failed_update_never_stops_the_job(tmp_path):
+    out = rendered(tmp_path)
+    pre = [line for f in out.glob("jr-*.service") for line in _pre_lines(f.read_text())]
+    assert pre and all(line.startswith("ExecStartPre=-/usr/bin/") for line in pre)
+
+
+def _git(cwd, *args):
+    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+@pytest.mark.skipif(shutil.which("flock") is None or shutil.which("timeout") is None,
+                    reason="flock(1) is util-linux and timeout(1) coreutils; CI's ubuntu-latest has both")
+@pytest.mark.parametrize("placeholder", sorted(CLONE_UPDATE))
+def test_the_rendered_steps_bring_a_clone_to_origin_main_and_wait_for_a_running_holder(tmp_path, placeholder):
+    origin, clone, shared = tmp_path / "origin.git", tmp_path / "clone", tmp_path / "shared"
+    shared.mkdir()
+    _git(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
+    _git(tmp_path, "clone", "-q", str(origin), str(clone))
+    for n in (1, 2):
+        _git(clone, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", f"c{n}")
+        if n == 1:
+            _git(clone, "push", "-q", "origin", "main")
+            first = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "push", "-q", "origin", "main")
+    tip = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "reset", "-q", "--hard", first)                     # the clone is a commit behind origin/main
+    _git(clone, "update-ref", "refs/remotes/origin/main", first)
+    job = next(j for j in JOBS if j["workdir"] == placeholder and j["name"] not in SELF_UPDATING | OWN_CLONE)
+    values = {**FAKE, "JR_CLONE": str(clone), "EXEC_CLONE": str(clone), "TELEMETRY_CLONE": str(clone),
+              "SHARED": str(shared)}
+    steps = [render._fill(line.split("=", 1)[1].lstrip("-"), values) for line in _pre_lines(render.service(job))]
+    lock = CLONE_UPDATE[placeholder][0]
+    if lock:                                                           # held: the update is skipped, the job still runs
+        import fcntl
+        with open(shared / lock.split("/")[-1].strip(), "w") as held:
+            fcntl.flock(held, fcntl.LOCK_EX)                           # a tick or a delegate working in the clone
+            for step in steps:
+                assert subprocess.run(step.split(), capture_output=True).returncode != 0
+            assert _git(clone, "rev-parse", "HEAD") == first
+            fcntl.flock(held, fcntl.LOCK_UN)
+    for step in steps:
+        subprocess.run(step.split(), check=True, capture_output=True)
+    assert _git(clone, "rev-parse", "HEAD") == tip
+    branch = subprocess.run(["git", "symbolic-ref", "-q", "--short", "HEAD"], cwd=clone, capture_output=True, text=True)
+    assert (branch.stdout.strip() == "main") == (placeholder == "@JR_CLONE@")

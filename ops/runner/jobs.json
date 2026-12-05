@@ -59,7 +59,7 @@
 
   {"name": "tick", "step": 7, "replaces": "hermes jr-tick (:00 hourly)",
    "on_calendar": "*-*-* *:00:00 UTC", "timeout_min": 12,
-   "workdir": "@JR_CLONE@", "exec": "@JR_CLONE@/scripts/jr-tick.sh",
+   "workdir": "@JR_CLONE@", "exec": "@JR_CLONE@/scripts/jr-tick.sh", "self_updates": true,
    "scan": ["scripts/jr-tick.sh", "jr/tick.py", "jr/runner_gates.py", "jr/notify.py", "jr/chores.py"],
    "env_files": ["keys"],
    "secrets": ["GH_TOKEN", "GROQ_API_KEY", "OPENROUTER_API_KEY", "REVALIDATE_SECRET", "TELEGRAM_BOT_TOKEN",
@@ -133,11 +133,11 @@
   {"name": "judge-weekly", "step": 10, "replaces": "nothing (new: the judge's weekly, docs/DARK-FACTORY.md GUARD)",
    "on_calendar": "Sun *-*-* 20:05:00 UTC", "timeout_min": 15, "persistent": true,
    "workdir": "@TELEMETRY_CLONE@", "exec": "@COMPOSIO_PYTHON@ jr/judge_store.py weekly",
-   "scan": ["jr/judge_store.py", "jr/judge_detect.py", "jr/notify.py", "jr/runner_gates.py"],
+   "scan": ["jr/judge_store.py", "jr/judge_detect.py", "jr/notify.py", "jr/runner_gates.py", "jr/report_360.py"],
    "env_files": ["keys"], "secrets": ["GH_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_HOME_CHANNEL"],
    "settings": ["JR_STATE_DIR", "JR_SOLVR", "JR_JUDGE_ROOM"],
    "files": [".composio.key", ".config/solvr/rooms.json"],
-   "defaults_ok": ["JR_ROOM", "JR_MAX_TEMP_MC", "JR_THERMAL_FILE", "TELEGRAM_CHAT_ID"],
+   "defaults_ok": ["JR_ROOM", "JR_MAX_TEMP_MC", "JR_THERMAL_FILE", "TELEGRAM_CHAT_ID", "GITHUB_REPOSITORY"],
    "state": ["(JR_STATE_DIR)/judge-*.json"], "fresh_hours": 170}
  ]
 }

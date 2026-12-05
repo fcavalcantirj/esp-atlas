@@ -1,5 +1,5 @@
 """adafruit field extractors (resolver work resolver-0cc6631792bcf99e9934f54b, 2026-11-28: dimensions_mm;
-resolver-997b68a379143d15090ef38a, 2026-11-29: download_mode).
+resolver-997b68a379143d15090ef38a, 2026-11-29: download_mode; the board photo resolver, 2026-12-04: images).
 
 adafruit's Learn guides never state a board's size; its product page (`www.adafruit.com/product/<n>`) does, in
 its Technical Details: "Product Dimensions: 52.4mm x 22.8mm x 7.2mm / 2.1" x 0.9" x 0.3"".
@@ -13,6 +13,8 @@ their URLs: jr/fixtures/doc_resolvers/adafruit/SOURCES.md."""
 from __future__ import annotations
 
 import re
+
+from vendor_extractors.page_image import og_photo
 
 _PRODUCT_PAGE_RE = re.compile(r"^https://www\.adafruit\.com/product/\d+/?$")
 _MM = r"(\d+(?:\.\d+)?)\s*mm"
@@ -63,3 +65,15 @@ def extract_download_mode(text: str) -> dict | None:
     complete sequence under an "Enter ROM bootloader mode" heading, or states two different ones."""
     found = {m.group("steps") for m in _ROM_STEPS_RE.finditer(text or "")}
     return {"mode": "manual", "steps": found.pop()} if len(found) == 1 else None
+
+
+# The product page states its product image as og:image (`…/images/480x360/5300-06.jpg`), and its schema.org Product
+# leads with the same file (`cdn-shop.adafruit.com//970x728/5300-06.jpg`). Some state an og:image with no file type
+# (`…/480x360/5345-00`): it names no image file, so it is omitted (vendor_extractors.page_image.og_photo).
+OWN = ("adafruit.com",)
+
+
+def extract_photo(raw: str, page_url: str) -> dict | None:
+    """{"photo": <the product page's one og:image>}, or None."""
+    photo = og_photo(raw, page_url, OWN)
+    return {"photo": photo} if photo else None

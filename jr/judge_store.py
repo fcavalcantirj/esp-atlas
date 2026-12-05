@@ -2,7 +2,8 @@
 
     python3 jr/judge_store.py snapshot            # daily (jr-telemetry): the day's measures -> <state>/judge-<date>.json
     python3 jr/judge_store.py daily [--dry-run]   # 20:00Z: detection + diagnosis + act + report (ledger room, Telegram)
-    python3 jr/judge_store.py weekly [--dry-run]  # Sunday: 8 weekly curves, the week's changes, winners and losers
+    python3 jr/judge_store.py weekly [--dry-run]  # Sunday: 8 weekly curves, the week's changes, winners and losers,
+                                                  # then the 360 (jr/report_360.py) as a second message
 
 Store: Search Console (site daily for 63 days, top 300 pages and queries over 28 days, each page's clicks per day and its
 top query), GA4 (engaged sessions, users and flash opens per day with China and Singapore excluded, engaged sessions
@@ -31,9 +32,16 @@ from pathlib import Path
 import judge_detect as jd
 
 REPO = Path(__file__).resolve().parent.parent
+# The judge jobs run in the composio venv (`@COMPOSIO_PYTHON@ jr/judge_store.py <cmd>`), which has no esp_atlas_core and no
+# PYTHONPATH: the repo's core goes on the path here, as jr/data_completion.py does (2026-12-05: `daily` crashed without it)
+_CORE_SRC = REPO / "apps" / "core" / "src"
+if str(_CORE_SRC) not in sys.path:
+    sys.path.insert(0, str(_CORE_SRC))
 RELDIR = "docs/telemetry/judge"
 SITE_URL = "https://esp-atlas.com"
 FLASH_EVENT = "flash_open"
+SEARCH_EVENT = "search_submit"                       # the ask box (apps/web/lib/use-explorer.ts); S2 in docs/DARK-FACTORY.md
+RESEARCH_QUEUE = REPO / "docs" / "demand" / "research-queue.json"
 STATUS_TOP_PAGES = 10
 EXCLUDED_COUNTRIES = ["China", "Singapore"]          # automation, not an audience (memory of the 2026-11-28 360)
 
@@ -87,7 +95,88 @@ def status_checks(paths: list[str], fetch=None) -> list[dict]:
     return out
 
 
-def snapshot(ex, today: date, site: str, prop: str, fetch=None, th: dict | None = None) -> dict:
+def site_search(ex, prop: str, start: date, end: date, research_queue: Path | None = None) -> dict:
+    """S2 (2026-12-05): the ask box's `search_submit` events in the window, how many carried a term (the site
+    sends `q` only for a known public model token, so "(not set)" is a withheld term, not a broken wire), and
+    the open GA4-sourced candidates in the zero-result research queue (jr/research_queue.py)."""
+    rows = _ga4(ex, prop, start, end, ["customEvent:q"], ["eventCount"], event=SEARCH_EVENT)
+    count = lambda r: int(r["metricValues"][0]["value"])
+    queue = (_load(research_queue or RESEARCH_QUEUE) or {}).get("candidates") or {}
+    return {"events_28d": sum(count(r) for r in rows),
+            "with_term_28d": sum(count(r) for r in rows if r["dimensionValues"][0]["value"] != "(not set)"),
+            "zero_result_queue": sum(1 for c in queue.values() if isinstance(c, dict)
+                                     and str(c.get("source") or "").startswith("ga4") and c.get("status") != "closed")}
+
+
+def catalog_pages(repo: Path = REPO) -> list[str]:
+    """S5 (2026-12-05): every catalog page, /parts/<id> for each board, module and chip and /firmware/<id> for each
+    firmware, from the record files on disk (the directory is the id)."""
+    data = Path(repo) / "data"
+    parts = ([p.parent.name for p in data.glob("boards/*/*/board.md")] + [p.parent.name for p in data.glob("modules/*/module.md")]
+             + [p.parent.name for p in data.glob("socs/*/chip.md")])
+    return sorted([f"/parts/{i}" for i in parts] + [f"/firmware/{p.parent.name}" for p in data.glob("firmware/*/firmware.md")])
+
+
+def _record_file(repo: Path, page: str) -> Path | None:
+    kind, _, rid = page.strip("/").partition("/")
+    data = Path(repo) / "data"
+    found = ([data / "firmware" / rid / "firmware.md"] if kind == "firmware" else
+             list(data.glob(f"boards/*/{rid}/board.md")) + [data / "modules" / rid / "module.md", data / "socs" / rid / "chip.md"]
+             if kind == "parts" else [])
+    return next((f for f in found if f.is_file()), None)
+
+
+def _cited_names(fm: dict) -> list[str]:
+    """The record's `name`, then each `aka` entry when a source cites the `aka` field. Nothing else may name a page."""
+    names = [fm["name"]] if isinstance(fm.get("name"), str) and fm["name"].strip() else []
+    if any(isinstance(s, dict) and s.get("field") == "aka" for s in fm.get("sources") or []):
+        names += [a for a in fm.get("aka") or [] if isinstance(a, str) and a.strip()]
+    return names
+
+
+def align_changes(candidates: list[dict], repo: Path = REPO) -> list[dict]:
+    """The ALIGN rule (docs/DARK-FACTORY.md ④, 2026-12-05): a detected candidate becomes a change only when one of the
+    record's cited names carries every word the phrase misses (case, hyphen and space insensitive); the new slug is that
+    name, slugified. No covering name = no change, with the reason. Slug only: a title is SEO text, the owner's."""
+    from esp_atlas_core.frontmatter import parse_frontmatter_text
+    out = []
+    for c in candidates:
+        row = {**c, "change": None, "why": ""}
+        f = _record_file(repo, c["page"])
+        if f is None:
+            row["why"] = "no record for the page"
+            out.append(row)
+            continue
+        try:
+            fm, _ = parse_frontmatter_text(f.read_text(encoding="utf-8"))
+        except ValueError:
+            row["why"] = "record unreadable"
+            out.append(row)
+            continue
+        for name in _cited_names(fm or {}):
+            words = re.findall(r"[a-z0-9]+", name.lower())
+            if all(w in words or w in "".join(words) for w in c["missing"]):
+                slug = "-".join(words)
+                to = c["page"].rsplit("/", 1)[0] + "/" + slug
+                if to != c["page"]:
+                    row["change"] = {"from": c["page"], "to": to, "name": name}
+                break
+        if row["change"] is None:
+            row["why"] = "no cited name carries " + ", ".join(f"'{w}'" for w in c["missing"])
+        out.append(row)
+    return out
+
+
+def align_line(rows: list[dict]) -> str:
+    n, m = len(rows), sum(1 for r in rows if r.get("change"))
+    head = f"align: {n} candidate{'' if n == 1 else 's'}, {m} change{'' if m == 1 else 's'}"
+    detail = "; ".join(f"{r['change']['from']} → {r['change']['to']}" if r.get("change")
+                       else f"{r['page']} ← \"{r['query']}\": {r['why']}" for r in rows)
+    return f"{head} ({detail})" if rows else head
+
+
+def snapshot(ex, today: date, site: str, prop: str, fetch=None, th: dict | None = None,
+             research_queue: Path | None = None, catalog: list[str] | None = None) -> dict:
     """The day's measures. Search Console is read up to today - 3 (final data)."""
     th = th or jd.load_thresholds()
     end = today - timedelta(days=3)
@@ -123,10 +212,14 @@ def snapshot(ex, today: date, site: str, prop: str, fetch=None, th: dict | None 
                for r in _ga4(ex, prop, start28, end, ["landingPage"], ["engagedSessions", "activeUsers"])]
     checked = ["/"] + [p["page"] for p in pages[:STATUS_TOP_PAGES]] + sorted(top_query)
     checks = status_checks(list(dict.fromkeys(checked)), fetch)
+    catalog = catalog_pages() if catalog is None else list(catalog)
     return {"date": today.isoformat(), "gsc_end": end.isoformat(), "site_daily": dict(sorted(site_daily.items())),
             "pages_28d": pages, "queries_28d": queries, "page_daily": page_daily, "page_top_query": top_query,
             "ga4_landing_28d": sorted(landing, key=lambda x: -x["engaged"])[:300],
-            "indexed_proxy": sum(1 for r in all_pages if int(r.get("impressions") or 0) >= 1), "status": checks}
+            "indexed_proxy": sum(1 for r in all_pages if int(r.get("impressions") or 0) >= 1), "status": checks,
+            "site_search": site_search(ex, prop, start28, end, research_queue),
+            "catalog_pages": len(catalog), "zero_impression_28d": sorted(
+                set(catalog) - {_path(r["keys"][0]) for r in all_pages if int(r.get("impressions") or 0) >= 1})}
 
 
 def series(snap: dict, metric: str) -> list:
@@ -178,7 +271,8 @@ def evaluate(snap: dict, week_ago: dict | None, recent: list[dict], th: dict, ot
                 key=lambda l: {"ALARM": 3, "WATCH": 2}.get(l, 0))
     suspects = jd.diagnose(moved, recent) if level in ("ALARM", "WATCH") or site["spikes"] else []
     return {"level": level if level in ("ALARM", "WATCH") else "OK", "site": site, "page_alarms": page_alarms,
-            "indexed": indexed, "uptime": uptime, "align": align, "suspects": suspects}
+            "indexed": indexed, "uptime": uptime, "align": align, "align_changes": align_changes(align),
+            "suspects": suspects}
 
 
 def movers(snap: dict, day: date, n: int = 5) -> list[str]:
@@ -258,6 +352,7 @@ def daily_text(snap: dict, result: dict, actions: list[str], shipped: list[dict]
     lines.append("ALIGN detection: " + ("no page whose top query differs from its slug or title" if not align else
                  "; ".join(f"{a['page']} ← \"{a['query']}\" ({a['impressions']} impr, missing {', '.join(a['missing'])}, {a['kind']})"
                            for a in align)))
+    lines.append(align_line(result.get("align_changes") or []))
     if result["suspects"]:
         lines.append("suspects (our changes, prior 14 days): " + "; ".join(
             f"{s['sha']} {s['day']} {s['subject']}" + (f" [{', '.join(s['pages'])}]" if s['pages'] else " [site-wide]")
@@ -266,6 +361,15 @@ def daily_text(snap: dict, result: dict, actions: list[str], shipped: list[dict]
         lines.append("suspects: no change on our side in the window (external: index, algorithm, season)")
     lines += [f"act: {a}" for a in actions]
     lines.append("shipped yesterday: " + (", ".join(f"{c['sha']} {c['subject']}" for c in shipped) or "nothing"))
+    zero = snap.get("zero_impression_28d")
+    if isinstance(zero, list):
+        lines.append(f"S5: {len(zero)} pages earned nothing in 28 d (of {snap.get('catalog_pages', '?')} catalog pages)")
+    ss = snap.get("site_search")
+    if isinstance(ss, dict):
+        lines.append(f"site search: ask box unused (0 submits/28 d), queue {ss['zero_result_queue']}"
+                     if not ss["events_28d"] else
+                     f"site search: {ss['events_28d']} submits/28 d ({ss['with_term_28d']} with a term), "
+                     f"queue {ss['zero_result_queue']}")
     if queue:
         lines.append(queue)
     return "\n".join(lines)
@@ -313,6 +417,20 @@ def _load(path: Path) -> dict | None:
         return None
 
 
+def load_snapshot(state: Path, today: date) -> dict | None:
+    """Today's snapshot: the runner's state dir first, then the copy the tick committed."""
+    return _load(state / f"judge-{today.isoformat()}.json") or _load(REPO / RELDIR / f"{today.isoformat()}.json")
+
+
+def report_360_text(snap: dict | None, state: Path) -> str:
+    """The weekly 360 (jr/report_360.py), or one line saying why it could not be built: never silence."""
+    try:
+        import report_360
+        return report_360.report(REPO, state, datetime.now(timezone.utc).date(), snap)
+    except Exception as e:  # noqa: BLE001 - the judge's own post must never be lost to the 360
+        return f"360 failed: {type(e).__name__}: {e}"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("cmd", choices=["snapshot", "daily", "weekly"])
@@ -326,9 +444,11 @@ def main(argv=None) -> int:
         (state / f"judge-{today.isoformat()}.json").write_text(json.dumps(snap, sort_keys=True))
         print(f"judge snapshot {today}: {len(snap['pages_28d'])} pages, indexed proxy {snap['indexed_proxy']}")
         return 0
-    snap = _load(state / f"judge-{today.isoformat()}.json") or _load(REPO / RELDIR / f"{today.isoformat()}.json")
+    snap = load_snapshot(state, today)
     if snap is None:
         print(f"GUARD {args.cmd}: no snapshot for {today} yet (run `snapshot` first)")
+        if args.cmd == "weekly":                       # the 360 reads far more than the curves: it still goes out
+            _say(report_360_text(None, state), args.dry_run)
         return 1
     recent = git_changes(14)
     if args.cmd == "weekly":
@@ -339,10 +459,16 @@ def main(argv=None) -> int:
         actions = act(result, today, state, args.dry_run)
         shipped = [c for c in recent if c["day"] == (today - timedelta(days=1)).isoformat()]
         text = daily_text(snap, result, actions, shipped, queue=review_queue_line())
-    print(text)
-    if not args.dry_run:
-        post(text)
+    _say(text, args.dry_run)
+    if args.cmd == "weekly":                           # the 360 (docs/DARK-FACTORY.md ⑦), after the curves
+        _say(report_360_text(snap, state), args.dry_run)
     return 0
+
+
+def _say(text: str, dry_run: bool) -> None:
+    print(text)
+    if not dry_run:
+        post(text)
 
 
 if __name__ == "__main__":

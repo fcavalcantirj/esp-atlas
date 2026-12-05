@@ -56,6 +56,16 @@ platformio_definitions:
 - id: adafruit_metro_esp32s3
   platform_package: https://github.com/pioarduino/platform-espressif32/releases/download/61.04.00/platform-espressif32.zip
   manifest_digest: 87705b2eab7ed70ef304a7cace2ecc786322a4b82f46f715576ed601a4f887d5
+download_mode:
+  mode: manual
+  steps: 'Entering the ROM bootloader is easy. Complete the following steps. Before
+    you start, make sure your ESP32-S2/S3 is plugged into USB port to your computer
+    using a data/sync cable. Charge-only cables will not work! Turn on the On/Off
+    switch - check that you see the OK light on so you know the board is powered,
+    a prerequisite! To enter the bootloader: Press and hold the BOOT/DFU button down.
+    Don''t let go of it yet! Press and release the Reset button. You should still
+    have the BOOT/DFU button pressed while you do this. Now you can release the BOOT/DFU
+    button'
 sources:
 - field: '*'
   url: https://www.adafruit.com/product/5500
@@ -93,6 +103,9 @@ sources:
 - field: platformio_definitions
   url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_metro_esp32s3.json
   verified: '2026-11-22'
+- field: download_mode
+  url: https://learn.adafruit.com/adafruit-metro-esp32-s3/factory-reset
+  verified: '2026-12-04'
 ---
 
 # Adafruit Metro ESP32-S3
