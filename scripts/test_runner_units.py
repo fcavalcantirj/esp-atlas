@@ -180,9 +180,9 @@ def test_a_job_whose_delegate_detaches_is_not_killed_when_its_entry_point_exits(
 # and only the tick fast-forwards its own clone in code (scripts/jr-tick.sh). Without these lines the judge, relay and
 # uptime units would run the commit the clone was made at, forever. A `-` prefix: a failed fetch (GitHub down) never
 # stops the job, which then runs the last code it has.
-PRE_GIT = "/usr/bin/git -C {clone} "
-TICK_LOCK = "/usr/bin/flock -n /run/jr-shared/jr-tick.lock "        # what jr-tick.sh holds (runner_gates.tick_lock_path)
-DELEGATE_LOCK = "/usr/bin/flock -n /run/jr-shared/jr-delegate.lock "  # what the daily launcher holds while a delegate runs
+PRE_GIT = "/usr/bin/timeout 90 /usr/bin/git -C {clone} "  # a stalled fetch costs 90 s, never the job's whole budget
+TICK_LOCK = "/usr/bin/flock -n @SHARED@/jr-tick.lock "        # what jr-tick.sh holds (runner_gates.tick_lock_path)
+DELEGATE_LOCK = "/usr/bin/flock -n @SHARED@/jr-delegate.lock "  # what the daily launcher holds while a delegate runs
 CLONE_UPDATE = {
     # the tick's clone stays on branch main (jr-tick.sh fast-forwards it; tools.py's PR helpers `git checkout main` in
     # it), so it is fast-forwarded, never detached; skipped while a tick runs in it
@@ -240,7 +240,8 @@ def _git(cwd, *args):
     return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
 
 
-@pytest.mark.skipif(shutil.which("flock") is None, reason="flock(1) is util-linux; CI's ubuntu-latest has it")
+@pytest.mark.skipif(shutil.which("flock") is None or shutil.which("timeout") is None,
+                    reason="flock(1) is util-linux and timeout(1) coreutils; CI's ubuntu-latest has both")
 @pytest.mark.parametrize("placeholder", sorted(CLONE_UPDATE))
 def test_the_rendered_steps_bring_a_clone_to_origin_main_and_wait_for_a_running_holder(tmp_path, placeholder):
     origin, clone, shared = tmp_path / "origin.git", tmp_path / "clone", tmp_path / "shared"
@@ -262,18 +263,13 @@ def test_the_rendered_steps_bring_a_clone_to_origin_main_and_wait_for_a_running_
     steps = [render._fill(line.split("=", 1)[1].lstrip("-"), values) for line in _pre_lines(render.service(job))]
     lock = CLONE_UPDATE[placeholder][0]
     if lock:                                                           # held: the update is skipped, the job still runs
-        held = shared / lock.split("/")[-1].strip()
-        holder = subprocess.Popen(["flock", str(held), "sleep", "30"])
-        try:
-            for _ in range(50):
-                if subprocess.run(["flock", "-n", str(held), "true"]).returncode != 0:
-                    break
+        import fcntl
+        with open(shared / lock.split("/")[-1].strip(), "w") as held:
+            fcntl.flock(held, fcntl.LOCK_EX)                           # a tick or a delegate working in the clone
             for step in steps:
-                subprocess.run(step.split(), capture_output=True)
+                assert subprocess.run(step.split(), capture_output=True).returncode != 0
             assert _git(clone, "rev-parse", "HEAD") == first
-        finally:
-            holder.kill()
-            holder.wait()
+            fcntl.flock(held, fcntl.LOCK_UN)
     for step in steps:
         subprocess.run(step.split(), check=True, capture_output=True)
     assert _git(clone, "rev-parse", "HEAD") == tip
