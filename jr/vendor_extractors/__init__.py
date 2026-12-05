@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import Callable, NamedTuple
 
-from vendor_extractors import adafruit, lilygo, m5stack, sparkfun
+from vendor_extractors import adafruit, dfrobot, lilygo, lolin, m5stack, sparkfun
 
 
 class FieldSource(NamedTuple):
@@ -30,8 +30,14 @@ FIELD_SOURCES: dict[str, dict[str, FieldSource]] = {
                                      adafruit.extract_download_mode),
         "images": FieldSource("product_page", adafruit.product_page_candidates, adafruit.extract_photo, html=True),
     },
+    "dfrobot": {
+        "images": FieldSource("wiki_page", dfrobot.wiki_page_candidates, dfrobot.extract_photo, html=True),
+    },
     "lilygo": {
         "images": FieldSource("product_page", lilygo.product_page_candidates, lilygo.extract_photo, html=True),
+    },
+    "lolin": {
+        "images": FieldSource("doc_page", lolin.doc_page_candidates, lolin.extract_photo, html=True),
     },
     "m5stack": {
         "images": FieldSource("doc_page", m5stack.doc_page_candidates, m5stack.extract_photo, html=True),
