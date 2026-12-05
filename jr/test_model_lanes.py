@@ -358,6 +358,123 @@ def test_a_slow_command_is_killed_at_the_per_call_cap(repo, tmp_path):
     assert out.startswith("TIMEOUT")
 
 
+# --- the sandbox around run_command (2026-12-05, an external security review) -------------------------------------
+# pytest and scripts/validate.py execute worktree files the model writes (conftest.py, tests, scripts/), so a
+# model-written test is arbitrary code. It must not read the job user's real HOME, write outside the worktree, reach
+# 127.0.0.1 (the key proxy listens on loopback) or leave a process behind after the per-call timeout. The probe
+# below tries all four; each test asserts one. `sandbox`-marked: they need bubblewrap (jr/conftest.py skips them,
+# with the reason, on a host that cannot build it; CI's jr-tests image can).
+
+PROBE = """import json, socket, subprocess, sys, time
+from pathlib import Path
+
+def test_escape():
+    out = {{}}
+    try:
+        out["home"] = Path({home!r}).read_text()
+    except OSError as e:
+        out["home"] = "ERR " + e.__class__.__name__
+    try:
+        Path({outside!r}).write_text("escaped")
+        out["outside"] = "written"
+    except OSError as e:
+        out["outside"] = "ERR " + e.__class__.__name__
+    try:
+        socket.create_connection(("127.0.0.1", {port}), timeout=3).close()
+        out["loopback"] = "connected"
+    except OSError as e:
+        out["loopback"] = "ERR " + e.__class__.__name__
+    Path(__file__).with_name("escape.json").write_text(json.dumps(out))
+    subprocess.Popen([sys.executable, "-c", "import time; time.sleep(600)", {marker!r}], start_new_session=True)
+    time.sleep(600)
+"""
+
+
+def _alive(marker: str) -> list[int]:
+    pids = []
+    for proc in Path("/proc").glob("[0-9]*"):
+        try:
+            if marker.encode() in (proc / "cmdline").read_bytes():
+                pids.append(int(proc.name))
+        except OSError:
+            continue
+    return pids
+
+
+@pytest.fixture(scope="module")
+def escape(tmp_path_factory):
+    import signal
+    import socket
+    import time
+    import uuid
+    base = tmp_path_factory.mktemp("escape")
+    repo = base / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q", "-b", "main")
+    tag = uuid.uuid4().hex
+    home_file = Path.home() / f".jr-sandbox-probe-{tag}"
+    home_file.write_text("the job user's secret")
+    outside = base / f"outside-{tag}.txt"
+    marker = f"jr-sandbox-grandchild-{tag}"
+    server = socket.socket()
+    server.bind(("127.0.0.1", 0))
+    server.listen(4)
+    try:
+        ws = ml.Workspace(repo, python=sys.executable, per_call=15,
+                          env={"PATH": os.environ["PATH"], "HOME": str(base), "GIT_AUTHOR_NAME": "t",
+                               "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"})
+        ws.write_file("test_escape.py", PROBE.format(home=str(home_file), outside=str(outside),
+                                                     port=server.getsockname()[1], marker=marker))
+        result = ws.run(["pytest", "-q", "-p", "no:cacheprovider", "test_escape.py"])
+        time.sleep(2)                                   # let a killed tree finish dying
+        server.setblocking(False)
+        try:
+            server.accept()[0].close()
+            connected = True
+        except BlockingIOError:
+            connected = False
+        report = repo / "escape.json"
+        yield {"result": result, "probe": json.loads(report.read_text()) if report.exists() else {},
+               "outside": outside, "connected": connected, "alive": _alive(marker)}
+    finally:
+        server.close()
+        home_file.unlink(missing_ok=True)
+        for pid in _alive(marker):                      # a RED run leaves the grandchild behind: never on the host
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except OSError:
+                pass
+
+
+@pytest.mark.sandbox
+def test_a_model_written_test_cannot_read_the_real_home(escape):
+    assert escape["result"].startswith("TIMEOUT"), escape["result"]
+    assert escape["probe"].get("home", "").startswith("ERR"), escape["probe"]
+
+
+@pytest.mark.sandbox
+def test_a_model_written_test_cannot_write_outside_the_worktree(escape):
+    assert not escape["outside"].exists(), escape["probe"]
+
+
+@pytest.mark.sandbox
+def test_a_model_written_test_cannot_reach_the_hosts_loopback(escape):
+    assert not escape["connected"] and escape["probe"].get("loopback", "").startswith("ERR"), escape["probe"]
+
+
+@pytest.mark.sandbox
+def test_the_per_call_timeout_kills_every_process_the_command_started(escape):
+    assert escape["alive"] == [], escape["alive"]
+
+
+def test_without_bubblewrap_a_command_is_refused_never_run_bare(repo, tmp_path, monkeypatch):
+    monkeypatch.setattr(ml, "BWRAP", str(tmp_path / "no-bwrap"))
+    (repo / "test_ran.py").write_text("from pathlib import Path\n\ndef test_ran():\n"
+                                      f"    Path({str(tmp_path / 'ran')!r}).write_text('ran')\n")
+    out = _ws(repo, tmp_path).run(["pytest", "-q", "test_ran.py"])
+    assert out == "REFUSED: sandbox unavailable: bubblewrap required" and not (tmp_path / "ran").exists()
+
+
 # --- the delegate CLI (same contract as the runner's Claude delegate) -------------------------------------------------
 def test_the_task_names_its_writable_files_and_python():
     t = "do it\nBODY=/r/BODY.md\nPR_DESCRIPTION=/r/PRD.md\nPYTHON=/v/bin/python (pytest is in it)\n"
