@@ -102,8 +102,75 @@ def site_search(ex, prop: str, start: date, end: date, research_queue: Path | No
                                      and str(c.get("source") or "").startswith("ga4") and c.get("status") != "closed")}
 
 
+def catalog_pages(repo: Path = REPO) -> list[str]:
+    """S5 (2026-12-05): every catalog page, /parts/<id> for each board, module and chip and /firmware/<id> for each
+    firmware, from the record files on disk (the directory is the id)."""
+    data = Path(repo) / "data"
+    parts = ([p.parent.name for p in data.glob("boards/*/*/board.md")] + [p.parent.name for p in data.glob("modules/*/module.md")]
+             + [p.parent.name for p in data.glob("socs/*/chip.md")])
+    return sorted([f"/parts/{i}" for i in parts] + [f"/firmware/{p.parent.name}" for p in data.glob("firmware/*/firmware.md")])
+
+
+def _record_file(repo: Path, page: str) -> Path | None:
+    kind, _, rid = page.strip("/").partition("/")
+    data = Path(repo) / "data"
+    found = ([data / "firmware" / rid / "firmware.md"] if kind == "firmware" else
+             list(data.glob(f"boards/*/{rid}/board.md")) + [data / "modules" / rid / "module.md", data / "socs" / rid / "chip.md"]
+             if kind == "parts" else [])
+    return next((f for f in found if f.is_file()), None)
+
+
+def _cited_names(fm: dict) -> list[str]:
+    """The record's `name`, then each `aka` entry when a source cites the `aka` field. Nothing else may name a page."""
+    names = [fm["name"]] if isinstance(fm.get("name"), str) and fm["name"].strip() else []
+    if any(isinstance(s, dict) and s.get("field") == "aka" for s in fm.get("sources") or []):
+        names += [a for a in fm.get("aka") or [] if isinstance(a, str) and a.strip()]
+    return names
+
+
+def align_changes(candidates: list[dict], repo: Path = REPO) -> list[dict]:
+    """The ALIGN rule (docs/DARK-FACTORY.md ④, 2026-12-05): a detected candidate becomes a change only when one of the
+    record's cited names carries every word the phrase misses (case, hyphen and space insensitive); the new slug is that
+    name, slugified. No covering name = no change, with the reason. Slug only: a title is SEO text, the owner's."""
+    from esp_atlas_core.frontmatter import parse_frontmatter_text
+    out = []
+    for c in candidates:
+        row = {**c, "change": None, "why": ""}
+        f = _record_file(repo, c["page"])
+        if f is None:
+            row["why"] = "no record for the page"
+            out.append(row)
+            continue
+        try:
+            fm, _ = parse_frontmatter_text(f.read_text(encoding="utf-8"))
+        except ValueError:
+            row["why"] = "record unreadable"
+            out.append(row)
+            continue
+        for name in _cited_names(fm or {}):
+            words = re.findall(r"[a-z0-9]+", name.lower())
+            if all(w in words or w in "".join(words) for w in c["missing"]):
+                slug = "-".join(words)
+                to = c["page"].rsplit("/", 1)[0] + "/" + slug
+                if to != c["page"]:
+                    row["change"] = {"from": c["page"], "to": to, "name": name}
+                break
+        if row["change"] is None:
+            row["why"] = "no cited name carries " + ", ".join(f"'{w}'" for w in c["missing"])
+        out.append(row)
+    return out
+
+
+def align_line(rows: list[dict]) -> str:
+    n, m = len(rows), sum(1 for r in rows if r.get("change"))
+    head = f"align: {n} candidate{'' if n == 1 else 's'}, {m} change{'' if m == 1 else 's'}"
+    detail = "; ".join(f"{r['change']['from']} → {r['change']['to']}" if r.get("change")
+                       else f"{r['page']} ← \"{r['query']}\": {r['why']}" for r in rows)
+    return f"{head} ({detail})" if rows else head
+
+
 def snapshot(ex, today: date, site: str, prop: str, fetch=None, th: dict | None = None,
-             research_queue: Path | None = None) -> dict:
+             research_queue: Path | None = None, catalog: list[str] | None = None) -> dict:
     """The day's measures. Search Console is read up to today - 3 (final data)."""
     th = th or jd.load_thresholds()
     end = today - timedelta(days=3)
@@ -139,11 +206,14 @@ def snapshot(ex, today: date, site: str, prop: str, fetch=None, th: dict | None 
                for r in _ga4(ex, prop, start28, end, ["landingPage"], ["engagedSessions", "activeUsers"])]
     checked = ["/"] + [p["page"] for p in pages[:STATUS_TOP_PAGES]] + sorted(top_query)
     checks = status_checks(list(dict.fromkeys(checked)), fetch)
+    catalog = catalog_pages() if catalog is None else list(catalog)
     return {"date": today.isoformat(), "gsc_end": end.isoformat(), "site_daily": dict(sorted(site_daily.items())),
             "pages_28d": pages, "queries_28d": queries, "page_daily": page_daily, "page_top_query": top_query,
             "ga4_landing_28d": sorted(landing, key=lambda x: -x["engaged"])[:300],
             "indexed_proxy": sum(1 for r in all_pages if int(r.get("impressions") or 0) >= 1), "status": checks,
-            "site_search": site_search(ex, prop, start28, end, research_queue)}
+            "site_search": site_search(ex, prop, start28, end, research_queue),
+            "catalog_pages": len(catalog), "zero_impression_28d": sorted(
+                set(catalog) - {_path(r["keys"][0]) for r in all_pages if int(r.get("impressions") or 0) >= 1})}
 
 
 def series(snap: dict, metric: str) -> list:
@@ -195,7 +265,8 @@ def evaluate(snap: dict, week_ago: dict | None, recent: list[dict], th: dict, ot
                 key=lambda l: {"ALARM": 3, "WATCH": 2}.get(l, 0))
     suspects = jd.diagnose(moved, recent) if level in ("ALARM", "WATCH") or site["spikes"] else []
     return {"level": level if level in ("ALARM", "WATCH") else "OK", "site": site, "page_alarms": page_alarms,
-            "indexed": indexed, "uptime": uptime, "align": align, "suspects": suspects}
+            "indexed": indexed, "uptime": uptime, "align": align, "align_changes": align_changes(align),
+            "suspects": suspects}
 
 
 def movers(snap: dict, day: date, n: int = 5) -> list[str]:
@@ -275,6 +346,7 @@ def daily_text(snap: dict, result: dict, actions: list[str], shipped: list[dict]
     lines.append("ALIGN detection: " + ("no page whose top query differs from its slug or title" if not align else
                  "; ".join(f"{a['page']} ← \"{a['query']}\" ({a['impressions']} impr, missing {', '.join(a['missing'])}, {a['kind']})"
                            for a in align)))
+    lines.append(align_line(result.get("align_changes") or []))
     if result["suspects"]:
         lines.append("suspects (our changes, prior 14 days): " + "; ".join(
             f"{s['sha']} {s['day']} {s['subject']}" + (f" [{', '.join(s['pages'])}]" if s['pages'] else " [site-wide]")
@@ -283,6 +355,9 @@ def daily_text(snap: dict, result: dict, actions: list[str], shipped: list[dict]
         lines.append("suspects: no change on our side in the window (external: index, algorithm, season)")
     lines += [f"act: {a}" for a in actions]
     lines.append("shipped yesterday: " + (", ".join(f"{c['sha']} {c['subject']}" for c in shipped) or "nothing"))
+    zero = snap.get("zero_impression_28d")
+    if isinstance(zero, list):
+        lines.append(f"S5: {len(zero)} pages earned nothing in 28 d (of {snap.get('catalog_pages', '?')} catalog pages)")
     ss = snap.get("site_search")
     if isinstance(ss, dict):
         lines.append(f"site search: ask box unused (0 submits/28 d), queue {ss['zero_result_queue']}"

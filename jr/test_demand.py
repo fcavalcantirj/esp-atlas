@@ -443,7 +443,7 @@ def test_items_ranked_by_weight_descending():
 def test_demand_item_schema_shape():
     """Every item matches the §9 DemandItem field set exactly."""
     expected_fields = {"term", "raw_terms", "source", "impressions", "clicks", "ctr", "position",
-                       "events", "zero_result", "weight", "trends_interest", "resolved", "gap", "landing_page",
+                       "events", "zero_result", "weight", "trends_interest", "resolved", "gap", "landing_page", "sources", "lane_yield",
                        "first_seen", "last_seen"}
     items = _build()
     assert items
