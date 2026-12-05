@@ -1,0 +1,15 @@
+{
+ "as_of": "2026-12-03",
+ "asset_url": "https://github.com/chatelp/daoa-mini-cardputeradv/releases/download/v1.0/daoa-mini-1.0-factory.bin",
+ "board": "m5cardputer-adv",
+ "board_serial": "70:AF:09:DF:B4:FC",
+ "capture_seconds": 30,
+ "log": "20261203T140455Z.log",
+ "offset": "0x0",
+ "recipe": "m5cardputer-adv__daoa-mini-cardputeradv",
+ "resets": 1,
+ "run": "20261203T140455Z",
+ "sha256": "9a752eb78ad0485a7c26eceaf4515a1a3b3010386bbc3f9ff833a8b104d73e54",
+ "status": "boots",
+ "version": "v1.0"
+}
