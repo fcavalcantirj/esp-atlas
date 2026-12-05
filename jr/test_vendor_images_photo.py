@@ -317,8 +317,9 @@ def test_other_vendors_never_have_images_on_their_worklist(tmp_path, brand, boar
     assert entry["status"] == "complete"
 
 
-def test_a_board_with_a_pinout_but_no_photo_is_not_on_the_worklist(tmp_path):
-    # the trusted gate judges whole fields: adding a key to an existing `images` would change an existing field
+def test_a_board_with_a_pinout_but_no_photo_gets_the_photo_beside_it(tmp_path):
+    # 2026-12-05: the photo goes INTO the existing images block (the pinout untouched); the trusted gate takes a photo
+    # added under an existing pinout as the gated addition `images` (scripts/test_check_claims_backfill.py)
     src = (FIX / "m5stack-cores3-se.board.md").read_text().replace(
         "type: board\n", "type: board\nimages:\n  pinout: https://static-cdn.m5stack.com/p/pinmap.png\n")
     p = tmp_path / "src.md"
@@ -326,7 +327,10 @@ def test_a_board_with_a_pinout_but_no_photo_is_not_on_the_worklist(tmp_path):
     path = _board(tmp_path, p, "m5stack", "m5stack-cores3-se")
     entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({M5_CORES3_SE: _raw("m5stack-cores3-se")}),
                                           TODAY, fields=("images",))
-    assert entry["status"] == "complete"
+    assert entry["status"] == "backfilled" and entry["written"] == ["images"]
+    assert board_backfill.parse_frontmatter(path)[0]["images"] == {
+        "pinout": "https://static-cdn.m5stack.com/p/pinmap.png",
+        "photo": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/M5CORES3%20SE/4.webp"}
 
 
 def test_a_cooled_board_wakes_on_its_cited_page(tmp_path):

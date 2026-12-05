@@ -416,10 +416,26 @@ def _is_present(value) -> bool:
     return True
 
 
+def _needs(fm: dict, field: str) -> bool:
+    """Whether the record still lacks `field`. `images` is lacking while it has no `photo` (2026-12-05: 60 boards carry
+    only a pinout); the photo is then written into that block (backfill_board), the pinout untouched."""
+    if field == "images" and isinstance(fm.get("images"), dict):
+        return not _is_present(fm["images"].get("photo"))
+    return not _is_present(fm.get(field))
+
+
+def photo_added(base: dict, head: dict) -> bool:
+    """`head` adds a `photo` to an `images` block `base` already has without one, and changes nothing else in it: the
+    gated addition `images` (the publisher here and the trusted gate, scripts/check_claims.py, read it the same way)."""
+    b, h = base.get("images"), head.get("images")
+    return (isinstance(b, dict) and isinstance(h, dict) and not _is_present(b.get("photo"))
+            and _is_present(h.get("photo")) and {k: v for k, v in h.items() if k != "photo"} == b)
+
+
 def _missing_fields(fm: dict, brand: str | None = None) -> list[str]:
     sourced = FIELD_SOURCES.get(brand, {})
     return [f for f in BACKFILL_FIELDS
-            if not _is_present(fm.get(f)) and (f not in SOURCED_FIELDS or f in sourced)]
+            if _needs(fm, f) and (f not in SOURCED_FIELDS or f in sourced)]
 
 
 # ─── per-vendor doc-page image extractors (jr/board_image_extractors.py) ──────
@@ -483,7 +499,7 @@ def gated_only(base_text: str, head_text: str) -> str | None:
     fh, _ = parse_frontmatter_text(head_text or "")
     if not fb or not fh:
         return None
-    added = [k for k in GATED_FIELDS if k in fh and k not in fb]
+    added = [k for k in GATED_FIELDS if k in fh and (k not in fb or (k == "images" and photo_added(fb, fh)))]
     if not added:
         return None
     fm = {k: v for k, v in fb.items() if k != "sources"}
@@ -507,7 +523,7 @@ def _write_fields(path: Path, fm: dict, body: str, extracted: dict, citations: d
     for field in BACKFILL_FIELDS:  # deterministic order
         if field not in extracted:
             continue
-        if _is_present(fm.get(field)):  # belt-and-suspenders: never overwrite a filled field
+        if not _needs(fm, field):  # belt-and-suspenders: never overwrite a filled field
             continue
         fm[field] = extracted[field]
         sources.append({"field": field, "url": citations[field], "verified": today})
@@ -562,6 +578,8 @@ def backfill_board(path: Path, data_root: Path, fetch, today: str, write: bool =
     # after the review: a usb_serial withheld every run must not keep the field sources waiting forever
     sourced = _ground_from_field_sources(fm, brand, missing, extracted, fetch)
     extracted.update(sourced["values"])
+    if isinstance(extracted.get("images"), dict) and isinstance(fm.get("images"), dict):
+        extracted["images"] = {**fm["images"], **extracted["images"]}   # the photo beside the block's pinout
     citations.update({f: sourced["url"] for f in sourced["values"]})
     if sourced["url"] and (sourced["values"] or res is None):
         url = sourced["url"]  # the document this run read for the board
