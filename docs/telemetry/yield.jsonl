@@ -777,3 +777,4 @@
 {"calls": 93, "counts": {}, "paths": 0, "produced": 0, "seconds": 107.4, "stage": "admit_topics", "tick": "2026-12-05T14:00Z", "units": 2}
 {"calls": 93, "counts": {"cooled": 0, "cooling": 14, "filled": 3, "skipped": 0}, "paths": 3, "produced": 3, "seconds": 107.4, "stage": "backfill", "tick": "2026-12-05T14:00Z", "units": 3}
 {"calls": 93, "counts": {}, "paths": 1, "produced": 0, "seconds": 107.4, "stage": "boardmap", "tick": "2026-12-05T14:00Z", "units": 2}
+{"calls": 67, "counts": {"cooled": 3, "cooling": 14, "filled": 0, "skipped": 3}, "paths": 1, "produced": 0, "seconds": 73.1, "stage": "backfill", "tick": "2026-12-05T16:00Z", "units": 3}
