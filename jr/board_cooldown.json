@@ -189,6 +189,24 @@
       "timestamp": "2026-12-05T02:00:34.977276+00:00",
       "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
     },
+    "freenove-fnk0104b": {
+      "board": "freenove-fnk0104b",
+      "expires": "2026-12-12T07:00:59.454413+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-05T07:00:59.454413+00:00",
+      "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
+    },
     "freenove-fnk0104s": {
       "board": "freenove-fnk0104s",
       "expires": "2026-12-06T20:00:33.388002+00:00",
@@ -220,9 +238,9 @@
       "timestamp": "2026-11-29T20:00:33.388002+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wifi_kit_32/index.html"
     },
-    "heltec-wireless-paper": {
-      "board": "heltec-wireless-paper",
-      "expires": "2026-12-05T04:00:32.974252+00:00",
+    "heltec-wifi-lora-32-v3": {
+      "board": "heltec-wifi-lora-32-v3",
+      "expires": "2026-12-12T07:00:59.454413+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -230,8 +248,8 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-11-28T04:00:32.974252+00:00",
-      "url": "https://docs.heltec.org/en/node/esp32/wireless_paper/index.html"
+      "timestamp": "2026-12-05T07:00:59.454413+00:00",
+      "url": "https://docs.heltec.org/en/node/esp32/wifi_lora_32/index.html"
     },
     "lilygo-t-beam-supreme": {
       "board": "lilygo-t-beam-supreme",
@@ -248,42 +266,6 @@
       "reason": "doc-unreachable",
       "timestamp": "2026-11-28T12:00:33.080805+00:00",
       "url": null
-    },
-    "m5stack-core": {
-      "board": "m5stack-core",
-      "expires": "2026-12-05T05:00:39.927083+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-11-28T05:00:39.927083+00:00",
-      "url": "https://docs.m5stack.com/en/core/basic"
-    },
-    "m5stack-core-aws": {
-      "board": "m5stack-core-aws",
-      "expires": "2026-12-05T04:00:32.974252+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-11-28T04:00:32.974252+00:00",
-      "url": "https://docs.m5stack.com/en/core/core2_for_aws"
     },
     "m5stack-fire": {
       "board": "m5stack-fire",
@@ -303,51 +285,6 @@
       "timestamp": "2026-11-30T08:00:33.470417+00:00",
       "url": "https://docs.m5stack.com/en/core/fire"
     },
-    "m5stamp-c3": {
-      "board": "m5stamp-c3",
-      "expires": "2026-12-05T06:00:33.760683+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-11-28T06:00:33.760683+00:00",
-      "url": "https://docs.m5stack.com/en/core/Stamp_C3"
-    },
-    "m5stamp-s3": {
-      "board": "m5stamp-s3",
-      "expires": "2026-12-05T06:00:33.760683+00:00",
-      "field_reasons": {
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "corroboration_only",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-11-28T06:00:33.760683+00:00",
-      "url": "https://docs.m5stack.com/en/core/StampS3"
-    },
-    "m5stick-c": {
-      "board": "m5stick-c",
-      "expires": "2026-12-05T07:00:33.385495+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-11-28T07:00:33.385495+00:00",
-      "url": "https://docs.m5stack.com/en/core/m5stickc"
-    },
     "m5stick-cplus": {
       "board": "m5stick-cplus",
       "expires": "2026-12-07T08:00:33.470417+00:00",
@@ -365,33 +302,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-11-30T08:00:33.470417+00:00",
       "url": "https://docs.m5stack.com/en/core/m5stickc_plus"
-    },
-    "m5stick-cplus2": {
-      "board": "m5stick-cplus2",
-      "expires": "2026-12-05T07:00:33.385495+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-11-28T07:00:33.385495+00:00",
-      "url": "https://docs.m5stack.com/en/core/M5StickC%20PLUS2"
-    },
-    "m5stick-s3": {
-      "board": "m5stick-s3",
-      "expires": "2026-12-05T07:00:33.385495+00:00",
-      "field_reasons": {
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-11-28T07:00:33.385495+00:00",
-      "url": "https://docs.m5stack.com/en/core/StickS3"
     },
     "sparkfun-esp32-thing": {
       "board": "sparkfun-esp32-thing",
@@ -560,20 +470,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-11-28T12:00:33.080805+00:00",
       "url": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49"
-    },
-    "xiao-esp32c3": {
-      "board": "xiao-esp32c3",
-      "expires": "2026-12-05T07:00:33.385495+00:00",
-      "field_reasons": {
-        "usb_serial": {
-          "boards_txt": "no_pattern_match",
-          "manifest": "no_pattern_match",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-11-28T07:00:33.385495+00:00",
-      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/"
     },
     "xiao-esp32c5": {
       "board": "xiao-esp32c5",
