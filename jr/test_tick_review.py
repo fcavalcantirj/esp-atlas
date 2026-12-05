@@ -81,9 +81,25 @@ def test_at_the_cap_the_tick_skips_review_producing_stages_and_reports_it(wt_dir
     _fake_stage_modules(monkeypatch, calls)
     prs = [_review_pr(910 + i, 5 + i) for i in range(review_routing.MAX_OPEN_REVIEW_PRS)]
     r = run(git=git_ok(wt_dir), gh=gh_with_prs(prs), stages=None)
-    assert not r.aborted and calls == []          # GitHub popularity is no hourly stage any more
-    assert any("jr-review cap reached (10/10 open)" in w and "skipped 4 review-producing stage(s)" in w for w in r.warnings)
+    # backfill writes data/boards only, into its own -bf jr-data PR: it never opens a review PR, so the cap keeps it
+    # (2026-12-05 15:00Z, tick #2493: dropped at 10/10, no -bf PR, COMPLETE stalled). admit, boardmap, topics are skipped.
+    assert not r.aborted and calls == [("backfill", 4)]          # GitHub popularity is no hourly stage any more
+    assert any("jr-review cap reached (10/10 open)" in w and "skipped 3 review-producing stage(s)" in w for w in r.warnings)
     assert r.review_capped
+
+
+def test_at_the_cap_the_backfilled_boards_still_reach_their_own_bf_pr(wt_dir, monkeypatch):
+    import stage_backfill
+    from test_tick import BOARD
+    calls, got = [], []
+    _fake_stage_modules(monkeypatch, calls)
+    monkeypatch.setattr(stage_backfill, "run", lambda ctx, budget, fetch=None: tick.StageResult(
+        "backfill", paths=[BOARD], summary="backfilled 1", produced=1))
+    prs = [_review_pr(950 + i, 5 + i) for i in range(review_routing.MAX_OPEN_REVIEW_PRS)]
+    r = run(git=git_ok(wt_dir), gh=gh_with_prs(prs), stages=None,
+            backfill_publisher=lambda root, paths, **kw: got.append(list(paths)) or {"pr_url": "https://github.com/o/r/pull/78"})
+    assert r.review_capped and [s["name"] for s in r.stages] == ["backfill"]
+    assert got == [[BOARD]] and any("pull/78" in w for w in r.warnings)
 
 
 def test_below_the_cap_the_stages_run(wt_dir, monkeypatch):
