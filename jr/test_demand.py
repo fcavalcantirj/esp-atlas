@@ -728,3 +728,34 @@ def test_the_snapshot_carries_page_totals_sorted_by_impressions(tmp_path):
     data = json.loads(path.read_text())
     assert data["pages"][0] == {"page": "/parts/esp32-c6", "clicks": 2, "impressions": 500, "position": 10.8}
     assert data["pages"][1]["page"] == "/firmware/bruce"
+
+
+# ═══════════════ ② LEDGER: sources[] and the lane's yield (docs/DARK-FACTORY.md ②, 2026-12-05) ═══════════════
+
+LANE_ROW = {"cohorts": 1, "impressions_14d": 0.0, "lane": "demand", "pages": 2, "per_page": 0.0,
+            "source": "outcomes-2026-12-04.json", "week": "2026-W49"}
+
+
+def _ga4_row(event, q, n):
+    return {"dimensionValues": [{"value": event}, {"value": q}], "metricValues": [{"value": str(n)}]}
+
+
+def test_every_item_names_its_sources_as_a_list():
+    for it in _build():
+        assert it["sources"] == ["gsc"], it["term"]
+        assert it["source"] == ["gsc_query"]                 # the old field is kept for its readers
+
+
+def test_a_trends_score_adds_trends_and_a_site_search_adds_ga4():
+    c6 = next(it for it in _build(trends={"esp32-c6": 80}) if "esp32-c6" in it["raw_terms"])
+    assert c6["sources"] == ["gsc", "trends"]
+    both = _build(ga4=[_ga4_row("search_submit", "esp32-c6", 7)])
+    c6 = next(it for it in both if "esp32-c6" in it["raw_terms"])
+    assert c6["sources"] == ["ga4", "gsc"]
+
+
+def test_every_item_carries_the_demand_lanes_yield_row_or_none():
+    for it in _build(lane_yield=LANE_ROW):
+        assert it["lane_yield"] == {"lane": "demand", "week": "2026-W49", "per_page": 0.0, "pages": 2,
+                                    "source": "outcomes-2026-12-04.json"}
+    assert all(it["lane_yield"] is None for it in _build())
