@@ -47,9 +47,28 @@ def rendered(tmp_path) -> Path:
 
 def test_the_list_holds_every_jr_job_on_the_runner_once():
     names = [j["name"] for j in JOBS]
-    assert len(names) == len(set(names)) == 11
+    assert len(names) == len(set(names)) == 14
     assert set(names) == {"counts", "review", "tick", "build-targets", "heal", "demand", "daily", "telemetry",
-                          "relay", "lab", "uptime"}
+                          "relay", "lab", "uptime", "judge-snapshot", "judge-daily", "judge-weekly"}
+
+
+def test_each_judge_job_runs_one_subcommand_judge_store_accepts_on_its_schedule():
+    choices = re.search(r'add_argument\("cmd", choices=\[([^\]]*)\]', (REPO / "jr/judge_store.py").read_text())
+    accepted = set(re.findall(r'"(\w+)"', choices.group(1)))
+    want = {"judge-snapshot": ("snapshot", "*-*-* 12:20:00 UTC", 20), "judge-daily": ("daily", "*-*-* 20:00:00 UTC", 10),
+            "judge-weekly": ("weekly", "Sun *-*-* 20:05:00 UTC", 15)}
+    by = {j["name"]: j for j in JOBS}
+    for name, (cmd, cal, timeout) in want.items():
+        j = by[name]
+        assert j["exec"] == f"@COMPOSIO_PYTHON@ jr/judge_store.py {cmd}" and cmd in accepted, name
+        assert (j["on_calendar"], j["timeout_min"], j.get("persistent")) == (cal, timeout, True), name
+        assert j["workdir"] == "@TELEMETRY_CLONE@" and j["env_files"] == ["keys"], name
+        assert set(j["scan"]) >= {"jr/judge_store.py", "jr/judge_detect.py", "jr/notify.py", "jr/runner_gates.py"}, name
+
+
+def test_the_relay_runs_every_day():
+    relay = next(j for j in JOBS if j["name"] == "relay")
+    assert relay["on_calendar"] == "*-*-* 19:00:00 UTC"
 
 
 def test_every_job_renders_with_no_placeholder_left(tmp_path):

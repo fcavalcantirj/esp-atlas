@@ -92,12 +92,12 @@
    "defaults_ok": [],
    "state": [".local/state/jr-executor/"], "fresh_hours": 26},
 
-  {"name": "relay", "step": 8, "replaces": "the relay part of hermes esp-atlas-daily-checkup (16:00 runner local every 2nd day = 19:00 UTC)",
-   "on_calendar": "*-*-01/2 19:00:00 UTC", "timeout_min": 15, "persistent": true,
+  {"name": "relay", "step": 8, "replaces": "the relay part of hermes esp-atlas-daily-checkup (16:00 runner local every 2nd day = 19:00 UTC), now every day at 19:00 UTC",
+   "on_calendar": "*-*-* 19:00:00 UTC", "timeout_min": 15, "persistent": true,
    "workdir": "@EXEC_CLONE@", "exec": "@PYTHON@ jr/relay.py --clone @EXEC_CLONE@",
    "scan": ["jr/relay.py"],
    "env_files": ["keys"], "secrets": ["GH_TOKEN"], "settings": ["GITHUB_REPOSITORY"], "defaults_ok": [],
-   "state": [], "fresh_hours": 50},
+   "state": [], "fresh_hours": 26},
 
   {"name": "uptime", "step": 9, "replaces": "the operator's esp-atlas-uptime probe (every 5 min), after two natural runs of this job",
    "on_calendar": "*-*-* *:00/5:00 UTC", "timeout_min": 4,
@@ -108,6 +108,36 @@
    "settings": ["JR_STATE_DIR", "JR_SOLVR", "JR_LEDGER_ROOM", "JR_VERCEL", "JR_VERCEL_SCOPE"],
    "files": [".config/solvr/rooms.json"],
    "defaults_ok": ["JR_ROLLBACK", "JR_SITE_URL", "JR_VERCEL_PROJECT", "TELEGRAM_CHAT_ID"],
-   "state": ["(JR_STATE_DIR)/uptime.json"], "fresh_hours": 1}
+   "state": ["(JR_STATE_DIR)/uptime.json"], "fresh_hours": 1},
+
+  {"name": "judge-snapshot", "step": 10, "replaces": "nothing (new: the judge's snapshot, docs/DARK-FACTORY.md GUARD)",
+   "on_calendar": "*-*-* 12:20:00 UTC", "timeout_min": 20, "persistent": true,
+   "workdir": "@TELEMETRY_CLONE@", "exec": "@COMPOSIO_PYTHON@ jr/judge_store.py snapshot",
+   "scan": ["jr/judge_store.py", "jr/judge_detect.py", "jr/notify.py", "jr/runner_gates.py", "jr/telemetry.py"],
+   "env_files": ["keys"], "secrets": ["GH_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_HOME_CHANNEL"],
+   "settings": ["JR_STATE_DIR", "JR_SOLVR", "JR_JUDGE_ROOM"],
+   "files": [".composio.key", ".config/solvr/rooms.json"],
+   "defaults_ok": ["JR_ROOM", "JR_MAX_TEMP_MC", "JR_THERMAL_FILE", "TELEGRAM_CHAT_ID"],
+   "state": ["(JR_STATE_DIR)/judge-*.json"], "fresh_hours": 26},
+
+  {"name": "judge-daily", "step": 10, "replaces": "nothing (new: the judge's daily, docs/DARK-FACTORY.md GUARD)",
+   "on_calendar": "*-*-* 20:00:00 UTC", "timeout_min": 10, "persistent": true,
+   "workdir": "@TELEMETRY_CLONE@", "exec": "@COMPOSIO_PYTHON@ jr/judge_store.py daily",
+   "scan": ["jr/judge_store.py", "jr/judge_detect.py", "jr/notify.py", "jr/runner_gates.py"],
+   "env_files": ["keys"], "secrets": ["GH_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_HOME_CHANNEL"],
+   "settings": ["JR_STATE_DIR", "JR_SOLVR", "JR_JUDGE_ROOM"],
+   "files": [".composio.key", ".config/solvr/rooms.json"],
+   "defaults_ok": ["JR_ROOM", "JR_MAX_TEMP_MC", "JR_THERMAL_FILE", "TELEGRAM_CHAT_ID"],
+   "state": ["(JR_STATE_DIR)/judge-*.json", "(JR_STATE_DIR)/align-freeze-*.json"], "fresh_hours": 26},
+
+  {"name": "judge-weekly", "step": 10, "replaces": "nothing (new: the judge's weekly, docs/DARK-FACTORY.md GUARD)",
+   "on_calendar": "Sun *-*-* 20:05:00 UTC", "timeout_min": 15, "persistent": true,
+   "workdir": "@TELEMETRY_CLONE@", "exec": "@COMPOSIO_PYTHON@ jr/judge_store.py weekly",
+   "scan": ["jr/judge_store.py", "jr/judge_detect.py", "jr/notify.py", "jr/runner_gates.py"],
+   "env_files": ["keys"], "secrets": ["GH_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_HOME_CHANNEL"],
+   "settings": ["JR_STATE_DIR", "JR_SOLVR", "JR_JUDGE_ROOM"],
+   "files": [".composio.key", ".config/solvr/rooms.json"],
+   "defaults_ok": ["JR_ROOM", "JR_MAX_TEMP_MC", "JR_THERMAL_FILE", "TELEGRAM_CHAT_ID"],
+   "state": ["(JR_STATE_DIR)/judge-*.json"], "fresh_hours": 170}
  ]
 }

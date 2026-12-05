@@ -1,0 +1,95 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-04",
+ "notes": [],
+ "ref": "main",
+ "repo": "AxelHamburch/ZapBox",
+ "resolved": {
+  "boards": [
+   "lilygo-t-display-s3"
+  ],
+  "socs": [
+   "esp32-c3"
+  ],
+  "unresolved": [
+   "4d_systems_esp32s3_gen4_r8n16",
+   "esp32-c3-devkitm-1",
+   "esp32dev"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "lilygo-t-display-s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 41,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo-t-display-s3",
+   "url": "https://github.com/AxelHamburch/ZapBox/blob/main/platformio.ini#L41"
+  },
+  {
+   "extra": {
+    "env": "esp32dev",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 90,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/AxelHamburch/ZapBox/blob/main/platformio.ini#L90"
+  },
+  {
+   "extra": {
+    "env": "esp32dev_nt3h_test",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 114,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/AxelHamburch/ZapBox/blob/main/platformio.ini#L114"
+  },
+  {
+   "extra": {
+    "env": "esp32-c3-21-1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 128,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/AxelHamburch/ZapBox/blob/main/platformio.ini#L128"
+  },
+  {
+   "extra": {
+    "env": "an_nt3h_test",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 157,
+   "rank": 2,
+   "soc": null,
+   "token": "4d_systems_esp32s3_gen4_r8n16",
+   "url": "https://github.com/AxelHamburch/ZapBox/blob/main/platformio.ini#L157"
+  },
+  {
+   "extra": {
+    "env": "Touch3_5",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 174,
+   "rank": 2,
+   "soc": null,
+   "token": "4d_systems_esp32s3_gen4_r8n16",
+   "url": "https://github.com/AxelHamburch/ZapBox/blob/main/platformio.ini#L174"
+  }
+ ]
+}
