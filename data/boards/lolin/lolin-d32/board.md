@@ -3,7 +3,7 @@ id: lolin-d32
 type: board
 brand: lolin
 name: LOLIN D32
-seo_title: "LOLIN D32 pinout \u2014 ESP32 board, LiPo charging, 4MB flash"
+seo_title: LOLIN D32 pinout — ESP32 board, LiPo charging, 4MB flash
 aka:
 - d32
 soc: esp32
@@ -50,6 +50,7 @@ notes:
 getting_started: https://www.wemos.cc/en/latest/d32/d32.html
 images:
   pinout: https://www.wemos.cc/en/latest/_images/d32_v1.0.0_1_16x16.jpg
+  photo: https://www.wemos.cc/en/latest/_images/d32_v1.0.0_1_16x16.jpg
 platformio_definitions:
 - id: lolin_d32
   platform_package: platformio/espressif32@8.0.0
@@ -94,6 +95,9 @@ sources:
 - field: platformio_definitions
   url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/lolin_d32.json
   verified: '2026-11-22'
+- field: images
+  url: https://www.wemos.cc/en/latest/d32/d32.html
+  verified: '2026-12-05'
 ---
 
 # LOLIN D32
