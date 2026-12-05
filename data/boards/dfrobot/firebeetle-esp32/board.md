@@ -49,6 +49,7 @@ notes:
 getting_started: https://wiki.dfrobot.com/dfr0478
 images:
   pinout: https://dfimg.dfrobot.com/62fba4cb025a892c98c6da64/wikien/555ad7fa66fecc61fe288e251ac267ce_0x0.png.webp
+  photo: https://dfimg.dfrobot.com/enshop/DFR0478/DFR0478_Main_01_1200x630.jpg.webp
 sources:
 - field: '*'
   url: https://wiki.dfrobot.com/dfr0478/
@@ -77,6 +78,9 @@ sources:
 - field: images.pinout
   url: https://dfimg.dfrobot.com/62fba4cb025a892c98c6da64/wikien/555ad7fa66fecc61fe288e251ac267ce_0x0.png.webp
   verified: '2026-09-30'
+- field: images
+  url: https://wiki.dfrobot.com/dfr0478/
+  verified: '2026-12-05'
 ---
 
 # DFRobot FireBeetle ESP32

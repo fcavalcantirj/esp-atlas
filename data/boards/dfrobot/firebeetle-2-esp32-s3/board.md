@@ -40,6 +40,7 @@ notes:
 getting_started: https://wiki.dfrobot.com/dfr0975
 images:
   pinout: https://dfimg.dfrobot.com/nobody/wiki/0aa4e609926355484ad0cab49548d2f3_0x0.jpg.webp
+  photo: https://dfimg.dfrobot.com/enshop/image/data/DFR0975/DFR0975_261030%20(1)_1200x630.jpg.webp
 sources:
 - field: '*'
   url: https://wiki.dfrobot.com/dfr0975
@@ -56,6 +57,9 @@ sources:
 - field: images.pinout
   url: https://dfimg.dfrobot.com/nobody/wiki/0aa4e609926355484ad0cab49548d2f3_0x0.jpg.webp
   verified: '2026-09-30'
+- field: images
+  url: https://wiki.dfrobot.com/dfr0975
+  verified: '2026-12-05'
 ---
 
 # DFRobot FireBeetle 2 ESP32-S3
