@@ -39,6 +39,7 @@ notes:
 getting_started: https://www.wemos.cc/en/latest/c3/c3_mini.html
 images:
   pinout: https://www.wemos.cc/en/latest/_images/c3_mini_v2.1.0_2_16x16.jpg
+  photo: https://www.wemos.cc/en/latest/_images/c3_mini_v2.1.0_1_16x16.jpg
 platformio_definitions:
 - id: lolin_c3_mini
   platform_package: platformio/espressif32@8.0.0
@@ -71,6 +72,9 @@ sources:
 - field: platformio_definitions
   url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/lolin_c3_mini.json
   verified: '2026-11-22'
+- field: images
+  url: https://www.wemos.cc/en/latest/c3/c3_mini.html
+  verified: '2026-12-05'
 ---
 
 # LOLIN C3 mini

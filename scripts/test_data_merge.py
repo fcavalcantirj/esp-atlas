@@ -444,3 +444,134 @@ def test_the_switches_come_from_the_state_root(tmp_path):
     (tmp_path / "jr" / "autonomy.json").write_text('{"tick_automerge": true}')
     sw = dm.load_switches(tmp_path, {"JR_TICK_AUTOMERGE": "0"})
     assert sw["autonomy"] == {"tick_automerge": True} and sw["env"]["JR_TICK_AUTOMERGE"] == "0"
+
+
+# --- a photo into an existing `images` block is one backfilled field (2026-12-05, #2489) ------------------------------
+# jr-data-merge skipped #2489 "nothing re-derived: zero backfilled fields" although its `claims` check passed: the count
+# took only new top-level keys, so a photo written beside an existing pinout counted 0 (and the deploy check looked for
+# nothing). Both read the added fields from the checker's own rule (scripts/check_claims.py).
+PHOTO_FIXTURES = dm.REPO / "jr" / "fixtures" / "doc_resolvers" / "adafruit"
+PHOTO_BOARD = "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md"
+PHOTO_URL = "https://www.adafruit.com/product/5300"
+
+
+def _photo_pr(tmp_path, monkeypatch):
+    """The base record (a pinout, no photo) and the head the backfill stage writes from the cited page."""
+    import board_backfill
+    page = (PHOTO_FIXTURES / "adafruit-feather-esp32-s2-tft.html").read_text()
+
+    def fetch(url):
+        return {"ok": True, "status": 200, "text": page} if url == PHOTO_URL else {"ok": False, "status": 404,
+                                                                                   "error": "HTTP 404"}
+    base = (PHOTO_FIXTURES / "adafruit-feather-esp32-s2-tft.board.md").read_text()
+    path = tmp_path / "board.md"
+    path.write_text(base)
+    board_backfill.backfill_board(path, dm.REPO / "data", fetch, "2026-12-05", fields=("images",))   # only the photo
+    monkeypatch.setattr(board_backfill, "default_fetch", fetch)
+    monkeypatch.setitem(dm._SKEW, "v", None)
+    from esp_atlas_core.frontmatter import parse_frontmatter_text
+    head = path.read_text()
+    fb, fh = parse_frontmatter_text(base)[0], parse_frontmatter_text(head)[0]
+    assert fb["images"].get("pinout") and not fb["images"].get("photo") and fh["images"].get("photo")   # #2489's shape
+    assert [k for k in fh if k not in fb] == []                                 # no new top-level key
+    return base, head, fb, fh
+
+
+def test_a_photo_added_beside_an_existing_pinout_is_one_backfilled_field_and_merges(tmp_path, monkeypatch):
+    base, head, _, _ = _photo_pr(tmp_path, monkeypatch)
+    files = [{"path": PHOTO_BOARD, "status": "modified"}]
+    res = dm._rederive(files, lambda ref, path: base if ref == "origin/main" else head, 2489, "2026-12-05")
+    assert res == {"boards": 1, "pass": 1, "fields": 1, "problems": []}, res
+    d = dm.decide(bf_pr(), bf_state(files=files, backfill=res), switches=BF_ON, now=NOW)
+    assert d["action"] == "merge", d
+
+
+def test_a_photo_added_beside_an_existing_pinout_is_confirmed_only_once_the_live_record_serves_it(tmp_path,
+                                                                                                    monkeypatch):
+    base, head, fb, fh = _photo_pr(tmp_path, monkeypatch)
+    assert dm._added_fields(base, head) == {"images": fh["images"]}
+    merged = {**_merged(30), "files": [{"path": PHOTO_BOARD}]}
+
+    def show(ref, path):
+        return base if ref.endswith("^1") else head
+    stale = dm.confirm_delivery(FakeGh(), "o/r", merged, now="2026-11-26T18:00:00Z", show=show,
+                                live=lambda board_id: {"frontmatter": {"images": fb["images"]}}, revalidate=lambda: {})
+    live = dm.confirm_delivery(FakeGh(), "o/r", merged, now="2026-11-26T18:00:00Z", show=show,
+                               live=lambda board_id: {"frontmatter": {"images": fh["images"]}}, revalidate=lambda: {})
+    assert (stale, live) == ("waiting", "confirmed")
+
+
+# --- the daily field cap sees every gated field it caps, by the same rule (2026-12-05) --------------------------------
+# _fields_today matched only `+usb_serial:`/`+download_mode:`/`+getting_started:` lines: images and dimensions_mm never
+# counted toward MAX_FIELDS_PER_DAY. Measured on main that day [REAL]: 3 new `images` blocks + 3 photos put into existing
+# blocks = 6 gated fields, counted 0.
+def _git(repo, *args, date="2026-12-05T10:00:00Z"):
+    import os
+    import subprocess
+    env = {**os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date, "GIT_AUTHOR_NAME": "t",
+           "GIT_COMMITTER_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com", "GIT_COMMITTER_EMAIL": "t@example.com"}
+    return subprocess.run(["git", "-c", "commit.gpgsign=false", *args], cwd=repo, env=env, capture_output=True,
+                          text=True, check=True).stdout
+
+
+def _board(fm: str) -> str:
+    return f"---\n{fm}---\n\nbody\n"
+
+
+def _merge_pr(repo, branch, changes: dict, date):
+    """A data PR merged into main as a merge commit (jr-data-merge merges with --merge)."""
+    _git(repo, "checkout", "-q", "-b", branch, "main")
+    for path, text in changes.items():
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_text(text)
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", branch, date=date)
+    _git(repo, "checkout", "-q", "main")
+    _git(repo, "merge", "-q", "--no-ff", "-m", f"Merge {branch}", branch, date=date)
+
+
+def _today_repo(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q", "-b", "main")
+    pinout = "images:\n  pinout: https://example.com/{b}-pinout.png\n"
+    base = {f"data/boards/acme/{b}/board.md": _board(f"id: {b}\ntype: board\n" + (pinout.format(b=b) if b < "d" else ""))
+            for b in ("a", "b", "c", "d", "e", "f", "g")}
+    for path, text in base.items():
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_text(text)
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "base", date="2026-12-04T20:00:00Z")
+    _merge_pr(repo, "yesterday", {"data/boards/acme/g/board.md": _board("id: g\ntype: board\nusb_serial: native\n")},
+              "2026-12-04T23:00:00Z")                                              # before 00:00 UTC: not today's
+    return repo
+
+
+def _photo_into_block(b):
+    return {f"data/boards/acme/{b}/board.md": _board(
+        f"id: {b}\ntype: board\nimages:\n  pinout: https://example.com/{b}-pinout.png\n  photo: https://example.com/{b}.jpg\n")}
+
+
+def _new_images_block(b):
+    return {f"data/boards/acme/{b}/board.md": _board(f"id: {b}\ntype: board\nimages:\n  photo: https://example.com/{b}.jpg\n")}
+
+
+def test_the_daily_cap_counts_photos_and_new_images_blocks_merged_today(tmp_path):
+    repo = _today_repo(tmp_path)
+    _merge_pr(repo, "bf-11", {**_new_images_block("d"), **_new_images_block("e")}, "2026-12-05T11:15:00Z")
+    _merge_pr(repo, "bf-12", _new_images_block("f"), "2026-12-05T12:15:00Z")
+    _merge_pr(repo, "bf-13", {**_photo_into_block("a"), **_photo_into_block("b"), **_photo_into_block("c")},
+              "2026-12-05T14:20:00Z")
+    _git(repo, "update-ref", "refs/remotes/origin/main", "main")
+    assert dm._fields_today(repo, "2026-12-05") == 6
+
+
+def test_the_daily_cap_still_counts_the_first_flash_fields_once_each(tmp_path):
+    repo = _today_repo(tmp_path)
+    _merge_pr(repo, "bf-09", {"data/boards/acme/d/board.md": _board(
+        "id: d\ntype: board\nusb_serial: native\ndownload_mode:\n  method: boot-button\ngetting_started: x\n")},
+        "2026-12-05T09:15:00Z")
+    _merge_pr(repo, "body-only", {"data/boards/acme/e/board.md": "---\nid: e\ntype: board\n---\n\nnew body\n"},
+              "2026-12-05T10:15:00Z")
+    _git(repo, "update-ref", "refs/remotes/origin/main", "main")
+    assert dm._fields_today(repo, "2026-12-05") == 3
