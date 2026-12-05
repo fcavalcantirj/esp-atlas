@@ -34,6 +34,7 @@ notes:
 getting_started: https://www.wemos.cc/en/latest/s2/s2_mini.html
 images:
   pinout: https://www.wemos.cc/en/latest/_images/s2_mini_v1.0.0_2_16x16.jpg
+  photo: https://www.wemos.cc/en/latest/_images/s2_mini_v1.0.0_1_16x16.jpg
 platformio_definitions:
 - id: lolin_s2_mini
   platform_package: platformio/espressif32@8.0.0
@@ -63,6 +64,9 @@ sources:
 - field: platformio_definitions
   url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/lolin_s2_mini.json
   verified: '2026-11-22'
+- field: images
+  url: https://www.wemos.cc/en/latest/s2/s2_mini.html
+  verified: '2026-12-05'
 ---
 
 # LOLIN S2 mini
