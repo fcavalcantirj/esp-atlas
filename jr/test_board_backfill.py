@@ -3056,3 +3056,70 @@ def test_the_checker_reads_the_same_gate_as_the_producer():
     sys.path.insert(0, str(bb.REPO / "scripts"))
     import check_claims
     assert check_claims.BACKFILL_FIELDS == bb.GATED_FIELDS        # both read jr/gated_fields.json
+
+
+# --- a photo under an existing pinout (2026-12-05) ---------------------------------------------------------------------
+# 60 boards carry `images: {pinout: …}` and no photo. `images` counts as missing while it has no `photo` (for a brand with
+# an images field source); the photo is written INTO the existing block (pinout untouched, its key first), cited
+# `field: images` as for a new block; the publisher and the trusted gate (scripts/check_claims.py) take that as the
+# gated addition `images`, never as a changed field.
+ADA_FIX = bb.REPO / "jr" / "fixtures" / "doc_resolvers" / "adafruit"
+ADA_S2_TFT = "https://www.adafruit.com/product/5300"
+ADA_S2_TFT_PINOUT = ("https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/"
+                     "adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115")
+ADA_S2_TFT_PHOTO = "https://www.adafruit.com/images/480x360/5300-06.jpg"
+
+
+def test_a_board_with_a_pinout_but_no_photo_is_missing_images():
+    pinout_only = {"images": {"pinout": "https://x/p.png"}}
+    assert "images" in bb._missing_fields(pinout_only, "adafruit")
+    assert "images" not in bb._missing_fields({"images": {"pinout": "https://x/p.png", "photo": "https://x/a.jpg"}},
+                                              "adafruit")
+    assert "images" not in bb._missing_fields(pinout_only, "espressif")       # no images field source: never
+
+
+def test_the_photo_is_written_into_the_existing_images_block(tmp_path):
+    from esp_atlas_core.frontmatter import parse_frontmatter_text
+    d = tmp_path / "boards" / "adafruit" / "adafruit-feather-esp32-s2-tft"
+    d.mkdir(parents=True)
+    path = d / "board.md"
+    path.write_text((ADA_FIX / "adafruit-feather-esp32-s2-tft.board.md").read_text())
+    before = path.read_text()
+    page = (ADA_FIX / "adafruit-feather-esp32-s2-tft.html").read_text()
+    entry = bb.backfill_board(path, tmp_path, _fetcher({ADA_S2_TFT: page}), TODAY, fields=("images",))
+    assert entry["status"] == "backfilled" and entry["written"] == ["images"]
+    assert entry["values"]["images"] == {"pinout": ADA_S2_TFT_PINOUT, "photo": ADA_S2_TFT_PHOTO}
+    fm, _ = bb.parse_frontmatter(path)
+    assert list(fm["images"]) == ["pinout", "photo"]                          # the pinout untouched, first
+    assert fm["images"] == {"pinout": ADA_S2_TFT_PINOUT, "photo": ADA_S2_TFT_PHOTO}
+    assert fm["sources"][-1] == {"field": "images", "url": ADA_S2_TFT, "verified": TODAY}
+    old, _ = parse_frontmatter_text(before)
+    assert old["sources"] == fm["sources"][:-1]
+    assert {k: v for k, v in fm.items() if k not in ("sources", "images")} == \
+        {k: v for k, v in old.items() if k not in ("sources", "images")}
+
+
+_PIN = "images:\n  pinout: https://v/p.png\n"
+_PIN_BASE = ("---\nid: b\ntype: board\n" + _PIN + "sources:\n- field: '*'\n  url: https://v/b\n  verified: '2026-01-01'\n"
+             "---\n\n# b\n")
+
+
+def _pin_head(images: str) -> str:
+    return ("---\nid: b\ntype: board\n" + images + "sources:\n- field: '*'\n  url: https://v/b\n  verified: '2026-01-01'\n"
+            "- field: images\n  url: https://v/b\n  verified: '2026-12-05'\n---\n\n# b\n")
+
+
+def test_the_publisher_publishes_a_photo_added_under_an_existing_pinout():
+    from esp_atlas_core.frontmatter import parse_frontmatter_text
+    out = bb.gated_only(_PIN_BASE, _pin_head(_PIN + "  photo: https://v/a.jpg\n"))
+    fm, _ = parse_frontmatter_text(out)
+    assert fm["images"] == {"pinout": "https://v/p.png", "photo": "https://v/a.jpg"}
+    assert [s["field"] for s in fm["sources"]] == ["*", "images"]
+
+
+@pytest.mark.parametrize("images", [
+    "images:\n  pinout: https://v/OTHER.png\n  photo: https://v/a.jpg\n",     # the pinout changed too
+    "images:\n  photo: https://v/a.jpg\n",                                     # the pinout removed
+])
+def test_the_publisher_never_publishes_a_changed_pinout(images):
+    assert bb.gated_only(_PIN_BASE, _pin_head(images)) is None

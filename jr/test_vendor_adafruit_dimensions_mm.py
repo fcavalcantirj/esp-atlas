@@ -216,10 +216,11 @@ def test_a_board_citing_no_product_page_says_so_rather_than_unreachable(tmp_path
 
 def test_a_board_that_has_its_dimensions_stays_cooled_without_a_doc_url(tmp_path):
     # its product page is never fetched (nothing to ground there), so it cannot lift a doc-unreachable cooldown
-    # (2026-12-04: the product page also grounds images, so the board has those too)
+    # (2026-12-04: the product page also grounds images, so the board has those too; 2026-12-05: a photo, since a
+    # pinout-only block is still missing its photo)
     src = tmp_path / "src.md"
     src.write_text("---\nid: adafruit-feather-esp32-s2\ntype: board\nbrand: adafruit\nsoc: esp32-s2\n"
-                   "images:\n  pinout: https://cdn-learn.adafruit.com/p.png\n"
+                   "images:\n  photo: https://www.adafruit.com/images/480x360/5000-12.jpg\n"
                    f"dimensions_mm:\n- 50.8\n- 22.8\nsources:\n- field: '*'\n  url: {S2_TFT}\n  verified: '2026-09-11'\n"
                    "---\n\nbody\n")
     path = _board(tmp_path, src, board_id="adafruit-feather-esp32-s2")
