@@ -184,6 +184,7 @@ def hourly_stages(split: dict) -> list:
         import stage_backfill
         backfill = lambda ctx, n=bf: stage_backfill.run(ctx, budget=n)   # noqa: E731
         backfill.firmware_free = True     # writes data/boards only; never reads a firmware hold
+        backfill.produces_review = False  # its boards go to the -bf jr-data PR (jr-data-merge), never a review PR
         out.append(backfill)
     if fw:
         import stage_admit
