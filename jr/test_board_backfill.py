@@ -1898,7 +1898,7 @@ def test_lolin_d32_grounds_getting_started_and_usb_serial(tmp_path):
     assert entry["status"] == "backfilled"
     assert entry["url"] == url
     assert entry["written"] == ["usb_serial", "getting_started"]
-    assert set(entry["omitted"]) == {"download_mode"}
+    assert set(entry["omitted"]) == {"download_mode", "images"}  # images: the test page is not the vendor's cited pattern
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -1921,7 +1921,7 @@ def test_lolin_s3_grounds_getting_started_only(tmp_path):
 
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial"}
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}  # images: the test page is not the vendor's cited pattern
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
     assert "usb_serial" not in fm
@@ -1939,7 +1939,7 @@ def test_lolin_grounds_getting_started_when_usb_serial_already_filled(tmp_path):
 
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode"}
+    assert set(entry["omitted"]) == {"download_mode", "images"}  # images: the test page is not the vendor's cited pattern
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
     assert fm["usb_serial"] == "ch340"            # pre-filled, untouched
@@ -2275,7 +2275,7 @@ def test_dfrobot_firebeetle_2_e_grounds_getting_started_and_usb_serial(tmp_path)
     assert entry["status"] == "backfilled"
     assert entry["url"] == url == DFROBOT_VERIFIED_URLS[bid]
     assert set(entry["written"]) == {"getting_started", "usb_serial"}
-    assert set(entry["omitted"]) == {"download_mode"}
+    assert set(entry["omitted"]) == {"download_mode", "images"}  # images: the test page is not the vendor's cited pattern
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -2300,7 +2300,7 @@ def test_dfrobot_grounds_getting_started_only(name, tmp_path):
     assert entry["status"] == "backfilled"
     assert entry["url"] == url == DFROBOT_VERIFIED_URLS[name]
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial"}
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}  # images: the test page is not the vendor's cited pattern
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -2321,7 +2321,7 @@ def test_dfrobot_grounds_getting_started_when_usb_serial_already_filled(tmp_path
 
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode"}
+    assert set(entry["omitted"]) == {"download_mode", "images"}  # images: the test page is not the vendor's cited pattern
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
     assert fm["usb_serial"] == "ch340"                      # pre-filled, untouched

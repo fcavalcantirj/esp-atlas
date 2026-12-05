@@ -13,9 +13,10 @@ from __future__ import annotations
 import html
 import json
 import re
-from urllib.parse import unquote, urljoin, urlparse
+from urllib.parse import quote, unquote, urljoin, urlparse
 
 IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif")
+_PATH_SAFE = "/%:@!$&'()*+,;=-._~"            # RFC 3986 path characters; an existing %XX stays as is
 _META = re.compile(r"<meta\b[^>]*>", re.I)
 _ATTR = re.compile(r'([A-Za-z_:-]+)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')')
 _OG_IMAGE = ("og:image", "og:image:secure_url", "og:image:url")
@@ -52,7 +53,7 @@ def image_url(src: str, page_url: str, own: tuple[str, ...]) -> str | None:
         return None
     if not p.path.lower().endswith(IMAGE_SUFFIXES):
         return None
-    return f"https://{p.netloc.lower()}{p.path}"
+    return f"https://{p.netloc.lower()}{quote(p.path, safe=_PATH_SAFE)}"   # a literal space (dfrobot) becomes %20
 
 
 def _file(url: str) -> str:

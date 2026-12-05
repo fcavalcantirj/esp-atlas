@@ -13,6 +13,11 @@ page as served, before the emptying.
 | sparkfun-thing-plus-esp32-s3.html | https://www.sparkfun.com/sparkfun-thing-plus-esp32-s3.html | dcb05a63a8228968c650a47bb91b97ccf574d8e7c5c90d919daeba837f35ad69 | 583409 |
 | adafruit-feather-esp32-s2-reverse-tft.html | https://www.adafruit.com/product/5345 | 93dc6e6cfb739041106d3a0a0b7c89234595e9bed0f2bf741379da78d7caa50c | 109345 |
 | heltec-wireless-paper.html | https://heltec.org/project/wireless-paper/ | 59b4aceb2b62ce83767a0ade28471c6290ff43fb1f8f15b1a270efa593ba1c52 | 904782 |
+| dfrobot-beetle-esp32-c6.html | https://wiki.dfrobot.com/dfr1117/ | bdeec066ddb72891822733fb9df20ca425f19e33139120d8d75bc265c9b6b63a | 165933 |
+| dfrobot-firebeetle-2-esp32-e.html | https://wiki.dfrobot.com/dfr0654/ | 3547e5fc29297418b119b306fec330128a0a8cabbc55a4c23537667eed628ed3 | 211840 |
+| lolin-s3.html | https://www.wemos.cc/en/latest/s3/s3.html | ce3563759d33a36ff6b5c5f67d7d29f8d8e621799b7da21e634b3c103d91efa1 | 10631 |
+| lolin-d32.html | https://www.wemos.cc/en/latest/d32/d32.html | abb0267f39e2fc1f7638e3fdd47ab377b06812ebeaca52fb6a07f8072067ac1f | 10809 |
+| seeed-xiao-esp32c3.html | https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/ | 9a4b9b0eb117aa5abc96734ef5fce2d0a6adadb41646cfaf72ad021bf4053b9e | 125116 |
 
 The lines each test reads:
 - m5stack-core: `<h1 id="basic" data-id="Basic">Basic</h1> <p><span class="product-sku">SKU:K001</span></p><div
@@ -31,3 +36,11 @@ The lines each test reads:
   (`og:image` `…/480x360/5300-06.jpg`; Product images lead with `…/970x728/5300-06.jpg`).
 
 The `.board.md` files are the catalog records as of origin/main 7e63ee4b.
+- dfrobot-beetle-esp32-c6 and dfrobot-firebeetle-2-esp32-e (fetched 2026-12-05, User-Agent `esp-atlas-jr/0.1 (+https://esp-atlas.com;
+  board-backfill bot)`; the wiki re-renders per request, so the sha256 differs between fetches): one `og:image` each,
+  `https://dfimg.dfrobot.com/enshop/image/data/DFR1117/DFR1117-260910 (1)_1200x630.jpg.webp` and
+  `…/DFR0654/DFR0654_Main_01_1200x630.jpg.webp`; their JSON-LD declares no Product.
+- lolin-s3 and lolin-d32 (2026-12-05): one `<h1>`, then `<img alt="TOP_IMG" src="../_images/s3_v1.0.0_1_16x16.jpg" />`
+  (the board's top view) and `<img alt="BOTTOM_IMG" …>`; no og:image, no JSON-LD.
+- seeed-xiao-esp32c3 (2026-12-05): `<meta data-rh=true property=og:image content=https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png>`
+  (the wiki's site-wide placeholder, unquoted); the first image under the `<h1>` is unmarked. States no product image.

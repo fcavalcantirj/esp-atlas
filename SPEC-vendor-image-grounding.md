@@ -29,12 +29,21 @@ cannot publish. `images` is now a SOURCED field (`jr/board_backfill.SOURCED_FIEL
   .gif .avif`), and every schema.org Product / ProductGroup the page declares leads with that same file (a group
   naming no image leads with its first variant's). Two images, a foreign or lookalike host, an og:image with no file
   type, a product leading with another image, two products, an unreadable JSON-LD block: omitted.
+- **dfrobot** (`wiki.dfrobot.com/dfr<sku>/`, 2026-12-05): the og:image rule above, own domain `dfrobot.com` (the image is
+  on `dfimg.dfrobot.com`, a `.jpg.webp` file; the JSON-LD declares no Product). A literal space in the image path is
+  percent-encoded (`page_image.image_url`, for every vendor).
+- **lolin** (`www.wemos.cc/en/latest/<family>/<board>.html`, Sphinx, no og:image, 2026-12-05): the first `<img>` after the
+  page's only `<h1>`, marked `alt="TOP_IMG"` (the board's top view, followed by `BOTTOM_IMG`), the page's only TOP_IMG,
+  on `wemos.cc`. Two titles, the top shot not first, two top shots, an unmarked first image, a foreign host: omitted.
 - **Candidates**: the one page of the vendor's pattern cited for `*` (or `images`); a page cited for another field
   (an accessory's) or two distinct pages: none, and nothing is fetched (`no_source_page`).
 - **One cited document per board per run** (as for every field source): when the vendor doc page grounds a gated
   field, the photo waits for a later run; a product page that states both size and photo is read once for both.
 - **Not registered**, measured 2026-12-04: heltec (every og:image is on `static.langshuai.site:6443`, and its
   Product leads with another photo), waveshare (both cited pages answer the bot 403 "Just a moment…").
+- **Not registered**, measured 2026-12-05: seeed (wiki.seeedstudio.com: its og:image is the wiki's site-wide placeholder
+  `wiki-platform/S-tempor.png`, the images under the title carry no product mark, and xiao-esp32s3 and xiao-esp32s3-sense
+  cite one page that shows three boards). Measured yield for the other two: dfrobot 6 of 6, lolin 6 of 6 (12 of 17).
 
 **Measured on the catalog** (every cited page, 2026-12-04): m5stack 19 photos, 13 of them identical to the photo
 the record already has (m5stamp-s3 cites two pages: none); lilygo 10 photos (8 identical), 1 omitted (t-display-s3-amoled: og:image and its first
