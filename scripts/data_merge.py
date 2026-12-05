@@ -398,23 +398,32 @@ def _rederive(files: list, show, n: int, today: str) -> dict:
             continue
         if r["verdict"] == check_claims.PASS:
             res["pass"] += 1
-            from esp_atlas_core.frontmatter import parse_frontmatter_text
-            fb, _ = parse_frontmatter_text(base)
-            fh, _ = parse_frontmatter_text(head)
-            res["fields"] += sum(1 for k in fh if k not in fb and k in check_claims.BACKFILL_FIELDS)
+            res["fields"] += len(r.get("fields") or [])   # the gated fields the checker judged (a photo in a block too)
         else:
             res["problems"].append(f"{r['id']}: {r['verdict']} {'; '.join(r['reasons'][:2])}"[:200])
     return res
 
 
-_FIELD_LINE = re.compile(r"^\+(" + "|".join(("usb_serial", "download_mode", "getting_started")) + r"):", re.M)
-
-
 def _fields_today(repo: Path, today: str) -> int:
-    """Gated fields added to board.md files on main since 00:00 UTC (its own history, one count per added line)."""
-    diff = subprocess.run(["git", "log", "--since", f"{today}T00:00:00Z", "-p", "--format=", "origin/main", "--",
-                           "data/boards"], cwd=repo, capture_output=True, text=True).stdout
-    return len(_FIELD_LINE.findall(diff))
+    """Gated fields added to board.md files on main since 00:00 UTC, by the checker's own rule (check_claims.added_fields:
+    a photo put into an existing `images` block counts, as every gated field does): each first-parent commit of main
+    against its first parent, every board.md it adds or modifies."""
+    import check_claims
+    from esp_atlas_core.frontmatter import parse_frontmatter_text
+
+    def git(*args) -> str:
+        return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True).stdout
+
+    def front(ref: str, path: str) -> dict:
+        text = git("show", f"{ref}:{path}")
+        return parse_frontmatter_text(text)[0] if text else {}       # absent at the parent: a new board
+    total = 0
+    for sha in git("log", "--first-parent", "--since", f"{today}T00:00:00Z", "--format=%H", "origin/main").split():
+        for path in git("diff", "--name-only", "--diff-filter=AM", f"{sha}^1", sha, "--", "data/boards").split():
+            if _BOARD.match(path):
+                added = check_claims.added_fields(front(f"{sha}^1", path), front(sha, path))
+                total += sum(1 for k in added if k in check_claims.BACKFILL_FIELDS)
+    return total
 
 
 def act(gh, slug: str, d: dict) -> str:
@@ -446,10 +455,12 @@ _BOARD_ID = re.compile(r"^data/boards/[^/]+/([^/]+)/board\.md$")
 
 
 def _added_fields(base_md: str, head_md: str) -> dict:
+    """What a merged backfill added, by the checker's own rule (a photo put into an existing `images` block too)."""
+    import check_claims
     from esp_atlas_core.frontmatter import parse_frontmatter_text
     fb, _ = parse_frontmatter_text(base_md or "")
     fh, _ = parse_frontmatter_text(head_md or "")
-    return {k: v for k, v in fh.items() if k not in fb and k != "sources"}
+    return {k: fh[k] for k in check_claims.added_fields(fb, fh)}
 
 
 def confirm_delivery(gh, slug: str, pr: dict, *, now: str, show, live, revalidate) -> str:

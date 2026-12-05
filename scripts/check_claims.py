@@ -105,19 +105,31 @@ def check_recipe(recipe: dict, firmware: dict, catalog: dict, http, platform_ind
 BACKFILL_FIELDS = tuple(json.loads((REPO / "jr" / "gated_fields.json").read_text(encoding="utf-8"))["fields"])
 
 
+def _photo_claim(fb: dict, fh: dict) -> bool:
+    """`fh` puts a photo into an `images` block `fb` has without one (2026-12-05: 60 boards carry only a pinout)."""
+    return (isinstance(fb.get("images"), dict) and isinstance(fh.get("images"), dict)
+            and not fb["images"].get("photo") and bool(fh["images"].get("photo")))
+
+
+def added_fields(fb: dict, fh: dict) -> list:
+    """The fields `fh` adds to `fb`: its new keys, and `images` when it puts a photo into a block `fb` has without one.
+    The one rule for what a backfill adds: this gate judges it, and the merger (scripts/data_merge.py) counts and
+    confirms deployed exactly it."""
+    return [k for k in fh if (k not in fb or (k == "images" and _photo_claim(fb, fh))) and k != "sources"]
+
+
 def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, today: str) -> dict | None:
-    """The backfill verdict for one board.md change, or None when it adds no gated field (not a backfill claim)."""
+    """The backfill verdict for one board.md change, or None when it adds no gated field (not a backfill claim). The
+    verdict's `fields` are the gated fields it judged."""
     import hashlib
     import board_backfill
     from esp_atlas_core.frontmatter import parse_frontmatter_text
     fb, body_b = parse_frontmatter_text(base_text)
     fh, body_h = parse_frontmatter_text(head_text)
-    # A photo into an `images` block that has none (2026-12-05: 60 boards carry only a pinout) is the gated claim
-    # `images`, judged here even when something else in the block changed too (that part then fails below).
-    photo_claim = (isinstance(fb.get("images"), dict) and isinstance(fh.get("images"), dict)
-                   and not fb["images"].get("photo") and bool(fh["images"].get("photo")))
-    only_photo = photo_claim and {k: v for k, v in fh["images"].items() if k != "photo"} == fb["images"]
-    added = [k for k in fh if (k not in fb or (k == "images" and photo_claim)) and k != "sources"]
+    # A photo into an `images` block that has none is the gated claim `images`, judged here even when something else
+    # in the block changed too (that part then fails below).
+    only_photo = _photo_claim(fb, fh) and {k: v for k, v in fh["images"].items() if k != "photo"} == fb["images"]
+    added = added_fields(fb, fh)
     gated = [k for k in added if k in BACKFILL_FIELDS]
     if not gated:
         return None
@@ -149,7 +161,8 @@ def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, 
         path.write_text(base_text, encoding="utf-8")
         entry = board_backfill.backfill_board(path, Path(data_dir), fetch_rec, today, write=False)
     if entry.get("status") == "skipped" and not hashes:
-        return {"verdict": INCONCLUSIVE, "id": rid, "reasons": [f"source unreadable: {entry.get('reason') or entry.get('url')}"]}
+        return {"verdict": INCONCLUSIVE, "id": rid, "fields": gated,
+                "reasons": [f"source unreadable: {entry.get('reason') or entry.get('url')}"]}
     values = entry.get("values") or {}
     for f in gated:
         if f not in values:
@@ -160,7 +173,7 @@ def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, 
         if cited and cited[0] != entry.get("url"):
             reasons.append(f"{f}: cited URL {cited[0]} is not the resolver's {entry.get('url')}")
     verdict = FAIL if reasons else PASS
-    return {"verdict": verdict, "id": rid,
+    return {"verdict": verdict, "id": rid, "fields": gated,
             "reasons": reasons + [f"source sha256 {h} {u}" for u, h in sorted(hashes.items())]}
 
 
