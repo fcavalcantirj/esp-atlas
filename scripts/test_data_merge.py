@@ -444,3 +444,58 @@ def test_the_switches_come_from_the_state_root(tmp_path):
     (tmp_path / "jr" / "autonomy.json").write_text('{"tick_automerge": true}')
     sw = dm.load_switches(tmp_path, {"JR_TICK_AUTOMERGE": "0"})
     assert sw["autonomy"] == {"tick_automerge": True} and sw["env"]["JR_TICK_AUTOMERGE"] == "0"
+
+
+# --- a photo into an existing `images` block is one backfilled field (2026-12-05, #2489) ------------------------------
+# jr-data-merge skipped #2489 "nothing re-derived: zero backfilled fields" although its `claims` check passed: the count
+# took only new top-level keys, so a photo written beside an existing pinout counted 0 (and the deploy check looked for
+# nothing). Both read the added fields from the checker's own rule (scripts/check_claims.py).
+PHOTO_FIXTURES = dm.REPO / "jr" / "fixtures" / "doc_resolvers" / "adafruit"
+PHOTO_BOARD = "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md"
+PHOTO_URL = "https://www.adafruit.com/product/5300"
+
+
+def _photo_pr(tmp_path, monkeypatch):
+    """The base record (a pinout, no photo) and the head the backfill stage writes from the cited page."""
+    import board_backfill
+    page = (PHOTO_FIXTURES / "adafruit-feather-esp32-s2-tft.html").read_text()
+
+    def fetch(url):
+        return {"ok": True, "status": 200, "text": page} if url == PHOTO_URL else {"ok": False, "status": 404,
+                                                                                   "error": "HTTP 404"}
+    base = (PHOTO_FIXTURES / "adafruit-feather-esp32-s2-tft.board.md").read_text()
+    path = tmp_path / "board.md"
+    path.write_text(base)
+    board_backfill.backfill_board(path, dm.REPO / "data", fetch, "2026-12-05", fields=("images",))   # only the photo
+    monkeypatch.setattr(board_backfill, "default_fetch", fetch)
+    monkeypatch.setitem(dm._SKEW, "v", None)
+    from esp_atlas_core.frontmatter import parse_frontmatter_text
+    head = path.read_text()
+    fb, fh = parse_frontmatter_text(base)[0], parse_frontmatter_text(head)[0]
+    assert fb["images"].get("pinout") and not fb["images"].get("photo") and fh["images"].get("photo")   # #2489's shape
+    assert [k for k in fh if k not in fb] == []                                 # no new top-level key
+    return base, head, fb, fh
+
+
+def test_a_photo_added_beside_an_existing_pinout_is_one_backfilled_field_and_merges(tmp_path, monkeypatch):
+    base, head, _, _ = _photo_pr(tmp_path, monkeypatch)
+    files = [{"path": PHOTO_BOARD, "status": "modified"}]
+    res = dm._rederive(files, lambda ref, path: base if ref == "origin/main" else head, 2489, "2026-12-05")
+    assert res == {"boards": 1, "pass": 1, "fields": 1, "problems": []}, res
+    d = dm.decide(bf_pr(), bf_state(files=files, backfill=res), switches=BF_ON, now=NOW)
+    assert d["action"] == "merge", d
+
+
+def test_a_photo_added_beside_an_existing_pinout_is_confirmed_only_once_the_live_record_serves_it(tmp_path,
+                                                                                                    monkeypatch):
+    base, head, fb, fh = _photo_pr(tmp_path, monkeypatch)
+    assert dm._added_fields(base, head) == {"images": fh["images"]}
+    merged = {**_merged(30), "files": [{"path": PHOTO_BOARD}]}
+
+    def show(ref, path):
+        return base if ref.endswith("^1") else head
+    stale = dm.confirm_delivery(FakeGh(), "o/r", merged, now="2026-11-26T18:00:00Z", show=show,
+                                live=lambda board_id: {"frontmatter": {"images": fb["images"]}}, revalidate=lambda: {})
+    live = dm.confirm_delivery(FakeGh(), "o/r", merged, now="2026-11-26T18:00:00Z", show=show,
+                               live=lambda board_id: {"frontmatter": {"images": fh["images"]}}, revalidate=lambda: {})
+    assert (stale, live) == ("waiting", "confirmed")
