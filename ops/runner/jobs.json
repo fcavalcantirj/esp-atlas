@@ -59,7 +59,7 @@
 
   {"name": "tick", "step": 7, "replaces": "hermes jr-tick (:00 hourly)",
    "on_calendar": "*-*-* *:00:00 UTC", "timeout_min": 12,
-   "workdir": "@JR_CLONE@", "exec": "@JR_CLONE@/scripts/jr-tick.sh",
+   "workdir": "@JR_CLONE@", "exec": "@JR_CLONE@/scripts/jr-tick.sh", "self_updates": true,
    "scan": ["scripts/jr-tick.sh", "jr/tick.py", "jr/runner_gates.py", "jr/notify.py", "jr/chores.py"],
    "env_files": ["keys"],
    "secrets": ["GH_TOKEN", "GROQ_API_KEY", "OPENROUTER_API_KEY", "REVALIDATE_SECRET", "TELEGRAM_BOT_TOKEN",
