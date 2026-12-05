@@ -3,15 +3,15 @@
 // The site never writes catalog data. The issue is opened by the EspAtlas Jr bot account
 // (SUBMIT_GITHUB_TOKEN, a classic `public_repo` token) and Jr scores it on its next tick with
 // the same deterministic rules as every other candidate, then comments the verdict and closes
-// it. Gates here, cheapest first: strict URL parse, per-IP rate limit (best effort on a
-// serverless instance), Cloudflare Turnstile verified server-side (the real bot gate), the repo
+// it. Gates here, cheapest first: strict URL parse, shared per-IP rate limit,
+// Cloudflare Turnstile verified server-side, the repo
 // must exist and be public, and an open submission for the same repo is returned instead of
-// duplicated. Inert (503) until SUBMIT_GITHUB_TOKEN and TURNSTILE_SECRET_KEY are set.
-import { cleanBoardsHint, clientIp, issueBody, issueTitle, parseRepoUrl, rateLimited, SUBMIT_ACTION, type Bucket } from "../../../lib/submit.ts";
+// duplicated. Inert until GitHub, Turnstile and shared quota storage are configured.
+import { cleanBoardsHint, clientIp, issueBody, issueTitle, parseRepoUrl, SUBMIT_ACTION } from "../../../lib/submit.ts";
+import { takeSubmissionSlot } from "../../../lib/submit-quota.ts";
 
 const REPO_SLUG = process.env.SUBMIT_REPO_SLUG || "fcavalcantirj/esp-atlas";
 const LABEL = "submission";
-const bucket: Bucket = new Map();
 
 type Json = Record<string, unknown>;
 
@@ -72,7 +72,13 @@ async function submit(request: Request) {
   if (!ref) return json({ error: "that is not a GitHub repository URL (https://github.com/owner/repo)" }, 400);
   const boards = cleanBoardsHint(typeof payload.boards === "string" ? payload.boards : "");
   const ip = clientIp(request.headers.get("x-forwarded-for"));
-  if (rateLimited(bucket, ip, Date.now())) return json({ error: "too many submissions from this address; try again in an hour" }, 429);
+  const quota = await takeSubmissionSlot(ip, secret, {
+    url: process.env.KV_REST_API_URL, token: process.env.KV_REST_API_TOKEN,
+  });
+  if (quota.status === "unavailable") return json({ error: "submission quota unavailable; try again later" }, 503);
+  if (quota.status === "limited") return Response.json({ error: "too many submissions from this address; try again later" }, {
+    status: 429, headers: { "cache-control": "no-store", "retry-after": String(quota.retryAfter) },
+  });
 
   const turnstile = typeof payload.turnstile === "string" ? payload.turnstile : "";
   if (!turnstile || !(await verifyTurnstile(turnstile, secret, ip, expectedHostname))) {

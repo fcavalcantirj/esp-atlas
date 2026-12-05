@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { POST } from "../app/api/submit/route.ts";
 
 test("submission route enforces its input and upstream boundary", async (t) => {
-  const names = ["SUBMIT_GITHUB_TOKEN", "TURNSTILE_SECRET_KEY", "TURNSTILE_EXPECTED_HOSTNAME"];
+  const names = ["SUBMIT_GITHUB_TOKEN", "TURNSTILE_SECRET_KEY", "TURNSTILE_EXPECTED_HOSTNAME", "KV_REST_API_URL", "KV_REST_API_TOKEN"];
   const old = names.map((name) => process.env[name]);
   const realFetch = globalThis.fetch;
   t.after(() => {
@@ -16,12 +16,15 @@ test("submission route enforces its input and upstream boundary", async (t) => {
   process.env.SUBMIT_GITHUB_TOKEN = "synthetic-test-only";
   process.env.TURNSTILE_SECRET_KEY = "synthetic-test-only";
   delete process.env.TURNSTILE_EXPECTED_HOSTNAME;
+  process.env.KV_REST_API_URL = "https://quota.example";
+  process.env.KV_REST_API_TOKEN = "synthetic-store-token";
   let serial = 0;
   const valid = { repo: "https://github.com/example/firmware", turnstile: "test-token" };
 
   async function run(body: unknown, replies: (Response | Error)[], headers: Record<string, string> = {}) {
     const calls: string[] = [];
     globalThis.fetch = async (url) => {
+      if (String(url) === "https://quota.example/") return Response.json({ result: [1, 0] });
       calls.push(String(url));
       const next = replies.shift();
       assert.ok(next, "unexpected outbound request");
@@ -189,5 +192,52 @@ test("submission route enforces its input and upstream boundary", async (t) => {
       assert.equal(r.response.status, 502);
       assert.equal(r.calls.length, 3);
     }
+  });
+});
+
+test("submission quota is shared and unavailable storage fails closed", async (t) => {
+  const names = ["SUBMIT_GITHUB_TOKEN", "TURNSTILE_SECRET_KEY", "TURNSTILE_EXPECTED_HOSTNAME", "KV_REST_API_URL", "KV_REST_API_TOKEN"];
+  const old = names.map(name => process.env[name]);
+  const realFetch = globalThis.fetch;
+  t.after(() => {
+    globalThis.fetch = realFetch;
+    names.forEach((name, i) => {
+      if (old[i] === undefined) delete process.env[name]; else process.env[name] = old[i];
+    });
+  });
+  process.env.SUBMIT_GITHUB_TOKEN = "synthetic-test-only";
+  process.env.TURNSTILE_SECRET_KEY = "synthetic-test-only";
+  process.env.KV_REST_API_URL = "https://quota.example";
+  process.env.KV_REST_API_TOKEN = "synthetic-store-token";
+  delete process.env.TURNSTILE_EXPECTED_HOSTNAME;
+  const second = (await import(new URL("../app/api/submit/route.ts?quota-instance=2", import.meta.url).href)).POST;
+  const request = (ip: string) => new Request("https://esp-atlas.com/api/submit", {
+    method: "POST", headers: { "x-forwarded-for": ip },
+    body: JSON.stringify({ repo: "https://github.com/example/firmware", turnstile: "synthetic" }),
+  });
+  let slots = 0;
+  let downstream = 0;
+  let storeReply = () => Response.json({ result: ++slots <= 5 ? [1, 0] : [0, 2000] });
+  globalThis.fetch = async (url) => {
+    if (String(url) === "https://quota.example/") return storeReply();
+    downstream++;
+    if (String(url).includes("siteverify")) return Response.json({ success: true, hostname: "esp-atlas.com", action: "submit" });
+    if (String(url).includes("search/issues")) return Response.json({ items: [{ number: 1, html_url: "https://github.com/example/catalog/issues/1" }] });
+    return Response.json({ private: false });
+  };
+  await t.test("independent instances share five admissions", async () => {
+    const responses: Response[] = [];
+    for (let i = 0; i < 8; i++) responses.push(await [POST, second][i % 2](request("198.51.100.201")));
+    assert.deepEqual(responses.map(r => r.status), [200, 200, 200, 200, 200, 429, 429, 429]);
+    assert.equal(responses[5].headers.get("retry-after"), "2");
+    assert.equal(downstream, 15);
+  });
+  await t.test("store failure stops before challenge verification", async () => {
+    downstream = 0;
+    storeReply = () => Response.json({ error: "synthetic private diagnostic" }, { status: 503 });
+    const response = await POST(request("198.51.100.202"));
+    assert.equal(response.status, 503);
+    assert.equal(downstream, 0);
+    assert.equal((await response.text()).includes("diagnostic"), false);
   });
 });
