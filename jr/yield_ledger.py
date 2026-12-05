@@ -44,9 +44,18 @@ def rows_for_tick(stages: list[dict], split: dict, now: datetime, calls: int | N
             continue
         produced = int(s.get("produced") or 0)
         rows.append({"tick": stamp, "stage": name, "units": units[name], "produced": produced,
-                     "paths": len(s.get("paths") or []), "counts": dict(s.get("counts") or {}),
+                     "paths": len(s.get("paths") or []), "counts": _counts(s),
                      "calls": calls, "seconds": None if seconds is None else round(float(seconds), 1)})
     return rows
+
+
+def _counts(stage: dict) -> dict:
+    """The stage's own counters, plus admit's launcher backlog (undecided repos at the stage's start), which the weekly
+    360 (jr/report_360.py) reads: the tick is the only place that can compute it."""
+    out = dict(stage.get("counts") or {})
+    if isinstance(stage.get("backlog"), int):
+        out["backlog"] = stage["backlog"]
+    return out
 
 
 def read_rows(path: Path) -> list[dict]:
