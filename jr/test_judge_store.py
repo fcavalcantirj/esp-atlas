@@ -12,6 +12,9 @@ END = TODAY - timedelta(days=3)
 TH = {**jd.load_thresholds()}
 
 
+SEARCH_ROWS = [("(not set)", "4"), ("ESP32-C6", "2")]
+
+
 def fake_ex(clicks_per_day=lambda i: 20):
     def ex(slug, args):
         if slug == "GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY":
@@ -38,6 +41,9 @@ def fake_ex(clicks_per_day=lambda i: 20):
                 days = [i for i in range(63) if not (flashes and i == 10)]   # no row on day 10: no flash that day
                 return {"rows": [{"dimensionValues": [{"value": (start + timedelta(i)).strftime("%Y%m%d")}],
                                   "metricValues": [{"value": v} for v in vals]} for i in days]}
+            if dims == ["customEvent:q"]:                 # site search submits; q only for a known public model token
+                return {"rows": [{"dimensionValues": [{"value": v}], "metricValues": [{"value": n}]}
+                                 for v, n in SEARCH_ROWS]}
             return {"rows": [{"dimensionValues": [{"value": "/firmware/bruce"}], "metricValues": [{"value": "40"}, {"value": "33"}]}]}
         raise AssertionError(slug)
     return ex
@@ -101,3 +107,155 @@ def test_the_tick_copies_each_missing_snapshot_into_git(tmp_path):
     (state / "judge-2026-12-04.json").write_text("{}")
     (repo / "2026-12-03.json").write_text("{}")
     assert [(s.name, d.name) for s, d in js.pending_snapshots(repo, state)] == [("judge-2026-12-04.json", "2026-12-04.json")]
+
+
+# --- S2 site search (docs/DARK-FACTORY.md ①, 2026-12-05) ---------------------------------------------------------
+# [REAL] spike 2026-12-05, GA4 properties/551132215, 2026-11-06..12-03: search_submit 6, search_empty 3, search_results 4;
+# every submit's customEvent:q is "(not set)" (the site sends q only for a known public model token).
+
+def _queue_file(tmp_path, statuses):
+    p = tmp_path / "research-queue.json"
+    rows = {f"t{i}": {"term": f"t{i}", "source": src, "status": st} for i, (src, st) in enumerate(statuses)}
+    p.write_text(json.dumps({"version": 1, "candidates": rows}))
+    return p
+
+
+def test_the_snapshot_counts_site_search_submits_and_the_open_zero_result_queue(tmp_path):
+    q = _queue_file(tmp_path, [("ga4 search_empty", "new"), ("ga4 search_submit (unknown word)", "closed"),
+                               ("gsc_query", "new")])
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH, research_queue=q)
+    assert snap["site_search"] == {"events_28d": 6, "with_term_28d": 2, "zero_result_queue": 1}
+
+
+def test_the_site_search_query_is_search_submit_over_28_days_without_automation_countries(tmp_path):
+    seen = []
+    ex = fake_ex()
+
+    def spy(slug, args):
+        if slug == "GOOGLE_ANALYTICS_RUN_REPORT" and [d["name"] for d in args["dimensions"]] == ["customEvent:q"]:
+            seen.append(args)
+        return ex(slug, args)
+    js.snapshot(spy, TODAY, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []))
+    (args,) = seen
+    rng = args["dateRanges"][0]
+    assert (date.fromisoformat(rng["endDate"]) - date.fromisoformat(rng["startDate"])).days == 27
+    flt = json.dumps(args["dimensionFilter"])
+    assert '"search_submit"' in flt and "China" in flt and "Singapore" in flt
+
+
+def test_the_daily_post_carries_the_site_search_line(tmp_path):
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []))
+    result = js.evaluate(snap, None, [], TH, set())
+    text = js.daily_text(snap, result, [], [])
+    assert "\nsite search: 6 submits/28 d (2 with a term), queue 0" in text
+
+
+def test_no_submit_in_28_days_says_the_ask_box_is_unused(tmp_path, monkeypatch):
+    monkeypatch.setattr(__import__(__name__), "SEARCH_ROWS", [])
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []))
+    assert snap["site_search"]["events_28d"] == 0
+    text = js.daily_text(snap, js.evaluate(snap, None, [], TH, set()), [], [])
+    assert "\nsite search: ask box unused (0 submits/28 d), queue 0" in text
+
+
+def test_an_older_snapshot_without_site_search_posts_no_line():
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH)
+    snap.pop("site_search", None)
+    assert "site search" not in js.daily_text(snap, js.evaluate(snap, None, [], TH, set()), [], [])
+
+
+# --- S5 zero-impression pages and the ALIGN rule (docs/DARK-FACTORY.md ①/④, 2026-12-05) -------------------------
+
+def _record(root, rel, text):
+    p = root / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text)
+
+
+def test_catalog_pages_are_every_part_and_firmware_page(tmp_path):
+    _record(tmp_path, "data/boards/acme/acme-s3/board.md", "---\nid: acme-s3\n---\n")
+    _record(tmp_path, "data/modules/esp32-wroom-32e/module.md", "---\nid: esp32-wroom-32e\n---\n")
+    _record(tmp_path, "data/socs/esp32-c6/chip.md", "---\nid: esp32-c6\n---\n")
+    _record(tmp_path, "data/firmware/bruce/firmware.md", "---\nid: bruce\n---\n")
+    assert js.catalog_pages(tmp_path) == ["/firmware/bruce", "/parts/acme-s3", "/parts/esp32-c6", "/parts/esp32-wroom-32e"]
+
+
+def test_the_snapshot_lists_catalog_pages_with_no_impression_in_28_days_and_the_daily_line_counts_them(tmp_path):
+    catalog = ["/firmware/bruce", "/parts/quiet", "/parts/silent", "/firmware/nobody"]
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []),
+                       catalog=catalog)
+    assert snap["zero_impression_28d"] == ["/firmware/nobody", "/parts/silent"]
+    text = js.daily_text(snap, js.evaluate(snap, None, [], TH, set()), [], [])
+    assert "\nS5: 2 pages earned nothing in 28 d (of 4 catalog pages)" in text
+
+
+AREA = ("---\nid: area512\ntype: firmware\nname: Area512 for Cardputer ADV\n{aka}sources:\n"
+        "- field: '*'\n  url: https://github.com/engneer-hamachan/area512\n  verified: '2026-09-19'\n{src}---\n")
+CANDIDATE = {"page": "/firmware/area512", "query": "term512", "impressions": 71, "missing": ["term512"],
+             "title": "Area512 for Cardputer ADV", "kind": "rename"}
+
+
+def test_no_cited_name_carrying_the_phrase_means_no_change(tmp_path):
+    _record(tmp_path, "data/firmware/area512/firmware.md", AREA.format(aka="", src=""))
+    (row,) = js.align_changes([CANDIDATE], tmp_path)
+    assert row["change"] is None and row["why"] == "no cited name carries 'term512'"
+    assert js.align_line([row]) == ("align: 1 candidate, 0 changes (/firmware/area512 ← \"term512\": "
+                                    "no cited name carries 'term512')")
+
+
+def test_a_cited_aka_that_covers_the_phrase_is_the_new_slug(tmp_path):
+    _record(tmp_path, "data/firmware/area512/firmware.md", AREA.format(
+        aka="aka:\n- Term512\n", src="- field: aka\n  url: https://github.com/engneer-hamachan/area512\n  verified: '2026-12-05'\n"))
+    (row,) = js.align_changes([CANDIDATE], tmp_path)
+    assert row["change"] == {"from": "/firmware/area512", "to": "/firmware/term512", "name": "Term512"}
+    assert js.align_line([row]) == "align: 1 candidate, 1 change (/firmware/area512 → /firmware/term512)"
+
+
+def test_an_uncited_aka_never_renames(tmp_path):
+    _record(tmp_path, "data/firmware/area512/firmware.md", AREA.format(aka="aka:\n- Term512\n", src=""))
+    (row,) = js.align_changes([CANDIDATE], tmp_path)
+    assert row["change"] is None
+
+
+def test_no_candidate_says_so():
+    assert js.align_line([]) == "align: 0 candidates, 0 changes"
+
+
+def test_the_daily_post_carries_the_align_line(tmp_path):
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []),
+                       catalog=[])
+    result = js.evaluate(snap, None, [], TH, set())
+    assert "\nalign: " in js.daily_text(snap, result, [], [])
+
+
+# --- the runner's interpreter (2026-12-05 dress rehearsal as `jr`) ------------------------------------------------
+# The judge jobs run `@COMPOSIO_PYTHON@ jr/judge_store.py <cmd>`: no PYTHONPATH, and the composio venv has no
+# esp_atlas_core. `daily` crashed in align_changes (`from esp_atlas_core.frontmatter import …`: ModuleNotFoundError)
+# and the 20:00Z post would have been nothing. CI's PYTHONPATH=apps/core/src hid it. `-S` drops every installed
+# package and PYTHONPATH holds PyYAML alone, so the subprocess sees what the composio venv has: yaml, no core.
+
+def test_daily_runs_with_no_pythonpath_and_no_installed_core(tmp_path):
+    import os
+    import subprocess
+    import sys
+    from datetime import datetime, timezone
+    from pathlib import Path
+    today = datetime.now(timezone.utc).date()
+    snap = js.snapshot(fake_ex(), today, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []),
+                       catalog=["/firmware/bruce"])
+    snap["page_top_query"] = {"/firmware/area512": ["term512", 71]}           # one ALIGN candidate: reads a record
+    snap["status"] = [*snap["status"], {"url": "/firmware/area512", "status": 200, "title": "Area512 for Cardputer ADV"}]
+    state = tmp_path / "state"
+    state.mkdir()
+    (state / f"judge-{today.isoformat()}.json").write_text(json.dumps(snap))
+    import yaml                              # the composio venv has PyYAML (its `snapshot` ran), not esp_atlas_core
+    only = tmp_path / "site"
+    only.mkdir()
+    (only / "yaml").symlink_to(Path(yaml.__file__).resolve().parent, target_is_directory=True)
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONHOME")}
+    env.update(JR_STATE_DIR=str(state), PYTHONPATH=str(only))
+    repo = Path(js.__file__).resolve().parent.parent
+    p = subprocess.run([sys.executable, "-S", "jr/judge_store.py", "daily", "--dry-run"], cwd=repo, env=env,
+                       capture_output=True, text=True, timeout=120)
+    assert p.returncode == 0, p.stderr[-2000:]
+    assert "\nalign: 1 candidate, 0 changes (/firmware/area512 ← \"term512\": no cited name carries 'term512')" in p.stdout

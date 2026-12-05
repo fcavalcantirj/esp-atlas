@@ -653,9 +653,10 @@ def test_lyrat_end_to_end_recovers_from_esp_adf_fixture(tmp_path):
     assert fm["download_mode"]["mode"] == "manual"
     assert "firmware upload mode" in fm["download_mode"]["steps"]
     assert fm["getting_started"] == url
-    assert fm["images"]["photo"].endswith("esp32-lyrat-v4.3-layout-overview-with-wrover-e-module.jpg")
+    # 2026-12-04: images comes only from the page the board cites (jr/test_vendor_images_photo.py), never this doc page
+    assert "images" not in fm
     cited = {s["field"]: s for s in fm["sources"]}
-    for field in ("download_mode", "usb_serial", "getting_started", "images"):
+    for field in ("download_mode", "usb_serial", "getting_started"):
         assert cited[field]["url"] == url and cited[field]["verified"] == TODAY
 
 
@@ -742,19 +743,18 @@ def test_m5stack_core2_grounds_getting_started_usb_serial_and_images(tmp_path):
     assert entry["url"] == url
     # 2026-11-26: the page states "USB Chip CP2104/CH9102F (two chip versions ...)" and "Actual shipments
     # include CP2104 and CH9102F chip versions": two chips for one product is ambiguous, so usb_serial is OMITTED
-    assert set(entry["written"]) == {"getting_started", "images"}
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial"}
+    assert set(entry["written"]) == {"getting_started"}
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
     assert "usb_serial" not in fm
     assert fm["getting_started"] == url
     assert "download_mode" not in fm             # OMITTED — never forced
-    # images grounded by HTML context: hero photo + the PinMap-section GPIO diagram.
-    assert fm["images"]["photo"].endswith("core2_01.jpg")
-    assert fm["images"]["pinout"].endswith("M5StackM5Core2GPIO.png")
+    # 2026-12-04: images comes only from the page the board cites (jr/test_vendor_images_photo.py), never this doc page
+    assert "images" not in fm                    # neither the carousel hero nor the PinMap diagram
     cited = {s["field"]: s for s in fm["sources"]}
-    for field in ("getting_started", "images"):
+    for field in ("getting_started",):
         assert cited[field]["url"] == url and cited[field]["verified"] == TODAY
 
 
@@ -788,8 +788,8 @@ def test_m5stack_stick_s3_grounds_getting_started_photo_and_manual_download_mode
     entry = bb.backfill_board(path, tmp_path, fetch, TODAY)
 
     assert entry["status"] == "backfilled"
-    assert entry["written"] == ["download_mode", "getting_started", "images"]
-    assert set(entry["omitted"]) == {"usb_serial"}
+    assert entry["written"] == ["download_mode", "getting_started"]
+    assert set(entry["omitted"]) == {"usb_serial", "images"}
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
     assert "usb_serial" not in fm
@@ -798,9 +798,8 @@ def test_m5stack_stick_s3_grounds_getting_started_photo_and_manual_download_mode
     # every written field carries its own citation to the resolved URL.
     cited = {s["field"]: s for s in fm["sources"]}
     assert cited["download_mode"]["url"] == url and cited["download_mode"]["verified"] == TODAY
-    # photo grounded; pinout OMITTED (no diagram image under PinMap — pins are tabular).
-    assert fm["images"]["photo"].endswith("K150-stickS3_main-products_01.webp")
-    assert "pinout" not in fm["images"]
+    # 2026-12-04: images comes only from the page the board cites (jr/test_vendor_images_photo.py), never this doc page
+    assert "images" not in fm
 
 
 def test_m5stack_usb_serial_values_are_schema_enum_valid():
@@ -1053,20 +1052,19 @@ def test_adafruit_feather_v2_grounds_usb_serial_download_mode_and_photo(tmp_path
     # 2026-11-26: the page states the board moved from CP2104 to CH9102F and that "Boards shipped before May 19,
     # 2022 used the CP2102N chip": revisions differ, so no single usb_serial is true for the product -> OMITTED
     # (the old first-token match wrote cp2102n, the PRE-2022 chip)
-    assert set(entry["written"]) == {"download_mode", "getting_started", "images"}
-    # dimensions_mm: an adafruit field source (its product page) the record cites none of → OMITTED
-    assert entry["omitted"] == ["usb_serial", "dimensions_mm"]
+    assert set(entry["written"]) == {"download_mode", "getting_started"}
+    # dimensions_mm and images: adafruit field sources (its product page) the record cites none of → OMITTED
+    assert entry["omitted"] == ["usb_serial", "images", "dimensions_mm"]
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
     assert "usb_serial" not in fm
     assert fm["download_mode"]["mode"] == "auto"
     assert fm["getting_started"] == url
-    assert fm["images"] == {
-        "photo": "https://cdn-learn.adafruit.com/guides/images/000/003/544/medium800/FV2_top_angle.jpg"}
-    assert "pinout" not in fm["images"]  # deferred to the /pinouts sub-page
+    # 2026-12-04: images comes only from the page the board cites (jr/test_vendor_images_photo.py), never this doc page
+    assert "images" not in fm                    # not the Learn guide's og:image hero
     cited = {s["field"]: s for s in fm["sources"]}
-    for field in ("download_mode", "getting_started", "images"):
+    for field in ("download_mode", "getting_started"):
         assert cited[field]["url"] == url and cited[field]["verified"] == TODAY
 
 
@@ -1093,13 +1091,12 @@ def test_adafruit_matrixportal_grounds_getting_started_and_photo(tmp_path):
     entry = bb.backfill_board(path, tmp_path, fetch, TODAY)
 
     assert entry["status"] == "backfilled"
-    assert entry["written"] == ["getting_started", "images"]  # BACKFILL_FIELDS order
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "dimensions_mm"}
+    assert entry["written"] == ["getting_started"]
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images", "dimensions_mm"}
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
-    assert fm["images"] == {
-        "photo": "https://cdn-learn.adafruit.com/guides/images/000/003/849/medium800thumb/5778-06.gif"}
-    assert "pinout" not in fm["images"]
+    # 2026-12-04: images comes only from the page the board cites (jr/test_vendor_images_photo.py), never this doc page
+    assert "images" not in fm
     assert "usb_serial" not in fm
     assert "download_mode" not in fm
 
@@ -1298,19 +1295,18 @@ def test_lilygo_grounds_getting_started_and_photo(tmp_path):
 
     assert entry["status"] == "backfilled"
     assert entry["url"] == url
-    assert entry["written"] == ["getting_started", "images"]
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial"}
+    assert entry["written"] == ["getting_started"]
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
-    assert fm["images"] == {"photo": "https://lilygo.cc/cdn/shop/products/H579-T-QT-Pro_2.jpg"}
-    assert "pinout" not in fm["images"]           # high-confidence-or-omit: no marked diagram
+    # 2026-12-04: images comes only from the page the board cites (jr/test_vendor_images_photo.py), never this doc page
+    assert "images" not in fm
     assert "usb_serial" not in fm                 # GATED — never written
     assert "download_mode" not in fm
     cited = {s["field"]: s for s in fm["sources"]}
     assert cited["getting_started"]["url"] == url and cited["getting_started"]["verified"] == TODAY
-    assert cited["images"]["url"] == url and cited["images"]["verified"] == TODAY
 
 
 def test_lilygo_usb_serial_chrome_false_positive_is_gated_not_written(tmp_path):
@@ -1457,18 +1453,19 @@ def test_lilygo_image_extractor_returns_none_on_pageless_html():
     assert bb.extract_images_lilygo("", "https://lilygo.cc/products/x") is None
 
 
-def test_lilygo_t5_epaper_grounds_photo_end_to_end(tmp_path):
-    # end-to-end: the T5 e-paper board grounds getting_started AND images.photo (its own-CDN
-    # hero), with pinout omitted — through backfill_board / IMAGE_EXTRACTORS registry.
+def test_lilygo_t5_epaper_grounds_no_photo_from_its_doc_page(tmp_path):
+    # end-to-end: the T5 e-paper board grounds getting_started off its doc page; until 2026-12-04 it also took
+    # images.photo from that page's active gallery slide (IMAGE_EXTRACTORS). images now comes only from the page the
+    # board cites for the whole record (jr/test_vendor_images_photo.py); this board cites none, so none is written.
     bid, soc = "lilygo-t5-epaper-s3-pro", "esp32-s3"
     path = _write_board(tmp_path, bid, soc, brand="lilygo")
     url, fetch = _lily_fetcher_for(bid, "lilygo-t5-epaper-s3-pro")
     entry = bb.backfill_board(path, tmp_path, fetch, TODAY)
 
     assert entry["status"] == "backfilled"
-    assert "images" in entry["written"]
+    assert "images" not in entry["written"] and "images" in entry["omitted"]
     fm, _ = bb.parse_frontmatter(path)
-    assert fm["images"] == {"photo": "https://lilygo.cc/cdn/shop/files/T5-4_7.jpg"}
+    assert "images" not in fm
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -1593,7 +1590,7 @@ def test_heltec_wifi_kit_grounds_getting_started_and_usb_serial(tmp_path):
     assert entry["status"] == "backfilled"
     assert entry["url"] == url
     assert entry["written"] == ["usb_serial", "getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "images"}
+    assert set(entry["omitted"]) == {"download_mode"}
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -1616,7 +1613,7 @@ def test_heltec_wireless_tracker_grounds_getting_started_only(tmp_path):
 
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial"}
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
     assert "usb_serial" not in fm
@@ -1633,7 +1630,7 @@ def test_heltec_grounds_getting_started_when_usb_serial_already_filled(tmp_path)
 
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "images"}
+    assert set(entry["omitted"]) == {"download_mode"}
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
     assert fm["usb_serial"] == "cp2102"           # pre-filled, untouched
@@ -1754,7 +1751,7 @@ def test_seeed_grounds_getting_started_and_download_mode(name, tmp_path):
     assert entry["status"] == "backfilled"
     assert entry["url"] == url == SEEED_VERIFIED_URLS[name]
     assert entry["written"] == ["download_mode", "getting_started"]
-    assert set(entry["omitted"]) == {"usb_serial", "images"}
+    assert set(entry["omitted"]) == {"usb_serial"}
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -1901,7 +1898,7 @@ def test_lolin_d32_grounds_getting_started_and_usb_serial(tmp_path):
     assert entry["status"] == "backfilled"
     assert entry["url"] == url
     assert entry["written"] == ["usb_serial", "getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "images"}
+    assert set(entry["omitted"]) == {"download_mode", "images"}  # images: the test page is not the vendor's cited pattern
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -1924,7 +1921,7 @@ def test_lolin_s3_grounds_getting_started_only(tmp_path):
 
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}  # images: the test page is not the vendor's cited pattern
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
     assert "usb_serial" not in fm
@@ -1942,7 +1939,7 @@ def test_lolin_grounds_getting_started_when_usb_serial_already_filled(tmp_path):
 
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "images"}
+    assert set(entry["omitted"]) == {"download_mode", "images"}  # images: the test page is not the vendor's cited pattern
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
     assert fm["usb_serial"] == "ch340"            # pre-filled, untouched
@@ -2085,7 +2082,7 @@ def test_um_tinys3_grounds_usb_serial_and_getting_started(tmp_path):
     assert entry["status"] == "backfilled"
     assert entry["url"] == url
     assert entry["written"] == ["usb_serial", "getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "images"}
+    assert set(entry["omitted"]) == {"download_mode"}
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -2109,7 +2106,7 @@ def test_um_nanos3_never_writes_the_wrong_pinout(tmp_path):
 
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["usb_serial", "getting_started"]
-    assert "images" in entry["omitted"]
+    assert "images" not in entry["omitted"]      # 2026-12-04: no images field source: not on the worklist
     fm, _ = bb.parse_frontmatter(path)
     assert "images" not in fm
     assert fm["usb_serial"] == "native-usb-serial-jtag"
@@ -2126,7 +2123,7 @@ def test_um_grounds_getting_started_when_usb_serial_already_filled(tmp_path):
 
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "images"}
+    assert set(entry["omitted"]) == {"download_mode"}
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
     assert fm["usb_serial"] == "native-usb-serial-jtag"    # pre-filled, untouched
@@ -2278,7 +2275,7 @@ def test_dfrobot_firebeetle_2_e_grounds_getting_started_and_usb_serial(tmp_path)
     assert entry["status"] == "backfilled"
     assert entry["url"] == url == DFROBOT_VERIFIED_URLS[bid]
     assert set(entry["written"]) == {"getting_started", "usb_serial"}
-    assert set(entry["omitted"]) == {"download_mode", "images"}
+    assert set(entry["omitted"]) == {"download_mode", "images"}  # images: the test page is not the vendor's cited pattern
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -2303,7 +2300,7 @@ def test_dfrobot_grounds_getting_started_only(name, tmp_path):
     assert entry["status"] == "backfilled"
     assert entry["url"] == url == DFROBOT_VERIFIED_URLS[name]
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}  # images: the test page is not the vendor's cited pattern
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -2324,7 +2321,7 @@ def test_dfrobot_grounds_getting_started_when_usb_serial_already_filled(tmp_path
 
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "images"}
+    assert set(entry["omitted"]) == {"download_mode", "images"}  # images: the test page is not the vendor's cited pattern
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
     assert fm["usb_serial"] == "ch340"                      # pre-filled, untouched
@@ -2693,7 +2690,7 @@ def test_freenove_grounds_getting_started_only(name, tmp_path):
     assert entry["status"] == "backfilled"
     assert entry["url"] == url == FREENOVE_VERIFIED_URLS[name]
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial"}
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -2824,19 +2821,18 @@ def test_elecrow_grounds_getting_started_and_pinout(tmp_path):
 
     assert entry["status"] == "backfilled"
     assert entry["url"] == url == ELECROW_VERIFIED_URLS[bid]
-    assert set(entry["written"]) == {"getting_started", "images"}
+    assert set(entry["written"]) == {"getting_started"}
     assert set(entry["omitted"]) == {"download_mode", "usb_serial"}
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
-    assert fm["images"] == {"pinout": ELECROW_PINOUT}
+    # 2026-12-04: images comes only from the page the board cites (jr/test_vendor_images_photo.py), never this doc page
+    assert "images" not in fm                    # its pinout diagram is never written from the doc page
     assert "usb_serial" not in fm
     assert "download_mode" not in fm
     cited = {s["field"]: s for s in fm["sources"]}
     assert cited["getting_started"]["url"] == url
-    assert cited["images"]["url"] == url
-    assert cited["images"]["verified"] == TODAY
 
 
 def test_elecrow_board_404_skipped_cleanly(tmp_path):
@@ -2963,7 +2959,7 @@ def test_waveshare_grounds_getting_started_only(name, tmp_path):
     assert entry["status"] == "backfilled"
     assert entry["url"] == url == WAVESHARE_VERIFIED_URLS[name]
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial"}
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -3037,15 +3033,16 @@ def test_site_chrome_never_names_the_products_chip():
 # --- only gated fields are published (2026-11-27, #2146) -------------------------------------------------------------
 
 _BASE = "---\nid: b\ntype: board\nsources:\n- field: '*'\n  url: https://v/b\n  verified: '2026-01-01'\n---\n\n# b\n"
-_HEAD = ("---\nid: b\ntype: board\ngetting_started: https://v/b\nimages:\n  photo: https://v/p.jpg\nsources:\n"
+# the ungated field: an editorial one no resolver grounds (it was `images` until 2026-12-04, when its resolver joined)
+_HEAD = ("---\nid: b\ntype: board\ngetting_started: https://v/b\nprice_tier: low\nsources:\n"
          "- field: '*'\n  url: https://v/b\n  verified: '2026-01-01'\n- field: getting_started\n  url: https://v/b\n"
-         "  verified: '2026-11-27'\n- field: images\n  url: https://v/b\n  verified: '2026-11-27'\n---\n\n# b\n")
+         "  verified: '2026-11-27'\n- field: price_tier\n  url: https://v/b\n  verified: '2026-11-27'\n---\n\n# b\n")
 
 
 def test_only_gated_fields_and_their_own_citations_are_published():
     out = bb.gated_only(_BASE, _HEAD)
     fm, body = bb.parse_frontmatter_text(out) if hasattr(bb, "parse_frontmatter_text") else __import__("esp_atlas_core.frontmatter", fromlist=["x"]).parse_frontmatter_text(out)
-    assert fm["getting_started"] == "https://v/b" and "images" not in fm
+    assert fm["getting_started"] == "https://v/b" and "price_tier" not in fm
     assert [s["field"] for s in fm["sources"]] == ["*", "getting_started"] and body.strip() == "# b"
 
 
@@ -3059,3 +3056,70 @@ def test_the_checker_reads_the_same_gate_as_the_producer():
     sys.path.insert(0, str(bb.REPO / "scripts"))
     import check_claims
     assert check_claims.BACKFILL_FIELDS == bb.GATED_FIELDS        # both read jr/gated_fields.json
+
+
+# --- a photo under an existing pinout (2026-12-05) ---------------------------------------------------------------------
+# 60 boards carry `images: {pinout: …}` and no photo. `images` counts as missing while it has no `photo` (for a brand with
+# an images field source); the photo is written INTO the existing block (pinout untouched, its key first), cited
+# `field: images` as for a new block; the publisher and the trusted gate (scripts/check_claims.py) take that as the
+# gated addition `images`, never as a changed field.
+ADA_FIX = bb.REPO / "jr" / "fixtures" / "doc_resolvers" / "adafruit"
+ADA_S2_TFT = "https://www.adafruit.com/product/5300"
+ADA_S2_TFT_PINOUT = ("https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/"
+                     "adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115")
+ADA_S2_TFT_PHOTO = "https://www.adafruit.com/images/480x360/5300-06.jpg"
+
+
+def test_a_board_with_a_pinout_but_no_photo_is_missing_images():
+    pinout_only = {"images": {"pinout": "https://x/p.png"}}
+    assert "images" in bb._missing_fields(pinout_only, "adafruit")
+    assert "images" not in bb._missing_fields({"images": {"pinout": "https://x/p.png", "photo": "https://x/a.jpg"}},
+                                              "adafruit")
+    assert "images" not in bb._missing_fields(pinout_only, "espressif")       # no images field source: never
+
+
+def test_the_photo_is_written_into_the_existing_images_block(tmp_path):
+    from esp_atlas_core.frontmatter import parse_frontmatter_text
+    d = tmp_path / "boards" / "adafruit" / "adafruit-feather-esp32-s2-tft"
+    d.mkdir(parents=True)
+    path = d / "board.md"
+    path.write_text((ADA_FIX / "adafruit-feather-esp32-s2-tft.board.md").read_text())
+    before = path.read_text()
+    page = (ADA_FIX / "adafruit-feather-esp32-s2-tft.html").read_text()
+    entry = bb.backfill_board(path, tmp_path, _fetcher({ADA_S2_TFT: page}), TODAY, fields=("images",))
+    assert entry["status"] == "backfilled" and entry["written"] == ["images"]
+    assert entry["values"]["images"] == {"pinout": ADA_S2_TFT_PINOUT, "photo": ADA_S2_TFT_PHOTO}
+    fm, _ = bb.parse_frontmatter(path)
+    assert list(fm["images"]) == ["pinout", "photo"]                          # the pinout untouched, first
+    assert fm["images"] == {"pinout": ADA_S2_TFT_PINOUT, "photo": ADA_S2_TFT_PHOTO}
+    assert fm["sources"][-1] == {"field": "images", "url": ADA_S2_TFT, "verified": TODAY}
+    old, _ = parse_frontmatter_text(before)
+    assert old["sources"] == fm["sources"][:-1]
+    assert {k: v for k, v in fm.items() if k not in ("sources", "images")} == \
+        {k: v for k, v in old.items() if k not in ("sources", "images")}
+
+
+_PIN = "images:\n  pinout: https://v/p.png\n"
+_PIN_BASE = ("---\nid: b\ntype: board\n" + _PIN + "sources:\n- field: '*'\n  url: https://v/b\n  verified: '2026-01-01'\n"
+             "---\n\n# b\n")
+
+
+def _pin_head(images: str) -> str:
+    return ("---\nid: b\ntype: board\n" + images + "sources:\n- field: '*'\n  url: https://v/b\n  verified: '2026-01-01'\n"
+            "- field: images\n  url: https://v/b\n  verified: '2026-12-05'\n---\n\n# b\n")
+
+
+def test_the_publisher_publishes_a_photo_added_under_an_existing_pinout():
+    from esp_atlas_core.frontmatter import parse_frontmatter_text
+    out = bb.gated_only(_PIN_BASE, _pin_head(_PIN + "  photo: https://v/a.jpg\n"))
+    fm, _ = parse_frontmatter_text(out)
+    assert fm["images"] == {"pinout": "https://v/p.png", "photo": "https://v/a.jpg"}
+    assert [s["field"] for s in fm["sources"]] == ["*", "images"]
+
+
+@pytest.mark.parametrize("images", [
+    "images:\n  pinout: https://v/OTHER.png\n  photo: https://v/a.jpg\n",     # the pinout changed too
+    "images:\n  photo: https://v/a.jpg\n",                                     # the pinout removed
+])
+def test_the_publisher_never_publishes_a_changed_pinout(images):
+    assert bb.gated_only(_PIN_BASE, _pin_head(images)) is None

@@ -36,6 +36,7 @@ import tools
 import analytics_cross  # reuses fetch_trends() verbatim (SPEC-analytics-cross.md §7) — not forked here
 import demand_signal  # is_dated_snapshot: the one rule for which docs/demand/*.json is a snapshot
 import research_queue  # the zero-result research lane (SPEC-demand-research-queue.md)
+import lane_yield as ly  # the ② ledger copies the demand lane's yield row (docs/DARK-FACTORY.md)
 from capability_map import capabilities_from_text
 from device_map import device_from_text
 
@@ -56,6 +57,8 @@ TRENDS_BOOST_MAX = 0.5                  # v2: Trends interest=100 -> +50% weight
 GA4_SEARCH_SUBMIT = "search_submit"
 GA4_SEARCH_EMPTY = "search_empty"
 GA4_SITE_SEARCH_EVENTS = (GA4_SEARCH_SUBMIT, GA4_SEARCH_EMPTY)
+SOURCE_SHORT = {"gsc_query": "gsc", "ga4_sitesearch": "ga4"}      # ② ledger names (docs/DARK-FACTORY.md)
+DEMAND_LANE = "demand"                                            # the lane-yield.jsonl lane that works demand items
 GA4_RESEARCH_SOURCE = f"ga4 {GA4_SEARCH_EMPTY}"   # the research queue's provenance for these counts
 GA4_PLACEHOLDER_TERMS = {"(not set)", "(other)"}  # no `q` sent / high-cardinality rollup — never a typed term
 
@@ -440,6 +443,7 @@ def build_demand_items(
     part_ids: set[str] | None = None,
     trends: dict[str, int] | None = None,
     catalog: list[dict] | None = None,
+    lane_yield: dict | None = None,
 ) -> list[dict]:
     """The pure miner (§3): normalize -> floor-filter -> resolve -> dedup/merge -> weight ->
     classify -> emit a ranked `List[DemandItem]` (schema §9), NO network. `gsc_query_rows` /
@@ -509,6 +513,11 @@ def build_demand_items(
             "term": term,
             "raw_terms": sorted(g["raw_terms"]),
             "source": sorted(g["source"]),
+            # ② LEDGER (docs/DARK-FACTORY.md, 2026-12-05): every source the item came from, and the yield of the lane
+            # that works it (the demand lane's newest row in docs/telemetry/lane-yield.jsonl, or None)
+            "sources": sorted({SOURCE_SHORT.get(s, s) for s in g["source"]} | ({"trends"} if trends.get(term) else set())),
+            "lane_yield": ({k: lane_yield.get(k) for k in ("lane", "week", "per_page", "pages", "source")}
+                           if lane_yield else None),
             "impressions": impressions or None, "clicks": clicks or None, "ctr": ctr, "position": position,
             "events": events or None, "zero_result": g["zero_result"] if events else None,
             "weight": weight,
@@ -738,6 +747,7 @@ def mine(days: int = WINDOW_DAYS, send_telegram: bool = True, demand_dir: Path =
         firmware_ids=firmware_ids, recipe_pairs=recipe_pairs,
         today=today, prior_first_seen=prior_first_seen, part_ids=part_ids,
         trends=live.get("trends"), catalog=catalog,
+        lane_yield=ly.latest(ly.read_rows(REPO / ly.RELPATH)).get(DEMAND_LANE),
     )
     write_snapshot(items, d2_available, live["window"], today, demand_dir, gsc_pull_ok=live.get("gsc_pull_ok", True),
                    pages=page_totals(live.get("gsc_page_rows")), trends_error=live.get("trends_error"))

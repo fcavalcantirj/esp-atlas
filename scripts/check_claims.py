@@ -112,13 +112,18 @@ def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, 
     from esp_atlas_core.frontmatter import parse_frontmatter_text
     fb, body_b = parse_frontmatter_text(base_text)
     fh, body_h = parse_frontmatter_text(head_text)
-    added = [k for k in fh if k not in fb and k != "sources"]
+    # A photo into an `images` block that has none (2026-12-05: 60 boards carry only a pinout) is the gated claim
+    # `images`, judged here even when something else in the block changed too (that part then fails below).
+    photo_claim = (isinstance(fb.get("images"), dict) and isinstance(fh.get("images"), dict)
+                   and not fb["images"].get("photo") and bool(fh["images"].get("photo")))
+    only_photo = photo_claim and {k: v for k, v in fh["images"].items() if k != "photo"} == fb["images"]
+    added = [k for k in fh if (k not in fb or (k == "images" and photo_claim)) and k != "sources"]
     gated = [k for k in added if k in BACKFILL_FIELDS]
     if not gated:
         return None
     rid = fh.get("id") or fb.get("id")
     reasons = []
-    changed = sorted(k for k in fb if k != "sources" and fh.get(k) != fb.get(k))
+    changed = sorted(k for k in fb if k != "sources" and fh.get(k) != fb.get(k) and not (k == "images" and only_photo))
     if changed:
         reasons.append(f"existing field changed or removed: {', '.join(changed)}")
     ungated = [k for k in added if k not in BACKFILL_FIELDS]

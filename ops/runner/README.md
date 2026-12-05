@@ -32,7 +32,11 @@ sysctl fs.protected_regular                        # record it: 1 or 2 is why th
 ```
 As `jr`:
 - make HTTPS clones of main (the self-updating one), the executor clone, the review clone, the telemetry clone and the
-  lab clone;
+  lab clone. Every unit brings its clone to `origin/main` before it starts (two `ExecStartPre` lines from `render.py`,
+  each under `timeout 90` and `-`-prefixed, so a GitHub outage only costs the update): main's clone is fast-forwarded
+  on branch `main` and skipped while a tick holds `jr-tick.lock`; the executor clone is detached at `origin/main` and
+  skipped while a delegate holds `jr-delegate.lock`; the telemetry clone is detached at `origin/main`. The tick updates
+  its own clone (`scripts/jr-tick.sh`) and the lab keeps its own long-lived clone, so neither gets the lines;
 - create the venvs: Jr's interpreter, the composio one for demand and telemetry, the lab's
   (`jr/requirements-image.txt`), and the delegate's;
 - copy the delegate's code, without its credentials;

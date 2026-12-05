@@ -304,7 +304,8 @@ def _board_has_field(git, ref: str, path: str, dotted: str) -> bool | None:
     return bool(data_completion._is_present(data_completion._get_nested(fm, dotted)))
 
 
-def _resolver_live_receipt(candidate: dict, validation: dict, pr: dict, *, git, now: datetime) -> tuple[dict | None, str]:
+def _resolver_live_receipt(candidate: dict, validation: dict, pr: dict, *, git, now: datetime,
+                           mined_revision=None) -> tuple[dict | None, str]:
     """The resolver_live receipt verify_resolution judges: the delegate's PR added CODE (an extractor with
     fixtures and tests), so the proof is the hourly backfill writing the field on the vendor's boards
     afterwards. For each expected board (the row's boards missing the field at report time) the record on
@@ -331,7 +332,11 @@ def _resolver_live_receipt(candidate: dict, validation: dict, pr: dict, *, git, 
         if now_has and _board_has_field(git, merge, path, dotted) is False:
             gained.append(board)
     need = min(3, len(expected))
-    return {"kind": rw.KIND_RESOLVER_LIVE, "vendor": prov["vendor"], "field": prov["field"], "merge_sha": merge,
+    # query + contains_merge: verify_resolution's shared association rules (_receipt_problem) read them for every
+    # kind; without them a resolver_live PASS stayed "receipt checks a different query" forever (2026-12-05)
+    return {"kind": rw.KIND_RESOLVER_LIVE, "query": candidate.get("term"),
+            "contains_merge": contains_merge(git, merge, mined_revision),
+            "vendor": prov["vendor"], "field": prov["field"], "merge_sha": merge,
             "expected": expected, "gained": gained, "unreadable": unreadable,
             "verdict": "PASS" if expected and len(gained) >= need else "PENDING",
             "checked_at": now.astimezone(timezone.utc).isoformat()}, ""
@@ -351,7 +356,7 @@ def observe(candidate: dict, pr: dict, snap: dict, *, mined_revision, git, now: 
     if kind == rw.KIND_CATALOG_QUOTE:
         return _catalog_quote_receipt(candidate, validation, pr, fetch=fetch, git=git, now=now)
     if kind == rw.KIND_RESOLVER_LIVE:
-        return _resolver_live_receipt(candidate, validation, pr, git=git, now=now)
+        return _resolver_live_receipt(candidate, validation, pr, git=git, now=now, mined_revision=mined_revision)
     return _miner_receipt(candidate, pr, snap, mined_revision=mined_revision, git=git, now=now)
 
 

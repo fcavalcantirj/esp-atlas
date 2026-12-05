@@ -400,7 +400,8 @@ def reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | No
             new_pam: bool = True, git=None, mined_revision: str | None = None,
             now: datetime | None = None, close: bool = True, closures: list | None = None,
             writes: dict | None = None, expected: dict | None = None, fetch=None,
-            source_class: str | None = None, new_quote: bool = False, new_resolver: bool = False) -> Outcome:
+            source_class: str | None = None, new_quote: bool = False, new_resolver: bool = False,
+            skip: frozenset = frozenset()) -> Outcome:
     """Plan one action over the committed queue + snapshot + feed state + receipts. START appends ONE
     reservation atomically. RECONCILE verifies the linked work (jr/demand_closure.py) against `snap`,
     which must be the snapshot this run just mined at `mined_revision`; a delivered or rejected
@@ -422,7 +423,90 @@ def reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | No
     closer = _Closer(git, mined_revision, now or datetime.now(timezone.utc), closures, fetch) if close else None
     return _reserve(Path(demand_dir), snap, gh=gh, today=today, repo_slug=repo_slug, new_pam=new_pam,
                     closer=closer, writes={} if writes is None else writes, expected=expected,
-                    source_class=source_class, new_quote=new_quote, new_resolver=new_resolver)
+                    source_class=source_class, new_quote=new_quote, new_resolver=new_resolver, skip=skip)
+
+
+def _abandon_exhausted(demand_dir: Path, *, gh, today: str, repo_slug: str | None, writes: dict,
+                       expected: dict | None) -> list[Outcome]:
+    """Resolver work whose research window is over (rw.exhausted: no PR on main after MAX_WORK_DAYS UTC days)
+    and that left no trace on the remote (no deterministic branch, no PR in any state, listing complete) is
+    settled `abandoned` through jr/work_record.py, the one write path: the receipt turns terminal and its
+    candidate closes, which frees its vendor × field for the rota. Anything uncertain settles nothing."""
+    import work_record                                  # it imports this module: resolved at call time
+    demand_dir = Path(demand_dir)
+    qpath, rpath = demand_dir / research_queue.QUEUE_NAME, demand_dir / RECEIPTS_NAME
+    lost = _foreign(expected, {research_queue.QUEUE_NAME: _read(qpath), RECEIPTS_NAME: _read(rpath)})
+    if lost:
+        return [lost]
+    doc = _load_receipts(_read(rpath))
+    if doc is None or not all(rw._readable_receipt(r) for r in doc["receipts"]):
+        return []                                       # the planning pass names the corrupt pair
+    stale = [r for r in doc["receipts"] if r.get("source") == rw.SOURCE_RESOLVER and rw.exhausted(r, today)]
+    if not stale:
+        return []
+    remote = remote_listing(gh, {r["branch"] for r in stale}, repo_slug)
+    if not remote.complete:
+        return [Outcome(rw.DEFER, f"exhausted resolver work not settled: {remote.reason}")]
+    outs = []
+    for r in stale:
+        if r["branch"] in remote.branches or remote.prs.get(r["branch"]):
+            outs.append(Outcome(rw.DEFER, f"exhausted, but {r['branch']} has remote work: not settled", r["key"]))
+            continue
+        reason = f"research window over: no PR in {rw.MAX_WORK_DAYS} UTC days (started {r['started_on']})"
+        try:
+            work_record.settle(demand_dir, r["key"], state="abandoned", reason=reason, today=today)
+        except work_record.RecordError as e:
+            outs.append(Outcome(rw.DEFER, f"settle refused: {e}", r["key"]))
+            continue
+        writes.update({research_queue.QUEUE_NAME: _read(qpath), RECEIPTS_NAME: _read(rpath)})
+        outs.append(Outcome(rw.DEFER, reason, r["key"], changed=True, queue_changed=True, receipts_changed=True,
+                            closed=r["key"], resolution="abandoned"))
+    return outs
+
+
+def resolver_pass(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | None = None, git=None,
+                  mined_revision: str | None = None, now: datetime | None = None, fetch=None,
+                  writes: dict | None = None, expected: dict | None = None, closures: list | None = None,
+                  new_resolver: bool = False, close: bool = True) -> list[Outcome]:
+    """The demand job's resolver class pass (2026-12-05): first exhausted resolver work is settled `abandoned`
+    (_abandon_exhausted), then EVERY live resolver item is reconciled, each by its own resolver_live verdict:
+    a PENDING one is skipped for the rest of the pass instead of holding the class, so the next one is
+    checked and the class may still start its one new item a day. Returns each step's Outcome in order.
+    `close=False` (an earlier pass of this run already closed an item: a run's closures stay with the first pass
+    that closes) keeps the pass exactly as before: one plan, no closure, nothing settled."""
+    writes = {} if writes is None else writes
+    if not close:
+        return [reserve(demand_dir, snap, gh=gh, today=today, repo_slug=repo_slug, new_pam=False, git=git,
+                        mined_revision=mined_revision, now=now, close=False, closures=closures, writes=writes,
+                        expected=expected, fetch=fetch, source_class=rw.CLASS_RESOLVER, new_resolver=new_resolver)]
+    base = dict(expected) if expected is not None else None
+
+    def now_expected():
+        return None if base is None else {n: writes.get(n, base.get(n)) for n in base}
+
+    outs = _abandon_exhausted(Path(demand_dir), gh=gh, today=today, repo_slug=repo_slug, writes=writes,
+                              expected=now_expected())
+    if any(o.foreign for o in outs):
+        return outs
+    skip: set = set()
+    for _ in range(len(_read_receipt_keys(Path(demand_dir))) + 2):
+        out = reserve(demand_dir, snap, gh=gh, today=today, repo_slug=repo_slug, new_pam=False, git=git,
+                      mined_revision=mined_revision, now=now, close=True, closures=closures, writes=writes,
+                      expected=now_expected(), fetch=fetch, source_class=rw.CLASS_RESOLVER,
+                      new_resolver=new_resolver, skip=frozenset(skip))
+        outs.append(out)
+        if out.closed:
+            continue                                    # closed one: plan again over the pair it wrote
+        if out.action == rw.RECONCILE and out.key and out.key not in skip:
+            skip.add(out.key)                           # verified this pass and still pending
+            continue
+        break
+    return outs
+
+
+def _read_receipt_keys(demand_dir: Path) -> list:
+    doc = _load_receipts(_read(demand_dir / RECEIPTS_NAME))
+    return [r.get("key") for r in (doc or {}).get("receipts") or [] if isinstance(r, dict)]
 
 
 def _writer_bytes(doc: dict) -> bytes:
@@ -475,7 +559,7 @@ def _undo_queue(qpath: Path, queue_raw: bytes | None, queue_bytes: bytes, why: s
 
 def _close(demand_dir: Path, snap: dict, plan: rw.Plan, reason: str, state: dict, *, gh, today: str,
            repo_slug, new_pam: bool, closer: _Closer, writes: dict, source_class: str | None = None,
-           new_quote: bool = False, new_resolver: bool = False) -> Outcome:
+           new_quote: bool = False, new_resolver: bool = False, skip: frozenset = frozenset()) -> Outcome:
     key = plan.work.key
     if len(state["remote"].prs.get(plan.work.branch, [])) > 1:      # START's duplicate check, before any verdict
         return Outcome(rw.DEFER, f"duplicate remote PRs on {plan.work.branch}: no closure", key)
@@ -495,7 +579,7 @@ def _close(demand_dir: Path, snap: dict, plan: rw.Plan, reason: str, state: dict
            RECEIPTS_NAME: writes[RECEIPTS_NAME] if closure.receipts_changed else state["raw"]}
     following = _reserve(demand_dir, snap, gh=gh, today=today, repo_slug=repo_slug, new_pam=new_pam,
                          closer=None, writes=writes, expected=own,   # re-plan ONCE, only over its own bytes
-                         source_class=source_class, new_quote=new_quote, new_resolver=new_resolver)
+                         source_class=source_class, new_quote=new_quote, new_resolver=new_resolver, skip=skip)
     return dataclasses.replace(following, changed=True, queue_changed=True,
                                receipts_changed=following.receipts_changed or closure.receipts_changed,
                                closed=key, resolution=closure.status)
@@ -514,7 +598,8 @@ def _foreign(expected: dict | None, read: dict) -> Outcome | None:
 
 def _reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | None,
              new_pam: bool, closer: _Closer | None, writes: dict, expected: dict | None = None,
-             source_class: str | None = None, new_quote: bool = False, new_resolver: bool = False) -> Outcome:
+             source_class: str | None = None, new_quote: bool = False, new_resolver: bool = False,
+             skip: frozenset = frozenset()) -> Outcome:
     path = Path(demand_dir) / RECEIPTS_NAME
     raw = _read(path)
     queue_raw, queue = _load_queue(Path(demand_dir))
@@ -568,14 +653,15 @@ def _reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | N
     unrecorded = remote.open_branches() - set(live)     # open remote PRs no live receipt accounts for
     prefer = unrecorded | {rw.branch_for(key) for key in recovering}
     plan = rw.plan_work(view, receipts, today, remote_complete=remote.complete, prefer=prefer,
-                        source_class=source_class)
+                        source_class=source_class, skip=skip)
     reason = "; ".join(filter(None, [plan.reason, remote.reason]))
     key = plan.work.key if plan.work else ""
     if plan.action == rw.RECONCILE and closer is not None:
         state = {"queue": queue, "queue_raw": queue_raw, "doc": doc, "raw": raw, "receipts": receipts,
                  "remote": remote}
         return _close(Path(demand_dir), snap, plan, reason, state, gh=gh, today=today, repo_slug=repo_slug,
-                      new_pam=new_pam, closer=closer, writes=writes, source_class=source_class, new_quote=new_quote, new_resolver=new_resolver)
+                      new_pam=new_pam, closer=closer, writes=writes, source_class=source_class, new_quote=new_quote, new_resolver=new_resolver,
+                      skip=skip)
     if plan.action != rw.START:
         if plan.action == rw.NOOP and pam_error:
             return Outcome(rw.DEFER, pam_error)

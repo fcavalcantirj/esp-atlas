@@ -205,6 +205,24 @@ PASS at min(3, expected) gained, else PENDING and the item stays live for a seco
 backfill log. Measured worklist on 2026-11-17: adafruit × download_mode 20 boards, espressif × dimensions_mm
 17, m5stack × download_mode 14, m5stack × usb_serial 13, m5stack × pinout 12.
 
+**Resolver work settles (2026-12-05).** On main that morning all four resolver receipts were `reserved`: two
+merged and PENDING (0 of 13 and 0 of 20 boards gained), two that never got a PR. The pass reconciled only the
+first live item every day, so the second was never checked and the class never started anything else. The
+demand job's resolver pass (`demand_broker.resolver_pass`) now:
+1. settles resolver work that is exhausted (the research window above) **and** has no trace on the remote (no
+   deterministic branch, no PR in any state, the listing complete) as `abandoned`, through
+   `work_record.settle`, reason `research window over: no PR in 2 UTC days (started <date>)`. For this class the
+   human settle of an exhausted item is the machine's; an uncertain listing or any remote trace settles nothing.
+   The closed candidate frees its vendor × field: the next report's row for it is a new item.
+2. reconciles every live resolver item, each by its own `resolver_live` verdict: one found PENDING is skipped
+   for the rest of the pass (`plan_work(skip=…)`) and stays live, so it never holds the class. A merge alone is
+   never `delivered`: a resolver that writes nothing stays PENDING.
+When an earlier pass of the same run already closed an item, the resolver pass only plans, as before (a run's closures stay with the first pass that closes; `jr/test_demand_run_closure.py`).
+The `resolver_live` receipt now carries `query` and `contains_merge`, which verify_resolution's shared rules read
+for every kind (without them a PASS stayed "receipt checks a different query"), and a delivered resolver or quote
+item no longer needs a GSC window in its evidence. Acceptance: `jr/test_resolver_receipts.py` (main's pair of
+2026-12-05 as fixtures).
+
 Acceptance: `jr/test_research_work_resolver.py`, `jr/test_resolver_work_intake.py`, `jr/test_resolver_run.py`,
 `jr/test_demand_run_resolver.py`, `jr/test_demand_closure_resolver_live.py`, `scripts/test_demand_guard.py`
 (resolver R5), `scripts/test_data_completion.py` (per_vendor).

@@ -59,8 +59,10 @@ FETCH_MAX_BYTES = 8_000_000
 BACKFILL_FIELDS = ("download_mode", "usb_serial", "getting_started", "images", "dimensions_mm")
 # A field source whose board record cites no page for it: nothing was fetched (not doc_unreachable).
 NO_SOURCE_PAGE = "no_source_page"
-# Fields only a vendor FIELD source grounds (jr/vendor_extractors): on a board's worklist only when its brand has one.
-SOURCED_FIELDS = ("dimensions_mm",)
+# Fields only a vendor FIELD source grounds (jr/vendor_extractors): on a board's worklist only when its brand has one,
+# and never read off the vendor doc page. `images` (2026-12-04): its photo comes only from the page the board cites for
+# the whole record; the doc-page heuristics (jr/board_image_extractors.py) ground nothing any more.
+SOURCED_FIELDS = ("images", "dimensions_mm")
 
 
 # ─── vendor doc-URL resolver layer (moved to jr/board_doc_resolvers.py) ────────
@@ -414,20 +416,34 @@ def _is_present(value) -> bool:
     return True
 
 
+def _needs(fm: dict, field: str) -> bool:
+    """Whether the record still lacks `field`. `images` is lacking while it has no `photo` (2026-12-05: 60 boards carry
+    only a pinout); the photo is then written into that block (backfill_board), the pinout untouched."""
+    if field == "images" and isinstance(fm.get("images"), dict):
+        return not _is_present(fm["images"].get("photo"))
+    return not _is_present(fm.get(field))
+
+
+def photo_added(base: dict, head: dict) -> bool:
+    """`head` adds a `photo` to an `images` block `base` already has without one, and changes nothing else in it: the
+    gated addition `images` (the publisher here and the trusted gate, scripts/check_claims.py, read it the same way)."""
+    b, h = base.get("images"), head.get("images")
+    return (isinstance(b, dict) and isinstance(h, dict) and not _is_present(b.get("photo"))
+            and _is_present(h.get("photo")) and {k: v for k, v in h.items() if k != "photo"} == b)
+
+
 def _missing_fields(fm: dict, brand: str | None = None) -> list[str]:
     sourced = FIELD_SOURCES.get(brand, {})
     return [f for f in BACKFILL_FIELDS
-            if not _is_present(fm.get(f)) and (f not in SOURCED_FIELDS or f in sourced)]
+            if _needs(fm, f) and (f not in SOURCED_FIELDS or f in sourced)]
 
 
-# ─── per-vendor image extractors (moved to jr/board_image_extractors.py) ──────
-# The image extractors and the IMAGE_EXTRACTORS registry were split into
-# board_image_extractors.py once this file neared the ~900-line ceiling. They are re-imported
-# here UNCHANGED so board_backfill.extract_images / _m5stack / _adafruit / _lilygo and
-# IMAGE_EXTRACTORS resolve exactly as before (behaviour-preserving; the espressif entry is the
-# same filename heuristic, same function object). The registry drives images grounding in
-# _extract_for below, keyed by brand, falling back to the espressif heuristic for any brand
-# with no dedicated extractor.
+# ─── per-vendor doc-page image extractors (jr/board_image_extractors.py) ──────
+# Re-exported unchanged (board_backfill.extract_images / _m5stack / _adafruit / _lilygo, IMAGE_EXTRACTORS), but no
+# longer wired: since 2026-12-04 `images` is a SOURCED field, grounded only by a vendor's field source from the page
+# the board itself cites (jr/vendor_extractors, SPEC-vendor-image-grounding.md "Cited-page photo resolver"). The doc
+# page is a constructed URL and its heuristics picked one of several images (and pinouts) by filename or position;
+# once `images` is a gated field they would publish unvetted values.
 # The per-field skip reasons every source reports (jr/board_manifest.py).
 from board_manifest import (  # noqa: E402
     DOC_UNREACHABLE,
@@ -464,11 +480,6 @@ def _extract_for(text: str, url: str, missing: list[str], raw: str | None = None
             out["usb_serial"] = us
     if "getting_started" in missing:
         out["getting_started"] = url
-    if "images" in missing:
-        extractor = IMAGE_EXTRACTORS.get(brand, extract_images)
-        imgs = extractor(raw or "", url)
-        if imgs is not None:
-            out["images"] = imgs
     return out
 
 
@@ -488,7 +499,7 @@ def gated_only(base_text: str, head_text: str) -> str | None:
     fh, _ = parse_frontmatter_text(head_text or "")
     if not fb or not fh:
         return None
-    added = [k for k in GATED_FIELDS if k in fh and k not in fb]
+    added = [k for k in GATED_FIELDS if k in fh and (k not in fb or (k == "images" and photo_added(fb, fh)))]
     if not added:
         return None
     fm = {k: v for k, v in fb.items() if k != "sources"}
@@ -512,7 +523,7 @@ def _write_fields(path: Path, fm: dict, body: str, extracted: dict, citations: d
     for field in BACKFILL_FIELDS:  # deterministic order
         if field not in extracted:
             continue
-        if _is_present(fm.get(field)):  # belt-and-suspenders: never overwrite a filled field
+        if not _needs(fm, field):  # belt-and-suspenders: never overwrite a filled field
             continue
         fm[field] = extracted[field]
         sources.append({"field": field, "url": citations[field], "verified": today})
@@ -567,6 +578,8 @@ def backfill_board(path: Path, data_root: Path, fetch, today: str, write: bool =
     # after the review: a usb_serial withheld every run must not keep the field sources waiting forever
     sourced = _ground_from_field_sources(fm, brand, missing, extracted, fetch)
     extracted.update(sourced["values"])
+    if isinstance(extracted.get("images"), dict) and isinstance(fm.get("images"), dict):
+        extracted["images"] = {**fm["images"], **extracted["images"]}   # the photo beside the block's pinout
     citations.update({f: sourced["url"] for f in sourced["values"]})
     if sourced["url"] and (sourced["values"] or res is None):
         url = sourced["url"]  # the document this run read for the board
@@ -612,7 +625,7 @@ def _ground_from_vendor(res: dict | None, url: str | None, missing: list[str],
     # positives the extractor) are excluded from extraction — never written — but kept in
     # `missing` so they surface honestly as OMITTED (cite-or-omit).
     gated = VENDOR_UNGROUNDABLE_FIELDS.get(brand, frozenset())
-    extracted = _extract_for(text, url, [f for f in missing if f not in gated], raw=raw,
+    extracted = _extract_for(text, url, [f for f in missing if f not in gated and f not in SOURCED_FIELDS], raw=raw,
                              brand=brand)
     reasons = {f: SOURCE_GATED if f in gated else _vendor_miss_reason(f, text, raw)
                for f in missing if f not in extracted}
@@ -649,7 +662,7 @@ def _ground_from_field_sources(fm: dict, brand: str, missing: list[str], extract
             out["read"] = True  # the one page of this run: a later field reads it or waits
             raw = res.get("text", "")
             text = _visible_text(raw)
-        value = src.extract(text)
+        value = src.extract(raw, out["url"]) if src.html else src.extract(text)
         if value is None:
             out["reasons"].setdefault(src.name, {})[field] = _vendor_miss_reason(field, text, raw)
         else:

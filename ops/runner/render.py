@@ -28,6 +28,23 @@ LOCK_ENV = {"JR_LOCK": "jr-tick.lock", "JR_TICK_LOCK": "jr-tick-run.lock", "JR_D
             "JR_DELEGATE_LOCK": "jr-delegate.lock"}
 
 
+# Every unit runs main's code (2026-12-05): nothing else updates a clone under the runner (the operator's hermes wrappers
+# fetched and detached the telemetry clone; only the tick fast-forwards its own clone in code, scripts/jr-tick.sh), so
+# each unit brings its clone to origin/main before it starts. A `-` prefix: a failed fetch (GitHub down) never stops
+# the job, which then runs the last code it has. Per clone: (the lock its owner holds while working in it, the update).
+#   JR_CLONE stays on branch main (jr-tick.sh fast-forwards it, tools.py's PR helpers `git checkout main` in it): fast-
+#     forward only, skipped while a tick runs (the tick updates it itself);
+#   EXEC_CLONE is the delegate's working tree (it commits on a branch in it): skipped while a delegate runs;
+#   TELEMETRY_CLONE: the operator's jr-telemetry.sh sequence.
+# Each git step runs under `timeout 90` (TimeoutStartSec covers ExecStartPre too: a GitHub connection that accepts and
+# then stalls would otherwise eat a job's whole budget, uptime's probe included, during exactly the outage it watches).
+# A job whose entry point updates its own clone (`self_updates`) or runs in its own long-lived clone gets no step.
+GIT_STEP_TIMEOUT_S = 90
+CLONE_UPDATE = {"@JR_CLONE@": (LOCK_ENV["JR_LOCK"], "merge -q --ff-only origin/main"),
+                "@EXEC_CLONE@": (LOCK_ENV["JR_DELEGATE_LOCK"], "checkout -q --detach origin/main"),
+                "@TELEMETRY_CLONE@": (None, "checkout -q --detach origin/main")}
+
+
 def load_jobs(path: Path = JOBS) -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8"))["jobs"]
 
@@ -37,6 +54,16 @@ def _fill(text: str, values: dict) -> str:
     if missing:
         raise SystemExit(f"render: no value for {', '.join(missing)}")
     return PLACEHOLDER.sub(lambda m: str(values[m.group(1)]), text)
+
+
+def update_steps(job: dict) -> list[str]:
+    """The two ExecStartPre lines that bring the job's clone to origin/main, or [] (see CLONE_UPDATE)."""
+    if job.get("self_updates") or job.get("long_running") or job["workdir"] not in CLONE_UPDATE:
+        return []
+    lock, update = CLONE_UPDATE[job["workdir"]]
+    pre = f"/usr/bin/flock -n @SHARED@/{lock} " if lock else ""
+    git = f"/usr/bin/timeout {GIT_STEP_TIMEOUT_S} /usr/bin/git -C {job['workdir']} "
+    return [f"ExecStartPre=-{pre}{git}fetch -q origin main", f"ExecStartPre=-{pre}{git}{update}"]
 
 
 def service(job: dict) -> str:
@@ -49,6 +76,7 @@ def service(job: dict) -> str:
     lines += [f"EnvironmentFile=@JR_HOME@/.config/espatlas-jr/{f}.env" for f in job["env_files"]]
     lines.append(f"EnvironmentFile=@JR_HOME@/.config/espatlas-jr/jr-{name}.env")
     lines += [f"Environment={k}={v}" for k, v in sorted(env.items())]
+    lines += update_steps(job)
     lines.append(f"ExecStart={job['exec']}")
     if job.get("long_running"):
         lines += [f"ExecStartPost=/bin/sh -c 'echo \"running $$(date -u +%%Y-%%m-%%dT%%H:%%M:%%SZ)\" > {receipt}'",

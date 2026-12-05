@@ -213,3 +213,32 @@ def test_the_stage_publishes_exactly_the_fields_the_trusted_gate_re_derives():
     sys.path[:0] = [str(repo / "scripts"), str(repo / "apps" / "core" / "src")]
     import check_claims
     assert set(stage_backfill.PUBLISHED_FIELDS) == set(check_claims.BACKFILL_FIELDS)
+
+
+def test_the_stage_publishes_a_photo_under_an_existing_pinout_and_the_gate_re_derives_it(tmp_path):
+    # 2026-12-05: 60 boards have a pinout and no photo; the photo resolver writes into their existing images block
+    import shutil
+    import sys
+    from pathlib import Path
+    repo = Path(__file__).resolve().parent.parent
+    sys.path[:0] = [str(repo / "scripts"), str(repo / "apps" / "core" / "src")]
+    import check_claims
+    fixtures = repo / "jr" / "fixtures" / "doc_resolvers" / "adafruit"
+    rel = "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md"
+    (tmp_path / rel).parent.mkdir(parents=True)
+    shutil.copy(fixtures / "adafruit-feather-esp32-s2-tft.board.md", tmp_path / rel)
+    base = (tmp_path / rel).read_text()
+    page = (fixtures / "adafruit-feather-esp32-s2-tft.html").read_text()
+    url = "https://www.adafruit.com/product/5300"
+
+    def fetch(u):
+        return {"ok": True, "status": 200, "text": page} if u == url else {"ok": False, "status": 404, "error": "HTTP 404"}
+    ctx = Ctx(tmp_path)
+    ctx.now = dt.datetime(2026, 12, 5, 5, 0)
+    res = stage_backfill.run(ctx, budget=1, fetch=fetch)
+    assert res.paths == [rel]
+    fm, _ = board_backfill.parse_frontmatter(tmp_path / rel)
+    assert fm["images"]["photo"] == "https://www.adafruit.com/images/480x360/5300-06.jpg"
+    assert fm["images"]["pinout"].endswith("Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115")
+    verdict = check_claims.check_board_backfill(base, (tmp_path / rel).read_text(), repo / "data", fetch, "2026-12-05")
+    assert verdict is not None and verdict["verdict"] == check_claims.PASS, verdict
