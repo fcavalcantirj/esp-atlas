@@ -31,6 +31,11 @@ from pathlib import Path
 import judge_detect as jd
 
 REPO = Path(__file__).resolve().parent.parent
+# The judge jobs run in the composio venv (`@COMPOSIO_PYTHON@ jr/judge_store.py <cmd>`), which has no esp_atlas_core and no
+# PYTHONPATH: the repo's core goes on the path here, as jr/data_completion.py does (2026-12-05: `daily` crashed without it)
+_CORE_SRC = REPO / "apps" / "core" / "src"
+if str(_CORE_SRC) not in sys.path:
+    sys.path.insert(0, str(_CORE_SRC))
 RELDIR = "docs/telemetry/judge"
 SITE_URL = "https://esp-atlas.com"
 FLASH_EVENT = "flash_open"

@@ -232,13 +232,14 @@ def test_the_daily_post_carries_the_align_line(tmp_path):
 # The judge jobs run `@COMPOSIO_PYTHON@ jr/judge_store.py <cmd>`: no PYTHONPATH, and the composio venv has no
 # esp_atlas_core. `daily` crashed in align_changes (`from esp_atlas_core.frontmatter import …`: ModuleNotFoundError)
 # and the 20:00Z post would have been nothing. CI's PYTHONPATH=apps/core/src hid it. `-S` drops every installed
-# package, so the subprocess has only the stdlib and the repo, as the composio venv has for esp_atlas_core.
+# package and PYTHONPATH holds PyYAML alone, so the subprocess sees what the composio venv has: yaml, no core.
 
 def test_daily_runs_with_no_pythonpath_and_no_installed_core(tmp_path):
     import os
     import subprocess
     import sys
     from datetime import datetime, timezone
+    from pathlib import Path
     today = datetime.now(timezone.utc).date()
     snap = js.snapshot(fake_ex(), today, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []),
                        catalog=["/firmware/bruce"])
@@ -247,9 +248,13 @@ def test_daily_runs_with_no_pythonpath_and_no_installed_core(tmp_path):
     state = tmp_path / "state"
     state.mkdir()
     (state / f"judge-{today.isoformat()}.json").write_text(json.dumps(snap))
+    import yaml                              # the composio venv has PyYAML (its `snapshot` ran), not esp_atlas_core
+    only = tmp_path / "site"
+    only.mkdir()
+    (only / "yaml").symlink_to(Path(yaml.__file__).resolve().parent, target_is_directory=True)
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONHOME")}
-    env["JR_STATE_DIR"] = str(state)
-    repo = __import__("pathlib").Path(js.__file__).resolve().parent.parent
+    env.update(JR_STATE_DIR=str(state), PYTHONPATH=str(only))
+    repo = Path(js.__file__).resolve().parent.parent
     p = subprocess.run([sys.executable, "-S", "jr/judge_store.py", "daily", "--dry-run"], cwd=repo, env=env,
                        capture_output=True, text=True, timeout=120)
     assert p.returncode == 0, p.stderr[-2000:]
