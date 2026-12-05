@@ -126,7 +126,8 @@ needed a person. The direction, built slice by slice (each one reviewed at its e
   **`jr/work_record.py` is the only write path** into the queue/receipts pair for anyone but the broker
   (adopt, validate, link, attempt, settle, retry, check); it refuses any state the broker would defer on. Never
   edit those two JSON files by hand. A live receipt without a PR gets two UTC days of work; from the third it
-  is exhausted (never resumed or launched, no longer holds its class) until a human settles or `retry`s it,
+  is exhausted (never resumed or launched, no longer holds its class) until a human settles or `retry`s it (a RESOLVER receipt is the exception since #2464: the daily demand pass settles it `abandoned`
+  itself and reconciles every live resolver item each run, so one PENDING proof never blocks the class),
   and `work_record.py launch-state <key>` is the one launch rule for the operator's launcher. **Review of a
   demand PR is the machine's** (2026-11-17): the `quotes` job (every quoted span on a cited page),
   `demand-guard` (the PR changes exactly what its work item says) and the `demand-canary` job that merges at
