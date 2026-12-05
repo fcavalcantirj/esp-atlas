@@ -216,8 +216,10 @@ def test_a_board_citing_no_product_page_says_so_rather_than_unreachable(tmp_path
 
 def test_a_board_that_has_its_dimensions_stays_cooled_without_a_doc_url(tmp_path):
     # its product page is never fetched (nothing to ground there), so it cannot lift a doc-unreachable cooldown
+    # (2026-12-04: the product page also grounds images, so the board has those too)
     src = tmp_path / "src.md"
     src.write_text("---\nid: adafruit-feather-esp32-s2\ntype: board\nbrand: adafruit\nsoc: esp32-s2\n"
+                   "images:\n  pinout: https://cdn-learn.adafruit.com/p.png\n"
                    f"dimensions_mm:\n- 50.8\n- 22.8\nsources:\n- field: '*'\n  url: {S2_TFT}\n  verified: '2026-09-11'\n"
                    "---\n\nbody\n")
     path = _board(tmp_path, src, board_id="adafruit-feather-esp32-s2")
@@ -236,5 +238,6 @@ def test_a_usb_serial_withheld_for_review_does_not_block_the_product_page(tmp_pa
     monkeypatch.setattr(board_corroboration, "needs_review", lambda a: ["usb_serial"])
     entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch(pages), TODAY, write=False,
                                           fields=stage_backfill.PUBLISHED_FIELDS)
-    assert entry["written"] == ["dimensions_mm"] and entry["url"] == S2_TFT
+    # 2026-12-04: the same product page also states the board's photo; both cite it
+    assert entry["written"] == ["images", "dimensions_mm"] and entry["url"] == S2_TFT
     assert entry["needs_review"] == ["usb_serial"]
