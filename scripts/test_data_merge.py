@@ -499,3 +499,79 @@ def test_a_photo_added_beside_an_existing_pinout_is_confirmed_only_once_the_live
     live = dm.confirm_delivery(FakeGh(), "o/r", merged, now="2026-11-26T18:00:00Z", show=show,
                                live=lambda board_id: {"frontmatter": {"images": fh["images"]}}, revalidate=lambda: {})
     assert (stale, live) == ("waiting", "confirmed")
+
+
+# --- the daily field cap sees every gated field it caps, by the same rule (2026-12-05) --------------------------------
+# _fields_today matched only `+usb_serial:`/`+download_mode:`/`+getting_started:` lines: images and dimensions_mm never
+# counted toward MAX_FIELDS_PER_DAY. Measured on main that day [REAL]: 3 new `images` blocks + 3 photos put into existing
+# blocks = 6 gated fields, counted 0.
+def _git(repo, *args, date="2026-12-05T10:00:00Z"):
+    import os
+    import subprocess
+    env = {**os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date, "GIT_AUTHOR_NAME": "t",
+           "GIT_COMMITTER_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com", "GIT_COMMITTER_EMAIL": "t@example.com"}
+    return subprocess.run(["git", "-c", "commit.gpgsign=false", *args], cwd=repo, env=env, capture_output=True,
+                          text=True, check=True).stdout
+
+
+def _board(fm: str) -> str:
+    return f"---\n{fm}---\n\nbody\n"
+
+
+def _merge_pr(repo, branch, changes: dict, date):
+    """A data PR merged into main as a merge commit (jr-data-merge merges with --merge)."""
+    _git(repo, "checkout", "-q", "-b", branch, "main")
+    for path, text in changes.items():
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_text(text)
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", branch, date=date)
+    _git(repo, "checkout", "-q", "main")
+    _git(repo, "merge", "-q", "--no-ff", "-m", f"Merge {branch}", branch, date=date)
+
+
+def _today_repo(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q", "-b", "main")
+    pinout = "images:\n  pinout: https://example.com/{b}-pinout.png\n"
+    base = {f"data/boards/acme/{b}/board.md": _board(f"id: {b}\ntype: board\n" + (pinout.format(b=b) if b < "d" else ""))
+            for b in ("a", "b", "c", "d", "e", "f", "g")}
+    for path, text in base.items():
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_text(text)
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "base", date="2026-12-04T20:00:00Z")
+    _merge_pr(repo, "yesterday", {"data/boards/acme/g/board.md": _board("id: g\ntype: board\nusb_serial: native\n")},
+              "2026-12-04T23:00:00Z")                                              # before 00:00 UTC: not today's
+    return repo
+
+
+def _photo_into_block(b):
+    return {f"data/boards/acme/{b}/board.md": _board(
+        f"id: {b}\ntype: board\nimages:\n  pinout: https://example.com/{b}-pinout.png\n  photo: https://example.com/{b}.jpg\n")}
+
+
+def _new_images_block(b):
+    return {f"data/boards/acme/{b}/board.md": _board(f"id: {b}\ntype: board\nimages:\n  photo: https://example.com/{b}.jpg\n")}
+
+
+def test_the_daily_cap_counts_photos_and_new_images_blocks_merged_today(tmp_path):
+    repo = _today_repo(tmp_path)
+    _merge_pr(repo, "bf-11", {**_new_images_block("d"), **_new_images_block("e")}, "2026-12-05T11:15:00Z")
+    _merge_pr(repo, "bf-12", _new_images_block("f"), "2026-12-05T12:15:00Z")
+    _merge_pr(repo, "bf-13", {**_photo_into_block("a"), **_photo_into_block("b"), **_photo_into_block("c")},
+              "2026-12-05T14:20:00Z")
+    _git(repo, "update-ref", "refs/remotes/origin/main", "main")
+    assert dm._fields_today(repo, "2026-12-05") == 6
+
+
+def test_the_daily_cap_still_counts_the_first_flash_fields_once_each(tmp_path):
+    repo = _today_repo(tmp_path)
+    _merge_pr(repo, "bf-09", {"data/boards/acme/d/board.md": _board(
+        "id: d\ntype: board\nusb_serial: native\ndownload_mode:\n  method: boot-button\ngetting_started: x\n")},
+        "2026-12-05T09:15:00Z")
+    _merge_pr(repo, "body-only", {"data/boards/acme/e/board.md": "---\nid: e\ntype: board\n---\n\nnew body\n"},
+              "2026-12-05T10:15:00Z")
+    _git(repo, "update-ref", "refs/remotes/origin/main", "main")
+    assert dm._fields_today(repo, "2026-12-05") == 3
