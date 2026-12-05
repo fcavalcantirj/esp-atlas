@@ -108,4 +108,22 @@ test("submission route enforces its input and upstream boundary", async (t) => {
     assert.equal(r.body.existing, true);
     assert.equal(r.calls.length, 3);
   });
+  await t.test("unavailable duplicate search cannot create an issue", async () => {
+    for (const status of [429, 503]) {
+      const r = await run(valid, [verified(), publicRepo(), Response.json({}, { status }),
+        Response.json({ html_url: "https://github.com/example/catalog/issues/2", number: 2 })]);
+      assert.equal(r.response.status, 502);
+      assert.equal(r.calls.length, 3);
+    }
+  });
+  await t.test("malformed or incomplete duplicate search cannot create an issue", async () => {
+    for (const found of [null, {}, { items: null }, { items: {} }, { items: [null] },
+      { items: [{}] }, { items: [{ number: 0, html_url: "" }] },
+      { items: [], incomplete_results: true }]) {
+      const r = await run(valid, [verified(), publicRepo(), Response.json(found),
+        Response.json({ html_url: "https://github.com/example/catalog/issues/2", number: 2 })]);
+      assert.equal(r.response.status, 502);
+      assert.equal(r.calls.length, 3);
+    }
+  });
 });

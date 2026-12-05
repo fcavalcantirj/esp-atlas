@@ -90,10 +90,21 @@ async function submit(request: Request) {
   // One open submission per repo: hand back the existing issue instead of a duplicate.
   const q = encodeURIComponent(`repo:${REPO_SLUG} is:issue is:open label:${LABEL} "${ref.owner}/${ref.repo}" in:body`);
   const search = await gh(`search/issues?q=${q}&per_page=1`, token);
-  if (search.ok) {
-    const found = (await search.json()) as { items?: { html_url: string; number: number }[] };
-    const hit = found.items?.[0];
-    if (hit) return json({ issue_url: hit.html_url, issue: hit.number, existing: true });
+  if (!search.ok) return json({ error: "could not check existing submissions; try again later" }, 502);
+  const found = (await search.json()) as {
+    items?: { html_url?: unknown; number?: unknown }[];
+    incomplete_results?: boolean;
+  } | null;
+  if (!Array.isArray(found?.items) || found?.incomplete_results === true) {
+    return json({ error: "could not check existing submissions; try again later" }, 502);
+  }
+  if (found.items.length > 0) {
+    const hit = found.items[0];
+    if (!hit || typeof hit.html_url !== "string" || !hit.html_url.trim() ||
+        typeof hit.number !== "number" || !Number.isSafeInteger(hit.number) || hit.number <= 0) {
+      return json({ error: "could not check existing submissions; try again later" }, 502);
+    }
+    return json({ issue_url: hit.html_url, issue: hit.number, existing: true });
   }
 
   const created = await gh(`repos/${REPO_SLUG}/issues`, token, {
