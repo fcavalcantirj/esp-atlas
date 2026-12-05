@@ -189,6 +189,24 @@
       "timestamp": "2026-12-05T02:00:34.977276+00:00",
       "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
     },
+    "freenove-fnk0104b": {
+      "board": "freenove-fnk0104b",
+      "expires": "2026-12-12T04:00:59.493298+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-05T04:00:59.493298+00:00",
+      "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
+    },
     "freenove-fnk0104s": {
       "board": "freenove-fnk0104s",
       "expires": "2026-12-06T20:00:33.388002+00:00",
@@ -220,9 +238,9 @@
       "timestamp": "2026-11-29T20:00:33.388002+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wifi_kit_32/index.html"
     },
-    "heltec-wireless-paper": {
-      "board": "heltec-wireless-paper",
-      "expires": "2026-12-05T04:00:32.974252+00:00",
+    "heltec-wifi-lora-32-v3": {
+      "board": "heltec-wifi-lora-32-v3",
+      "expires": "2026-12-12T04:00:59.493298+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -230,8 +248,8 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-11-28T04:00:32.974252+00:00",
-      "url": "https://docs.heltec.org/en/node/esp32/wireless_paper/index.html"
+      "timestamp": "2026-12-05T04:00:59.493298+00:00",
+      "url": "https://docs.heltec.org/en/node/esp32/wifi_lora_32/index.html"
     },
     "lilygo-t-beam-supreme": {
       "board": "lilygo-t-beam-supreme",
@@ -266,24 +284,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-11-28T05:00:39.927083+00:00",
       "url": "https://docs.m5stack.com/en/core/basic"
-    },
-    "m5stack-core-aws": {
-      "board": "m5stack-core-aws",
-      "expires": "2026-12-05T04:00:32.974252+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-11-28T04:00:32.974252+00:00",
-      "url": "https://docs.m5stack.com/en/core/core2_for_aws"
     },
     "m5stack-fire": {
       "board": "m5stack-fire",
