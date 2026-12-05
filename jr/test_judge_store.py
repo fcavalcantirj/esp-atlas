@@ -162,3 +162,67 @@ def test_an_older_snapshot_without_site_search_posts_no_line():
     snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH)
     snap.pop("site_search", None)
     assert "site search" not in js.daily_text(snap, js.evaluate(snap, None, [], TH, set()), [], [])
+
+
+# --- S5 zero-impression pages and the ALIGN rule (docs/DARK-FACTORY.md ①/④, 2026-12-05) -------------------------
+
+def _record(root, rel, text):
+    p = root / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text)
+
+
+def test_catalog_pages_are_every_part_and_firmware_page(tmp_path):
+    _record(tmp_path, "data/boards/acme/acme-s3/board.md", "---\nid: acme-s3\n---\n")
+    _record(tmp_path, "data/modules/esp32-wroom-32e/module.md", "---\nid: esp32-wroom-32e\n---\n")
+    _record(tmp_path, "data/socs/esp32-c6/chip.md", "---\nid: esp32-c6\n---\n")
+    _record(tmp_path, "data/firmware/bruce/firmware.md", "---\nid: bruce\n---\n")
+    assert js.catalog_pages(tmp_path) == ["/firmware/bruce", "/parts/acme-s3", "/parts/esp32-c6", "/parts/esp32-wroom-32e"]
+
+
+def test_the_snapshot_lists_catalog_pages_with_no_impression_in_28_days_and_the_daily_line_counts_them(tmp_path):
+    catalog = ["/firmware/bruce", "/parts/quiet", "/parts/silent", "/firmware/nobody"]
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []),
+                       catalog=catalog)
+    assert snap["zero_impression_28d"] == ["/firmware/nobody", "/parts/silent"]
+    text = js.daily_text(snap, js.evaluate(snap, None, [], TH, set()), [], [])
+    assert "\nS5: 2 pages earned nothing in 28 d (of 4 catalog pages)" in text
+
+
+AREA = ("---\nid: area512\ntype: firmware\nname: Area512 for Cardputer ADV\n{aka}sources:\n"
+        "- field: '*'\n  url: https://github.com/engneer-hamachan/area512\n  verified: '2026-09-19'\n{src}---\n")
+CANDIDATE = {"page": "/firmware/area512", "query": "term512", "impressions": 71, "missing": ["term512"],
+             "title": "Area512 for Cardputer ADV", "kind": "rename"}
+
+
+def test_no_cited_name_carrying_the_phrase_means_no_change(tmp_path):
+    _record(tmp_path, "data/firmware/area512/firmware.md", AREA.format(aka="", src=""))
+    (row,) = js.align_changes([CANDIDATE], tmp_path)
+    assert row["change"] is None and row["why"] == "no cited name carries 'term512'"
+    assert js.align_line([row]) == ("align: 1 candidate, 0 changes (/firmware/area512 ← \"term512\": "
+                                    "no cited name carries 'term512')")
+
+
+def test_a_cited_aka_that_covers_the_phrase_is_the_new_slug(tmp_path):
+    _record(tmp_path, "data/firmware/area512/firmware.md", AREA.format(
+        aka="aka:\n- Term512\n", src="- field: aka\n  url: https://github.com/engneer-hamachan/area512\n  verified: '2026-12-05'\n"))
+    (row,) = js.align_changes([CANDIDATE], tmp_path)
+    assert row["change"] == {"from": "/firmware/area512", "to": "/firmware/term512", "name": "Term512"}
+    assert js.align_line([row]) == "align: 1 candidate, 1 change (/firmware/area512 → /firmware/term512)"
+
+
+def test_an_uncited_aka_never_renames(tmp_path):
+    _record(tmp_path, "data/firmware/area512/firmware.md", AREA.format(aka="aka:\n- Term512\n", src=""))
+    (row,) = js.align_changes([CANDIDATE], tmp_path)
+    assert row["change"] is None
+
+
+def test_no_candidate_says_so():
+    assert js.align_line([]) == "align: 0 candidates, 0 changes"
+
+
+def test_the_daily_post_carries_the_align_line(tmp_path):
+    snap = js.snapshot(fake_ex(), TODAY, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []),
+                       catalog=[])
+    result = js.evaluate(snap, None, [], TH, set())
+    assert "\nalign: " in js.daily_text(snap, result, [], [])
