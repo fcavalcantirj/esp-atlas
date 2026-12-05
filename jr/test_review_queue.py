@@ -45,6 +45,24 @@ def test_a_pr_opened_on_the_hour_fills_the_queue_for_that_same_tick_onward():
     assert "since the 2026-12-02 11:00 UTC tick (#2356" in line
 
 
+def test_review_prs_opened_in_the_same_second_never_crash_the_line():
+    # 2026-12-05: sorting (createdAt, pr) tuples compared the PR dicts on a tie: "TypeError: '<' not supported between
+    # instances of 'dict' and 'dict'", and a capped tick aborted while rendering its PR body. A tie keeps list order.
+    same = "2026-12-02T09:03:03Z"
+    prs = [_pr(2100 + i, f"2026-11-2{i}T08:00:00Z") for i in range(8)] + [_pr(2354, same), _pr(2355, same)]
+    assert review_routing.queue_line(prs, CAP) == (
+        "review queue 10/10 · content stages dropped: yes since the 2026-12-02 10:00 UTC tick (#2355 filled the queue)")
+
+
+def test_a_capped_tick_whose_review_prs_share_a_creation_second_renders_its_pr_body(wt_dir):
+    prs = [_review_pr(960 + i, 5) for i in range(3)]                     # one second for all three
+    r = run(git=git_ok(wt_dir), gh=gh_with_prs(prs), stages=[_stage(["data/firmware/x"])], review_cap=3)
+    assert r.review_capped and not r.aborted, r.aborted
+    r.split = {"backfill": 1, "firmware": 2}                              # the hourly audit block carries the line
+    assert "- review queue 3/3 · content stages dropped: yes since the " in report.render_pr_body(r)
+    assert "(#962 filled the queue)" in report.render_pr_body(r)          # a tie keeps the listed order
+
+
 def test_the_tick_pr_audit_block_carries_the_line_from_the_count_step_5b_used(wt_dir):
     prs = [_review_pr(930 + i, 5 - i) for i in range(3)]
     r = run(git=git_ok(wt_dir), gh=gh_with_prs(prs), stages=[_stage(["data/firmware/x"])], review_cap=3)
