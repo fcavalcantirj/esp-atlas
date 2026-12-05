@@ -481,7 +481,8 @@ def one_sided_closures(queue, receipts, base_receipts=()) -> list[str]:
 
 
 def plan_work(queue: dict, receipts: list[dict], today: str, *, remote_complete: bool = False,
-              prefer: set | frozenset = frozenset(), source_class: str | None = None) -> Plan:
+              prefer: set | frozenset = frozenset(), source_class: str | None = None,
+              skip: set | frozenset = frozenset()) -> Plan:
     """The one action this run may take. `receipts` are the consumer's persisted work receipts;
     `remote_complete` says the deterministic branches and PRs/issues in all states were listed
     completely. An uncertain listing permits nothing: no blind create, no resumed execution.
@@ -490,7 +491,9 @@ def plan_work(queue: dict, receipts: list[dict], today: str, *, remote_complete:
     CLASS_PAM) narrows the pass to one daily-slot class: only that class's live work is recovered or
     reconciled, only its candidates may start, and the daily cap counts that class's starts; the
     fail-closed checks over the whole pair (unreadable receipts, unknown statuses, orphans,
-    inconsistent closures) still block every class. None keeps the single shared budget."""
+    inconsistent closures) still block every class. None keeps the single shared budget. `skip` names live
+    work this run already reconciled and found PENDING: it stays live and held, but is not planned again, so
+    the next live item of the class is reconciled (the resolver pass, 2026-12-05)."""
     if source_class is not None and source_class not in CLASSES:
         raise ValueError(f"unknown work source class {source_class!r}: one of {sorted(CLASSES)}")
     if _date(today) is None:
@@ -529,6 +532,8 @@ def plan_work(queue: dict, receipts: list[dict], today: str, *, remote_complete:
         action = _existing_action(c, own, today)
         if action == EXHAUSTED:
             continue                           # neither resumed nor startable; _naming reports it
+        if action == RECONCILE and work.key in skip:
+            continue                           # reconciled this run, still pending: held, never re-planned
         if action and in_class:
             return _naming(Plan(action, work, reason=f"existing work {work.key}"), rows, receipts, today,
                            source_class)
@@ -740,7 +745,7 @@ def verify_resolution(candidate: dict, pr: dict, observed_receipt: dict, today: 
                 "source": work.source}
     if work.source == SOURCE_PAM:
         evidence["feed"] = copy.deepcopy(work.feed)
-    else:
+    elif work.window is not None:      # resolver and quote work carry no GSC window (dict(None) raised, 2026-12-05)
         evidence.update(window=dict(work.window), metrics=work.metrics)
     evidence.update({f: copy.deepcopy(observed_receipt[f]) for f in fields})
     return Resolution("delivered", f"{kind} postcondition observed", closed_on=today, evidence=evidence)
