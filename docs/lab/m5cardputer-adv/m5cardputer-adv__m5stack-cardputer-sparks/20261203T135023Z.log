@@ -1,0 +1,387 @@
+# esp-atlas lab capture
+# recipe m5cardputer-adv__m5stack-cardputer-sparks board m5cardputer-adv serial 70:AF:09:DF:B4:FC
+# asset https://github.com/KyleBing/m5stack-cardputer-sparks/releases/download/v1.14/sparks-v1.14-merged.bin
+# sha256 ee7d96ccb4276563954a4e68ab737388ca323db0177ecf9aab0b4b2e038d7486
+# run 20261203T135023Z status broken resets 24 capture 30s
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+
+# --- capture ---
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x7 (TG0WDT_SYS_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400454d5
+SPIWP:0xee
+mode:QIO, clock div:1
+load:0x3fce3808,len:0x4bc
+ets_loader.c 78 
