@@ -375,3 +375,98 @@ def test_what_the_stage_publishes_passes_the_trusted_claims_gate(tmp_path):
         "photo": "https://lilygo.cc/cdn/shop/files/LILYGO-T-BEAM_10_3bb84be5-da09-4626-8b93-99be997d49b8.jpg"}
     verdict = check_claims.check_board_backfill(base, head, REPO / "data", fetch, TODAY)
     assert verdict is not None and verdict["verdict"] == check_claims.PASS, verdict
+
+
+# ─── dfrobot and lolin (2026-12-05; seeed's cited wiki states no product image) ─────────────────────────────────
+
+DFR1117 = "https://wiki.dfrobot.com/dfr1117/"
+DFR0654 = "https://wiki.dfrobot.com/dfr0654/"
+LOLIN_S3 = "https://www.wemos.cc/en/latest/s3/s3.html"
+LOLIN_D32 = "https://www.wemos.cc/en/latest/d32/d32.html"
+XIAO_C3 = "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/"
+
+
+@pytest.mark.parametrize("vendor, page, url, photo", [
+    ("dfrobot", "dfrobot-beetle-esp32-c6", DFR1117,
+     "https://dfimg.dfrobot.com/enshop/image/data/DFR1117/DFR1117-260910%20(1)_1200x630.jpg.webp"),
+    ("dfrobot", "dfrobot-firebeetle-2-esp32-e", DFR0654,
+     "https://dfimg.dfrobot.com/enshop/DFR0654/DFR0654_Main_01_1200x630.jpg.webp"),
+    ("lolin", "lolin-s3", LOLIN_S3, "https://www.wemos.cc/en/latest/_images/s3_v1.0.0_1_16x16.jpg"),
+    ("lolin", "lolin-d32", LOLIN_D32, "https://www.wemos.cc/en/latest/_images/d32_v1.0.0_1_16x16.jpg"),
+])
+def test_dfrobot_and_lolin_cited_pages_state_one_product_photo(vendor, page, url, photo):
+    assert _mod(vendor).extract_photo(_raw(page), url) == {"photo": photo}
+
+
+def test_each_vendor_reads_only_the_one_page_the_record_cites_for_the_whole_record():
+    fm = lambda *srcs: {"sources": [{"field": f, "url": u} for f, u in srcs]}
+    assert _mod("dfrobot").wiki_page_candidates(fm(("*", DFR1117))) == [DFR1117]
+    assert _mod("dfrobot").wiki_page_candidates(fm(("*", DFR1117), ("*", DFR0654))) == []          # two: a guess
+    assert _mod("dfrobot").wiki_page_candidates(fm(("usb_serial", DFR1117))) == []                # another field's page
+    assert _mod("dfrobot").wiki_page_candidates(fm(("*", "https://www.dfrobot.com/product-2771.html"))) == []
+    assert _mod("lolin").doc_page_candidates(fm(("*", LOLIN_S3))) == [LOLIN_S3]
+    assert _mod("lolin").doc_page_candidates(fm(("*", "https://www.wemos.cc/en/latest/s3/s3.html#features"))) == []
+    assert _mod("lolin").doc_page_candidates(fm(("*", "https://lolin.aliexpress.com/item/1.html"))) == []
+
+
+def test_dfrobot_and_lolin_are_registered_photo_sources_and_seeed_is_not():
+    from vendor_extractors import FIELD_SOURCES
+    for vendor in ("dfrobot", "lolin"):
+        src = FIELD_SOURCES[vendor]["images"]
+        assert src.html and src.extract is _mod(vendor).extract_photo
+    assert "images" not in FIELD_SOURCES.get("seeed", {})
+
+
+def test_seeeds_wiki_states_no_product_image():
+    # its og:image is the wiki's site-wide placeholder (wiki-platform/S-tempor.png), written unquoted; the first
+    # image under its title carries no mark that it is the product shot. Omitted, never guessed.
+    raw = _raw("seeed-xiao-esp32c3")
+    assert "wiki-platform/S-tempor.png" in raw
+    assert _mod("page_image").og_photo(raw, XIAO_C3, ("seeedstudio.com",)) is None
+
+
+def test_an_image_url_with_a_space_is_percent_encoded():
+    assert _mod("page_image").image_url("https://dfimg.dfrobot.com/a/B (1)_x.jpg.webp", DFR1117, ("dfrobot.com",)) == \
+        "https://dfimg.dfrobot.com/a/B%20(1)_x.jpg.webp"
+
+
+DF_OWN_PAGE = "https://wiki.dfrobot.com/dfr0000/"
+
+
+@pytest.mark.parametrize("raw", [
+    "",
+    _og("https://dfimg.dfrobot.com/a.jpg", "https://dfimg.dfrobot.com/b.jpg"),       # two photos
+    _og("https://dfimg.dfrobot.com.evil.net/a.jpg"),                                 # lookalike host
+    _og("https://img.example.com/a.jpg"),                                            # foreign host
+    _og("https://dfimg.dfrobot.com/a"),                                              # no image file
+    _og("https://dfimg.dfrobot.com/a.jpg") + _product("https://dfimg.dfrobot.com/b.jpg"),   # Product disagrees
+])
+def test_dfrobot_anything_but_one_stated_product_image_is_omitted(raw):
+    assert _mod("dfrobot").extract_photo(raw, DF_OWN_PAGE) is None
+
+
+def _lolin(body: str, h1: str = "<h1>S3</h1>") -> str:
+    return f"<html><body>{h1}{body}</body></html>"
+
+
+TOP = '<img alt="TOP_IMG" src="../_images/s3_1.jpg" />'
+BOTTOM = '<img alt="BOTTOM_IMG" src="../_images/s3_2.jpg" />'
+
+
+@pytest.mark.parametrize("raw", [
+    "",
+    _lolin(BOTTOM + TOP),                                                            # top shot not first
+    _lolin(TOP + BOTTOM, h1="<h1>S3</h1><h1>S3 Pro</h1>"),                           # two titles: two products
+    _lolin(TOP + BOTTOM + TOP.replace("s3_1", "s3_9")),                              # two top shots
+    _lolin('<img alt="TOP_IMG" src="https://cdn.other.net/s3_1.jpg" />'),             # foreign host
+    _lolin('<img alt="TOP_IMG" src="../_images/s3_1" />'),                           # no image file
+    _lolin('<img src="../_images/s3_1.jpg" />' + BOTTOM),                            # unmarked first image
+    TOP + "<h1>S3</h1>",                                                             # the image is not under the title
+])
+def test_lolin_anything_but_the_one_top_image_under_the_title_is_omitted(raw):
+    assert _mod("lolin").extract_photo(raw, LOLIN_S3) is None
+
+
+def test_lolin_the_top_image_under_the_one_title_is_the_photo():
+    assert _mod("lolin").extract_photo(_lolin(TOP + BOTTOM), LOLIN_S3) == {
+        "photo": "https://www.wemos.cc/en/latest/_images/s3_1.jpg"}
