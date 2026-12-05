@@ -2,7 +2,8 @@
 
     python3 jr/judge_store.py snapshot            # daily (jr-telemetry): the day's measures -> <state>/judge-<date>.json
     python3 jr/judge_store.py daily [--dry-run]   # 20:00Z: detection + diagnosis + act + report (ledger room, Telegram)
-    python3 jr/judge_store.py weekly [--dry-run]  # Sunday: 8 weekly curves, the week's changes, winners and losers
+    python3 jr/judge_store.py weekly [--dry-run]  # Sunday: 8 weekly curves, the week's changes, winners and losers,
+                                                  # then the 360 (jr/report_360.py) as a second message
 
 Store: Search Console (site daily for 63 days, top 300 pages and queries over 28 days, each page's clicks per day and its
 top query), GA4 (engaged sessions, users and flash opens per day with China and Singapore excluded, engaged sessions
@@ -411,6 +412,20 @@ def _load(path: Path) -> dict | None:
         return None
 
 
+def load_snapshot(state: Path, today: date) -> dict | None:
+    """Today's snapshot: the runner's state dir first, then the copy the tick committed."""
+    return _load(state / f"judge-{today.isoformat()}.json") or _load(REPO / RELDIR / f"{today.isoformat()}.json")
+
+
+def report_360_text(snap: dict | None, state: Path) -> str:
+    """The weekly 360 (jr/report_360.py), or one line saying why it could not be built: never silence."""
+    try:
+        import report_360
+        return report_360.report(REPO, state, datetime.now(timezone.utc).date(), snap)
+    except Exception as e:  # noqa: BLE001 - the judge's own post must never be lost to the 360
+        return f"360 failed: {type(e).__name__}: {e}"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("cmd", choices=["snapshot", "daily", "weekly"])
@@ -424,9 +439,11 @@ def main(argv=None) -> int:
         (state / f"judge-{today.isoformat()}.json").write_text(json.dumps(snap, sort_keys=True))
         print(f"judge snapshot {today}: {len(snap['pages_28d'])} pages, indexed proxy {snap['indexed_proxy']}")
         return 0
-    snap = _load(state / f"judge-{today.isoformat()}.json") or _load(REPO / RELDIR / f"{today.isoformat()}.json")
+    snap = load_snapshot(state, today)
     if snap is None:
         print(f"GUARD {args.cmd}: no snapshot for {today} yet (run `snapshot` first)")
+        if args.cmd == "weekly":                       # the 360 reads far more than the curves: it still goes out
+            _say(report_360_text(None, state), args.dry_run)
         return 1
     recent = git_changes(14)
     if args.cmd == "weekly":
@@ -437,10 +454,16 @@ def main(argv=None) -> int:
         actions = act(result, today, state, args.dry_run)
         shipped = [c for c in recent if c["day"] == (today - timedelta(days=1)).isoformat()]
         text = daily_text(snap, result, actions, shipped, queue=review_queue_line())
-    print(text)
-    if not args.dry_run:
-        post(text)
+    _say(text, args.dry_run)
+    if args.cmd == "weekly":                           # the 360 (docs/DARK-FACTORY.md ⑦), after the curves
+        _say(report_360_text(snap, state), args.dry_run)
     return 0
+
+
+def _say(text: str, dry_run: bool) -> None:
+    print(text)
+    if not dry_run:
+        post(text)
 
 
 if __name__ == "__main__":
