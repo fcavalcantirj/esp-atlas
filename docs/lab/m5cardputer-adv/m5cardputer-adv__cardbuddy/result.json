@@ -1,0 +1,15 @@
+{
+ "as_of": "2026-12-03",
+ "asset_url": "https://github.com/konsumer/cardbuddy/releases/download/v0.1.4/cardbuddy.bin",
+ "board": "m5cardputer-adv",
+ "board_serial": "70:AF:09:DF:B4:FC",
+ "capture_seconds": 30,
+ "log": "20261203T140248Z.log",
+ "offset": "0x0",
+ "recipe": "m5cardputer-adv__cardbuddy",
+ "resets": 1,
+ "run": "20261203T140248Z",
+ "sha256": "3b82ed7168549d34c8175740f691d5ffa10b655e037ceb1c6f95189e6c46921a",
+ "status": "boots",
+ "version": "v0.1.4"
+}
