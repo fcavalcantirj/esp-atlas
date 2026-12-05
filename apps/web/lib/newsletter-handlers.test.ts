@@ -104,3 +104,34 @@ test("an owner-named reply-to mailbox rides on the confirmation email", async ()
     consent: true, website: "" }, cfg, resend);
   assert.equal(fake.state.emails[0].reply_to, "hello@esp-atlas.com");
 });
+
+// One confirmation email per address per UTC hour (2026-12-05): every repeat of a valid signed form used to send another
+// email (Resend Free allows 100 a day). The send now carries a Resend idempotency key derived from the address (HMAC)
+// and the hour, so Resend sends the hour's first email once; nothing is stored on our side.
+const HOUR = 3_600_000;
+const T0 = Date.UTC(2026, 11, 5, 20, 10);
+
+test("the same signup twice in one UTC hour sends one confirmation email, and both replies say check your inbox", async () => {
+  const { cfg, fake, resend, body } = setup();
+  const first = await signup(body(), cfg, resend, T0);
+  const again = await signup(body(), cfg, resend, T0 + 40 * 60_000);
+  assert.deepEqual([first.status, again.status], [202, 202]);
+  assert.equal(fake.state.emails.length, 1);
+});
+
+test("the next UTC hour sends a fresh confirmation", async () => {
+  const { cfg, fake, resend, body } = setup();
+  await signup(body(), cfg, resend, T0);
+  assert.equal((await signup(body(), cfg, resend, T0 + HOUR)).status, 202);
+  assert.equal(fake.state.emails.length, 2);
+});
+
+test("another board for the same address in the same hour sends nothing new and still says check your inbox", async () => {
+  const { cfg, fake, resend, body } = setup();
+  const other = { id: "xiao-esp32s3", name: "XIAO ESP32S3" };
+  const first = await signup(body(), cfg, resend, T0);
+  const second = await signup(body({ board: other.id, board_name: other.name, board_sig: signBoard(other, cfg.secret) }),
+    cfg, resend, T0 + 5 * 60_000);
+  assert.deepEqual([first.status, second.status], [202, 202]);
+  assert.equal(fake.state.emails.length, 1);
+});
