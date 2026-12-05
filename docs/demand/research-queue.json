@@ -2067,67 +2067,68 @@
    },
    "closed_on": "2026-11-22"
   },
-  "teamnerdminer getalby com": {
-   "term": "teamnerdminer@getalby.com",
-   "status": "closed",
-   "source": "gsc_query",
-   "first_seen": "2026-11-25",
-   "last_seen": "2026-11-25",
-   "window": {
-    "start": "2026-10-27",
-    "end": "2026-11-23"
-   },
-   "metrics": {
-    "impressions": 13,
-    "position": 8.2
-   },
-   "linked_work": [],
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-11-25",
-     "resolution": "abandoned",
-     "work": "cd6faa5aa0f3e4e7",
-     "reason": "Not catalog content: 'teamnerdminer@getalby.com' is the NerdMiner_v2 dev team's Lightning (LN) donation address, not a board — README 'Donations/Project contributions' section, https://github.com/BitMaker-hub/NerdMiner_v2/blob/main/README.md (firmware already catalogued as nerdminer-v2)."
-    }
+  "resolver-0cc6631792bcf99e9934f54b": {
+   "term": "resolver adafruit dimensions_mm",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-11-27",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2204"
    ],
-   "outcome": {
-    "status": "abandoned",
-    "reason": "Not catalog content: 'teamnerdminer@getalby.com' is the NerdMiner_v2 dev team's Lightning (LN) donation address, not a board — README 'Donations/Project contributions' section, https://github.com/BitMaker-hub/NerdMiner_v2/blob/main/README.md (firmware already catalogued as nerdminer-v2)."
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "dimensions_mm",
+    "missing": 13,
+    "records": 26,
+    "boards": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2-reverse-tft",
+     "adafruit-feather-esp32-s2-tft",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-feather-esp32-s3-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qualia-esp32-s3",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-11-27"
    },
-   "closed_on": "2026-11-25",
-   "snapshot": "docs/demand/2026-11-25.json"
-  },
-  "term512": {
-   "term": "term512",
-   "status": "closed",
-   "source": "gsc_query",
-   "first_seen": "2026-11-08",
-   "last_seen": "2026-11-08",
-   "window": {
-    "start": "2026-10-13",
-    "end": "2026-11-10"
-   },
-   "metrics": {
-    "impressions": 21,
-    "position": 7.2
-   },
-   "linked_work": [],
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-11-10",
-     "resolution": "abandoned",
-     "work": "a12a2a3be93aa793",
-     "reason": "term512 is TERM512, a CardputerAdv expansion kit (3D-printed CapTFT enclosure + 2.8in ILI9341 display + AMS1117 module, no MCU) for the already-catalogued area512 firmware, not a board: https://github.com/Prokuon/term512"
-    }
-   ],
-   "outcome": {
-    "status": "abandoned",
-    "reason": "term512 is TERM512, a CardputerAdv expansion kit (3D-printed CapTFT enclosure + 2.8in ILI9341 display + AMS1117 module, no MCU) for the already-catalogued area512 firmware, not a board: https://github.com/Prokuon/term512"
-   },
-   "closed_on": "2026-11-10",
-   "snapshot": "docs/demand/2026-11-10.json"
+   "validation": {
+    "verified_on": "2026-11-28",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "dasbrow-coder demand executor, run resolver-0cc6631792bcf99e9934f54b 2026-11-28",
+    "primary_sources": [
+     "https://www.adafruit.com/product/5300",
+     "https://www.adafruit.com/product/5345",
+     "https://www.adafruit.com/product/5483",
+     "https://www.adafruit.com/product/5933"
+    ],
+    "expected_ids": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2-reverse-tft",
+     "adafruit-feather-esp32-s2-tft",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-feather-esp32-s3-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qualia-esp32-s3",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "notes": "adafruit Learn guides never state board size; the product page the record cites states 'Product Dimensions: <L>mm x <W>mm x <H>mm'. Offline re-derivation over the real records and pages fills 3 (s2-tft 52.4x22.8x7.2, s2-reverse-tft 52.0x23.0x9.7, s3-tft 52.5x22.8x9.5), each PASS on scripts/check_claims.check_board_backfill. The other 10 stay omitted: their product page states no dimensions (5323, 5500, 5691, 5933) or the record cites no product page (funhouse, magtag, pycamera-s3, qt-py-esp32, qualia-esp32-s3, sparkle-motion-stick).",
+    "identity_verified": true,
+    "term_key": "resolver adafruit dimensions mm"
+   }
   },
   "resolver-997b68a379143d15090ef38a": {
    "term": "resolver adafruit download_mode",
@@ -2206,68 +2207,158 @@
     "term_key": "resolver adafruit download mode"
    }
   },
-  "resolver-0cc6631792bcf99e9934f54b": {
-   "term": "resolver adafruit dimensions_mm",
-   "source": "gauge_gap",
-   "status": "linked",
-   "first_seen": "2026-11-27",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/2204"
+  "teamnerdminer getalby com": {
+   "term": "teamnerdminer@getalby.com",
+   "status": "closed",
+   "source": "gsc_query",
+   "first_seen": "2026-11-25",
+   "last_seen": "2026-11-25",
+   "window": {
+    "start": "2026-10-27",
+    "end": "2026-11-23"
+   },
+   "metrics": {
+    "impressions": 13,
+    "position": 8.2
+   },
+   "linked_work": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-11-25",
+     "resolution": "abandoned",
+     "work": "cd6faa5aa0f3e4e7",
+     "reason": "Not catalog content: 'teamnerdminer@getalby.com' is the NerdMiner_v2 dev team's Lightning (LN) donation address, not a board — README 'Donations/Project contributions' section, https://github.com/BitMaker-hub/NerdMiner_v2/blob/main/README.md (firmware already catalogued as nerdminer-v2)."
+    }
    ],
+   "outcome": {
+    "status": "abandoned",
+    "reason": "Not catalog content: 'teamnerdminer@getalby.com' is the NerdMiner_v2 dev team's Lightning (LN) donation address, not a board — README 'Donations/Project contributions' section, https://github.com/BitMaker-hub/NerdMiner_v2/blob/main/README.md (firmware already catalogued as nerdminer-v2)."
+   },
+   "closed_on": "2026-11-25",
+   "snapshot": "docs/demand/2026-11-25.json"
+  },
+  "term512": {
+   "term": "term512",
+   "status": "closed",
+   "source": "gsc_query",
+   "first_seen": "2026-11-08",
+   "last_seen": "2026-11-08",
+   "window": {
+    "start": "2026-10-13",
+    "end": "2026-11-10"
+   },
+   "metrics": {
+    "impressions": 21,
+    "position": 7.2
+   },
+   "linked_work": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-11-10",
+     "resolution": "abandoned",
+     "work": "a12a2a3be93aa793",
+     "reason": "term512 is TERM512, a CardputerAdv expansion kit (3D-printed CapTFT enclosure + 2.8in ILI9341 display + AMS1117 module, no MCU) for the already-catalogued area512 firmware, not a board: https://github.com/Prokuon/term512"
+    }
+   ],
+   "outcome": {
+    "status": "abandoned",
+    "reason": "term512 is TERM512, a CardputerAdv expansion kit (3D-printed CapTFT enclosure + 2.8in ILI9341 display + AMS1117 module, no MCU) for the already-catalogued area512 firmware, not a board: https://github.com/Prokuon/term512"
+   },
+   "closed_on": "2026-11-10",
+   "snapshot": "docs/demand/2026-11-10.json"
+  },
+  "resolver-b7dbcf64741062388fc3713b": {
+   "term": "resolver adafruit form_factor",
+   "source": "gauge_gap",
+   "status": "closed",
+   "first_seen": "2026-11-28",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-05",
+     "resolution": "abandoned",
+     "work": "resolver-b7dbcf64741062388fc3713b",
+     "reason": "research window over: no PR in 2 UTC days (started 2026-12-01)"
+    }
+   ],
+   "linked_work": [],
    "snapshot": "docs/demand/resolver-report.json",
    "resolver": {
     "vendor": "adafruit",
-    "field": "dimensions_mm",
-    "missing": 13,
+    "field": "form_factor",
+    "missing": 3,
+    "records": 26,
+    "boards": [
+     "adafruit-sparkle-motion",
+     "adafruit-sparkle-motion-mini",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-11-28"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-01)"
+   },
+   "closed_on": "2026-12-05"
+  },
+  "resolver-1d1127c7d0ee8233d01a8427": {
+   "term": "resolver adafruit pinout",
+   "source": "gauge_gap",
+   "status": "closed",
+   "first_seen": "2026-11-28",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-05",
+     "resolution": "abandoned",
+     "work": "resolver-1d1127c7d0ee8233d01a8427",
+     "reason": "research window over: no PR in 2 UTC days (started 2026-12-03)"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "pinout",
+    "missing": 26,
     "records": 26,
     "boards": [
      "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2",
      "adafruit-feather-esp32-s2-reverse-tft",
      "adafruit-feather-esp32-s2-tft",
+     "adafruit-feather-esp32-s3",
      "adafruit-feather-esp32-s3-no-psram",
      "adafruit-feather-esp32-s3-reverse-tft",
      "adafruit-feather-esp32-s3-tft",
+     "adafruit-feather-esp32-v2",
      "adafruit-funhouse",
+     "adafruit-huzzah32-esp32-feather",
+     "adafruit-itsybitsy-esp32",
      "adafruit-magtag",
+     "adafruit-matrixportal-s3",
+     "adafruit-metro-esp32-s2",
      "adafruit-metro-esp32-s3",
      "adafruit-pycamera-s3",
      "adafruit-qt-py-esp32",
+     "adafruit-qt-py-esp32-c3",
+     "adafruit-qt-py-esp32-s2",
+     "adafruit-qt-py-esp32-s3",
+     "adafruit-qt-py-esp32-s3-no-psram",
      "adafruit-qualia-esp32-s3",
+     "adafruit-sparkle-motion",
+     "adafruit-sparkle-motion-mini",
      "adafruit-sparkle-motion-stick"
     ],
-    "report_date": "2026-11-27"
+    "report_date": "2026-11-28"
    },
-   "validation": {
-    "verified_on": "2026-11-28",
-    "forbidden_ids": [],
-    "verification_kind": "resolver_live",
-    "validated_by": "dasbrow-coder demand executor, run resolver-0cc6631792bcf99e9934f54b 2026-11-28",
-    "primary_sources": [
-     "https://www.adafruit.com/product/5300",
-     "https://www.adafruit.com/product/5345",
-     "https://www.adafruit.com/product/5483",
-     "https://www.adafruit.com/product/5933"
-    ],
-    "expected_ids": [
-     "adafruit-feather-esp32-c6",
-     "adafruit-feather-esp32-s2-reverse-tft",
-     "adafruit-feather-esp32-s2-tft",
-     "adafruit-feather-esp32-s3-no-psram",
-     "adafruit-feather-esp32-s3-reverse-tft",
-     "adafruit-feather-esp32-s3-tft",
-     "adafruit-funhouse",
-     "adafruit-magtag",
-     "adafruit-metro-esp32-s3",
-     "adafruit-pycamera-s3",
-     "adafruit-qt-py-esp32",
-     "adafruit-qualia-esp32-s3",
-     "adafruit-sparkle-motion-stick"
-    ],
-    "notes": "adafruit Learn guides never state board size; the product page the record cites states 'Product Dimensions: <L>mm x <W>mm x <H>mm'. Offline re-derivation over the real records and pages fills 3 (s2-tft 52.4x22.8x7.2, s2-reverse-tft 52.0x23.0x9.7, s3-tft 52.5x22.8x9.5), each PASS on scripts/check_claims.check_board_backfill. The other 10 stay omitted: their product page states no dimensions (5323, 5500, 5691, 5933) or the record cites no product page (funhouse, magtag, pycamera-s3, qt-py-esp32, qualia-esp32-s3, sparkle-motion-stick).",
-    "identity_verified": true,
-    "term_key": "resolver adafruit dimensions mm"
-   }
+   "outcome": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-03)"
+   },
+   "closed_on": "2026-12-05"
   }
  }
 }
