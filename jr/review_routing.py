@@ -44,7 +44,7 @@ def queue_line(prs: list[dict], cap: int) -> str:
     head = f"review queue {n}/{cap} · content stages dropped: "
     if n < cap:
         return head + "no"
-    dated = sorted((c, pr) for pr in prs if (c := _created(pr)) is not None)
+    dated = sorted(((c, pr) for pr in prs if (c := _created(pr)) is not None), key=lambda t: t[0])   # a tie keeps list order
     if len(dated) < cap:
         return head + "yes"
     at, pr = dated[cap - 1]
