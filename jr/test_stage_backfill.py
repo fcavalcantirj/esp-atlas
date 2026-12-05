@@ -92,6 +92,96 @@ def test_worklist_rotates_across_ticks_so_it_never_sticks(tmp_path, monkeypatch)
     assert len(seen) >= 6, seen
 
 
+def _mk_board(root, brand, name, extra=""):
+    bd = root / "data" / "boards" / brand / name
+    bd.mkdir(parents=True)
+    (bd / "board.md").write_text(f"---\nid: {name}\ntype: board\nbrand: {brand}\nsoc: esp32-s3\n{extra}---\n\nbody\n")
+
+
+_COMPLETE = "download_mode: {method: boot-button}\nusb_serial: native\ngetting_started: x\n"   # every field espressif can ground
+
+
+def _404(url):
+    return {"ok": False, "status": 404, "error": "HTTP 404"}
+
+
+def _attempted_by_hour(tmp_path, monkeypatch, hours, budget=2, cooldown=None):
+    """The boards each hourly tick ATTEMPTS (the real per-board writer, every fetch 404). Each hour starts from the same
+    jr/board_cooldown.json (`cooldown`, else none), not the one the hour before wrote: a tick's cooldown ships in its own
+    tick PR, which is still open when the next tick runs (2026-12-05, ticks #2474-#2478)."""
+    import board_cooldown
+    real = board_backfill.backfill_board
+    by_hour, now = {}, {}
+
+    def recording(path, *a, **kw):
+        entry = real(path, *a, **kw)
+        if entry["status"] != "complete":
+            by_hour.setdefault(now["hour"], []).append(path.parent.name)
+        return entry
+    monkeypatch.setattr(board_backfill, "backfill_board", recording)
+    summaries = {}
+    for hour in hours:
+        cooldown_path = tmp_path / board_cooldown.RELPATH
+        cooldown_path.unlink(missing_ok=True)
+        if cooldown is not None:
+            board_cooldown.save(cooldown, cooldown_path)
+        ctx = Ctx(tmp_path)
+        ctx.now = now["hour"] = dt.datetime(2026, 12, 5, hour, 0)
+        summaries[hour] = stage_backfill.run(ctx, budget=budget, fetch=_404).summary
+        by_hour.setdefault(now["hour"], [])
+    return [by_hour[dt.datetime(2026, 12, 5, h, 0)] for h in hours], summaries
+
+
+def test_consecutive_hours_attempt_disjoint_boards_when_complete_boards_lead_the_list(tmp_path, monkeypatch):
+    # 2026-12-05 03Z-07Z [REAL]: the rotation started inside the complete (espressif) run of the sorted list, complete
+    # boards cost nothing, so every tick walked to the same first two boards needing work: 0 filled, 16 attempts wasted.
+    # The rotation is over the boards that need work, so consecutive hours never repeat a board while there are enough.
+    for name in ("a-complete", "b-complete"):
+        _mk_board(tmp_path, "espressif", name, _COMPLETE)
+    for name in ("c-need", "d-need", "e-need", "f-need"):
+        _mk_board(tmp_path, "espressif", name)
+    attempted, _ = _attempted_by_hour(tmp_path, monkeypatch, range(6))
+    assert all(len(a) == 2 for a in attempted), attempted
+    for h in range(5):
+        assert not set(attempted[h]) & set(attempted[h + 1]), (h, attempted)
+    assert set(attempted[0]) | set(attempted[1]) == {"c-need", "d-need", "e-need", "f-need"}, attempted
+
+
+def test_a_cooling_board_is_off_the_worklist_and_never_attempted(tmp_path, monkeypatch):
+    import board_cooldown
+    for name in ("a-complete", "b-complete"):
+        _mk_board(tmp_path, "espressif", name, _COMPLETE)
+    for name in ("c-need", "d-cooling", "e-need", "f-need", "g-need"):
+        _mk_board(tmp_path, "espressif", name)
+    cooldown = board_cooldown.load(tmp_path / board_cooldown.RELPATH)
+    board_cooldown.record(cooldown, "d-cooling", "nothing-groundable", {}, now=dt.datetime(2026, 12, 4, 0, 0),
+                          url="https://docs.espressif.com/x")
+    attempted, summaries = _attempted_by_hour(tmp_path, monkeypatch, range(4), cooldown=cooldown)
+    assert all("d-cooling" not in a and len(a) == 2 for a in attempted), attempted
+    for h in range(3):
+        assert not set(attempted[h]) & set(attempted[h + 1]), (h, attempted)
+    assert all("cooling 1" in s for s in summaries.values()), summaries
+
+
+def test_the_worklist_pre_pass_agrees_with_the_writer_on_every_catalog_board():
+    # The rotation is decided before any fetch: a board is on the worklist exactly when backfill_board would not
+    # call it complete. Checked on every real board of a registered brand (a complete board must fetch nothing).
+    from pathlib import Path
+    repo = Path(__file__).resolve().parent.parent
+
+    def no_fetch(url):
+        raise AssertionError(f"fetched {url} for a board the pre-pass called complete")
+    checked = 0
+    for brand in board_backfill.VENDOR_DOC_RESOLVERS:
+        for path in sorted((repo / "data" / "boards" / brand).glob("*/board.md")):
+            needs = stage_backfill._needs_work(path)
+            entry = board_backfill.backfill_board(path, repo / "data", _404 if needs else no_fetch, "2026-12-05",
+                                                  write=False, fields=stage_backfill.PUBLISHED_FIELDS)
+            assert (entry["status"] != "complete") == needs, (path, entry["status"])
+            checked += 1
+    assert checked > 100
+
+
 def test_stops_when_call_budget_is_exhausted(tmp_path, monkeypatch):
     _mk_boards(tmp_path, ["b1", "b2"])
     _fake_backfill({"b1": "backfilled", "b2": "backfilled"}, monkeypatch)
