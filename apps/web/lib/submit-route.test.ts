@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { POST } from "../app/api/submit/route.ts";
 
 test("submission route enforces its input and upstream boundary", async (t) => {
-  const names = ["SUBMIT_GITHUB_TOKEN", "TURNSTILE_SECRET_KEY"];
+  const names = ["SUBMIT_GITHUB_TOKEN", "TURNSTILE_SECRET_KEY", "TURNSTILE_EXPECTED_HOSTNAME"];
   const old = names.map((name) => process.env[name]);
   const realFetch = globalThis.fetch;
   t.after(() => {
@@ -13,11 +13,13 @@ test("submission route enforces its input and upstream boundary", async (t) => {
       else process.env[name] = old[i];
     });
   });
-  for (const name of names) process.env[name] = "synthetic-test-only";
+  process.env.SUBMIT_GITHUB_TOKEN = "synthetic-test-only";
+  process.env.TURNSTILE_SECRET_KEY = "synthetic-test-only";
+  delete process.env.TURNSTILE_EXPECTED_HOSTNAME;
   let serial = 0;
   const valid = { repo: "https://github.com/example/firmware", turnstile: "test-token" };
 
-  async function run(body: unknown, replies: (Response | Error)[]) {
+  async function run(body: unknown, replies: (Response | Error)[], headers: Record<string, string> = {}) {
     const calls: string[] = [];
     globalThis.fetch = async (url) => {
       calls.push(String(url));
@@ -27,13 +29,75 @@ test("submission route enforces its input and upstream boundary", async (t) => {
       return next;
     };
     const response = await POST(new Request("http://localhost/api/submit", {
-      method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": `192.0.2.${++serial}` },
+      method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": `192.0.2.${++serial}`, ...headers },
       body: JSON.stringify(body),
     }));
     return { response, calls, body: await response.json() };
   }
-  const verified = () => Response.json({ success: true });
+  const verification = { success: true, hostname: "esp-atlas.com", action: "submit" };
+  const verified = () => Response.json(verification);
   const publicRepo = () => Response.json({ private: false, archived: false, full_name: "example/firmware" });
+  const creationReplies = (result: unknown) => [Response.json(result), publicRepo(), Response.json({ items: [] }),
+    Response.json({ html_url: "https://github.com/example/catalog/issues/1", number: 1 })];
+
+  await t.test("wrong challenge hostname never reaches GitHub", async () => {
+    for (const hostname of ["unexpected.example", "esp-atlas.com.unexpected.example", "", null, ["esp-atlas.com"]]) {
+      const r = await run(valid, creationReplies({ ...verification, hostname }));
+      assert.equal(r.response.status, 403);
+      assert.equal(r.calls.length, 1);
+    }
+  });
+  await t.test("wrong challenge action never reaches GitHub", async () => {
+    for (const action of ["newsletter", "Submit", "", null, ["submit"]]) {
+      const r = await run(valid, creationReplies({ ...verification, action }));
+      assert.equal(r.response.status, 403);
+      assert.equal(r.calls.length, 1);
+    }
+  });
+  await t.test("missing challenge context never reaches GitHub", async () => {
+    for (const result of [{ success: true }, { success: true, hostname: "esp-atlas.com" }, { success: true, action: "submit" }]) {
+      const r = await run(valid, creationReplies(result));
+      assert.equal(r.response.status, 403);
+      assert.equal(r.calls.length, 1);
+    }
+  });
+  await t.test("malformed verification objects fail closed", async () => {
+    for (const result of [null, [], true, "success", { ...verification, success: "true" }]) {
+      const r = await run(valid, creationReplies(result));
+      assert.equal(r.response.status, 403);
+      assert.equal(r.calls.length, 1);
+    }
+  });
+  await t.test("request headers and payload cannot choose challenge context", async () => {
+    const r = await run({ ...valid, hostname: "unexpected.example", action: "newsletter" },
+      creationReplies({ success: true, hostname: "unexpected.example", action: "newsletter" }),
+      { host: "unexpected.example", "x-forwarded-host": "unexpected.example", origin: "https://unexpected.example" });
+    assert.equal(r.response.status, 403);
+    assert.equal(r.calls.length, 1);
+  });
+  await t.test("configured deployment hostname replaces the default", async () => {
+    process.env.TURNSTILE_EXPECTED_HOSTNAME = " Preview.Example ";
+    try {
+      const accepted = await run(valid, creationReplies({ ...verification, hostname: "preview.example" }));
+      assert.equal(accepted.response.status, 200);
+      assert.equal(accepted.calls.length, 4);
+      const rejected = await run(valid, creationReplies(verification));
+      assert.equal(rejected.response.status, 403);
+      assert.equal(rejected.calls.length, 1);
+    } finally {
+      delete process.env.TURNSTILE_EXPECTED_HOSTNAME;
+    }
+  });
+  await t.test("empty hostname configuration fails before fetch", async () => {
+    process.env.TURNSTILE_EXPECTED_HOSTNAME = " ";
+    try {
+      const r = await run(valid, creationReplies(verification));
+      assert.equal(r.response.status, 503);
+      assert.equal(r.calls.length, 0);
+    } finally {
+      delete process.env.TURNSTILE_EXPECTED_HOSTNAME;
+    }
+  });
 
   await t.test("unconfigured submissions remain unavailable without fetch", async () => {
     delete process.env.SUBMIT_GITHUB_TOKEN;

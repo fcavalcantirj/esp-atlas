@@ -8,6 +8,9 @@
 
 export type RepoRef = { owner: string; repo: string; url: string };
 
+/** Shared by the browser widget and server-side Siteverify context check. */
+export const SUBMIT_ACTION = "submit";
+
 const REPO_URL = /^(?:https?:\/\/)?(?:www\.)?github\.com\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100}?)(?:\.git)?\/?(?:[#?].*)?$/;
 const RESERVED_OWNERS = new Set(["orgs", "settings", "marketplace", "features", "topics", "explore", "login", "join", "about", "pricing", "sponsors"]);
 

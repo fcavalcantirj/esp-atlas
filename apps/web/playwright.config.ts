@@ -25,6 +25,7 @@ export default defineConfig({
       url: "http://127.0.0.1:4186",
       timeout: 120_000,
       env: { API_INTERNAL_URL: "http://127.0.0.1:8766", NEXT_PUBLIC_API_URL: "http://127.0.0.1:8766", NEXT_PUBLIC_GA_ENABLED: "0",
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: "playwright-only-widget-key",
         AFFILIATE_EXAMPLE_COM: "ref=esp-atlas-test",
         RESEND_API_KEY: "re_test_key", RESEND_API_BASE: "http://127.0.0.1:8767",
         NEWSLETTER_SIGNING_SECRET: "playwright-only-secret-0123456789", NEWSLETTER_FROM: "esp-atlas <news@example.com>",

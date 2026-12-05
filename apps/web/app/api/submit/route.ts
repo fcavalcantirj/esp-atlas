@@ -7,7 +7,7 @@
 // serverless instance), Cloudflare Turnstile verified server-side (the real bot gate), the repo
 // must exist and be public, and an open submission for the same repo is returned instead of
 // duplicated. Inert (503) until SUBMIT_GITHUB_TOKEN and TURNSTILE_SECRET_KEY are set.
-import { cleanBoardsHint, clientIp, issueBody, issueTitle, parseRepoUrl, rateLimited, type Bucket } from "../../../lib/submit.ts";
+import { cleanBoardsHint, clientIp, issueBody, issueTitle, parseRepoUrl, rateLimited, SUBMIT_ACTION, type Bucket } from "../../../lib/submit.ts";
 
 const REPO_SLUG = process.env.SUBMIT_REPO_SLUG || "fcavalcantirj/esp-atlas";
 const LABEL = "submission";
@@ -19,14 +19,14 @@ function json(body: Json, status = 200): Response {
   return Response.json(body, { status, headers: { "cache-control": "no-store" } });
 }
 
-async function verifyTurnstile(token: string, secret: string, ip: string): Promise<boolean> {
+async function verifyTurnstile(token: string, secret: string, ip: string, expectedHostname: string): Promise<boolean> {
   const form = new URLSearchParams({ secret, response: token, remoteip: ip });
   const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST", body: form, signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) return false;
-  const data = (await res.json()) as { success?: boolean };
-  return data.success === true;
+  const data = (await res.json()) as { success?: unknown; hostname?: unknown; action?: unknown } | null;
+  return data?.success === true && data.hostname === expectedHostname && data.action === SUBMIT_ACTION;
 }
 
 async function gh(path: string, token: string, init: RequestInit = {}): Promise<Response> {
@@ -55,7 +55,8 @@ export async function POST(request: Request) {
 async function submit(request: Request) {
   const token = process.env.SUBMIT_GITHUB_TOKEN;
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!token || !secret) return json({ error: "submissions not configured" }, 503);
+  const expectedHostname = (process.env.TURNSTILE_EXPECTED_HOSTNAME ?? "esp-atlas.com").trim().toLowerCase();
+  if (!token || !secret || !expectedHostname) return json({ error: "submissions not configured" }, 503);
 
   let parsed: unknown;
   try {
@@ -74,7 +75,7 @@ async function submit(request: Request) {
   if (rateLimited(bucket, ip, Date.now())) return json({ error: "too many submissions from this address; try again in an hour" }, 429);
 
   const turnstile = typeof payload.turnstile === "string" ? payload.turnstile : "";
-  if (!turnstile || !(await verifyTurnstile(turnstile, secret, ip))) {
+  if (!turnstile || !(await verifyTurnstile(turnstile, secret, ip, expectedHostname))) {
     return json({ error: "the anti-bot check did not pass; reload and try again" }, 403);
   }
 
