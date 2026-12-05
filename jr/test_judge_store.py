@@ -226,3 +226,31 @@ def test_the_daily_post_carries_the_align_line(tmp_path):
                        catalog=[])
     result = js.evaluate(snap, None, [], TH, set())
     assert "\nalign: " in js.daily_text(snap, result, [], [])
+
+
+# --- the runner's interpreter (2026-12-05 dress rehearsal as `jr`) ------------------------------------------------
+# The judge jobs run `@COMPOSIO_PYTHON@ jr/judge_store.py <cmd>`: no PYTHONPATH, and the composio venv has no
+# esp_atlas_core. `daily` crashed in align_changes (`from esp_atlas_core.frontmatter import …`: ModuleNotFoundError)
+# and the 20:00Z post would have been nothing. CI's PYTHONPATH=apps/core/src hid it. `-S` drops every installed
+# package, so the subprocess has only the stdlib and the repo, as the composio venv has for esp_atlas_core.
+
+def test_daily_runs_with_no_pythonpath_and_no_installed_core(tmp_path):
+    import os
+    import subprocess
+    import sys
+    from datetime import datetime, timezone
+    today = datetime.now(timezone.utc).date()
+    snap = js.snapshot(fake_ex(), today, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []),
+                       catalog=["/firmware/bruce"])
+    snap["page_top_query"] = {"/firmware/area512": ["term512", 71]}           # one ALIGN candidate: reads a record
+    snap["status"] = [*snap["status"], {"url": "/firmware/area512", "status": 200, "title": "Area512 for Cardputer ADV"}]
+    state = tmp_path / "state"
+    state.mkdir()
+    (state / f"judge-{today.isoformat()}.json").write_text(json.dumps(snap))
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONHOME")}
+    env["JR_STATE_DIR"] = str(state)
+    repo = __import__("pathlib").Path(js.__file__).resolve().parent.parent
+    p = subprocess.run([sys.executable, "-S", "jr/judge_store.py", "daily", "--dry-run"], cwd=repo, env=env,
+                       capture_output=True, text=True, timeout=120)
+    assert p.returncode == 0, p.stderr[-2000:]
+    assert "\nalign: 1 candidate, 0 changes (/firmware/area512 ← \"term512\": no cited name carries 'term512')" in p.stdout
