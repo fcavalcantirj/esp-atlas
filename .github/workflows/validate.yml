@@ -64,6 +64,18 @@ jobs:
       - name: Run web unit tests (node --test lib/*.test.ts)
         working-directory: apps/web
         run: npm test
+      # The shared submission quota's Lua script runs against a real disposable redis-server: the test starts its own
+      # on a private unix socket (no TCP listener, no service container) and fails, never skips, when it is missing.
+      - name: Install redis-server for the submission quota integration test
+        run: |
+          for attempt in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq -o Acquire::Retries=3 redis-server redis-tools && break
+            sleep 15
+          done
+          command -v redis-server && command -v redis-cli
+      - name: Run the submission quota integration test (node --test tests/submit-quota-redis.mjs)
+        working-directory: apps/web
+        run: node --test tests/submit-quota-redis.mjs
 
   jr-tests:
     runs-on: ubuntu-latest
