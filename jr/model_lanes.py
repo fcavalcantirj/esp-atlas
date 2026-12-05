@@ -397,7 +397,7 @@ class Workspace:
         """The bwrap argv running `cmd` in the worktree: every namespace unshared (no network, not even the host's
         loopback), no capability, an empty environment but the scrubbed keys, a private /tmp and HOME, the OS and the
         interpreter read-only, the worktree (and a linked worktree's git directory) read-write, nothing else."""
-        argv = [BWRAP, "--unshare-all", "--die-with-parent", "--new-session", "--cap-drop", "ALL", "--clearenv"]
+        argv = [BWRAP, "--unshare-all", "--disable-userns", "--die-with-parent", "--new-session", "--cap-drop", "ALL", "--clearenv"]
         for key, value in sorted(self.env.items()):
             if key not in ("HOME", "TMPDIR"):
                 argv += ["--setenv", key, value]
