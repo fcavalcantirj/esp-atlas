@@ -527,6 +527,33 @@ def _reserve_work(wt_path: Path, d: Decision, gh, now: datetime, repo_slug: str 
     return work.line()
 
 
+def _resolver_work(wt_path: Path, d: Decision, gh, now: datetime, repo_slug: str | None, *, git=None,
+                   mined_revision: str | None = None, fetch=None, new_resolver: bool = False, close: bool = True) -> str:
+    """The resolver class's pass (2026-12-05, demand_broker.resolver_pass): exhausted resolver work with no remote
+    trace is settled `abandoned`, then every live resolver item is reconciled, so one PENDING proof never holds
+    the class. Each step lands exactly as _reserve_work's single step does; a broker failure is reported on the
+    run line, and a closure the broker reported durable before it raised still lands."""
+    today = now.astimezone(timezone.utc).date().isoformat()
+    closures: list = []
+    _note_foreign(d, wt_path / DEMAND_RELDIR)
+    expected = None if d.base is None else {n: d.owned.get(n, d.base.get(n)) for n in PAIR}
+    try:
+        outs = demand_broker.resolver_pass(wt_path / DEMAND_RELDIR, d.snap, gh=gh, today=today, repo_slug=repo_slug,
+                                           git=git, mined_revision=mined_revision, now=now, fetch=fetch,
+                                           writes=d.owned, expected=expected, closures=closures,
+                                           new_resolver=new_resolver, close=close)
+    except RunAbort:
+        raise
+    except Exception as e:  # noqa: BLE001
+        for closed in closures:
+            _note_work(d, closed)
+        return f"defer: broker error {type(e).__name__}: {e}"
+    for work in outs:
+        d.work_action = work.action
+        _note_work(d, work)
+    return "; ".join(w.line() for w in outs)
+
+
 def _inconsistent_landing(demand_dir: Path, d: Decision, receipts_before: bytes | None) -> str:
     """Why this run must not publish: its queue holds a candidate closed by a closure beside a receipt,
     as it would land, still live for that work (the receipts write and the restore both failed), or "".
@@ -690,8 +717,8 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
         # delegate — an extractor with fixtures and a RED test — never a record.
         _refresh_resolvers(wt.path, decision, res, resolver_refresh, now)
         if not res.source_error:
-            fourth = _reserve_work(wt.path, decision, gh, now, repo_slug, new_resolver=decision.resolver_ready,
-                                   source_class=rw.CLASS_RESOLVER, close=not decision.work_closed, **closer)
+            fourth = _resolver_work(wt.path, decision, gh, now, repo_slug, new_resolver=decision.resolver_ready,
+                                    close=not decision.work_closed, **closer)
             res.work = f"{res.work} · then {fourth}"
         if res.pam_receipt:
             revision = git("rev-parse", "HEAD")

@@ -64,6 +64,8 @@ def gh_fake(remote_branches=(), branch_prs=None):
                 if u == url:
                     return SimpleNamespace(returncode=0, stdout=json.dumps(
                         {"url": u, "state": "MERGED", "mergeCommit": {"oid": sha}, "mergedAt": at}), stderr="")
+        if args[:2] == ("pr", "create"):
+            return SimpleNamespace(returncode=0, stdout="https://github.com/fcavalcantirj/esp-atlas/pull/9999\n", stderr="")
         return SimpleNamespace(returncode=1, stdout="", stderr=f"unexpected gh {args}")
     gh.calls = calls
     return gh
@@ -207,3 +209,36 @@ def test_the_demand_job_runs_the_resolver_pass(monkeypatch, tmp_path):
     line = demand_run._resolver_work(tmp_path, d, gh_fake(), NOW, SLUG, git=git_fake(), mined_revision=MINED,
                                      fetch=None, new_resolver=True)
     assert seen["dir"] == tmp_path / "docs/demand" and seen["new_resolver"] is True and "nothing" in line
+
+
+def test_after_an_earlier_pass_closed_an_item_the_resolver_pass_only_plans(tmp_path):
+    d = pair(tmp_path)
+    writes: dict = {}
+    outs = demand_broker.resolver_pass(d, {"date": TODAY, "items": []}, gh=gh_fake(), today=TODAY, repo_slug=SLUG,
+                                       git=git_fake(), mined_revision=MINED, now=NOW, writes=writes, close=False)
+    assert len(outs) == 1 and not outs[0].closed and not writes
+    assert {r["state"] for r in states(d).values()} == {"reserved"}
+
+
+def test_one_demand_job_run_on_mains_pair_lands_the_end_state(tmp_path):
+    """The natural run, offline: demand_run.run over main's pair of 2026-12-05, no gains yet."""
+    from test_demand_broker import REAL_SNAPSHOT, snapshot_miner, staged, without_unresolved
+    from test_demand_run import git_ok
+    root = tmp_path
+    board = root / "data/boards/vendor/example/board.md"
+    board.parent.mkdir(parents=True)
+    board.write_text("---\nid: example\nname: ES3C28P\n---\n")
+    pair(root)
+    git, base = git_ok(), git_fake()
+
+    def both(*args):                       # board reads answer from the fake tree, the rest from git_ok
+        return base(*args) if args[0] == "show" else git(*args)
+    both.calls = getattr(git, "calls", None)
+    snap = {**without_unresolved(REAL_SNAPSHOT), "date": TODAY}
+    result = demand_run.run(now=NOW, root=root, repo_slug=SLUG, python="/venv/bin/python", git=both, gh=gh_fake(),
+                            miner=snapshot_miner(snap, queue=QUEUE))
+    assert not result.aborted, result.line()
+    s = states(root / "docs/demand")
+    assert {k: s[k]["state"] for k in (DIMS, DOWNLOAD, FORM, PINOUT)} == {
+        DIMS: "reserved", DOWNLOAD: "reserved", FORM: "abandoned", PINOUT: "abandoned"}, result.line()
+    assert {"docs/demand/work-receipts.json", "docs/demand/research-queue.json"} <= set(staged(git)), result.line()
