@@ -1,0 +1,14 @@
+# esp-atlas lab capture
+# recipe m5cardputer-adv__tagtinker-adv board m5cardputer-adv serial 70:AF:09:DF:B4:FC
+# asset https://github.com/i12bp8/tagtinker-adv/releases/download/v0.1.0/tagtinker-adv-v0.1.0-merged.bin
+# sha256 5f161f9f145808f369fc17355621c51fcc3d07173c239363bacfc1ba910cc9bf
+# run 20261203T134602Z status boots resets 1 capture 30s
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40056f59
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[   714][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: targets NOT_FOUND
