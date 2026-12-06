@@ -380,6 +380,19 @@
       "timestamp": "2026-12-06T11:00:59.665774+00:00",
       "url": "https://lilygo.cc/products/t-deck"
     },
+    "lilygo-t-display": {
+      "board": "lilygo-t-display",
+      "expires": "2026-12-13T19:01:00.241847+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T19:01:00.241847+00:00",
+      "url": "https://lilygo.cc/products/t-display"
+    },
     "lilygo-t-display-s3": {
       "board": "lilygo-t-display-s3",
       "expires": "2026-12-13T11:00:59.665774+00:00",
@@ -544,6 +557,24 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-05T21:00:59.376778+00:00",
       "url": "https://www.wemos.cc/en/latest/d32/d32_pro.html"
+    },
+    "lolin-s2-mini": {
+      "board": "lolin-s2-mini",
+      "expires": "2026-12-13T19:01:00.241847+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T19:01:00.241847+00:00",
+      "url": "https://www.wemos.cc/en/latest/s2/s2_mini.html"
     },
     "m5atom-lite": {
       "board": "m5atom-lite",
