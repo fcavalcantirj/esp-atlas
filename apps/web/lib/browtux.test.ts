@@ -267,12 +267,23 @@ test("regional /api/ split preserves single-count coverage across proxy, Next ro
   assert.equal(isApiRegionalGuardedPath("/api/parts/m5stick-s3"), true);
   assert.equal(isProxyGuardedPath("/api/health"), false);
 
-  // Bare /api and lookalikes must stay guarded by proxy.ts.
-  for (const proxyPath of ["/", "/api", "/API/health", "/%61pi/health", "/apiish/health", "/.env", "/parts/m5stick-s3"]) {
+  // Bare /api, monetization-isolated /api/newsletter*, and lookalikes must stay guarded by proxy.ts.
+  for (const proxyPath of [
+    "/",
+    "/api",
+    "/api/newsletter",
+    "/api/newsletter/confirm",
+    "/api/newsletter/unsubscribe",
+    "/API/health",
+    "/%61pi/health",
+    "/apiish/health",
+    "/.env",
+    "/parts/m5stick-s3",
+  ]) {
     assert.equal(isProxyGuardedPath(proxyPath), true, `expected proxy-guarded: ${proxyPath}`);
   }
 
-  // Every Next.js API route handler must wrap its exported handlers with withEspAtlasGuard.
+  // Every non-newsletter Next.js API route handler must wrap its exported handlers with withEspAtlasGuard.
   const apiRoot = join(import.meta.dirname, "..", "app", "api");
   const routeFiles: string[] = [];
   const walk = (dir: string) => {
@@ -283,8 +294,9 @@ test("regional /api/ split preserves single-count coverage across proxy, Next ro
     }
   };
   walk(apiRoot);
-  assert.ok(routeFiles.length >= 9, `expected >= 9 route handlers, found ${routeFiles.length}`);
-  for (const file of routeFiles) {
+  const regionalRoutes = routeFiles.filter((file) => !file.includes("/app/api/newsletter/"));
+  assert.ok(regionalRoutes.length >= 6, `expected >= 6 regional route handlers, found ${regionalRoutes.length}`);
+  for (const file of regionalRoutes) {
     const src = readFileSync(file, "utf8");
     assert.ok(src.includes("withEspAtlasGuard("), `route handler missing withEspAtlasGuard: ${file}`);
   }

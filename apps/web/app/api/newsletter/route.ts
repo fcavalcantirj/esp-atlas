@@ -1,6 +1,5 @@
 // POST /api/newsletter — newsletter signup (SPEC-monetization.md §4). Mails a signed confirmation link; stores nothing.
 // Never logs the address. 503 when the owner has not configured the newsletter.
-import { withEspAtlasGuard } from "../../../lib/browtux.ts";
 import { signup } from "../../../lib/newsletter/handlers.ts";
 import { serverNewsletter } from "../../../lib/newsletter/server.ts";
 import { createEspAtlasFormGrants, grantFailureResponse, NEWSLETTER_GRANT_ACTION, newsletterGrantContext } from "../../../lib/newsletter/form-grants.ts";
@@ -8,7 +7,7 @@ import { BOARD_ID, validEmail, verifyBoard } from "../../../lib/newsletter/token
 
 export const dynamic = "force-dynamic";
 
-export const POST = withEspAtlasGuard(async (request: Request): Promise<Response> => {
+export async function POST(request: Request): Promise<Response> {
   const nl = serverNewsletter();
   if (!nl) return Response.json({ error: "unavailable" }, { status: 503 });
   let body: unknown;
@@ -35,4 +34,4 @@ export const POST = withEspAtlasGuard(async (request: Request): Promise<Response
   if (accepted.status !== "accepted") return grantFailureResponse(accepted);
   const reply = await signup(body, nl.cfg, nl.mailer);
   return Response.json(reply.body, { status: reply.status, headers: { "cache-control": "private, no-store" } });
-});
+}

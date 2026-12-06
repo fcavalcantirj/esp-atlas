@@ -12,11 +12,12 @@ import { createHmac } from "node:crypto";
 import { ipAddress } from "@vercel/functions";
 import { createWebGuard, type Decision, type GuardTiming, type Mode } from "@browtux/web-guard";
 
-// Exclude only exact reserved static assets plus exact lowercase /api/ (which is guarded
-// in-region in iad1 by Next.js Route Handlers and api/index.py ASGI middleware).
-// Preserve lookalikes (e.g. /api, /API/health, /%61pi/health, /faviconXico, /_next/staticish).
+// Exclude only exact reserved static assets plus exact lowercase /api/* routes that are
+// guarded in-region in iad1 by Next.js Route Handlers and api/index.py ASGI middleware.
+// Keep /api/newsletter* (isolated by SPEC-monetization.md §5) and lookalikes (/api, /API/*,
+// /%61pi/*, /faviconXico, /_next/staticish) guarded by proxy.ts.
 export const BROWTUX_MATCHER_PATTERN =
-  "/((?!api/|_next/static(?:/|$)|_next/image(?:/|$)|favicon\\.ico$|icon\\.svg$|og-default\\.png$|board-images/cardputer\\.avif$).*)";
+  "/((?!api/(?!newsletter(?:/|$))|_next/static(?:/|$)|_next/image(?:/|$)|favicon\\.ico$|icon\\.svg$|og-default\\.png$|board-images/cardputer\\.avif$).*)";
 
 export const BROWTUX_EXCLUDED_STATIC_ASSETS = [
   "/_next/static/*",
@@ -86,9 +87,9 @@ export function isExcludedStaticPath(pathname: string): boolean {
   return EXCLUDED_PATH_RE.test(pathname);
 }
 
-/** Exact lowercase /api/* routes are guarded in-region (iad1) at the handler/ASGI boundary. */
+/** Exact lowercase /api/* routes (except monetization-isolated /api/newsletter*) are guarded in-region (iad1). */
 export function isApiRegionalGuardedPath(pathname: string): boolean {
-  return pathname.startsWith("/api/");
+  return pathname.startsWith("/api/") && pathname !== "/api/newsletter" && !pathname.startsWith("/api/newsletter/");
 }
 
 /** Whether proxy.ts Routing Middleware intercepts this path. */
