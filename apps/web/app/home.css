@@ -144,6 +144,10 @@ body:has(main.home-console) .site-footer { margin-top: 1.5rem; }
   color: var(--fg);
 }
 .console-fw-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+/* The firmware text is segments (components/home/FlashConsole.tsx); here they read "Bruce · ★ 7.5k ·" over "runs on
+   12 boards", glyph for glyph as before. Phones place the dots differently (below). */
+.console-fw-seg + .console-fw-seg::before { content: " · "; }
+.console-fw-line:first-child::after { content: " ·"; }
 .console-fw:hover .console-fw-text, .console-fw:focus-visible .console-fw-text,
 .console-board:hover .console-board-caption, .console-board:focus-visible .console-board-caption { text-decoration: underline; }
 .console-recipe { display: grid; gap: 0.35rem; padding: 0.75rem 1rem; border: 1px dashed var(--fg); }
@@ -355,7 +359,9 @@ body:has(main.home-console) .site-footer { margin-top: 1.5rem; }
 .home-ask-body .intent-prompt-input, .home-ask-body .btn { min-height: 44px; }
 
 
-/* ---- Phones: the comp's phone frame. Same composition, smaller type: three columns stay side by side. ---------- */
+/* ---- Phones: one column (owner-approved mock, 2026-12-06, made at his phone: 375 css px, font scale 1.125, dark).
+   The sentence reads RUN [ firmware ] over ON [ board ], both slots framed in one column; the panes are rows (a
+   3.75rem picture, its text beside it) on a vertical dotted spine; nothing in the console is under 0.75rem. ------ */
 @media (max-width: 767px) {
   .home-console { gap: 1rem; padding-block: 0.75rem 0; }
   body:has(main.home-console) .site-footer { margin-top: 1rem; }
@@ -372,38 +378,62 @@ body:has(main.home-console) .site-footer { margin-top: 1.5rem; }
   .console-titlebar-label { flex: 1; display: flex; align-items: center; gap: 0.5rem; }
   .console-titlebar-label::before, .console-titlebar-label::after { content: ""; flex: 1; border-top: 1px solid var(--fg); }
   .console-head { align-items: center; gap: 0.5rem; }
-  .console-sentence { font-size: clamp(0.9rem, 4.2vw, 1.6rem); gap: 0.2rem 0.15rem; letter-spacing: 0; }
-  .console-slot select { padding: 0.05em 1.05em 0.05em 0.15em; }
-  .console-slot--board select { padding-inline: 0.3em 1.15em; }
-  .console-caret { right: 0.3em; }
+  /* 1. The sentence: four columns, two rows (RUN [ fw ] over ON [ board ]); the words right-aligned so both slots share
+     a column; both slots framed, their text vertically centred, the caret inside the frame. */
+  .console-sentence {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    justify-content: start;
+    align-items: center;
+    gap: 0.35rem 0.3rem;
+    font-size: clamp(1rem, 4.6vw, 1.6rem);
+    letter-spacing: 0;
+  }
+  .console-sentence > .console-word { justify-self: end; }
+  /* The base min-height (44px, the touch target) stays; the line-height fills the frame so the name sits in its middle. */
+  .console-slot select { line-height: max(2.3em, 42px); padding: 0 1.3em 0 0.45em; border: 1px solid var(--fg); }
+  .console-slot--board select { padding-inline: 0.45em 1.3em; }
+  .console-caret { right: 0.45em; }
   .console-wheel { width: 1.1rem; height: 1.1rem; }
-  .console-path { grid-template-columns: minmax(0, 0.8fr) 1.4rem minmax(0, 1fr) 1.4rem minmax(0, 1.4fr); margin-top: 0.75rem; }
-  .console-col { gap: 0.4rem; }
-  .console-pane-title { font-size: var(--t-xs); }
-  .console-fw { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
-  .console-mark { width: 100%; height: auto; aspect-ratio: 1; max-width: 6rem; }
-  .console-mark--monogram { font-size: 1.8rem; }
-  .console-fw-text, .console-recipe-line, .console-leaders, .console-board-caption { font-size: 0.6875rem; line-height: 1.45; }
-  .console-recipe { padding: 0.4rem 0.3rem; }
-  .console-status { font-size: 0.625rem; gap: 0.2rem; white-space: nowrap; }
-  .console-board { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
-  .console-board-picture { width: 100%; height: 4.5rem; border: 0; }
-  .console-board-picture .board-photo { max-height: 4.5rem; }
-  .console-leaders { gap: 0.15rem; }
-  .console-leaders li { padding-left: 0.85rem; }
-  .console-leaders li::before { left: 0.1rem; width: 0.6rem; }
-  .console-board-caption { display: block; }
-  .console-leader--wide { display: none; }
-  .console-leader--narrow { display: list-item; }
-  .console-link { margin: 1.2rem 0 0; border-top-width: 1px; }
-  .console-link i { width: 7px; height: 7px; top: -4px; left: calc(50% - 3.5px); }
-  @keyframes console-dot { 0%, 100% { left: 0; } 50% { left: calc(100% - 7px); } }
-  .console-action { gap: 0.4rem 1rem; margin-top: 0.9rem; }
+  /* 2. The path: the panes are rows. Each pane is its title over its link, the link a 3.75rem picture with its text
+     beside it (the links keep their own box, so the focus ring shows; a board without a photo keeps its text column). */
+  .console-path { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0.9rem; }
+  .console-col { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  .console-pane-title { font-size: 0.8rem; letter-spacing: 0.06em; }
+  .console-fw, .console-board { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); align-items: center; gap: 0 0.75rem; }
+  .console-mark, .console-board-picture { grid-column: 1; }
+  .console-fw-text, .console-leaders { grid-column: 2; }
+  .console-mark { width: 3.75rem; height: 3.75rem; }
+  .console-mark--monogram { font-size: 1.6rem; }
+  .console-fw-text, .console-recipe-line, .console-leaders { font-size: 0.8rem; line-height: 1.45; }
+  /* The firmware text wraps between segments; each " · " sits in the gap before its segment and is clipped where a line
+     starts, so a wrap leaves no dot at either end ("Bruce · ★ 7.5k" over "runs on 12 boards"). */
+  .console-fw-text { flex-direction: row; flex-wrap: wrap; column-gap: 3ch; overflow: hidden; }
+  .console-fw-line { display: contents; }
+  .console-fw-line:first-child::after { content: none; }
+  .console-fw-seg { position: relative; }
+  .console-fw-seg::before, .console-fw-seg + .console-fw-seg::before { content: "·"; position: absolute; right: 100%; width: 3ch; text-align: center; }
+  .console-recipe { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; padding: 0.5rem 0.8rem; }
+  .console-status { font-size: 0.75rem; gap: 0.2rem; white-space: nowrap; }
+  .console-board-picture { width: 3.75rem; height: 3.75rem; }
+  .console-board-picture .board-photo { max-height: 3.5rem; }
+  .console-leaders { gap: 0.1rem; }
+  .console-leaders li { padding-left: 1.1rem; }
+  .console-leaders li::before { left: 0; width: 0.75rem; top: 0.75em; }
+  /* The wide leaders ("T-Deck · ESP32-S3", "16 MB flash"); the caption repeats them, so it stays hidden. */
+  /* 3. The spine: a vertical dotted segment under the picture column; the dot travels down it while a recipe is live. */
+  .console-link { height: 1.5rem; width: 0; margin: 0.15rem 0 0.15rem calc(1.875rem - 1px); border-top: 0; border-left: 2px dotted var(--fg); }
+  .console-link i { left: -4px; top: 0; width: 7px; height: 7px; }
+  @keyframes console-dot { 0%, 100% { top: 0; } 50% { top: calc(100% - 7px); } }
+  /* 4. The action and the live line at readable sizes; the live line keeps the counts and the week, the long
+     "newest: <record id>" goes (a phone has no room for a 40-character id). */
+  .console-action { gap: 0.5rem 1rem; margin-top: 0.9rem; }
   .flash-console .flash-action .flash-action-summary,
-  .flash-console .flash-action:not(.flash-action--browser) .flash-action-summary { padding: 0.5rem 0.7rem; font-size: 0.6875rem; letter-spacing: 0.02em; }
-  .console-open-recipe { font-size: var(--t-xs); }
-  .console-live { font-size: 0.6875rem; margin-top: 0.75rem; padding-top: 0.6rem; }
+  .flash-console .flash-action:not(.flash-action--browser) .flash-action-summary { padding: 0.6rem 0.8rem; font-size: 0.8rem; letter-spacing: 0.02em; }
+  .console-open-recipe { font-size: 0.8rem; }
+  .console-live { font-size: 0.75rem; line-height: 1.5; margin-top: 0.75rem; padding-top: 0.6rem; }
   .console-live span + span::before { margin-inline: 0.45rem; }
+  .console-live-newest { display: none; }
   .console-section-head { padding: 0.2rem 0.6rem; }
   .console-section-title { font-size: var(--t-body); }
   .console-section-all { font-size: var(--t-xs); }
