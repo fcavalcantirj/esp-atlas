@@ -2130,12 +2130,79 @@
     "term_key": "resolver adafruit dimensions mm"
    }
   },
+  "resolver-1d1127c7d0ee8233d01a8427": {
+   "term": "resolver adafruit pinout",
+   "source": "gauge_gap",
+   "status": "closed",
+   "first_seen": "2026-11-28",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-05",
+     "resolution": "abandoned",
+     "work": "resolver-1d1127c7d0ee8233d01a8427",
+     "reason": "research window over: no PR in 2 UTC days (started 2026-12-03)"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "pinout",
+    "missing": 26,
+    "records": 26,
+    "boards": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2",
+     "adafruit-feather-esp32-s2-reverse-tft",
+     "adafruit-feather-esp32-s2-tft",
+     "adafruit-feather-esp32-s3",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-feather-esp32-s3-tft",
+     "adafruit-feather-esp32-v2",
+     "adafruit-funhouse",
+     "adafruit-huzzah32-esp32-feather",
+     "adafruit-itsybitsy-esp32",
+     "adafruit-magtag",
+     "adafruit-matrixportal-s3",
+     "adafruit-metro-esp32-s2",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qt-py-esp32-c3",
+     "adafruit-qt-py-esp32-s2",
+     "adafruit-qt-py-esp32-s3",
+     "adafruit-qt-py-esp32-s3-no-psram",
+     "adafruit-qualia-esp32-s3",
+     "adafruit-sparkle-motion",
+     "adafruit-sparkle-motion-mini",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-11-28"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-03)"
+   },
+   "closed_on": "2026-12-05"
+  },
   "resolver-997b68a379143d15090ef38a": {
    "term": "resolver adafruit download_mode",
    "source": "gauge_gap",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-11-28",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-06",
+     "resolution": "delivered",
+     "work": "resolver-997b68a379143d15090ef38a",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2253",
+     "merge_sha": "b97a189f26fdeb9f6ba58e047ca213ab7cbe68fb",
+     "snapshot": "docs/demand/2026-12-06.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/2253"
    ],
@@ -2205,7 +2272,88 @@
     "notes": "adafruit download_mode field source: the Factory Reset page of the one Learn guide each board cites as its own (getting_started / '*' / download_mode sources) states 'Step 2. Enter ROM bootloader mode' with 'Press and hold the BOOT/DFU button down. ... Press and release the Reset button. ... Now you can release the BOOT/DFU button'; quoted as written, cite-or-omit. Pages fetched 2026-11-29: 16 of the 20 boards' guides state it (all ESP32-S2/S3); the Feather ESP32-C6 and QT Py ESP32 Pico Factory Reset pages state no ROM sequence (omitted), the QT Py ESP32-C3 guide has no factory-reset page (404, omitted), and the Feather ESP32-S2 record cites its guide only for io.* fields (no own guide -> omitted).",
     "identity_verified": true,
     "term_key": "resolver adafruit download mode"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2253",
+    "merge_sha": "b97a189f26fdeb9f6ba58e047ca213ab7cbe68fb",
+    "merged_at": "2026-12-04T21:38:31Z",
+    "verification_kind": "resolver_live",
+    "query": "resolver adafruit download_mode",
+    "checked_at": "2026-12-06T11:15:58.338332+00:00",
+    "expected_ids": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2",
+     "adafruit-feather-esp32-s2-reverse-tft",
+     "adafruit-feather-esp32-s2-tft",
+     "adafruit-feather-esp32-s3",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-feather-esp32-s3-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-matrixportal-s3",
+     "adafruit-metro-esp32-s2",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qt-py-esp32-c3",
+     "adafruit-qt-py-esp32-s2",
+     "adafruit-qt-py-esp32-s3",
+     "adafruit-qt-py-esp32-s3-no-psram",
+     "adafruit-qualia-esp32-s3"
+    ],
+    "forbidden_ids": [],
+    "source": "gauge_gap",
+    "vendor": "adafruit",
+    "field": "download_mode",
+    "gained": [
+     "adafruit-feather-esp32-s3",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-feather-esp32-s3-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-metro-esp32-s2",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3"
+    ],
+    "verdict": "PASS"
+   },
+   "closed_on": "2026-12-06"
+  },
+  "resolver-b7dbcf64741062388fc3713b": {
+   "term": "resolver adafruit form_factor",
+   "source": "gauge_gap",
+   "status": "closed",
+   "first_seen": "2026-11-28",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-05",
+     "resolution": "abandoned",
+     "work": "resolver-b7dbcf64741062388fc3713b",
+     "reason": "research window over: no PR in 2 UTC days (started 2026-12-01)"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "form_factor",
+    "missing": 3,
+    "records": 26,
+    "boards": [
+     "adafruit-sparkle-motion",
+     "adafruit-sparkle-motion-mini",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-11-28"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-01)"
+   },
+   "closed_on": "2026-12-05"
   },
   "teamnerdminer getalby com": {
    "term": "teamnerdminer@getalby.com",
@@ -2268,97 +2416,6 @@
    },
    "closed_on": "2026-11-10",
    "snapshot": "docs/demand/2026-11-10.json"
-  },
-  "resolver-b7dbcf64741062388fc3713b": {
-   "term": "resolver adafruit form_factor",
-   "source": "gauge_gap",
-   "status": "closed",
-   "first_seen": "2026-11-28",
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-12-05",
-     "resolution": "abandoned",
-     "work": "resolver-b7dbcf64741062388fc3713b",
-     "reason": "research window over: no PR in 2 UTC days (started 2026-12-01)"
-    }
-   ],
-   "linked_work": [],
-   "snapshot": "docs/demand/resolver-report.json",
-   "resolver": {
-    "vendor": "adafruit",
-    "field": "form_factor",
-    "missing": 3,
-    "records": 26,
-    "boards": [
-     "adafruit-sparkle-motion",
-     "adafruit-sparkle-motion-mini",
-     "adafruit-sparkle-motion-stick"
-    ],
-    "report_date": "2026-11-28"
-   },
-   "outcome": {
-    "status": "abandoned",
-    "reason": "research window over: no PR in 2 UTC days (started 2026-12-01)"
-   },
-   "closed_on": "2026-12-05"
-  },
-  "resolver-1d1127c7d0ee8233d01a8427": {
-   "term": "resolver adafruit pinout",
-   "source": "gauge_gap",
-   "status": "closed",
-   "first_seen": "2026-11-28",
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-12-05",
-     "resolution": "abandoned",
-     "work": "resolver-1d1127c7d0ee8233d01a8427",
-     "reason": "research window over: no PR in 2 UTC days (started 2026-12-03)"
-    }
-   ],
-   "linked_work": [],
-   "snapshot": "docs/demand/resolver-report.json",
-   "resolver": {
-    "vendor": "adafruit",
-    "field": "pinout",
-    "missing": 26,
-    "records": 26,
-    "boards": [
-     "adafruit-feather-esp32-c6",
-     "adafruit-feather-esp32-s2",
-     "adafruit-feather-esp32-s2-reverse-tft",
-     "adafruit-feather-esp32-s2-tft",
-     "adafruit-feather-esp32-s3",
-     "adafruit-feather-esp32-s3-no-psram",
-     "adafruit-feather-esp32-s3-reverse-tft",
-     "adafruit-feather-esp32-s3-tft",
-     "adafruit-feather-esp32-v2",
-     "adafruit-funhouse",
-     "adafruit-huzzah32-esp32-feather",
-     "adafruit-itsybitsy-esp32",
-     "adafruit-magtag",
-     "adafruit-matrixportal-s3",
-     "adafruit-metro-esp32-s2",
-     "adafruit-metro-esp32-s3",
-     "adafruit-pycamera-s3",
-     "adafruit-qt-py-esp32",
-     "adafruit-qt-py-esp32-c3",
-     "adafruit-qt-py-esp32-s2",
-     "adafruit-qt-py-esp32-s3",
-     "adafruit-qt-py-esp32-s3-no-psram",
-     "adafruit-qualia-esp32-s3",
-     "adafruit-sparkle-motion",
-     "adafruit-sparkle-motion-mini",
-     "adafruit-sparkle-motion-stick"
-    ],
-    "report_date": "2026-11-28"
-   },
-   "outcome": {
-    "status": "abandoned",
-    "reason": "research window over: no PR in 2 UTC days (started 2026-12-03)"
-   },
-   "closed_on": "2026-12-05"
   }
  }
 }
