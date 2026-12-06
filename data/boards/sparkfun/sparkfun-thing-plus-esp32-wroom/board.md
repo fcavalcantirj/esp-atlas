@@ -60,6 +60,7 @@ download_mode:
 getting_started: https://learn.sparkfun.com/tutorials/esp32-thing-plus-hookup-guide
 images:
   pinout: https://docs.sparkfun.com/SparkFun_Thing_Plus_ESP32_WROOM_C/img/hookup_guide/graphical_datasheet.jpg
+  photo: https://www.sparkfun.com/media/catalog/product/2/0/20168Diagonal.jpg
 platformio_definitions:
 - id: sparkfun_esp32s2_thing_plus_c
   platform_package: platformio/espressif32@8.0.0
@@ -113,6 +114,9 @@ sources:
 - field: platformio_definitions
   url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/sparkfun_esp32s2_thing_plus_c.json
   verified: '2026-11-22'
+- field: images
+  url: https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html
+  verified: '2026-12-06'
 ---
 
 # SparkFun Thing Plus - ESP32 WROOM (USB-C)
