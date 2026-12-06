@@ -766,6 +766,45 @@
       "timestamp": "2026-12-05T18:00:59.695397+00:00",
       "url": "https://docs.m5stack.com/en/core/StickS3"
     },
+    "um-feathers3": {
+      "board": "um-feathers3",
+      "expires": "2026-12-13T17:00:59.805280+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T17:00:59.805280+00:00",
+      "url": "https://esp32s3.com/feathers3.html"
+    },
+    "um-nanos3": {
+      "board": "um-nanos3",
+      "expires": "2026-12-13T17:00:59.805280+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T17:00:59.805280+00:00",
+      "url": "https://esp32s3.com/nanos3.html"
+    },
+    "um-pros3": {
+      "board": "um-pros3",
+      "expires": "2026-12-13T17:00:59.805280+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T17:00:59.805280+00:00",
+      "url": "https://esp32s3.com/pros3.html"
+    },
     "um-tinys3": {
       "board": "um-tinys3",
       "expires": "2026-12-13T05:01:00.816112+00:00",
