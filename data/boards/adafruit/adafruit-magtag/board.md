@@ -34,15 +34,25 @@ notes:
   over USB C".'
 - 'display QUOTED: "2.9" grayscale display with 296x128 pixels. Each pixel can be
   white, light gray, dark gray or black".'
-- 'extras QUOTED: rgb-led "Four RGB side-emitting NeoPixels"; accelerometer
-  "Triple-axis accelerometer (LIS3DH)"; speaker "Speaker/Buzzer with mini class D
-  amplifier"; light-sensor "Front facing light sensor"; stemma-qt "STEMMA QT port".
-  ("Four buttons" also present but not listed as a peripheral extra.)'
+- 'extras QUOTED: rgb-led "Four RGB side-emitting NeoPixels"; accelerometer "Triple-axis
+  accelerometer (LIS3DH)"; speaker "Speaker/Buzzer with mini class D amplifier"; light-sensor
+  "Front facing light sensor"; stemma-qt "STEMMA QT port". ("Four buttons" also present
+  but not listed as a peripheral extra.)'
 - 'dimensions_mm omitted: not stated in mm. io omitted: no explicit broken-out GPIO
   count.'
 getting_started: https://learn.adafruit.com/adafruit-magtag
 images:
   pinout: https://cdn-learn.adafruit.com/assets/assets/000/102/127/medium800/adafruit_products_Adafruit_MagTag_ESP32-S2_pinout.png?1620920094
+download_mode:
+  mode: manual
+  steps: 'Entering the ROM bootloader is easy. Complete the following steps. Before
+    you start, make sure your ESP32-S2/S3 is plugged into USB port to your computer
+    using a data/sync cable. Charge-only cables will not work! Turn on the On/Off
+    switch - check that you see the power light on so you know the board is powered,
+    a prerequisite! To enter the bootloader: Press and hold the BOOT/DFU button down.
+    Don''t let go of it yet! Press and release the Reset button. You should still
+    have the BOOT/DFU button pressed while you do this. Now you can release the BOOT/DFU
+    button'
 sources:
 - field: '*'
   url: https://learn.adafruit.com/adafruit-magtag
@@ -56,6 +66,9 @@ sources:
 - field: images.pinout
   url: https://cdn-learn.adafruit.com/assets/assets/000/102/127/medium800/adafruit_products_Adafruit_MagTag_ESP32-S2_pinout.png?1620920094
   verified: '2026-09-30'
+- field: download_mode
+  url: https://learn.adafruit.com/adafruit-magtag/factory-reset
+  verified: '2026-12-06'
 ---
 
 # Adafruit MagTag

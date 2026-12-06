@@ -43,6 +43,7 @@ notes:
 getting_started: https://learn.adafruit.com/adafruit-esp32-s3-tft-feather
 images:
   pinout: https://cdn-learn.adafruit.com/assets/assets/000/114/042/medium800/adafruit_products_FS3TFT_pinouts.jpg?1660074679
+  photo: https://www.adafruit.com/images/480x360/5483-06.jpg
 platformio_definitions:
 - id: adafruit_feather_esp32s3_tft
   platform_package: platformio/espressif32@8.0.0
@@ -58,6 +59,10 @@ download_mode:
     Press and hold the BOOT/DFU button down. Don''t let go of it yet! Press and release
     the Reset button. You should still have the BOOT/DFU button pressed while you
     do this. Now you can release the BOOT/DFU button'
+dimensions_mm:
+- 52.5
+- 22.8
+- 9.5
 sources:
 - field: '*'
   url: https://www.adafruit.com/product/5483
@@ -88,6 +93,12 @@ sources:
   verified: '2026-11-22'
 - field: download_mode
   url: https://learn.adafruit.com/adafruit-esp32-s3-tft-feather/factory-reset
+  verified: '2026-12-06'
+- field: dimensions_mm
+  url: https://www.adafruit.com/product/5483
+  verified: '2026-12-06'
+- field: images
+  url: https://www.adafruit.com/product/5483
   verified: '2026-12-06'
 ---
 
