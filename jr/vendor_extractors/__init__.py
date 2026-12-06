@@ -29,6 +29,7 @@ FIELD_SOURCES: dict[str, dict[str, FieldSource]] = {
         "download_mode": FieldSource("learn_factory_reset", adafruit.factory_reset_candidates,
                                      adafruit.extract_download_mode),
         "images": FieldSource("product_page", adafruit.product_page_candidates, adafruit.extract_photo, html=True),
+        "form_factor": FieldSource("learn_guide", adafruit.guide_candidates, adafruit.extract_form_factor),
     },
     "dfrobot": {
         "images": FieldSource("wiki_page", dfrobot.wiki_page_candidates, dfrobot.extract_photo, html=True),

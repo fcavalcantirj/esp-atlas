@@ -56,13 +56,14 @@ FETCH_USER_AGENT = "esp-atlas-jr/0.1 (+https://esp-atlas.com; board-backfill bot
 FETCH_MAX_BYTES = 8_000_000
 
 # The fields this backfill can ground, in write order (also the frontmatter order).
-BACKFILL_FIELDS = ("download_mode", "usb_serial", "getting_started", "images", "dimensions_mm")
+BACKFILL_FIELDS = ("download_mode", "usb_serial", "getting_started", "images", "dimensions_mm", "form_factor")
 # A field source whose board record cites no page for it: nothing was fetched (not doc_unreachable).
 NO_SOURCE_PAGE = "no_source_page"
 # Fields only a vendor FIELD source grounds (jr/vendor_extractors): on a board's worklist only when its brand has one,
 # and never read off the vendor doc page. `images` (2026-12-04): its photo comes only from the page the board cites for
-# the whole record; the doc-page heuristics (jr/board_image_extractors.py) ground nothing any more.
-SOURCED_FIELDS = ("images", "dimensions_mm")
+# the whole record; the doc-page heuristics (jr/board_image_extractors.py) ground nothing any more. `form_factor`
+# (2026-12-06): the series the board's own Learn guide states (adafruit); written only once a person gates it.
+SOURCED_FIELDS = ("images", "dimensions_mm", "form_factor")
 
 
 # ─── vendor doc-URL resolver layer (moved to jr/board_doc_resolvers.py) ────────
@@ -710,8 +711,10 @@ def run(data_root: Path | None = None, fetch=default_fetch, today: str | None = 
     """Backfill every board whose brand has a REGISTERED vendor doc resolver
     (VENDOR_DOC_RESOLVERS) and is missing any backfill field. Brands with no resolver yet
     are LISTED (needs_doc_url) and never touched. Today only "espressif" is registered, so
-    the processed set is identical to the v1 espressif-only worklist. Returns {backfilled,
-    skipped, needs_doc_url, today}."""
+    the processed set is identical to the v1 espressif-only worklist. Only GATED_FIELDS are written:
+    this run opens its own PR, and the merger refuses a board change that adds an ungated field
+    (2026-12-06: form_factor is grounded but not gated). Returns {backfilled, skipped, needs_doc_url,
+    today}."""
     root = Path(data_root) if data_root is not None else DATA_DIR
     today = today or datetime.now(timezone.utc).date().isoformat()
     boards_dir = root / "boards"
@@ -721,7 +724,7 @@ def run(data_root: Path | None = None, fetch=default_fetch, today: str | None = 
     for brand_dir in sorted(p for p in boards_dir.glob("*") if p.is_dir()):
         if brand_dir.name in VENDOR_DOC_RESOLVERS:
             for path in sorted(brand_dir.glob("*/board.md")):
-                entry = backfill_board(path, root, fetch, today)
+                entry = backfill_board(path, root, fetch, today, fields=GATED_FIELDS)
                 if entry["status"] == "backfilled":
                     report["backfilled"].append(entry)
                 elif entry["status"] == "skipped":

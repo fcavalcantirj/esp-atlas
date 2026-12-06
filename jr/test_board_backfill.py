@@ -1053,8 +1053,9 @@ def test_adafruit_feather_v2_grounds_usb_serial_download_mode_and_photo(tmp_path
     # 2022 used the CP2102N chip": revisions differ, so no single usb_serial is true for the product -> OMITTED
     # (the old first-token match wrote cp2102n, the PRE-2022 chip)
     assert set(entry["written"]) == {"download_mode", "getting_started"}
-    # dimensions_mm and images: adafruit field sources (its product page) the record cites none of → OMITTED
-    assert entry["omitted"] == ["usb_serial", "images", "dimensions_mm"]
+    # dimensions_mm, images and form_factor: adafruit field sources (its product page, its guide) the record cites
+    # none of → OMITTED
+    assert entry["omitted"] == ["usb_serial", "images", "dimensions_mm", "form_factor"]
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -1092,7 +1093,7 @@ def test_adafruit_matrixportal_grounds_getting_started_and_photo(tmp_path):
 
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images", "dimensions_mm"}
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images", "dimensions_mm", "form_factor"}
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
     # 2026-12-04: images comes only from the page the board cites (jr/test_vendor_images_photo.py), never this doc page

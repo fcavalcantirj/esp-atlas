@@ -1,5 +1,6 @@
 """adafruit field extractors (resolver work resolver-0cc6631792bcf99e9934f54b, 2026-11-28: dimensions_mm;
-resolver-997b68a379143d15090ef38a, 2026-11-29: download_mode; the board photo resolver, 2026-12-04: images).
+resolver-997b68a379143d15090ef38a, 2026-11-29: download_mode; the board photo resolver, 2026-12-04: images;
+resolver-3c85c6dc44efd38765becd29, 2026-12-06: form_factor).
 
 adafruit's Learn guides never state a board's size; its product page (`www.adafruit.com/product/<n>`) does, in
 its Technical Details: "Product Dimensions: 52.4mm x 22.8mm x 7.2mm / 2.1" x 0.9" x 0.3"".
@@ -50,14 +51,26 @@ _ROM_STEPS_RE = re.compile(
     r"Press and release the Reset button\.(?:(?!To enter).){0,200}?Now you can release the (?P=button) button)\.")
 
 
-def factory_reset_candidates(fm: dict) -> list[str]:
-    """The Factory Reset page of the one Learn guide the board record cites as its own (its getting_started, or a
-    source for the whole record / getting_started / download_mode), or [] when it cites none or several distinct
-    guides (which one is this board's would be a guess)."""
+def _cited_guide(fm: dict) -> str | None:
+    """The one Learn guide the board record cites as its own (its getting_started, or a source for the whole record /
+    getting_started / download_mode), or None when it cites none or several distinct guides (which one is this
+    board's would be a guess)."""
     urls = [fm.get("getting_started")] + [s.get("url") for s in fm.get("sources") or []
                                           if isinstance(s, dict) and s.get("field") in _GUIDE_FIELDS]
     guides = {m.group(1) for u in urls if isinstance(u, str) and (m := _LEARN_RE.match(u))}
-    return [f"https://learn.adafruit.com/{guides.pop()}/factory-reset"] if len(guides) == 1 else []
+    return guides.pop() if len(guides) == 1 else None
+
+
+def factory_reset_candidates(fm: dict) -> list[str]:
+    """The Factory Reset page of the board's own Learn guide, or []."""
+    guide = _cited_guide(fm)
+    return [f"https://learn.adafruit.com/{guide}/factory-reset"] if guide else []
+
+
+def guide_candidates(fm: dict) -> list[str]:
+    """The board's own Learn guide (its Overview), or []."""
+    guide = _cited_guide(fm)
+    return [f"https://learn.adafruit.com/{guide}"] if guide else []
 
 
 def extract_download_mode(text: str) -> dict | None:
@@ -65,6 +78,19 @@ def extract_download_mode(text: str) -> dict | None:
     complete sequence under an "Enter ROM bootloader mode" heading, or states two different ones."""
     found = {m.group("steps") for m in _ROM_STEPS_RE.finditer(text or "")}
     return {"mode": "manual", "steps": found.pop()} if len(found) == 1 else None
+
+
+# "The Adafruit <board> is part of our series of "<series>" boards" / "... is the flagship in our series of ...": a named
+# series of boards, never "a series of tutorials" or a series of videos
+_SERIES_RE = re.compile(r"\bis (?:part of|the \w+ (?:in|of)) our series of [\"“]([^\"”]{1,40})[\"”] boards\b")
+
+
+def extract_form_factor(text: str) -> str | None:
+    """The series the guide states the board belongs to, as a catalog slug ("Sparkle Motion" -> "sparkle-motion");
+    None when the page names no series of boards, or two different ones."""
+    found = {re.sub(r"[^a-z0-9]+", "-", m.group(1).lower()).strip("-") for m in _SERIES_RE.finditer(text or "")}
+    found.discard("")
+    return found.pop() if len(found) == 1 else None
 
 
 # The product page states its product image as og:image (`…/images/480x360/5300-06.jpg`), and its schema.org Product

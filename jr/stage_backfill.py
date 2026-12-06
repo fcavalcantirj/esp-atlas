@@ -171,14 +171,15 @@ def _is_cooling(cooldown: dict, path, data_root, now) -> bool:
 
 def _doc_candidates(path, data_root) -> list[str]:
     """The vendor doc URLs board_backfill.backfill_board would try for this board: its vendor doc resolver's,
-    then its brand's field sources' (jr/vendor_extractors) for the fields it is missing."""
+    then its brand's field sources' (jr/vendor_extractors) for the published fields it is missing (a page only an
+    unpublished field reads is never fetched here, so it cannot lift a cooldown)."""
     fm, _ = board_backfill.parse_frontmatter(path)
     brand = fm.get("brand") or path.parent.parent.name
     resolver = board_backfill.VENDOR_DOC_RESOLVERS.get(brand)
     soc = board_backfill.resolve_soc(fm, data_root) if resolver else None
     if not soc:
         return []
-    missing = board_backfill._missing_fields(fm, brand)
+    missing = [f for f in board_backfill._missing_fields(fm, brand) if f in PUBLISHED_FIELDS]
     sourced = [u for field, src in board_backfill.FIELD_SOURCES.get(brand, {}).items() if field in missing
                for u in src.candidates(fm)]
     return resolver(fm.get("id") or path.parent.name, soc) + sourced

@@ -200,3 +200,14 @@ def test_once_gated_what_the_stage_publishes_passes_the_trusted_claims_gate(tmp_
     verdict = check_claims.check_board_backfill(base, head, REPO / "data", fetch, TODAY)
     assert verdict["verdict"] == check_claims.PASS and verdict["fields"] == ["form_factor"], verdict
     assert board_cooldown.RELPATH not in res.paths
+
+
+def test_the_manual_run_never_writes_an_ungated_field(tmp_path):
+    # `python3 jr/board_backfill.py` opens its own PR: a board whose only fill is form_factor would carry no gated field,
+    # and the merger (scripts/data_merge.py) refuses such a change, blocking the gated fills beside it
+    rel = f"boards/adafruit/{MINI}/board.md"
+    _board(tmp_path, FIX / f"{MINI}.board.md")
+    before = (tmp_path / "data" / rel).read_text()
+    report = board_backfill.run(data_root=tmp_path / "data", fetch=_fetch(_mini_guide()), today=TODAY)
+    assert report["backfilled"] == []
+    assert (tmp_path / "data" / rel).read_text() == before
