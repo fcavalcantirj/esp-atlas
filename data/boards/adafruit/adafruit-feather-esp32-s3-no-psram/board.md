@@ -40,6 +40,7 @@ notes:
 getting_started: https://learn.adafruit.com/adafruit-esp32-s3-feather
 images:
   pinout: https://cdn-learn.adafruit.com/assets/assets/000/139/614/medium800/adafruit_products_Artboard_1_4x.png?1757533230
+  photo: https://www.adafruit.com/images/480x360/5323-06.jpg
 platformio_definitions:
 - id: adafruit_feather_esp32s3_nopsram
   platform_package: platformio/espressif32@8.0.0
@@ -82,6 +83,9 @@ sources:
   verified: '2026-11-22'
 - field: download_mode
   url: https://learn.adafruit.com/adafruit-esp32-s3-feather/factory-reset
+  verified: '2026-12-06'
+- field: images
+  url: https://www.adafruit.com/product/5323
   verified: '2026-12-06'
 ---
 
