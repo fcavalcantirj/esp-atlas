@@ -245,7 +245,7 @@
   {
    "reason": "asset_unreadable",
    "recipe": "m5cardputer-adv__m5monsterc5-cardputeradv",
-   "release": "v1.8.7"
+   "release": "v1.8.8"
   },
   {
    "reason": "ambiguous_variants",
@@ -270,7 +270,7 @@
   {
    "reason": "app_only",
    "recipe": "m5cardputer-adv__pocketpedia",
-   "release": "v1.0.0"
+   "release": "v1.0.1"
   },
   {
    "reason": "app_only",
