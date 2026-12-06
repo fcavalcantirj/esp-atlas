@@ -801,3 +801,4 @@
 {"calls": 62, "counts": {"cooled": 0, "cooling": 53, "filled": 3, "skipped": 0}, "paths": 3, "produced": 3, "seconds": 61.3, "stage": "backfill", "tick": "2026-12-06T13:00Z", "units": 3}
 {"calls": 67, "counts": {"cooled": 0, "cooling": 53, "filled": 3, "skipped": 0}, "paths": 3, "produced": 3, "seconds": 67.9, "stage": "backfill", "tick": "2026-12-06T14:00Z", "units": 3}
 {"calls": 61, "counts": {"cooled": 0, "cooling": 53, "filled": 3, "skipped": 0}, "paths": 3, "produced": 3, "seconds": 64.5, "stage": "backfill", "tick": "2026-12-06T15:00Z", "units": 3}
+{"calls": 60, "counts": {"cooled": 3, "cooling": 53, "filled": 0, "skipped": 3}, "paths": 1, "produced": 0, "seconds": 56.5, "stage": "backfill", "tick": "2026-12-06T16:00Z", "units": 3}
