@@ -2,7 +2,7 @@
 // Never logs the address. 503 when the owner has not configured the newsletter.
 import { signup } from "../../../lib/newsletter/handlers.ts";
 import { serverNewsletter } from "../../../lib/newsletter/server.ts";
-import { createEspAtlasFormGrants, grantFailureResponse, NEWSLETTER_GRANT_ACTION, newsletterGrantContext } from "../../../lib/form-grants.ts";
+import { createEspAtlasFormGrants, grantFailureResponse, NEWSLETTER_GRANT_ACTION, newsletterGrantContext } from "../../../lib/newsletter/form-grants.ts";
 import { BOARD_ID, validEmail, verifyBoard } from "../../../lib/newsletter/token.ts";
 
 export const dynamic = "force-dynamic";

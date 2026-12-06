@@ -1,4 +1,4 @@
-import { createEspAtlasFormGrants, grantFailureResponse, NEWSLETTER_GRANT_ACTION, newsletterGrantContext } from "../../../lib/form-grants.ts";
+import { createEspAtlasFormGrants, grantFailureResponse, NEWSLETTER_GRANT_ACTION, newsletterGrantContext } from "../../../lib/newsletter/form-grants.ts";
 import { serverNewsletter } from "../../../lib/newsletter/server.ts";
 import { BOARD_ID, verifyBoard } from "../../../lib/newsletter/token.ts";
 

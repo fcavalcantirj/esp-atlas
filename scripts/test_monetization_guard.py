@@ -86,11 +86,6 @@ def test_a_monetization_module_importing_ranking_code_fails(path, source):
     assert errors and path in errors[0]
 
 
-def test_newsletter_route_may_import_form_grant_security_boundary():
-    source = 'import { consumeFormGrant } from "../../../lib/form-grants.ts";\n'
-    assert mg.check_imports({"apps/web/app/api/newsletter/route.ts": source}) == []
-
-
 def test_the_real_monetization_modules_import_only_allowed_code():
     sources = {p: (REPO / p).read_text(encoding="utf-8") for p in mg.monetization_sources(REPO)}
     assert "apps/core/src/esp_atlas_core/buy.py" in sources and "scripts/buy_resolver.py" in sources
