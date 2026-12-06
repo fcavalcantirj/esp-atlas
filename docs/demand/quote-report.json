@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "complete": true,
  "records": [
   {
@@ -59,19 +59,6 @@
     "8 MB Flash, 8 MB PSRAM",
     "BAT interface (SH1.0-2P connector)",
     "elecrow_crowpanel_579"
-   ]
-  },
-  {
-   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
-   "id": "lilygo-t5-epaper-s3-pro",
-   "urls": [
-    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://lilygo.cc/products/t5-e-paper-s3-pro",
-    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
-   ],
-   "quotes": [
-    "lilygo_t5_epd_s3_pro"
    ]
   },
   {
@@ -410,6 +397,19 @@
    ]
   },
   {
+   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
+   "id": "lilygo-t5-epaper-s3-pro",
+   "urls": [
+    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://lilygo.cc/products/t5-e-paper-s3-pro",
+    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
+   ],
+   "quotes": [
+    "lilygo_t5_epd_s3_pro"
+   ]
+  },
+  {
    "record": "data/boards/m5stack/m5atom-lite/board.md",
    "id": "m5atom-lite",
    "urls": [
@@ -510,9 +510,9 @@
  "counts": {
   "with_quotes": 91,
   "judged": 91,
-  "fail": 16,
-  "inconclusive": 19,
-  "pages": 371,
-  "pages_read": 332
+  "fail": 15,
+  "inconclusive": 20,
+  "pages": 378,
+  "pages_read": 338
  }
 }

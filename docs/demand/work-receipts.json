@@ -2885,7 +2885,7 @@
    "branch": "jr/research-resolver-997b68a379143d15090ef38a",
    "term": "resolver adafruit download_mode",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-11-29",
    "source": "gauge_gap",
    "linked_work": [
@@ -2969,7 +2969,58 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-11-29",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2253"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2253",
+   "resolution": {
+    "status": "delivered",
+    "reason": "resolver_live postcondition observed",
+    "closed_on": "2026-12-06",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2253",
+     "merge_sha": "b97a189f26fdeb9f6ba58e047ca213ab7cbe68fb",
+     "merged_at": "2026-12-04T21:38:31Z",
+     "verification_kind": "resolver_live",
+     "query": "resolver adafruit download_mode",
+     "checked_at": "2026-12-06T11:15:58.338332+00:00",
+     "expected_ids": [
+      "adafruit-feather-esp32-c6",
+      "adafruit-feather-esp32-s2",
+      "adafruit-feather-esp32-s2-reverse-tft",
+      "adafruit-feather-esp32-s2-tft",
+      "adafruit-feather-esp32-s3",
+      "adafruit-feather-esp32-s3-no-psram",
+      "adafruit-feather-esp32-s3-reverse-tft",
+      "adafruit-feather-esp32-s3-tft",
+      "adafruit-funhouse",
+      "adafruit-magtag",
+      "adafruit-matrixportal-s3",
+      "adafruit-metro-esp32-s2",
+      "adafruit-metro-esp32-s3",
+      "adafruit-pycamera-s3",
+      "adafruit-qt-py-esp32",
+      "adafruit-qt-py-esp32-c3",
+      "adafruit-qt-py-esp32-s2",
+      "adafruit-qt-py-esp32-s3",
+      "adafruit-qt-py-esp32-s3-no-psram",
+      "adafruit-qualia-esp32-s3"
+     ],
+     "forbidden_ids": [],
+     "source": "gauge_gap",
+     "vendor": "adafruit",
+     "field": "download_mode",
+     "gained": [
+      "adafruit-feather-esp32-s3",
+      "adafruit-feather-esp32-s3-no-psram",
+      "adafruit-feather-esp32-s3-reverse-tft",
+      "adafruit-feather-esp32-s3-tft",
+      "adafruit-funhouse",
+      "adafruit-magtag",
+      "adafruit-metro-esp32-s2",
+      "adafruit-metro-esp32-s3",
+      "adafruit-pycamera-s3"
+     ],
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "resolver-b7dbcf64741062388fc3713b",

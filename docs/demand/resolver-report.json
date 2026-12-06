@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "complete": true,
  "records": [
   {
@@ -35,35 +35,6 @@
     "adafruit-sparkle-motion",
     "adafruit-sparkle-motion-mini",
     "adafruit-sparkle-motion-stick"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
-  },
-  {
-   "vendor": "adafruit",
-   "field": "download_mode",
-   "missing": 19,
-   "records": 26,
-   "boards": [
-    "adafruit-feather-esp32-c6",
-    "adafruit-feather-esp32-s2",
-    "adafruit-feather-esp32-s2-reverse-tft",
-    "adafruit-feather-esp32-s2-tft",
-    "adafruit-feather-esp32-s3",
-    "adafruit-feather-esp32-s3-no-psram",
-    "adafruit-feather-esp32-s3-reverse-tft",
-    "adafruit-feather-esp32-s3-tft",
-    "adafruit-funhouse",
-    "adafruit-magtag",
-    "adafruit-matrixportal-s3",
-    "adafruit-metro-esp32-s2",
-    "adafruit-pycamera-s3",
-    "adafruit-qt-py-esp32",
-    "adafruit-qt-py-esp32-c3",
-    "adafruit-qt-py-esp32-s2",
-    "adafruit-qt-py-esp32-s3",
-    "adafruit-qt-py-esp32-s3-no-psram",
-    "adafruit-qualia-esp32-s3"
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
@@ -125,29 +96,6 @@
    "ranks_poorly": 0
   },
   {
-   "vendor": "adafruit",
-   "field": "dimensions_mm",
-   "missing": 13,
-   "records": 26,
-   "boards": [
-    "adafruit-feather-esp32-c6",
-    "adafruit-feather-esp32-s2-reverse-tft",
-    "adafruit-feather-esp32-s2-tft",
-    "adafruit-feather-esp32-s3-no-psram",
-    "adafruit-feather-esp32-s3-reverse-tft",
-    "adafruit-feather-esp32-s3-tft",
-    "adafruit-funhouse",
-    "adafruit-magtag",
-    "adafruit-metro-esp32-s3",
-    "adafruit-pycamera-s3",
-    "adafruit-qt-py-esp32",
-    "adafruit-qualia-esp32-s3",
-    "adafruit-sparkle-motion-stick"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
-  },
-  {
    "vendor": "m5stack",
    "field": "download_mode",
    "missing": 13,
@@ -171,6 +119,28 @@
    "ranks_poorly": 0
   },
   {
+   "vendor": "adafruit",
+   "field": "dimensions_mm",
+   "missing": 12,
+   "records": 26,
+   "boards": [
+    "adafruit-feather-esp32-c6",
+    "adafruit-feather-esp32-s2-reverse-tft",
+    "adafruit-feather-esp32-s2-tft",
+    "adafruit-feather-esp32-s3-no-psram",
+    "adafruit-feather-esp32-s3-reverse-tft",
+    "adafruit-funhouse",
+    "adafruit-magtag",
+    "adafruit-metro-esp32-s3",
+    "adafruit-pycamera-s3",
+    "adafruit-qt-py-esp32",
+    "adafruit-qualia-esp32-s3",
+    "adafruit-sparkle-motion-stick"
+   ],
+   "demand_impressions": 0,
+   "ranks_poorly": 0
+  },
+  {
    "vendor": "m5stack",
    "field": "usb_serial",
    "missing": 12,
@@ -188,6 +158,27 @@
     "m5stick-c",
     "m5stick-cplus",
     "m5stick-s3"
+   ],
+   "demand_impressions": 0,
+   "ranks_poorly": 0
+  },
+  {
+   "vendor": "adafruit",
+   "field": "download_mode",
+   "missing": 11,
+   "records": 26,
+   "boards": [
+    "adafruit-feather-esp32-c6",
+    "adafruit-feather-esp32-s2",
+    "adafruit-feather-esp32-s2-reverse-tft",
+    "adafruit-feather-esp32-s2-tft",
+    "adafruit-matrixportal-s3",
+    "adafruit-qt-py-esp32",
+    "adafruit-qt-py-esp32-c3",
+    "adafruit-qt-py-esp32-s2",
+    "adafruit-qt-py-esp32-s3",
+    "adafruit-qt-py-esp32-s3-no-psram",
+    "adafruit-qualia-esp32-s3"
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
@@ -419,22 +410,6 @@
     "lolin-s2-mini",
     "lolin-s3",
     "lolin-s3-mini"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
-  },
-  {
-   "vendor": "m5stack",
-   "field": "images",
-   "missing": 6,
-   "records": 20,
-   "boards": [
-    "m5stack-core",
-    "m5stack-core-aws",
-    "m5stack-cores3-se",
-    "m5stack-fire",
-    "m5stick-c",
-    "m5stick-cplus"
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
@@ -764,6 +739,19 @@
    "ranks_poorly": 0
   },
   {
+   "vendor": "m5stack",
+   "field": "images",
+   "missing": 3,
+   "records": 20,
+   "boards": [
+    "m5stack-cores3-se",
+    "m5stack-fire",
+    "m5stick-cplus"
+   ],
+   "demand_impressions": 0,
+   "ranks_poorly": 0
+  },
+  {
    "vendor": "sparkfun",
    "field": "usb_serial",
    "missing": 3,
@@ -780,6 +768,6 @@
  "counts": {
   "vendors": 17,
   "gaps": 45,
-  "boards_missing_total": 323
+  "boards_missing_total": 311
  }
 }
