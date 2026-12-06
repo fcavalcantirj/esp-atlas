@@ -21,42 +21,6 @@
       "timestamp": "2026-11-29T04:00:33.498795+00:00",
       "url": null
     },
-    "adafruit-feather-esp32-s2-reverse-tft": {
-      "board": "adafruit-feather-esp32-s2-reverse-tft",
-      "expires": "2026-12-06T03:00:33.845029+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "doc_unreachable"
-        },
-        "usb_serial": {
-          "boards_txt": "no_pattern_match",
-          "manifest": "no_pattern_match",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-11-29T03:00:33.845029+00:00",
-      "url": null
-    },
-    "adafruit-feather-esp32-s2-tft": {
-      "board": "adafruit-feather-esp32-s2-tft",
-      "expires": "2026-12-06T03:00:33.845029+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "doc_unreachable"
-        },
-        "usb_serial": {
-          "boards_txt": "no_pattern_match",
-          "manifest": "no_pattern_match",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-11-29T03:00:33.845029+00:00",
-      "url": null
-    },
     "adafruit-feather-esp32-s3-no-psram": {
       "board": "adafruit-feather-esp32-s3-no-psram",
       "expires": "2026-12-06T04:00:33.498795+00:00",
@@ -95,6 +59,19 @@
       "reason": "doc-unreachable",
       "timestamp": "2026-11-29T06:00:35.690782+00:00",
       "url": null
+    },
+    "adafruit-metro-esp32-s3": {
+      "board": "adafruit-metro-esp32-s3",
+      "expires": "2026-12-13T03:00:59.778660+00:00",
+      "field_reasons": {
+        "dimensions_mm": {
+          "product_page": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T03:00:59.778660+00:00",
+      "url": "https://learn.adafruit.com/adafruit-metro-esp32-s3"
     },
     "adafruit-sparkle-motion": {
       "board": "adafruit-sparkle-motion",
