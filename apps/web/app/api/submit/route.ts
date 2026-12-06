@@ -7,6 +7,7 @@
 // Cloudflare Turnstile verified server-side, the repo
 // must exist and be public, and an open submission for the same repo is returned instead of
 // duplicated. Inert until GitHub, Turnstile and shared quota storage are configured.
+import { withEspAtlasGuard } from "../../../lib/browtux.ts";
 import { cleanBoardsHint, clientIp, issueBody, issueTitle, parseRepoUrl, SUBMIT_ACTION } from "../../../lib/submit.ts";
 import { takeSubmissionSlot } from "../../../lib/submit-quota.ts";
 
@@ -43,14 +44,14 @@ async function gh(path: string, token: string, init: RequestInit = {}): Promise<
   });
 }
 
-export async function POST(request: Request) {
+export const POST = withEspAtlasGuard(async (request: Request) => {
   try {
     return await submit(request);
   } catch {
     // Network timeouts and malformed provider responses must not expose upstream details.
     return json({ error: "submission service unavailable; try again later" }, 502);
   }
-}
+});
 
 async function submit(request: Request) {
   const token = process.env.SUBMIT_GITHUB_TOKEN;

@@ -22,7 +22,9 @@ test("esp-atlas form grants preserve legitimate, refresh, double-click, binding 
   globalThis.fetch = async (input, init={}) => {
     const url=String(input); const body=init.body ? JSON.parse(String(init.body)) : {};
     if(url==="https://guard.test/api/check"){
-      guardBodies.push(body); if(body.operation==="issue"){const token=`v1.current.${String(++serial).padStart(86,"a")}.${"b".repeat(43)}`;issued.set(token,body.context);return Response.json({status:"issued",token,expires_at:2_100_000_000},{status:201});}
+      guardBodies.push(body);
+      if(!body.operation){return Response.json({mode:"observe",action:"allow",would_block:false,status:200,reasons:[],stats:{requests:1,distinct_paths:1}});}
+      if(body.operation==="issue"){const token=`v1.current.${String(++serial).padStart(86,"a")}.${"b".repeat(43)}`;issued.set(token,body.context);return Response.json({status:"issued",token,expires_at:2_100_000_000},{status:201});}
       if(forceExpired)return Response.json({status:"expired"},{status:410});
       if(issued.get(body.token)!==body.context)return Response.json({status:"invalid"},{status:400});
       if(used.has(body.token))return Response.json({status:"replayed"},{status:409}); used.add(body.token);
@@ -45,7 +47,9 @@ test("esp-atlas form grants preserve legitimate, refresh, double-click, binding 
 });
 
 test("form grant origin is supplemental and cross-site signals are rejected", async (t) => {
-  const old=Object.fromEntries(names.map(n=>[n,process.env[n]]));t.after(()=>{for(const n of names)old[n]===undefined?delete process.env[n]:process.env[n]=old[n]});
+  const old=Object.fromEntries(names.map(n=>[n,process.env[n]])); const realFetch = globalThis.fetch;
+  t.after(()=>{ globalThis.fetch = realFetch; for(const n of names)old[n]===undefined?delete process.env[n]:process.env[n]=old[n]; });
+  globalThis.fetch = async () => Response.json({mode:"observe",action:"allow",would_block:false,status:200,reasons:[],stats:{requests:1,distinct_paths:1}});
   Object.assign(process.env,{RESEND_API_KEY:"re_test",NEWSLETTER_SIGNING_SECRET:SECRET,NEWSLETTER_FROM:"news@example.test",NEWSLETTER_SITE_URL:"https://esp-atlas.test",KV_REST_API_URL:"https://kv.test",KV_REST_API_TOKEN:"kv",VERCEL_ENV:"production",BROWTUX_ENDPOINT:"https://guard.test/api/check",BROWTUX_SITE:"esp_atlas_test",BROWTUX_KEY:"k".repeat(32)});
   const b={...BOARD,sig:signBoard(BOARD,SECRET)};const r=await issuePOST(new Request("https://esp-atlas.test/api/form-grant",{method:"POST",headers:{"content-type":"application/json",origin:"https://evil.test","x-real-ip":"198.51.100.2"},body:JSON.stringify({action:"newsletter_signup",board:b.id,board_name:b.name,board_sig:b.sig})}));assert.equal(r.status,403);
 });

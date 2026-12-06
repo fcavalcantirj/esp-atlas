@@ -1,11 +1,23 @@
 // Minimal browtux HTTP web-guard integration for esp-atlas ingress.
 // Only pseudonymous metadata (site, method, pathname, HMAC client ID) is sent to the
 // external Go decision service; bodies, query strings, cookies, and auth headers stay local.
+//
+// Routing placement (T13 latency fix):
+// - Non-/api/* pages & probes are guarded by proxy.ts (global Routing Middleware).
+// - Exact /api/* routes are guarded in-region (iad1, co-located with the defender and Redis)
+//   by withEspAtlasGuard (Next.js Route Handlers) and api/index.py BrowtuxASGIMiddleware
+//   (Python FastAPI rewrites), eliminating a cross-region double round-trip on every API call
+//   while keeping every active ingress guarded once.
+import { createHmac } from "node:crypto";
 import { ipAddress } from "@vercel/functions";
-import { createWebGuard, type Decision, type Mode } from "@browtux/web-guard";
+import { createWebGuard, type Decision, type GuardTiming, type Mode } from "@browtux/web-guard";
 
+// Exclude only exact reserved static assets plus exact lowercase /api/* routes that are
+// guarded in-region in iad1 by Next.js Route Handlers and api/index.py ASGI middleware.
+// Keep /api/newsletter* (isolated by SPEC-monetization.md §5) and lookalikes (/api, /API/*,
+// /%61pi/*, /faviconXico, /_next/staticish) guarded by proxy.ts.
 export const BROWTUX_MATCHER_PATTERN =
-  "/((?!_next/static(?:/|$)|_next/image(?:/|$)|favicon\\.ico$|icon\\.svg$|og-default\\.png$|board-images/cardputer\\.avif$).*)";
+  "/((?!api/(?!newsletter(?:/|$))|_next/static(?:/|$)|_next/image(?:/|$)|favicon\\.ico$|icon\\.svg$|og-default\\.png$|board-images/cardputer\\.avif$).*)";
 
 export const BROWTUX_EXCLUDED_STATIC_ASSETS = [
   "/_next/static/*",
@@ -20,8 +32,11 @@ const EXCLUDED_PATH_RE =
   /^\/(?:_next\/static(?:\/|$)|_next\/image(?:\/|$)|favicon\.ico$|icon\.svg$|og-default\.png$|board-images\/cardputer\.avif$)/;
 
 const CORRELATION_ID_RE = /^[a-zA-Z0-9._-]{1,64}$/;
+const SITE_RE = /^[a-zA-Z0-9_-]{1,64}$/;
 const DEFAULT_TIMEOUT_MS = 1500;
 const MAX_LOG_PATH_LEN = 128;
+
+export type GuardLayer = "proxy" | "route_handler";
 
 export interface BrowtuxEnv {
   [key: string]: string | undefined;
@@ -32,6 +47,7 @@ export interface BrowtuxEnv {
   BROWTUX_VERCEL_BYPASS?: string;
   BROWTUX_TIMEOUT_MS?: string;
   BROWTUX_ALLOW_LOOPBACK_HTTP?: string;
+  VERCEL_URL?: string;
 }
 
 export interface BrowtuxTelemetryRecord {
@@ -49,6 +65,9 @@ export interface BrowtuxTelemetryRecord {
   path: string;
   host: string;
   guard_ms: number;
+  guard_layer: GuardLayer;
+  store_ms?: number;
+  store_ops?: number;
   config_error?: boolean;
   correlation_id?: string;
 }
@@ -57,14 +76,53 @@ export interface EspAtlasGuardOptions {
   fetch?: typeof fetch;
   identify?: (request: Request) => string | undefined | Promise<string | undefined>;
   log?: (record: BrowtuxTelemetryRecord) => void;
+  guardLayer?: GuardLayer;
 }
 
 export interface EspAtlasGuard {
-  inspect(request: Request): Promise<{ decision: Decision; response: Response | null }>;
+  inspect(request: Request): Promise<{ decision: Decision; response: Response | null; timing?: GuardTiming }>;
 }
 
 export function isExcludedStaticPath(pathname: string): boolean {
   return EXCLUDED_PATH_RE.test(pathname);
+}
+
+/** Exact lowercase /api/* routes (except monetization-isolated /api/newsletter*) are guarded in-region (iad1). */
+export function isApiRegionalGuardedPath(pathname: string): boolean {
+  return pathname.startsWith("/api/") && pathname !== "/api/newsletter" && !pathname.startsWith("/api/newsletter/");
+}
+
+/** Whether proxy.ts Routing Middleware intercepts this path. */
+export function isProxyGuardedPath(pathname: string): boolean {
+  return !isExcludedStaticPath(pathname) && !isApiRegionalGuardedPath(pathname);
+}
+
+/** Cryptographic server-only proof for esp-atlas SSR self-fetches to its own VERCEL_URL /api/*. */
+export function createInternalSsrProof(
+  method: string,
+  pathname: string,
+  host: string,
+  env: BrowtuxEnv = process.env,
+  nowEpochSeconds = Math.floor(Date.now() / 1000),
+): string | undefined {
+  const key = env.BROWTUX_KEY ?? "";
+  const site = (env.BROWTUX_SITE ?? "").trim();
+  const normalizedHost = host.trim().toLowerCase();
+  const normalizedMethod = method.trim().toUpperCase();
+  if (
+    key.length < 32 ||
+    !SITE_RE.test(site) ||
+    !normalizedHost ||
+    (normalizedMethod !== "GET" && normalizedMethod !== "HEAD") ||
+    !pathname.startsWith("/api/")
+  ) {
+    return undefined;
+  }
+  const ts = String(nowEpochSeconds);
+  const sig = createHmac("sha256", key)
+    .update(`browtux-internal-ssr-v1\n${site}\n${normalizedHost}\n${normalizedMethod}\n${pathname}\n${ts}`)
+    .digest("hex");
+  return `${ts}.${sig}`;
 }
 
 export function resolveMode(raw?: string): Mode {
@@ -114,7 +172,7 @@ function safePathname(requestUrl: string): { pathname: string; host: string } {
   }
 }
 
-function unavailableResult(mode: Mode | "invalid"): { decision: Decision; response: Response | null } {
+function unavailableResult(mode: Mode | "invalid"): { decision: Decision; response: Response | null; timing: GuardTiming } {
   const failClosed = mode !== "observe";
   const decision: Decision = {
     mode: mode === "observe" ? "observe" : "enforce",
@@ -131,7 +189,7 @@ function unavailableResult(mode: Mode | "invalid"): { decision: Decision; respon
         { status: 503, headers: { "cache-control": "no-store", "retry-after": "1" } },
       )
     : null;
-  return { decision, response };
+  return { decision, response, timing: { store_ms: null, store_ops: null } };
 }
 
 function emitTelemetry(
@@ -141,6 +199,8 @@ function emitTelemetry(
   mode: Mode | "invalid",
   decision: Decision,
   guardMs: number,
+  guardLayer: GuardLayer,
+  timing?: GuardTiming,
   configError?: boolean,
 ): void {
   try {
@@ -161,6 +221,9 @@ function emitTelemetry(
       path: pathname,
       host,
       guard_ms: guardMs,
+      guard_layer: guardLayer,
+      ...(typeof timing?.store_ms === "number" ? { store_ms: timing.store_ms } : {}),
+      ...(typeof timing?.store_ops === "number" ? { store_ops: timing.store_ops } : {}),
       ...(configError ? { config_error: true } : {}),
       ...(correlationId ? { correlation_id: correlationId } : {}),
     };
@@ -172,6 +235,7 @@ function emitTelemetry(
 
 export function createEspAtlasGuard(env: BrowtuxEnv = process.env, options: EspAtlasGuardOptions = {}): EspAtlasGuard {
   const log = options.log ?? defaultLog;
+  const guardLayer: GuardLayer = options.guardLayer ?? "proxy";
   const siteLabel = (env.BROWTUX_SITE ?? "").trim() || "unconfigured";
 
   let mode: Mode | "invalid";
@@ -183,7 +247,7 @@ export function createEspAtlasGuard(env: BrowtuxEnv = process.env, options: EspA
     return {
       async inspect(request: Request) {
         const result = unavailableResult(mode);
-        emitTelemetry(log, request, siteLabel, mode, result.decision, 0, true);
+        emitTelemetry(log, request, siteLabel, mode, result.decision, 0, guardLayer, result.timing, true);
         return result;
       },
     };
@@ -208,7 +272,7 @@ export function createEspAtlasGuard(env: BrowtuxEnv = process.env, options: EspA
     return {
       async inspect(request: Request) {
         const result = unavailableResult(mode);
-        emitTelemetry(log, request, siteLabel, mode, result.decision, 0, true);
+        emitTelemetry(log, request, siteLabel, mode, result.decision, 0, guardLayer, result.timing, true);
         return result;
       },
     };
@@ -219,14 +283,13 @@ export function createEspAtlasGuard(env: BrowtuxEnv = process.env, options: EspA
       const started = performance.now();
       const result = await inner.inspect(request);
       const guardMs = Math.max(0, Math.round(performance.now() - started));
-      emitTelemetry(log, request, siteLabel, mode, result.decision, guardMs);
+      emitTelemetry(log, request, siteLabel, mode, result.decision, guardMs, guardLayer, result.timing);
       return result;
     },
   };
 }
 
-let cachedKey: string | null = null;
-let cachedGuard: EspAtlasGuard | null = null;
+const cachedGuards = new Map<GuardLayer, { key: string; guard: EspAtlasGuard }>();
 
 function envCacheKey(env: BrowtuxEnv): string {
   // Never includes the raw secret value in logs; used strictly in-memory for cache invalidation.
@@ -244,11 +307,25 @@ function envCacheKey(env: BrowtuxEnv): string {
 export async function inspectEspAtlasRequest(
   request: Request,
   env: BrowtuxEnv = process.env,
-): Promise<{ decision: Decision; response: Response | null }> {
+  guardLayer: GuardLayer = "proxy",
+): Promise<{ decision: Decision; response: Response | null; timing?: GuardTiming }> {
   const key = envCacheKey(env);
-  if (!cachedGuard || cachedKey !== key) {
-    cachedGuard = createEspAtlasGuard(env);
-    cachedKey = key;
+  let entry = cachedGuards.get(guardLayer);
+  if (!entry || entry.key !== key) {
+    entry = { key, guard: createEspAtlasGuard(env, { guardLayer }) };
+    cachedGuards.set(guardLayer, entry);
   }
-  return cachedGuard.inspect(request);
+  return entry.guard.inspect(request);
+}
+
+/** Wraps a Next.js Route Handler to run browtux inspection in-region (iad1) before handler logic. */
+export function withEspAtlasGuard<Args extends unknown[]>(
+  handler: (request: Request, ...args: Args) => Response | Promise<Response>,
+  env: BrowtuxEnv = process.env,
+): (request: Request, ...args: Args) => Promise<Response> {
+  return async (request: Request, ...args: Args) => {
+    const { response } = await inspectEspAtlasRequest(request, env, "route_handler");
+    if (response) return response;
+    return handler(request, ...args);
+  };
 }

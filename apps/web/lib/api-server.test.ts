@@ -103,3 +103,25 @@ test("dataOrThrow hands a detail page its data and throws on anything else, so I
   });
   assert.throws(() => dataOrThrow({ status: "not_found" }, "Recipes"), { message: "Recipes unavailable: not found" });
 });
+
+test("serverApiHeaders attaches internal SSR proof only to own VERCEL_URL /api/* paths", () => {
+  const keys = ["VERCEL_ENV", "VERCEL_URL", "VERCEL_AUTOMATION_BYPASS_SECRET", "BROWTUX_KEY", "BROWTUX_SITE"] as const;
+  const previous = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
+  try {
+    process.env.VERCEL_ENV = "production";
+    process.env.VERCEL_URL = "esp-atlas-self-flowcoders.vercel.app";
+    process.env.VERCEL_AUTOMATION_BYPASS_SECRET = "test-only-bypass";
+    process.env.BROWTUX_KEY = "synthetic-ssr-signing-key-at-least-32-chars";
+    process.env.BROWTUX_SITE = "esp_atlas_prod";
+    const hdrs = serverApiHeaders("https://esp-atlas-self-flowcoders.vercel.app/api", "/parts/m5stick-s3?foo=bar") as Record<string, string>;
+    assert.equal(hdrs["x-vercel-protection-bypass"], "test-only-bypass");
+    assert.match(hdrs["x-browtux-internal-ssr"], /^\d{10,12}\.[a-f0-9]{64}$/);
+    assert.equal(serverApiHeaders("https://esp-atlas.com/api", "/parts/m5stick-s3"), undefined);
+  } finally {
+    for (const key of keys) {
+      const value = previous[key];
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+});

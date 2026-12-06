@@ -20,6 +20,7 @@
 // branch on, so a cold/unreachable Python function degrades to the client-side
 // fallback instead of a 500.
 import type { BrandPage, Example, Facets, Firmware, PartDetail, PartRecord, Recipe, Status } from "@/lib/api";
+import { createInternalSsrProof } from "./browtux.ts";
 import { DEFAULT_SORT } from "./firmware-sort.ts";
 import { apiQueryString, type FirmwareFacets, type FirmwareQuery } from "./firmware-filters.ts";
 import type { BootBoard } from "@/lib/troubleshooter";
@@ -73,13 +74,19 @@ export function serverApiBase(): string {
  * server-side reads of its own API carry the automation bypass Vercel injects into every deployment. The
  * header goes to exactly that origin — https://$VERCEL_URL/api — and nowhere else: never to the alias,
  * API_INTERNAL_URL, NEXT_PUBLIC_API_URL or another host. */
-export function serverApiHeaders(base = serverApiBase()): HeadersInit | undefined {
+export function serverApiHeaders(base = serverApiBase(), apiPath?: string): HeadersInit | undefined {
   const deployment = process.env.VERCEL_URL;
   const secret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
   const env = process.env.VERCEL_ENV;
   if ((env !== "preview" && env !== "production") || !deployment || !secret) return undefined;
   if (base !== `https://${deployment}/api`) return undefined;
-  return { "x-vercel-protection-bypass": secret };
+  const headers: Record<string, string> = { "x-vercel-protection-bypass": secret };
+  if (apiPath) {
+    const pathname = `/api${apiPath.split("?")[0]}`;
+    const proof = createInternalSsrProof("GET", pathname, deployment);
+    if (proof) headers["x-browtux-internal-ssr"] = proof;
+  }
+  return headers;
 }
 
 /** `next build` renders whatever it can, but the deployment's own API is not running yet: a catalog read
@@ -98,7 +105,7 @@ async function attempt<T>(path: string, timeoutMs: number): Promise<ServerFetchR
   const base = serverApiBase();
   const res = await fetch(`${base}${path}`, {
     next: catalogCachePolicy(path),
-    headers: serverApiHeaders(base),
+    headers: serverApiHeaders(base, path),
     redirect: "error",          // a redirect would carry the bypass header to wherever it points
     signal: AbortSignal.timeout(timeoutMs),
   });
