@@ -543,6 +543,55 @@
       "timestamp": "2026-12-05T18:00:59.695397+00:00",
       "url": "https://docs.m5stack.com/en/core/StickS3"
     },
+    "um-tinys3": {
+      "board": "um-tinys3",
+      "expires": "2026-12-13T05:01:00.816112+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T05:01:00.816112+00:00",
+      "url": "https://esp32s3.com/tinys3.html"
+    },
+    "waveshare-esp32-s3-rlcd-42": {
+      "board": "waveshare-esp32-s3-rlcd-42",
+      "expires": "2026-12-13T05:01:00.816112+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "source_gated"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T05:01:00.816112+00:00",
+      "url": "https://docs.waveshare.com/ESP32-S3-RLCD-4.2"
+    },
+    "waveshare-esp32-s3-touch-lcd-349": {
+      "board": "waveshare-esp32-s3-touch-lcd-349",
+      "expires": "2026-12-13T05:01:00.816112+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "source_gated"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T05:01:00.816112+00:00",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49"
+    },
     "xiao-esp32c3": {
       "board": "xiao-esp32c3",
       "expires": "2026-12-12T18:00:59.695397+00:00",
