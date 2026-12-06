@@ -44,6 +44,7 @@ notes:
 getting_started: https://learn.sparkfun.com/tutorials/esp32-s2-thing-plus-hookup-guide
 images:
   pinout: https://cdn.sparkfun.com/assets/learn_tutorials/1/6/6/0/ESP32-S2_thing_plus_graphical_datasheet.png
+  photo: https://www.sparkfun.com/media/catalog/product/1/7/17743-SparkFun_Thing_Plus_-_ESP32-S2_WROOM-01.jpg
 platformio_definitions:
 - id: sparkfun_esp32s2_thing_plus
   platform_package: platformio/espressif32@8.0.0
@@ -85,6 +86,9 @@ sources:
 - field: platformio_definitions
   url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/sparkfun_esp32s2_thing_plus.json
   verified: '2026-11-22'
+- field: images
+  url: https://www.sparkfun.com/sparkfun-thing-plus-esp32-s2-wroom.html
+  verified: '2026-12-06'
 ---
 
 # SparkFun Thing Plus - ESP32-S2 WROOM
