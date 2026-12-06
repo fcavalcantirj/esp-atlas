@@ -162,3 +162,71 @@ test("a 360 px phone has no sideways scroll and every control in the first two s
     .map((el) => `${(el.getAttribute("aria-label") ?? el.textContent ?? "").trim().slice(0, 30)} (${Math.round(el.getBoundingClientRect().height)} px)`), 2 * 780);
   expect(small).toEqual([]);
 });
+
+// The owner's phone (2026-12-06): 375 css px, DPR 3, A+ font scale 1.125, dark. The phone block kept the desktop comp's
+// three columns: panes 67/83/117 px, text at 11.6 px, every line wrapping ("all tramped, misaligned"). The approved
+// design stacks the panes as rows, frames both selects in one column, and keeps every console text at 0.75rem or more.
+test.describe("the owner's phone", () => {
+  test.use({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: "dark" });
+
+  test("the owner's phone: 375 css px, font scale 1.125, dark", async ({ page }, info) => {
+    test.skip(info.project.name !== "mobile", "phone layout");
+    await page.addInitScript(() => {
+      localStorage.setItem("esp-atlas:font-scale", "1.125");
+      localStorage.setItem("theme", "dark");                       // next-themes' key
+    });
+    await open(page);
+    await hydrated(page);
+    const m = await page.evaluate(() => {
+      const root = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const rect = (el: Element) => el.getBoundingClientRect();
+      // Rendered lines of an element's text: distinct tops of its text fragments (independent of line-height).
+      const lines = (el: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const tops = [...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top));
+        return tops.filter((t, i) => tops.findIndex((u) => Math.abs(u - t) <= 2) === i).length;
+      };
+      const consoleEl = document.querySelector(".flash-console")!;
+      // Text people read: an element's own words or numbers (not the ▼ caret glyph, not the SVG wheel's asterisks).
+      const small = [...consoleEl.querySelectorAll("*")]
+        .filter((el) => !el.closest("svg") && el.checkVisibility()
+          && [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && /[\p{L}\p{N}]/u.test(n.textContent!)))
+        .map((el) => ({ el: `${el.tagName.toLowerCase()}.${el.className}`, px: parseFloat(getComputedStyle(el).fontSize) }))
+        .filter((e) => e.px < 0.75 * root - 0.01);
+      const selects = [...consoleEl.querySelectorAll(".console-slot select")]
+        .map((s) => ({ left: Math.round(rect(s).left), border: getComputedStyle(s).borderTopWidth }));
+      const action = consoleEl.querySelector("summary.flash-action-summary");
+      return {
+        root,
+        cols: [...consoleEl.querySelectorAll(".console-col")].map((c) => ({ left: Math.round(rect(c).left), top: Math.round(rect(c).top) })),
+        small,
+        oneLine: [...consoleEl.querySelectorAll(".console-leaders li, .console-recipe-line")].filter((el) => el.checkVisibility())
+          .map((el) => ({ text: el.textContent!.trim(), lines: lines(el) })).filter((e) => e.lines > 1),
+        liveLines: lines(consoleEl.querySelector(".console-live")!),
+        actionBottom: action ? Math.round(rect(action).bottom) : null,
+        scrollWidth: document.documentElement.scrollWidth,
+        selects,
+      };
+    });
+    expect(m.root).toBeCloseTo(16.875, 2);                           // the A+ scale is applied
+    // (a) the three panes stack: same left, each below the one before
+    expect.soft(m.cols, "panes stack").toHaveLength(3);
+    expect.soft(new Set(m.cols.map((c) => c.left)).size, "panes share a left edge").toBe(1);
+    expect.soft(m.cols[0].top < m.cols[1].top && m.cols[1].top < m.cols[2].top, `pane tops increase ${JSON.stringify(m.cols)}`).toBe(true);
+    // (b) no console text below 0.75rem
+    expect.soft(m.small, "console text below 0.75rem").toEqual([]);
+    // (c) each board leader and the recipe line fit on one line
+    expect.soft(m.oneLine, "lines that wrap").toEqual([]);
+    // (d) the live line takes at most three lines
+    expect.soft(m.liveLines, "live line lines").toBeLessThanOrEqual(3);
+    // (e) the flash action is in the first screen; no sideways scroll
+    expect.soft(m.actionBottom, "flash action bottom").not.toBeNull();
+    expect.soft(m.actionBottom!, "flash action bottom").toBeLessThanOrEqual(812);
+    expect.soft(m.scrollWidth, "page width").toBeLessThanOrEqual(375);
+    // (f) both selects in one column, both framed
+    expect.soft(m.selects, "two selects").toHaveLength(2);
+    expect.soft(new Set(m.selects.map((s) => s.left)).size, `selects share a left edge ${JSON.stringify(m.selects)}`).toBe(1);
+    expect.soft(m.selects.map((s) => s.border), "select frames").toEqual(["1px", "1px"]);
+  });
+});
