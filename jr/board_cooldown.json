@@ -1,5 +1,25 @@
 {
   "by_board": {
+    "adafruit-feather-esp32-c6": {
+      "board": "adafruit-feather-esp32-c6",
+      "expires": "2026-12-13T12:00:59.824602+00:00",
+      "field_reasons": {
+        "dimensions_mm": {
+          "vendor": "doc_unreachable"
+        },
+        "download_mode": {
+          "learn_factory_reset": "no_pattern_match",
+          "manifest": "field_absent",
+          "vendor": "doc_unreachable"
+        },
+        "images": {
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T12:00:59.824602+00:00",
+      "url": "https://learn.adafruit.com/adafruit-esp32-c6-feather/factory-reset"
+    },
     "adafruit-metro-esp32-s3": {
       "board": "adafruit-metro-esp32-s3",
       "expires": "2026-12-13T03:00:59.778660+00:00",
