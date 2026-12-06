@@ -42,6 +42,24 @@
       "timestamp": "2026-12-06T18:01:09.495209+00:00",
       "url": null
     },
+    "adafruit-feather-esp32-s2-reverse-tft": {
+      "board": "adafruit-feather-esp32-s2-reverse-tft",
+      "expires": "2026-12-13T22:00:59.626256+00:00",
+      "field_reasons": {
+        "images": {
+          "product_page": "no_pattern_match",
+          "vendor": "doc_unreachable"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T22:00:59.626256+00:00",
+      "url": "https://www.adafruit.com/product/5345"
+    },
     "adafruit-metro-esp32-s3": {
       "board": "adafruit-metro-esp32-s3",
       "expires": "2026-12-13T03:00:59.778660+00:00",
@@ -849,6 +867,37 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-06T21:00:59.704134+00:00",
       "url": "https://learn.sparkfun.com/tutorials/iot-redboard-esp32-development-board-hookup-guide"
+    },
+    "sparkfun-thing-plus-esp32-s2-wroom": {
+      "board": "sparkfun-thing-plus-esp32-s2-wroom",
+      "expires": "2026-12-13T22:00:59.626256+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T22:00:59.626256+00:00",
+      "url": "https://learn.sparkfun.com/tutorials/esp32-s2-thing-plus-hookup-guide"
+    },
+    "sparkfun-thing-plus-esp32-s3": {
+      "board": "sparkfun-thing-plus-esp32-s3",
+      "expires": "2026-12-13T22:00:59.626256+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-06T22:00:59.626256+00:00",
+      "url": null
     },
     "um-feathers3": {
       "board": "um-feathers3",
