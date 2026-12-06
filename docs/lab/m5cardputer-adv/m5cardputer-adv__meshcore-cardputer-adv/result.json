@@ -1,0 +1,15 @@
+{
+ "as_of": "2026-12-03",
+ "asset_url": "https://github.com/sosprz/meshcore-cardputer-adv/releases/download/v1.15.81/M5Stack_Cardputer_ADV_companion_radio_ble-v1.15.81-35d04b56-merged.bin",
+ "board": "m5cardputer-adv",
+ "board_serial": "70:AF:09:DF:B4:FC",
+ "capture_seconds": 30,
+ "log": "20261203T134038Z.log",
+ "offset": "0x0",
+ "recipe": "m5cardputer-adv__meshcore-cardputer-adv",
+ "resets": 1,
+ "run": "20261203T134038Z",
+ "sha256": "74f4434d225fdc2831f39bbc29f6ff04448cde2eab62f94b5535af66ceee3741",
+ "status": "boots",
+ "version": "v1.15.81"
+}
