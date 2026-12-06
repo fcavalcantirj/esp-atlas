@@ -1,31 +1,5 @@
 {
   "by_board": {
-    "adafruit-feather-esp32-s3-reverse-tft": {
-      "board": "adafruit-feather-esp32-s3-reverse-tft",
-      "expires": "2026-12-06T06:00:35.690782+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-11-29T06:00:35.690782+00:00",
-      "url": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather"
-    },
-    "adafruit-feather-esp32-s3-tft": {
-      "board": "adafruit-feather-esp32-s3-tft",
-      "expires": "2026-12-06T06:00:35.690782+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-11-29T06:00:35.690782+00:00",
-      "url": null
-    },
     "adafruit-metro-esp32-s3": {
       "board": "adafruit-metro-esp32-s3",
       "expires": "2026-12-13T03:00:59.778660+00:00",
@@ -82,6 +56,42 @@
       "timestamp": "2026-12-06T01:00:59.744270+00:00",
       "url": null
     },
+    "beetle-esp32-c3": {
+      "board": "beetle-esp32-c3",
+      "expires": "2026-12-13T06:01:01.209922+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "no_pattern_match",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T06:01:01.209922+00:00",
+      "url": "https://wiki.dfrobot.com/dfr0868"
+    },
+    "beetle-esp32-c6": {
+      "board": "beetle-esp32-c6",
+      "expires": "2026-12-13T06:01:01.209922+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "no_pattern_match"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "no_manifest",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T06:01:01.209922+00:00",
+      "url": "https://wiki.dfrobot.com/dfr1117"
+    },
     "elecrow-crowpanel-esp32-s3-579-epaper": {
       "board": "elecrow-crowpanel-esp32-s3-579-epaper",
       "expires": "2026-12-12T17:01:01.022994+00:00",
@@ -130,6 +140,24 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-04T22:00:59.976323+00:00",
       "url": "https://wiki.dfrobot.com/dfr0654"
+    },
+    "firebeetle-2-esp32-s3": {
+      "board": "firebeetle-2-esp32-s3",
+      "expires": "2026-12-13T06:01:01.209922+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "corroboration_only",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T06:01:01.209922+00:00",
+      "url": "https://wiki.dfrobot.com/dfr0975"
     },
     "freenove-esp32-wrover": {
       "board": "freenove-esp32-wrover",
