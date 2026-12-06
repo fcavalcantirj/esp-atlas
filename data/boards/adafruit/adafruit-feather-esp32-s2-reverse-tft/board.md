@@ -58,6 +58,10 @@ download_mode:
     Press and hold the BOOT/DFU button down. Don''t let go of it yet! Press and release
     the Reset button. You should still have the BOOT/DFU button pressed while you
     do this. Now you can release the BOOT/DFU button'
+dimensions_mm:
+- 52.0
+- 23.0
+- 9.7
 sources:
 - field: '*'
   url: https://www.adafruit.com/product/5345
@@ -85,6 +89,9 @@ sources:
   verified: '2026-11-22'
 - field: download_mode
   url: https://learn.adafruit.com/esp32-s2-reverse-tft-feather/factory-reset
+  verified: '2026-12-06'
+- field: dimensions_mm
+  url: https://www.adafruit.com/product/5345
   verified: '2026-12-06'
 ---
 
