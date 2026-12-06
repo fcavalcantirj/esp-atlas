@@ -1,0 +1,29 @@
+{
+ "calls": 7,
+ "errors": 0,
+ "fetched": "2026-12-05",
+ "notes": [],
+ "ref": "main",
+ "repo": "stedrow/birdnetgo-m5stack-atom-echo-rtsp-mic",
+ "resolved": {
+  "boards": [
+   "m5atom-lite"
+  ],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "m5stack-atom",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-atom",
+   "url": "https://github.com/stedrow/birdnetgo-m5stack-atom-echo-rtsp-mic/blob/main/platformio.ini#L13"
+  }
+ ]
+}
