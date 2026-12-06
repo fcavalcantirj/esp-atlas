@@ -1,10 +1,10 @@
 // Server wiring for the newsletter (SPEC-monetization.md §4): the config from env, the Resend mailer (send-only) and the
 // subscriber store built from it. Null when the owner has not set the env secrets or the store: then no form renders
 // and the routes answer 503 (or land on the error page).
-import { createResend } from "./resend";
-import { createStore } from "./store";
-import { newsletterConfig, type NewsletterConfig } from "./handlers";
-import { signBoard } from "./token";
+import { createResend } from "./resend.ts";
+import { createStore } from "./store.ts";
+import { newsletterConfig, type NewsletterConfig } from "./handlers.ts";
+import { signBoard } from "./token.ts";
 
 export function serverNewsletter(): {
   cfg: NewsletterConfig;

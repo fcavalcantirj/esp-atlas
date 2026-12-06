@@ -31,6 +31,7 @@ export default function NewsletterSignup({ boards, surface }: { boards: SignupBo
   const ref = useRef<HTMLFormElement>(null);
   const shown = useRef(false);
   const consent = useRef<HTMLInputElement>(null);
+  const inFlight = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -53,14 +54,23 @@ export default function NewsletterSignup({ boards, surface }: { boards: SignupBo
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!board) return;
+    if (inFlight.current) return;
+    inFlight.current = true;
     const data = new FormData(e.currentTarget);
     setState("sending");
     try {
+      const grantResponse = await fetch("/api/form-grant", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "newsletter_signup", board: board.id, board_name: board.name, board_sig: board.sig }),
+      });
+      if (grantResponse.status !== 201) { setState("error"); return; }
+      const grantBody = await grantResponse.json() as { grant?: unknown };
+      if (typeof grantBody.grant !== "string") { setState("error"); return; }
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ email: data.get("email"), board: board.id, board_name: board.name, board_sig: board.sig,
-          consent: data.get("consent") === "on", website: data.get("website") ?? "" }),
+          consent: data.get("consent") === "on", website: data.get("website") ?? "", grant: grantBody.grant }),
       });
       if (res.status === 202) {
         setState("check_inbox");
@@ -70,6 +80,8 @@ export default function NewsletterSignup({ boards, surface }: { boards: SignupBo
       }
     } catch {
       setState("error");
+    } finally {
+      inFlight.current = false;
     }
   }
 
