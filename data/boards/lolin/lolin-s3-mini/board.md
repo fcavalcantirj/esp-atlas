@@ -3,7 +3,7 @@ id: lolin-s3-mini
 type: board
 brand: lolin
 name: LOLIN S3 mini
-seo_title: "LOLIN S3 mini pinout \u2014 ESP32-S3, 27 IO, 4MB flash, 2MB PSRAM"
+seo_title: LOLIN S3 mini pinout — ESP32-S3, 27 IO, 4MB flash, 2MB PSRAM
 soc: esp32-s3
 flash_mb: 4
 psram_mb: 2
@@ -41,6 +41,7 @@ notes:
 getting_started: https://www.wemos.cc/en/latest/s3/s3_mini.html
 images:
   pinout: https://www.wemos.cc/en/latest/_images/s3_mini_v1.0.0_2_16x16.jpg
+  photo: https://www.wemos.cc/en/latest/_images/s3_mini_v1.0.0_1_16x16.jpg
 sources:
 - field: '*'
   url: https://www.wemos.cc/en/latest/s3/s3_mini.html
@@ -60,6 +61,9 @@ sources:
 - field: images.pinout
   url: https://www.wemos.cc/en/latest/_images/s3_mini_v1.0.0_2_16x16.jpg
   verified: '2026-09-30'
+- field: images
+  url: https://www.wemos.cc/en/latest/s3/s3_mini.html
+  verified: '2026-12-06'
 ---
 
 # LOLIN S3 mini
