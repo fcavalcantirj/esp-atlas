@@ -16,9 +16,10 @@
 // Inert (503) until REVALIDATE_SECRET is set in the deployment.
 import { revalidateTag } from "next/cache";
 import { CATALOG_TAG } from "@/lib/api-server";
+import { withEspAtlasGuard } from "@/lib/browtux";
 import { authorizeRevalidate } from "@/lib/revalidate-auth";
 
-export async function POST(request: Request) {
+export const POST = withEspAtlasGuard(async (request: Request) => {
   const verdict = authorizeRevalidate(request.headers.get("authorization"), process.env.REVALIDATE_SECRET);
   if (verdict === "unconfigured") {
     return Response.json({ error: "revalidation not configured" }, { status: 503 });
@@ -28,4 +29,4 @@ export async function POST(request: Request) {
   }
   revalidateTag(CATALOG_TAG, { expire: 0 });
   return Response.json({ revalidated: true, tag: CATALOG_TAG, now: Date.now() });
-}
+});

@@ -16,14 +16,17 @@ import sys
 import time
 from pathlib import Path
 
-_BUNDLE = Path(__file__).resolve().parent / "_bundle"
+_HERE = Path(__file__).resolve().parent
+_BUNDLE = _HERE / "_bundle"
 sys.path.insert(0, str(_BUNDLE))
+sys.path.insert(0, str(_HERE))
 os.environ.setdefault("ESP_ATLAS_REPO_ROOT", str(_BUNDLE))
 # The bundled data/ never changes within a deployment: parse each file once per process
 # (esp_atlas_core.frontmatter; 2026-11-21, uncached pages took 2.3-3.9 s re-parsing ~640 files per request).
 os.environ.setdefault("ESP_ATLAS_IMMUTABLE_DATA", "1")
 
 from fastapi import FastAPI, Request  # noqa: E402
+from _browtux_guard import BrowtuxASGIMiddleware  # noqa: E402
 from esp_atlas_api.main import app as _inner_app  # noqa: E402
 from esp_atlas_api.settings import resolve_db_path  # noqa: E402
 from esp_atlas_core.index_build import build_index  # noqa: E402
@@ -32,7 +35,7 @@ _db = Path(resolve_db_path())
 if not _db.exists():
     build_index(db_path=_db)
 
-app = FastAPI()
+_fastapi_app = FastAPI()
 
 _telemetry_logger = logging.getLogger("esp_atlas.api_telemetry")
 _telemetry_logger.setLevel(logging.INFO)
@@ -57,7 +60,7 @@ def _looks_programmatic(request: Request) -> bool:
     return True
 
 
-@app.middleware("http")
+@_fastapi_app.middleware("http")
 async def _log_request_telemetry(request: Request, call_next):
     start = time.monotonic()
     response = await call_next(request)
@@ -77,4 +80,7 @@ async def _log_request_telemetry(request: Request, call_next):
     return response
 
 
-app.mount("/api", _inner_app)
+_fastapi_app.mount("/api", _inner_app)
+
+# Run browtux guard in-region (iad1) at the outermost ASGI boundary before FastAPI routing/telemetry.
+app = BrowtuxASGIMiddleware(_fastapi_app)

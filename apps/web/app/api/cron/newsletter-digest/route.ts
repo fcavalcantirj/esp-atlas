@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { withEspAtlasGuard } from "@/lib/browtux";
 import { fetchAllPartsResult, fetchAllRecipes, fetchFirmwareList } from "@/lib/api-server";
 import { handleDigest, parseSeen, type DigestCatalog } from "@/lib/newsletter/digest";
 
@@ -30,7 +31,7 @@ async function loadCatalog(): Promise<DigestCatalog | null> {
   };
 }
 
-export async function GET(request: Request) {
+export const GET = withEspAtlasGuard(async (request: Request) => {
   const reply = await handleDigest({
     env: process.env,
     authorization: request.headers.get("authorization"),
@@ -40,4 +41,4 @@ export async function GET(request: Request) {
     loadCatalog,
   });
   return Response.json(reply.body, { status: reply.status, headers: { "cache-control": "no-store" } });
-}
+});

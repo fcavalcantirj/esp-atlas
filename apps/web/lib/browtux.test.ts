@@ -1,15 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import {
   BROWTUX_MATCHER_PATTERN,
   createEspAtlasGuard,
+  createInternalSsrProof,
+  isApiRegionalGuardedPath,
   isExcludedStaticPath,
+  isProxyGuardedPath,
   resolveMode,
   resolveTimeoutMs,
   resolveTrustedClientIp,
   sanitizeCorrelationId,
+  withEspAtlasGuard,
   type BrowtuxEnv,
   type BrowtuxTelemetryRecord,
 } from "./browtux.ts";
@@ -256,4 +260,77 @@ test("sanitizeCorrelationId rejects unsafe characters and oversize values", () =
   assert.equal(sanitizeCorrelationId("bad\r\ninject"), undefined);
   assert.equal(sanitizeCorrelationId("x".repeat(65)), undefined);
   assert.equal(sanitizeCorrelationId(null), undefined);
+});
+
+test("regional /api/ split preserves single-count coverage across proxy, Next route handlers, and Python ASGI", () => {
+  assert.equal(isApiRegionalGuardedPath("/api/health"), true);
+  assert.equal(isApiRegionalGuardedPath("/api/parts/m5stick-s3"), true);
+  assert.equal(isProxyGuardedPath("/api/health"), false);
+
+  // Bare /api and lookalikes must stay guarded by proxy.ts.
+  for (const proxyPath of ["/", "/api", "/API/health", "/%61pi/health", "/apiish/health", "/.env", "/parts/m5stick-s3"]) {
+    assert.equal(isProxyGuardedPath(proxyPath), true, `expected proxy-guarded: ${proxyPath}`);
+  }
+
+  // Every Next.js API route handler must wrap its exported handlers with withEspAtlasGuard.
+  const apiRoot = join(import.meta.dirname, "..", "app", "api");
+  const routeFiles: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name === "route.ts") routeFiles.push(full);
+    }
+  };
+  walk(apiRoot);
+  assert.ok(routeFiles.length >= 9, `expected >= 9 route handlers, found ${routeFiles.length}`);
+  for (const file of routeFiles) {
+    const src = readFileSync(file, "utf8");
+    assert.ok(src.includes("withEspAtlasGuard("), `route handler missing withEspAtlasGuard: ${file}`);
+  }
+
+  // Python ASGI entrypoint must install BrowtuxASGIMiddleware.
+  const pyIndex = readFileSync(join(import.meta.dirname, "..", "api", "index.py"), "utf8");
+  assert.ok(pyIndex.includes("BrowtuxASGIMiddleware("));
+});
+
+test("store timing headers and route_handler layer are logged cleanly without leaking secrets", async () => {
+  const logs: BrowtuxTelemetryRecord[] = [];
+  const guard = createEspAtlasGuard(BASE_ENV, {
+    guardLayer: "route_handler",
+    log: (r) => logs.push(r),
+    fetch: async () =>
+      Response.json(okDecision(), {
+        headers: { "x-browtux-store-ms": "9", "x-browtux-store-ops": "1" },
+      }),
+  });
+  const res = await guard.inspect(
+    new Request("https://esp-atlas.com/api/consent-region", { headers: { "x-real-ip": "198.51.100.2" } }),
+  );
+  assert.equal(res.response, null);
+  assert.equal(logs[0].guard_layer, "route_handler");
+  assert.equal(logs[0].store_ms, 9);
+  assert.equal(logs[0].store_ops, 1);
+});
+
+test("withEspAtlasGuard stops Next route handler before execution when enforce fails closed", async () => {
+  let handlerCalls = 0;
+  const wrapped = withEspAtlasGuard(
+    async () => {
+      handlerCalls++;
+      return Response.json({ ok: true });
+    },
+    { ...BASE_ENV, BROWTUX_MODE: "enforce", BROWTUX_ENDPOINT: "http://insecure.example/api/check" },
+  );
+  const res = await wrapped(new Request("https://esp-atlas.com/api/submit", { method: "POST" }));
+  assert.equal(res.status, 503);
+  assert.equal(handlerCalls, 0);
+});
+
+test("createInternalSsrProof signs only GET/HEAD /api/* paths with configured server key", () => {
+  const proof = createInternalSsrProof("GET", "/api/parts/m5stick-s3", "esp-atlas-abc-flowcoders.vercel.app", BASE_ENV, 1796600000);
+  assert.match(proof ?? "", /^1796600000\.[a-f0-9]{64}$/);
+  assert.equal(createInternalSsrProof("POST", "/api/parts/m5stick-s3", "esp-atlas-abc-flowcoders.vercel.app", BASE_ENV, 1796600000), undefined);
+  assert.equal(createInternalSsrProof("GET", "/parts/m5stick-s3", "esp-atlas-abc-flowcoders.vercel.app", BASE_ENV, 1796600000), undefined);
+  assert.equal(createInternalSsrProof("GET", "/api/parts/m5stick-s3", "esp-atlas-abc-flowcoders.vercel.app", {}, 1796600000), undefined);
 });

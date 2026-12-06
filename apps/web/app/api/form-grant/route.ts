@@ -1,3 +1,4 @@
+import { withEspAtlasGuard } from "../../../lib/browtux.ts";
 import { createEspAtlasFormGrants, grantFailureResponse, NEWSLETTER_GRANT_ACTION, newsletterGrantContext } from "../../../lib/newsletter/form-grants.ts";
 import { serverNewsletter } from "../../../lib/newsletter/server.ts";
 import { BOARD_ID, verifyBoard } from "../../../lib/newsletter/token.ts";
@@ -13,7 +14,7 @@ function sameSiteSignal(request: Request, siteUrl: string): boolean {
   return true;
 }
 
-export async function POST(request: Request): Promise<Response> {
+export const POST = withEspAtlasGuard(async (request: Request): Promise<Response> => {
   const nl = serverNewsletter(); const grants = createEspAtlasFormGrants();
   if (!nl || !grants) return Response.json({ error: "unavailable" }, { status: 503 });
   if (!sameSiteSignal(request, nl.cfg.siteUrl)) return Response.json({ error: "origin" }, { status: 403 });
@@ -27,4 +28,4 @@ export async function POST(request: Request): Promise<Response> {
   const result = await grants.issue(request, { action: NEWSLETTER_GRANT_ACTION, method: "POST", context: newsletterGrantContext(board) });
   if (result.status !== "issued" || !result.token || !result.expiresAt) return grantFailureResponse(result);
   return Response.json({ grant: result.token, expires_at: result.expiresAt }, { status: 201, headers: { "cache-control": "private, no-store" } });
-}
+});
