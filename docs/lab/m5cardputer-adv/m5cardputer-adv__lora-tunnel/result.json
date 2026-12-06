@@ -1,0 +1,15 @@
+{
+ "as_of": "2026-12-03",
+ "asset_url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin",
+ "board": "m5cardputer-adv",
+ "board_serial": "70:AF:09:DF:B4:FC",
+ "capture_seconds": 30,
+ "log": "20261203T135825Z.log",
+ "offset": "0x0",
+ "recipe": "m5cardputer-adv__lora-tunnel",
+ "resets": 1,
+ "run": "20261203T135825Z",
+ "sha256": "78d90fb7e51dfa54770b6b319054965f2683c0bba747c6b4ddcf4341cfb5c48e",
+ "status": "boots",
+ "version": "v0.6.1"
+}

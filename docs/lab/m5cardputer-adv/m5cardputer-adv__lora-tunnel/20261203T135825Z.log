@@ -1,0 +1,27 @@
+# esp-atlas lab capture
+# recipe m5cardputer-adv__lora-tunnel board m5cardputer-adv serial 70:AF:09:DF:B4:FC
+# asset https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin
+# sha256 78d90fb7e51dfa54770b6b319054965f2683c0bba747c6b4ddcf4341cfb5c48e
+# run 20261203T135825Z status boots resets 1 capture 30s
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x403cd99f
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+LT AUDIO ready=1 before=229732 after=224960 min=224904
+LT KEYBOARD board=24 display_board=24 i2c_enabled=1 i2c_valid=1 i2c_port=1 i2c_sda=8 i2c_scl=9 rows_ok=1 rows=0x7F columns_ok=1 columns=0xFF cfg_ok=1 cfg=0x03
+LT HARDWARE target=cardputer-adv-lora1262 keyboard=1 cap=0 spi=1
+LT MEMORY phase=wifi_ready free=103216 largest=61428
+LT MEMORY phase=ble_ready free=56672 largest=31732
+LORA Tunnel 0.6.1 | flash 8388608 | PSRAM 0 | touch missing | SD missing
+Init display=1 writer=1 scanner=1 ready=1 free_heap=56672
+LT STATUS version=0.6.1 target=cardputer-adv-lora1262 uptime_ms=1620 ready=1 running=0 saving=0 sd=0 touch=0 lora=0 gps_chars=0 gps_fix=0 sats=0 wifi=0 ble=0 lora_rx=0 drops=0 errors=1 free_heap=56672 mode=wardriver matches=0 free_psram=0 quiet=0 min_internal=56580 largest_internal=31732 loop_stack=5664 writer_stack=4444 ui_p95_ms=0 ui_max_ms=0 ui_samples=0 upload=0 input_ok=1 cap_ok=0 init_writer=1 init_scanner=1 init_memory=1 scanner_stage=ready heap_hw=224928 heap_ui=187900 heap_config=187792 heap_before_scan=163348 audio_ok=1 tone_active=0 alerted=0 alert_full=0 alloc_hook=1 alloc_fail=0 upload_runs=0 upload_min_free=0 upload_largest=0 upload_stack=0 upload_check=0 upload_ready_free=0 upload_ready_block=0
+LT BATTERY mv=0 estimated_percent=-1
+LT CHAT owner=0 active=0 tx=0 identity_ready=0 contacts=0 inbox=0 pending=0 workspace=3616
+LT CHAT_ACTION accepted=0 dropped=0 dequeued=0 ignored_shutdown=0 last_action=4294967295 last_field=0 owner_before=0 owner_after=0
+LT CHAT_ENGINE starts=0 stops=0 tx_enable_requests=0 tx_enabled=0 tx_disable_requests=0 send_requests=0 send_queued=0 announce_requests=0 announce_queued=0 rx_frames=0 rx_text=0 rx_nodes=0 rx_receipts=0 tx_ok=0 tx_fail=0 radio_failures=0
+LT STORAGE failures=1 reason=1 operation=0 error=0 capture_failed=0
+LT RADIO mode=0 protocol=1 frequency_khz=0 bandwidth_hz=250000 sf=11 cr=5 sync=43 remaining_ms=0 switches=0 deferrals=0 timeouts=0 interruptions=0 mt_listen_ms=0 mc_listen_ms=0 mt_rx=0 mc_rx=0 decoded=0 other=0
