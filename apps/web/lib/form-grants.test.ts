@@ -20,7 +20,7 @@ test("esp-atlas form grants preserve legitimate, refresh, double-click, binding 
   const issued = new Map<string,string>(); const used = new Set<string>(); let serial=0, accepted=0, emails=0, forceExpired=false;
   const guardBodies: Record<string,unknown>[] = [];
   globalThis.fetch = async (input, init={}) => {
-    const url=String(input); const body=init.body ? JSON.parse(String(init.body)) : {}; 
+    const url=String(input); const body=init.body ? JSON.parse(String(init.body)) : {};
     if(url==="https://guard.test/api/check"){
       guardBodies.push(body); if(body.operation==="issue"){const token=`v1.current.${String(++serial).padStart(86,"a")}.${"b".repeat(43)}`;issued.set(token,body.context);return Response.json({status:"issued",token,expires_at:2_100_000_000},{status:201});}
       if(forceExpired)return Response.json({status:"expired"},{status:410});
