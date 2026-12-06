@@ -27,8 +27,8 @@ io:
     rail_ma_max: 500
 notes:
 - 4 MB flash, 2 MB PSRAM
-- 'Color 1.14" IPS TFT, 240x135 pixels, ST7789 chipset, mounted on the reverse (button)
-  side of the board'
+- Color 1.14" IPS TFT, 240x135 pixels, ST7789 chipset, mounted on the reverse (button)
+  side of the board
 - LiPoly battery with built-in USB-C charging; LC709203 I2C battery monitor
 - Three user tactile buttons (D0 -- also BOOT, D1, D2); NeoPixel with pin-controlled
   power; STEMMA QT connector with switchable power; On/Charge/User LEDs
@@ -50,6 +50,14 @@ platformio_definitions:
 - id: adafruit_feather_esp32s2_reversetft
   platform_package: https://github.com/pioarduino/platform-espressif32/releases/download/61.04.00/platform-espressif32.zip
   manifest_digest: a39fc57abf2387f13719726bd867f0d95bb512b57c6782cc23670774a71094cd
+download_mode:
+  mode: manual
+  steps: 'Entering the ROM bootloader is easy. Complete the following steps. Before
+    you start, make sure your ESP32-S2/S3 is plugged into USB port to your computer
+    using a data/sync cable. Charge-only cables will not work! To enter the bootloader:
+    Press and hold the BOOT/DFU button down. Don''t let go of it yet! Press and release
+    the Reset button. You should still have the BOOT/DFU button pressed while you
+    do this. Now you can release the BOOT/DFU button'
 sources:
 - field: '*'
   url: https://www.adafruit.com/product/5345
@@ -75,6 +83,9 @@ sources:
 - field: platformio_definitions
   url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_feather_esp32s2_reversetft.json
   verified: '2026-11-22'
+- field: download_mode
+  url: https://learn.adafruit.com/esp32-s2-reverse-tft-feather/factory-reset
+  verified: '2026-12-06'
 ---
 
 # Adafruit ESP32-S2 Reverse TFT Feather

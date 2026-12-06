@@ -43,6 +43,14 @@ notes:
 getting_started: https://learn.adafruit.com/adafruit-esp32-s2-tft-feather
 images:
   pinout: https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115
+download_mode:
+  mode: manual
+  steps: 'Entering the ROM bootloader is easy. Complete the following steps. Before
+    you start, make sure your ESP32-S2/S3 is plugged into USB port to your computer
+    using a data/sync cable. Charge-only cables will not work! To enter the bootloader:
+    Press and hold the BOOT/DFU button down. Don''t let go of it yet! Press and release
+    the Reset button. You should still have the BOOT/DFU button pressed while you
+    do this. Now you can release the BOOT/DFU button'
 sources:
 - field: '*'
   url: https://www.adafruit.com/product/5300
@@ -62,6 +70,9 @@ sources:
 - field: images.pinout
   url: https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115
   verified: '2026-09-30'
+- field: download_mode
+  url: https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset
+  verified: '2026-12-06'
 ---
 
 # Adafruit ESP32-S2 TFT Feather
