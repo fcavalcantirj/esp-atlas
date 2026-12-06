@@ -49,6 +49,7 @@ notes:
 getting_started: https://learn.sparkfun.com/tutorials/esp32-thing-hookup-guide
 images:
   pinout: https://cdn.sparkfun.com/assets/learn_tutorials/5/0/7/top-annotated.jpg
+  photo: https://www.sparkfun.com/media/catalog/product/1/3/13907-01.jpg
 sources:
 - field: '*'
   url: https://www.sparkfun.com/sparkfun-esp32-thing.html
@@ -83,6 +84,9 @@ sources:
 - field: images.pinout
   url: https://cdn.sparkfun.com/assets/learn_tutorials/5/0/7/top-annotated.jpg
   verified: '2026-09-30'
+- field: images
+  url: https://www.sparkfun.com/sparkfun-esp32-thing.html
+  verified: '2026-12-06'
 ---
 
 # SparkFun ESP32 Thing

@@ -52,6 +52,7 @@ usb_serial: ch340
 getting_started: https://learn.sparkfun.com/tutorials/iot-redboard-esp32-development-board-hookup-guide
 images:
   pinout: https://cdn.sparkfun.com/assets/learn_tutorials/2/2/5/7/BoardOutline.png
+  photo: https://www.sparkfun.com/media/catalog/product/E/S/ESP32_03.jpg
 platformio_definitions:
 - id: sparkfun_esp32_iot_redboard
   platform_package: platformio/espressif32@8.0.0
@@ -99,6 +100,9 @@ sources:
 - field: platformio_definitions
   url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/sparkfun_esp32_iot_redboard.json
   verified: '2026-11-22'
+- field: images
+  url: https://www.sparkfun.com/sparkfun-iot-redboard-esp32-development-board.html
+  verified: '2026-12-06'
 ---
 
 # SparkFun IoT RedBoard - ESP32 Development Board
