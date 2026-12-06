@@ -3171,11 +3171,13 @@
    "key": "resolver-3c85c6dc44efd38765becd29",
    "branch": "jr/research-resolver-3c85c6dc44efd38765becd29",
    "term": "resolver adafruit form_factor",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-05",
    "source": "gauge_gap",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2539"
+   ],
    "resolver": {
     "vendor": "adafruit",
     "field": "form_factor",
@@ -3219,7 +3221,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-12-06"
+   "last_attempt_on": "2026-12-06",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2539"
   }
  ]
 }

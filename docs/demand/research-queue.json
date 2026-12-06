@@ -2363,10 +2363,12 @@
   "resolver-3c85c6dc44efd38765becd29": {
    "term": "resolver adafruit form_factor",
    "source": "gauge_gap",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-05",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2539"
+   ],
    "snapshot": "docs/demand/resolver-report.json",
    "resolver": {
     "vendor": "adafruit",
