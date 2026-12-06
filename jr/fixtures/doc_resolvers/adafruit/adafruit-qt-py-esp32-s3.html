@@ -1,0 +1,2198 @@
+<!doctype html>
+<html lang="en-US" prefix="og: http://ogp.me/ns#" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <link rel="mask-icon" href="/assets/adafruit_favicon-fa25640e.svg" color="#000000">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon-5362a6c7.ico" />
+
+    <title>Overview | Adafruit QT Py ESP32-S3 | Adafruit Learning System</title>
+
+    
+
+<link rel="canonical" href="https://learn.adafruit.com/adafruit-qt-py-esp32-s3/overview" />
+
+<meta name="guide-title" content="Adafruit QT Py ESP32-S3">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@adafruit">
+<meta name="twitter:title" content="Adafruit QT Py ESP32-S3">
+<meta name="twitter:description" content="The cutest ESP32-S3!">
+<meta name="twitter:image:src" content="https://cdn-learn.adafruit.com/guides/images/000/003/608/medium800/5426-00.jpg">
+<meta name="twitter:domain" content="https://learn.adafruit.com">
+
+<meta property="og:site_name" content="Adafruit Learning System" />
+<meta property="og:title" content="Adafruit QT Py ESP32-S3" />
+<meta property="og:description" content="The ESP32-S3 has arrived in QT Py format - and what a great way to get started with this powerful new chip from Espressif! With dual 240 MHz cores, WiFi and BLE support, and native USB, this QT Py ..." />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://cdn-learn.adafruit.com/guides/images/000/003/608/medium800/5426-00.jpg" />
+<meta property="og:url" content="https://learn.adafruit.com/adafruit-qt-py-esp32-s3/overview" />
+
+<script type="application/ld+json" nonce="cnyz11z8tOV8Zwr/tGqCPQ==">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Adafruit QT Py ESP32-S3",
+    "description": "The ESP32-S3 has arrived in QT Py format - and what a great way to get started with this powerful new chip from Espressif! With dual 240 MHz cores, WiFi and BLE support, and native USB, this QT Py ...",
+    "image": "https://cdn-learn.adafruit.com/guides/images/000/003/608/medium800/5426-00.jpg",
+    "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-s3/overview",
+    "publisher": "Adafruit",
+    "datePublished": "2022-06-15T11:29:52-04:00",
+    "author": {
+      "@type": "Person",
+      "name": "Liz Clark"
+    }
+  }
+</script>
+
+
+  
+
+  <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="sgK2B3D4uquog_I1xKFrSvF43m9-z3-uXsQuWlbWMKTrDWM_zWYlRnro4ZD26Gqr23Am87ccSr2Sner2a_oy3g" />
+  <meta name="shop-uri" content="https://www.adafruit.com">
+  <link rel="alternate" type="application/atom+xml" title="ATOM" href="/feed" />
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/feed.rss" />
+  <link rel="stylesheet" href="/assets/application-7837b220.css" data-turbo-track="reload" media="screen" />
+  <link rel="preload" href="https://cdn-shop.adafruit.com/fonts/proximanova/proximanova-light-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://cdn-shop.adafruit.com/fonts/proximanova/proximanova-regular-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://cdn-shop.adafruit.com/fonts/proximanova/proximanova-semibold-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <script nonce="cnyz11z8tOV8Zwr/tGqCPQ==">
+  var dataLayer = [];
+  function gtag(){dataLayer.push(arguments);}
+</script>
+
+  <!-- Google Tag Manager -->
+  <script nonce="cnyz11z8tOV8Zwr/tGqCPQ==">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PRPXBQ6');</script>
+  <!-- End Google Tag Manager -->
+
+  <script nonce="cnyz11z8tOV8Zwr/tGqCPQ==">
+    gtag('js', new Date());
+  </script>
+
+    <script nonce="cnyz11z8tOV8Zwr/tGqCPQ==">
+    gtag("event", "view_item_list", {
+      item_list_id: "3608:24349",
+      item_list_name: "adafruit-qt-py-esp32-s3/overview",
+      items: [
+  {
+    "item_id": "5426",
+    "item_name": "Adafruit QT Py ESP32-S3 WiFi Dev Board with STEMMA QT",
+    "affiliation": "Featured Product"
+  },
+  {
+    "item_id": "5700",
+    "item_name": "Adafruit QT Py S3 with 2MB PSRAM WiFi Dev Board with STEMMA QT",
+    "affiliation": "Featured Product"
+  },
+  {
+    "item_id": "4493",
+    "item_name": "STEMMA Wired Potentiometer Breakout Board - 10K ohm Linear",
+    "affiliation": "Featured Product"
+  },
+  {
+    "item_id": "5027",
+    "item_name": "Adafruit MCP9808 High Accuracy I2C Temperature Sensor Breakout",
+    "affiliation": "Featured Product"
+  },
+  {
+    "item_id": "4399",
+    "item_name": "STEMMA QT / Qwiic JST SH 4-Pin Cable - 50mm Long",
+    "affiliation": "Featured Product"
+  },
+  {
+    "item_id": "4210",
+    "item_name": "STEMMA QT / Qwiic JST SH 4-pin Cable - 100mm Long",
+    "affiliation": "Featured Product"
+  }
+]
+    });
+
+  </script>
+
+
+  <meta name='viewport' content='initial-scale=1, viewport-fit=cover'>
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1"> -->
+
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <script type="application/ld+json" nonce="cnyz11z8tOV8Zwr/tGqCPQ==">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "url": "https://learn.adafruit.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://learn.adafruit.com/search?q={search_term}",
+        "query-input": "required name=search_term"
+      }
+    }
+  </script>
+    <script src="/assets/application-09c82fc3.js" data-turbo-track="reload" type="module" nonce="cnyz11z8tOV8Zwr/tGqCPQ=="></script>
+</head>
+
+<body class="application pages show production" data-rails-env="production">
+    <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PRPXBQ6"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="outer-wrapper">
+    <div id="inner-wrapper">
+      
+      <nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a data-turbo="false" href="#main-content-container">Skip to main content</a></li>
+      <li><a data-turbo="false" href="#article-body">Skip to article content</a></li>
+
+  </ul>
+</nav>
+
+
+        <div id="messaging-wrapper" class="messages-container" data-load="https://www.adafruit.com/api/multi_message.php"></div>
+
+
+      <header id="adafruit-header" aria-label="Adafruit header">
+  <div id="small-header">
+  <div class="first-row">
+      <nav aria-label="Adafruit applications menu">
+    <ul class="application-links">
+      <li><a aria-label="Adafruit Shop" href="https://www.adafruit.com">Shop</a></li>
+      <li class="selected"><a aria-label="Adafruit Learning System" href="https://learn.adafruit.com">Learn</a></li>
+      <li><a aria-label="Adafruit Blog" href="https://blog.adafruit.com">Blog</a></li>
+      <li><a aria-label="Adafruit Forums and Support" href="https://forums.adafruit.com">Forums</a></li>
+      <li><a aria-label="Adafruit IO, the internet of things" href="https://io.adafruit.com">IO</a></li>
+      <li><a aria-label="Adafruit Youtube Videos" href="https://www.youtube.com/adafruit/live">LIVE!</a></li>
+
+        <li><a aria-label="Adafruit product box subscription" href="https://www.adabox.com">AdaBox</a></li>
+    </ul>
+  </nav>
+
+  </div>
+
+  <div class="second-row">
+    <div class="row-content">
+      <div id="mobile-header-logo">
+        <a href="https://learn.adafruit.com">
+        <img id="small-logo" height="50" width="50" alt="Adafruit Logo" src="/logos/adafruit_logo_small.png?-1458964575708797333" />
+</a>      </div>
+
+      <button id="mobile-menu-button" class="c-hamburger c-hamburger--htx">
+        <span>toggle menu</span>
+      </button>
+
+      <div id="mobile-search-wrapper">
+        <form action="https://learn.adafruit.com/search" method="get">
+          <label for="mobile-search" style="display:none;">Search</label>
+
+          <input id="mobile-search" type="text" name="q" autocomplete="off"
+            data-app-id="W9DMM4OTH0"
+            data-app-key="28a76a2b87be38db12283ebda329425a"
+            data-app-index="learn_guides_production"
+            data-app-uri="https://learn.adafruit.com" />
+
+          <button type="submit" aria-label="Submit search"><i class="fa fa-search"></i></button>
+        </form>
+      </div>
+
+      <a id="mobile-header-cart" href="https://www.adafruit.com/shopping_cart">
+        <span class="small-cart-count" aria-live="polite">0</span>
+        <i class="fa fa-shopping-cart"></i>
+</a>    </div>
+  </div>
+
+  <nav id="small-header-nav">
+    <div id="small-menu">
+      <ul>
+          <li class="account-info">
+            <a href="/users/sign_in">Sign In</a> | <a href="https://accounts.adafruit.com/">Create Account</a>
+          </li>
+        <li><a href="https://adafruit-playground.com">Playground</a></li>
+          <li><a href="/guides/latest">New Guides</a></li>
+          <li><a href="/groups">Series</a></li>
+          <li><a href="https://www.adafruit.com/wishlists">Wishlists</a></li>
+          <li>
+            <a class="random-guide-link" aria-label="View a Random Guide" href="https://learn.adafruit.com/guides/random">
+  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+       viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+<g>
+  <g>
+    <path fill="currentColor" d="M478.578,244.475H278.047c-3.81,0-7.42,0.78-10.829,1.961l56.305-56.305c6.306-6.306,9.759-14.706,9.759-23.64
+      c0-8.935-3.454-17.335-9.759-23.64L190.282,9.609c-12.589-12.611-34.692-12.611-47.281,0L9.759,142.85
+      C3.454,149.156,0,157.556,0,166.491s3.454,17.335,9.759,23.64l133.242,133.242c6.306,6.306,14.683,9.759,23.64,9.759
+      c8.957,0,17.335-3.454,23.64-9.759l56.305-56.305c-1.181,3.409-1.961,7.019-1.961,10.829v200.531
+      c0,18.427,14.995,33.422,33.422,33.422h200.531c18.427,0,33.422-14.995,33.422-33.422V277.897
+      C512,259.47,497.005,244.475,478.578,244.475z M182.394,271.368c-4.345,4.345-10.049,6.506-15.753,6.506
+      s-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,248.552,191.106,262.679,182.394,271.368z M182.394,182.244c-4.345,4.345-10.049,6.506-15.753,6.506
+      c-5.704,0-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,159.428,191.106,173.554,182.394,182.244z M182.394,93.119c-4.345,4.345-10.049,6.506-15.753,6.506
+      c-5.704,0-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,70.303,191.106,84.429,182.394,93.119z M311.469,467.287c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281c12.277,0,22.281,9.982,22.281,22.281C333.75,457.305,323.746,467.287,311.469,467.287z
+       M311.469,333.6c-12.277,0-22.281-9.982-22.281-22.281c0-12.299,10.004-22.281,22.281-22.281c12.277,0,22.281,9.982,22.281,22.281
+      C333.75,323.618,323.746,333.6,311.469,333.6z M378.313,400.444c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281C400.594,390.462,390.59,400.444,378.313,400.444z
+       M445.156,467.287c-12.277,0-22.281-9.982-22.281-22.281c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281
+      C467.438,457.305,457.433,467.287,445.156,467.287z M445.156,333.6c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281C467.438,323.618,457.433,333.6,445.156,333.6z"/>
+  </g>
+</g>
+</svg>
+</a>
+          </li>
+      </ul>
+    </div>
+
+    <div id="mobile-search-results"></div>
+  </nav>
+</div>
+
+
+  <div id="large-header">
+    <nav class="first-row" aria-label="Adafruit main site">
+      <div class="row-content">
+          <nav aria-label="Adafruit applications menu">
+    <ul class="application-links">
+      <li><a aria-label="Adafruit Shop" href="https://www.adafruit.com">Shop</a></li>
+      <li class="selected"><a aria-label="Adafruit Learning System" href="https://learn.adafruit.com">Learn</a></li>
+      <li><a aria-label="Adafruit Blog" href="https://blog.adafruit.com">Blog</a></li>
+      <li><a aria-label="Adafruit Forums and Support" href="https://forums.adafruit.com">Forums</a></li>
+      <li><a aria-label="Adafruit IO, the internet of things" href="https://io.adafruit.com">IO</a></li>
+      <li><a aria-label="Adafruit Youtube Videos" href="https://www.youtube.com/adafruit/live">LIVE!</a></li>
+
+        <li><a aria-label="Adafruit product box subscription" href="https://www.adabox.com">AdaBox</a></li>
+    </ul>
+  </nav>
+
+
+        <div id="account">
+            <span class="sign-out"><a href="/users/sign_in">Sign In</a></span>
+          <div class="cart">
+            <a aria-label="Shopping Cart, 0 items" aria-live="polite" href="https://www.adafruit.com/shopping_cart">
+              <i class="fa fa-shopping-cart"></i> 0
+</a>          </div>
+        </div>
+      </div>
+    </nav>
+
+    <nav class="second-row" aria-label="Adafruit Learn application">
+      <div class="row-content">
+        <div class="left-content">
+          <div id="logo">
+            <a title="Adafruit Learning System" href="https://learn.adafruit.com">
+              <img alt="Adafruit Logo" src="/logos/logo_2x.png?-1458964575708797333" />
+</a>          </div>
+          <ul class="main-nav-links">
+            <li class="dropdown with-overlay">
+              <button class="dropdown-label nav-link" aria-haspopup="true">Explore & Learn</button>
+              <div class="dropdown-container">
+                <div class="dropdown-content" tabindex="-1">
+                    <div class="flyout">
+      <div class="three-panels">
+        <div class="first-column">
+          <div class="content-header">
+            <span class="title">Learn Categories</span>
+          </div>
+          <div class="categories">
+            <ul>
+                <li>
+                  <a href="https://learn.adafruit.com/category/3d-printing">3D Printing</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/adabox">AdaBox</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/adafruit-products">Adafruit Products</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/arduino">Arduino Compatibles</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/breakout-boards">Breakout Boards</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/circuit-playground">Circuit Playground</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/circuitpython">CircuitPython</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/clue">CLUE</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/community-support">Community Support</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/components">Components</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/crickit">Crickit</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/customer-projects">Customer &amp; Partner Projects</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/development-boards">Development Boards</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/educators">Educators</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/el">EL Wire/Tape/Panel</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/feather">Feather</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/gaming-1">Gaming</a>
+                </li>
+            </ul>
+            <ul>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/hacks">Hacks</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/internet-of-things-iot">Internet of Things - IOT</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/lcds-and-displays">LCDs &amp; Displays</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/leds">LEDs</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/machine-learning">Machine Learning</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/makecode">MakeCode</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/maker-business">Maker Business</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/micro-bit">micro:bit</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/microcontrollers">Microcontrollers</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/programming">Programming</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/raspberry-pi">Raspberry Pi</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/robotics">Robotics &amp; CNC</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/sensors">Sensors</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/stemma">STEMMA</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/tools">Tools</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/trellis">Trellis</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/wearables">Wearables</a>
+                  </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="middle-column">
+        </div>
+
+        <div class="last-column hide-md">
+          <section class="image-content-card">
+  <img loading="lazy" aria-hidden="true" alt="Explore, Groups to get your gears turning" src="https://learn.adafruit.com/assets/headlines/stemma-690676c3.jpg" />
+
+  <div class="text">
+    <div class="main">
+      <span>Explore</span>
+    </div>
+
+    <div class="tagline">
+      <span>Groups to get your gears turning</span>
+    </div>
+  </div>
+
+  <div class="button">
+    <a title="Groups to get your gears turning, Explore" href="https://learn.adafruit.com/explore">Explore Groups</a>
+  </div>
+</section>
+
+      </div>
+    </div>
+  </div>
+
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-link">
+              <a class="new-guides-link" href="https://learn.adafruit.com/guides/latest">New Guides</a>
+            </li>
+            <li class="nav-link">
+              <a href="https://adafruit-playground.com">Playground</a>
+            </li>
+            <li class="nav-link">
+              <a class="random-guide-link" aria-label="View a Random Guide" href="https://learn.adafruit.com/guides/random">
+  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+       viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+<g>
+  <g>
+    <path fill="currentColor" d="M478.578,244.475H278.047c-3.81,0-7.42,0.78-10.829,1.961l56.305-56.305c6.306-6.306,9.759-14.706,9.759-23.64
+      c0-8.935-3.454-17.335-9.759-23.64L190.282,9.609c-12.589-12.611-34.692-12.611-47.281,0L9.759,142.85
+      C3.454,149.156,0,157.556,0,166.491s3.454,17.335,9.759,23.64l133.242,133.242c6.306,6.306,14.683,9.759,23.64,9.759
+      c8.957,0,17.335-3.454,23.64-9.759l56.305-56.305c-1.181,3.409-1.961,7.019-1.961,10.829v200.531
+      c0,18.427,14.995,33.422,33.422,33.422h200.531c18.427,0,33.422-14.995,33.422-33.422V277.897
+      C512,259.47,497.005,244.475,478.578,244.475z M182.394,271.368c-4.345,4.345-10.049,6.506-15.753,6.506
+      s-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,248.552,191.106,262.679,182.394,271.368z M182.394,182.244c-4.345,4.345-10.049,6.506-15.753,6.506
+      c-5.704,0-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,159.428,191.106,173.554,182.394,182.244z M182.394,93.119c-4.345,4.345-10.049,6.506-15.753,6.506
+      c-5.704,0-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,70.303,191.106,84.429,182.394,93.119z M311.469,467.287c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281c12.277,0,22.281,9.982,22.281,22.281C333.75,457.305,323.746,467.287,311.469,467.287z
+       M311.469,333.6c-12.277,0-22.281-9.982-22.281-22.281c0-12.299,10.004-22.281,22.281-22.281c12.277,0,22.281,9.982,22.281,22.281
+      C333.75,323.618,323.746,333.6,311.469,333.6z M378.313,400.444c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281C400.594,390.462,390.59,400.444,378.313,400.444z
+       M445.156,467.287c-12.277,0-22.281-9.982-22.281-22.281c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281
+      C467.438,457.305,457.433,467.287,445.156,467.287z M445.156,333.6c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281C467.438,323.618,457.433,333.6,445.156,333.6z"/>
+  </g>
+</g>
+</svg>
+</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="right-content">
+            <div class="search-wrapper">
+              <div id="search-info" data-page=""
+                data-app-id="W9DMM4OTH0"
+                data-app-key="28a76a2b87be38db12283ebda329425a"
+                data-app-index="learn_guides_production"
+                data-app-uri="https://learn.adafruit.com"></div>
+              <div id="search"></div>
+              <i class="fa fa-search"></i>
+            </div>
+        </div>
+
+      </div>
+    </nav>
+  </div>
+</header>
+
+      <turbo-frame id="flash"></turbo-frame>
+      <main id="main-content">
+        <div id="main-content-container" tabindex="-1">
+
+            <div class="toolbar-primary ">
+    <div class="content">
+      <div class="left-content">
+        <div class="breadcrumbs" aria-label="Breadcrumbs">
+          <a href="https://learn.adafruit.com/"><i class='fa fa-home' role='img' title="Learn home"></i></a>
+
+            <i class="fa fa-chevron-right separator"></i>
+            <a href="/adafruit-qt-py-esp32-s3">Adafruit QT Py ESP32-S3</a> <i class="fa fa-chevron-right separator"></i> Overview
+        </div>
+      </div>
+
+      <div class="right-content">
+        
+      </div>
+    </div>
+  </div>
+
+
+          
+
+
+
+<article id="content-wrapper" lang="en" class="" data-page-id="24349" data-guide-id="3608">
+
+  
+
+  <header aria-label="Guide information" class="title-header">
+  <h1 class="title">Adafruit QT Py ESP32-S3</h1>
+  <p>The cutest ESP32-S3!</p>
+  <div class="details">
+      <div style="background-color: #00b3ff" class="user-image blinka-avatar"></div>
+
+      <div class="metadata">
+          <div class="byline">
+    by
+    <a aria-label="Guide author" data-turbo="false" href="/u/BlitzCityDIY">Liz Clark</a>
+
+  </div>
+
+        <div class="updated">
+            published June 15, 2022, last edited April 20, 2026<br>
+    last major update July 11, 2023
+
+        </div>
+        <div class="small">
+          posted in <a href="/category/adafruit-products">Adafruit Products</a>
+<a href="/category/arduino">Arduino Compatibles</a>
+  <a href="/category/internet-of-things-iot">Internet of Things - IOT</a>/
+<a href="/category/wireless">Wireless</a>
+<a href="/category/circuitpython">CircuitPython</a>
+<a href="/category/stemma">STEMMA</a>
+
+        </div>
+      </div>
+  </div>
+
+  <div class="buttons">
+
+    <span id="guide-favorite" class="button">
+  <span data-controller="modals">
+    <a data-action="click-&gt;modals#show" class="bg-btn-secondary" aria-label="Select to Save this guide." href="/guides/3608/favorites">
+      <i class="fa fa-bookmark-o"></i> Save
+</a>    <div class="dialog-container modal"
+     id="favorites-modal"
+     data-modals-target="modal"
+     aria-labelledby="dialog-title"
+     aria-hidden="true">
+  <div class="dialog-overlay" data-a11y-dialog-hide></div>
+  <div class="dialog-content dialog-small">
+    <div class="dialog-header">
+      <div>
+      <h5 class="dialog-title">New Favorite</h5>
+      </div>
+      <a href="#" class="dialog-close" data-a11y-dialog-hide="favorites-modal" aria-label="Close this dialog window">&times;</a>
+    </div>
+    <div class="dialog-body">
+        <p>Please <a href="/users/sign_in">sign in</a> to include this guide in your list of favorites.</p>
+        <p>You will be redirected back to this guide once you <a href="/users/sign_in">sign in</a>, and can then save this guide as one of your favorites.</p>
+    </div>
+    <div class="dialog-footer">
+      <a href="#" class="dialog-close" data-a11y-dialog-hide="favorites-modal" aria-label="Close this dialog window">Close</a>
+    </div>
+  </div><!-- /.modal-content -->
+</div><!-- /.modal -->
+
+  </span>
+</span>
+
+
+    <span class="button">
+  <a class="bg-btn-secondary remote-modal" data-remote="true" data-method="get" href="/guides/3608/user_page_associations/new">
+    <i class="fa fa-link"></i> Link Note
+</a></span>
+
+
+
+      <a class="bg-btn-secondary button" href="https://cdn-learn.adafruit.com/downloads/pdf/adafruit-qt-py-esp32-s3.pdf">
+          <i class="fa fa-download"></i> Download
+</a>
+  </div>
+</header>
+
+
+  <div class="left-sidebar-layout" role="region" aria-label="Page content">
+    <div class="sidebar">
+  <nav aria-label="Guide navigation">
+      <div class="data-group">
+        <ul class="nested-page-list" aria-label="Guide pages">
+           <li class='parent' data-controller="collapse">
+
+        <a class="published active" aria-current="page" href="/adafruit-qt-py-esp32-s3/overview">Overview</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-qt-py-esp32-s3/pinouts">Pinouts</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-qt-py-esp32-s3/update-tinyuf2-bootloader-for-circuitpython-10-4mb-boards-only">Update TinyUF2 Bootloader for CircuitPython 10 and Later</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+    <button name="button" type="button" data-action="click-&gt;collapse#toggle" aria-label="Toggle child pages" aria-controls="page-24400-children" aria-expanded="false" class="collapsed-icon collapsed"></button>
+
+        <a class="published " href="/adafruit-qt-py-esp32-s3/circuitpython-2">CircuitPython</a>
+
+
+        <ul id="page-24400-children" class="collapse  page-child nav" data-collapse-target="content">
+          	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/install-uf2-bootloader">Install UF2 Bootloader</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/installing-mu-editor">Installing the Mu Editor</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/the-circuitpy-drive">The CIRCUITPY Drive</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/creating-and-editing-code">Creating and Editing Code</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/exploring-your-first-circuitpython-program">Exploring Your First CircuitPython Program</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/kattni-connecting-to-the-serial-console">Connecting to the Serial Console</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/interacting-with-the-serial-console">Interacting with the Serial Console</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/the-repl">The REPL</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/circuitpython-libraries">CircuitPython Libraries</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/circuitpython-documentation">CircuitPython Documentation</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/recommended-editors">Recommended Editors</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/advanced-serial-console-on-windows">Advanced Serial Console on Windows</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/advanced-serial-console-on-mac-and-linux">Advanced Serial Console on Mac</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/advanced-serial-console-on-linux">Advanced Serial Console on Linux</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/frequently-asked-questions">Frequently Asked Questions</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/troubleshooting">Troubleshooting</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/welcome-to-the-community">Welcome to the Community!</a>
+
+</li>
+
+</ul></li>
+ <li class='parent' data-controller="collapse">
+    <button name="button" type="button" data-action="click-&gt;collapse#toggle" aria-label="Toggle child pages" aria-controls="page-24418-children" aria-expanded="false" class="collapsed-icon collapsed"></button>
+
+        <a class="published " href="/adafruit-qt-py-esp32-s3/circuitpython-essentials">CircuitPython Essentials</a>
+
+
+        <ul id="page-24418-children" class="collapse  page-child nav" data-collapse-target="content">
+          	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/blink">Blink</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/wifi-test-2">WiFi Test</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/digital-input">Digital Input</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/analog-in">Analog In</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/storage">Storage</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/i2c">I2C</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/capacitive-touch">Capacitive Touch</a>
+
+</li>
+
+</ul></li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-qt-py-esp32-s3/arduino-ide-setup-4mb-2mb-psram">Arduino IDE Setup - 4MB/2MB PSRAM</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+    <button name="button" type="button" data-action="click-&gt;collapse#toggle" aria-label="Toggle child pages" aria-controls="page-24442-children" aria-expanded="false" class="collapsed-icon collapsed"></button>
+
+        <a class="published " href="/adafruit-qt-py-esp32-s3/arduino-ide-setup-99bba7be-288a-490d-b27b-1e63d17882fc">Arduino IDE Setup - 8MB Flash/No PSRAM</a>
+
+
+        <ul id="page-24442-children" class="collapse  page-child nav" data-collapse-target="content">
+          	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/arduino-neopixel-blink">Arduino NeoPixel Blink</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/i2c-scan-test">I2C Scan Test</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/wifi-test">WiFi Test</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/usage-with-adafruit-io">Usage with Adafruit IO</a>
+
+</li>
+
+</ul></li>
+ <li class='parent' data-controller="collapse">
+    <button name="button" type="button" data-action="click-&gt;collapse#toggle" aria-label="Toggle child pages" aria-controls="page-24522-children" aria-expanded="false" class="collapsed-icon collapsed"></button>
+
+        <a class="published " href="/adafruit-qt-py-esp32-s3/wippersnapper-setup">WipperSnapper Setup</a>
+
+
+        <ul id="page-24522-children" class="collapse  page-child nav" data-collapse-target="content">
+          	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/wippersnapper-usage">WipperSnapper Usage</a>
+
+</li>
+
+</ul></li>
+ <li class='parent' data-controller="collapse">
+    <button name="button" type="button" data-action="click-&gt;collapse#toggle" aria-label="Toggle child pages" aria-controls="page-25750-children" aria-expanded="false" class="collapsed-icon collapsed"></button>
+
+        <a class="published " href="/adafruit-qt-py-esp32-s3/wippersnapper-essentials">WipperSnapper Essentials</a>
+
+
+        <ul id="page-25750-children" class="collapse  page-child nav" data-collapse-target="content">
+          	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/neopixel-led-blink">NeoPixel LED Blink</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/read-a-push-button-2">Read a Push-button</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/analog-input">Analog Input</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-qt-py-esp32-s3/i2c-sensor">I2C Sensor</a>
+
+</li>
+
+</ul></li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-qt-py-esp32-s3/factory-reset">Factory Reset</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-qt-py-esp32-s3/downloads">Downloads</a>
+
+
+</li>
+
+        </ul>
+
+        <div class="single-page-spacer"></div>
+        <ul class="nested-page-list" aria-label="Guide resources">
+          <li>
+              <a href="/adafruit-qt-py-esp32-s3?view=all">Single page</a>
+          </li>
+          <li>
+                <div id="feedback_page_24349">
+      <a data-turbo-stream="true" class="feedback-link" title="Feedback? Corrections?" rel="nofollow" href="/feedback/new?page_id=24349">
+            Feedback?  Corrections?
+</a>    </div>
+
+          </li>
+          <li>
+            <a href="/adafruit-qt-py-esp32-s3.md?view=all">Text View</a>
+          </li>
+        </ul>
+      </div>
+
+    
+
+      <section class="list-with-header">
+        <div class="list-header">
+          Guide Products
+          <span class="view-all">
+            <a class="featured-products-link" href="/adafruit-qt-py-esp32-s3/featured_products">view all</a>
+          </span>
+        </div>
+
+        <ul class="small-product-list">
+            
+
+  <li class="small-product-content-card">
+    <input type="hidden" name="product_analytics_5426" id="product_analytics_5426" value="{
+  &quot;item_list_id&quot;: 3608,
+  &quot;item_list_name&quot;: &quot;adafruit-qt-py-esp32-s3&quot;,
+  &quot;items&quot;: {
+    &quot;item_id&quot;: 5426,
+    &quot;item_name&quot;: &quot;Adafruit QT Py ESP32-S3 WiFi Dev Board with STEMMA QT&quot;,
+    &quot;affiliation&quot;: &quot;Featured Product&quot;
+  }
+}" class="product-json" />
+
+    <div class="product-image">
+        <img class='image-preview product-asset' src='https://cdn-shop.adafruit.com/640x480/5426-00.jpg' loading='lazy' alt='Angled shot of small purple microcontroller.' />
+
+    </div>
+
+    <div class="product-details">
+        <span class="primary-badge">Primary</span>
+
+      <div>
+        <a class="product-title" href="https://www.adafruit.com/product/5426">Adafruit QT Py ESP32-S3 WiFi Dev Board with STEMMA QT</a>
+      </div>
+
+        <div class="product-price">$12.50</div>
+
+      <a id="5426-product" class="product-buy btn-primary " data-pid="5426" data-qty="1" data-name="Adafruit QT Py ESP32-S3 WiFi Dev Board with STEMMA QT" target="_blank" aria-live="polite" rel="noopener noreferrer" href="https://www.adafruit.com/product/5426">Add  to Cart</a>
+    </div>
+  </li>
+
+            
+
+  <li class="small-product-content-card">
+    <input type="hidden" name="product_analytics_5700" id="product_analytics_5700" value="{
+  &quot;item_list_id&quot;: 3608,
+  &quot;item_list_name&quot;: &quot;adafruit-qt-py-esp32-s3&quot;,
+  &quot;items&quot;: {
+    &quot;item_id&quot;: 5700,
+    &quot;item_name&quot;: &quot;Adafruit QT Py S3 with 2MB PSRAM WiFi Dev Board with STEMMA QT&quot;,
+    &quot;affiliation&quot;: &quot;Featured Product&quot;
+  }
+}" class="product-json" />
+
+    <div class="product-image">
+        <img class='image-preview product-asset' src='https://cdn-shop.adafruit.com/640x480/5700-06.jpg' loading='lazy' alt='Angled shot of purple, square-shaped microcontroller.' />
+
+    </div>
+
+    <div class="product-details">
+        <span class="primary-badge">Primary</span>
+
+      <div>
+        <a class="product-title" href="https://www.adafruit.com/product/5700">Adafruit QT Py S3 with 2MB PSRAM WiFi Dev Board with STEMMA QT</a>
+      </div>
+
+        <div class="product-price">$12.50</div>
+
+      <a id="5700-product" class="product-buy btn-primary " data-pid="5700" data-qty="1" data-name="Adafruit QT Py S3 with 2MB PSRAM WiFi Dev Board with STEMMA QT" target="_blank" aria-live="polite" rel="noopener noreferrer" href="https://www.adafruit.com/product/5700">Add  to Cart</a>
+    </div>
+  </li>
+
+            
+
+  <li class="small-product-content-card">
+    <input type="hidden" name="product_analytics_4493" id="product_analytics_4493" value="{
+  &quot;item_list_id&quot;: 3608,
+  &quot;item_list_name&quot;: &quot;adafruit-qt-py-esp32-s3&quot;,
+  &quot;items&quot;: {
+    &quot;item_id&quot;: 4493,
+    &quot;item_name&quot;: &quot;STEMMA Wired Potentiometer Breakout Board - 10K ohm Linear&quot;,
+    &quot;affiliation&quot;: &quot;Featured Product&quot;
+  }
+}" class="product-json" />
+
+    <div class="product-image">
+          <video class="video-preview product-asset" preload="auto" muted="muted" loop="loop" playsinline poster="https://cdn-shop.adafruit.com/product-videos/640x480/4493-04.jpg" aria-hidden=true>
+      <source data-src="https://cdn-shop.adafruit.com/product-videos/640x480/4493-04.mp4">
+      <source data-src="https://cdn-shop.adafruit.com/product-videos/640x480/4493-04.webm" type="video/webm; codecs=vp8,vorbis">
+      Your browser does not support the video tag.
+    </video>
+  <img class='image-preview product-asset' src='https://cdn-shop.adafruit.com/product-videos/640x480/4493-04.jpg' loading='lazy' alt='Video of a white hand turning the knob on a STEMMA Wired Potentiometer Breakout Board connect to a breadboard. Color changes when the knob is twisted. ' />
+
+    </div>
+
+    <div class="product-details">
+        <span class="featured-badge">Featured</span>
+
+      <div>
+        <a class="product-title" href="https://www.adafruit.com/product/4493">STEMMA Wired Potentiometer Breakout Board - 10K ohm Linear</a>
+      </div>
+
+        <div class="product-price">$3.95</div>
+
+      <a id="4493-product" class="product-buy btn-primary " data-pid="4493" data-qty="1" data-name="STEMMA Wired Potentiometer Breakout Board - 10K ohm Linear" target="_blank" aria-live="polite" rel="noopener noreferrer" href="https://www.adafruit.com/product/4493">Add  to Cart</a>
+    </div>
+  </li>
+
+            
+
+  <li class="small-product-content-card">
+    <input type="hidden" name="product_analytics_5027" id="product_analytics_5027" value="{
+  &quot;item_list_id&quot;: 4061,
+  &quot;item_list_name&quot;: &quot;adafruit-esp32-c6-feather&quot;,
+  &quot;items&quot;: {
+    &quot;item_id&quot;: 5027,
+    &quot;item_name&quot;: &quot;Adafruit MCP9808 High Accuracy I2C Temperature Sensor Breakout&quot;,
+    &quot;affiliation&quot;: &quot;Featured Product&quot;
+  }
+}" class="product-json" />
+
+    <div class="product-image">
+        <img class='image-preview product-asset' src='https://cdn-shop.adafruit.com/640x480/5027-04.jpg' loading='lazy' alt='Top view of temperature sensor breakout above an OLED display FeatherWing. The OLED display reads &quot;MCP9808 Temp: 24.19ºC&quot;' />
+
+    </div>
+
+    <div class="product-details">
+        <span class="featured-badge">Featured</span>
+
+      <div>
+        <a class="product-title" href="https://www.adafruit.com/product/5027">Adafruit MCP9808 High Accuracy I2C Temperature Sensor Breakout</a>
+      </div>
+
+        <div class="product-price">$4.95</div>
+
+      <a id="5027-product" class="product-buy btn-primary " data-pid="5027" data-qty="1" data-name="Adafruit MCP9808 High Accuracy I2C Temperature Sensor Breakout" target="_blank" aria-live="polite" rel="noopener noreferrer" href="https://www.adafruit.com/product/5027">Add  to Cart</a>
+    </div>
+  </li>
+
+            
+
+  <li class="small-product-content-card">
+    <input type="hidden" name="product_analytics_4399" id="product_analytics_4399" value="{
+  &quot;item_list_id&quot;: 4170,
+  &quot;item_list_name&quot;: &quot;adafruit-sparkle-motion-mini&quot;,
+  &quot;items&quot;: {
+    &quot;item_id&quot;: 4399,
+    &quot;item_name&quot;: &quot;STEMMA QT / Qwiic JST SH 4-Pin Cable - 50mm Long&quot;,
+    &quot;affiliation&quot;: &quot;Featured Product&quot;
+  }
+}" class="product-json" />
+
+    <div class="product-image">
+        <img class='image-preview product-asset' src='https://cdn-shop.adafruit.com/640x480/4399-00.jpg' loading='lazy' alt='Angled of of JST SH 4-Pin Cable.' />
+
+    </div>
+
+    <div class="product-details">
+        <span class="featured-badge">Featured</span>
+
+      <div>
+        <a class="product-title" href="https://www.adafruit.com/product/4399">STEMMA QT / Qwiic JST SH 4-Pin Cable - 50mm Long</a>
+      </div>
+
+        <div class="product-price">$0.95</div>
+
+      <a id="4399-product" class="product-buy btn-primary " data-pid="4399" data-qty="1" data-name="STEMMA QT / Qwiic JST SH 4-Pin Cable - 50mm Long" target="_blank" aria-live="polite" rel="noopener noreferrer" href="https://www.adafruit.com/product/4399">Add  to Cart</a>
+    </div>
+  </li>
+
+            
+
+  <li class="small-product-content-card">
+    <input type="hidden" name="product_analytics_4210" id="product_analytics_4210" value="{
+  &quot;item_list_id&quot;: 2738,
+  &quot;item_list_name&quot;: &quot;hand-puppet-voice-and-eye-upgrade-with-monster-m4sk&quot;,
+  &quot;items&quot;: {
+    &quot;item_id&quot;: 4210,
+    &quot;item_name&quot;: &quot;STEMMA QT / Qwiic JST SH 4-pin Cable - 100mm Long&quot;,
+    &quot;affiliation&quot;: &quot;Featured Product&quot;
+  }
+}" class="product-json" />
+
+    <div class="product-image">
+        <img class='image-preview product-asset' src='https://cdn-shop.adafruit.com/640x480/4210-00.jpg' loading='lazy' alt='Angled shot of STEMMA QT / Qwiic JST SH 4-pin Cable.' />
+
+    </div>
+
+    <div class="product-details">
+        <span class="featured-badge">Featured</span>
+
+      <div>
+        <a class="product-title" href="https://www.adafruit.com/product/4210">STEMMA QT / Qwiic JST SH 4-pin Cable - 100mm Long</a>
+      </div>
+
+
+      <a id="4210-product" class="notify product-buy btn-primary " data-pid="4210" data-qty="1" data-name="STEMMA QT / Qwiic JST SH 4-pin Cable - 100mm Long" target="_blank" aria-live="polite" rel="noopener noreferrer" href="https://www.adafruit.com/product/4210">Out of Stock</a>
+    </div>
+  </li>
+
+
+          <li>
+            <a class="full-size" href="/adafruit-qt-py-esp32-s3/featured_products">
+              View product details
+              <i class="fa fa-chevron-right" aria-hidden="true"></i>
+</a>          </li>
+        </ul>
+      </section>
+
+  </nav>
+</div>
+
+
+    <div class="right-content" id="article-body" tabindex="-1">
+
+      <div class="badges headline-badges">
+      <div class="badge favorites-count " title="Saves" aria-label="This many users have saved this guide">
+        85
+      </div>
+
+
+    <div class="badge skill-level" title="Skill Level" aria-label="Guide skill level">
+      Beginner
+    </div>
+
+    <div class="badge skill-level" title="Guide Type" aria-label="Guide type">
+      Product guide
+    </div>
+
+  <turbo-frame id="display_reactions">
+    <span class="reactions">
+      <form action="/guides/3608/reactions/toggle_reaction" accept-charset="UTF-8" method="post"><input type="hidden" name="_method" value="put" /><input type="hidden" name="authenticity_token" value="c9eITs4g9iVG7ZtB_Uo50aZqAdjybvSCd1_qX8JAWPzeGccTT1aBxs5s2OjAss2uBz_8QXFers_4k3LsGt8z7Q" />
+            <span class="reaction">
+              <span class="emoji">😎</span>
+              <span class="count">2</span>
+            </span>
+</form>    </span>
+</turbo-frame>
+</div>
+
+
+        <h2>
+          <span id="overview">Overview</span>
+        </h2>
+
+        <div class="page-content">
+            <div class="" role="region" aria-label="Page content">
+        <figure class="element image-element">
+    <a href="/assets/123012">
+      
+        <img class="123012-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/123/012/small360/adafruit_products_5426-05.jpg?1690380299 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/012/medium640/adafruit_products_5426-05.jpg?1690380299 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/012/medium800/adafruit_products_5426-05.jpg?1690380299 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/012/large1024/adafruit_products_5426-05.jpg?1690380299 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/123/012/medium800/adafruit_products_5426-05.jpg?1690380299"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>The ESP32-S3 has arrived in QT Py format - and what a great way to get started with this powerful new chip from Espressif! With dual 240 MHz cores, WiFi and BLE support, and native USB, this QT Py is great for powering your IoT projects.</p>
+<p>The ESP32-S3&nbsp;is a highly-integrated, low-power, 2.4 GHz Wi-Fi System-on-Chip (SoC) solution that now has&nbsp;<strong>WiFi</strong><span>&nbsp;</span>and<span>&nbsp;</span><strong>BLE</strong><span>&nbsp;</span>support,<span>&nbsp;</span><strong>built-in native USB</strong>&nbsp;as well as some other interesting new technologies like Time of Flight distance measurements. With its state-of-the-art power and RF performance, this SoC is an ideal choice for a wide variety of application scenarios relating to the&nbsp;<a href="https://www.adafruit.com/category/342">Internet of Things (IoT)</a>,&nbsp;<a href="https://www.adafruit.com/category/65">wearable electronics</a>, and smart homes.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/123013">
+      
+        <img class="123013-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/123/013/small360/adafruit_products_5426-06.jpg?1690380311 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/013/medium640/adafruit_products_5426-06.jpg?1690380311 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/013/medium800/adafruit_products_5426-06.jpg?1690380311 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/013/large1024/adafruit_products_5426-06.jpg?1690380311 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/123/013/medium800/adafruit_products_5426-06.jpg?1690380311"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="alert-element alert-info" role="note">
+  <span class="alert-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 50a25 25 0 1 0 0-50 25 25 0 0 0 0 50zm0-37.5a2.338 2.338 0 0 1 2.344 2.344V25.78A2.338 2.338 0 0 1 25 28.125a2.338 2.338 0 0 1-2.344-2.344V14.844A2.338 2.338 0 0 1 25 12.5zm-3.125 21.875a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0z" fill="currentColor"/>
+</svg>
+</span>
+  <span class="visually-hidden">Text emphasized with a blue exclamation: </span>
+  <span class="alert-content">CircuitPython BLE is available on the 8MB Flash version of this board, but there is not currently room for BLE on the 4MB flash board. CircuitPython 10 is planned to support the 4MB boards.
+</span>
+</div>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>There are two versions of this board: 4MB Flash/2MB PSRAM or 8MB Flash/No PSRAM.&nbsp;</p>
+<p>With native USB, this board will let you upgrade your existing ESP32 projects. Native USB means it can act like a keyboard or a disk drive, and no external USB-to-Serial converter required. WiFi and BLE mean it's awesome for IoT projects.</p>
+<p><a href="https://www.adafruit.com/?q=qt+oled&amp;main_page=category&amp;cPath=1005&amp;sort=BestMatch">OLEDs</a>!&nbsp;<a href="https://www.adafruit.com/?q=qt+imu&amp;main_page=category&amp;cPath=1005&amp;sort=BestMatch">Inertial Measurement Units</a>!&nbsp;<a href="https://www.adafruit.com/?q=qt+sensor&amp;main_page=category&amp;cPath=1005&amp;sort=BestMatch">Sensors a-plenty</a>. All plug-and-play thanks to the innovative chainable design:&nbsp;<a href="https://www.sparkfun.com/qwiic">SparkFun Qwiic</a>-compatible&nbsp;<a href="https://learn.adafruit.com/introducing-adafruit-stemma-qt">STEMMA QT</a>&nbsp;connectors for the I2C bus so you don't even need to solder! Just plug in a compatible cable and attach it to your MCU of choice, and you’re ready to load up some software and measure some light.&nbsp;<a href="https://www.adafruit.com/product/4528">Seeed Grove I2C boards</a>&nbsp;will also work with <a href="https://www.adafruit.com/product/4528" target="_blank">this adapter cable</a>.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/123014">
+      
+        <img class="123014-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/123/014/small360/adafruit_products_5426-03.jpg?1690380323 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/014/medium640/adafruit_products_5426-03.jpg?1690380323 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/014/medium800/adafruit_products_5426-03.jpg?1690380323 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/014/large1024/adafruit_products_5426-03.jpg?1690380323 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/123/014/medium800/adafruit_products_5426-03.jpg?1690380323"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p><span>The board's pinout and shape are </span><a href="https://wiki.seeedstudio.com/Seeeduino-XIAO/">Seeed Xiao</a><span> compatible, with castellated pads, so you can solder it flat to a PCB. In addition to the QT connector, it also comes with an </span><strong>RGB NeoPixel</strong><span>&nbsp;(with controllable power pin to allow for ultra-low-power usage),&nbsp;</span><strong>a reset button</strong><span> (great for restarting your program&nbsp;or entering the bootloader), and a button on GPIO 0 for entering the ROM bootloader or for user input.</span></p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/123015">
+      
+        <img class="123015-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/123/015/small360/adafruit_products_5426-04.jpg?1690380356 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/015/medium640/adafruit_products_5426-04.jpg?1690380356 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/015/medium800/adafruit_products_5426-04.jpg?1690380356 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/015/large1024/adafruit_products_5426-04.jpg?1690380356 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/123/015/medium800/adafruit_products_5426-04.jpg?1690380356"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <p>The ESP32-S3 has a dual-core 240 MHz chip, so it is comparable to ESP32's dual-core. However, there is no Bluetooth<span>&nbsp;</span><strong>Classic<span>&nbsp;</span></strong>support, only Bluetooth LE. This chip is a great step up from the earlier ESP32-S2! There are two versions of this board and each has a different version of the ESP32-S3 chip. There is one version with 8 MB flash and no PSRAM, but it does have 512KB of SRAM, so its fine for use with CircuitPython support as long as massive buffers are not needed. The second version has 4MB flash and 2MB PSRAM, making it a great choice for CircuitPython. Both are also great for use in ESP-IDF or with Arduino support.</p>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/123016">
+      
+        <img class="123016-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/123/016/small360/adafruit_products_5426-01.jpg?1690380475 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/016/medium640/adafruit_products_5426-01.jpg?1690380475 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/016/medium800/adafruit_products_5426-01.jpg?1690380475 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/123/016/large1024/adafruit_products_5426-01.jpg?1690380475 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/123/016/medium800/adafruit_products_5426-01.jpg?1690380475"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+        <ul>
+<li>Same size, form-factor, and pinout as the Seeed Xiao.</li>
+<li>
+<strong>USB Type C connector&nbsp;</strong>-&nbsp;<a href="https://www.adafruit.com/product/4299">If you have only Micro B cables, this adapter will come in handy</a>!</li>
+<li>
+<strong>ESP32-S3 Dual Core 240MHz Tensilica processor&nbsp;</strong>- the next generation of ESP32-Sx, with native USB so it can act like a keyboard/mouse, MIDI device, disk drive, etc.!</li>
+<li>Comes with<span>&nbsp;</span><strong>8MB Flash, 512KB SRAM, no PSRAM <em>OR</em> 4MB Flash, 512KB SRAM, 2MB PSRAM</strong>
+</li>
+<li>Native USB is supported by every OS - it can be used in Arduino or CircuitPython as a USB serial console, MIDI, Keyboard/Mouse HID, even a little disk drive for storing Python scripts.</li>
+<li>Can be used with the <strong>Arduino IDE</strong>&nbsp;or&nbsp;<strong>CircuitPython</strong>
+</li>
+<li>
+<strong>Built-in RGB NeoPixel LED</strong> with power control to reduce quiescent power in deep sleep.</li>
+<li>Battery input pads on underside with diode protection for external battery packs up to 6V input.</li>
+<li>
+<strong>13&nbsp;GPIO pins:</strong>
+<ul>
+<li>11 on breakout pads, 2 more on QT connector.</li>
+<li>10 x 12-bit analog inputs (SPI high speed pads do not have analog inputs).</li>
+<li>PWM outputs on any pin.</li>
+<li>Two I2C ports, one on the breakout pads, and another with STEMMA QT plug-n-play connector.</li>
+<li>Hardware UART.</li>
+<li>Hardware SPI on the high speed SPI peripheral pins.</li>
+<li>Hardware I2S on any pins.</li>
+<li>5 x Capacitive Touch with no additional components required.</li>
+</ul>
+</li>
+<li>3.3V regulator with&nbsp;<a href="https://www.diodes.com/assets/Datasheets/AP2112.pdf"><strong>600mA peak output</strong></a>.</li>
+<li>Light sleep at 2~4mA<strong><em>,<span>&nbsp;</span></em></strong>deep sleep at ~70uA</li>
+<li>
+<strong>Reset switch&nbsp;</strong>for starting your project code over, boot 0 button for entering bootloader mode.</li>
+<li><strong>Really really small!</strong></li>
+</ul>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+  </div>
+
+
+          <div class="page-last-updated">
+  <p>Page last edited August 18, 2024</p>
+</div>
+
+        </div>
+
+        <div class="page-navigation">
+            <a class="next-page btn-primary large" aria-label="Next page" href="/adafruit-qt-py-esp32-s3/pinouts">
+              Pinouts&nbsp;<i class="fa fa-chevron-right"></i>
+</a>        </div>
+    </div>
+  </div>
+</article>
+
+    <div class="related-guides-wrapper">
+  <section class="content-card-group-preview">
+  <div class="group-preview-headline">
+    <div class="title">
+      Related Guides
+    </div>
+
+    
+  </div>
+
+  <a class="scroll-back"><i class="fa fa-angle-left"></i></a>
+  <div class="content-card-group-container">
+    <div class="content-card-group">
+      <!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/adafruit-mcp9808-precision-i2c-temperature-sensor-guide">
+      <div class="image-container">
+        <img loading="lazy" alt="A black MCP9808 temperature sensor breakout board with labeled pins: VIN, GND, SCL, SDA, and ALERT. Features mounting holes at each corner and STEMMA QT I2C connectors on the right and left edges." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/000/551/medium640/MCP9808_top_angle.jpg?1624460675" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/adafruit-mcp9808-precision-i2c-temperature-sensor-guide">Adafruit MCP9808 Precision I2C Temperature Sensor Guide</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/adafruit2">
+        <span class="name">lady ada</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge product-guide" aria-label="Product guide">
+      Product Guide
+    </div>
+
+  <div class="badge favorites " title="Saved 58 times" aria-label="This guide has been saved 58 times">
+    <span>58</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/adafruit-feather-rp2040-dvi">
+      <div class="image-container">
+        <img loading="lazy" alt="A Feather RP2040 microcontroller board featuring a USB-C port, HDMI port, and various connectors. The central chip is labeled with a Raspberry Pi logo." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/772/medium640/FRPDVI_top_angle.jpg?1684964632" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/adafruit-feather-rp2040-dvi">Adafruit Feather RP2040 with DVI Output Port</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/kattni">
+        <span class="name">Kattni Rembor</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge product-guide" aria-label="Product guide">
+      Product Guide
+    </div>
+
+  <div class="badge favorites " title="Saved 11 times" aria-label="This guide has been saved 11 times">
+    <span>11</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/adafruit-itsybitsy-esp32">
+      <div class="image-container">
+        <img loading="lazy" alt="ItsyBitsy ESP32 microcontroller board featuring a USB port, two buttons, STEMMA QT I2C connector and a WiFi module. Multiple pin connections are visible along the edges." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/953/medium640/5889-00.jpg?1708364524" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/adafruit-itsybitsy-esp32">Adafruit ItsyBitsy ESP32</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/BlitzCityDIY">
+        <span class="name">Liz Clark</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge product-guide" aria-label="Product guide">
+      Product Guide
+    </div>
+
+  <div class="badge favorites " title="Saved 10 times" aria-label="This guide has been saved 10 times">
+    <span>10</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/star-trek-data-dispenser">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/504/medium640thumb/demo-loop.gif?1774921381" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/504/medium640mp4/demo-loop.mp4?1774921381"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/504/medium640webm/demo-loop.webm?1774921381" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide Star Trek Data Dispenser.
+  </video>
+<img loading="lazy" alt="Small white square electronics enclosure labeled &quot;ADAFRUIT&quot; with a 1.3&quot; color display showing four colored bar graphs and small text values. Braided USB-C cable plugs into left side; front also has a rotary encoder knob and a red perforated speaker grille." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/504/medium640thumb/demo-loop.gif?1774921381" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/star-trek-data-dispenser">Star Trek Data Dispenser</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/pixil3d">
+        <span class="name">Ruiz Brothers</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 24 times" aria-label="This guide has been saved 24 times">
+    <span>24</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/adafruit-voice-bonnet">
+      <div class="image-container">
+        <img loading="lazy" alt="Adafruit Voice Bonnet for Raspberry Pi Zero, featuring dual microphones and headphone jack, mounted on a Raspberry Pi Zero." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/160/medium640/Voice_Bonnet_installed_angle.jpg?1603815358" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/adafruit-voice-bonnet">Adafruit Voice Bonnet</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/kattni">
+        <span class="name">Kattni Rembor</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge product-guide" aria-label="Product guide">
+      Product Guide
+    </div>
+
+  <div class="badge favorites " title="Saved 38 times" aria-label="This guide has been saved 38 times">
+    <span>38</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/no-code-battery-monitoring-with-wippersnapper">
+      <div class="image-container">
+        <img loading="lazy" alt="An Adafruit Feather board connected to a battery monitoring board which is connected to a battery." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/731/medium640/IMG_8330.jpg?1674681192" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/no-code-battery-monitoring-with-wippersnapper">No-Code Battery Monitoring with WipperSnapper</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/eherrada">
+        <span class="name">Eva Herrada</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 16 times" aria-label="This guide has been saved 16 times">
+    <span>16</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/adafruit-kb2040">
+      <div class="image-container">
+        <img loading="lazy" alt="Purple Adafruit KB2040 microcontroller board featuring a USB-C port and multiple pin connections along the sides. Central chip displays a Raspberry Pi logo and a STEMMA QT I2C connector is opposite the USB connector." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/480/medium640/KeeBoar_top_angle.jpg?1638290438" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/adafruit-kb2040">Adafruit KB2040</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/kattni">
+        <span class="name">Kattni Rembor</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge product-guide" aria-label="Product guide">
+      Product Guide
+    </div>
+
+  <div class="badge favorites " title="Saved 93 times" aria-label="This guide has been saved 93 times">
+    <span>93</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/adafruit-fruit-jam">
+      <div class="image-container">
+        <img loading="lazy" alt="Adafruit Fruit Jam RP2350 microcontroller board with USB-C, STEMMA QT connector, two USB host ports, a dual row GPIO connector, WiFi coprocessor and a microSD card slot on a black surface." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/298/medium640/6200-03.jpg?1754499867" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/adafruit-fruit-jam">Adafruit Fruit Jam</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/BlitzCityDIY">
+        <span class="name">Liz Clark</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge product-guide" aria-label="Product guide">
+      Product Guide
+    </div>
+
+  <div class="badge favorites " title="Saved 39 times" aria-label="This guide has been saved 39 times">
+    <span>39</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/esp32-s3-reverse-tft-feather">
+      <div class="image-container">
+        <img loading="lazy" alt="ESP32-S3 Reverse TFT Feather development board with a small black display and three buttons. USB-C port is visible at the bottom for connectivity." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/759/medium640/5691-01.jpg?1677518377" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/esp32-s3-reverse-tft-feather">Adafruit ESP32-S3 Reverse TFT Feather</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/BlitzCityDIY">
+        <span class="name">Liz Clark</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge product-guide" aria-label="Product guide">
+      Product Guide
+    </div>
+
+  <div class="badge favorites " title="Saved 76 times" aria-label="This guide has been saved 76 times">
+    <span>76</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/macropad-2fa-totp-authentication-friend">
+      <div class="image-container">
+        <img loading="lazy" alt="Macro keypad with 12 custom keys featuring app icons, connected to a small display showing a GitHub OTP code. A rotary encoder is on top." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/379/medium640/thumb3.jpg?1626734374" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/macropad-2fa-totp-authentication-friend">MacroPad 2FA TOTP Authentication Friend</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/caternuson">
+        <span class="name">Carter Nelson</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 81 times" aria-label="This guide has been saved 81 times">
+    <span>81</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/neocontroller-color-grading-input-box">
+      <div class="image-container">
+        <img loading="lazy" alt="Custom MIDI controller with four black keys and four sliders on a semi translucent case. Red LED lights illuminate the sliders." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/490/medium640/neoc-4398.jpg?1639606539" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/neocontroller-color-grading-input-box">Neocontroller Color Grading Input Box</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/johnpark">
+        <span class="name">John Park</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      intermediate
+    </div>
+
+  <div class="badge favorites " title="Saved 52 times" aria-label="This guide has been saved 52 times">
+    <span>52</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/guitar-synth-with-circuitpython-synthio">
+      <div class="image-container">
+        <img loading="lazy" alt="A turquoise 3D printed electronic guitar with a black fretboard featuring multicolored LED lights. Three black knobs and a button are on the body." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/877/medium640/hero-flat.jpg?1695152848" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/guitar-synth-with-circuitpython-synthio">Guitar Synth with CircuitPython SynthIO</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/pixil3d">
+        <span class="name">Ruiz Brothers</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      advanced
+    </div>
+
+  <div class="badge favorites " title="Saved 28 times" aria-label="This guide has been saved 28 times">
+    <span>28</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/guitar-hero-midi-controller">
+      <div class="image-container">
+        <img loading="lazy" alt="White guitar game controller with colored buttons on the neck, a USB cable attached suggesting MIDI output." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/231/medium640/gh_-5540.jpg?1610751822" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/guitar-hero-midi-controller">Guitar Hero MIDI Controller</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/johnpark">
+        <span class="name">John Park</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 17 times" aria-label="This guide has been saved 17 times">
+    <span>17</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/circuitpython-trombone-champ-controller">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/671/medium640thumb/heroGif_1.gif?1664476377" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/671/medium640mp4/heroGif_1.mp4?1664476377"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/671/medium640webm/heroGif_1.webm?1664476377" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide CircuitPython Trombone Champ Controller.
+  </video>
+<img loading="lazy" alt="Gameplay of trombone champ with a 3D printed trombone controller being held by two hands and having a glowing button in back continually pressed off-on-off." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/671/medium640thumb/heroGif_1.gif?1664476377" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/circuitpython-trombone-champ-controller">CircuitPython Trombone Champ Controller</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/BlitzCityDIY">
+        <span class="name">Liz Clark</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 15 times" aria-label="This guide has been saved 15 times">
+    <span>15</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/raspberry-pi-thermal-camera">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/285/medium640thumb/coffee-demo.gif?1751991044" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/285/medium640mp4/coffee-demo.mp4?1751991044"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/285/medium640webm/coffee-demo.webm?1751991044" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide Raspberry Pi Thermal Camera.
+  </video>
+<img loading="lazy" alt="A hand holds a yellow mug with a thermal camera setup displaying a heat map on a screen. A robot with a blue face is in the background." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/285/medium640thumb/coffee-demo.gif?1751991044" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/raspberry-pi-thermal-camera">Raspberry Pi Thermal Camera</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/pixil3d">
+        <span class="name">Ruiz Brothers</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 19 times" aria-label="This guide has been saved 19 times">
+    <span>19</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/no-code-indoor-air-quality-monitor-with-separate-display">
+      <div class="image-container">
+        <img loading="lazy" alt="A digital display shows outdoor AQI 71, indoor AQI 7, CO2 1130 ppm, and humidity 49%. A connected sensor box is nearby on a table." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/355/medium640/AQM_Combined.jpg?1759521522" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/no-code-indoor-air-quality-monitor-with-separate-display">No-Code Indoor Air Quality Monitor with Separate...</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/tcooper">
+        <span class="name">Tyler Cooper</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 16 times" aria-label="This guide has been saved 16 times">
+    <span>16</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+
+    </div>
+  </div>
+  <a class="scroll-forward"><i class="fa fa-angle-right"></i></a>
+</section>
+
+</div>
+
+
+
+
+<div class="dialog-container modal"
+     id="create-wishlist-modal"
+     data-modals-target="modal"
+     aria-labelledby="dialog-title"
+     aria-hidden="true">
+  <div class="dialog-overlay" data-a11y-dialog-hide></div>
+  <div class="dialog-content">
+    <div class="dialog-header">
+      <h5 class="dialog-title">Create Wishlist</h5>
+      <a href="#" class="dialog-close" data-a11y-dialog-hide="create-wishlist-modal" aria-label="Close this dialog window">&times;</a>
+    </div>
+    <form>
+      <div class="dialog-body">
+        <div class="form-group">
+          <label for="wishlist_title">Title</label>
+          <input type="text" name="wishlist_title" id="wishlist_title" />
+        </div>
+
+        <div class="form-group">
+          <label for="wishlist_description">Description</label>
+          <textarea name="wishlist_description" id="wishlist_description">
+</textarea>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <input type="submit" name="commit" value="Create Wishlist" class="btn-primary" id="create-wishlist" data-disable-with="Create Wishlist" />
+        <a href="#" class="dialog-close" data-a11y-dialog-hide="create-wishlist-modal" aria-label="Close this dialog window">Close</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+        </div>
+
+        <div id="search-container">
+  <div class="toolbar-primary">
+    <div class="content">
+      <div class="left-content">
+        <div class="breadcrumbs">
+          <a href="https://learn.adafruit.com" aria-label="Home page"><i class='fa fa-home'></i></a>
+          <i class="fa fa-chevron-right separator"></i> Search <i class="fa fa-chevron-right separator"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-header">
+    <div class="header-intro">
+      <h1 class="title">Search</h1>
+    </div>
+
+    <div class="header-main-content-wrapper">
+      <div class="header-main-content">
+        <div id="search-refinements" class="breakdown">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-content left-sidebar-layout">
+    <div>
+      <div class="facets-wrapper">
+        <h5 class="search-refinement-header">Categories</h5>
+        <div id="search-categories"></div>
+      </div>
+    </div>
+
+    <div>
+      <div id="search-results" class="search-content-card-group"></div>
+
+      <div id="search-pagination" class="pagination"></div>
+    </div>
+  </div>
+</div>
+
+
+        <div id='main-content-overlay'></div>
+      </main>
+        <footer id="adafruit-footer">
+    <div class="footer-container">
+      <div>
+        <ul>
+          <li>
+            <a href="https://www.adafruit.com/contact_us">Contact Us</a>
+          </li>
+          <li>
+            <a href="https://forums.adafruit.com/">Tech Support Forums</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/faq">FAQs</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/shippinginfo">Shipping &amp; Returns</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/free">Freebies</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/terms_of_service">Terms of Service</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/privacy">Privacy &amp; Legal</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/accessibility">Website Accessibility</a>
+          </li>
+          <li>
+            <a href="/llms.txt">LLMs.txt</a>
+          </li>
+        </ul>
+        <button type="button" class="theme-toggle "
+  data-controller="theme" data-action="theme#cycle"
+  data-theme-domain-value="adafruit.com"
+  aria-label="Change color theme (current: system)">
+  <i class="fa fa-circle-half-stroke" aria-hidden="true" data-theme-target="icon"></i>
+    <span data-theme-target="label">Theme: System</span>
+</button>
+
+      </div>
+      <div>
+        <ul>
+          <li>
+            <a href="https://www.adafruit.com/about">About Us</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/press">Press</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/educators">Educators</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/distributors">Distributors</a>
+          </li>
+          <li>
+            <a href="https://jobs.adafruit.com">Jobs</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/category/14">Gift Cards</a>
+          </li>
+        </ul>
+      </div>
+      <aside>
+        <div class="quote">"What I cannot create, I do not understand"</div>
+        <div class="quote-attribution"><a href="https://www.quora.com/What-did-Richard-Feynman-mean-when-he-said-What-I-cannot-create-I-do-not-understand">Richard Feynman</a></div>
+      </aside>
+    </div>
+    <div class="footer-container bottom">
+      <a title="About Adafruit" id="footer-logo" href="https://learn.adafruit.com">
+        <img alt="Adafruit Logo" src="/logos/adafruit_logo_small.png?1982387196460221480" />
+</a>
+      <div class="social-links">
+        <a href="https://www.instagram.com/adafruit/" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+
+        <a href="https://twitter.com/adafruit/" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+
+        <a class="mastodon-logo" href="https://fosstodon.org/@adafruit" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Mastodon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216.4144 232.00976"><path class="logo" d="M211.80734 139.0875c-3.18125 16.36625-28.4925 34.2775-57.5625 37.74875-15.15875 1.80875-30.08375 3.47125-45.99875 2.74125-26.0275-1.1925-46.565-6.2125-46.565-6.2125 0 2.53375.15625 4.94625.46875 7.2025 3.38375 25.68625 25.47 27.225 46.39125 27.9425 21.11625.7225 39.91875-5.20625 39.91875-5.20625l.8675 19.09s-14.77 7.93125-41.08125 9.39c-14.50875.7975-32.52375-.365-53.50625-5.91875C9.23234 213.82 1.40609 165.31125.20859 116.09125c-.365-14.61375-.14-28.39375-.14-39.91875 0-50.33 32.97625-65.0825 32.97625-65.0825C49.67234 3.45375 78.20359.2425 107.86484 0h.72875c29.66125.2425 58.21125 3.45375 74.8375 11.09 0 0 32.975 14.7525 32.975 65.0825 0 0 .41375 37.13375-4.59875 62.915" fill="currentColor"/><path d="M177.50984 80.077v60.94125h-24.14375v-59.15c0-12.46875-5.24625-18.7975-15.74-18.7975-11.6025 0-17.4175 7.5075-17.4175 22.3525v32.37625H96.20734V85.42325c0-14.845-5.81625-22.3525-17.41875-22.3525-10.49375 0-15.74 6.32875-15.74 18.7975v59.15H38.90484V80.077c0-12.455 3.17125-22.3525 9.54125-29.675 6.56875-7.3225 15.17125-11.07625 25.85-11.07625 12.355 0 21.71125 4.74875 27.8975 14.2475l6.01375 10.08125 6.015-10.08125c6.185-9.49875 15.54125-14.2475 27.8975-14.2475 10.6775 0 19.28 3.75375 25.85 11.07625 6.36875 7.3225 9.54 17.22 9.54 29.675" fill="#000"/></svg></a>
+
+        <a href="https://www.facebook.com/adafruitindustries" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+
+        <a href="https://www.youtube.com/adafruit" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on YouTube"><i class="fa fa-youtube" aria-hidden="true"></i></a>
+
+        <a href="https://github.com/adafruit" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Github"><i class="fa fa-github" aria-hidden="true"></i></a>
+
+        <a class="tiktok-logo" aria-label="Adafruit on TikTok" href="https://www.tiktok.com/@adafruit"  target="_blank" rel="noopener noreferrer"><svg viewBox="3 2 20 22" xmlns="http://www.w3.org/2000/svg"><path class="logo" d="M19.8059 7.50695C18.7771 7.50695 17.8278 7.16612 17.0655 6.59113C16.1912 5.93198 15.5631 4.9651 15.3412 3.85069C15.2863 3.57534 15.2567 3.29119 15.2539 3H12.3149V11.0308L12.3114 15.4297C12.3114 16.6057 11.5455 17.6029 10.4839 17.9536C10.1758 18.0553 9.8431 18.1036 9.49663 18.0846C9.05438 18.0603 8.63995 17.9268 8.27975 17.7113C7.51322 17.2529 6.99351 16.4212 6.97942 15.4698C6.95724 13.9829 8.15933 12.7706 9.64522 12.7706C9.93852 12.7706 10.2202 12.8185 10.4839 12.9054V10.7104V9.92134C10.2058 9.88015 9.92268 9.85867 9.63641 9.85867C8.01004 9.85867 6.48894 10.5347 5.40164 11.7526C4.57982 12.6731 4.08687 13.8473 4.01082 15.0786C3.91117 16.6962 4.50306 18.2339 5.65093 19.3683C5.81959 19.5349 5.9967 19.6895 6.1819 19.8321C7.16604 20.5894 8.36919 21 9.63641 21C9.92268 21 10.2058 20.9789 10.4839 20.9377C11.6677 20.7623 12.7599 20.2204 13.6219 19.3683C14.681 18.3215 15.2662 16.9318 15.2726 15.4526L15.2574 8.88369C15.7627 9.27347 16.3152 9.596 16.9081 9.84635C17.8303 10.2354 18.8081 10.4326 19.8144 10.4322V8.29814V7.50625C19.8151 7.50695 19.8066 7.50695 19.8059 7.50695Z" fill="currentColor"/></svg></a>
+
+        <a class="tumblr-logo" aria-label="Adafruit on Tumblr" href="https://adafruit.tumblr.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-tumblr" aria-hidden="true"></i></a>
+
+        <a class="threads-logo" href="https://www.threads.net/@adafruit" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Threads"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8c29.2 14.1 50.6 35.2 61.8 61.4c15.7 36.5 17.2 95.8-30.3 143.2c-36.2 36.2-80.3 52.5-142.6 53h-.3c-70.2-.5-124.1-24.1-160.4-70.2c-32.3-41-48.9-98.1-49.5-169.6V256v-.2C17 184.3 33.6 127.2 65.9 86.2C102.2 40.1 156.2 16.5 226.4 16h.3c70.3 .5 124.9 24 162.3 69.9c18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4c-29.2-35.8-73-54.2-130.5-54.6c-57 .5-100.1 18.8-128.2 54.4C72.1 146.1 58.5 194.3 58 256c.5 61.7 14.1 109.9 40.3 143.3c28 35.6 71.2 53.9 128.2 54.4c51.4-.4 85.4-12.6 113.7-40.9c32.3-32.2 31.7-71.8 21.4-95.9c-6.1-14.2-17.1-26-31.9-34.9c-3.7 26.9-11.8 48.3-24.7 64.8c-17.1 21.8-41.4 33.6-72.7 35.3c-23.6 1.3-46.3-4.4-63.9-16c-20.8-13.8-33-34.8-34.3-59.3c-2.5-48.3 35.7-83 95.2-86.4c21.1-1.2 40.9-.3 59.2 2.8c-2.4-14.8-7.3-26.6-14.6-35.2c-10-11.7-25.6-17.7-46.2-17.8H227c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1h.8c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3c25.6-1.4 54.6-11.4 59.5-73.2c-13.2-2.9-27.8-4.4-43.4-4.4c-4.8 0-9.6 .1-14.4 .4c-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"/></svg></span></a>
+
+        <a class="discord-logo" aria-label="Adafruit on Discord" href="https://adafru.it/discord" target="_blank" rel="noopener noreferrer"><svg style="height: 1em; margin-bottom: -0.15em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg></a>
+
+        <a class="bluesky-logo" aria-label="Adafruit on Bluesky" href="https://bsky.app/profile/adafruit.com" target="_blank" rel="noopener noreferrer"><svg style="height: 1em; margin-bottom: -0.15em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9l0 0c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8l0 0c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z"/></svg>
+</a>
+      </div>
+      <div class="footer-messaging">
+        <a href="https://www.adafruit.com/about">A Minority and Woman-owned Business Enterprise (M/WBE)</a>
+      </div>
+    </div>
+  </footer>
+
+    </div>
+  </div>
+
+  <div id="remote-modal-wrapper"></div>
+</body>
+</html>

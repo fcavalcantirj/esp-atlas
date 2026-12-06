@@ -29,3 +29,18 @@ The "Step 2. Enter ROM bootloader mode" steps of each Learn guide's Factory Rese
 `adafruit-funhouse.board.md` and `adafruit-qt-py-esp32-s3.board.md` are the catalog records
 `data/boards/adafruit/<id>/board.md` frozen as on main at 6ac77298 (pre-backfill), the inputs of the backfill and
 stage → trusted claims gate tests.
+
+## `form_factor` (Learn guide pages, fetched 2026-12-06)
+
+The guide the board record cites for the whole record (`https://learn.adafruit.com/<guide>`, which serves its
+Overview) states the series a board belongs to: `The Adafruit <board> is part of our series of "<series>" boards`.
+
+| fixture | URL | states the series |
+|---|---|---|
+| `adafruit-sparkle-motion.html` | https://learn.adafruit.com/adafruit-sparkle-motion | yes: `The Adafruit Sparkle Motion is the flagship in our series of "Sparkle Motion" boards` |
+| `adafruit-sparkle-motion-mini.html` | https://learn.adafruit.com/adafruit-sparkle-motion-mini | yes: `The Adafruit Sparkle Motion Mini is part of our series of "Sparkle Motion" boards` |
+| `adafruit-sparkle-motion-stick.html` | https://learn.adafruit.com/adafruit-sparkle-motion-stick | yes: `The Adafruit Sparkle Motion Stick is part of our series of "Sparkle Motion" boards` |
+| `adafruit-qt-py-esp32-s3.html` | https://learn.adafruit.com/adafruit-qt-py-esp32-s3 | no |
+
+`adafruit-sparkle-motion-mini.board.md` is the catalog record `data/boards/adafruit/adafruit-sparkle-motion-mini/board.md`
+frozen as on main at 8c5fd8d8 (pre-backfill), the input of the backfill and stage → trusted claims gate tests.
