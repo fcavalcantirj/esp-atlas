@@ -7,6 +7,8 @@ soc: esp32
 aka:
 - M5Stick v1.1
 getting_started: https://docs.m5stack.com/en/core/m5stickc
+images:
+  photo: https://static-cdn.m5stack.com/resource/docs/products/core/m5stickc/m5stickc_01.webp
 sources:
 - field: '*'
   url: https://docs.m5stack.com/en/core/m5stickc
@@ -17,6 +19,9 @@ sources:
 - field: getting_started
   url: https://docs.m5stack.com/en/core/m5stickc
   verified: '2026-11-28'
+- field: images
+  url: https://docs.m5stack.com/en/core/m5stickc
+  verified: '2026-12-06'
 ---
 
 # StickC
