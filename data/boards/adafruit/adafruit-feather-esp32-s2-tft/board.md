@@ -43,6 +43,7 @@ notes:
 getting_started: https://learn.adafruit.com/adafruit-esp32-s2-tft-feather
 images:
   pinout: https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115
+  photo: https://www.adafruit.com/images/480x360/5300-06.jpg
 download_mode:
   mode: manual
   steps: 'Entering the ROM bootloader is easy. Complete the following steps. Before
@@ -51,6 +52,10 @@ download_mode:
     Press and hold the BOOT/DFU button down. Don''t let go of it yet! Press and release
     the Reset button. You should still have the BOOT/DFU button pressed while you
     do this. Now you can release the BOOT/DFU button'
+dimensions_mm:
+- 52.4
+- 22.8
+- 7.2
 sources:
 - field: '*'
   url: https://www.adafruit.com/product/5300
@@ -72,6 +77,12 @@ sources:
   verified: '2026-09-30'
 - field: download_mode
   url: https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset
+  verified: '2026-12-06'
+- field: dimensions_mm
+  url: https://www.adafruit.com/product/5300
+  verified: '2026-12-06'
+- field: images
+  url: https://www.adafruit.com/product/5300
   verified: '2026-12-06'
 ---
 
