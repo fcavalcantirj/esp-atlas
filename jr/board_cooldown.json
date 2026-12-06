@@ -145,6 +145,24 @@
       "timestamp": "2026-12-04T22:00:59.976323+00:00",
       "url": "https://wiki.dfrobot.com/dfr0654"
     },
+    "firebeetle-2-esp32-s3": {
+      "board": "firebeetle-2-esp32-s3",
+      "expires": "2026-12-13T02:00:59.340288+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "corroboration_only",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-06T02:00:59.340288+00:00",
+      "url": "https://wiki.dfrobot.com/dfr0975"
+    },
     "freenove-esp32-wrover": {
       "board": "freenove-esp32-wrover",
       "expires": "2026-12-12T02:00:34.977276+00:00",
