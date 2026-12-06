@@ -2359,6 +2359,46 @@
     "reason": "research window over: no PR in 2 UTC days (started 2026-12-03)"
    },
    "closed_on": "2026-12-05"
+  },
+  "resolver-3c85c6dc44efd38765becd29": {
+   "term": "resolver adafruit form_factor",
+   "source": "gauge_gap",
+   "status": "validated",
+   "first_seen": "2026-12-05",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "form_factor",
+    "missing": 3,
+    "records": 26,
+    "boards": [
+     "adafruit-sparkle-motion",
+     "adafruit-sparkle-motion-mini",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-12-05"
+   },
+   "validation": {
+    "verified_on": "2026-12-06",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "demand-work-executor resolver-3c85c6dc44efd38765becd29 (2026-12-06)",
+    "primary_sources": [
+     "https://learn.adafruit.com/adafruit-sparkle-motion",
+     "https://learn.adafruit.com/adafruit-sparkle-motion-mini",
+     "https://learn.adafruit.com/adafruit-sparkle-motion-stick"
+    ],
+    "expected_ids": [
+     "adafruit-sparkle-motion",
+     "adafruit-sparkle-motion-mini",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "notes": "Each board's own Learn guide (the page its record cites for the whole record) states its series: 'The Adafruit Sparkle Motion is the flagship in our series of \"Sparkle Motion\" boards' / 'The Adafruit Sparkle Motion Mini|Stick is part of our series of \"Sparkle Motion\" boards'. The adafruit form_factor field source reads that statement and writes the slug sparkle-motion. A guide naming no series (QT Py ESP32-S3) grounds nothing. form_factor is not in jr/gated_fields.json (human-only): the stage publishes it only after a person adds it there and to stage_backfill.PUBLISHED_FIELDS.",
+    "identity_verified": true,
+    "term_key": "resolver adafruit form factor"
+   }
   }
  }
 }
