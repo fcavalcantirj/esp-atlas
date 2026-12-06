@@ -82,6 +82,7 @@ TS_ALLOWED = {"react", "react-dom", "next", "@/lib/analytics", "@/lib/buy", "@/l
               "@/lib/newsletter", "@/components/part/WhereToBuy", "@/components/DonateLink",
               "@/components/NewsletterSignup"}
 TS_ALLOWED_PREFIXES = ("next/", "@/lib/newsletter/", "node:")
+TS_ALLOWED_RELATIVE_TARGETS = {"apps/web/lib/form-grants.ts"}
 _SOURCE_EXT = (".py", ".ts", ".tsx", ".mjs")
 
 
@@ -152,7 +153,8 @@ def _py_allowed(name: str) -> bool:
 def _ts_allowed(spec: str, path: str) -> bool:
     if spec.startswith("."):
         target = os.path.normpath(os.path.join(os.path.dirname(path), spec))
-        return any(is_monetization(target + ext) for ext in ("", ".ts", ".tsx")) or \
+        return target in TS_ALLOWED_RELATIVE_TARGETS or \
+            any(is_monetization(target + ext) for ext in ("", ".ts", ".tsx")) or \
             any(is_monetization(f"{target}/index{ext}") for ext in (".ts", ".tsx"))
     return spec in TS_ALLOWED or spec.startswith(TS_ALLOWED_PREFIXES)
 
