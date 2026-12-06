@@ -39,6 +39,7 @@ notes:
 getting_started: https://wiki.dfrobot.com/dfr0868
 images:
   pinout: https://dfimg.dfrobot.com/62d52567aa9508d63a4247a1/wikien/5bc77d2bc2abd67d368e19556c57159b_0x0.png.webp
+  photo: https://dfimg.dfrobot.com/enshop/DFR0868/DFR0868_Main_01_1200x630.jpg.webp
 sources:
 - field: '*'
   url: https://wiki.dfrobot.com/dfr0868/
@@ -58,6 +59,9 @@ sources:
 - field: images.pinout
   url: https://dfimg.dfrobot.com/62d52567aa9508d63a4247a1/wikien/5bc77d2bc2abd67d368e19556c57159b_0x0.png.webp
   verified: '2026-09-30'
+- field: images
+  url: https://wiki.dfrobot.com/dfr0868/
+  verified: '2026-12-06'
 ---
 
 # DFRobot Beetle ESP32-C3

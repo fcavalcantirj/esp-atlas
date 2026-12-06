@@ -39,6 +39,7 @@ notes:
 getting_started: https://wiki.dfrobot.com/dfr1117
 images:
   pinout: https://dfimg.dfrobot.com/62d52567aa9508d63a4247a1/wikien/abe16ff8f8bb94957ae995d4d576a36a_0x0.png.webp
+  photo: https://dfimg.dfrobot.com/enshop/image/data/DFR1117/DFR1117-260910%20(1)_1200x630.jpg.webp
 sources:
 - field: '*'
   url: https://wiki.dfrobot.com/dfr1117/
@@ -58,6 +59,9 @@ sources:
 - field: images.pinout
   url: https://dfimg.dfrobot.com/62d52567aa9508d63a4247a1/wikien/abe16ff8f8bb94957ae995d4d576a36a_0x0.png.webp
   verified: '2026-09-30'
+- field: images
+  url: https://wiki.dfrobot.com/dfr1117/
+  verified: '2026-12-06'
 ---
 
 # DFRobot Beetle ESP32-C6
