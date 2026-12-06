@@ -170,9 +170,16 @@ export default function FlashConsole({ firmware, initial, firmwareCounts, boardN
             <h2 className="console-pane-title">Firmware</h2>
             <Link href={`/firmware/${encodeURIComponent(state.firmware)}`} className="console-fw">
               <FirmwareMark name={fwName} logo={example?.logo} className="console-mark" sizes="128px" />
+              {/* Segments, not a sentence: the " · " between them is drawn by CSS (app/home.css), so a phone's wrap
+                  never leaves a dot dangling at a line's end. */}
               <span className="console-fw-text">
-                <span>{fwName}{example?.stars ? <> · ★ {compactCount(example.stars)}</> : null} ·</span>
-                <span>runs on {plural(choices.length, "board", "boards")}</span>
+                <span className="console-fw-line">
+                  <span className="console-fw-seg">{fwName}</span>
+                  {example?.stars ? <span className="console-fw-seg">★ {compactCount(example.stars)}</span> : null}
+                </span>
+                <span className="console-fw-line">
+                  <span className="console-fw-seg">runs on {plural(choices.length, "board", "boards")}</span>
+                </span>
               </span>
             </Link>
           </div>
@@ -221,7 +228,7 @@ export default function FlashConsole({ firmware, initial, firmwareCounts, boardN
         <span>{plural(live.firmware, "FIRMWARE", "FIRMWARE")}</span>
         {live.boards ? <span>{plural(live.boards, "BOARD", "BOARDS")}</span> : null}
         <span>{plural(live.recipes, "RECIPE", "RECIPES")}</span>
-        {live.newest && <span>newest: {live.newest.id} · verified {live.newest.verified}</span>}
+        {live.newest && <span className="console-live-newest">newest: {live.newest.id} · verified {live.newest.verified}</span>}
         {live.week && live.week.added + live.week.updated > 0 && (
           <span><Link href="/status#factory">this week +{live.week.added} · {live.week.updated} updated</Link></span>
         )}
