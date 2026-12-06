@@ -11,6 +11,8 @@ download_mode:
     along with a built-in delay circuit; long-pressing the reset button allows entry
     into program download mode
 getting_started: https://docs.m5stack.com/en/products/sku/K128-SE
+images:
+  photo: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/M5CORES3%20SE/4.webp
 sources:
 - field: '*'
   url: https://docs.m5stack.com/en/products/sku/K128-SE
@@ -24,6 +26,9 @@ sources:
 - field: getting_started
   url: https://docs.m5stack.com/en/products/sku/K128-SE
   verified: '2026-11-28'
+- field: images
+  url: https://docs.m5stack.com/en/products/sku/K128-SE
+  verified: '2026-12-06'
 ---
 
 # CoreS3 SE

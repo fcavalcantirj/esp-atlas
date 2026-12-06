@@ -34,6 +34,7 @@ notes:
 getting_started: https://www.wemos.cc/en/latest/s3/s3.html
 images:
   pinout: https://www.wemos.cc/en/latest/_images/s3_v1.0.0_2_16x16.jpg
+  photo: https://www.wemos.cc/en/latest/_images/s3_v1.0.0_1_16x16.jpg
 sources:
 - field: '*'
   url: https://www.wemos.cc/en/latest/s3/s3.html
@@ -50,6 +51,9 @@ sources:
 - field: images.pinout
   url: https://www.wemos.cc/en/latest/_images/s3_v1.0.0_2_16x16.jpg
   verified: '2026-09-30'
+- field: images
+  url: https://www.wemos.cc/en/latest/s3/s3.html
+  verified: '2026-12-06'
 ---
 
 # LOLIN S3
