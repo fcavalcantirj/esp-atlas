@@ -1446,7 +1446,7 @@
       "pr_ref": "#2460",
       "repo": "hoeken/brineomatic-firmware",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "brokensignal": {
       "expired_at": "2026-12-05T21:00:59.376778+00:00",
@@ -4047,7 +4047,7 @@
       "pr_ref": "#2478",
       "repo": "pepeangell5/cyberdeck-mini-esp32-v2",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "cyberdeck-tarot": {
       "expires": "2026-12-06T21:00:55.650872+00:00",
@@ -4980,7 +4980,7 @@
       "pr_ref": "#2462",
       "repo": "tushar2704/esp32-community",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "esp32-cyd-aquarium": {
       "expired_at": "2026-11-07T08:00:55.079521+00:00",
@@ -6050,7 +6050,7 @@
       "pr_ref": "#2476",
       "repo": "hypery11/flipper-tesla-fsd",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "flipper-zero-esp32-adv": {
       "close_checked": "2026-11-29T03:00:33.845029+00:00",
@@ -6947,7 +6947,7 @@
       "pr_ref": "#2476",
       "repo": "ropg/heltec_esp32_lora_v3",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "heltecos": {
       "expires": "2026-12-24T09:00:33.074536+00:00",
@@ -7575,7 +7575,7 @@
       "pr_ref": "#2474",
       "repo": "instachord/kantan_play_core",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "keyboard-stick": {
       "expires": "2026-12-14T15:00:55.432444+00:00",
@@ -8021,12 +8021,13 @@
       "timestamp": "2026-11-20T12:00:31.870191+00:00"
     },
     "launcher-1897200000000000024": {
+      "expired_at": "2026-12-06T19:01:00.241847+00:00",
       "expires": "2026-12-06T19:00:33.961829+00:00",
       "id": "launcher-1897200000000000024",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'atomos windows like atomu user:szuszjan'",
       "repo": "launcher:1897200000000000024",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T19:00:33.961829+00:00"
     },
     "launcher-1897200000000000029": {
@@ -8653,12 +8654,13 @@
       "timestamp": "2026-12-04T23:00:56.912411+00:00"
     },
     "launcher-1897200000000000423": {
+      "expired_at": "2026-12-06T19:01:00.241847+00:00",
       "expires": "2026-12-06T19:00:33.961829+00:00",
       "id": "launcher-1897200000000000423",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bgeigiezen safecast geiger counter user:safecast'",
       "repo": "launcher:1897200000000000423",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T19:00:33.961829+00:00"
     },
     "launcher-1897200000000000424": {
@@ -11305,12 +11307,13 @@
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
     "launcher-1897200000000002314": {
+      "expired_at": "2026-12-06T19:01:00.241847+00:00",
       "expires": "2026-12-06T19:00:33.961829+00:00",
       "id": "launcher-1897200000000002314",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'zigbee ncp module gateway user:m5stack'",
       "repo": "launcher:1897200000000002314",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T19:00:33.961829+00:00"
     },
     "launcher-1897200000000002318": {
@@ -12736,12 +12739,13 @@
       "timestamp": "2026-11-29T21:00:33.353524+00:00"
     },
     "launcher-1897200000000003424": {
+      "expired_at": "2026-12-06T19:01:00.241847+00:00",
       "expires": "2026-12-06T19:00:33.961829+00:00",
       "id": "launcher-1897200000000003424",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'evan user:evan-me'",
       "repo": "launcher:1897200000000003424",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T19:00:33.961829+00:00"
     },
     "launcher-1897200000000003427": {
@@ -13554,12 +13558,13 @@
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
     "launcher-2119222805013372929": {
+      "expired_at": "2026-12-06T19:01:00.241847+00:00",
       "expires": "2026-12-06T19:00:33.961829+00:00",
       "id": "launcher-2119222805013372929",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for '2048 user:crackulator'",
       "repo": "launcher:2119222805013372929",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T19:00:33.961829+00:00"
     },
     "launcher-2119223184715325442": {
@@ -13879,12 +13884,13 @@
       "timestamp": "2026-11-28T00:00:33.314981+00:00"
     },
     "launcher-2124201186976284673": {
+      "expired_at": "2026-12-06T19:01:00.241847+00:00",
       "expires": "2026-12-06T19:00:33.961829+00:00",
       "id": "launcher-2124201186976284673",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'pingo virtual pet pocket user:roobsaibot'",
       "repo": "launcher:2124201186976284673",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T19:00:33.961829+00:00"
     },
     "launcher-2124462548377878529": {
@@ -13907,12 +13913,13 @@
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-2124618199972397057": {
+      "expired_at": "2026-12-06T19:01:00.241847+00:00",
       "expires": "2026-12-06T19:00:33.961829+00:00",
       "id": "launcher-2124618199972397057",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'arcade m5sticks3 user:addevx'",
       "repo": "launcher:2124618199972397057",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T19:00:33.961829+00:00"
     },
     "launcher-2124707047070973954": {
@@ -16023,7 +16030,7 @@
       "pr_ref": "#2477",
       "repo": "richonguzman/lora_aprs_igate",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "lora-tunnel": {
       "id": "lora-tunnel",
@@ -19433,7 +19440,7 @@
       "pr_ref": "#2477",
       "repo": "tutoduino/meshcaching",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "meshcadet": {
       "expires": "2026-12-09T12:00:55.152668+00:00",
@@ -19448,7 +19455,7 @@
       "pr_ref": "#2462",
       "repo": "icssw-org/meshcom-firmware",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "meshcomwebdesk": {
       "expires": "2027-01-04T05:01:10.868321+00:00",
@@ -20419,7 +20426,7 @@
       "pr_ref": "#2475",
       "repo": "technyon/nuki_hub",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "nvs-manager": {
       "expires": "2026-12-16T02:00:31.729728+00:00",
@@ -36627,7 +36634,7 @@
       "pr_ref": "#2474",
       "repo": "nothisix/sixwatcs",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "skycompass-cardputeradv": {
       "expires": "2026-12-15T05:00:32.367472+00:00",
@@ -38130,7 +38137,7 @@
       "pr_ref": "#2491",
       "repo": "usr-ein/trimixxx",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "trixbrix-github-io": {
       "expires": "2027-01-04T06:01:00.015391+00:00",
@@ -38952,7 +38959,7 @@
       "pr_ref": "#2480",
       "repo": "figamore/wled-touch-remote",
       "status": "proposed",
-      "timestamp": "2026-12-06T18:01:09.495209+00:00"
+      "timestamp": "2026-12-06T19:01:00.241847+00:00"
     },
     "wmbuster-adv": {
       "expired_at": "2026-11-05T19:01:17.341039+00:00",
