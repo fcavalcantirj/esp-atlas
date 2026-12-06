@@ -28,7 +28,7 @@ io:
     rail_ma_max: 500
 notes:
 - '4 MB flash, 2 MB PSRAM (vendor: "4 MByte of Flash and 2 MByte of PSRAM")'
-- 'Front-mounted color 1.14" IPS TFT, 240x135 pixels, ST7789 chipset'
+- Front-mounted color 1.14" IPS TFT, 240x135 pixels, ST7789 chipset
 - LiPoly battery with built-in USB-C charging; battery monitor is either the LC709203
   (prior to March 2023) or the MAX17048 (after March 6, 2023)
 - NeoPixel with pin-controlled power; STEMMA QT connector with switchable power; Reset
@@ -50,6 +50,14 @@ platformio_definitions:
 - id: adafruit_feather_esp32s3_tft
   platform_package: https://github.com/pioarduino/platform-espressif32/releases/download/61.04.00/platform-espressif32.zip
   manifest_digest: eb4258d1833befa10ae1618361896c1e837129d0d29a7347be6a604b7ad15b01
+download_mode:
+  mode: manual
+  steps: 'Entering the ROM bootloader is easy. Complete the following steps. Before
+    you start, make sure your ESP32-S2/S3 is plugged into USB port to your computer
+    using a data/sync cable. Charge-only cables will not work! To enter the bootloader:
+    Press and hold the BOOT/DFU button down. Don''t let go of it yet! Press and release
+    the Reset button. You should still have the BOOT/DFU button pressed while you
+    do this. Now you can release the BOOT/DFU button'
 sources:
 - field: '*'
   url: https://www.adafruit.com/product/5483
@@ -78,6 +86,9 @@ sources:
 - field: platformio_definitions
   url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_feather_esp32s3_tft.json
   verified: '2026-11-22'
+- field: download_mode
+  url: https://learn.adafruit.com/adafruit-esp32-s3-tft-feather/factory-reset
+  verified: '2026-12-06'
 ---
 
 # Adafruit ESP32-S3 TFT Feather
