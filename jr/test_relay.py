@@ -141,6 +141,39 @@ def test_an_existing_pr_or_a_rewritten_remote_defers(repo):
         _relay(repo, RKEY, dry_run=True)
 
 
+def test_an_existing_draft_resolver_pr_is_marked_ready_once(repo):
+    # 2026-12-06 [REAL]: the operator's delegate opened #2539 itself as a draft; the relay found it existing and did
+    # nothing, and the agent reviewer never looks at drafts, so a resolver PR waited 17 h with no verdict
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
+    gh = FakeGh(existing=[{"number": 2539, "isDraft": True, "state": "OPEN"}])
+    r = _relay(repo, RKEY, gh=gh)
+    assert r["action"] == "ready" and r["pr"] == 2539
+    assert [c for c in gh.calls if c[:2] == ("pr", "ready")] == [("pr", "ready", "2539", "--repo", SLUG)]
+    assert not [c for c in gh.calls if c[:2] == ("pr", "create")]
+    assert not _g(repo, "ls-remote", "origin", f"refs/heads/{rw.branch_for(RKEY)}")         # nothing pushed
+
+
+def test_an_existing_draft_board_pr_stays_a_draft(repo):
+    # board and hygiene PRs stay drafts: the demand canary's D6 marks them ready itself once its gates pass
+    _branch(repo, SKEY, {"data/boards/espressif/esp32-c6-devkitc-1/board.md": "---\nid: esp32-c6-devkitc-1\nname: X\n---\n"},
+            _row(SKEY, "gsc_query"))
+    gh = FakeGh(existing=[{"number": 9, "isDraft": True, "state": "OPEN"}])
+    with pytest.raises(relay.Defer, match="already exists"):
+        _relay(repo, SKEY, gh=gh)
+    assert not [c for c in gh.calls if c[:2] == ("pr", "ready")]
+
+
+@pytest.mark.parametrize("pr", [{"number": 3, "isDraft": False, "state": "OPEN"},
+                                {"number": 3, "isDraft": True, "state": "CLOSED"},
+                                {"number": 3, "isDraft": False, "state": "MERGED"}])
+def test_a_resolver_pr_that_is_not_an_open_draft_is_left_as_it_is(repo, pr):
+    _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
+    gh = FakeGh(existing=[pr])
+    with pytest.raises(relay.Defer, match="already exists"):
+        _relay(repo, RKEY, gh=gh)
+    assert not [c for c in gh.calls if c[:2] == ("pr", "ready")]
+
+
 def test_a_full_relay_pushes_tip_opens_one_ready_resolver_pr_and_links_it(repo):
     _branch(repo, RKEY, {"jr/vendor_extractors/adafruit.py": "\n"}, _row(RKEY, rw.SOURCE_RESOLVER, **RES))
     tip = _g(repo, "rev-parse", f"refs/heads/{rw.branch_for(RKEY)}")
