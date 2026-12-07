@@ -49,6 +49,7 @@ notes:
 getting_started: https://learn.adafruit.com/adafruit-qt-py-esp32-s3
 images:
   pinout: https://cdn-learn.adafruit.com/assets/assets/000/117/412/medium800/adafruit_products_Adafruit_QT_Py_ESP32-S3_Pinout_updated.png?1673269364
+  photo: https://www.adafruit.com/images/480x360/5426-00.jpg
 download_mode:
   mode: manual
   steps: 'Entering the ROM bootloader is easy. Complete the following steps. Before
@@ -70,6 +71,9 @@ sources:
 - field: download_mode
   url: https://learn.adafruit.com/adafruit-qt-py-esp32-s3/factory-reset
   verified: '2026-12-06'
+- field: images
+  url: https://www.adafruit.com/product/5426
+  verified: '2026-12-07'
 ---
 
 # Adafruit QT Py ESP32-S3 (No PSRAM)
