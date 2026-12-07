@@ -373,8 +373,12 @@ def _safe(label: str, fn, *args, **kwargs) -> str:
 
 
 def report(repo: Path, state: Path, today: date, snap: dict | None, gh=default_gh, host=default_host,
-           slug: str | None = None) -> str:
+           slug: str | None = None, operator_state: Path | None = None) -> str:
+    """`operator_state`: the dir the operator's jobs write lab.json, heal-incidents.json and model-lanes.json into (the
+    tick, ci_watch, the lab service, model_lanes), when the judge runs with a state dir of its own; None reads them from
+    `state`. judge_store.operator_state_dir() is the one place that reads it from the environment."""
     slug = slug or os.environ.get("GITHUB_REPOSITORY") or DEFAULT_SLUG
+    ops = operator_state or state
     m = sys.modules[__name__]                          # look measures up at call time (tests replace one)
     sections = [
         ("JUDGE", [_safe("JUDGE", m.judge_line, snap)]),
@@ -382,10 +386,10 @@ def report(repo: Path, state: Path, today: date, snap: dict | None, gh=default_g
                    _safe("supply", m.supply_line, repo, today)]),
         ("ACT", [_safe("records", m.records_line, repo, today), _safe("Jr PRs", m.prs_line, gh, today, slug)]),
         ("DEEPEN", [_safe("gauge", m.gauge_line, repo, today), _safe("resolver", m.resolver_line, repo, today)]),
-        ("VERIFY", [_safe("lab", m.lab_line, state), _safe("self-heal", m.heal_line, state, today),
+        ("VERIFY", [_safe("lab", m.lab_line, ops), _safe("self-heal", m.heal_line, ops, today),
                     _safe("CI", m.ci_line, gh, slug)]),
         ("MEASURE", [_safe("yield", m.yield_line, repo)]),
-        ("OBSERVE", [_safe("LLM", m.llm_line, state, repo, today), _safe("host", m.host_line, host),
+        ("OBSERVE", [_safe("LLM", m.llm_line, ops, repo, today), _safe("host", m.host_line, host),
                      _safe("budget", m.budget_line, repo)]),
     ]
     text = f"360 · week to {today.isoformat()} · every number re-read from its source (docs/DARK-FACTORY.md ⑦)"
@@ -402,7 +406,7 @@ def main(argv=None) -> int:
     today = date.fromisoformat(a.today)
     state = judge_store.state_dir()
     snap = judge_store.load_snapshot(state, today)
-    print(report(REPO, state, today, snap))
+    print(report(REPO, state, today, snap, operator_state=judge_store.operator_state_dir()))
     return 0
 
 
