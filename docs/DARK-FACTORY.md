@@ -88,7 +88,9 @@ and after; W46: 45 tick-added pages earned 886 impressions at 14 d). Two changes
 Deterministic, from the catalog's own git data and the lab: the home's live line (exists: counts, newest), plus
 **"changed this week"** (records added/completed/aligned, from `git log` on `data/`), **"verified on real hardware"**
 (lab verdicts, exists as the badge), and `/status` showing the last tick, the gauge and the scoreboard. Weekly: the 360
-(`jr/report_360.py`, the queries of the 2026-12-04 study as a script) posted to the ledger room.
+(`jr/report_360.py`, the queries of the 2026-12-04 study as a script) posted to the ledger room. Its lab, self-heal and
+LLM-runs lines read the files the operator's jobs write (`lab.json`, `heal-incidents.json`, `model-lanes.json`) from
+`JR_OPERATOR_STATE_DIR`, the operator's state dir, when it is set, and from the judge's own state dir otherwise.
 
 ## Cadence and jobs on the Pi (hermes cron, existing names)
 

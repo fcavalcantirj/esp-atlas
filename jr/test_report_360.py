@@ -227,6 +227,41 @@ def test_the_state_lines_read_the_runner_state(tmp_path):
     assert "LLM runs today: coding 2/3, review 3/12" in r.llm_line(tmp_path, REPO, TODAY)
 
 
+def _operator_state(d: Path, day: str = "2026-12-06") -> Path:
+    """lab.json, heal-incidents.json and model-lanes.json, as the operator's jobs write them."""
+    _w(d / "lab.json", {"published": {"a": 1, "b": 1}, "parked": {"c": 1}, "inconclusive": {"d": 2, "e": 1}, "stranded": {}})
+    _w(d / "heal-incidents.json", {"incidents": {"1": {"state": "resolved"}, "2": {"state": "resolved"},
+                                                 "3": {"state": "abandoned"}, "4": {"state": "needs_human"}}, "scoreboard": []})
+    _w(d / "model-lanes.json", {"day": day, "runs": {"coding:openai": 1, "coding:anthropic": 1, "review:openai": 3}})
+    return d
+
+
+def test_the_lab_heal_and_llm_lines_read_the_operator_state_dir_when_the_judge_has_its_own(tmp_path):
+    # 2026-12-06 20:05Z, the first natural weekly run [REAL]: the judge runs with its own JR_STATE_DIR, but lab.json,
+    # heal-incidents.json and model-lanes.json are written by the operator's jobs into the operator's state dir, so all
+    # three lines said "unavailable (<file> not in <the judge's state dir>)".
+    judge, operator = tmp_path / "judge", _operator_state(tmp_path / "operator")
+    judge.mkdir()
+    _w(tmp_path / "jr" / "providers.json", (REPO / "jr" / "providers.json").read_text(encoding="utf-8"))   # the LLM caps
+    text = _r().report(tmp_path, judge, TODAY, None, gh=_Gh({}, fail=True), host=lambda: {}, operator_state=operator)
+    assert "lab: published 2, parked 1, inconclusive 2" in text, text
+    assert "4 incidents" in text and "resolved 2" in text, text
+    assert "LLM runs today: coding 2/3, review 3/12" in text, text
+
+
+def test_the_judge_passes_the_operator_state_dir_and_falls_back_to_its_own(tmp_path, monkeypatch):
+    import judge_store
+    import report_360
+    seen = []
+    monkeypatch.setattr(report_360, "report", lambda repo, state, today, snap, **kw: seen.append(kw.get("operator_state")) or "360")
+    monkeypatch.setenv("JR_OPERATOR_STATE_DIR", str(tmp_path / "operator"))
+    assert judge_store.report_360_text(None, tmp_path / "judge") == "360"
+    monkeypatch.delenv("JR_OPERATOR_STATE_DIR")
+    monkeypatch.setenv("JR_STATE_DIR", str(tmp_path / "judge"))
+    judge_store.report_360_text(None, tmp_path / "judge")
+    assert seen == [tmp_path / "operator", tmp_path / "judge"]
+
+
 def test_a_missing_state_file_makes_its_line_unavailable(tmp_path):
     r = _r()
     for line in (r.lab_line(tmp_path), r.heal_line(tmp_path, TODAY), r.llm_line(tmp_path, REPO, TODAY)):

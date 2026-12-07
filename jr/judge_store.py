@@ -50,6 +50,13 @@ def state_dir() -> Path:
     return Path(os.environ.get("JR_STATE_DIR", Path.home() / ".local" / "state" / "espatlas-jr"))
 
 
+def operator_state_dir() -> Path | None:
+    """The operator's state dir (JR_OPERATOR_STATE_DIR), where the operator's jobs write the files the weekly 360's lab,
+    self-heal and LLM lines read (lab.json, heal-incidents.json, model-lanes.json); None when unset: the judge's own."""
+    value = os.environ.get("JR_OPERATOR_STATE_DIR")
+    return Path(value) if value else None
+
+
 def _gsc(ex, site: str, start: date, end: date, dims: list, limit: int) -> list:
     data = ex("GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY", {"siteUrl": site, "startDate": start.isoformat(),
               "endDate": end.isoformat(), "dimensions": dims, "rowLimit": limit, "dataState": "final"}) or {}
@@ -426,7 +433,8 @@ def report_360_text(snap: dict | None, state: Path) -> str:
     """The weekly 360 (jr/report_360.py), or one line saying why it could not be built: never silence."""
     try:
         import report_360
-        return report_360.report(REPO, state, datetime.now(timezone.utc).date(), snap)
+        return report_360.report(REPO, state, datetime.now(timezone.utc).date(), snap,
+                                 operator_state=operator_state_dir() or state)
     except Exception as e:  # noqa: BLE001 - the judge's own post must never be lost to the 360
         return f"360 failed: {type(e).__name__}: {e}"
 
