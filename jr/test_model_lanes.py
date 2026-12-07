@@ -356,6 +356,36 @@ def test_any_other_script_or_work_record_subcommand_is_refused(repo, tmp_path, a
     assert isinstance(out, str) and out.startswith("REFUSED: python runs only"), out
 
 
+# jr/conftest.py imports esp_atlas_core (jr/tools.py), which lives in apps/core/src. CI gets it from
+# `pip install -e apps/core`; the runner's interpreter has no such install and the launcher strips PYTHONPATH, so the
+# sandbox ran `python3 -m pytest jr/…` into "No module named 'esp_atlas_core'" (2026-12-07, run 3 on 2e75f1b7d54cd6e0).
+def test_without_a_callers_pythonpath_the_workspace_uses_the_repos_own(repo, tmp_path):
+    assert _ws(repo, tmp_path).env["PYTHONPATH"] == str(repo.resolve() / "apps" / "core" / "src")
+
+
+def test_a_callers_pythonpath_wins(repo, tmp_path):
+    env = {"PATH": os.environ["PATH"], "HOME": str(tmp_path), "PYTHONPATH": "/caller/src"}
+    assert ml.Workspace(repo, python=sys.executable, env=env).env["PYTHONPATH"] == "/caller/src"
+
+
+@pytest.mark.sandbox                # run_command executes only inside bubblewrap
+def test_a_test_importing_from_apps_core_src_runs_in_the_sandbox(repo, tmp_path):
+    pkg = repo / "apps" / "core" / "src" / "probe_core"
+    pkg.mkdir(parents=True)
+    (pkg / "__init__.py").write_text("X = 1\n")
+    (repo / "test_probe.py").write_text("from probe_core import X\n\ndef test_x():\n    assert X == 1\n")
+    out = _ws(repo, tmp_path).run(["python3", "-m", "pytest", "-q", "-p", "no:cacheprovider", "test_probe.py"])
+    assert out.startswith("exit 0") and "1 passed" in out, out
+
+
+@pytest.mark.sandbox                # the repo's own documented invocation, through the real Workspace.run
+def test_the_repos_jr_tests_run_in_the_sandbox(tmp_path):
+    root = Path(__file__).resolve().parent.parent
+    ws = ml.Workspace(root, python=sys.executable, env={"PATH": os.environ["PATH"], "HOME": str(tmp_path)})
+    out = ws.run(["python3", "-m", "pytest", "jr/test_work_record.py", "-q", "-k", "retry", "-p", "no:cacheprovider"])
+    assert out.startswith("exit 0") and " passed" in out, out
+
+
 @pytest.mark.sandbox                # run_command executes only inside bubblewrap
 def test_pytest_runs_with_the_configured_python_and_no_credential_in_its_environment(repo, tmp_path):
     (repo / "test_env.py").write_text(

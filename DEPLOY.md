@@ -338,6 +338,9 @@ them is a secret:
   delegate reviews or codes, as before.
 - `JR_LANES_PYTHON` is the interpreter that has `jr/requirements-agents.txt` (the coding lane's SDK). Without it the
   delegate's interpreter is used.
+- The launcher's interpreter (Jr's, the one the task's `PYTHON=` names and the coding sandbox binds) carries
+  `pyyaml jsonschema requests pytest`, the set `validate.yml`'s jr-tests job installs; the sandbox adds
+  `PYTHONPATH=<worktree>/apps/core/src` itself, so no `pip install -e apps/core` is needed there.
 - `JR_PROVIDER_OPENAI=0` / `JR_PROVIDER_ANTHROPIC=0` are the instant kills: each drops that provider from every lane.
 
 Where each lane runs:
