@@ -6,6 +6,7 @@ import {
   BROWTUX_MATCHER_PATTERN,
   createEspAtlasGuard,
   createInternalSsrProof,
+  inspectEspAtlasRequest,
   isApiRegionalGuardedPath,
   isExcludedStaticPath,
   isProxyGuardedPath,
@@ -345,4 +346,118 @@ test("createInternalSsrProof signs only GET/HEAD /api/* paths with configured se
   assert.equal(createInternalSsrProof("POST", "/api/parts/m5stick-s3", "esp-atlas-abc-flowcoders.vercel.app", BASE_ENV, 1796600000), undefined);
   assert.equal(createInternalSsrProof("GET", "/parts/m5stick-s3", "esp-atlas-abc-flowcoders.vercel.app", BASE_ENV, 1796600000), undefined);
   assert.equal(createInternalSsrProof("GET", "/api/parts/m5stick-s3", "esp-atlas-abc-flowcoders.vercel.app", {}, 1796600000), undefined);
+});
+
+test("caller-supplied headers cannot select mode, exempt traffic, or establish trusted identity", async () => {
+  const forwarded: Record<string, unknown>[] = [];
+  const guard = createEspAtlasGuard(
+    { ...BASE_ENV, BROWTUX_MODE: "enforce" },
+    {
+      log: () => {},
+      fetch: async (_url, init) => {
+        forwarded.push(JSON.parse(String(init?.body)));
+        return Response.json(
+          okDecision({ mode: "enforce", action: "block", would_block: true, status: 403, reasons: ["sensitive_path"] }),
+        );
+      },
+    },
+  );
+  const req = new Request("https://esp-atlas.com/.env", {
+    headers: {
+      "x-real-ip": "198.51.100.88",
+      "x-browtux-mode": "observe",
+      "x-browtux-bypass": "1",
+      "x-browtux-exempt": "true",
+      "x-browtux-internal-ssr": `1796600000.${"a".repeat(64)}`,
+      "x-forwarded-for": "203.0.113.10",
+      forwarded: "for=203.0.113.11",
+      "cf-connecting-ip": "203.0.113.12",
+      "true-client-ip": "203.0.113.13",
+      "x-vercel-forwarded-for": "203.0.113.14",
+    },
+  });
+  const res = await guard.inspect(req);
+  assert.equal(res.response?.status, 403);
+  assert.equal(forwarded.length, 1);
+
+  // Changing forged headers while keeping x-real-ip must produce the exact same client digest.
+  const req2 = new Request("https://esp-atlas.com/.env", {
+    headers: {
+      "x-real-ip": "198.51.100.88",
+      "x-forwarded-for": "203.0.113.99",
+    },
+  });
+  await guard.inspect(req2);
+  assert.equal(forwarded[0].client, forwarded[1].client);
+});
+
+test("timeout, store failure, mode mismatch, and immediate recovery preserve contract per mode", async () => {
+  for (const mode of ["observe", "enforce"] as const) {
+    let phase: "timeout" | "store_fail" | "mismatch" | "healthy" = "timeout";
+    const guard = createEspAtlasGuard(
+      { ...BASE_ENV, BROWTUX_MODE: mode },
+      {
+        guardLayer: "route_handler",
+        log: () => {},
+        fetch: async () => {
+          if (phase === "timeout") throw new DOMException("Timed out", "TimeoutError");
+          if (phase === "store_fail") {
+            return Response.json({
+              mode,
+              action: mode === "enforce" ? "unavailable" : "allow",
+              would_block: false,
+              status: mode === "enforce" ? 503 : 200,
+              reasons: ["state_unavailable"],
+              stats: { requests: 0, distinct_paths: 0 },
+              retry_after: mode === "enforce" ? 1 : 0,
+            });
+          }
+          if (phase === "mismatch") {
+            return Response.json(okDecision({ mode: mode === "enforce" ? "observe" : "enforce" }));
+          }
+          return Response.json(okDecision({ mode }));
+        },
+      },
+    );
+    const req = () => new Request("https://esp-atlas.com/api/revalidate", { method: "POST", headers: { "x-real-ip": "198.51.100.30" } });
+
+    phase = "timeout";
+    const rTimeout = await guard.inspect(req());
+    assert.deepEqual(rTimeout.decision.reasons, ["decision_unavailable"]);
+    assert.equal(rTimeout.response?.status ?? 200, mode === "observe" ? 200 : 503);
+
+    phase = "store_fail";
+    const rStore = await guard.inspect(req());
+    assert.deepEqual(rStore.decision.reasons, ["state_unavailable"]);
+    assert.equal(rStore.response?.status ?? 200, mode === "observe" ? 200 : 503);
+
+    phase = "mismatch";
+    const rMismatch = await guard.inspect(req());
+    assert.deepEqual(rMismatch.decision.reasons, ["decision_unavailable"]);
+    assert.equal(rMismatch.response?.status ?? 200, mode === "observe" ? 200 : 503);
+
+    phase = "healthy";
+    const rRecovered = await guard.inspect(req());
+    assert.equal(rRecovered.decision.action, "allow");
+    assert.deepEqual(rRecovered.decision.reasons, []);
+    assert.equal(rRecovered.response, null);
+  }
+});
+
+test("same-length BROWTUX_KEY rotation invalidates cached guard instance", async (t) => {
+  const realFetch = globalThis.fetch;
+  const authHeaders: string[] = [];
+  globalThis.fetch = (async (_input: string | URL | Request, init?: RequestInit) => {
+    authHeaders.push(new Headers(init?.headers).get("authorization") ?? "");
+    return Response.json(okDecision());
+  }) as typeof fetch;
+  t.after(() => {
+    globalThis.fetch = realFetch;
+  });
+  const keyA = "a".repeat(40);
+  const keyB = "b".repeat(40);
+  const req = () => new Request("https://esp-atlas.com/api/consent-region", { headers: { "x-real-ip": "198.51.100.31" } });
+  await inspectEspAtlasRequest(req(), { ...BASE_ENV, BROWTUX_KEY: keyA }, "route_handler");
+  await inspectEspAtlasRequest(req(), { ...BASE_ENV, BROWTUX_KEY: keyB }, "route_handler");
+  assert.deepEqual(authHeaders, [`Bearer ${keyA}`, `Bearer ${keyB}`]);
 });

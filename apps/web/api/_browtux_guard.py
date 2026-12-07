@@ -16,7 +16,7 @@ import re
 import sys
 import time
 from typing import Any, Awaitable, Callable, Mapping
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 try:
     import httpx
@@ -35,6 +35,31 @@ MAX_DECISION_BYTES = 8192
 MAX_LOG_PATH_LEN = 128
 INTERNAL_SSR_SKEW_SECONDS = 30
 LOOPBACK_HOSTS = frozenset({"127.0.0.1", "::1", "[::1]", "localhost"})
+
+
+def _normalize_host(raw_host: str) -> str:
+    """Return lowercase hostname without optional :port suffix (matches Node URL.hostname)."""
+    cleaned = raw_host.strip().lower()
+    if not cleaned:
+        return "unknown"
+    if cleaned.startswith("["):
+        end = cleaned.find("]")
+        return cleaned[: end + 1] if end != -1 else cleaned
+    return cleaned.split(":", 1)[0]
+
+
+def _extract_request_path(scope: Mapping[str, Any]) -> str:
+    """Return the raw percent-encoded request path matching Node URL.pathname semantics."""
+    raw_path = scope.get("raw_path")
+    if isinstance(raw_path, (bytes, bytearray)) and raw_path:
+        decoded = raw_path.decode("latin-1")
+        path_only = decoded.split("?", 1)[0].split("#", 1)[0]
+        if path_only.startswith("/"):
+            return path_only
+    fallback = str(scope.get("path") or "/")
+    if not fallback.startswith("/"):
+        fallback = "/" + fallback
+    return quote(fallback, safe="/:@!$&'()*+,;=-._~")
 
 
 def _utc_now_iso() -> str:
@@ -377,7 +402,8 @@ class BrowtuxGuard:
         """Inspect one HTTP request. Returns (decision, optional_block_response)."""
         normalized_headers = {k.lower(): v for k, v in headers.items()}
         correlation_id = sanitize_correlation_id(normalized_headers.get("x-browtux-correlation-id"))
-        clean_host = host.strip().lower()
+        raw_host = host.strip().lower()
+        clean_host = _normalize_host(raw_host)
 
         # Verify cryptographic internal SSR self-fetch proof before spending a redundant guard/store call.
         # Forged, expired, wrong-host, or non-GET/HEAD headers are ignored and go through normal inspection.
@@ -424,7 +450,7 @@ class BrowtuxGuard:
         store_ms: int | None = None
         store_ops: int | None = None
         try:
-            req_origin = f"{scheme}://{clean_host}".lower()
+            req_origin = f"{scheme}://{raw_host}".lower()
             if req_origin == self._endpoint_origin and path == self._endpoint_path:
                 raise ValueError("Recursive decision request")
 
@@ -531,7 +557,7 @@ class BrowtuxASGIMiddleware:
         host = headers.get("host") or (scope.get("server")[0] if scope.get("server") else "unknown")
         scheme = str(scope.get("scheme") or "https")
         method = str(scope.get("method") or "GET").upper()
-        path = str(scope.get("path") or "/")
+        path = _extract_request_path(scope)
 
         _, blocked = await self._guard.inspect(
             method=method,

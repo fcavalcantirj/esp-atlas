@@ -8,7 +8,7 @@
 //   by withEspAtlasGuard (Next.js Route Handlers) and api/index.py BrowtuxASGIMiddleware
 //   (Python FastAPI rewrites), eliminating a cross-region double round-trip on every API call
 //   while keeping every active ingress guarded once.
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { ipAddress } from "@vercel/functions";
 import { createWebGuard, type Decision, type GuardTiming, type Mode } from "@browtux/web-guard";
 
@@ -291,14 +291,18 @@ export function createEspAtlasGuard(env: BrowtuxEnv = process.env, options: EspA
 
 const cachedGuards = new Map<GuardLayer, { key: string; guard: EspAtlasGuard }>();
 
+function secretFingerprint(value: string | undefined): string {
+  return value ? createHash("sha256").update(value).digest("hex") : "";
+}
+
 function envCacheKey(env: BrowtuxEnv): string {
-  // Never includes the raw secret value in logs; used strictly in-memory for cache invalidation.
+  // Never includes raw secret values in logs; digest ensures same-length key rotation invalidates cache.
   return [
     env.BROWTUX_ENDPOINT ?? "",
     env.BROWTUX_SITE ?? "",
-    String((env.BROWTUX_KEY ?? "").length),
+    secretFingerprint(env.BROWTUX_KEY),
     env.BROWTUX_MODE ?? "",
-    String((env.BROWTUX_VERCEL_BYPASS ?? "").length),
+    secretFingerprint(env.BROWTUX_VERCEL_BYPASS),
     env.BROWTUX_TIMEOUT_MS ?? "",
     env.BROWTUX_ALLOW_LOOPBACK_HTTP ?? "",
   ].join("\0");
