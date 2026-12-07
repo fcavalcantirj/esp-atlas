@@ -464,3 +464,49 @@ def test_a_refresh_with_no_git_identity_anywhere_defers_and_pushes_nothing(forke
 def test_the_launcher_and_the_relay_share_one_identity_helper():
     import launcher
     assert launcher._identity is relay._identity and launcher.IDENTITY is relay.IDENTITY
+
+
+# The local branch follows a push (R5/R7/R8). 2026-12-07 [REAL] 14:36Z: the exec clone had the branch CHECKED OUT (the
+# delegate leaves HEAD there and the launcher leaves a live delegate's tree alone); `update-ref` moved HEAD under a
+# worktree still at the old tip, leaving 15 staged differences and a launcher that would ABORT on a dirty clone.
+
+def test_a_checked_out_branch_moves_with_its_tree_when_a_draft_is_refreshed_and_readied(forked):
+    b = rw.branch_for(RKEY)
+    tip = _g(forked, "rev-parse", f"refs/heads/{b}")
+    _g(forked, "push", "-q", "origin", f"{tip}:refs/heads/{b}")
+    _main_moves(forked)
+    _g(forked, "checkout", "-q", b)                                              # as the delegate left it
+    gh = FakeGh(existing=[{"number": 2581, "isDraft": True, "state": "OPEN"}])
+    r = _relay(forked, RKEY, gh=gh, refresh=_in_process_refresh)
+    assert r["action"] == "ready" and r["tip"] != tip
+    assert _g(forked, "symbolic-ref", "--short", "HEAD") == b and _g(forked, "rev-parse", "HEAD") == r["tip"]
+    assert _g(forked, "status", "--porcelain") == ""
+
+
+def test_a_checked_out_branch_moves_with_its_tree_through_refresh_and_link(forked):
+    b = rw.branch_for(RKEY)
+    _main_moves(forked)
+    _g(forked, "checkout", "-q", b)
+    r = _relay(forked, RKEY, link=_linking, refresh=_in_process_refresh)
+    assert _g(forked, "symbolic-ref", "--short", "HEAD") == b and _g(forked, "rev-parse", "HEAD") == r["tip2"]
+    assert _g(forked, "status", "--porcelain") == ""
+
+
+def test_a_checked_out_branch_with_a_dirty_tree_defers_before_any_push(forked):
+    b = rw.branch_for(RKEY)
+    _main_moves(forked)
+    _g(forked, "checkout", "-q", b)
+    _write(forked, "jr/leftover.py", "# a delegate's uncommitted work\n")
+    with pytest.raises(relay.Defer, match=f"the clone has {b} checked out with a dirty tree"):
+        _relay(forked, RKEY, link=_linking, refresh=_in_process_refresh)
+    assert not _g(forked, "ls-remote", "origin", f"refs/heads/{b}")
+    assert (forked / "jr" / "leftover.py").exists()
+
+
+def test_a_detached_clone_moves_only_the_branch_ref_as_before(forked):
+    b = rw.branch_for(RKEY)
+    _main_moves(forked)                                                          # leaves the clone detached at main
+    head = _g(forked, "rev-parse", "HEAD")
+    r = _relay(forked, RKEY, link=_linking, refresh=_in_process_refresh)
+    assert _g(forked, "rev-parse", f"refs/heads/{b}") == r["tip2"]
+    assert _g(forked, "rev-parse", "HEAD") == head and _g(forked, "status", "--porcelain") == ""
