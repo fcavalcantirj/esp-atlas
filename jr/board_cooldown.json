@@ -170,6 +170,26 @@
       "timestamp": "2026-12-06T23:00:59.723228+00:00",
       "url": "https://learn.adafruit.com/adafruit-memento-camera-board"
     },
+    "adafruit-qt-py-esp32": {
+      "board": "adafruit-qt-py-esp32",
+      "expires": "2026-12-14T01:00:59.733223+00:00",
+      "field_reasons": {
+        "dimensions_mm": {
+          "vendor": "doc_unreachable"
+        },
+        "download_mode": {
+          "learn_factory_reset": "no_pattern_match",
+          "manifest": "field_absent",
+          "vendor": "doc_unreachable"
+        },
+        "images": {
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-07T01:00:59.733223+00:00",
+      "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-pico/factory-reset"
+    },
     "adafruit-qt-py-esp32-c3": {
       "board": "adafruit-qt-py-esp32-c3",
       "expires": "2026-12-13T23:00:59.723228+00:00",
