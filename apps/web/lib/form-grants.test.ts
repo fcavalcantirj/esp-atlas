@@ -53,3 +53,97 @@ test("form grant origin is supplemental and cross-site signals are rejected", as
   Object.assign(process.env,{RESEND_API_KEY:"re_test",NEWSLETTER_SIGNING_SECRET:SECRET,NEWSLETTER_FROM:"news@example.test",NEWSLETTER_SITE_URL:"https://esp-atlas.test",KV_REST_API_URL:"https://kv.test",KV_REST_API_TOKEN:"kv",VERCEL_ENV:"production",BROWTUX_ENDPOINT:"https://guard.test/api/check",BROWTUX_SITE:"esp_atlas_test",BROWTUX_KEY:"k".repeat(32)});
   const b={...BOARD,sig:signBoard(BOARD,SECRET)};const r=await issuePOST(new Request("https://esp-atlas.test/api/form-grant",{method:"POST",headers:{"content-type":"application/json",origin:"https://evil.test","x-real-ip":"198.51.100.2"},body:JSON.stringify({action:"newsletter_signup",board:b.id,board_name:b.name,board_sig:b.sig})}));assert.equal(r.status,403);
 });
+
+test("newsletter grant failures (missing grant, timeout, outage, bad response) never authorize Resend and recover cleanly", async (t) => {
+  const old = Object.fromEntries(names.map((n) => [n, process.env[n]]));
+  const realFetch = globalThis.fetch;
+  t.after(() => {
+    globalThis.fetch = realFetch;
+    for (const n of names) old[n] === undefined ? delete process.env[n] : (process.env[n] = old[n]);
+  });
+  Object.assign(process.env, {
+    RESEND_API_KEY: "re_test",
+    NEWSLETTER_SIGNING_SECRET: SECRET,
+    NEWSLETTER_FROM: "news@example.test",
+    NEWSLETTER_SITE_URL: "https://esp-atlas.test",
+    RESEND_API_BASE: "https://resend.test",
+    KV_REST_API_URL: "https://kv.test",
+    KV_REST_API_TOKEN: "kv_test",
+    VERCEL_ENV: "production",
+    BROWTUX_ENDPOINT: "https://guard.test/api/check",
+    BROWTUX_SITE: "esp_atlas_test",
+    BROWTUX_KEY: "k".repeat(32),
+    BROWTUX_MODE: "observe",
+  });
+  const b = { ...BOARD, sig: signBoard(BOARD, SECRET) };
+  let emails = 0;
+  let phase: "timeout" | "store_503" | "malformed" | "healthy" = "timeout";
+  const validToken = `v1.current.${"a".repeat(86)}.${"b".repeat(43)}`;
+
+  globalThis.fetch = async (input, init = {}) => {
+    const url = String(input);
+    const body = init.body ? JSON.parse(String(init.body)) : {};
+    if (url === "https://guard.test/api/check") {
+      if (!body.operation) {
+        return Response.json({ mode: "observe", action: "allow", would_block: false, status: 200, reasons: [], stats: { requests: 1, distinct_paths: 1 } });
+      }
+      if (phase === "timeout") throw new DOMException("Timed out", "TimeoutError");
+      if (phase === "store_503") return Response.json({ status: "unavailable", retry_after: 1 }, { status: 503 });
+      if (phase === "malformed") return new Response("not-json", { status: 200 });
+      if (body.operation === "issue") return Response.json({ status: "issued", token: validToken, expires_at: 2_100_000_000 }, { status: 201 });
+      return Response.json({ status: "accepted" }, { status: 200 });
+    }
+    if (url === "https://resend.test/emails") {
+      emails++;
+      return Response.json({ id: `mail-${emails}` });
+    }
+    throw new Error(`unexpected external call ${url}`);
+  };
+
+  // Missing grant must return 400 grant_invalid (not 503 outage) and never call Resend.
+  const noGrant = await signupPOST(new Request("https://esp-atlas.test/api/newsletter", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-real-ip": "198.51.100.40" },
+    body: JSON.stringify({ email: "person@example.test", consent: true, website: "", board: b.id, board_name: b.name, board_sig: b.sig }),
+  }));
+  assert.equal(noGrant.status, 400);
+  assert.deepEqual(await noGrant.json(), { error: "grant_invalid" });
+  assert.equal(emails, 0);
+
+  // Timeout, store 503, and malformed guard response must fail closed (503) on both issue and consume, never calling Resend.
+  for (const failurePhase of ["timeout", "store_503", "malformed"] as const) {
+    phase = failurePhase;
+    const issueRes = await issuePOST(new Request("https://esp-atlas.test/api/form-grant", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://esp-atlas.test", "x-real-ip": "198.51.100.40" },
+      body: JSON.stringify({ action: "newsletter_signup", board: b.id, board_name: b.name, board_sig: b.sig }),
+    }));
+    assert.equal(issueRes.status, 503, `issue ${failurePhase} must fail closed`);
+
+    const consumeRes = await signupPOST(new Request("https://esp-atlas.test/api/newsletter", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-real-ip": "198.51.100.40" },
+      body: JSON.stringify({ email: "person@example.test", consent: true, website: "", board: b.id, board_name: b.name, board_sig: b.sig, grant: validToken }),
+    }));
+    assert.equal(consumeRes.status, 503, `consume ${failurePhase} must fail closed`);
+    assert.equal(consumeRes.headers.get("retry-after"), "1");
+    assert.equal(emails, 0);
+  }
+
+  // Recovery: once guard recovers, issue + signup succeed cleanly.
+  phase = "healthy";
+  const recoveredIssue = await issuePOST(new Request("https://esp-atlas.test/api/form-grant", {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: "https://esp-atlas.test", "x-real-ip": "198.51.100.40" },
+    body: JSON.stringify({ action: "newsletter_signup", board: b.id, board_name: b.name, board_sig: b.sig }),
+  }));
+  assert.equal(recoveredIssue.status, 201);
+  const { grant } = await recoveredIssue.json() as { grant: string };
+  const recoveredSignup = await signupPOST(new Request("https://esp-atlas.test/api/newsletter", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-real-ip": "198.51.100.40" },
+    body: JSON.stringify({ email: "person@example.test", consent: true, website: "", board: b.id, board_name: b.name, board_sig: b.sig, grant }),
+  }));
+  assert.equal(recoveredSignup.status, 202);
+  assert.equal(emails, 1);
+});

@@ -29,7 +29,8 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json(reply.body, { status: reply.status, headers: { "cache-control": "private, no-store" } });
   }
   const grants = createEspAtlasFormGrants();
-  if (!grants || typeof b.grant !== "string") return Response.json({ error: "grant_unavailable" }, { status: 503 });
+  if (!grants) return grantFailureResponse({ status: "unavailable", retryAfter: 1 });
+  if (typeof b.grant !== "string" || !b.grant.trim()) return grantFailureResponse({ status: "invalid" });
   const accepted = await grants.consume(request, b.grant, { action: NEWSLETTER_GRANT_ACTION, method: "POST", context: newsletterGrantContext(board) });
   if (accepted.status !== "accepted") return grantFailureResponse(accepted);
   const reply = await signup(body, nl.cfg, nl.mailer);
