@@ -20,12 +20,15 @@ class FieldSource(NamedTuple):
     candidates: Callable[[dict], list[str]]   # the board's frontmatter -> the page urls to try, best first
     extract: Callable[..., object]            # the page's visible text -> the stated value, or None
     html: bool = False                        # extract(raw_html, page_url) instead of extract(visible_text)
+    # (raw_html, url) of the candidate read -> the page that states the field: itself, or the one it names (a Learn
+    # guide names its board's product page), or None when it names no one page. That page is the one read and cited.
+    locate: Callable[[str, str], str | None] | None = None
 
 
 FIELD_SOURCES: dict[str, dict[str, FieldSource]] = {
     "adafruit": {
-        "dimensions_mm": FieldSource("product_page", adafruit.product_page_candidates,
-                                     adafruit.extract_dimensions_mm),
+        "dimensions_mm": FieldSource("product_page", adafruit.size_page_candidates,
+                                     adafruit.extract_dimensions_mm, locate=adafruit.located_product_page),
         "download_mode": FieldSource("learn_factory_reset", adafruit.factory_reset_candidates,
                                      adafruit.extract_download_mode),
         "images": FieldSource("product_page", adafruit.product_page_candidates, adafruit.extract_photo, html=True),

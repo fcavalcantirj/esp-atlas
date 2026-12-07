@@ -647,19 +647,21 @@ def _ground_from_field_sources(fm: dict, brand: str, missing: list[str], extract
     for field in todo:
         src = sources[field]
         candidates = src.candidates(fm)
-        if out["read"]:
-            if out["url"] not in candidates:
-                continue  # another page: a later run
+        if out["read"] and out["url"] in candidates:
+            pass  # the page this run already read
+        elif out["values"]:
+            continue  # another page: a later run (a page that grounded nothing does not hold the run)
         elif not candidates:
             out["reasons"].setdefault(src.name, {})[field] = NO_SOURCE_PAGE
             continue
         else:
-            res, u = _fetch_first(candidates, fetch)
-            out["url"] = u or out["url"]
+            res, u, miss = _read_field_page(src, candidates, fetch)
+            if miss != DOC_UNREACHABLE or not out["read"]:
+                out["url"] = u or out["url"]  # an unreachable page never displaces one this run read
+            out["read"] = out["read"] or miss != DOC_UNREACHABLE
             if res is None:
-                out["reasons"].setdefault(src.name, {})[field] = DOC_UNREACHABLE
+                out["reasons"].setdefault(src.name, {})[field] = miss
                 continue
-            out["read"] = True  # the one page of this run: a later field reads it or waits
             raw = res.get("text", "")
             text = _visible_text(raw)
         value = src.extract(raw, out["url"]) if src.html else src.extract(text)
@@ -668,6 +670,24 @@ def _ground_from_field_sources(fm: dict, brand: str, missing: list[str], extract
         else:
             out["values"][field] = value
     return out
+
+
+def _read_field_page(src, candidates: list[str], fetch) -> tuple[dict | None, str | None, str | None]:
+    """(response, url, None) for the page a field source reads: the first candidate that fetches, or the page it names
+    (FieldSource.locate). (None, url, reason) when there is none: DOC_UNREACHABLE when no page fetched, NO_SOURCE_PAGE
+    when the candidate read names no one page."""
+    res, u = _fetch_first(candidates, fetch)
+    if res is None:
+        return None, u, DOC_UNREACHABLE
+    if src.locate is None:
+        return res, u, None
+    page = src.locate(res.get("text", ""), u)
+    if page is None:
+        return None, u, NO_SOURCE_PAGE
+    if page == u:
+        return res, u, None
+    res = fetch(page)
+    return (res, page, None) if res.get("ok") else (None, page, DOC_UNREACHABLE)
 
 
 # A page that MENTIONS a field's topic but grounds nothing is a no_pattern_match (an extractor

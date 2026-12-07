@@ -270,13 +270,16 @@ def test_what_the_stage_publishes_passes_the_trusted_claims_gate(tmp_path):
 
 def test_a_board_cooled_without_a_doc_url_wakes_once_its_factory_reset_page_is_a_source(tmp_path):
     path = _board(tmp_path, FIX / "adafruit-funhouse.board.md", "adafruit-funhouse")
-    assert stage_backfill._doc_candidates(path, tmp_path / "data") == [FUNHOUSE_RESET]
+    # (2026-12-07: it misses dimensions_mm too, and its cited guide is the page its size is located from)
+    assert stage_backfill._doc_candidates(path, tmp_path / "data") == [
+        "https://learn.adafruit.com/adafruit-funhouse", FUNHOUSE_RESET]
 
 
 def test_a_board_that_has_its_download_mode_stays_cooled_without_a_doc_url(tmp_path):
     src = tmp_path / "src.md"
     src.write_text("---\nid: adafruit-funhouse\ntype: board\nbrand: adafruit\nsoc: esp32-s2\n"
                    "download_mode:\n  mode: auto\n"
+                   "dimensions_mm:\n- 85.0\n- 56.0\n"   # (2026-12-07: else its guide is the page its size is located from)
                    "getting_started: https://learn.adafruit.com/adafruit-funhouse\n---\n\nbody\n")
     path = _board(tmp_path, src, "adafruit-funhouse")
     assert stage_backfill._doc_candidates(path, tmp_path / "data") == []
