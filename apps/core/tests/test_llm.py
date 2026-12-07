@@ -82,3 +82,49 @@ def test_complete_never_hits_real_network_in_tests(monkeypatch):
 
     client = _client_with_transport(handler, api_key="k")
     assert client.complete("s", "u") == "fake"
+
+
+def test_complete_uses_groq_api_base_override(monkeypatch):
+    monkeypatch.setenv("GROQ_API_BASE", "https://sink.example.test/api/groq/")
+    seen_urls = []
+
+    def handler(request):
+        seen_urls.append(str(request.url))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "sink-ok"}}]})
+
+    client = _client_with_transport(handler, api_key="lab-key")
+    assert client.complete("s", "u") == "sink-ok"
+    assert seen_urls == ["https://sink.example.test/api/groq/openai/v1/chat/completions"]
+
+
+def test_complete_allows_loopback_http_groq_api_base(monkeypatch):
+    monkeypatch.setenv("GROQ_API_BASE", "http://127.0.0.1:18999/groq")
+    seen_urls = []
+
+    def handler(request):
+        seen_urls.append(str(request.url))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "local-ok"}}]})
+
+    client = _client_with_transport(handler, api_key="lab-key")
+    assert client.complete("s", "u") == "local-ok"
+    assert seen_urls == ["http://127.0.0.1:18999/groq/openai/v1/chat/completions"]
+
+
+@pytest.mark.parametrize(
+    "bad_base",
+    [
+        "http://sink.example.test/api/groq",
+        "https://user:pass@sink.example.test/api/groq",
+        "https://sink.example.test/api/groq?foo=bar",
+        "ftp://sink.example.test/api/groq",
+    ],
+)
+def test_complete_rejects_invalid_groq_api_base(monkeypatch, bad_base):
+    monkeypatch.setenv("GROQ_API_BASE", bad_base)
+
+    def handler(request):
+        raise AssertionError("must not issue request for invalid GROQ_API_BASE")
+
+    client = _client_with_transport(handler, api_key="lab-key")
+    with pytest.raises(GroqConfigError):
+        client.complete("s", "u")

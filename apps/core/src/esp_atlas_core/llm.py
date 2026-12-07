@@ -12,10 +12,12 @@ Key:   env GROQ_API_KEY, resolved lazily -- missing key raises only when a real
        call is actually attempted, never at import/construction time.
 """
 import os
+from urllib.parse import urlsplit
 
 import httpx
 
 GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
+_LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 
 # Pinned at build per INTERFACE-SPEC. Both verified active on this account and
 # both 131K context. gpt-oss models also return a `reasoning` field alongside
@@ -76,6 +78,18 @@ class GroqClient:
             )
         return key
 
+    def _resolve_chat_url(self):
+        raw_base = (os.environ.get("GROQ_API_BASE") or "").strip()
+        if not raw_base:
+            return GROQ_CHAT_URL
+        parsed = urlsplit(raw_base)
+        host = (parsed.hostname or "").lower()
+        if not host or parsed.username is not None or parsed.password is not None or parsed.query or parsed.fragment:
+            raise GroqConfigError("GROQ_API_BASE must be a clean base URL without credentials, query, or fragment.")
+        if parsed.scheme != "https" and not (parsed.scheme == "http" and host in _LOOPBACK_HOSTS):
+            raise GroqConfigError("GROQ_API_BASE must use https:// (or http:// on loopback only).")
+        return f"{raw_base.rstrip('/')}/openai/v1/chat/completions"
+
     def _backoff_seconds(self, headers, attempt):
         for header in ("retry-after", "x-ratelimit-reset-requests", "x-ratelimit-reset-tokens"):
             wait = _parse_wait_seconds(headers.get(header))
@@ -85,6 +99,7 @@ class GroqClient:
 
     def complete(self, system_prompt, user_prompt, temperature=0):
         api_key = self._resolve_api_key()
+        chat_url = self._resolve_chat_url()
         payload = {
             "model": self._resolve_model(),
             "temperature": temperature,
@@ -101,7 +116,7 @@ class GroqClient:
             attempt = 0
             while True:
                 try:
-                    response = client.post(GROQ_CHAT_URL, json=payload, headers=headers)
+                    response = client.post(chat_url, json=payload, headers=headers)
                 except httpx.RequestError:
                     raise GroqUnavailableError("transport") from None
                 if response.status_code == 429:
