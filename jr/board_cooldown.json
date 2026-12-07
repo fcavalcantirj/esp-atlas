@@ -60,6 +60,63 @@
       "timestamp": "2026-12-06T22:00:59.626256+00:00",
       "url": "https://www.adafruit.com/product/5345"
     },
+    "adafruit-feather-esp32-s3-reverse-tft": {
+      "board": "adafruit-feather-esp32-s3-reverse-tft",
+      "expires": "2026-12-14T00:01:00.178188+00:00",
+      "field_reasons": {
+        "dimensions_mm": {
+          "product_page": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-07T00:01:00.178188+00:00",
+      "url": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather"
+    },
+    "adafruit-funhouse": {
+      "board": "adafruit-funhouse",
+      "expires": "2026-12-14T00:01:00.178188+00:00",
+      "field_reasons": {
+        "dimensions_mm": {
+          "product_page": "no_source_page",
+          "vendor": "doc_unreachable"
+        },
+        "images": {
+          "product_page": "no_source_page",
+          "vendor": "doc_unreachable"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-07T00:01:00.178188+00:00",
+      "url": null
+    },
+    "adafruit-magtag": {
+      "board": "adafruit-magtag",
+      "expires": "2026-12-14T00:01:00.178188+00:00",
+      "field_reasons": {
+        "dimensions_mm": {
+          "product_page": "no_source_page",
+          "vendor": "doc_unreachable"
+        },
+        "images": {
+          "product_page": "no_source_page",
+          "vendor": "doc_unreachable"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-07T00:01:00.178188+00:00",
+      "url": null
+    },
     "adafruit-metro-esp32-s2": {
       "board": "adafruit-metro-esp32-s2",
       "expires": "2026-12-13T23:00:59.723228+00:00",
