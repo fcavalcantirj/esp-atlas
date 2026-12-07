@@ -2494,6 +2494,67 @@
     "reason": "PR #2539 was BLOCKed by the agent review and closed unmerged by the maintainer on 2026-12-07; its link commit lived only on the work branch, so the closure could not settle it from main"
    },
    "closed_on": "2026-12-07"
+  },
+  "resolver-cccfbf4d131803d86b892949": {
+   "term": "resolver adafruit dimensions_mm",
+   "source": "gauge_gap",
+   "status": "validated",
+   "first_seen": "2026-12-07",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "dimensions_mm",
+    "missing": 10,
+    "records": 26,
+    "boards": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qualia-esp32-s3",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-12-07"
+   },
+   "validation": {
+    "verified_on": "2026-12-07",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "jr-daily executor 2026-12-07 resolver-cccfbf4d131803d86b892949 (dasbrowcoder delegate)",
+    "primary_sources": [
+     "https://learn.adafruit.com/adafruit-funhouse",
+     "https://www.adafruit.com/product/4985",
+     "https://learn.adafruit.com/adafruit-magtag",
+     "https://www.adafruit.com/product/4800",
+     "https://learn.adafruit.com/adafruit-qualia-esp32-s3-for-rgb666-displays",
+     "https://www.adafruit.com/product/5800",
+     "https://learn.adafruit.com/adafruit-qt-py-esp32-pico",
+     "https://www.adafruit.com/product/5395",
+     "https://learn.adafruit.com/adafruit-sparkle-motion-stick",
+     "https://www.adafruit.com/product/5500"
+    ],
+    "expected_ids": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qualia-esp32-s3",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "notes": "The existing extractor read only a product page the board cites; six boards cite only their Learn guide. The guide names its board's product page (its one product badged Primary), whose Technical Details state the size. Expected to fill after merge (dry run over pages fetched 2026-12-07): adafruit-funhouse, adafruit-magtag, adafruit-pycamera-s3, adafruit-qt-py-esp32, adafruit-qualia-esp32-s3. Omitted by cite-or-omit: adafruit-feather-esp32-c6 (5933), -s3-no-psram (5323), -s3-reverse-tft (5691) and adafruit-metro-esp32-s3 (5500) cite product pages whose Technical Details state no size (and their guides give it only as an inch fab print drawing); adafruit-sparkle-motion-stick's guide badges two Primary products (the board 6332 and its enclosure kit 6333).",
+    "identity_verified": true,
+    "term_key": "resolver adafruit dimensions mm"
+   }
   }
  }
 }
