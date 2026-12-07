@@ -329,6 +329,33 @@ def test_a_command_outside_the_allowlist_is_refused_without_running(repo, tmp_pa
     assert _ws(repo, tmp_path).run(argv).startswith("REFUSED")
 
 
+# docs/demand/EXECUTOR-PROMPT.md makes `python3 jr/work_record.py <sub> … --date TODAY` the executor's one write path;
+# the lane refused it, so the first OpenAI run on 2e75f1b7d54cd6e0 (2026-12-07) stopped before recording an attempt.
+@pytest.mark.parametrize("argv", [
+    ["python3", "jr/work_record.py", "check", "--date", "2026-12-07"],
+    ["python3", "jr/work_record.py", "attempt", "2e75f1b7d54cd6e0", "--date", "2026-12-07"],
+    ["python", "jr/work_record.py", "adopt", "2e75f1b7d54cd6e0", "--date", "2026-12-07"],
+    ["python3", "jr/work_record.py", "validate", "2e75f1b7d54cd6e0", "--json", "v.json", "--date", "2026-12-07"],
+    ["python3", "jr/work_record.py", "link", "2e75f1b7d54cd6e0", "https://github.com/o/r/pull/1", "--date", "2026-12-07"],
+    ["python3", "jr/work_record.py", "settle", "2e75f1b7d54cd6e0", "--state", "abandoned", "--reason", "x",
+     "--date", "2026-12-07"]])
+def test_the_executors_work_record_calls_run_with_the_configured_python(repo, tmp_path, argv):
+    ws = _ws(repo, tmp_path)
+    assert ws._allowed(argv) == [ws.python, *argv[1:]]
+
+
+@pytest.mark.parametrize("argv", [
+    ["python3", "jr/anything_else.py"], ["python3", "jr/work_record.py"],
+    ["python3", "jr/work_record.py", "retry", "2e75f1b7d54cd6e0"],      # a human's reset, not the executor's
+    ["python3", "jr/work_record.py", "repair-settled", "2e75f1b7d54cd6e0"],
+    ["python3", "jr/work_record.py", "--date", "2026-12-07", "check"],  # the subcommand comes right after the script
+    ["python3", "-I", "jr/work_record.py", "check"],                    # -I drops jr/ from sys.path: it cannot import
+    ["python3", "jr/../jr/work_record.py", "check"], ["python3", "./jr/work_record.py", "check"]])
+def test_any_other_script_or_work_record_subcommand_is_refused(repo, tmp_path, argv):
+    out = _ws(repo, tmp_path)._allowed(argv)        # _allowed, not run: without bubblewrap run refuses everything
+    assert isinstance(out, str) and out.startswith("REFUSED: python runs only"), out
+
+
 @pytest.mark.sandbox                # run_command executes only inside bubblewrap
 def test_pytest_runs_with_the_configured_python_and_no_credential_in_its_environment(repo, tmp_path):
     (repo / "test_env.py").write_text(

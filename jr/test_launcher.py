@@ -97,6 +97,33 @@ def test_the_last_json_of_a_delegate_log_is_its_verdict(tmp_path):
     assert launcher._last_json(p)["verdict"] == "GREEN" and launcher._last_json(tmp_path / "missing") is None
 
 
+def test_the_task_names_the_launchers_interpreter_so_the_sandbox_runs_with_the_repos_dependencies(repo, monkeypatch):
+    """Without PYTHON= the coding lane ran validate.py/work_record.py with its SDK venv (no pyyaml): 2026-12-07."""
+    import sys
+    import model_lanes
+    p = repo / launcher.PROMPT
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("# executor prompt\n")
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "prompt")
+    _g(repo, "push", "-q", "origin", "HEAD:main"); _g(repo, "fetch", "-q", "origin")
+    seen, real = {}, subprocess.run
+
+    def fake_run(argv, *a, **kw):
+        if argv[0] == "git":
+            return real(argv, *a, **kw)
+        seen["task"] = argv[argv.index("--task") + 1]
+        return subprocess.CompletedProcess(argv, 0, stdout=json.dumps({"verdict": "REFUSED", "reason": "test"}), stderr="")
+
+    monkeypatch.setattr(launcher.subprocess, "run", fake_run)
+    out = launcher.run_one(repo, K1, f"jr/research-{K1}", "2026-12-07",
+                           {"JR_DELEGATE": "d", "JR_DELEGATE_PYTHON": "/dp"})
+    assert out["verdict"] == "REFUSED"
+    run_block = seen["task"].split("## This run", 1)[1].splitlines()
+    assert f"WORK_KEY={K1}" in run_block and "TODAY=2026-12-07" in run_block
+    assert any(line.startswith(f"PYTHON={sys.executable} ") or line == f"PYTHON={sys.executable}" for line in run_block)
+    assert model_lanes.task_context(seen["task"])["python"] == sys.executable
+
+
 def test_an_exhausted_item_prints_the_old_scripts_words(repo, monkeypatch):
     real = work_record.launch_state
     monkeypatch.setattr(work_record, "launch_state", lambda text, key, today: "exhausted" if key == K1 else real(text, key, today))
