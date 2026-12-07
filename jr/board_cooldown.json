@@ -60,6 +60,33 @@
       "timestamp": "2026-12-06T22:00:59.626256+00:00",
       "url": "https://www.adafruit.com/product/5345"
     },
+    "adafruit-feather-esp32-s2-tft": {
+      "board": "adafruit-feather-esp32-s2-tft",
+      "expires": "2026-12-14T04:00:59.662497+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-07T04:00:59.662497+00:00",
+      "url": null
+    },
+    "adafruit-feather-esp32-s3-no-psram": {
+      "board": "adafruit-feather-esp32-s3-no-psram",
+      "expires": "2026-12-14T04:00:59.662497+00:00",
+      "field_reasons": {
+        "dimensions_mm": {
+          "product_page": "field_absent",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-07T04:00:59.662497+00:00",
+      "url": "https://www.adafruit.com/product/5323"
+    },
     "adafruit-feather-esp32-s3-reverse-tft": {
       "board": "adafruit-feather-esp32-s3-reverse-tft",
       "expires": "2026-12-14T00:01:00.178188+00:00",
@@ -116,6 +143,20 @@
       "reason": "doc-unreachable",
       "timestamp": "2026-12-07T00:01:00.178188+00:00",
       "url": null
+    },
+    "adafruit-matrixportal-s3": {
+      "board": "adafruit-matrixportal-s3",
+      "expires": "2026-12-14T04:00:59.662497+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-07T04:00:59.662497+00:00",
+      "url": "https://learn.adafruit.com/adafruit-matrixportal-s3"
     },
     "adafruit-metro-esp32-s2": {
       "board": "adafruit-metro-esp32-s2",
