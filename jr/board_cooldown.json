@@ -350,6 +350,19 @@
       "timestamp": "2026-12-06T06:01:01.209922+00:00",
       "url": "https://wiki.dfrobot.com/dfr0975"
     },
+    "firebeetle-esp32": {
+      "board": "firebeetle-esp32",
+      "expires": "2026-12-14T03:00:59.716120+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-07T03:00:59.716120+00:00",
+      "url": "https://wiki.dfrobot.com/dfr0478"
+    },
     "freenove-esp32-wrover": {
       "board": "freenove-esp32-wrover",
       "expires": "2026-12-12T02:00:34.977276+00:00",
@@ -397,6 +410,24 @@
       },
       "reason": "nothing-groundable",
       "timestamp": "2026-12-05T08:00:59.383858+00:00",
+      "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
+    },
+    "freenove-fnk0104s": {
+      "board": "freenove-fnk0104s",
+      "expires": "2026-12-14T03:00:59.716120+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-07T03:00:59.716120+00:00",
       "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
     },
     "heltec-wifi-kit-32-v3": {
