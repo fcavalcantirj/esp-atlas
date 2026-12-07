@@ -5,6 +5,8 @@ brand: m5stack
 name: Fire
 soc: esp32
 getting_started: https://docs.m5stack.com/en/core/fire
+images:
+  photo: https://static-cdn.m5stack.com/resource/docs/products/core/fire/fire_01.webp
 sources:
 - field: '*'
   url: https://docs.m5stack.com/en/core/fire
@@ -12,6 +14,9 @@ sources:
 - field: getting_started
   url: https://docs.m5stack.com/en/core/fire
   verified: '2026-11-30'
+- field: images
+  url: https://docs.m5stack.com/en/core/fire
+  verified: '2026-12-07'
 ---
 
 # Fire
