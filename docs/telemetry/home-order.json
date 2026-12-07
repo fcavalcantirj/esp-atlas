@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-11-30",
+  "generated": "2026-12-07",
   "demand": {
-    "snapshot": "2026-11-30",
+    "snapshot": "2026-12-06",
     "window": {
-      "start": "2026-11-01",
-      "end": "2026-11-28"
+      "start": "2026-11-07",
+      "end": "2026-12-04"
     }
   },
   "stars_from": "runtime",
@@ -13,62 +13,62 @@
     {
       "id": "flipper-zero-esp32-adv",
       "source": "search",
-      "value": 1368
+      "value": 1496
     },
     {
       "id": "bruce",
       "source": "search",
-      "value": 826
+      "value": 1356
     },
     {
       "id": "ruview",
       "source": "stars",
-      "value": 105626
-    },
-    {
-      "id": "flipper-zero-meets-m5stack-cardputer",
-      "source": "search",
-      "value": 709
+      "value": 106318
     },
     {
       "id": "esp32marauder",
       "source": "search",
-      "value": 684
+      "value": 1348
+    },
+    {
+      "id": "flipper-zero-meets-m5stack-cardputer",
+      "source": "search",
+      "value": 1045
     },
     {
       "id": "xiaozhi-esp32",
       "source": "stars",
-      "value": 34028
+      "value": 34267
     },
     {
       "id": "area512",
       "source": "search",
-      "value": 395
+      "value": 505
     },
     {
-      "id": "launcher",
+      "id": "cathack",
       "source": "search",
-      "value": 327
+      "value": 459
     },
     {
       "id": "tasmota",
       "source": "stars",
-      "value": 25050
+      "value": 25062
     },
     {
       "id": "meshcore-cardputer-adv",
       "source": "search",
-      "value": 298
+      "value": 414
     },
     {
-      "id": "evil-portal-m5stack",
+      "id": "nerdminer-v2",
       "source": "search",
-      "value": 294
+      "value": 397
     },
     {
       "id": "wled",
       "source": "stars",
-      "value": 19153
+      "value": 19175
     }
   ]
 }
