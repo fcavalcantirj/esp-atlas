@@ -217,6 +217,10 @@ demand job's resolver pass (`demand_broker.resolver_pass`) now:
 2. reconciles every live resolver item, each by its own `resolver_live` verdict: one found PENDING is skipped
    for the rest of the pass (`plan_work(skip=…)`) and stays live, so it never holds the class. A merge alone is
    never `delivered`: a resolver that writes nothing stays PENDING.
+The relay (`jr/relay.py` R6) opens a resolver PR ready, because the agent reviewer never looks at drafts; when the
+delegate already opened the branch's PR itself as a draft, the relay marks that one draft ready (`gh pr ready`) and
+reports `{"action": "ready", "pr": N}`, while board and hygiene drafts stay drafts for the demand canary's D6
+(2026-12-07: #2539 waited 17 h as a draft).
 When an earlier pass of the same run already closed an item, the resolver pass only plans, as before (a run's closures stay with the first pass that closes; `jr/test_demand_run_closure.py`).
 The `resolver_live` receipt now carries `query` and `contains_merge`, which verify_resolution's shared rules read
 for every kind (without them a PASS stayed "receipt checks a different query"), and a delivered resolver or quote

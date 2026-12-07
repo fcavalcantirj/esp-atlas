@@ -7,7 +7,8 @@ opens its ONE draft PR, deterministically, with every rule read from the repo â€
 docs/demand/EXECUTOR-PROMPT.md, and the human-only list (scripts/code_canary.HUMAN_ONLY). It never merges.
 
 Per branch, binding everything to ONE commit (TIP), exactly as RELAY v5 did, plus a path allowlist v5 lacked:
-  R1 the key is one the broker mints and the branch is jr/research-<key>; no PR exists for the branch (any state);
+  R1 the key is one the broker mints and the branch is jr/research-<key>; no PR exists for the branch (any state),
+     except the one case R6 finishes: a single open DRAFT PR of a resolver branch, which is marked ready;
   R2 `git merge-base --all origin/main TIP` is exactly one sha; a remote branch, if any, is an ancestor of TIP;
   R3 the paths TIP changes (against that merge base) fit the work class: resolver = jr/** + docs/demand/
      (never a human-only path); hygiene = the quoted record + docs/demand/; settle = docs/demand/ only; a
@@ -16,7 +17,9 @@ Per branch, binding everything to ONE commit (TIP), exactly as RELAY v5 did, plu
   R4 in a throwaway worktree at TIP, with no tokens in the environment: scripts/validate.py and
      `jr/work_record.py check` pass;
   R5 push TIP (never --force, never main) and `git ls-remote` equals TIP;
-  R6 open ONE draft PR labelled jr-review whose body names TIP; title per class;
+  R6 open ONE PR labelled jr-review whose body names TIP; title per class; a resolver PR opens ready (the agent
+     reviewer never looks at drafts), the others as drafts. When the delegate already opened the branch's PR as a
+     draft and it is a resolver branch, `gh pr ready` it (2026-12-07; #2539 waited 17 h as a draft);
   R7 when the receipt has no pr_url: `work_record.py link` in the same worktree, commit, re-check, push TIP2,
      ls-remote equals TIP2, update the local branch.
 A failure skips that key with its reason (RELAY DEFER); nothing is pushed for it.
@@ -185,7 +188,22 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
     branch = rw.branch_for(key)
     if not rw.safe_key(key):
         raise Defer(f"{key!r} is not a key the broker mints")
-    if json.loads(gh("pr", "list", "--repo", repo_slug, "--head", branch, "--state", "all", "--json", "number") or "[]"):
+    existing = json.loads(gh("pr", "list", "--repo", repo_slug, "--head", branch, "--state", "all",
+                             "--json", "number,isDraft,state") or "[]")
+    if existing:
+        # The operator's delegate may open its own PR, as a draft (2026-12-06: #2539 waited 17 h, because the agent
+        # reviewer never looks at drafts). A resolver PR is code and must be ready, as when the relay opens it (R6);
+        # board and hygiene drafts stay drafts for the demand canary's D6. Anything else existing: defer, as before.
+        drafts = [p for p in existing if isinstance(p, dict) and p.get("state") == "OPEN" and p.get("isDraft") is True]
+        if len(existing) == 1 and len(drafts) == 1:
+            tip = _git(clone, "rev-parse", f"refs/heads/{branch}")
+            if work_class(_receipt(clone, tip, key)) == "resolver":
+                number = drafts[0]["number"]
+                out = {"key": key, "branch": branch, "kind": "resolver", "tip": tip, "pr": number}
+                if dry_run:
+                    return {**out, "action": "would ready"}
+                gh("pr", "ready", str(number), "--repo", repo_slug)
+                return {**out, "action": "ready"}
         raise Defer("a PR already exists for the branch")
     tip = _git(clone, "rev-parse", f"refs/heads/{branch}")
     bases = _git(clone, "merge-base", "--all", "origin/main", tip).split()
@@ -271,7 +289,7 @@ def main(argv=None) -> int:
         results.append(r)
         print(json.dumps(r))
     print(json.dumps({"summary": {k: sum(1 for r in results if r.get("action") == k)
-                                  for k in ("relayed", "would relay", "defer")}}))
+                                  for k in ("relayed", "ready", "would relay", "defer")}}))
     return 0
 
 
