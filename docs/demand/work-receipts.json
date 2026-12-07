@@ -3233,7 +3233,7 @@
    "branch": "jr/research-2e75f1b7d54cd6e0",
    "term": "esp c6",
    "phase": "research",
-   "state": "reserved",
+   "state": "rejected",
    "started_on": "2026-12-04",
    "source": "gsc_query",
    "linked_work": [],
@@ -3256,7 +3256,15 @@
     "reserved_by": "jr/demand_run.py"
    },
    "retry_on": "2026-12-07",
-   "last_attempt_on": "2026-12-07"
+   "last_attempt_on": "2026-12-07",
+   "resolution": {
+    "status": "rejected",
+    "reason": "already catalogued as esp32-c6: the 2026-12-04 snapshot maps the landing page for 'esp c6' to https://esp-atlas.com/parts/esp32-c6, the SoC in data/socs/esp32-c6/chip.md (Espressif datasheet: https://documentation.espressif.com/esp32-c6_datasheet_en.pdf); the query names no board model.",
+    "closed_on": "2026-12-07",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
+   }
   },
   {
    "key": "resolver-3c85c6dc44efd38765becd29",
