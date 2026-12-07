@@ -254,3 +254,56 @@ def test_the_link_runs_mains_work_record_without_tokens(monkeypatch, tmp_path):
     assert cmd[1] == str(relay.REPO / "jr" / "work_record.py")                  # main's copy, not the TIP's
     assert "--demand-dir" in cmd and cmd[cmd.index("--demand-dir") + 1] == str(tmp_path / "docs" / "demand")
     assert set(kw["env"]) == {"PATH", "HOME"} and kw["env"]["HOME"] != str(Path.home())
+
+
+# delegate_alive (2026-12-07 [REAL] 13:17Z): `pgrep -f delegate_coder` matched an operator's ssh shell whose command
+# text named the file, and would match the hourly review delegates and the tick's research delegates on other clones.
+# Alive means: the delegate's own script, working in THIS clone (`--repo`).
+
+def _clones(tmp_path):
+    clone, other = tmp_path / "exec", tmp_path / "review"
+    clone.mkdir(); other.mkdir()
+    link = tmp_path / "exec-link"
+    link.symlink_to(clone)
+    return clone, other, link
+
+
+def _daemon(repo):
+    """The re-exec'd background delegate (delegate_coder.py's os.execv relaunch)."""
+    return ["/usr/bin/python3", "/home/u/.dasbrowcoder/delegate_coder.py", "--repo", str(repo), "--branch",
+            "jr/research-x", "--task", "t", "--background"]
+
+
+def test_a_shell_that_only_names_the_delegate_is_not_a_delegate(tmp_path):
+    clone, _, _ = _clones(tmp_path)
+    shell = ["bash", "-c", f"pgrep -fc 'delegate_coder\\.py' && ls {clone}"]
+    assert relay.delegate_alive(clone, procs=[shell]) is False
+
+
+def test_a_delegate_working_in_another_clone_is_not_this_clones_delegate(tmp_path):
+    clone, other, _ = _clones(tmp_path)
+    assert relay.delegate_alive(clone, procs=[_daemon(other)]) is False
+
+
+def test_the_lane_wrapper_that_names_the_fallback_delegate_is_not_the_delegate(tmp_path):
+    clone, _, _ = _clones(tmp_path)
+    wrapper = ["/venv/bin/python", "jr/model_lanes.py", "delegate", "--fallback-python", "/usr/bin/python3",
+               "--fallback-delegate", "/home/u/.dasbrowcoder/delegate_coder.py", "--", "--repo", str(clone),
+               "--branch", "jr/research-x", "--background"]
+    assert relay.delegate_alive(clone, procs=[wrapper]) is False
+
+
+def test_the_delegate_working_in_this_clone_is_alive_also_through_a_symlink(tmp_path):
+    clone, other, link = _clones(tmp_path)
+    assert relay.delegate_alive(clone, procs=[_daemon(other), _daemon(clone)]) is True
+    assert relay.delegate_alive(clone, procs=[_daemon(link)]) is True
+    assert relay.delegate_alive(link, procs=[["python3", "-u", "/x/delegate_coder.py", f"--repo={clone}"]]) is True
+    assert relay.delegate_alive(clone, procs=[]) is False
+
+
+def test_relay_main_defers_through_the_helper_with_its_reason_unchanged(tmp_path, monkeypatch, capsys):
+    seen = []
+    monkeypatch.setattr(relay, "delegate_alive", lambda clone, procs=None: seen.append(Path(clone)) or True)
+    assert relay.main(["--clone", str(tmp_path)]) == 0
+    assert seen == [tmp_path]
+    assert json.loads(capsys.readouterr().out) == {"action": "defer", "reason": "the coding delegate is still running"}

@@ -258,6 +258,56 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
         _git(clone, "worktree", "prune", check=False)
 
 
+DELEGATE_SCRIPT = "delegate_coder.py"
+
+
+def _procs() -> list[list[str]]:
+    """The argv of every process whose command line names the delegate's script (Linux: pgrep + /proc)."""
+    p = subprocess.run(["pgrep", "-f", r"delegate_coder\.py"], capture_output=True, text=True)
+    out = []
+    for pid in p.stdout.split():
+        if not pid.isdigit() or int(pid) == os.getpid():
+            continue
+        try:
+            raw = Path(f"/proc/{pid}/cmdline").read_bytes()
+        except OSError:
+            continue                                    # gone since pgrep listed it
+        argv = [a.decode("utf-8", "replace") for a in raw.split(b"\0") if a]
+        if argv:
+            out.append(argv)
+    return out
+
+
+def _script(argv: list[str]) -> str:
+    """The script an interpreter runs: the first argument after the interpreter and its leading `-` flags."""
+    i = 1
+    while i < len(argv) and argv[i].startswith("-"):
+        i += 1
+    return argv[i] if i < len(argv) else ""
+
+
+def _repo_arg(argv: list[str]) -> str | None:
+    for i, a in enumerate(argv):
+        if a == "--repo" and i + 1 < len(argv):
+            return argv[i + 1]
+        if a.startswith("--repo="):
+            return a.split("=", 1)[1]
+    return None
+
+
+def delegate_alive(clone: Path, procs: list[list[str]] | None = None) -> bool:
+    """A coding delegate is working in THIS clone: a process whose own script is delegate_coder.py and whose
+    `--repo` is this clone (realpath). Not a shell or grep that names the file, not the lane wrapper that passes it as
+    `--fallback-delegate`, not a review or research delegate in another clone (2026-12-07: `pgrep -f delegate_coder`
+    matched an operator's ssh shell and deferred a launch). `procs` is the argv list, injectable for tests."""
+    here = os.path.realpath(clone)
+    for argv in (procs if procs is not None else _procs()):
+        repo = _repo_arg(argv)
+        if Path(_script(argv)).name == DELEGATE_SCRIPT and repo and os.path.realpath(repo) == here:
+            return True
+    return False
+
+
 def candidates(clone: Path) -> list[str]:
     """Local jr/research-<key> branches with commits not on origin/main."""
     keys = []
@@ -276,7 +326,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     clone = Path(a.clone)
     today = datetime.now(timezone.utc).date().isoformat()
-    if subprocess.run(["pgrep", "-f", "delegate_coder"], capture_output=True).returncode == 0:
+    if delegate_alive(clone):
         print(json.dumps({"action": "defer", "reason": "the coding delegate is still running"}))
         return 0
     _git(clone, "fetch", "-q", "origin")

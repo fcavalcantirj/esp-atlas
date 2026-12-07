@@ -48,7 +48,7 @@ def repo(tmp_path, monkeypatch):
 
     monkeypatch.setattr(work_record, "launchable", launchable)
     monkeypatch.setattr(work_record, "launch_state", launch_state)
-    monkeypatch.setattr(launcher, "_delegate_alive", lambda: False, raising=False)   # no detached delegate
+    monkeypatch.setattr(launcher, "delegate_alive", lambda clone: False, raising=False)   # no detached delegate
     return clone
 
 
@@ -288,9 +288,15 @@ def test_uncommitted_leftovers_of_a_failed_run_never_survive_it(repo, monkeypatc
 
 
 def _alive_answers(monkeypatch, *answers):
-    """_delegate_alive() answers in order: the check before the run, then the one after the delegate returns."""
+    """delegate_alive(clone) answers in order: the check before the run, then the one after the delegate returns.
+    Every call names the exec clone (a delegate elsewhere is not this clone's)."""
     it = iter(answers)
-    monkeypatch.setattr(launcher, "_delegate_alive", lambda: next(it), raising=False)
+
+    def alive(clone):
+        assert Path(clone).name == "c", f"delegate_alive asked about {clone}, not the exec clone"
+        return next(it)
+
+    monkeypatch.setattr(launcher, "delegate_alive", alive, raising=False)
 
 
 def test_a_delegate_still_alive_after_the_lane_returns_keeps_its_tree_and_no_relay_runs(repo, monkeypatch, tmp_path):
@@ -369,3 +375,9 @@ def test_the_final_detach_waits_for_a_delegate_that_outlived_its_lane(repo, monk
     _alive_answers(monkeypatch, False, True)                                     # at start; at the final detach
     assert launcher.main(["--today", "2026-12-07"]) == 0
     assert _g(repo, "symbolic-ref", "--short", "HEAD") == b
+
+
+def test_the_launcher_uses_the_relays_one_helper_and_runs_no_pgrep_of_its_own():
+    import relay
+    src = Path(launcher.__file__).read_text()
+    assert launcher.delegate_alive is relay.delegate_alive and "pgrep" not in src.split('"""', 2)[2]
