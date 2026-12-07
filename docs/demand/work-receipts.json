@@ -3262,7 +3262,7 @@
    "branch": "jr/research-resolver-3c85c6dc44efd38765becd29",
    "term": "resolver adafruit form_factor",
    "phase": "research",
-   "state": "reserved",
+   "state": "rejected",
    "started_on": "2026-12-05",
    "source": "gauge_gap",
    "linked_work": [],
@@ -3308,6 +3308,14 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
+   },
+   "resolution": {
+    "status": "rejected",
+    "reason": "PR #2539 was BLOCKed by the agent review and closed unmerged by the maintainer on 2026-12-07; its link commit lived only on the work branch, so the closure could not settle it from main",
+    "closed_on": "2026-12-07",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
    }
   },
   {
