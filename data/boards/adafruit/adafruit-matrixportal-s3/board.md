@@ -49,6 +49,14 @@ getting_started: https://learn.adafruit.com/adafruit-matrixportal-s3
 images:
   photo: https://cdn-learn.adafruit.com/guides/images/000/003/849/medium800thumb/5778-06.gif
   pinout: https://cdn-learn.adafruit.com/assets/assets/000/140/086/medium800/led_matrices_Adafruit_Matrix_Portal_S3_PrettyPins.jpg?1759351254
+download_mode:
+  mode: manual
+  steps: 'Entering the ROM bootloader is easy. Complete the following steps. Before
+    you start, make sure your ESP32-S2/S3 is plugged into USB port to your computer
+    using a data/sync cable. Charge-only cables will not work! To enter the bootloader:
+    Press and hold the BOOT/DFU button down. Don''t let go of it yet! Press and release
+    the Reset button. You should still have the BOOT/DFU button pressed while you
+    do this. Now you can release the BOOT/DFU button'
 sources:
 - field: '*'
   url: https://www.adafruit.com/product/5778
@@ -77,6 +85,9 @@ sources:
 - field: images.pinout
   url: https://cdn-learn.adafruit.com/assets/assets/000/140/086/medium800/led_matrices_Adafruit_Matrix_Portal_S3_PrettyPins.jpg?1759351254
   verified: '2026-09-30'
+- field: download_mode
+  url: https://learn.adafruit.com/adafruit-matrixportal-s3/factory-reset
+  verified: '2026-12-07'
 ---
 
 # Adafruit MatrixPortal S3
