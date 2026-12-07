@@ -3331,11 +3331,13 @@
    "key": "resolver-cccfbf4d131803d86b892949",
    "branch": "jr/research-resolver-cccfbf4d131803d86b892949",
    "term": "resolver adafruit dimensions_mm",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-07",
    "source": "gauge_gap",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2581"
+   ],
    "resolver": {
     "vendor": "adafruit",
     "field": "dimensions_mm",
@@ -3392,7 +3394,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-07",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2581"
   }
  ]
 }

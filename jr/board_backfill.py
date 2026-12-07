@@ -57,7 +57,8 @@ FETCH_MAX_BYTES = 8_000_000
 
 # The fields this backfill can ground, in write order (also the frontmatter order).
 BACKFILL_FIELDS = ("download_mode", "usb_serial", "getting_started", "images", "dimensions_mm")
-# A field source whose board record cites no page for it: nothing was fetched (not doc_unreachable).
+# A field source whose board record cites no page for it (nothing was fetched), or whose page read names no one page
+# that states it (FieldSource.locate): not doc_unreachable.
 NO_SOURCE_PAGE = "no_source_page"
 # Fields only a vendor FIELD source grounds (jr/vendor_extractors): on a board's worklist only when its brand has one,
 # and never read off the vendor doc page. `images` (2026-12-04): its photo comes only from the page the board cites for
@@ -647,27 +648,48 @@ def _ground_from_field_sources(fm: dict, brand: str, missing: list[str], extract
     for field in todo:
         src = sources[field]
         candidates = src.candidates(fm)
-        if out["read"]:
-            if out["url"] not in candidates:
-                continue  # another page: a later run
+        if out["read"] and out["url"] in candidates:
+            pass  # the page this run already read
+        elif out["values"]:
+            continue  # another page: a later run (a page that grounded nothing does not hold the run)
         elif not candidates:
             out["reasons"].setdefault(src.name, {})[field] = NO_SOURCE_PAGE
             continue
         else:
-            res, u = _fetch_first(candidates, fetch)
-            out["url"] = u or out["url"]
-            if res is None:
-                out["reasons"].setdefault(src.name, {})[field] = DOC_UNREACHABLE
+            res, u, miss = _read_field_page(src, candidates, fetch)
+            if res is not None or not out["read"]:
+                out["url"] = u or out["url"]  # an unreachable page never displaces one this run read
+            if res is not None:
+                out["read"] = True
+                raw = res.get("text", "")
+                text = _visible_text(raw)
+            if miss:
+                out["reasons"].setdefault(src.name, {})[field] = miss
                 continue
-            out["read"] = True  # the one page of this run: a later field reads it or waits
-            raw = res.get("text", "")
-            text = _visible_text(raw)
         value = src.extract(raw, out["url"]) if src.html else src.extract(text)
         if value is None:
             out["reasons"].setdefault(src.name, {})[field] = _vendor_miss_reason(field, text, raw)
         else:
             out["values"][field] = value
     return out
+
+
+def _read_field_page(src, candidates: list[str], fetch) -> tuple[dict | None, str | None, str | None]:
+    """(response, url, None) for the page a field source reads: the first candidate that fetches, or the page it names
+    (FieldSource.locate). Else (None, url, DOC_UNREACHABLE) when no page fetched, or (the candidate's response, its url,
+    NO_SOURCE_PAGE) when the candidate read names no one page: that page was read, and grounds nothing."""
+    res, u = _fetch_first(candidates, fetch)
+    if res is None:
+        return None, u, DOC_UNREACHABLE
+    if src.locate is None:
+        return res, u, None
+    page = src.locate(res.get("text", ""), u)
+    if page is None:
+        return res, u, NO_SOURCE_PAGE
+    if page == u:
+        return res, u, None
+    res = fetch(page)
+    return (res, page, None) if res.get("ok") else (None, page, DOC_UNREACHABLE)
 
 
 # A page that MENTIONS a field's topic but grounds nothing is a no_pattern_match (an extractor
