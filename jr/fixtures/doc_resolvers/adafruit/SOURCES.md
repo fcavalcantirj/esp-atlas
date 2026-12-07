@@ -45,6 +45,8 @@ a fab print drawing); it names its board's product page as the one product badge
 | `adafruit-qualia-esp32-s3.html` | https://www.adafruit.com/product/5800 | `Product Dimensions: 57.3mm x 44.4mm x 7.1mm / 2.3" x 1.7" x 0.3"` |
 | `adafruit-qt-py-esp32.guide.html` | https://learn.adafruit.com/adafruit-qt-py-esp32-pico | one Primary product: 5395 |
 | `adafruit-qt-py-esp32.html` | https://www.adafruit.com/product/5395 | `Product Dimensions: 22.0mm x 17.9mm x 5.9mm / 0.9" x 0.7" x 0.2"` |
+| `adafruit-pycamera-s3.guide.html` | https://learn.adafruit.com/adafruit-memento-camera-board | one Primary product: 5420 ("MEMENTO - Python Programmable DIY Camera - Bare Board") |
+| `adafruit-pycamera-s3.html` | https://www.adafruit.com/product/5420 | `Product Dimensions: 63.6mm x 63.3mm x 13.0mm / 2.5" x 2.5" x 0.5"` |
 | `adafruit-sparkle-motion-stick.guide.html` | https://learn.adafruit.com/adafruit-sparkle-motion-stick | two Primary products (6332 the board, 6333 its enclosure kit): names no one page |
 | `adafruit-metro-esp32-s3.html` | https://www.adafruit.com/product/5500 | no: its Technical Details hold only a revision history |
 

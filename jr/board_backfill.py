@@ -57,7 +57,8 @@ FETCH_MAX_BYTES = 8_000_000
 
 # The fields this backfill can ground, in write order (also the frontmatter order).
 BACKFILL_FIELDS = ("download_mode", "usb_serial", "getting_started", "images", "dimensions_mm")
-# A field source whose board record cites no page for it: nothing was fetched (not doc_unreachable).
+# A field source whose board record cites no page for it (nothing was fetched), or whose page read names no one page
+# that states it (FieldSource.locate): not doc_unreachable.
 NO_SOURCE_PAGE = "no_source_page"
 # Fields only a vendor FIELD source grounds (jr/vendor_extractors): on a board's worklist only when its brand has one,
 # and never read off the vendor doc page. `images` (2026-12-04): its photo comes only from the page the board cites for
@@ -656,14 +657,15 @@ def _ground_from_field_sources(fm: dict, brand: str, missing: list[str], extract
             continue
         else:
             res, u, miss = _read_field_page(src, candidates, fetch)
-            if miss != DOC_UNREACHABLE or not out["read"]:
+            if res is not None or not out["read"]:
                 out["url"] = u or out["url"]  # an unreachable page never displaces one this run read
-            out["read"] = out["read"] or miss != DOC_UNREACHABLE
-            if res is None:
+            if res is not None:
+                out["read"] = True
+                raw = res.get("text", "")
+                text = _visible_text(raw)
+            if miss:
                 out["reasons"].setdefault(src.name, {})[field] = miss
                 continue
-            raw = res.get("text", "")
-            text = _visible_text(raw)
         value = src.extract(raw, out["url"]) if src.html else src.extract(text)
         if value is None:
             out["reasons"].setdefault(src.name, {})[field] = _vendor_miss_reason(field, text, raw)
@@ -674,8 +676,8 @@ def _ground_from_field_sources(fm: dict, brand: str, missing: list[str], extract
 
 def _read_field_page(src, candidates: list[str], fetch) -> tuple[dict | None, str | None, str | None]:
     """(response, url, None) for the page a field source reads: the first candidate that fetches, or the page it names
-    (FieldSource.locate). (None, url, reason) when there is none: DOC_UNREACHABLE when no page fetched, NO_SOURCE_PAGE
-    when the candidate read names no one page."""
+    (FieldSource.locate). Else (None, url, DOC_UNREACHABLE) when no page fetched, or (the candidate's response, its url,
+    NO_SOURCE_PAGE) when the candidate read names no one page: that page was read, and grounds nothing."""
     res, u = _fetch_first(candidates, fetch)
     if res is None:
         return None, u, DOC_UNREACHABLE
@@ -683,7 +685,7 @@ def _read_field_page(src, candidates: list[str], fetch) -> tuple[dict | None, st
         return res, u, None
     page = src.locate(res.get("text", ""), u)
     if page is None:
-        return None, u, NO_SOURCE_PAGE
+        return res, u, NO_SOURCE_PAGE
     if page == u:
         return res, u, None
     res = fetch(page)

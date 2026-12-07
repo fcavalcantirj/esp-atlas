@@ -1,0 +1,1804 @@
+<!doctype html>
+<html lang="en-US" prefix="og: http://ogp.me/ns#" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <link rel="mask-icon" href="/assets/adafruit_favicon-fa25640e.svg" color="#000000">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon-5362a6c7.ico" />
+
+    <title>Overview | Adafruit MEMENTO Camera Board | Adafruit Learning System</title>
+
+    
+
+<link rel="canonical" href="https://learn.adafruit.com/adafruit-memento-camera-board/overview" />
+
+<meta name="guide-title" content="Adafruit MEMENTO Camera Board">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@adafruit">
+<meta name="twitter:title" content="Adafruit MEMENTO Camera Board">
+<meta name="twitter:description" content="Capture all of your favorite memories with MEMENTO">
+<meta name="twitter:image:src" content="https://cdn-learn.adafruit.com/guides/images/000/003/914/medium800/5420-01.jpg">
+<meta name="twitter:domain" content="https://learn.adafruit.com">
+
+<meta property="og:site_name" content="Adafruit Learning System" />
+<meta property="og:title" content="Adafruit MEMENTO Camera Board" />
+<meta property="og:description" content="Make memories, or just a cool camera-based project, with Adafruit&amp;#39;s MEMENTO Camera Board. It&amp;#39;s a development board with everything you need to create programmable camera and vision projects..." />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://cdn-learn.adafruit.com/guides/images/000/003/914/medium800/5420-01.jpg" />
+<meta property="og:url" content="https://learn.adafruit.com/adafruit-memento-camera-board/overview" />
+
+<script type="application/ld+json" nonce="F4C/3wsR06BRwYg28SOrzw==">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Adafruit MEMENTO Camera Board",
+    "description": "Make memories, or just a cool camera-based project, with Adafruit&amp;#39;s MEMENTO Camera Board. It&amp;#39;s a development board with everything you need to create programmable camera and vision projects...",
+    "image": "https://cdn-learn.adafruit.com/guides/images/000/003/914/medium800/5420-01.jpg",
+    "url": "https://learn.adafruit.com/adafruit-memento-camera-board/overview",
+    "publisher": "Adafruit",
+    "datePublished": "2023-12-22T15:03:25-05:00",
+    "author": {
+      "@type": "Person",
+      "name": "Liz Clark"
+    }
+  }
+</script>
+
+
+  
+
+  <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="zCoTpT_-rjFYzm5-I99GjqyRRTh-QJgtuskaoRNvIcKxKCyEFVnmfb0r8VOjLP_-y43J2PUm2wUuSrOBIgO2jg" />
+  <meta name="shop-uri" content="https://www.adafruit.com">
+  <link rel="alternate" type="application/atom+xml" title="ATOM" href="/feed" />
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/feed.rss" />
+  <link rel="stylesheet" href="/assets/application-7837b220.css" data-turbo-track="reload" media="screen" />
+  <link rel="preload" href="https://cdn-shop.adafruit.com/fonts/proximanova/proximanova-light-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://cdn-shop.adafruit.com/fonts/proximanova/proximanova-regular-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://cdn-shop.adafruit.com/fonts/proximanova/proximanova-semibold-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <script nonce="F4C/3wsR06BRwYg28SOrzw==">
+  var dataLayer = [];
+  function gtag(){dataLayer.push(arguments);}
+</script>
+
+  <!-- Google Tag Manager -->
+  <script nonce="F4C/3wsR06BRwYg28SOrzw==">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PRPXBQ6');</script>
+  <!-- End Google Tag Manager -->
+
+  <script nonce="F4C/3wsR06BRwYg28SOrzw==">
+    gtag('js', new Date());
+  </script>
+
+    <script nonce="F4C/3wsR06BRwYg28SOrzw==">
+    gtag("event", "view_item_list", {
+      item_list_id: "3914:27823",
+      item_list_name: "adafruit-memento-camera-board/overview",
+      items: [
+  {
+    "item_id": "5420",
+    "item_name": "MEMENTO - Python Programmable DIY Camera - Bare Board",
+    "affiliation": "Featured Product"
+  },
+  {
+    "item_id": "4236",
+    "item_name": "Lithium Ion Polymer Battery with Short Cable - 3.7V 420mAh",
+    "affiliation": "Featured Product"
+  }
+]
+    });
+
+  </script>
+
+
+  <meta name='viewport' content='initial-scale=1, viewport-fit=cover'>
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1"> -->
+
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <script type="application/ld+json" nonce="F4C/3wsR06BRwYg28SOrzw==">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "url": "https://learn.adafruit.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://learn.adafruit.com/search?q={search_term}",
+        "query-input": "required name=search_term"
+      }
+    }
+  </script>
+    <script src="/assets/application-09c82fc3.js" data-turbo-track="reload" type="module" nonce="F4C/3wsR06BRwYg28SOrzw=="></script>
+</head>
+
+<body class="application pages show production" data-rails-env="production">
+    <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PRPXBQ6"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="outer-wrapper">
+    <div id="inner-wrapper">
+      
+      <nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a data-turbo="false" href="#main-content-container">Skip to main content</a></li>
+      <li><a data-turbo="false" href="#article-body">Skip to article content</a></li>
+
+  </ul>
+</nav>
+
+
+        <div id="messaging-wrapper" class="messages-container" data-load="https://www.adafruit.com/api/multi_message.php"></div>
+
+
+      <header id="adafruit-header" aria-label="Adafruit header">
+  <div id="small-header">
+  <div class="first-row">
+      <nav aria-label="Adafruit applications menu">
+    <ul class="application-links">
+      <li><a aria-label="Adafruit Shop" href="https://www.adafruit.com">Shop</a></li>
+      <li class="selected"><a aria-label="Adafruit Learning System" href="https://learn.adafruit.com">Learn</a></li>
+      <li><a aria-label="Adafruit Blog" href="https://blog.adafruit.com">Blog</a></li>
+      <li><a aria-label="Adafruit Forums and Support" href="https://forums.adafruit.com">Forums</a></li>
+      <li><a aria-label="Adafruit IO, the internet of things" href="https://io.adafruit.com">IO</a></li>
+      <li><a aria-label="Adafruit Youtube Videos" href="https://www.youtube.com/adafruit/live">LIVE!</a></li>
+
+        <li><a aria-label="Adafruit product box subscription" href="https://www.adabox.com">AdaBox</a></li>
+    </ul>
+  </nav>
+
+  </div>
+
+  <div class="second-row">
+    <div class="row-content">
+      <div id="mobile-header-logo">
+        <a href="https://learn.adafruit.com">
+        <img id="small-logo" height="50" width="50" alt="Adafruit Logo" src="/logos/adafruit_logo_small.png?-1458964575708797333" />
+</a>      </div>
+
+      <button id="mobile-menu-button" class="c-hamburger c-hamburger--htx">
+        <span>toggle menu</span>
+      </button>
+
+      <div id="mobile-search-wrapper">
+        <form action="https://learn.adafruit.com/search" method="get">
+          <label for="mobile-search" style="display:none;">Search</label>
+
+          <input id="mobile-search" type="text" name="q" autocomplete="off"
+            data-app-id="W9DMM4OTH0"
+            data-app-key="28a76a2b87be38db12283ebda329425a"
+            data-app-index="learn_guides_production"
+            data-app-uri="https://learn.adafruit.com" />
+
+          <button type="submit" aria-label="Submit search"><i class="fa fa-search"></i></button>
+        </form>
+      </div>
+
+      <a id="mobile-header-cart" href="https://www.adafruit.com/shopping_cart">
+        <span class="small-cart-count" aria-live="polite">0</span>
+        <i class="fa fa-shopping-cart"></i>
+</a>    </div>
+  </div>
+
+  <nav id="small-header-nav">
+    <div id="small-menu">
+      <ul>
+          <li class="account-info">
+            <a href="/users/sign_in">Sign In</a> | <a href="https://accounts.adafruit.com/">Create Account</a>
+          </li>
+        <li><a href="https://adafruit-playground.com">Playground</a></li>
+          <li><a href="/guides/latest">New Guides</a></li>
+          <li><a href="/groups">Series</a></li>
+          <li><a href="https://www.adafruit.com/wishlists">Wishlists</a></li>
+          <li>
+            <a class="random-guide-link" aria-label="View a Random Guide" href="https://learn.adafruit.com/guides/random">
+  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+       viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+<g>
+  <g>
+    <path fill="currentColor" d="M478.578,244.475H278.047c-3.81,0-7.42,0.78-10.829,1.961l56.305-56.305c6.306-6.306,9.759-14.706,9.759-23.64
+      c0-8.935-3.454-17.335-9.759-23.64L190.282,9.609c-12.589-12.611-34.692-12.611-47.281,0L9.759,142.85
+      C3.454,149.156,0,157.556,0,166.491s3.454,17.335,9.759,23.64l133.242,133.242c6.306,6.306,14.683,9.759,23.64,9.759
+      c8.957,0,17.335-3.454,23.64-9.759l56.305-56.305c-1.181,3.409-1.961,7.019-1.961,10.829v200.531
+      c0,18.427,14.995,33.422,33.422,33.422h200.531c18.427,0,33.422-14.995,33.422-33.422V277.897
+      C512,259.47,497.005,244.475,478.578,244.475z M182.394,271.368c-4.345,4.345-10.049,6.506-15.753,6.506
+      s-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,248.552,191.106,262.679,182.394,271.368z M182.394,182.244c-4.345,4.345-10.049,6.506-15.753,6.506
+      c-5.704,0-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,159.428,191.106,173.554,182.394,182.244z M182.394,93.119c-4.345,4.345-10.049,6.506-15.753,6.506
+      c-5.704,0-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,70.303,191.106,84.429,182.394,93.119z M311.469,467.287c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281c12.277,0,22.281,9.982,22.281,22.281C333.75,457.305,323.746,467.287,311.469,467.287z
+       M311.469,333.6c-12.277,0-22.281-9.982-22.281-22.281c0-12.299,10.004-22.281,22.281-22.281c12.277,0,22.281,9.982,22.281,22.281
+      C333.75,323.618,323.746,333.6,311.469,333.6z M378.313,400.444c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281C400.594,390.462,390.59,400.444,378.313,400.444z
+       M445.156,467.287c-12.277,0-22.281-9.982-22.281-22.281c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281
+      C467.438,457.305,457.433,467.287,445.156,467.287z M445.156,333.6c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281C467.438,323.618,457.433,333.6,445.156,333.6z"/>
+  </g>
+</g>
+</svg>
+</a>
+          </li>
+      </ul>
+    </div>
+
+    <div id="mobile-search-results"></div>
+  </nav>
+</div>
+
+
+  <div id="large-header">
+    <nav class="first-row" aria-label="Adafruit main site">
+      <div class="row-content">
+          <nav aria-label="Adafruit applications menu">
+    <ul class="application-links">
+      <li><a aria-label="Adafruit Shop" href="https://www.adafruit.com">Shop</a></li>
+      <li class="selected"><a aria-label="Adafruit Learning System" href="https://learn.adafruit.com">Learn</a></li>
+      <li><a aria-label="Adafruit Blog" href="https://blog.adafruit.com">Blog</a></li>
+      <li><a aria-label="Adafruit Forums and Support" href="https://forums.adafruit.com">Forums</a></li>
+      <li><a aria-label="Adafruit IO, the internet of things" href="https://io.adafruit.com">IO</a></li>
+      <li><a aria-label="Adafruit Youtube Videos" href="https://www.youtube.com/adafruit/live">LIVE!</a></li>
+
+        <li><a aria-label="Adafruit product box subscription" href="https://www.adabox.com">AdaBox</a></li>
+    </ul>
+  </nav>
+
+
+        <div id="account">
+            <span class="sign-out"><a href="/users/sign_in">Sign In</a></span>
+          <div class="cart">
+            <a aria-label="Shopping Cart, 0 items" aria-live="polite" href="https://www.adafruit.com/shopping_cart">
+              <i class="fa fa-shopping-cart"></i> 0
+</a>          </div>
+        </div>
+      </div>
+    </nav>
+
+    <nav class="second-row" aria-label="Adafruit Learn application">
+      <div class="row-content">
+        <div class="left-content">
+          <div id="logo">
+            <a title="Adafruit Learning System" href="https://learn.adafruit.com">
+              <img alt="Adafruit Logo" src="/logos/logo_2x.png?-1458964575708797333" />
+</a>          </div>
+          <ul class="main-nav-links">
+            <li class="dropdown with-overlay">
+              <button class="dropdown-label nav-link" aria-haspopup="true">Explore & Learn</button>
+              <div class="dropdown-container">
+                <div class="dropdown-content" tabindex="-1">
+                    <div class="flyout">
+      <div class="three-panels">
+        <div class="first-column">
+          <div class="content-header">
+            <span class="title">Learn Categories</span>
+          </div>
+          <div class="categories">
+            <ul>
+                <li>
+                  <a href="https://learn.adafruit.com/category/3d-printing">3D Printing</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/adabox">AdaBox</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/adafruit-products">Adafruit Products</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/arduino">Arduino Compatibles</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/breakout-boards">Breakout Boards</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/circuit-playground">Circuit Playground</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/circuitpython">CircuitPython</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/clue">CLUE</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/community-support">Community Support</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/components">Components</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/crickit">Crickit</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/customer-projects">Customer &amp; Partner Projects</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/development-boards">Development Boards</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/educators">Educators</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/el">EL Wire/Tape/Panel</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/feather">Feather</a>
+                </li>
+                <li>
+                  <a href="https://learn.adafruit.com/category/gaming-1">Gaming</a>
+                </li>
+            </ul>
+            <ul>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/hacks">Hacks</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/internet-of-things-iot">Internet of Things - IOT</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/lcds-and-displays">LCDs &amp; Displays</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/leds">LEDs</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/machine-learning">Machine Learning</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/makecode">MakeCode</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/maker-business">Maker Business</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/micro-bit">micro:bit</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/microcontrollers">Microcontrollers</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/programming">Programming</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/raspberry-pi">Raspberry Pi</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/robotics">Robotics &amp; CNC</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/sensors">Sensors</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/stemma">STEMMA</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/tools">Tools</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/trellis">Trellis</a>
+                  </li>
+                  <li>
+                    <a href="https://learn.adafruit.com/category/wearables">Wearables</a>
+                  </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="middle-column">
+        </div>
+
+        <div class="last-column hide-md">
+          <section class="image-content-card">
+  <img loading="lazy" aria-hidden="true" alt="Explore, Groups to get your gears turning" src="https://learn.adafruit.com/assets/headlines/stemma-690676c3.jpg" />
+
+  <div class="text">
+    <div class="main">
+      <span>Explore</span>
+    </div>
+
+    <div class="tagline">
+      <span>Groups to get your gears turning</span>
+    </div>
+  </div>
+
+  <div class="button">
+    <a title="Groups to get your gears turning, Explore" href="https://learn.adafruit.com/explore">Explore Groups</a>
+  </div>
+</section>
+
+      </div>
+    </div>
+  </div>
+
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-link">
+              <a class="new-guides-link" href="https://learn.adafruit.com/guides/latest">New Guides</a>
+            </li>
+            <li class="nav-link">
+              <a href="https://adafruit-playground.com">Playground</a>
+            </li>
+            <li class="nav-link">
+              <a class="random-guide-link" aria-label="View a Random Guide" href="https://learn.adafruit.com/guides/random">
+  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+       viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+<g>
+  <g>
+    <path fill="currentColor" d="M478.578,244.475H278.047c-3.81,0-7.42,0.78-10.829,1.961l56.305-56.305c6.306-6.306,9.759-14.706,9.759-23.64
+      c0-8.935-3.454-17.335-9.759-23.64L190.282,9.609c-12.589-12.611-34.692-12.611-47.281,0L9.759,142.85
+      C3.454,149.156,0,157.556,0,166.491s3.454,17.335,9.759,23.64l133.242,133.242c6.306,6.306,14.683,9.759,23.64,9.759
+      c8.957,0,17.335-3.454,23.64-9.759l56.305-56.305c-1.181,3.409-1.961,7.019-1.961,10.829v200.531
+      c0,18.427,14.995,33.422,33.422,33.422h200.531c18.427,0,33.422-14.995,33.422-33.422V277.897
+      C512,259.47,497.005,244.475,478.578,244.475z M182.394,271.368c-4.345,4.345-10.049,6.506-15.753,6.506
+      s-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,248.552,191.106,262.679,182.394,271.368z M182.394,182.244c-4.345,4.345-10.049,6.506-15.753,6.506
+      c-5.704,0-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,159.428,191.106,173.554,182.394,182.244z M182.394,93.119c-4.345,4.345-10.049,6.506-15.753,6.506
+      c-5.704,0-11.408-2.161-15.753-6.506c-8.712-8.69-8.712-22.816,0-31.506c8.69-8.712,22.816-8.712,31.506,0
+      C191.106,70.303,191.106,84.429,182.394,93.119z M311.469,467.287c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281c12.277,0,22.281,9.982,22.281,22.281C333.75,457.305,323.746,467.287,311.469,467.287z
+       M311.469,333.6c-12.277,0-22.281-9.982-22.281-22.281c0-12.299,10.004-22.281,22.281-22.281c12.277,0,22.281,9.982,22.281,22.281
+      C333.75,323.618,323.746,333.6,311.469,333.6z M378.313,400.444c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281C400.594,390.462,390.59,400.444,378.313,400.444z
+       M445.156,467.287c-12.277,0-22.281-9.982-22.281-22.281c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281
+      C467.438,457.305,457.433,467.287,445.156,467.287z M445.156,333.6c-12.277,0-22.281-9.982-22.281-22.281
+      c0-12.299,10.004-22.281,22.281-22.281s22.281,9.982,22.281,22.281C467.438,323.618,457.433,333.6,445.156,333.6z"/>
+  </g>
+</g>
+</svg>
+</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="right-content">
+            <div class="search-wrapper">
+              <div id="search-info" data-page=""
+                data-app-id="W9DMM4OTH0"
+                data-app-key="28a76a2b87be38db12283ebda329425a"
+                data-app-index="learn_guides_production"
+                data-app-uri="https://learn.adafruit.com"></div>
+              <div id="search"></div>
+              <i class="fa fa-search"></i>
+            </div>
+        </div>
+
+      </div>
+    </nav>
+  </div>
+</header>
+
+      <turbo-frame id="flash"></turbo-frame>
+      <main id="main-content">
+        <div id="main-content-container" tabindex="-1">
+
+            <div class="toolbar-primary ">
+    <div class="content">
+      <div class="left-content">
+        <div class="breadcrumbs" aria-label="Breadcrumbs">
+          <a href="https://learn.adafruit.com/"><i class='fa fa-home' role='img' title="Learn home"></i></a>
+
+            <i class="fa fa-chevron-right separator"></i>
+            <a href="/adafruit-memento-camera-board">Adafruit MEMENTO Camera Board</a> <i class="fa fa-chevron-right separator"></i> Overview
+        </div>
+      </div>
+
+      <div class="right-content">
+        
+      </div>
+    </div>
+  </div>
+
+
+          
+
+
+
+<article id="content-wrapper" lang="en" class="" data-page-id="27823" data-guide-id="3914">
+
+  
+
+  <header aria-label="Guide information" class="title-header">
+  <h1 class="title">Adafruit MEMENTO Camera Board</h1>
+  <p>Capture all of your favorite memories with MEMENTO</p>
+  <div class="details">
+      <div style="background-color: #00b3ff" class="user-image blinka-avatar"></div>
+
+      <div class="metadata">
+          <div class="byline">
+    by
+    <a aria-label="Guide author" data-turbo="false" href="/u/BlitzCityDIY">Liz Clark</a>
+
+    and <a aria-label="Guide author" data-turbo="false" href="/u/johnpark">John Park</a>
+  </div>
+
+        <div class="updated">
+            published December 22, 2023, last edited July 01, 2025<br>
+    last major update March 18, 2024
+
+        </div>
+        <div class="small">
+          posted in <a href="/category/adafruit-products">Adafruit Products</a>
+  <a href="/category/sensors">Sensors</a>/
+<a href="/category/camera">Camera</a>
+<a href="/category/arduino">Arduino Compatibles</a>
+<a href="/category/circuitpython">CircuitPython</a>
+<a href="/category/stemma">STEMMA</a>
+
+        </div>
+      </div>
+  </div>
+
+  <div class="buttons">
+
+    <span id="guide-favorite" class="button">
+  <span data-controller="modals">
+    <a data-action="click-&gt;modals#show" class="bg-btn-secondary" aria-label="Select to Save this guide." href="/guides/3914/favorites">
+      <i class="fa fa-bookmark-o"></i> Save
+</a>    <div class="dialog-container modal"
+     id="favorites-modal"
+     data-modals-target="modal"
+     aria-labelledby="dialog-title"
+     aria-hidden="true">
+  <div class="dialog-overlay" data-a11y-dialog-hide></div>
+  <div class="dialog-content dialog-small">
+    <div class="dialog-header">
+      <div>
+      <h5 class="dialog-title">New Favorite</h5>
+      </div>
+      <a href="#" class="dialog-close" data-a11y-dialog-hide="favorites-modal" aria-label="Close this dialog window">&times;</a>
+    </div>
+    <div class="dialog-body">
+        <p>Please <a href="/users/sign_in">sign in</a> to include this guide in your list of favorites.</p>
+        <p>You will be redirected back to this guide once you <a href="/users/sign_in">sign in</a>, and can then save this guide as one of your favorites.</p>
+    </div>
+    <div class="dialog-footer">
+      <a href="#" class="dialog-close" data-a11y-dialog-hide="favorites-modal" aria-label="Close this dialog window">Close</a>
+    </div>
+  </div><!-- /.modal-content -->
+</div><!-- /.modal -->
+
+  </span>
+</span>
+
+
+    <span class="button">
+  <a class="bg-btn-secondary remote-modal" data-remote="true" data-method="get" href="/guides/3914/user_page_associations/new">
+    <i class="fa fa-link"></i> Link Note
+</a></span>
+
+
+
+      <a class="bg-btn-secondary button" href="https://cdn-learn.adafruit.com/downloads/pdf/adafruit-memento-camera-board.pdf">
+          <i class="fa fa-download"></i> Download
+</a>
+  </div>
+</header>
+
+
+  <div class="left-sidebar-layout" role="region" aria-label="Page content">
+    <div class="sidebar">
+  <nav aria-label="Guide navigation">
+      <div class="data-group">
+        <ul class="nested-page-list" aria-label="Guide pages">
+           <li class='parent' data-controller="collapse">
+
+        <a class="published active" aria-current="page" href="/adafruit-memento-camera-board/overview">Overview</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-memento-camera-board/pinouts">Pinouts</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+    <button name="button" type="button" data-action="click-&gt;collapse#toggle" aria-label="Toggle child pages" aria-controls="page-27832-children" aria-expanded="false" class="collapsed-icon collapsed"></button>
+
+        <a class="published " href="/adafruit-memento-camera-board/install-circuitpython">Install CircuitPython</a>
+
+
+        <ul id="page-27832-children" class="collapse  page-child nav" data-collapse-target="content">
+          	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/installing-mu-editor">Installing the Mu Editor</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/the-circuitpy-drive">The CIRCUITPY Drive</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/creating-and-editing-code">Creating and Editing Code</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/exploring-your-first-circuitpython-program">Exploring Your First CircuitPython Program</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/kattni-connecting-to-the-serial-console">Connecting to the Serial Console</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/interacting-with-the-serial-console">Interacting with the Serial Console</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/the-repl">The REPL</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/circuitpython-libraries">CircuitPython Libraries</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/circuitpython-documentation">CircuitPython Documentation</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/recommended-editors">Recommended Editors</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/advanced-serial-console-on-windows">Advanced Serial Console on Windows</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/advanced-serial-console-on-mac-and-linux">Advanced Serial Console on Mac</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/advanced-serial-console-on-linux">Advanced Serial Console on Linux</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/frequently-asked-questions">Frequently Asked Questions</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/troubleshooting">Troubleshooting</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/welcome-to-the-community">Welcome to the Community!</a>
+
+</li>
+
+</ul></li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-memento-camera-board/formatting-notes">microSD Card Formatting Notes</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+    <button name="button" type="button" data-action="click-&gt;collapse#toggle" aria-label="Toggle child pages" aria-controls="page-27858-children" aria-expanded="false" class="collapsed-icon collapsed"></button>
+
+        <a class="published " href="/adafruit-memento-camera-board/circuitpython-memento-starter-projects">CircuitPython MEMENTO Starter Projects</a>
+
+
+        <ul id="page-27858-children" class="collapse  page-child nav" data-collapse-target="content">
+          	<li class='published'>
+
+		  <a href="https://learn.adafruit.com/memento-camera-quick-start-guide" target="blank" class="published">MEMENTO Camera Quick Start Guide <i class="fa fa-external-link"></i></a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/basic-camera">CircuitPython Basic Camera</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/fancy-camera">Fancy Camera</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/timelapse">Timelapse</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/animated-gif-creation">Animated GIF Creation</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/stop-motion">Stop Motion</a>
+
+</li>
+
+</ul></li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-memento-camera-board/frames-to-gifs">Frames to GIFs</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-memento-camera-board/arduino-ide-setup-2">Arduino IDE Setup</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+    <button name="button" type="button" data-action="click-&gt;collapse#toggle" aria-label="Toggle child pages" aria-controls="page-27859-children" aria-expanded="false" class="collapsed-icon collapsed"></button>
+
+        <a class="published " href="/adafruit-memento-camera-board/arduino-memento-starter-projects">Arduino MEMENTO Library Installation and Starter Projects</a>
+
+
+        <ul id="page-27859-children" class="collapse  page-child nav" data-collapse-target="content">
+          	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/pycamera-library-test">PyCamera Library Test</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/basic-camera-example">Basic Camera Example</a>
+
+</li>
+	<li class='published'>
+
+	        <a class="published " href="/adafruit-memento-camera-board/usage-with-platformio">Usage with PlatformIO</a>
+
+</li>
+
+</ul></li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-memento-camera-board/factory-reset">Factory Reset</a>
+
+
+</li>
+ <li class='parent' data-controller="collapse">
+
+        <a class="published " href="/adafruit-memento-camera-board/downloads">Downloads</a>
+
+
+</li>
+
+        </ul>
+
+        <div class="single-page-spacer"></div>
+        <ul class="nested-page-list" aria-label="Guide resources">
+          <li>
+              <a href="/adafruit-memento-camera-board?view=all">Single page</a>
+          </li>
+          <li>
+                <div id="feedback_page_27823">
+      <a data-turbo-stream="true" class="feedback-link" title="Feedback? Corrections?" rel="nofollow" href="/feedback/new?page_id=27823">
+            Feedback?  Corrections?
+</a>    </div>
+
+          </li>
+          <li>
+            <a href="/adafruit-memento-camera-board.md?view=all">Text View</a>
+          </li>
+        </ul>
+      </div>
+
+      <section class="list-with-header">
+    <div class="list-header">
+      Groups
+    </div>
+
+    <ul>
+        <li class="text"><a href="/groups/multiple-ways-to-use-the-mini-memento-camera">Multiple Ways to Use the Mini MEMENTO Camera</a></li>
+    </ul>
+  </section>
+
+
+      <section class="list-with-header">
+        <div class="list-header">
+          Guide Products
+          <span class="view-all">
+            <a class="featured-products-link" href="/adafruit-memento-camera-board/featured_products">view all</a>
+          </span>
+        </div>
+
+        <ul class="small-product-list">
+            
+
+  <li class="small-product-content-card">
+    <input type="hidden" name="product_analytics_5420" id="product_analytics_5420" value="{
+  &quot;item_list_id&quot;: 3914,
+  &quot;item_list_name&quot;: &quot;adafruit-memento-camera-board&quot;,
+  &quot;items&quot;: {
+    &quot;item_id&quot;: 5420,
+    &quot;item_name&quot;: &quot;MEMENTO - Python Programmable DIY Camera - Bare Board&quot;,
+    &quot;affiliation&quot;: &quot;Featured Product&quot;
+  }
+}" class="product-json" />
+
+    <div class="product-image">
+          <video class="video-preview product-asset" preload="auto" muted="muted" loop="loop" playsinline poster="https://cdn-shop.adafruit.com/product-videos/640x480/5420-05.jpg" aria-hidden=true>
+      <source data-src="https://cdn-shop.adafruit.com/product-videos/640x480/5420-05.mp4">
+      <source data-src="https://cdn-shop.adafruit.com/product-videos/640x480/5420-05.webm" type="video/webm; codecs=vp8,vorbis">
+      Your browser does not support the video tag.
+    </video>
+  <img class='image-preview product-asset' src='https://cdn-shop.adafruit.com/product-videos/640x480/5420-05.jpg' loading='lazy' alt='Video of a DIY camera on a lazy susan.' />
+
+    </div>
+
+    <div class="product-details">
+        <span class="primary-badge">Primary</span>
+
+      <div>
+        <a class="product-title" href="https://www.adafruit.com/product/5420">MEMENTO - Python Programmable DIY Camera - Bare Board</a>
+      </div>
+
+        <div class="product-price">$34.95</div>
+
+      <a id="5420-product" class="product-buy btn-primary " data-pid="5420" data-qty="1" data-name="MEMENTO - Python Programmable DIY Camera - Bare Board" target="_blank" aria-live="polite" rel="noopener noreferrer" href="https://www.adafruit.com/product/5420">Add  to Cart</a>
+    </div>
+  </li>
+
+            
+
+  <li class="small-product-content-card">
+    <input type="hidden" name="product_analytics_4236" id="product_analytics_4236" value="{
+  &quot;item_list_id&quot;: 3003,
+  &quot;item_list_name&quot;: &quot;ble-vibration-bracelet&quot;,
+  &quot;items&quot;: {
+    &quot;item_id&quot;: 4236,
+    &quot;item_name&quot;: &quot;Lithium Ion Polymer Battery with Short Cable - 3.7V 420mAh&quot;,
+    &quot;affiliation&quot;: &quot;Featured Product&quot;
+  }
+}" class="product-json" />
+
+    <div class="product-image">
+        <img class='image-preview product-asset' src='https://cdn-shop.adafruit.com/640x480/4236-04.jpg' loading='lazy' alt='Lithium Ion Polymer Battery 3.7v 420mAh with JST 2-PH connector and short cable' />
+
+    </div>
+
+    <div class="product-details">
+        <span class="featured-badge">Featured</span>
+
+      <div>
+        <a class="product-title" href="https://www.adafruit.com/product/4236">Lithium Ion Polymer Battery with Short Cable - 3.7V 420mAh</a>
+      </div>
+
+        <div class="product-price">$6.95</div>
+
+      <a id="4236-product" class="product-buy btn-primary " data-pid="4236" data-qty="1" data-name="Lithium Ion Polymer Battery with Short Cable - 3.7V 420mAh" target="_blank" aria-live="polite" rel="noopener noreferrer" href="https://www.adafruit.com/product/4236">Add  to Cart</a>
+    </div>
+  </li>
+
+
+          <li>
+            <a class="full-size" href="/adafruit-memento-camera-board/featured_products">
+              View product details
+              <i class="fa fa-chevron-right" aria-hidden="true"></i>
+</a>          </li>
+        </ul>
+      </section>
+
+  </nav>
+</div>
+
+
+    <div class="right-content" id="article-body" tabindex="-1">
+
+      <div class="badges headline-badges">
+      <div class="badge favorites-count " title="Saves" aria-label="This many users have saved this guide">
+        67
+      </div>
+
+
+    <div class="badge skill-level" title="Skill Level" aria-label="Guide skill level">
+      Beginner
+    </div>
+
+    <div class="badge skill-level" title="Guide Type" aria-label="Guide type">
+      Product guide
+    </div>
+
+  <turbo-frame id="display_reactions">
+    <span class="reactions">
+      <form action="/guides/3914/reactions/toggle_reaction" accept-charset="UTF-8" method="post"><input type="hidden" name="_method" value="put" /><input type="hidden" name="authenticity_token" value="GrX7uZJf-bRqxvpmnrxE6wlF9jZSBEA3q-q_6TJXIRJ738QSMD4EQyNoF3-6F_e7n7RoLGGvPyHV_1juOpo0CA" />
+            <span class="reaction">
+              <span class="emoji">💡</span>
+              <span class="count">1</span>
+            </span>
+</form>    </span>
+</turbo-frame>
+</div>
+
+
+        <h2>
+          <span id="overview">Overview</span>
+        </h2>
+
+        <div class="page-content">
+            <div class="" role="region" aria-label="Page content">
+        <figure class="element image-element">
+    <a href="/assets/126809">
+      
+        <video preload="auto" muted="muted" loop="loop" playsinline poster="https://cdn-learn.adafruit.com/assets/assets/000/126/809/medium800thumb/adafruit_products_5420-04.jpg?1703190853" aria-label="">
+          <source data-src="https://cdn-learn.adafruit.com/assets/assets/000/126/809/large1024mp4/adafruit_products_5420-04.mp4?1703190853"></source>
+          <source data-src="https://cdn-learn.adafruit.com/assets/assets/000/126/809/large1024webm/adafruit_products_5420-04.webm?1703190853" type="video/webm; codecs=vp8,vorbis"></source>
+          Your browser does not support the video tag.
+        </video>
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+        <p>Make memories, or just a cool camera-based project, with <strong>Adafruit's MEMENTO Camera Board</strong>. It's a development board with everything you need to create programmable camera and vision projects: with a camera module, TFT preview screen, buttons, SD card slot and driven by a powerful ESP32-S3 with 2 MB of PSRAM for buffering 5 MegaPixel camera images.</p>
+<p><strong>This product is just the mainboard, and does not come with an enclosure, LED ring, hardware, SD card, or battery.</strong></p>
+      
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/126625">
+      
+        <img class="126625-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/126/625/small360/adafruit_products_5420-03.jpg?1702564208 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/126/625/medium640/adafruit_products_5420-03.jpg?1702564208 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/126/625/medium800/adafruit_products_5420-03.jpg?1702564208 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/126/625/large1024/adafruit_products_5420-03.jpg?1702564208 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/126/625/medium800/adafruit_products_5420-03.jpg?1702564208"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+  
+  
+  
+  
+        <p>The ESP32-S3 is a WiFi and Bluetooth LE capable, 240 MHz dual core Tensilica processor - much like the famous ESP32. The S3 adds native USB support so it's great for use with Arduino or CircuitPython. The S3 also has the ability to interface with raw camera modules. The cameras require 12 GPIO pins and fast data transfer in order to get images off the sensor, and then a lot of memory for storing 2560 x 1920 images - which is why we picked an S3 module with 2MB of PSRAM so that we can read JPEGs into memory for saving onto a microSD card with up to 32GB capacity.</p>
+      
+
+
+
+
+</div>
+
+        <figure class="element image-element">
+    <a href="/assets/126626">
+      
+        <img class="126626-asset"
+             srcset="https://cdn-learn.adafruit.com/assets/assets/000/126/626/small360/adafruit_products_5420-00.jpg?1702564240 360w,
+               https://cdn-learn.adafruit.com/assets/assets/000/126/626/medium640/adafruit_products_5420-00.jpg?1702564240 640w,
+               https://cdn-learn.adafruit.com/assets/assets/000/126/626/medium800/adafruit_products_5420-00.jpg?1702564240 800w,
+               https://cdn-learn.adafruit.com/assets/assets/000/126/626/large1024/adafruit_products_5420-00.jpg?1702564240 1024w"
+              sizes="(max-width: 360px) 360px, (max-width: 640px) 640px, (max-width: 800px) 800px, 1024px"
+             src="https://cdn-learn.adafruit.com/assets/assets/000/126/626/medium800/adafruit_products_5420-00.jpg?1702564240"
+             loading="lazy"
+             alt="" />
+</a>  </figure>
+
+      <div class="text-element rich-text">
+  
+        <p>To make the board easy to use we added a ton of supporting hardware, here's a full list of the hardware included:</p>
+<ul>
+<li>
+<strong>ESP32-S3 module with 4 MB Flash, 2 MB PSRAM </strong>- dual core 240MHz Tensilica with WiFi and BTLE.</li>
+<li>
+<a href="https://www.adafruit.com/product/5840"><strong>OV5640 camera module with 72 degree view and auto-focus motor</strong></a> - 5MP camera sensor with JPEG encoder built in.</li>
+<li>
+<a href="https://www.adafruit.com/product/4421"><strong>1.54" 240x240 Color TFT</strong></a> - For previewing the camera images, or user interface design.</li>
+<li>
+<strong>MicroSD card slot</strong> - Store images or animations to any SPI-capable micro SD card. <span>NOTE: You can use cards with up to 32GB capacity.</span>
+</li>
+<li>
+<strong>Two Digital/Analog Stemma Ports</strong> - JST PH-3 connectors for A0, A1 and power+ground for adding external buttons, LEDs, or sensors. Can provide 3V or 5V power.</li>
+<li>
+<strong>I2C Stemma QT Port</strong> - Connect just about any I2C sensor you please with a Stemma QT JST SH port, provides 3.3V power and logic.</li>
+<li>
+<strong>LIS3DH Accelerometer</strong> - Triple-access accelerometer can detect orientation, shaking or movement.</li>
+<li>
+<strong>LiPoly battery charging support</strong> - <a href="https://www.adafruit.com/product/4237">Use a 3.7/4.2V 350mA</a> or <a href="https://www.adafruit.com/product/4236">420mA battery</a> for on-the-go snaps.</li>
+<li>
+<strong>6 User Buttons</strong> - change modes, preview saved images, play DOOM (?). Connected through a GPIO expander.</li>
+<li>
+<strong>Buzzer</strong> - play tones or alerts, or indicate when a photo was successfully taken.</li>
+<li>
+<strong>Analog Microphone</strong> - Can be used as a sensor to detect loud sounds, not for recording video with audio.</li>
+<li>
+<strong>Shutter button</strong> - Connected to GPIO 0 for entering the ROM bootloader.</li>
+<li>
+<strong>Reset button</strong> - For entering the bootloader or starting over.</li>
+<li>
+<strong>On/Off switch</strong> - Cut all power when using a battery.</li>
+<li>
+<strong>USB Type C</strong> for programming the ESP32-S3, as well as REPL access in CircuitPython and charging the optional LiPoly battery.</li>
+<li>
+<strong>Breakout pads for hardware UART</strong> - for more intense debugging needs, solder wires to the through-hole pads to connect to a console cable.</li>
+<li>
+<strong>Four M3 standoffs</strong> for mounting or enclosure attachment.</li>
+</ul>
+<p>We've got both Arduino and CircuitPython example code that lets you preview the camera, adjust settings, and take photos that are saved to disk. However, we recommend CircuitPython because the compilation time in Arduino is pretty intense due to the huge amount of code required to run the camera. <a href="https://github.com/adafruit/Adafruit_CircuitPython_PyCamera">CircuitPython is fast to develop for and our library will make it easy to start making custom camera projects</a>.</p>
+      
+</div>
+
+  </div>
+
+
+          <div class="page-last-updated">
+  <p>Page last edited October 11, 2024</p>
+</div>
+
+        </div>
+
+        <div class="page-navigation">
+            <a class="next-page btn-primary large" aria-label="Next page" href="/adafruit-memento-camera-board/pinouts">
+              Pinouts&nbsp;<i class="fa fa-chevron-right"></i>
+</a>        </div>
+    </div>
+  </div>
+</article>
+
+    <div class="related-guides-wrapper">
+  <section class="content-card-group-preview">
+  <div class="group-preview-headline">
+    <div class="title">
+      Related Guides
+    </div>
+
+    
+  </div>
+
+  <a class="scroll-back"><i class="fa fa-angle-left"></i></a>
+  <div class="content-card-group-container">
+    <div class="content-card-group">
+      <!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/diy-iot-doorbell-camera-with-memento">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/920/medium640thumb/guide-thumb.gif?1706625340" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/920/medium640mp4/guide-thumb.mp4?1706625340"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/920/medium640webm/guide-thumb.webm?1706625340" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide DIY IoT Doorbell Camera with MEMENTO.
+  </video>
+<img loading="lazy" alt="A 3D-printed doorbell with a glowing blue button is mounted on a wall. The design includes a small MEMENTO camera above the button." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/920/medium640thumb/guide-thumb.gif?1706625340" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/diy-iot-doorbell-camera-with-memento">DIY IoT Doorbell Camera with MEMENTO</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/brubell">
+        <span class="name">Brent Rubell</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 52 times" aria-label="This guide has been saved 52 times">
+    <span>52</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/face-tracking-robot-with-memento">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/957/medium640thumb/hero-shoulder-follow-gavin-medium.gif?1709585426" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/957/medium640mp4/hero-shoulder-follow-gavin-medium.mp4?1709585426"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/957/medium640webm/hero-shoulder-follow-gavin-medium.webm?1709585426" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide Face Tracking Robot with MEMENTO.
+  </video>
+<img loading="lazy" alt="A person with a small robot on their shoulder stands next to a child outdoors. The robot has a white body and a glowing blue eye." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/957/medium640thumb/hero-shoulder-follow-gavin-medium.gif?1709585426" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/face-tracking-robot-with-memento">Face Tracking Robot with MEMENTO</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/brubell">
+        <span class="name">Brent Rubell</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      intermediate
+    </div>
+
+  <div class="badge favorites " title="Saved 29 times" aria-label="This guide has been saved 29 times">
+    <span>29</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/pixel-chase-game">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/062/medium640thumb/spin-loop.gif?1595872531" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/062/medium640mp4/spin-loop.mp4?1595872531"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/062/medium640webm/spin-loop.webm?1595872531" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide NeoPixel Run LED Arcade Game.
+  </video>
+<img loading="lazy" alt="A hand presses a button, causing an LED ring which is lighting one pixel sequentially around in a circle to stop. If the LED is next to the button, the game is won." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/062/medium640thumb/spin-loop.gif?1595872531" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/pixel-chase-game">NeoPixel Run LED Arcade Game</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/pixil3d">
+        <span class="name">Ruiz Brothers</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 34 times" aria-label="This guide has been saved 34 times">
+    <span>34</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/ble-vibration-bracelet">
+      <div class="image-container">
+        <img loading="lazy" alt="Wearable device on a person&#39;s wrist with a glowing LED indicator. The device is housed in a white rectangular 3D printed case." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/003/medium640/guide-thumb.jpg?1589840639" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/ble-vibration-bracelet">BLE Vibration Bracelet</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/pixil3d">
+        <span class="name">Ruiz Brothers</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 23 times" aria-label="This guide has been saved 23 times">
+    <span>23</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/iot-window-bird-feeder-with-camera">
+      <div class="image-container">
+        <img loading="lazy" alt="A 3D printed colorful birdhouse with a motion sensor and a small camera is mounted on a blue platform. A red artificial bird is perched on the edge." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/922/medium640/hero-cardinal.jpg?1710358130" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/iot-window-bird-feeder-with-camera">IoT Bird Feeder with Camera</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/pixil3d">
+        <span class="name">Ruiz Brothers</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 58 times" aria-label="This guide has been saved 58 times">
+    <span>58</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/magtag-covid-tracking-project-iot-display">
+      <div class="image-container">
+        <img loading="lazy" alt="A white, virus-shaped frame for a MagTag e-ink electronic display shows COVID-19 statistics, surrounded by colorful magnetic letters spelling &quot;MASK UP.&quot;" class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/209/medium640/IMG_5121.JPG?1607708518" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/magtag-covid-tracking-project-iot-display">MagTag Covid Tracking Project IoT Display</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/adafruit2">
+        <span class="name">lady ada</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 21 times" aria-label="This guide has been saved 21 times">
+    <span>21</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/magtag-slideshow">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/184/medium640thumb/magtagslide1.gif?1605906012" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/184/medium640mp4/magtagslide1.mp4?1605906012"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/184/medium640webm/magtagslide1.webm?1605906012" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide MagTag Slideshow.
+  </video>
+<img loading="lazy" alt="Adafruit MagTag device displaying &quot;MagTag Slideshow&quot; on its e-ink screen. Buttons and labeled ports are visible on the front panel." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/184/medium640thumb/magtagslide1.gif?1605906012" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/magtag-slideshow">MagTag Slideshow</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/johnpark">
+        <span class="name">John Park</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 18 times" aria-label="This guide has been saved 18 times">
+    <span>18</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/star-trek-data-dispenser">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/504/medium640thumb/demo-loop.gif?1774921381" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/504/medium640mp4/demo-loop.mp4?1774921381"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/504/medium640webm/demo-loop.webm?1774921381" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide Star Trek Data Dispenser.
+  </video>
+<img loading="lazy" alt="Small white square electronics enclosure labeled &quot;ADAFRUIT&quot; with a 1.3&quot; color display showing four colored bar graphs and small text values. Braided USB-C cable plugs into left side; front also has a rotary encoder knob and a red perforated speaker grille." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/504/medium640thumb/demo-loop.gif?1774921381" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/star-trek-data-dispenser">Star Trek Data Dispenser</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/pixil3d">
+        <span class="name">Ruiz Brothers</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 24 times" aria-label="This guide has been saved 24 times">
+    <span>24</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/how-to-use-the-puppet-module-in-the-bluefruit-playground-app">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/002/910/medium640thumb/sparky-cover.gif?1581713169" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/002/910/medium640mp4/sparky-cover.mp4?1581713169"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/002/910/medium640webm/sparky-cover.webm?1581713169" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide How to use the Puppet Module in the Bluefruit Playground App.
+  </video>
+<img loading="lazy" alt="A factory floor with automated machinery and control panels, featuring a Bluefruit Playground App digital overlay of a blue smoke monster with an angry expression." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/002/910/medium640thumb/sparky-cover.gif?1581713169" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/how-to-use-the-puppet-module-in-the-bluefruit-playground-app">How to use the Puppet Module in the Bluefruit...</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/isaacwellish">
+        <span class="name">Isaac Wellish</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 3 times" aria-label="This guide has been saved 3 times">
+    <span>3</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/creating-magtag-projects-with-circuitpython">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/210/medium640thumb/Simpletest.gif?1608062312" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/210/medium640mp4/Simpletest.mp4?1608062312"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/210/medium640webm/Simpletest.webm?1608062312" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide Creating MagTag Projects with CircuitPython.
+  </video>
+<img loading="lazy" alt="A MagTag e-ink display shows &quot;Hello World&quot; with buttons labeled D13, D12, and D11 below. A cable is connected to the right side." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/210/medium640thumb/Simpletest.gif?1608062312" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/creating-magtag-projects-with-circuitpython">Creating MagTag Projects with CircuitPython</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/MakerMelissa">
+        <span class="name">M. LeBlanc-Williams</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 74 times" aria-label="This guide has been saved 74 times">
+    <span>74</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/spacex-next-launch-display-with-adafruit-magtag">
+      <div class="image-container">
+        <img loading="lazy" alt="MagTag e-ink display shows details of the next SpaceX launch, Mission CRS-21, scheduled for December 5, 2020, at 11:39 am. Four buttons are visible below the screen." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/192/medium640/20201202_133556.jpg?1606934490" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/spacex-next-launch-display-with-adafruit-magtag">SpaceX Next Launch Display with Adafruit MagTag</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/AnneBarela">
+        <span class="name">Anne Barela</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 35 times" aria-label="This guide has been saved 35 times">
+    <span>35</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/pybadger-event-badge">
+      <div class="image-container">
+        <img loading="lazy" alt="A cartoon PyBadger badger holds a blue PyBadger circuit board with a lightning bolt symbol. The board features a small grid of buttons on the left." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/002/612/medium640/PyBadgerOnGrey.jpg?1561997167" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/pybadger-event-badge">PyBadger Event Badge</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/kattni">
+        <span class="name">Kattni Rembor</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 17 times" aria-label="This guide has been saved 17 times">
+    <span>17</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/memento-photo-capture-with-itsasnap">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/096/medium640thumb/IMG_01312-ezgif.com-video-to-gif-converter.gif?1728566106" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/096/medium640mp4/IMG_01312-ezgif.com-video-to-gif-converter.mp4?1728566106"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/096/medium640webm/IMG_01312-ezgif.com-video-to-gif-converter.webm?1728566106" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide Memento Photo Capture with itsaSNAP.
+  </video>
+<img loading="lazy" alt="Holding a mobile phone running the itsaSNAP app triggering an Adafruit MEMENTO camera to take a photograph" class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/004/096/medium640thumb/IMG_01312-ezgif.com-video-to-gif-converter.gif?1728566106" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/memento-photo-capture-with-itsasnap">Memento Photo Capture with itsaSNAP</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/Seekwill">
+        <span class="name">Trevor Beaton</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 4 times" aria-label="This guide has been saved 4 times">
+    <span>4</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/oshwa-project-display-with-adafruit-magtag">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/440/medium640thumb/ezgif.com-gif-maker_%288%29.gif?1634144423" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/440/medium640mp4/ezgif.com-gif-maker_%288%29.mp4?1634144423"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/440/medium640webm/ezgif.com-gif-maker_%288%29.webm?1634144423" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide OSHWA Project Display With Adafruit MagTag.
+  </video>
+<img loading="lazy" alt="A black rectangular MagTag e-ink display shows an open source project title and text with an open source hardware logo watermark. A QR code is in the right hand part of the display." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/003/440/medium640thumb/ezgif.com-gif-maker_%288%29.gif?1634144423" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/oshwa-project-display-with-adafruit-magtag">OSHWA Project Display With Adafruit MagTag</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/eherrada">
+        <span class="name">Eva Herrada</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 18 times" aria-label="This guide has been saved 18 times">
+    <span>18</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- Update templates/guides/guide.mustache in tandom -->
+<div class="guide-preview content-card">
+    <a aria-hidden="true" tabindex="-1" href="/wide-set-monster-m4sk-creature-eyes">
+      <div class="image-container">
+          <video class="video-preview lazy" preload="auto" muted="muted" loop="loop" playsinline tabindex="-1" poster="https://cdn-learn.adafruit.com/guides/cropped_images/000/002/709/medium640thumb/imafish_gheee.gif?1567807480" aria-hidden="true">
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/002/709/medium640mp4/imafish_gheee.mp4?1567807480"></source>
+      <source data-src="https://cdn-learn.adafruit.com/guides/cropped_images/000/002/709/medium640webm/imafish_gheee.webm?1567807480" type="video/webm; codecs=vp8,vorbis"></source>
+      Your browser does not support the video tag. This links to the guide Fish Head MONSTER M4SK Eyes.
+  </video>
+<img loading="lazy" alt="A person wears a large fish head mask with animated, glowing MONSTER M4SK eyes. Books are visible on a shelf in the background." class="image-preview" src="https://cdn-learn.adafruit.com/guides/cropped_images/000/002/709/medium640thumb/imafish_gheee.gif?1567807480" />
+
+      </div>
+</a>
+  <div class="bottom-section">
+    <div class="content">
+      <a class="title" aria-label="Guide title" href="/wide-set-monster-m4sk-creature-eyes">Fish Head MONSTER M4SK Eyes</a>
+          <div class="author">
+      By
+      <a aria-label="Guide author" data-turbo="false" href="/u/johnpark">
+        <span class="name">John Park</span>
+</a>    </div>
+
+    </div>
+
+    <div class="badges">
+    <div class="badge" aria-label="Guide skill level">
+      beginner
+    </div>
+
+  <div class="badge favorites " title="Saved 14 times" aria-label="This guide has been saved 14 times">
+    <span>14</span>
+  </div>
+
+</div>
+
+  </div>
+</div>
+
+    </div>
+  </div>
+  <a class="scroll-forward"><i class="fa fa-angle-right"></i></a>
+</section>
+
+</div>
+
+
+
+
+<div class="dialog-container modal"
+     id="create-wishlist-modal"
+     data-modals-target="modal"
+     aria-labelledby="dialog-title"
+     aria-hidden="true">
+  <div class="dialog-overlay" data-a11y-dialog-hide></div>
+  <div class="dialog-content">
+    <div class="dialog-header">
+      <h5 class="dialog-title">Create Wishlist</h5>
+      <a href="#" class="dialog-close" data-a11y-dialog-hide="create-wishlist-modal" aria-label="Close this dialog window">&times;</a>
+    </div>
+    <form>
+      <div class="dialog-body">
+        <div class="form-group">
+          <label for="wishlist_title">Title</label>
+          <input type="text" name="wishlist_title" id="wishlist_title" />
+        </div>
+
+        <div class="form-group">
+          <label for="wishlist_description">Description</label>
+          <textarea name="wishlist_description" id="wishlist_description">
+</textarea>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <input type="submit" name="commit" value="Create Wishlist" class="btn-primary" id="create-wishlist" data-disable-with="Create Wishlist" />
+        <a href="#" class="dialog-close" data-a11y-dialog-hide="create-wishlist-modal" aria-label="Close this dialog window">Close</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+        </div>
+
+        <div id="search-container">
+  <div class="toolbar-primary">
+    <div class="content">
+      <div class="left-content">
+        <div class="breadcrumbs">
+          <a href="https://learn.adafruit.com" aria-label="Home page"><i class='fa fa-home'></i></a>
+          <i class="fa fa-chevron-right separator"></i> Search <i class="fa fa-chevron-right separator"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-header">
+    <div class="header-intro">
+      <h1 class="title">Search</h1>
+    </div>
+
+    <div class="header-main-content-wrapper">
+      <div class="header-main-content">
+        <div id="search-refinements" class="breakdown">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-content left-sidebar-layout">
+    <div>
+      <div class="facets-wrapper">
+        <h5 class="search-refinement-header">Categories</h5>
+        <div id="search-categories"></div>
+      </div>
+    </div>
+
+    <div>
+      <div id="search-results" class="search-content-card-group"></div>
+
+      <div id="search-pagination" class="pagination"></div>
+    </div>
+  </div>
+</div>
+
+
+        <div id='main-content-overlay'></div>
+      </main>
+        <footer id="adafruit-footer">
+    <div class="footer-container">
+      <div>
+        <ul>
+          <li>
+            <a href="https://www.adafruit.com/contact_us">Contact Us</a>
+          </li>
+          <li>
+            <a href="https://forums.adafruit.com/">Tech Support Forums</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/faq">FAQs</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/shippinginfo">Shipping &amp; Returns</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/free">Freebies</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/terms_of_service">Terms of Service</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/privacy">Privacy &amp; Legal</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/accessibility">Website Accessibility</a>
+          </li>
+          <li>
+            <a href="/llms.txt">LLMs.txt</a>
+          </li>
+        </ul>
+        <button type="button" class="theme-toggle "
+  data-controller="theme" data-action="theme#cycle"
+  data-theme-domain-value="adafruit.com"
+  aria-label="Change color theme (current: system)">
+  <i class="fa fa-circle-half-stroke" aria-hidden="true" data-theme-target="icon"></i>
+    <span data-theme-target="label">Theme: System</span>
+</button>
+
+      </div>
+      <div>
+        <ul>
+          <li>
+            <a href="https://www.adafruit.com/about">About Us</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/press">Press</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/educators">Educators</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/distributors">Distributors</a>
+          </li>
+          <li>
+            <a href="https://jobs.adafruit.com">Jobs</a>
+          </li>
+          <li>
+            <a href="https://www.adafruit.com/category/14">Gift Cards</a>
+          </li>
+        </ul>
+      </div>
+      <aside>
+        <div class="quote">"Things do not happen. Things are made to happen"</div>
+        <div class="quote-attribution"><a href="http://library.und.edu/digital/john-f-kennedy-archive/delivered.php">John F. Kennedy</a></div>
+      </aside>
+    </div>
+    <div class="footer-container bottom">
+      <a title="About Adafruit" id="footer-logo" href="https://learn.adafruit.com">
+        <img alt="Adafruit Logo" src="/logos/adafruit_logo_small.png?1982387196460221480" />
+</a>
+      <div class="social-links">
+        <a href="https://www.instagram.com/adafruit/" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+
+        <a href="https://twitter.com/adafruit/" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+
+        <a class="mastodon-logo" href="https://fosstodon.org/@adafruit" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Mastodon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216.4144 232.00976"><path class="logo" d="M211.80734 139.0875c-3.18125 16.36625-28.4925 34.2775-57.5625 37.74875-15.15875 1.80875-30.08375 3.47125-45.99875 2.74125-26.0275-1.1925-46.565-6.2125-46.565-6.2125 0 2.53375.15625 4.94625.46875 7.2025 3.38375 25.68625 25.47 27.225 46.39125 27.9425 21.11625.7225 39.91875-5.20625 39.91875-5.20625l.8675 19.09s-14.77 7.93125-41.08125 9.39c-14.50875.7975-32.52375-.365-53.50625-5.91875C9.23234 213.82 1.40609 165.31125.20859 116.09125c-.365-14.61375-.14-28.39375-.14-39.91875 0-50.33 32.97625-65.0825 32.97625-65.0825C49.67234 3.45375 78.20359.2425 107.86484 0h.72875c29.66125.2425 58.21125 3.45375 74.8375 11.09 0 0 32.975 14.7525 32.975 65.0825 0 0 .41375 37.13375-4.59875 62.915" fill="currentColor"/><path d="M177.50984 80.077v60.94125h-24.14375v-59.15c0-12.46875-5.24625-18.7975-15.74-18.7975-11.6025 0-17.4175 7.5075-17.4175 22.3525v32.37625H96.20734V85.42325c0-14.845-5.81625-22.3525-17.41875-22.3525-10.49375 0-15.74 6.32875-15.74 18.7975v59.15H38.90484V80.077c0-12.455 3.17125-22.3525 9.54125-29.675 6.56875-7.3225 15.17125-11.07625 25.85-11.07625 12.355 0 21.71125 4.74875 27.8975 14.2475l6.01375 10.08125 6.015-10.08125c6.185-9.49875 15.54125-14.2475 27.8975-14.2475 10.6775 0 19.28 3.75375 25.85 11.07625 6.36875 7.3225 9.54 17.22 9.54 29.675" fill="#000"/></svg></a>
+
+        <a href="https://www.facebook.com/adafruitindustries" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+
+        <a href="https://www.youtube.com/adafruit" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on YouTube"><i class="fa fa-youtube" aria-hidden="true"></i></a>
+
+        <a href="https://github.com/adafruit" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Github"><i class="fa fa-github" aria-hidden="true"></i></a>
+
+        <a class="tiktok-logo" aria-label="Adafruit on TikTok" href="https://www.tiktok.com/@adafruit"  target="_blank" rel="noopener noreferrer"><svg viewBox="3 2 20 22" xmlns="http://www.w3.org/2000/svg"><path class="logo" d="M19.8059 7.50695C18.7771 7.50695 17.8278 7.16612 17.0655 6.59113C16.1912 5.93198 15.5631 4.9651 15.3412 3.85069C15.2863 3.57534 15.2567 3.29119 15.2539 3H12.3149V11.0308L12.3114 15.4297C12.3114 16.6057 11.5455 17.6029 10.4839 17.9536C10.1758 18.0553 9.8431 18.1036 9.49663 18.0846C9.05438 18.0603 8.63995 17.9268 8.27975 17.7113C7.51322 17.2529 6.99351 16.4212 6.97942 15.4698C6.95724 13.9829 8.15933 12.7706 9.64522 12.7706C9.93852 12.7706 10.2202 12.8185 10.4839 12.9054V10.7104V9.92134C10.2058 9.88015 9.92268 9.85867 9.63641 9.85867C8.01004 9.85867 6.48894 10.5347 5.40164 11.7526C4.57982 12.6731 4.08687 13.8473 4.01082 15.0786C3.91117 16.6962 4.50306 18.2339 5.65093 19.3683C5.81959 19.5349 5.9967 19.6895 6.1819 19.8321C7.16604 20.5894 8.36919 21 9.63641 21C9.92268 21 10.2058 20.9789 10.4839 20.9377C11.6677 20.7623 12.7599 20.2204 13.6219 19.3683C14.681 18.3215 15.2662 16.9318 15.2726 15.4526L15.2574 8.88369C15.7627 9.27347 16.3152 9.596 16.9081 9.84635C17.8303 10.2354 18.8081 10.4326 19.8144 10.4322V8.29814V7.50625C19.8151 7.50695 19.8066 7.50695 19.8059 7.50695Z" fill="currentColor"/></svg></a>
+
+        <a class="tumblr-logo" aria-label="Adafruit on Tumblr" href="https://adafruit.tumblr.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-tumblr" aria-hidden="true"></i></a>
+
+        <a class="threads-logo" href="https://www.threads.net/@adafruit" target="_blank" rel="noopener noreferrer" aria-label="Adafruit on Threads"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8c29.2 14.1 50.6 35.2 61.8 61.4c15.7 36.5 17.2 95.8-30.3 143.2c-36.2 36.2-80.3 52.5-142.6 53h-.3c-70.2-.5-124.1-24.1-160.4-70.2c-32.3-41-48.9-98.1-49.5-169.6V256v-.2C17 184.3 33.6 127.2 65.9 86.2C102.2 40.1 156.2 16.5 226.4 16h.3c70.3 .5 124.9 24 162.3 69.9c18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4c-29.2-35.8-73-54.2-130.5-54.6c-57 .5-100.1 18.8-128.2 54.4C72.1 146.1 58.5 194.3 58 256c.5 61.7 14.1 109.9 40.3 143.3c28 35.6 71.2 53.9 128.2 54.4c51.4-.4 85.4-12.6 113.7-40.9c32.3-32.2 31.7-71.8 21.4-95.9c-6.1-14.2-17.1-26-31.9-34.9c-3.7 26.9-11.8 48.3-24.7 64.8c-17.1 21.8-41.4 33.6-72.7 35.3c-23.6 1.3-46.3-4.4-63.9-16c-20.8-13.8-33-34.8-34.3-59.3c-2.5-48.3 35.7-83 95.2-86.4c21.1-1.2 40.9-.3 59.2 2.8c-2.4-14.8-7.3-26.6-14.6-35.2c-10-11.7-25.6-17.7-46.2-17.8H227c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1h.8c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3c25.6-1.4 54.6-11.4 59.5-73.2c-13.2-2.9-27.8-4.4-43.4-4.4c-4.8 0-9.6 .1-14.4 .4c-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"/></svg></span></a>
+
+        <a class="discord-logo" aria-label="Adafruit on Discord" href="https://adafru.it/discord" target="_blank" rel="noopener noreferrer"><svg style="height: 1em; margin-bottom: -0.15em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg></a>
+
+        <a class="bluesky-logo" aria-label="Adafruit on Bluesky" href="https://bsky.app/profile/adafruit.com" target="_blank" rel="noopener noreferrer"><svg style="height: 1em; margin-bottom: -0.15em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9l0 0c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8l0 0c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z"/></svg>
+</a>
+      </div>
+      <div class="footer-messaging">
+        <a href="https://www.adafruit.com/about">A Minority and Woman-owned Business Enterprise (M/WBE)</a>
+      </div>
+    </div>
+  </footer>
+
+    </div>
+  </div>
+
+  <div id="remote-modal-wrapper"></div>
+</body>
+</html>

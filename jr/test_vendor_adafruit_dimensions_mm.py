@@ -258,11 +258,13 @@ GUIDE = {"adafruit-funhouse": "https://learn.adafruit.com/adafruit-funhouse",
          "adafruit-magtag": "https://learn.adafruit.com/adafruit-magtag",
          "adafruit-qualia-esp32-s3": "https://learn.adafruit.com/adafruit-qualia-esp32-s3-for-rgb666-displays",
          "adafruit-qt-py-esp32": "https://learn.adafruit.com/adafruit-qt-py-esp32-pico",
+         "adafruit-pycamera-s3": "https://learn.adafruit.com/adafruit-memento-camera-board",
          "adafruit-sparkle-motion-stick": "https://learn.adafruit.com/adafruit-sparkle-motion-stick"}
 PRODUCT = {"adafruit-funhouse": "https://www.adafruit.com/product/4985",
            "adafruit-magtag": "https://www.adafruit.com/product/4800",
            "adafruit-qualia-esp32-s3": "https://www.adafruit.com/product/5800",
-           "adafruit-qt-py-esp32": "https://www.adafruit.com/product/5395"}
+           "adafruit-qt-py-esp32": "https://www.adafruit.com/product/5395",
+           "adafruit-pycamera-s3": "https://www.adafruit.com/product/5420"}     # "MEMENTO - ... - Bare Board"
 
 
 def _raw(name: str) -> str:
@@ -274,6 +276,7 @@ def _raw(name: str) -> str:
     ("adafruit-qualia-esp32-s3", [57.3, 44.4, 7.1]),    # "Product Dimensions: 57.3mm x 44.4mm x 7.1mm"
     ("adafruit-qt-py-esp32", [22.0, 17.9, 5.9]),        # "Product Dimensions: 22.0mm x 17.9mm x 5.9mm"
     ("adafruit-funhouse", [85.0, 56.0, 10.8]),          # "Dimensions: Overall length: 85mm Width: 56mm Height: 10.8mm"
+    ("adafruit-pycamera-s3", [63.6, 63.3, 13.0]),       # "Product Dimensions: 63.6mm x 63.3mm x 13.0mm"
 ])
 def test_more_product_pages_are_read_as_they_state_their_size(board_id, dims):
     assert adafruit.extract_dimensions_mm(_page(board_id)) == dims
@@ -292,7 +295,7 @@ def test_a_length_width_statement_is_omitted_unless_it_is_the_one_size(text):
 
 
 @pytest.mark.parametrize("board_id", ["adafruit-funhouse", "adafruit-magtag", "adafruit-qualia-esp32-s3",
-                                      "adafruit-qt-py-esp32"])
+                                      "adafruit-qt-py-esp32", "adafruit-pycamera-s3"])
 def test_the_guide_names_its_one_primary_product(board_id):
     raw = _raw(f"{board_id}.guide.html")
     assert adafruit.located_product_page(raw, GUIDE[board_id]) == PRODUCT[board_id]
@@ -412,3 +415,22 @@ def test_a_guide_only_board_publishes_through_the_trusted_gate(tmp_path):
     assert board_backfill.parse_frontmatter(tmp_path / rel)[0]["dimensions_mm"] == [80.0, 53.5, 12.0]
     verdict = check_claims.check_board_backfill(base, head, REPO / "data", fetch, TODAY)
     assert verdict["verdict"] == check_claims.PASS, verdict
+
+
+def test_a_later_field_reading_a_guide_that_named_no_page_reads_that_guide(tmp_path, monkeypatch):
+    # adversarial review 2026-12-07: field A's guide names no one product page (the run remembers the guide as read);
+    # field B lists that guide. B must read the guide's own text, never the previous page's (or None).
+    from vendor_extractors import FieldSource
+    guide, seen = GUIDE["adafruit-sparkle-motion-stick"], []
+    monkeypatch.setitem(board_backfill.FIELD_SOURCES, "adafruit", {
+        "download_mode": FieldSource("a", lambda fm: [guide], lambda text: None, locate=adafruit.located_product_page),
+        "usb_serial": FieldSource("b", lambda fm: [guide], lambda text: seen.append(text)),
+    })
+    src = tmp_path / "src.md"
+    src.write_text("---\nid: adafruit-sparkle-motion-stick\ntype: board\nbrand: adafruit\nsoc: esp32\n---\n\nbody\n")
+    path = _board(tmp_path, src, board_id="adafruit-sparkle-motion-stick")
+    pages = {guide: _raw("adafruit-sparkle-motion-stick.guide.html")}
+    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch(pages), TODAY, write=False,
+                                          fields=("download_mode", "usb_serial"))
+    assert entry["field_reasons"]["download_mode"]["a"] == board_backfill.NO_SOURCE_PAGE
+    assert len(seen) == 1 and seen[0] == board_backfill._visible_text(pages[guide])
