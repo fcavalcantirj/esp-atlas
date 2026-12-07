@@ -3216,7 +3216,8 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "retry_on": "2026-12-07"
   },
   {
    "key": "resolver-3c85c6dc44efd38765becd29",
