@@ -2537,7 +2537,9 @@
      "https://learn.adafruit.com/adafruit-qt-py-esp32-pico",
      "https://www.adafruit.com/product/5395",
      "https://learn.adafruit.com/adafruit-sparkle-motion-stick",
-     "https://www.adafruit.com/product/5500"
+     "https://www.adafruit.com/product/5500",
+     "https://learn.adafruit.com/adafruit-memento-camera-board",
+     "https://www.adafruit.com/product/5420"
     ],
     "expected_ids": [
      "adafruit-feather-esp32-c6",
