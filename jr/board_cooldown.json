@@ -144,6 +144,20 @@
       "timestamp": "2026-12-07T00:01:00.178188+00:00",
       "url": null
     },
+    "adafruit-matrixportal-s3": {
+      "board": "adafruit-matrixportal-s3",
+      "expires": "2026-12-14T06:01:00.363789+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-07T06:01:00.363789+00:00",
+      "url": "https://learn.adafruit.com/adafruit-matrixportal-s3"
+    },
     "adafruit-metro-esp32-s2": {
       "board": "adafruit-metro-esp32-s2",
       "expires": "2026-12-13T23:00:59.723228+00:00",
