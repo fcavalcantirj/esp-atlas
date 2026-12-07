@@ -166,8 +166,9 @@ What changes (every other rule stands):
       python command runs with the interpreter the task's `PYTHON=` line names (the launcher and the heal supervisor
       write it; without it, the lane's own). Besides the OS, the sandbox binds read-only only that interpreter's
       prefixes (`Workspace._python_prefixes`), so the repo's dependencies (pytest, pyyaml) come from the caller's
-      interpreter, not from the lane's SDK venv, which lacks them. The environment is reduced to PATH, HOME, locale, PYTHONPATH and the git
-      identity, so it holds no credential. There is no network tool and no push. The commands run in a bubblewrap
+      interpreter, not from the lane's SDK venv, which lacks them. The environment is reduced to PATH, HOME, locale,
+      PYTHONPATH and the git identity, so it holds no credential. PYTHONPATH defaults to the worktree's
+      `apps/core/src` (absolute), the repo's own test invocation; a caller's PYTHONPATH wins. There is no network tool and no push. The commands run in a bubblewrap
       sandbox (worktree read-write, private /tmp and HOME, no network, process-group kill); without bubblewrap the
       command is refused.
 

@@ -302,6 +302,10 @@ class Workspace:
         self.root = Path(root).resolve()
         self.python = python
         self.env = _child_env(env)
+        # the repo's own test invocation (`PYTHONPATH=apps/core/src python3 -m pytest jr scripts`): jr/conftest.py
+        # imports esp_atlas_core, and a runner interpreter has no `pip install -e apps/core` (CI's). Absolute, so a
+        # child started in another cwd still finds it; the worktree is bound at this same path inside bwrap.
+        self.env.setdefault("PYTHONPATH", str(self.root / "apps" / "core" / "src"))
         self.writable = {Path(p).resolve() for p in writable}
         self.deadline = time.monotonic() + CODING_TOTAL_SECONDS if deadline is None else deadline
         self.per_call = per_call
