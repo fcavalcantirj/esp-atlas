@@ -75,6 +75,9 @@ inference availability monitor. Implementation is not activation.
   from the operator's environment, else the exec clone's `user.name`/`user.email`; with neither it skips the
   item before any provider run) and resets the exec clone (`reset --hard`, `clean -fd`) before and after each
   delegate run, so a failed run's uncommitted leftovers never block the next checkout.
+  It never cleans or detaches while a delegate is alive (the relay's own `pgrep -f delegate_coder` test): the
+  detached Claude fallback can outlive the lane, so a launcher run that starts with one alive defers, an item
+  is skipped before its run, and after a run the tree is left to that delegate and the relay is not called.
 - Candidate key: normalized term plus its current lifecycle opening date, so a
   permitted future reopening is distinguishable from a retry. Derive a stable
   opaque work ID and deterministic branch name from that key. Never derive shell

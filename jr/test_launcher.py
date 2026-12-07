@@ -48,6 +48,7 @@ def repo(tmp_path, monkeypatch):
 
     monkeypatch.setattr(work_record, "launchable", launchable)
     monkeypatch.setattr(work_record, "launch_state", launch_state)
+    monkeypatch.setattr(launcher, "_delegate_alive", lambda: False, raising=False)   # no detached delegate
     return clone
 
 
@@ -284,3 +285,87 @@ def test_uncommitted_leftovers_of_a_failed_run_never_survive_it(repo, monkeypatc
     assert out["verdict"] == "FAIL"
     assert _g(repo, "status", "--porcelain") == ""
     assert _g(repo, "rev-parse", "HEAD") == _g(repo, "rev-parse", "origin/main")
+
+
+def _alive_answers(monkeypatch, *answers):
+    """_delegate_alive() answers in order: the check before the run, then the one after the delegate returns."""
+    it = iter(answers)
+    monkeypatch.setattr(launcher, "_delegate_alive", lambda: next(it), raising=False)
+
+
+def test_a_delegate_still_alive_after_the_lane_returns_keeps_its_tree_and_no_relay_runs(repo, monkeypatch, tmp_path):
+    """The Claude fallback delegate runs detached and outlives the lane (2026-12-07 12:10Z): cleaning or detaching
+    then would pull the tree from under a working delegate."""
+    _isolated_git_config(monkeypatch)
+    _with_prompt(repo)
+    b = f"jr/research-{K1}"
+    log = tmp_path / "delegate.log"
+    log.write_text('{"verdict": "FAIL"}')
+
+    def delegate_starts_working():
+        _g(repo, "checkout", "-q", "-b", b)
+        (repo / "work-in-progress.txt").write_text("the delegate is writing this")
+
+    _alive_answers(monkeypatch, False, True)
+    seen = _fake_delegate(monkeypatch, delegate_starts_working, {"verdict": "LAUNCHED", "pid": None, "log": str(log)})
+    out = launcher.run_one(repo, K1, b, "2026-12-07", ENV)
+    assert out == {"key": K1, "verdict": "FAIL", "delegate": "still running"}
+    assert (repo / "work-in-progress.txt").exists()
+    assert _g(repo, "symbolic-ref", "--short", "HEAD") == b                       # no detach
+    assert "relay" not in seen
+
+
+def test_a_delegate_alive_before_the_run_skips_the_item_and_touches_nothing(repo, monkeypatch):
+    _isolated_git_config(monkeypatch)
+    _with_prompt(repo)
+    (repo / "work-in-progress.txt").write_text("an earlier delegate is writing this")
+    _alive_answers(monkeypatch, True)
+    seen = _fake_delegate(monkeypatch)
+    out = launcher.run_one(repo, K1, f"jr/research-{K1}", "2026-12-07", ENV)
+    assert out["line"] == f"SKIP {K1}: the coding delegate is still running"
+    assert seen["delegate"] == [] and "relay" not in seen
+    assert (repo / "work-in-progress.txt").exists()
+
+
+def test_with_no_delegate_alive_the_run_cleans_detaches_and_relays(repo, monkeypatch, tmp_path):
+    _isolated_git_config(monkeypatch)
+    _with_prompt(repo)
+    log = tmp_path / "delegate.log"
+    log.write_text('{"verdict": "PASS"}')
+
+    def delegate_leaves_a_file():
+        (repo / "leftover.txt").write_text("x")
+
+    _alive_answers(monkeypatch, False, False)
+    seen = _fake_delegate(monkeypatch, delegate_leaves_a_file, {"verdict": "LAUNCHED", "pid": None, "log": str(log)})
+    out = launcher.run_one(repo, K1, f"jr/research-{K1}", "2026-12-07", ENV)
+    assert out["verdict"] == "PASS" and "relay" in seen
+    assert _g(repo, "status", "--porcelain") == ""
+    assert _g(repo, "rev-parse", "HEAD") == _g(repo, "rev-parse", "origin/main")
+
+
+def test_a_launcher_run_that_starts_with_a_live_delegate_defers_before_touching_the_clone(repo, monkeypatch, capsys):
+    b = f"jr/research-{K1}"
+    _g(repo, "checkout", "-q", "-b", b, "origin/main")                         # the delegate's branch, no commit yet
+    monkeypatch.setenv("JR_EXEC_CLONE", str(repo))
+    _alive_answers(monkeypatch, True)
+    assert launcher.main(["--dry-run", "--today", "2026-12-07"]) == 0
+    assert "defer: the coding delegate is still running" in capsys.readouterr().out
+    assert _g(repo, "symbolic-ref", "--short", "HEAD") == b                       # no detach, no DROP of its branch
+    assert _g(repo, "branch", "--list", b) != ""
+
+
+def test_the_final_detach_waits_for_a_delegate_that_outlived_its_lane(repo, monkeypatch):
+    b = f"jr/research-{K1}"
+    for k in ("JR_EXEC_CLONE", "JR_DELEGATE", "JR_DELEGATE_PYTHON"):
+        monkeypatch.setenv(k, str(repo) if k == "JR_EXEC_CLONE" else "x")
+    monkeypatch.setattr(launcher, "decide", lambda *a, **kw: ([(K1, b)], []))
+
+    def run_one(clone, key, branch, today, env):
+        _g(clone, "checkout", "-q", "-b", branch, "origin/main")
+        return {"key": key, "verdict": "FAIL", "delegate": "still running"}
+
+    monkeypatch.setattr(launcher, "run_one", run_one)
+    _alive_answers(monkeypatch, False, True)                                     # at start; at the final detach
+    assert launcher.main(["--today", "2026-12-07"]) == 0
+    assert _g(repo, "symbolic-ref", "--short", "HEAD") == b
