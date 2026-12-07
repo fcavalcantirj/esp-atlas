@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "complete": true,
  "records": [
   {
@@ -119,28 +119,6 @@
    "ranks_poorly": 0
   },
   {
-   "vendor": "adafruit",
-   "field": "dimensions_mm",
-   "missing": 12,
-   "records": 26,
-   "boards": [
-    "adafruit-feather-esp32-c6",
-    "adafruit-feather-esp32-s2-reverse-tft",
-    "adafruit-feather-esp32-s2-tft",
-    "adafruit-feather-esp32-s3-no-psram",
-    "adafruit-feather-esp32-s3-reverse-tft",
-    "adafruit-funhouse",
-    "adafruit-magtag",
-    "adafruit-metro-esp32-s3",
-    "adafruit-pycamera-s3",
-    "adafruit-qt-py-esp32",
-    "adafruit-qualia-esp32-s3",
-    "adafruit-sparkle-motion-stick"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
-  },
-  {
    "vendor": "m5stack",
    "field": "usb_serial",
    "missing": 12,
@@ -158,27 +136,6 @@
     "m5stick-c",
     "m5stick-cplus",
     "m5stick-s3"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
-  },
-  {
-   "vendor": "adafruit",
-   "field": "download_mode",
-   "missing": 11,
-   "records": 26,
-   "boards": [
-    "adafruit-feather-esp32-c6",
-    "adafruit-feather-esp32-s2",
-    "adafruit-feather-esp32-s2-reverse-tft",
-    "adafruit-feather-esp32-s2-tft",
-    "adafruit-matrixportal-s3",
-    "adafruit-qt-py-esp32",
-    "adafruit-qt-py-esp32-c3",
-    "adafruit-qt-py-esp32-s2",
-    "adafruit-qt-py-esp32-s3",
-    "adafruit-qt-py-esp32-s3-no-psram",
-    "adafruit-qualia-esp32-s3"
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
@@ -242,6 +199,26 @@
     "lilygo-t-qt-pro",
     "lilygo-t-watch-s3",
     "lilygo-t5-epaper-s3-pro"
+   ],
+   "demand_impressions": 0,
+   "ranks_poorly": 0
+  },
+  {
+   "vendor": "adafruit",
+   "field": "dimensions_mm",
+   "missing": 10,
+   "records": 26,
+   "boards": [
+    "adafruit-feather-esp32-c6",
+    "adafruit-feather-esp32-s3-no-psram",
+    "adafruit-feather-esp32-s3-reverse-tft",
+    "adafruit-funhouse",
+    "adafruit-magtag",
+    "adafruit-metro-esp32-s3",
+    "adafruit-pycamera-s3",
+    "adafruit-qt-py-esp32",
+    "adafruit-qualia-esp32-s3",
+    "adafruit-sparkle-motion-stick"
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
@@ -505,6 +482,20 @@
    "ranks_poorly": 0
   },
   {
+   "vendor": "adafruit",
+   "field": "download_mode",
+   "missing": 4,
+   "records": 26,
+   "boards": [
+    "adafruit-feather-esp32-c6",
+    "adafruit-feather-esp32-s2",
+    "adafruit-qt-py-esp32",
+    "adafruit-qt-py-esp32-c3"
+   ],
+   "demand_impressions": 0,
+   "ranks_poorly": 0
+  },
+  {
    "vendor": "dfrobot",
    "field": "usb_serial",
    "missing": 4,
@@ -739,19 +730,6 @@
    "ranks_poorly": 0
   },
   {
-   "vendor": "m5stack",
-   "field": "images",
-   "missing": 3,
-   "records": 20,
-   "boards": [
-    "m5stack-cores3-se",
-    "m5stack-fire",
-    "m5stick-cplus"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
-  },
-  {
    "vendor": "sparkfun",
    "field": "usb_serial",
    "missing": 3,
@@ -767,7 +745,7 @@
  ],
  "counts": {
   "vendors": 17,
-  "gaps": 45,
-  "boards_missing_total": 311
+  "gaps": 44,
+  "boards_missing_total": 299
  }
 }

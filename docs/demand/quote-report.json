@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "complete": true,
  "records": [
   {
@@ -12,7 +12,8 @@
     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts",
     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather",
-    "https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115"
+    "https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115",
+    "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset"
    ],
    "quotes": [
     "IPS TFT, 240x135 pixels, ST7789 chipset (vendor:"
@@ -41,7 +42,8 @@
     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/adafruit_matrixportal_esp32s3.json",
     "https://learn.adafruit.com/adafruit-matrixportal-s3",
-    "https://cdn-learn.adafruit.com/assets/assets/000/140/086/medium800/led_matrices_Adafruit_Matrix_Portal_S3_PrettyPins.jpg?1759351254"
+    "https://cdn-learn.adafruit.com/assets/assets/000/140/086/medium800/led_matrices_Adafruit_Matrix_Portal_S3_PrettyPins.jpg?1759351254",
+    "https://learn.adafruit.com/adafruit-matrixportal-s3/factory-reset"
    ],
    "quotes": [
     "not listed among the available I/O connectors"
@@ -59,6 +61,77 @@
     "8 MB Flash, 8 MB PSRAM",
     "BAT interface (SH1.0-2P connector)",
     "elecrow_crowpanel_579"
+   ]
+  },
+  {
+   "record": "data/boards/freenove/freenove-fnk0104a/board.md",
+   "id": "freenove-fnk0104a",
+   "urls": [
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
+    "https://store.freenove.com/products/fnk0104",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104A_Bottom.png"
+   ],
+   "quotes": [
+    "freenove_fnk0104a"
+   ]
+  },
+  {
+   "record": "data/boards/freenove/freenove-fnk0104b/board.md",
+   "id": "freenove-fnk0104b",
+   "urls": [
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
+    "https://store.freenove.com/products/fnk0104",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104B_Bottom.png"
+   ],
+   "quotes": [
+    "freenove_fnk0104b"
+   ]
+  },
+  {
+   "record": "data/boards/freenove/freenove-fnk0104s/board.md",
+   "id": "freenove-fnk0104s",
+   "urls": [
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/Freenove_ESP32S3_Display.html",
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display/blob/90004f874ed567b3c09d534d021172cb716e61a1/README.md#L17",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/12_TFT_Touch_Drawing.html",
+    "https://store.freenove.com/products/fnk0104",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104S_Bottom.png"
+   ],
+   "quotes": [
+    "freenove_fnk0104s"
+   ]
+  },
+  {
+   "record": "data/boards/lilygo/lilygo-t-watch-s3/board.md",
+   "id": "lilygo-t-watch-s3",
+   "urls": [
+    "https://www.lilygo.cc/products/t-watch-s3",
+    "https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-s3.md",
+    "https://lilygo.cc/products/t-watch-s3",
+    "https://lilygo.cc/cdn/shop/files/watch2020V3_S3_a0c58be7-8f5f-4f20-a1bc-775c1942a7f3_600x600.jpg?v=1685504665"
+   ],
+   "quotes": [
+    "Free: (cross mark)"
+   ]
+  },
+  {
+   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
+   "id": "lilygo-t5-epaper-s3-pro",
+   "urls": [
+    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://lilygo.cc/products/t5-e-paper-s3-pro",
+    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
+   ],
+   "quotes": [
+    "lilygo_t5_epd_s3_pro"
    ]
   },
   {
@@ -258,54 +331,6 @@
    ]
   },
   {
-   "record": "data/boards/freenove/freenove-fnk0104a/board.md",
-   "id": "freenove-fnk0104a",
-   "urls": [
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
-    "https://store.freenove.com/products/fnk0104",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/",
-    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104A_Bottom.png"
-   ],
-   "quotes": [
-    "Freenove ESP32 Touch Display ESP32-S3 CYD Wi-Fi Bluetooth, 2.8 3.5 4.0 Inch IPS Touch Screen, Dual-core 32-bit 240 MHz",
-    "freenove_fnk0104a"
-   ]
-  },
-  {
-   "record": "data/boards/freenove/freenove-fnk0104b/board.md",
-   "id": "freenove-fnk0104b",
-   "urls": [
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
-    "https://store.freenove.com/products/fnk0104",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/",
-    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104B_Bottom.png"
-   ],
-   "quotes": [
-    "Freenove ESP32 Touch Display ESP32-S3 CYD Wi-Fi Bluetooth, 2.8 3.5 4.0 Inch IPS Touch Screen, Dual-core 32-bit 240 MHz",
-    "freenove_fnk0104b"
-   ]
-  },
-  {
-   "record": "data/boards/freenove/freenove-fnk0104s/board.md",
-   "id": "freenove-fnk0104s",
-   "urls": [
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/Freenove_ESP32S3_Display.html",
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display/blob/90004f874ed567b3c09d534d021172cb716e61a1/README.md#L17",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/12_TFT_Touch_Drawing.html",
-    "https://store.freenove.com/products/fnk0104",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/",
-    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104S_Bottom.png"
-   ],
-   "quotes": [
-    "Freenove ESP32 Touch Display ESP32-S3 CYD Wi-Fi Bluetooth, 2.8 3.5 4.0 Inch IPS Touch Screen, Dual-core 32-bit 240 MHz",
-    "freenove_fnk0104s"
-   ]
-  },
-  {
    "record": "data/boards/heltec/heltec-wifi-lora-32-v4/board.md",
    "id": "heltec-wifi-lora-32-v4",
    "urls": [
@@ -356,57 +381,6 @@
     "L76K 144~148 MHz",
     "Six-axis IMU QMI8658",
     "Boot (IO00) + Reset + Power Button"
-   ]
-  },
-  {
-   "record": "data/boards/lilygo/lilygo-t-embed/board.md",
-   "id": "lilygo-t-embed",
-   "urls": [
-    "https://www.lilygo.cc/products/t-embed",
-    "https://github.com/Xinyuan-LilyGO/T-Embed/blob/main/schematic/schematic.pdf",
-    "https://lilygo.cc/products/t-embed",
-    "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Embed/main/image/T-Embed1.png"
-   ],
-   "quotes": [
-    "2.54 x 8pin GPIO interface"
-   ]
-  },
-  {
-   "record": "data/boards/lilygo/lilygo-t-qt-pro/board.md",
-   "id": "lilygo-t-qt-pro",
-   "urls": [
-    "https://www.lilygo.cc/products/t-qt-pro",
-    "https://lilygo.cc/products/t-qt-pro",
-    "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-QT/main/image/pinmap_en.jpg"
-   ],
-   "quotes": [
-    "Onboard functions"
-   ]
-  },
-  {
-   "record": "data/boards/lilygo/lilygo-t-watch-s3/board.md",
-   "id": "lilygo-t-watch-s3",
-   "urls": [
-    "https://www.lilygo.cc/products/t-watch-s3",
-    "https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-s3.md",
-    "https://lilygo.cc/products/t-watch-s3",
-    "https://lilygo.cc/cdn/shop/files/watch2020V3_S3_a0c58be7-8f5f-4f20-a1bc-775c1942a7f3_600x600.jpg?v=1685504665"
-   ],
-   "quotes": [
-    "Free: (cross mark)"
-   ]
-  },
-  {
-   "record": "data/boards/lilygo/lilygo-t5-epaper-s3-pro/board.md",
-   "id": "lilygo-t5-epaper-s3-pro",
-   "urls": [
-    "https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://lilygo.cc/products/t5-e-paper-s3-pro",
-    "https://lilygo.cc/cdn/shop/files/T5-4.7-S3-PRO_2.jpg?v=1744861731"
-   ],
-   "quotes": [
-    "lilygo_t5_epd_s3_pro"
    ]
   },
   {
@@ -510,9 +484,9 @@
  "counts": {
   "with_quotes": 91,
   "judged": 91,
-  "fail": 15,
-  "inconclusive": 20,
-  "pages": 378,
-  "pages_read": 338
+  "fail": 20,
+  "inconclusive": 13,
+  "pages": 384,
+  "pages_read": 351
  }
 }

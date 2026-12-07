@@ -2808,7 +2808,7 @@
    "branch": "jr/research-resolver-0cc6631792bcf99e9934f54b",
    "term": "resolver adafruit dimensions_mm",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-11-27",
    "source": "gauge_gap",
    "linked_work": [
@@ -2878,7 +2878,45 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-11-28",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2204"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2204",
+   "resolution": {
+    "status": "delivered",
+    "reason": "resolver_live postcondition observed",
+    "closed_on": "2026-12-07",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2204",
+     "merge_sha": "7b7ccc5499162bfc7c375c098213abcc182b6cde",
+     "merged_at": "2026-12-04T21:55:14Z",
+     "verification_kind": "resolver_live",
+     "query": "resolver adafruit dimensions_mm",
+     "checked_at": "2026-12-07T11:15:58.261013+00:00",
+     "expected_ids": [
+      "adafruit-feather-esp32-c6",
+      "adafruit-feather-esp32-s2-reverse-tft",
+      "adafruit-feather-esp32-s2-tft",
+      "adafruit-feather-esp32-s3-no-psram",
+      "adafruit-feather-esp32-s3-reverse-tft",
+      "adafruit-feather-esp32-s3-tft",
+      "adafruit-funhouse",
+      "adafruit-magtag",
+      "adafruit-metro-esp32-s3",
+      "adafruit-pycamera-s3",
+      "adafruit-qt-py-esp32",
+      "adafruit-qualia-esp32-s3",
+      "adafruit-sparkle-motion-stick"
+     ],
+     "forbidden_ids": [],
+     "source": "gauge_gap",
+     "vendor": "adafruit",
+     "field": "dimensions_mm",
+     "gained": [
+      "adafruit-feather-esp32-s2-reverse-tft",
+      "adafruit-feather-esp32-s2-tft",
+      "adafruit-feather-esp32-s3-tft"
+     ],
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "resolver-997b68a379143d15090ef38a",
@@ -3264,6 +3302,73 @@
    "provenance": {
     "snapshot": "docs/demand/resolver-report.json",
     "opened_on": "2026-12-05",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "resolver-cccfbf4d131803d86b892949",
+   "branch": "jr/research-resolver-cccfbf4d131803d86b892949",
+   "term": "resolver adafruit dimensions_mm",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-07",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "dimensions_mm",
+    "missing": 10,
+    "records": 26,
+    "boards": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qualia-esp32-s3",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-12-07"
+   },
+   "candidate": {
+    "term": "resolver adafruit dimensions_mm",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-12-07",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "adafruit",
+     "field": "dimensions_mm",
+     "missing": 10,
+     "records": 26,
+     "boards": [
+      "adafruit-feather-esp32-c6",
+      "adafruit-feather-esp32-s3-no-psram",
+      "adafruit-feather-esp32-s3-reverse-tft",
+      "adafruit-funhouse",
+      "adafruit-magtag",
+      "adafruit-metro-esp32-s3",
+      "adafruit-pycamera-s3",
+      "adafruit-qt-py-esp32",
+      "adafruit-qualia-esp32-s3",
+      "adafruit-sparkle-motion-stick"
+     ],
+     "report_date": "2026-12-07"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-12-07",
     "status": "new",
     "remote": {
      "branch": false,
