@@ -22,6 +22,10 @@ Per branch, binding everything to ONE commit (TIP), exactly as RELAY v5 did, plu
      draft and it is a resolver branch, `gh pr ready` it (2026-12-07; #2539 waited 17 h as a draft);
   R7 when the receipt has no pr_url: `work_record.py link` in the same worktree, commit, re-check, push TIP2,
      ls-remote equals TIP2, update the local branch.
+  R8 when TIP conflicts with origin/main ONLY in the demand pair (the second item of a day, after the first merged:
+     GitHub runs no pull_request workflow on a conflicted PR, 2026-12-07 #2581), main's `work_record.py refresh`
+     transplants the branch's own receipt and candidate onto main's pair as a merge commit (TIP2, never --force);
+     R2-R7 then hold for TIP2. A conflict in any other path defers to a person.
 A failure skips that key with its reason (RELAY DEFER); nothing is pushed for it.
 
     python3 jr/relay.py --clone <exec clone> [--dry-run]      # one JSON line per key, then a summary line
@@ -183,8 +187,61 @@ def _link(worktree: Path, key: str, url: str, today: str) -> None:
         raise Defer(f"work_record.py link refused: {(p.stderr or p.stdout).strip()[:200]}")
 
 
+def _pair_conflict(clone: Path, tip: str) -> bool:
+    """R8: False when TIP merges clean onto origin/main; True when only the demand pair conflicts; Defer otherwise."""
+    p = subprocess.run(["git", "merge-tree", "--write-tree", "--name-only", "--no-messages", "origin/main", tip],
+                       cwd=clone, capture_output=True, text=True)
+    if p.returncode == 0:
+        return False
+    if p.returncode != 1:
+        raise Defer(f"git merge-tree failed: {(p.stderr or p.stdout).strip()[:200]}")
+    paths = [line for line in p.stdout.splitlines()[1:] if line.strip()]
+    outside = [path for path in paths if path not in (QUEUE, RECEIPTS)]
+    if outside or not paths:
+        raise Defer(f"conflict outside the bookkeeping pair: {', '.join(outside) or '(no path named)'}")
+    return True
+
+
+def _refresh(worktree: Path, key: str, today: str) -> None:
+    """R8's write, like R7's: THIS relay's work_record.py (main's code) in the TIP worktree, no token, throwaway HOME."""
+    with tempfile.TemporaryDirectory() as home:
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": home}
+        p = subprocess.run([sys.executable, str(REPO / "jr" / "work_record.py"), "--demand-dir",
+                            str(worktree / "docs" / "demand"), "--date", today, "refresh", key, "--onto", "origin/main"],
+                           cwd=worktree, env=env, capture_output=True, text=True)
+    if p.returncode != 0:
+        raise Defer(f"work_record.py refresh refused: {(p.stderr or p.stdout).strip()[:200]}")
+
+
+def _refreshed(clone: Path, key: str, tip: str, today: str, refresh) -> str:
+    """R8: the merge commit of origin/main into TIP with the pair refreshed, in a throwaway worktree; returns TIP2.
+    Nothing is pushed here."""
+    main = _git(clone, "rev-parse", "origin/main")
+    worktree = Path(tempfile.mkdtemp()) / f"refresh-{key}"
+    _git(clone, "worktree", "add", "--detach", str(worktree), tip)
+    try:
+        refresh(worktree, key, today)
+        _git(worktree, "commit", "-q", "--no-edit", "-m", f"chore(demand): refresh {key} onto main {main[:8]}")
+        tip2 = _git(worktree, "rev-parse", "HEAD")
+    finally:
+        _git(clone, "worktree", "remove", "--force", str(worktree), check=False)
+        _git(clone, "worktree", "prune", check=False)
+    if _git(clone, "merge-base", "--all", "origin/main", tip2).split() != [main]:
+        raise Defer("the refresh did not leave exactly one merge base with origin/main")
+    return tip2
+
+
+def _push(clone: Path, branch: str, new: str, old: str | None) -> None:
+    """R5's push of NEW (never --force), ls-remote must equal it, and the local branch follows."""
+    _git(clone, "push", "origin", f"{new}:refs/heads/{branch}")
+    if _git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [new]:
+        raise Defer("ls-remote does not equal the pushed tip")
+    if old and old != new:
+        _git(clone, "update-ref", f"refs/heads/{branch}", new, old)
+
+
 def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=default_gh, dry_run: bool = False,
-                 checks=_sandboxed_checks, link=_link) -> dict:
+                 checks=_sandboxed_checks, link=_link, refresh=_refresh) -> dict:
     branch = rw.branch_for(key)
     if not rw.safe_key(key):
         raise Defer(f"{key!r} is not a key the broker mints")
@@ -200,6 +257,19 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
             if work_class(_receipt(clone, tip, key)) == "resolver":
                 number = drafts[0]["number"]
                 out = {"key": key, "branch": branch, "kind": "resolver", "tip": tip, "pr": number}
+                if _pair_conflict(clone, tip):          # R8: a conflicted PR runs no workflow, ready or not
+                    if dry_run:
+                        return {**out, "action": "would refresh"}
+                    tip2 = _refreshed(clone, key, tip, today, refresh)
+                    worktree = Path(tempfile.mkdtemp()) / f"relay-{key}"
+                    _git(clone, "worktree", "add", "--detach", str(worktree), tip2)
+                    try:
+                        checks(worktree, today)
+                    finally:
+                        _git(clone, "worktree", "remove", "--force", str(worktree), check=False)
+                        _git(clone, "worktree", "prune", check=False)
+                    _push(clone, branch, tip2, tip)
+                    out.update(tip=tip2, refreshed_from=tip)
                 if dry_run:
                     return {**out, "action": "would ready"}
                 gh("pr", "ready", str(number), "--repo", repo_slug)
@@ -212,6 +282,10 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
     remote = _git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split()
     if remote and subprocess.run(["git", "merge-base", "--is-ancestor", remote[0], tip], cwd=clone).returncode != 0:
         raise Defer("rewrite: the remote branch is not an ancestor of TIP")
+    conflicted, refreshed_from = _pair_conflict(clone, tip), None
+    if conflicted and not dry_run:                   # R8; a dry run reports "would refresh" below
+        refreshed_from, tip = tip, _refreshed(clone, key, tip, today, refresh)
+        bases = _git(clone, "merge-base", "--all", "origin/main", tip).split()
     receipt = _receipt(clone, tip, key)
     kind = work_class(receipt)
     if kind != "settle":
@@ -224,14 +298,14 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
     title = title_for(kind, key, receipt, _board_name(clone, tip, changes) if kind == "board" else None)
     out = {"key": key, "branch": branch, "kind": kind, "tip": tip, "title": title}
     if dry_run:
-        return {**out, "action": "would relay"}
+        return {**out, "action": "would refresh" if conflicted else "would relay"}
+    if refreshed_from:
+        out["refreshed_from"] = refreshed_from
     worktree = Path(tempfile.mkdtemp()) / f"relay-{key}"
     _git(clone, "worktree", "add", "--detach", str(worktree), tip)
     try:
         checks(worktree, today)
-        _git(clone, "push", "origin", f"{tip}:refs/heads/{branch}")
-        if _git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [tip]:
-            raise Defer("ls-remote does not equal TIP after the push")
+        _push(clone, branch, tip, refreshed_from)
         body = (f"Demand work: {key}\n\nRelayed by jr/relay.py at TIP `{tip}` (validate.py and "
                 f"work_record.py check passed there). Never merged by the relay.")
         # A resolver PR is code: it opens ready so the agent reviewer (which never looks at drafts) and the code canary
@@ -339,7 +413,7 @@ def main(argv=None) -> int:
         results.append(r)
         print(json.dumps(r))
     print(json.dumps({"summary": {k: sum(1 for r in results if r.get("action") == k)
-                                  for k in ("relayed", "ready", "would relay", "defer")}}))
+                                  for k in ("relayed", "ready", "would relay", "would refresh", "defer")}}))
     return 0
 
 

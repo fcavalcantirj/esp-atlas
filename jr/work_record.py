@@ -31,8 +31,14 @@ Commands (CLI: python3 jr/work_record.py [--demand-dir docs/demand] [--date YYYY
                                           a resolution and its queue candidate (adopted first when
                                           absent) closes with the matching `closed` event
   check                                   the broker view of the pair, nothing written
+  refresh  <key> [--onto REF]             run at a work branch's TIP when REF (default origin/main) moved the
+                                          pair too: REF's copies plus this work's own receipt and queue
+                                          candidate from TIP, left as a merge of REF to commit; refused when TIP
+                                          touches any other entry, REF changed this work's own entry, or a path
+                                          outside the pair conflicts
 
-No network, no git, no gh: the PR is recorded as given; the broker verifies it on RECONCILE.
+No network, no gh, and no git except `refresh` (reads, and the merge it leaves to commit): the PR is recorded
+as given; the broker verifies it on RECONCILE.
 """
 from __future__ import annotations
 
@@ -40,6 +46,7 @@ import argparse
 import copy
 import datetime as dt
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -371,6 +378,103 @@ def check(demand_dir: Path, *, today: str) -> dict:
 
 # --- CLI --------------------------------------------------------------------------------------------------
 
+# --- refresh onto main ------------------------------------------------------------------------------------
+
+def _git(root: Path, *args: str, ok: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess:
+    p = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+    if p.returncode not in ok:
+        raise RecordError(f"git {' '.join(args[:2])} failed: {(p.stderr or p.stdout).strip()[:200]}")
+    return p
+
+
+def _json_at(root: Path, ref: str, rel: str) -> dict:
+    try:
+        doc = json.loads(_git(root, "show", f"{ref}:{rel}").stdout)
+    except ValueError as e:
+        raise RecordError(f"{rel} unreadable at {ref[:8]}: {e}") from e
+    if not isinstance(doc, dict):
+        raise RecordError(f"{rel} at {ref[:8]} is not an object")
+    return doc
+
+
+def _rows(doc: dict, key: str) -> list[dict]:
+    return [r for r in doc.get("receipts") or [] if isinstance(r, dict) and r.get("key") == key]
+
+
+def _others(doc: dict, field: str, mine) -> tuple:
+    """Everything of one file but this work's own entry: (the other entries, the top-level fields)."""
+    meta = {k: v for k, v in doc.items() if k != field}
+    if field == "receipts":
+        return [r for r in doc.get(field) or [] if not (isinstance(r, dict) and r.get("key") == mine)], meta
+    return {k: v for k, v in (doc.get(field) or {}).items() if k != mine}, meta
+
+
+def refresh(demand_dir: Path, key: str, *, onto: str = "origin/main", today: str, dry_run: bool = False) -> dict:
+    """TIP's own receipt and queue candidate, transplanted onto ONTO's copies of the pair (2026-12-07: the second
+    demand item of a day collides with the first in the pair whenever the first merges before the second opens, and
+    GitHub runs no pull_request workflow on a conflicted PR). Leaves `git merge --no-commit ONTO` with the pair
+    resolved and staged; the caller commits it. Refuses, writing nothing, when the pair is not the only conflict, when
+    TIP changes any other entry of the pair, or when ONTO changed this work's own entry."""
+    demand_dir = Path(demand_dir).resolve()
+    root = Path(_git(demand_dir, "rev-parse", "--show-toplevel").stdout.strip()).resolve()
+    rel_r = str((demand_dir / demand_broker.RECEIPTS_NAME).relative_to(root))
+    rel_q = str((demand_dir / research_queue.QUEUE_NAME).relative_to(root))
+    if _git(root, "status", "--porcelain").stdout.strip():
+        raise RecordError("the tree is not clean: refresh runs on a fresh checkout of the work branch's TIP")
+    target = _git(root, "rev-parse", "--verify", f"{onto}^{{commit}}").stdout.strip()
+    tip = _git(root, "rev-parse", "HEAD").stdout.strip()
+    bases = _git(root, "merge-base", "--all", target, tip).stdout.split()
+    if len(bases) != 1:
+        raise RecordError(f"{len(bases)} merge bases with {onto}, expected 1")
+    mt = _git(root, "merge-tree", "--write-tree", "--name-only", "--no-messages", target, tip, ok=(0, 1))
+    if mt.returncode == 0:
+        raise RecordError(f"nothing to refresh: TIP merges clean onto {onto}")
+    conflicted = [line for line in mt.stdout.splitlines()[1:] if line.strip()]
+    outside = [path for path in conflicted if path not in (rel_q, rel_r)]
+    if outside or not conflicted:
+        raise RecordError(f"conflict outside the bookkeeping pair: {', '.join(outside) or '(no path named)'}")
+
+    base_r, tip_r, onto_r = (_json_at(root, ref, rel_r) for ref in (bases[0], tip, target))
+    base_q, tip_q, onto_q = (_json_at(root, ref, rel_q) for ref in (bases[0], tip, target))
+    for doc in (base_q, tip_q, onto_q):
+        if not isinstance(doc.get("candidates"), dict):
+            raise RecordError(f"{rel_q} has no candidates map")
+    mine_r = _receipt(tip_r, key)
+    ckey, mine_q = _candidate(tip_q, key)
+    if _others(base_r, "receipts", key) != _others(tip_r, "receipts", key):
+        raise RecordError(f"TIP changes another receipt (or the receipts file's fields), not only {key}'s")
+    if _others(base_q, "candidates", ckey) != _others(tip_q, "candidates", ckey):
+        raise RecordError(f"TIP changes another queue candidate (or the queue's fields), not only {ckey!r}")
+    if _rows(onto_r, key) != _rows(base_r, key) or onto_q["candidates"].get(ckey) != base_q["candidates"].get(ckey):
+        raise RecordError(f"{onto} changed this work's own entry ({key}) since the branch forked: a person decides")
+
+    doc = copy.deepcopy(onto_r)
+    rows = doc.setdefault("receipts", [])
+    at = [i for i, r in enumerate(rows) if isinstance(r, dict) and r.get("key") == key]
+    if at:
+        rows[at[0]] = copy.deepcopy(mine_r)
+    else:
+        rows.append(copy.deepcopy(mine_r))
+    queue = copy.deepcopy(onto_q)
+    queue["candidates"][ckey] = copy.deepcopy(mine_q)
+    _guard(queue, doc, today)
+    out = {"key": key, "status": "refreshed", "onto": target, "tip": tip,
+           "message": f"chore(demand): refresh {key} onto main {target[:8]}"}
+    if dry_run:
+        return out
+    _git(root, "merge", "--no-ff", "--no-commit", target, ok=(0, 1))
+    try:
+        _write(demand_dir, queue, doc, queue_changed=True)
+        _git(root, "add", "--", rel_q, rel_r)
+        left = _git(root, "diff", "--name-only", "--diff-filter=U").stdout.split()
+        if left:
+            raise RecordError(f"still unmerged after the refresh: {', '.join(left)}")
+    except (RecordError, OSError):
+        _git(root, "merge", "--abort", ok=(0, 1, 128))
+        raise
+    return out
+
+
 def build_parser() -> argparse.ArgumentParser:
     """The CLI. `--date` and `--dry-run` are accepted both before and after the subcommand (the
     executor prompt writes them after it; a global option is the usual place), with one meaning."""
@@ -402,6 +506,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--reason", required=True)
     sub.add_parser("repair-settled", parents=[common]).add_argument("key")
     sub.add_parser("check", parents=[common])
+    p = sub.add_parser("refresh", parents=[common])
+    p.add_argument("key")
+    p.add_argument("--onto", default="origin/main", help="the ref whose pair the work is refreshed onto")
     return ap
 
 
@@ -449,6 +556,8 @@ def main(argv=None) -> int:
             result = attempt(d, args.key, today=args.date, dry_run=args.dry_run)
         elif args.cmd == "retry":
             result = retry(d, args.key, today=args.date, dry_run=args.dry_run)
+        elif args.cmd == "refresh":
+            result = refresh(d, args.key, onto=args.onto, today=args.date, dry_run=args.dry_run)
         elif args.cmd == "repair-settled":
             result = repair_settled(d, args.key, today=args.date, dry_run=args.dry_run)
         else:

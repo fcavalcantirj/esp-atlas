@@ -307,3 +307,112 @@ def test_relay_main_defers_through_the_helper_with_its_reason_unchanged(tmp_path
     assert relay.main(["--clone", str(tmp_path)]) == 0
     assert seen == [tmp_path]
     assert json.loads(capsys.readouterr().out) == {"action": "defer", "reason": "the coding delegate is still running"}
+
+
+# R8 — refresh onto main (2026-12-07 [REAL]: #2581's queue append collided with #2578's at the dict tail; GitHub runs no
+# pull_request workflow on a conflicted PR, so quotes/validate/demand-guard/canary never started).
+
+def _main_moves(clone, other=SKEY):
+    """main gains another item's receipt and candidate at both tails, after the branch forked."""
+    _g(clone, "checkout", "-q", "--detach", "origin/main")
+    rows = json.loads((clone / relay.RECEIPTS).read_text())["receipts"]
+    _write(clone, relay.RECEIPTS, _receipts(rows + [_row(other, "gsc_query")]))
+    q = json.loads((clone / relay.QUEUE).read_text())
+    q["candidates"][other] = _candidate(other, status="new")
+    _write(clone, relay.QUEUE, json.dumps(q, indent=1))
+    _g(clone, "add", "-A"); _g(clone, "commit", "-qm", "main: another item")
+    _g(clone, "push", "-q", "origin", "HEAD:main"); _g(clone, "fetch", "-q", "origin")
+    _g(clone, "checkout", "-q", "--detach", "origin/main")
+
+
+@pytest.fixture
+def forked(repo, monkeypatch):
+    """main holds QKEY's item and RKEY's reservation; the RKEY branch appends its candidate and stamps its receipt."""
+    import work_record
+    monkeypatch.setattr(work_record, "_guard", lambda queue, doc, today: None)
+    _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE), _row(RKEY, rw.SOURCE_RESOLVER, **RES)]))
+    _write(repo, relay.QUEUE, json.dumps({"version": 1, "candidates": {QKEY: _candidate(QKEY, status="new")}}, indent=1))
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "main: two items"); _g(repo, "push", "-q", "origin", "HEAD:main")
+    _g(repo, "fetch", "-q", "origin")
+    b = rw.branch_for(RKEY)
+    _g(repo, "checkout", "-q", "-b", b, "origin/main")
+    _write(repo, "jr/vendor_extractors/adafruit.py", "x = 1\n")
+    _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE),
+                                            _row(RKEY, rw.SOURCE_RESOLVER, last_attempt_on="2026-11-29", **RES)]))
+    q = json.loads((repo / relay.QUEUE).read_text())
+    q["candidates"][RKEY] = _candidate(RKEY)
+    _write(repo, relay.QUEUE, json.dumps(q, indent=1))
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", f"work {RKEY}")
+    return repo
+
+
+def _in_process_refresh(wt, key, today):
+    """The relay's refresh step without the subprocess: main's work_record.refresh in the TIP worktree."""
+    import work_record
+    work_record.refresh(wt / "docs" / "demand", key, onto="origin/main", today=today)
+
+
+def _linking(wt, key, url, today):
+    doc = json.loads((wt / relay.RECEIPTS).read_text())
+    for r in doc["receipts"]:
+        if r["key"] == key:
+            r["pr_url"] = url
+    _write(wt, relay.RECEIPTS, json.dumps(doc, indent=1))
+
+
+def _merges_clean(clone, ref):
+    return subprocess.run(["git", "merge-tree", "--write-tree", "origin/main", ref], cwd=clone,
+                          capture_output=True).returncode == 0
+
+
+def test_a_branch_whose_pair_conflicts_with_main_is_refreshed_then_relayed(forked):
+    b = rw.branch_for(RKEY)
+    tip = _g(forked, "rev-parse", f"refs/heads/{b}")
+    _main_moves(forked)
+    assert not _merges_clean(forked, tip)
+    assert _relay(forked, RKEY, dry_run=True, refresh=_in_process_refresh)["action"] == "would refresh"
+    assert not _g(forked, "ls-remote", "origin", f"refs/heads/{b}")                       # a dry run pushes nothing
+    gh = FakeGh()
+    r = _relay(forked, RKEY, gh=gh, link=_linking, refresh=_in_process_refresh)
+    assert r["action"] == "relayed" and r["refreshed_from"] == tip and r["tip"] != tip
+    remote = _g(forked, "ls-remote", "origin", f"refs/heads/{b}").split()[0]
+    assert remote == r["tip2"] and _merges_clean(forked, remote)
+    assert _g(forked, "merge-base", "--is-ancestor", tip, remote) == ""                    # never a rewrite
+    create = [c for c in gh.calls if c[:2] == ("pr", "create")][0]
+    assert r["tip"] in create[create.index("--body") + 1]
+    receipts = {x["key"]: x for x in json.loads(_g(forked, "show", f"{remote}:{relay.RECEIPTS}"))["receipts"]}
+    assert set(receipts) == {QKEY, RKEY, SKEY} and receipts[RKEY]["last_attempt_on"] == "2026-11-29"
+    cands = json.loads(_g(forked, "show", f"{remote}:{relay.QUEUE}"))["candidates"]
+    assert set(cands) == {QKEY, RKEY, SKEY} and cands[RKEY] == _candidate(RKEY)
+
+
+def test_an_existing_draft_resolver_pr_with_a_conflicted_pair_is_refreshed_pushed_and_readied(forked):
+    b = rw.branch_for(RKEY)
+    tip = _g(forked, "rev-parse", f"refs/heads/{b}")
+    _g(forked, "push", "-q", "origin", f"{tip}:refs/heads/{b}")                           # the delegate pushed it
+    _main_moves(forked)
+    gh = FakeGh(existing=[{"number": 2581, "isDraft": True, "state": "OPEN"}])
+    r = _relay(forked, RKEY, gh=gh, refresh=_in_process_refresh)
+    assert r["action"] == "ready" and r["refreshed_from"] == tip
+    remote = _g(forked, "ls-remote", "origin", f"refs/heads/{b}").split()[0]
+    assert remote == r["tip"] == _g(forked, "rev-parse", f"refs/heads/{b}") != tip and _merges_clean(forked, remote)
+    assert [c for c in gh.calls if c[:2] == ("pr", "ready")] == [("pr", "ready", "2581", "--repo", SLUG)]
+
+
+def test_a_conflict_outside_the_pair_defers_and_pushes_nothing(forked):
+    b = rw.branch_for(RKEY)
+    _g(forked, "checkout", "-q", "--detach", "origin/main")
+    _write(forked, "jr/vendor_extractors/adafruit.py", "main = 2\n")
+    _g(forked, "add", "-A"); _g(forked, "commit", "-qm", "main edits the same file")
+    _g(forked, "push", "-q", "origin", "HEAD:main"); _g(forked, "fetch", "-q", "origin")
+    with pytest.raises(relay.Defer, match="conflict outside the bookkeeping pair: jr/vendor_extractors/adafruit.py"):
+        _relay(forked, RKEY, refresh=_in_process_refresh)
+    assert not _g(forked, "ls-remote", "origin", f"refs/heads/{b}")
+
+
+def test_a_branch_that_merges_clean_is_relayed_at_its_own_tip_as_before(forked):
+    b = rw.branch_for(RKEY)
+    tip = _g(forked, "rev-parse", f"refs/heads/{b}")
+    calls = []
+    r = _relay(forked, RKEY, gh=FakeGh(), link=_linking, refresh=lambda *a: calls.append(a))
+    assert r["tip"] == tip and "refreshed_from" not in r and calls == []
