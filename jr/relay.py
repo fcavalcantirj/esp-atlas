@@ -250,12 +250,23 @@ def _refreshed(clone: Path, key: str, tip: str, today: str, refresh) -> str:
 
 
 def _push(clone: Path, branch: str, new: str, old: str | None) -> None:
-    """R5's push of NEW (never --force), ls-remote must equal it, and the local branch follows."""
+    """R5's push of NEW (never --force), ls-remote must equal it, and the local branch follows. When the clone has the
+    branch checked out (the delegate leaves HEAD there), ref, index and worktree move together (`merge --ff-only`):
+    an `update-ref` alone moved HEAD under a tree still at the old tip (2026-12-07, 15 staged differences). A dirty
+    checked-out tree defers before any push."""
+    head = subprocess.run(["git", "symbolic-ref", "-q", "HEAD"], cwd=clone,
+                          capture_output=True, text=True).stdout.strip()
+    checked_out = head == f"refs/heads/{branch}"
+    if checked_out and _git(clone, "status", "--porcelain"):
+        raise Defer(f"the clone has {branch} checked out with a dirty tree")
     _git(clone, "push", "origin", f"{new}:refs/heads/{branch}")
     if _git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [new]:
         raise Defer("ls-remote does not equal the pushed tip")
     if old and old != new:
-        _git(clone, "update-ref", f"refs/heads/{branch}", new, old)
+        if checked_out:
+            _git(clone, "merge", "-q", "--ff-only", new)
+        else:
+            _git(clone, "update-ref", f"refs/heads/{branch}", new, old)
 
 
 def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=default_gh, dry_run: bool = False,
@@ -339,10 +350,7 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
             _git(worktree, "commit", "-q", "-m", f"chore(demand): link work {key} to draft PR #{url.rsplit('/', 1)[-1]}")
             tip2 = _git(worktree, "rev-parse", "HEAD")
             checks(worktree, today)
-            _git(clone, "push", "origin", f"{tip2}:refs/heads/{branch}")
-            if _git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [tip2]:
-                raise Defer("ls-remote does not equal TIP2 after the link push")
-            _git(clone, "update-ref", f"refs/heads/{branch}", tip2, tip)
+            _push(clone, branch, tip2, tip)
             out["tip2"] = tip2
         return out
     finally:
