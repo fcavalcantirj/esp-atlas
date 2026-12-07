@@ -17,6 +17,9 @@ Each run hands the delegate the git identity its sandbox cannot read from ~/.git
 the operator's variable, else the exec clone's user.name/user.email; neither means SKIP, no provider run), and
 resets the clone (`reset --hard` + `clean -fd`) before the delegate and after it returns, so uncommitted
 leftovers of a failed run never reach the next checkout.
+It never cleans or detaches while a delegate is alive (relay.delegate_alive: delegate_coder.py working in THIS
+clone): a run that starts with one alive defers, an item is skipped before its run, and after the lane returns
+the tree is left to the delegate, without the relay or the final detach.
 
     JR_EXEC_CLONE=… JR_DELEGATE=… JR_DELEGATE_PYTHON=… python3 jr/launcher.py [--dry-run] [--today YYYY-MM-DD]
 """
@@ -35,6 +38,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(REPO / "jr"), str(REPO / "scripts"), str(REPO / "apps" / "core" / "src")]
 
 import work_record  # noqa: E402
+from relay import IDENTITY, _identity, delegate_alive  # noqa: E402,F401  (one helper each, shared with the relay)
 
 RECEIPTS = "docs/demand/work-receipts.json"
 PROMPT = "docs/demand/EXECUTOR-PROMPT.md"
@@ -139,20 +143,10 @@ def _clean(clone: Path) -> None:
     _git(clone, "clean", "-qfd")
 
 
-IDENTITY = (("GIT_AUTHOR_NAME", "user.name"), ("GIT_AUTHOR_EMAIL", "user.email"),
-            ("GIT_COMMITTER_NAME", "user.name"), ("GIT_COMMITTER_EMAIL", "user.email"))
-
-
-def _identity(clone: Path) -> dict | None:
-    """The four GIT_* values the sandboxed lane commits with (it clears the env and cannot see ~/.gitconfig): the
-    operator's own variable when set, else the exec clone's effective user.name/user.email; None when one is empty."""
-    conf = {c: _git(clone, "config", c, check=False).stdout.strip() for c in ("user.name", "user.email")}
-    out = {var: os.environ.get(var) or conf[c] for var, c in IDENTITY}
-    return out if all(out.values()) else None
-
-
 def run_one(clone: Path, key: str, branch: str, today: str, env: dict) -> dict:
     """The delegate on one item, waited for; then the relay. Both from main's code."""
+    if delegate_alive(clone):
+        return {"key": key, "verdict": "SKIP", "line": f"SKIP {key}: the coding delegate is still running"}
     _clean(clone)
     _git(clone, "checkout", "-q", "--detach", "origin/main")
     ident = _identity(clone)
@@ -178,6 +172,8 @@ def run_one(clone: Path, key: str, branch: str, today: str, env: dict) -> dict:
     while pid and _alive(int(pid)):
         time.sleep(30)
     verdict = _last_json(launched.get("log"))
+    if delegate_alive(clone):                       # its tree is still being written: no clean, no detach, no relay
+        return {"key": key, "verdict": (verdict or {}).get("verdict"), "delegate": "still running"}
     _clean(clone)
     _git(clone, "checkout", "-q", "--detach", "origin/main")
     relay = subprocess.run([sys.executable, str(clone / "jr" / "relay.py"), "--clone", str(clone)],
@@ -216,6 +212,9 @@ def main(argv=None) -> int:
         print(f"launcher: missing {', '.join(missing)}", file=sys.stderr)
         return 2
     clone = Path(env.get("JR_EXEC_CLONE") or ".")
+    if delegate_alive(clone):   # before the dirty check, the detach and decide()'s DROP: the tree is the delegate's
+        print("defer: the coding delegate is still running")
+        return 0
     if _git(clone, "status", "--porcelain").stdout.strip():
         print("ABORT: exec clone dirty")
         return 1
@@ -234,7 +233,8 @@ def main(argv=None) -> int:
     for key, branch in launch:
         out = run_one(clone, key, branch, a.today, env)
         print(out["line"] if "line" in out else json.dumps(out))
-    _git(clone, "checkout", "-q", "--detach", "origin/main")
+    if not delegate_alive(clone):
+        _git(clone, "checkout", "-q", "--detach", "origin/main")
     print("== supervisor done")
     return 0
 

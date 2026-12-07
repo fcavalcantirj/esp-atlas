@@ -254,3 +254,213 @@ def test_the_link_runs_mains_work_record_without_tokens(monkeypatch, tmp_path):
     assert cmd[1] == str(relay.REPO / "jr" / "work_record.py")                  # main's copy, not the TIP's
     assert "--demand-dir" in cmd and cmd[cmd.index("--demand-dir") + 1] == str(tmp_path / "docs" / "demand")
     assert set(kw["env"]) == {"PATH", "HOME"} and kw["env"]["HOME"] != str(Path.home())
+
+
+# delegate_alive (2026-12-07 [REAL] 13:17Z): `pgrep -f delegate_coder` matched an operator's ssh shell whose command
+# text named the file, and would match the hourly review delegates and the tick's research delegates on other clones.
+# Alive means: the delegate's own script, working in THIS clone (`--repo`).
+
+def _clones(tmp_path):
+    clone, other = tmp_path / "exec", tmp_path / "review"
+    clone.mkdir(); other.mkdir()
+    link = tmp_path / "exec-link"
+    link.symlink_to(clone)
+    return clone, other, link
+
+
+def _daemon(repo):
+    """The re-exec'd background delegate (delegate_coder.py's os.execv relaunch)."""
+    return ["/usr/bin/python3", "/home/u/.dasbrowcoder/delegate_coder.py", "--repo", str(repo), "--branch",
+            "jr/research-x", "--task", "t", "--background"]
+
+
+def test_a_shell_that_only_names_the_delegate_is_not_a_delegate(tmp_path):
+    clone, _, _ = _clones(tmp_path)
+    shell = ["bash", "-c", f"pgrep -fc 'delegate_coder\\.py' && ls {clone}"]
+    assert relay.delegate_alive(clone, procs=[shell]) is False
+
+
+def test_a_delegate_working_in_another_clone_is_not_this_clones_delegate(tmp_path):
+    clone, other, _ = _clones(tmp_path)
+    assert relay.delegate_alive(clone, procs=[_daemon(other)]) is False
+
+
+def test_the_lane_wrapper_that_names_the_fallback_delegate_is_not_the_delegate(tmp_path):
+    clone, _, _ = _clones(tmp_path)
+    wrapper = ["/venv/bin/python", "jr/model_lanes.py", "delegate", "--fallback-python", "/usr/bin/python3",
+               "--fallback-delegate", "/home/u/.dasbrowcoder/delegate_coder.py", "--", "--repo", str(clone),
+               "--branch", "jr/research-x", "--background"]
+    assert relay.delegate_alive(clone, procs=[wrapper]) is False
+
+
+def test_the_delegate_working_in_this_clone_is_alive_also_through_a_symlink(tmp_path):
+    clone, other, link = _clones(tmp_path)
+    assert relay.delegate_alive(clone, procs=[_daemon(other), _daemon(clone)]) is True
+    assert relay.delegate_alive(clone, procs=[_daemon(link)]) is True
+    assert relay.delegate_alive(link, procs=[["python3", "-u", "/x/delegate_coder.py", f"--repo={clone}"]]) is True
+    assert relay.delegate_alive(clone, procs=[]) is False
+
+
+def test_relay_main_defers_through_the_helper_with_its_reason_unchanged(tmp_path, monkeypatch, capsys):
+    seen = []
+    monkeypatch.setattr(relay, "delegate_alive", lambda clone, procs=None: seen.append(Path(clone)) or True)
+    assert relay.main(["--clone", str(tmp_path)]) == 0
+    assert seen == [tmp_path]
+    assert json.loads(capsys.readouterr().out) == {"action": "defer", "reason": "the coding delegate is still running"}
+
+
+# R8 — refresh onto main (2026-12-07 [REAL]: #2581's queue append collided with #2578's at the dict tail; GitHub runs no
+# pull_request workflow on a conflicted PR, so quotes/validate/demand-guard/canary never started).
+
+def _main_moves(clone, other=SKEY):
+    """main gains another item's receipt and candidate at both tails, after the branch forked."""
+    _g(clone, "checkout", "-q", "--detach", "origin/main")
+    rows = json.loads((clone / relay.RECEIPTS).read_text())["receipts"]
+    _write(clone, relay.RECEIPTS, _receipts(rows + [_row(other, "gsc_query")]))
+    q = json.loads((clone / relay.QUEUE).read_text())
+    q["candidates"][other] = _candidate(other, status="new")
+    _write(clone, relay.QUEUE, json.dumps(q, indent=1))
+    _g(clone, "add", "-A"); _g(clone, "commit", "-qm", "main: another item")
+    _g(clone, "push", "-q", "origin", "HEAD:main"); _g(clone, "fetch", "-q", "origin")
+    _g(clone, "checkout", "-q", "--detach", "origin/main")
+
+
+@pytest.fixture
+def forked(repo, monkeypatch):
+    """main holds QKEY's item and RKEY's reservation; the RKEY branch appends its candidate and stamps its receipt."""
+    import work_record
+    monkeypatch.setattr(work_record, "_guard", lambda queue, doc, today: None)
+    _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE), _row(RKEY, rw.SOURCE_RESOLVER, **RES)]))
+    _write(repo, relay.QUEUE, json.dumps({"version": 1, "candidates": {QKEY: _candidate(QKEY, status="new")}}, indent=1))
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "main: two items"); _g(repo, "push", "-q", "origin", "HEAD:main")
+    _g(repo, "fetch", "-q", "origin")
+    b = rw.branch_for(RKEY)
+    _g(repo, "checkout", "-q", "-b", b, "origin/main")
+    _write(repo, "jr/vendor_extractors/adafruit.py", "x = 1\n")
+    _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE),
+                                            _row(RKEY, rw.SOURCE_RESOLVER, last_attempt_on="2026-11-29", **RES)]))
+    q = json.loads((repo / relay.QUEUE).read_text())
+    q["candidates"][RKEY] = _candidate(RKEY)
+    _write(repo, relay.QUEUE, json.dumps(q, indent=1))
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", f"work {RKEY}")
+    return repo
+
+
+def _in_process_refresh(wt, key, today):
+    """The relay's refresh step without the subprocess: main's work_record.refresh in the TIP worktree."""
+    import work_record
+    work_record.refresh(wt / "docs" / "demand", key, onto="origin/main", today=today)
+
+
+def _linking(wt, key, url, today):
+    doc = json.loads((wt / relay.RECEIPTS).read_text())
+    for r in doc["receipts"]:
+        if r["key"] == key:
+            r["pr_url"] = url
+    _write(wt, relay.RECEIPTS, json.dumps(doc, indent=1))
+
+
+def _merges_clean(clone, ref):
+    return subprocess.run(["git", "merge-tree", "--write-tree", "origin/main", ref], cwd=clone,
+                          capture_output=True).returncode == 0
+
+
+def test_a_branch_whose_pair_conflicts_with_main_is_refreshed_then_relayed(forked):
+    b = rw.branch_for(RKEY)
+    tip = _g(forked, "rev-parse", f"refs/heads/{b}")
+    _main_moves(forked)
+    assert not _merges_clean(forked, tip)
+    assert _relay(forked, RKEY, dry_run=True, refresh=_in_process_refresh)["action"] == "would refresh"
+    assert not _g(forked, "ls-remote", "origin", f"refs/heads/{b}")                       # a dry run pushes nothing
+    gh = FakeGh()
+    r = _relay(forked, RKEY, gh=gh, link=_linking, refresh=_in_process_refresh)
+    assert r["action"] == "relayed" and r["refreshed_from"] == tip and r["tip"] != tip
+    remote = _g(forked, "ls-remote", "origin", f"refs/heads/{b}").split()[0]
+    assert remote == r["tip2"] and _merges_clean(forked, remote)
+    assert _g(forked, "merge-base", "--is-ancestor", tip, remote) == ""                    # never a rewrite
+    create = [c for c in gh.calls if c[:2] == ("pr", "create")][0]
+    assert r["tip"] in create[create.index("--body") + 1]
+    receipts = {x["key"]: x for x in json.loads(_g(forked, "show", f"{remote}:{relay.RECEIPTS}"))["receipts"]}
+    assert set(receipts) == {QKEY, RKEY, SKEY} and receipts[RKEY]["last_attempt_on"] == "2026-11-29"
+    cands = json.loads(_g(forked, "show", f"{remote}:{relay.QUEUE}"))["candidates"]
+    assert set(cands) == {QKEY, RKEY, SKEY} and cands[RKEY] == _candidate(RKEY)
+
+
+def test_an_existing_draft_resolver_pr_with_a_conflicted_pair_is_refreshed_pushed_and_readied(forked):
+    b = rw.branch_for(RKEY)
+    tip = _g(forked, "rev-parse", f"refs/heads/{b}")
+    _g(forked, "push", "-q", "origin", f"{tip}:refs/heads/{b}")                           # the delegate pushed it
+    _main_moves(forked)
+    gh = FakeGh(existing=[{"number": 2581, "isDraft": True, "state": "OPEN"}])
+    r = _relay(forked, RKEY, gh=gh, refresh=_in_process_refresh)
+    assert r["action"] == "ready" and r["refreshed_from"] == tip
+    remote = _g(forked, "ls-remote", "origin", f"refs/heads/{b}").split()[0]
+    assert remote == r["tip"] == _g(forked, "rev-parse", f"refs/heads/{b}") != tip and _merges_clean(forked, remote)
+    assert [c for c in gh.calls if c[:2] == ("pr", "ready")] == [("pr", "ready", "2581", "--repo", SLUG)]
+
+
+def test_a_conflict_outside_the_pair_defers_and_pushes_nothing(forked):
+    b = rw.branch_for(RKEY)
+    _g(forked, "checkout", "-q", "--detach", "origin/main")
+    _write(forked, "jr/vendor_extractors/adafruit.py", "main = 2\n")
+    _g(forked, "add", "-A"); _g(forked, "commit", "-qm", "main edits the same file")
+    _g(forked, "push", "-q", "origin", "HEAD:main"); _g(forked, "fetch", "-q", "origin")
+    with pytest.raises(relay.Defer, match="conflict outside the bookkeeping pair: jr/vendor_extractors/adafruit.py"):
+        _relay(forked, RKEY, refresh=_in_process_refresh)
+    assert not _g(forked, "ls-remote", "origin", f"refs/heads/{b}")
+
+
+def test_a_branch_that_merges_clean_is_relayed_at_its_own_tip_as_before(forked):
+    b = rw.branch_for(RKEY)
+    tip = _g(forked, "rev-parse", f"refs/heads/{b}")
+    calls = []
+    r = _relay(forked, RKEY, gh=FakeGh(), link=_linking, refresh=lambda *a: calls.append(a))
+    assert r["tip"] == tip and "refreshed_from" not in r and calls == []
+
+
+# R8's refresh merge needs a git identity (2026-12-07 [REAL] 14:11Z: "Committer identity unknown" on the runner,
+# whose identity lives only in the operator's global gitconfig, which the sandboxed refresh's throwaway HOME hides).
+
+IDENT = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL")
+
+
+def _identity_only_in_a_global_gitconfig(monkeypatch, tmp_path, name="Runner Op", email="op@runner.test"):
+    for k in IDENT:
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    cfg = tmp_path / "global.gitconfig"
+    cfg.write_text(f"[user]\n\tname = {name}\n\temail = {email}\n" if name else "[user]\n\tuseConfigOnly = true\n")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(cfg))
+
+
+def test_the_refresh_subprocess_gets_the_clones_effective_git_identity(repo, monkeypatch, tmp_path):
+    _g(repo, "config", "--unset", "user.name"); _g(repo, "config", "--unset", "user.email")   # none in the clone
+    _identity_only_in_a_global_gitconfig(monkeypatch, tmp_path)
+    seen, real = [], subprocess.run
+
+    def fake_run(argv, *a, **kw):
+        if argv[0] == "git":
+            return real(argv, *a, **kw)
+        seen.append(kw.get("env") or {})
+        return subprocess.CompletedProcess(argv, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(relay.subprocess, "run", fake_run)
+    relay._refresh(repo, RKEY, "2026-12-07")
+    env = seen[0]
+    assert [env.get(k) for k in IDENT] == ["Runner Op", "op@runner.test", "Runner Op", "op@runner.test"]
+    assert set(env) == {"PATH", "HOME", *IDENT}                                              # still no token
+
+
+def test_a_refresh_with_no_git_identity_anywhere_defers_and_pushes_nothing(forked, monkeypatch, tmp_path):
+    b = rw.branch_for(RKEY)
+    _main_moves(forked)                                                  # the pair conflicts: R8 must refresh
+    _g(forked, "config", "--unset", "user.name"); _g(forked, "config", "--unset", "user.email")
+    _identity_only_in_a_global_gitconfig(monkeypatch, tmp_path, name=None)
+    with pytest.raises(relay.Defer, match="no git identity"):
+        _relay(forked, RKEY)                                                                 # the default refresh
+    assert not _g(forked, "ls-remote", "origin", f"refs/heads/{b}")
+
+
+def test_the_launcher_and_the_relay_share_one_identity_helper():
+    import launcher
+    assert launcher._identity is relay._identity and launcher.IDENTITY is relay.IDENTITY
