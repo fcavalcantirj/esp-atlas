@@ -416,3 +416,51 @@ def test_a_branch_that_merges_clean_is_relayed_at_its_own_tip_as_before(forked):
     calls = []
     r = _relay(forked, RKEY, gh=FakeGh(), link=_linking, refresh=lambda *a: calls.append(a))
     assert r["tip"] == tip and "refreshed_from" not in r and calls == []
+
+
+# R8's refresh merge needs a git identity (2026-12-07 [REAL] 14:11Z: "Committer identity unknown" on the runner,
+# whose identity lives only in the operator's global gitconfig, which the sandboxed refresh's throwaway HOME hides).
+
+IDENT = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL")
+
+
+def _identity_only_in_a_global_gitconfig(monkeypatch, tmp_path, name="Runner Op", email="op@runner.test"):
+    for k in IDENT:
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    cfg = tmp_path / "global.gitconfig"
+    cfg.write_text(f"[user]\n\tname = {name}\n\temail = {email}\n" if name else "[user]\n\tuseConfigOnly = true\n")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(cfg))
+
+
+def test_the_refresh_subprocess_gets_the_clones_effective_git_identity(repo, monkeypatch, tmp_path):
+    _g(repo, "config", "--unset", "user.name"); _g(repo, "config", "--unset", "user.email")   # none in the clone
+    _identity_only_in_a_global_gitconfig(monkeypatch, tmp_path)
+    seen, real = [], subprocess.run
+
+    def fake_run(argv, *a, **kw):
+        if argv[0] == "git":
+            return real(argv, *a, **kw)
+        seen.append(kw.get("env") or {})
+        return subprocess.CompletedProcess(argv, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(relay.subprocess, "run", fake_run)
+    relay._refresh(repo, RKEY, "2026-12-07")
+    env = seen[0]
+    assert [env.get(k) for k in IDENT] == ["Runner Op", "op@runner.test", "Runner Op", "op@runner.test"]
+    assert set(env) == {"PATH", "HOME", *IDENT}                                              # still no token
+
+
+def test_a_refresh_with_no_git_identity_anywhere_defers_and_pushes_nothing(forked, monkeypatch, tmp_path):
+    b = rw.branch_for(RKEY)
+    _main_moves(forked)                                                  # the pair conflicts: R8 must refresh
+    _g(forked, "config", "--unset", "user.name"); _g(forked, "config", "--unset", "user.email")
+    _identity_only_in_a_global_gitconfig(monkeypatch, tmp_path, name=None)
+    with pytest.raises(relay.Defer, match="no git identity"):
+        _relay(forked, RKEY)                                                                 # the default refresh
+    assert not _g(forked, "ls-remote", "origin", f"refs/heads/{b}")
+
+
+def test_the_launcher_and_the_relay_share_one_identity_helper():
+    import launcher
+    assert launcher._identity is relay._identity and launcher.IDENTITY is relay.IDENTITY

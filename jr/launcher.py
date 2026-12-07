@@ -38,7 +38,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(REPO / "jr"), str(REPO / "scripts"), str(REPO / "apps" / "core" / "src")]
 
 import work_record  # noqa: E402
-from relay import delegate_alive  # noqa: E402  (the relay's own defer test: one helper)
+from relay import IDENTITY, _identity, delegate_alive  # noqa: E402,F401  (one helper each, shared with the relay)
 
 RECEIPTS = "docs/demand/work-receipts.json"
 PROMPT = "docs/demand/EXECUTOR-PROMPT.md"
@@ -141,18 +141,6 @@ def _clean(clone: Path) -> None:
     """Drop uncommitted leftovers (a staged stamp of a failed run): committed work on any branch is untouched."""
     _git(clone, "reset", "-q", "--hard")
     _git(clone, "clean", "-qfd")
-
-
-IDENTITY = (("GIT_AUTHOR_NAME", "user.name"), ("GIT_AUTHOR_EMAIL", "user.email"),
-            ("GIT_COMMITTER_NAME", "user.name"), ("GIT_COMMITTER_EMAIL", "user.email"))
-
-
-def _identity(clone: Path) -> dict | None:
-    """The four GIT_* values the sandboxed lane commits with (it clears the env and cannot see ~/.gitconfig): the
-    operator's own variable when set, else the exec clone's effective user.name/user.email; None when one is empty."""
-    conf = {c: _git(clone, "config", c, check=False).stdout.strip() for c in ("user.name", "user.email")}
-    out = {var: os.environ.get(var) or conf[c] for var, c in IDENTITY}
-    return out if all(out.values()) else None
 
 
 def run_one(clone: Path, key: str, branch: str, today: str, env: dict) -> dict:
