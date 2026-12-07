@@ -235,7 +235,7 @@
   {
    "reason": "app_only",
    "recipe": "m5cardputer-adv__glide-synth-cardputer-adv",
-   "release": "v3.9"
+   "release": "v4.0"
   },
   {
    "reason": "ambiguous_board",
@@ -290,7 +290,7 @@
   {
    "reason": "asset_unreadable",
    "recipe": "m5cardputer-adv__squachwatch-cyd",
-   "release": "v1.51.2"
+   "release": "v1.52.0"
   },
   {
    "reason": "app_only",
