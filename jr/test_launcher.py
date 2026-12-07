@@ -103,3 +103,62 @@ def test_an_exhausted_item_prints_the_old_scripts_words(repo, monkeypatch):
     launch, lines = launcher.decide(repo, "2026-11-29", gh_with({}))
     assert (K1, f"jr/research-{K1}") not in launch
     assert f"EXHAUSTED {K1}: past its research window on main; needs a human settle or work_record.py retry" in lines
+
+
+def _rearm_on_main(repo, stale_branch: str | None = None, push_stale: bool = False):
+    """Main says K1 exhausted, a branch is cut there (the delegate failed before any commit), then a person re-arms
+    K1 on main (work_record.py retry): the branch's tip is an ancestor of origin/main and carries the old receipt."""
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+    _commit(repo, {K1: "exhausted", K2: "busy", K3: "free", K4: "free"}, "main: K1 exhausted")
+    _g(repo, "push", "-q", "origin", "HEAD:main")
+    if stale_branch:
+        _g(repo, "branch", "-q", stale_branch, "HEAD")
+        if push_stale:
+            _g(repo, "push", "-q", "origin", stale_branch)
+            _g(repo, "branch", "-q", "-D", stale_branch)
+    _commit(repo, {K1: "free", K2: "busy", K3: "free", K4: "free"}, "main: K1 re-armed")
+    _g(repo, "push", "-q", "origin", "HEAD:main"); _g(repo, "fetch", "-q", "origin")
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+
+
+def test_a_stale_local_branch_behind_main_is_dropped_and_a_rearmed_item_launches(repo):
+    b = f"jr/research-{K1}"
+    _rearm_on_main(repo, stale_branch=b)
+    tip = _g(repo, "rev-parse", f"refs/heads/{b}")
+    launch, lines = launcher.decide(repo, "2026-12-07", gh_with({}))
+    assert (K1, b) in launch
+    assert f"DROP {K1}: stale local branch {tip[:8]} is behind main, no work" in lines
+    assert not any(l.startswith(f"SKIP {K1}") for l in lines)
+    assert _g(repo, "branch", "--list", b) == ""                                # deleted: a retry needs no hand cleanup
+
+
+def test_a_dry_run_reports_the_drop_keeps_the_branch_and_still_lists_the_item(repo):
+    b = f"jr/research-{K1}"
+    _rearm_on_main(repo, stale_branch=b)
+    tip = _g(repo, "rev-parse", f"refs/heads/{b}")
+    launch, lines = launcher.decide(repo, "2026-12-07", gh_with({}), dry_run=True)
+    assert (K1, b) in launch
+    assert f"DROP {K1}: stale local branch {tip[:8]} is behind main, no work (dry-run: kept)" in lines
+    assert _g(repo, "branch", "--list", b) != ""
+
+
+def test_a_local_branch_with_work_beyond_main_keeps_its_exhausted_receipt(repo):
+    b = f"jr/research-{K1}"
+    _rearm_on_main(repo)
+    _g(repo, "checkout", "-q", "-b", b, "origin/main")
+    _commit(repo, {K1: "exhausted"}, "work beyond main")
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+    launch, lines = launcher.decide(repo, "2026-12-07", gh_with({}))
+    assert (K1, b) not in launch
+    assert any(l.startswith(f"SKIP {K1}: local branch receipt exhausted") for l in lines)
+    assert not any(l.startswith(f"DROP {K1}") for l in lines)
+    assert _g(repo, "branch", "--list", b) != ""
+
+
+def test_a_remote_branch_behind_main_carries_no_work_and_its_old_receipt_is_ignored(repo):
+    b = f"jr/research-{K1}"
+    _rearm_on_main(repo, stale_branch=b, push_stale=True)
+    launch, lines = launcher.decide(repo, "2026-12-07", gh_with({}))
+    assert (K1, b) in launch
+    assert not any(l.startswith(f"SKIP {K1}") for l in lines)
+    assert _g(repo, "ls-remote", "--heads", "origin", b) != ""                   # the remote branch is never deleted

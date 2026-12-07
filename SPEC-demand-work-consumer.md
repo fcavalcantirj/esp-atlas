@@ -68,6 +68,9 @@ inference availability monitor. Implementation is not activation.
   reach main only with a PR, so a count of attempts would never fire where the broker reads.
   `work_record.py launch-state <key>` is the one rule the launcher applies to a receipts file (main's
   or a branch's): `free`, `busy` (a PR, attempted today, or terminal) or `exhausted`.
+  A retry needs no hand cleanup: a work branch whose tip is an ancestor of `origin/main` carries no
+  work, so the launcher never reads its receipt (an old copy of main's) and deletes such a local branch
+  itself (`DROP <key>`); a branch with commits beyond main keeps its own receipt's answer.
 - Candidate key: normalized term plus its current lifecycle opening date, so a
   permitted future reopening is distinguishable from a retry. Derive a stable
   opaque work ID and deterministic branch name from that key. Never derive shell

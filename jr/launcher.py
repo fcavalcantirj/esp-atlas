@@ -9,7 +9,9 @@ operator passes them as environment variables.
 Eligibility, per key (unchanged from the runner script it replaces):
   E1 `work_record.launchable`: a key the broker mints, on branch jr/research-<key>;
   E2 `work_record.launch_state` of main's receipt is `free` (busy/exhausted/unreadable skip, fail closed);
-  E3 the same for the local branch's receipt and the remote branch's receipt when those exist;
+  E3 the same for the local branch's receipt and the remote branch's receipt when those exist; a branch whose tip
+     is an ancestor of origin/main carries no work and its receipt is an old copy of main's, so it is not read
+     (a stale local one is deleted, one line `DROP <key>: …`), so a retry needs no hand cleanup;
   E4 no PR exists for the branch in any state.
 
     JR_EXEC_CLONE=… JR_DELEGATE=… JR_DELEGATE_PYTHON=… python3 jr/launcher.py [--dry-run] [--today YYYY-MM-DD]
@@ -50,8 +52,14 @@ def _state(text: str | None, key: str, today: str) -> str:
 REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "fcavalcantirj/esp-atlas")
 
 
-def decide(clone: Path, today: str, gh, repo_slug: str = REPO_SLUG) -> tuple[list[tuple[str, str]], list[str]]:
-    """((key, branch) to launch, [one line per skipped key with its reason])."""
+def _behind_main(clone: Path, ref: str) -> bool:
+    """True only when `ref` is an ancestor of origin/main (no commit of work); any git error is False (keep the rule)."""
+    return _git(clone, "merge-base", "--is-ancestor", ref, "origin/main", check=False).returncode == 0
+
+
+def decide(clone: Path, today: str, gh, repo_slug: str = REPO_SLUG,
+           dry_run: bool = False) -> tuple[list[tuple[str, str]], list[str]]:
+    """((key, branch) to launch, [one line per skipped key with its reason]). A dry run deletes nothing."""
     main_text = _git(clone, "show", f"origin/main:{RECEIPTS}").stdout
     ok, unsafe = work_record.launchable(main_text)
     lines = [f"SKIP-UNSAFE {u}" for u in unsafe]
@@ -64,8 +72,18 @@ def decide(clone: Path, today: str, gh, repo_slug: str = REPO_SLUG) -> tuple[lis
             elif st != "busy":
                 lines.append(f"SKIP-UNVERIFIED {key}: main receipt {st}")
             continue
+        tip = _git(clone, "rev-parse", "--verify", "-q", f"refs/heads/{branch}", check=False).stdout.strip()
+        stale = bool(tip) and _behind_main(clone, tip)
+        if stale:
+            if dry_run:
+                lines.append(f"DROP {key}: stale local branch {tip[:8]} is behind main, no work (dry-run: kept)")
+            elif _git(clone, "branch", "-D", branch, check=False).returncode == 0:
+                lines.append(f"DROP {key}: stale local branch {tip[:8]} is behind main, no work")
+            else:
+                lines.append(f"SKIP {key}: stale local branch {tip[:8]} could not be deleted")
+                continue
         local = _git(clone, "show", f"refs/heads/{branch}:{RECEIPTS}", check=False)
-        if local.returncode == 0 and (s := _state(local.stdout, key, today)) != "free":
+        if not stale and local.returncode == 0 and (s := _state(local.stdout, key, today)) != "free":
             lines.append(f"SKIP {key}: local branch receipt {s}")
             continue
         remote = _git(clone, "ls-remote", "--heads", "origin", f"refs/heads/{branch}", check=False)
@@ -77,7 +95,8 @@ def decide(clone: Path, today: str, gh, repo_slug: str = REPO_SLUG) -> tuple[lis
                 lines.append(f"SKIP {key}: branch fetch failed")
                 continue
             r = _git(clone, "show", f"FETCH_HEAD:{RECEIPTS}", check=False)
-            if (s := _state(r.stdout if r.returncode == 0 else None, key, today)) != "free":
+            if not _behind_main(clone, "FETCH_HEAD") and \
+                    (s := _state(r.stdout if r.returncode == 0 else None, key, today)) != "free":
                 lines.append(f"SKIP {key}: remote branch receipt {s}")
                 continue
         try:
@@ -168,7 +187,7 @@ def main(argv=None) -> int:
         return 1
     _git(clone, "fetch", "-q", "origin", "main")
     _git(clone, "checkout", "-q", "--detach", "origin/main")
-    launch, lines = decide(clone, a.today, default_gh)
+    launch, lines = decide(clone, a.today, default_gh, dry_run=a.dry_run)
     for line in lines:
         print(line)
     if not launch:
