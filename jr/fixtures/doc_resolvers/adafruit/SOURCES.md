@@ -29,3 +29,24 @@ The "Step 2. Enter ROM bootloader mode" steps of each Learn guide's Factory Rese
 `adafruit-funhouse.board.md` and `adafruit-qt-py-esp32-s3.board.md` are the catalog records
 `data/boards/adafruit/<id>/board.md` frozen as on main at 6ac77298 (pre-backfill), the inputs of the backfill and
 stage → trusted claims gate tests.
+
+## `dimensions_mm` for a board that cites only its Learn guide (fetched 2026-12-07)
+
+Demand work resolver-cccfbf4d131803d86b892949. A Learn guide states no size in text ("dimensions are in inches" under
+a fab print drawing); it names its board's product page as the one product badged "Primary", and that page states it.
+
+| fixture | URL | states |
+|---|---|---|
+| `adafruit-funhouse.guide.html` | https://learn.adafruit.com/adafruit-funhouse | one Primary product: 4985 |
+| `adafruit-funhouse.html` | https://www.adafruit.com/product/4985 | `Dimensions: Overall length: 85mm Width: 56mm Height: 10.8mm` |
+| `adafruit-magtag.guide.html` | https://learn.adafruit.com/adafruit-magtag | one Primary product: 4800 |
+| `adafruit-magtag.html` | https://www.adafruit.com/product/4800 | `Product Dimensions: 80.0mm x 53.5mm x 12.0mm / 3.1" x 2.1" x 0.5"` |
+| `adafruit-qualia-esp32-s3.guide.html` | https://learn.adafruit.com/adafruit-qualia-esp32-s3-for-rgb666-displays | one Primary product: 5800 |
+| `adafruit-qualia-esp32-s3.html` | https://www.adafruit.com/product/5800 | `Product Dimensions: 57.3mm x 44.4mm x 7.1mm / 2.3" x 1.7" x 0.3"` |
+| `adafruit-qt-py-esp32.guide.html` | https://learn.adafruit.com/adafruit-qt-py-esp32-pico | one Primary product: 5395 |
+| `adafruit-qt-py-esp32.html` | https://www.adafruit.com/product/5395 | `Product Dimensions: 22.0mm x 17.9mm x 5.9mm / 0.9" x 0.7" x 0.2"` |
+| `adafruit-sparkle-motion-stick.guide.html` | https://learn.adafruit.com/adafruit-sparkle-motion-stick | two Primary products (6332 the board, 6333 its enclosure kit): names no one page |
+| `adafruit-metro-esp32-s3.html` | https://www.adafruit.com/product/5500 | no: its Technical Details hold only a revision history |
+
+`adafruit-magtag.board.md` and `adafruit-qt-py-esp32.board.md` are the catalog records `data/boards/adafruit/<id>/board.md`
+frozen as on main at e4967f87 (pre-backfill), the inputs of the backfill and stage → trusted claims gate tests.
