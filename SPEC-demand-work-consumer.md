@@ -71,6 +71,10 @@ inference availability monitor. Implementation is not activation.
   A retry needs no hand cleanup: a work branch whose tip is an ancestor of `origin/main` carries no
   work, so the launcher never reads its receipt (an old copy of main's) and deletes such a local branch
   itself (`DROP <key>`); a branch with commits beyond main keeps its own receipt's answer.
+  The launcher passes the coding lane the git identity its sandbox cannot read (GIT_AUTHOR_*/GIT_COMMITTER_*
+  from the operator's environment, else the exec clone's `user.name`/`user.email`; with neither it skips the
+  item before any provider run) and resets the exec clone (`reset --hard`, `clean -fd`) before and after each
+  delegate run, so a failed run's uncommitted leftovers never block the next checkout.
 - Candidate key: normalized term plus its current lifecycle opening date, so a
   permitted future reopening is distinguishable from a retry. Derive a stable
   opaque work ID and deterministic branch name from that key. Never derive shell

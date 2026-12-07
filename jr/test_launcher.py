@@ -189,3 +189,98 @@ def test_a_remote_branch_behind_main_carries_no_work_and_its_old_receipt_is_igno
     assert (K1, b) in launch
     assert not any(l.startswith(f"SKIP {K1}") for l in lines)
     assert _g(repo, "ls-remote", "--heads", "origin", b) != ""                   # the remote branch is never deleted
+
+
+IDENT = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL")
+
+
+def _isolated_git_config(monkeypatch):
+    """Only the clone's own config counts (the machine's global identity must not leak into these tests)."""
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", "/dev/null")
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    for k in IDENT:
+        monkeypatch.delenv(k, raising=False)
+
+
+def _fake_delegate(monkeypatch, on_delegate=None, verdict=None):
+    """subprocess.run with real git; the delegate (argv with --task) and the relay are fakes. Returns the calls seen."""
+    seen, real = {"delegate": []}, subprocess.run
+
+    def fake_run(argv, *a, **kw):
+        if argv[0] == "git":
+            return real(argv, *a, **kw)
+        if "--task" in argv:
+            seen["delegate"].append(dict(kw.get("env") or {}))
+            if on_delegate:
+                on_delegate()
+            out = verdict or {"verdict": "REFUSED", "reason": "test"}
+            return subprocess.CompletedProcess(argv, 0, stdout=json.dumps(out), stderr="")
+        seen["relay"] = argv
+        return subprocess.CompletedProcess(argv, 0, stdout="relay: nothing to do\n", stderr="")
+
+    monkeypatch.setattr(launcher.subprocess, "run", fake_run)
+    return seen
+
+
+ENV = {"JR_DELEGATE": "d", "JR_DELEGATE_PYTHON": "/dp"}
+
+
+def _with_prompt(repo):
+    p = repo / launcher.PROMPT
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("# executor prompt\n")
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "prompt")
+    _g(repo, "push", "-q", "origin", "HEAD:main"); _g(repo, "fetch", "-q", "origin")
+
+
+def test_the_delegate_gets_the_exec_clones_git_identity_and_an_operator_value_wins(repo, monkeypatch):
+    """The sandbox clears the env and hides ~/.gitconfig: without these, the lane's commit failed (2026-12-07 11:29Z)."""
+    _isolated_git_config(monkeypatch)
+    _with_prompt(repo)
+    _g(repo, "config", "user.name", "Jr Clone"); _g(repo, "config", "user.email", "jr@clone.test")
+    seen = _fake_delegate(monkeypatch)
+    launcher.run_one(repo, K1, f"jr/research-{K1}", "2026-12-07", ENV)
+    env = seen["delegate"][0]
+    assert [env.get(k) for k in IDENT] == ["Jr Clone", "jr@clone.test", "Jr Clone", "jr@clone.test"]
+
+    monkeypatch.setenv("GIT_AUTHOR_NAME", "Operator")
+    launcher.run_one(repo, K1, f"jr/research-{K1}", "2026-12-07", ENV)
+    assert seen["delegate"][1]["GIT_AUTHOR_NAME"] == "Operator"
+    assert seen["delegate"][1]["GIT_COMMITTER_NAME"] == "Jr Clone"
+
+
+def test_a_clone_without_a_git_identity_skips_before_any_provider_run(repo, monkeypatch):
+    _isolated_git_config(monkeypatch)
+    _with_prompt(repo)
+    _g(repo, "config", "--unset", "user.name")
+    seen = _fake_delegate(monkeypatch)
+    out = launcher.run_one(repo, K1, f"jr/research-{K1}", "2026-12-07", ENV)
+    assert out["line"] == f"SKIP {K1}: the exec clone has no git identity (user.name/user.email)"
+    assert seen["delegate"] == []
+
+
+def test_uncommitted_leftovers_of_a_failed_run_never_survive_it(repo, monkeypatch, tmp_path):
+    """The lane staged its `attempt` stamp, the commit failed, and the clone stayed dirty: the next checkout of a main
+    that changed the same file refused (2026-12-07). Committed work on the branch is never touched."""
+    _isolated_git_config(monkeypatch)
+    _with_prompt(repo)
+    other = tmp_path / "other"
+    _g(tmp_path, "clone", "-q", _g(repo, "remote", "get-url", "origin"), str(other))
+    _g(other, "config", "user.email", "o@o"); _g(other, "config", "user.name", "o")
+    log = tmp_path / "delegate.log"
+    log.write_text('{"verdict": "FAIL"}')
+
+    def leave_a_staged_stamp_while_main_moves():
+        _commit(other, {K1: "free", K2: "busy", K3: "free", K4: "busy"}, "main moves on the receipts")
+        _g(other, "push", "-q", "origin", "HEAD:main")
+        (repo / launcher.RECEIPTS).write_text('{"receipts": [], "last_attempt_on": "2026-12-07"}')
+        _g(repo, "add", launcher.RECEIPTS)
+        (repo / "scratch.txt").write_text("untracked leftover")
+        _g(repo, "fetch", "-q", "origin")
+
+    _fake_delegate(monkeypatch, leave_a_staged_stamp_while_main_moves,
+                   {"verdict": "LAUNCHED", "pid": None, "log": str(log)})
+    out = launcher.run_one(repo, K1, f"jr/research-{K1}", "2026-12-07", ENV)
+    assert out["verdict"] == "FAIL"
+    assert _g(repo, "status", "--porcelain") == ""
+    assert _g(repo, "rev-parse", "HEAD") == _g(repo, "rev-parse", "origin/main")

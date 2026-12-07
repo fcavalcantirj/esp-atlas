@@ -13,6 +13,10 @@ Eligibility, per key (unchanged from the runner script it replaces):
      is an ancestor of origin/main carries no work and its receipt is an old copy of main's, so it is not read
      (a stale local one is deleted, one line `DROP <key>: …`), so a retry needs no hand cleanup;
   E4 no PR exists for the branch in any state.
+Each run hands the delegate the git identity its sandbox cannot read from ~/.gitconfig (GIT_AUTHOR_*/GIT_COMMITTER_*:
+the operator's variable, else the exec clone's user.name/user.email; neither means SKIP, no provider run), and
+resets the clone (`reset --hard` + `clean -fd`) before the delegate and after it returns, so uncommitted
+leftovers of a failed run never reach the next checkout.
 
     JR_EXEC_CLONE=… JR_DELEGATE=… JR_DELEGATE_PYTHON=… python3 jr/launcher.py [--dry-run] [--today YYYY-MM-DD]
 """
@@ -129,9 +133,32 @@ def delegate_argv(env: dict, clone: Path, branch: str, today: str, key: str, tas
             "--task", task]
 
 
+def _clean(clone: Path) -> None:
+    """Drop uncommitted leftovers (a staged stamp of a failed run): committed work on any branch is untouched."""
+    _git(clone, "reset", "-q", "--hard")
+    _git(clone, "clean", "-qfd")
+
+
+IDENTITY = (("GIT_AUTHOR_NAME", "user.name"), ("GIT_AUTHOR_EMAIL", "user.email"),
+            ("GIT_COMMITTER_NAME", "user.name"), ("GIT_COMMITTER_EMAIL", "user.email"))
+
+
+def _identity(clone: Path) -> dict | None:
+    """The four GIT_* values the sandboxed lane commits with (it clears the env and cannot see ~/.gitconfig): the
+    operator's own variable when set, else the exec clone's effective user.name/user.email; None when one is empty."""
+    conf = {c: _git(clone, "config", c, check=False).stdout.strip() for c in ("user.name", "user.email")}
+    out = {var: os.environ.get(var) or conf[c] for var, c in IDENTITY}
+    return out if all(out.values()) else None
+
+
 def run_one(clone: Path, key: str, branch: str, today: str, env: dict) -> dict:
     """The delegate on one item, waited for; then the relay. Both from main's code."""
+    _clean(clone)
     _git(clone, "checkout", "-q", "--detach", "origin/main")
+    ident = _identity(clone)
+    if ident is None:
+        return {"key": key, "verdict": "SKIP",
+                "line": f"SKIP {key}: the exec clone has no git identity (user.name/user.email)"}
     # PYTHON= names this interpreter (Jr's, with the repo's dependencies): the coding lane's sandbox runs pytest,
     # scripts/validate.py and jr/work_record.py with it, not with its own SDK venv (model_lanes.task_context)
     task = (_git(clone, "show", f"origin/main:{PROMPT}").stdout
@@ -139,6 +166,7 @@ def run_one(clone: Path, key: str, branch: str, today: str, env: dict) -> dict:
             + f"PYTHON={sys.executable} (the interpreter with the repo's dependencies: run pytest, scripts/validate.py "
             + "and jr/work_record.py with it)")
     denv = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "ANTHROPIC_API_KEY")}
+    denv.update(ident)
     p = subprocess.run(delegate_argv(env, clone, branch, today, key, task), capture_output=True, text=True, env=denv)
     try:
         launched = json.loads(p.stdout)
@@ -150,6 +178,7 @@ def run_one(clone: Path, key: str, branch: str, today: str, env: dict) -> dict:
     while pid and _alive(int(pid)):
         time.sleep(30)
     verdict = _last_json(launched.get("log"))
+    _clean(clone)
     _git(clone, "checkout", "-q", "--detach", "origin/main")
     relay = subprocess.run([sys.executable, str(clone / "jr" / "relay.py"), "--clone", str(clone)],
                            capture_output=True, text=True)
@@ -203,7 +232,8 @@ def main(argv=None) -> int:
         print("dry-run: would launch the above, nothing started")
         return 0
     for key, branch in launch:
-        print(json.dumps(run_one(clone, key, branch, a.today, env)))
+        out = run_one(clone, key, branch, a.today, env)
+        print(out["line"] if "line" in out else json.dumps(out))
     _git(clone, "checkout", "-q", "--detach", "origin/main")
     print("== supervisor done")
     return 0
