@@ -160,8 +160,13 @@ What changes (every other rule stands):
     - `read_file`, `write_file`, `list_files` and `grep`. They reach the worktree (never `.git/`) plus the files the
       task names (`BODY=`, `PR_DESCRIPTION=`);
     - `run_command`, limited to an argv allowlist with no shell: `pytest`, `python3 -m pytest`, `python3
-      [-I] scripts/validate.py`, and `git status|diff|log|show|add|commit|rev-parse|ls-files` without
-      output-redirecting or config options. The environment is reduced to PATH, HOME, locale, PYTHONPATH and the git
+      [-I] scripts/validate.py`, `python3 jr/work_record.py check|attempt|adopt|validate|link|settle …` (the
+      executor's one write path; plain form only, since `-I` drops `jr/` from `sys.path`), and
+      `git status|diff|log|show|add|commit|rev-parse|ls-files` without output-redirecting or config options. Every
+      python command runs with the interpreter the task's `PYTHON=` line names (the launcher and the heal supervisor
+      write it; without it, the lane's own). Besides the OS, the sandbox binds read-only only that interpreter's
+      prefixes (`Workspace._python_prefixes`), so the repo's dependencies (pytest, pyyaml) come from the caller's
+      interpreter, not from the lane's SDK venv, which lacks them. The environment is reduced to PATH, HOME, locale, PYTHONPATH and the git
       identity, so it holds no credential. There is no network tool and no push. The commands run in a bubblewrap
       sandbox (worktree read-write, private /tmp and HOME, no network, process-group kill); without bubblewrap the
       command is refused.

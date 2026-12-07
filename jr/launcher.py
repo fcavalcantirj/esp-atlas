@@ -113,7 +113,12 @@ def delegate_argv(env: dict, clone: Path, branch: str, today: str, key: str, tas
 def run_one(clone: Path, key: str, branch: str, today: str, env: dict) -> dict:
     """The delegate on one item, waited for; then the relay. Both from main's code."""
     _git(clone, "checkout", "-q", "--detach", "origin/main")
-    task = _git(clone, "show", f"origin/main:{PROMPT}").stdout + f"\n\n## This run\nWORK_KEY={key}\nBRANCH={branch}\nTODAY={today}"
+    # PYTHON= names this interpreter (Jr's, with the repo's dependencies): the coding lane's sandbox runs pytest,
+    # scripts/validate.py and jr/work_record.py with it, not with its own SDK venv (model_lanes.task_context)
+    task = (_git(clone, "show", f"origin/main:{PROMPT}").stdout
+            + f"\n\n## This run\nWORK_KEY={key}\nBRANCH={branch}\nTODAY={today}\n"
+            + f"PYTHON={sys.executable} (the interpreter with the repo's dependencies: run pytest, scripts/validate.py "
+            + "and jr/work_record.py with it)")
     denv = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "ANTHROPIC_API_KEY")}
     p = subprocess.run(delegate_argv(env, clone, branch, today, key, task), capture_output=True, text=True, env=denv)
     try:

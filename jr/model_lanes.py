@@ -280,6 +280,8 @@ def openai_review(entry: dict, prompt: str, workdir: str, env: dict, context: di
 # --- the OpenAI coding loop: confined tools -------------------------------------------------------------------------
 MODEL_PYTHON_NAMES = frozenset({"python", "python3"})
 GIT_SUBCOMMANDS = {"status", "diff", "log", "show", "add", "commit", "rev-parse", "ls-files"}
+# docs/demand/EXECUTOR-PROMPT.md's write path. retry and repair-settled are a human's reset: never the model's.
+WORK_RECORD_SUBCOMMANDS = {"check", "attempt", "adopt", "validate", "link", "settle"}
 GIT_REFUSED_PREFIXES = ("--output", "--ext-diff", "--textconv", "--exec", "--upload-pack", "--receive-pack",
                         "--git-dir", "--work-tree", "--namespace", "--config", "--super-prefix", "--no-index", "--file",
                         "-F", "--template")
@@ -363,7 +365,11 @@ class Workspace:
                 return [self.python, "-m", "pytest", *rest[2:]]
             if rest[:2] == ["-I", "scripts/validate.py"] or rest[:1] == ["scripts/validate.py"]:
                 return [self.python, *rest]
-            return "REFUSED: python runs only `-m pytest …` or `scripts/validate.py`"
+            # plain form only: -I drops jr/ from sys.path, and work_record.py imports its jr/ siblings
+            if rest[:1] == ["jr/work_record.py"] and rest[1:2] and rest[1] in WORK_RECORD_SUBCOMMANDS:
+                return [self.python, *rest]
+            return ("REFUSED: python runs only `-m pytest …`, `scripts/validate.py` or `jr/work_record.py "
+                    f"{{{'|'.join(sorted(WORK_RECORD_SUBCOMMANDS))}}} …`")
         if a0 == "git":
             if not rest or rest[0] not in GIT_SUBCOMMANDS:
                 return f"REFUSED: git allows only {sorted(GIT_SUBCOMMANDS)} (no push, no config)"
@@ -371,7 +377,8 @@ class Workspace:
             if bad:
                 return f"REFUSED: git option {bad[0]!r} is not allowed"
             return ["git", "--no-pager", *rest]
-        return f"REFUSED: {a0!r} is not an allowed command (pytest, python -m pytest, scripts/validate.py, git)"
+        return (f"REFUSED: {a0!r} is not an allowed command (pytest, python -m pytest, scripts/validate.py, "
+                "jr/work_record.py, git)")
 
     def _python_prefixes(self) -> list[str]:
         """sys.prefix and sys.base_prefix of the interpreter the commands run with (a venv and the install it links
@@ -513,7 +520,8 @@ def openai_coding(entry: dict, prompt: str, workdir: str, env: dict, context: di
 
     @function_tool
     def run_command(argv: list[str]) -> str:
-        """Run one allowlisted command without a shell: pytest, python3 -m pytest, python3 scripts/validate.py, or git
+        """Run one allowlisted command without a shell: pytest, python3 -m pytest, python3 scripts/validate.py,
+        python3 jr/work_record.py check|attempt|adopt|validate|link|settle …, or git
         status|diff|log|show|add|commit|rev-parse|ls-files. Returns the exit code and the output's tail."""
         return ws.run(argv)
 
