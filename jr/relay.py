@@ -202,10 +202,28 @@ def _pair_conflict(clone: Path, tip: str) -> bool:
     return True
 
 
+IDENTITY = (("GIT_AUTHOR_NAME", "user.name"), ("GIT_AUTHOR_EMAIL", "user.email"),
+            ("GIT_COMMITTER_NAME", "user.name"), ("GIT_COMMITTER_EMAIL", "user.email"))
+
+
+def _identity(clone: Path) -> dict | None:
+    """The four GIT_* values a process with a throwaway HOME (the launcher's sandboxed lane, R8's refresh) needs to
+    commit or merge: the operator's own variable when set, else the clone's effective user.name/user.email (read
+    with the normal environment, so the operator's global gitconfig counts); None when one is empty."""
+    conf = {c: subprocess.run(["git", "config", c], cwd=clone, capture_output=True, text=True).stdout.strip()
+            for c in ("user.name", "user.email")}
+    out = {var: os.environ.get(var) or conf[c] for var, c in IDENTITY}
+    return out if all(out.values()) else None
+
+
 def _refresh(worktree: Path, key: str, today: str) -> None:
-    """R8's write, like R7's: THIS relay's work_record.py (main's code) in the TIP worktree, no token, throwaway HOME."""
+    """R8's write, like R7's: THIS relay's work_record.py (main's code) in the TIP worktree, no token, throwaway HOME,
+    and the clone's git identity for its merge (2026-12-07: the runner's lives only in the global gitconfig)."""
+    ident = _identity(worktree)
+    if ident is None:
+        raise Defer("no git identity for the refresh merge (GIT_AUTHOR_*/GIT_COMMITTER_* or user.name/user.email)")
     with tempfile.TemporaryDirectory() as home:
-        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": home}
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": home, **ident}
         p = subprocess.run([sys.executable, str(REPO / "jr" / "work_record.py"), "--demand-dir",
                             str(worktree / "docs" / "demand"), "--date", today, "refresh", key, "--onto", "origin/main"],
                            cwd=worktree, env=env, capture_output=True, text=True)
