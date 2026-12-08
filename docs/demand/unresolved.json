@@ -1,5 +1,5 @@
 {
- "count": 6,
+ "count": 7,
  "items": [
   {
    "term": "term512",
@@ -19,19 +19,19 @@
     "pages": 7,
     "source": "outcomes-2026-12-06.json"
    },
-   "impressions": 68,
+   "impressions": 66,
    "clicks": 1,
-   "ctr": 0.0147,
-   "position": 9.4,
+   "ctr": 0.0152,
+   "position": 9.5,
    "events": null,
    "zero_result": null,
-   "weight": 62.98,
+   "weight": 61.75,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/area512",
    "first_seen": "2026-11-08",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   {
    "term": "teamnerdminer@getalby.com",
@@ -63,7 +63,85 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/nerdminer-v2",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
+  },
+  {
+   "term": "esp32 firmware",
+   "raw_terms": [
+    "esp32 firmware"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W50",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-06.json"
+   },
+   "impressions": 10,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 21.6,
+   "events": null,
+   "zero_result": null,
+   "weight": 21.6,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": null,
+    "capability": [],
+    "part": null
+   },
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/firmware",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "term": "esp32 firmware list",
+   "raw_terms": [
+    "esp32 firmware list"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W50",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-06.json"
+   },
+   "impressions": 19,
+   "clicks": 2,
+   "ctr": 0.1053,
+   "position": 6.9,
+   "events": null,
+   "zero_result": null,
+   "weight": 11.73,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": null,
+    "capability": [],
+    "part": null
+   },
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/firmware",
+   "first_seen": "2026-12-06",
+   "last_seen": "2026-12-08"
   },
   {
    "term": "esp c6",
@@ -95,46 +173,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/parts/esp32-c6",
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-07"
-  },
-  {
-   "term": "esp32 firmware list",
-   "raw_terms": [
-    "esp32 firmware list"
-   ],
-   "source": [
-    "gsc_query"
-   ],
-   "sources": [
-    "gsc"
-   ],
-   "lane_yield": {
-    "lane": "demand",
-    "week": "2026-W50",
-    "per_page": 0.0,
-    "pages": 7,
-    "source": "outcomes-2026-12-06.json"
-   },
-   "impressions": 15,
-   "clicks": 2,
-   "ctr": 0.1333,
-   "position": 6.9,
-   "events": null,
-   "zero_result": null,
-   "weight": 8.97,
-   "trends_interest": null,
-   "resolved": {
-    "board": null,
-    "board_model": null,
-    "chip": "esp32",
-    "firmware_token": null,
-    "capability": [],
-    "part": null
-   },
-   "gap": "UNRESOLVED",
-   "landing_page": "https://esp-atlas.com/firmware",
-   "first_seen": "2026-12-06",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   {
    "term": "keeloq_mfcodes",
@@ -154,19 +193,19 @@
     "pages": 7,
     "source": "outcomes-2026-12-06.json"
    },
-   "impressions": 13,
+   "impressions": 12,
    "clicks": 1,
-   "ctr": 0.0769,
-   "position": 6.4,
+   "ctr": 0.0833,
+   "position": 6.2,
    "events": null,
    "zero_result": null,
-   "weight": 7.68,
+   "weight": 6.82,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/flipper-zero-esp32-adv",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   {
    "term": "esp32 groovebox",
@@ -205,7 +244,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/microgroove",
    "first_seen": "2026-12-01",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   }
  ]
 }

@@ -29,6 +29,37 @@
    "closed_on": "2026-11-05",
    "history": []
   },
+  "esp c6": {
+   "term": "esp c6",
+   "status": "closed",
+   "source": "gsc_query",
+   "first_seen": "2026-12-04",
+   "last_seen": "2026-12-04",
+   "window": {
+    "start": "2026-11-05",
+    "end": "2026-12-02"
+   },
+   "metrics": {
+    "impressions": 10,
+    "position": 10.3
+   },
+   "linked_work": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-07",
+     "resolution": "rejected",
+     "work": "2e75f1b7d54cd6e0",
+     "reason": "already catalogued as esp32-c6: the 2026-12-04 snapshot maps the landing page for 'esp c6' to https://esp-atlas.com/parts/esp32-c6, the SoC in data/socs/esp32-c6/chip.md (Espressif datasheet: https://documentation.espressif.com/esp32-c6_datasheet_en.pdf); the query names no board model."
+    }
+   ],
+   "outcome": {
+    "status": "rejected",
+    "reason": "already catalogued as esp32-c6: the 2026-12-04 snapshot maps the landing page for 'esp c6' to https://esp-atlas.com/parts/esp32-c6, the SoC in data/socs/esp32-c6/chip.md (Espressif datasheet: https://documentation.espressif.com/esp32-c6_datasheet_en.pdf); the query names no board model."
+   },
+   "closed_on": "2026-12-07",
+   "snapshot": "docs/demand/2026-12-04.json"
+  },
   "esp32 tenstar": {
    "term": "esp32 tenstar",
    "first_seen": "2026-11-21",
@@ -2231,6 +2262,40 @@
    },
    "closed_on": "2026-12-05"
   },
+  "resolver-3c85c6dc44efd38765becd29": {
+   "term": "resolver adafruit form_factor",
+   "source": "gauge_gap",
+   "status": "closed",
+   "first_seen": "2026-12-05",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-07",
+     "resolution": "rejected",
+     "work": "resolver-3c85c6dc44efd38765becd29",
+     "reason": "PR #2539 was BLOCKed by the agent review and closed unmerged by the maintainer on 2026-12-07; its link commit lived only on the work branch, so the closure could not settle it from main"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "form_factor",
+    "missing": 3,
+    "records": 26,
+    "boards": [
+     "adafruit-sparkle-motion",
+     "adafruit-sparkle-motion-mini",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-12-05"
+   },
+   "outcome": {
+    "status": "rejected",
+    "reason": "PR #2539 was BLOCKed by the agent review and closed unmerged by the maintainer on 2026-12-07; its link commit lived only on the work branch, so the closure could not settle it from main"
+   },
+   "closed_on": "2026-12-07"
+  },
   "resolver-997b68a379143d15090ef38a": {
    "term": "resolver adafruit download_mode",
    "source": "gauge_gap",
@@ -2399,133 +2464,6 @@
    },
    "closed_on": "2026-12-05"
   },
-  "teamnerdminer getalby com": {
-   "term": "teamnerdminer@getalby.com",
-   "status": "closed",
-   "source": "gsc_query",
-   "first_seen": "2026-11-25",
-   "last_seen": "2026-11-25",
-   "window": {
-    "start": "2026-10-27",
-    "end": "2026-11-23"
-   },
-   "metrics": {
-    "impressions": 13,
-    "position": 8.2
-   },
-   "linked_work": [],
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-11-25",
-     "resolution": "abandoned",
-     "work": "cd6faa5aa0f3e4e7",
-     "reason": "Not catalog content: 'teamnerdminer@getalby.com' is the NerdMiner_v2 dev team's Lightning (LN) donation address, not a board — README 'Donations/Project contributions' section, https://github.com/BitMaker-hub/NerdMiner_v2/blob/main/README.md (firmware already catalogued as nerdminer-v2)."
-    }
-   ],
-   "outcome": {
-    "status": "abandoned",
-    "reason": "Not catalog content: 'teamnerdminer@getalby.com' is the NerdMiner_v2 dev team's Lightning (LN) donation address, not a board — README 'Donations/Project contributions' section, https://github.com/BitMaker-hub/NerdMiner_v2/blob/main/README.md (firmware already catalogued as nerdminer-v2)."
-   },
-   "closed_on": "2026-11-25",
-   "snapshot": "docs/demand/2026-11-25.json"
-  },
-  "term512": {
-   "term": "term512",
-   "status": "closed",
-   "source": "gsc_query",
-   "first_seen": "2026-11-08",
-   "last_seen": "2026-11-08",
-   "window": {
-    "start": "2026-10-13",
-    "end": "2026-11-10"
-   },
-   "metrics": {
-    "impressions": 21,
-    "position": 7.2
-   },
-   "linked_work": [],
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-11-10",
-     "resolution": "abandoned",
-     "work": "a12a2a3be93aa793",
-     "reason": "term512 is TERM512, a CardputerAdv expansion kit (3D-printed CapTFT enclosure + 2.8in ILI9341 display + AMS1117 module, no MCU) for the already-catalogued area512 firmware, not a board: https://github.com/Prokuon/term512"
-    }
-   ],
-   "outcome": {
-    "status": "abandoned",
-    "reason": "term512 is TERM512, a CardputerAdv expansion kit (3D-printed CapTFT enclosure + 2.8in ILI9341 display + AMS1117 module, no MCU) for the already-catalogued area512 firmware, not a board: https://github.com/Prokuon/term512"
-   },
-   "closed_on": "2026-11-10",
-   "snapshot": "docs/demand/2026-11-10.json"
-  },
-  "resolver-3c85c6dc44efd38765becd29": {
-   "term": "resolver adafruit form_factor",
-   "source": "gauge_gap",
-   "status": "closed",
-   "first_seen": "2026-12-05",
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-12-07",
-     "resolution": "rejected",
-     "work": "resolver-3c85c6dc44efd38765becd29",
-     "reason": "PR #2539 was BLOCKed by the agent review and closed unmerged by the maintainer on 2026-12-07; its link commit lived only on the work branch, so the closure could not settle it from main"
-    }
-   ],
-   "linked_work": [],
-   "snapshot": "docs/demand/resolver-report.json",
-   "resolver": {
-    "vendor": "adafruit",
-    "field": "form_factor",
-    "missing": 3,
-    "records": 26,
-    "boards": [
-     "adafruit-sparkle-motion",
-     "adafruit-sparkle-motion-mini",
-     "adafruit-sparkle-motion-stick"
-    ],
-    "report_date": "2026-12-05"
-   },
-   "outcome": {
-    "status": "rejected",
-    "reason": "PR #2539 was BLOCKed by the agent review and closed unmerged by the maintainer on 2026-12-07; its link commit lived only on the work branch, so the closure could not settle it from main"
-   },
-   "closed_on": "2026-12-07"
-  },
-  "esp c6": {
-   "term": "esp c6",
-   "status": "closed",
-   "source": "gsc_query",
-   "first_seen": "2026-12-04",
-   "last_seen": "2026-12-04",
-   "window": {
-    "start": "2026-11-05",
-    "end": "2026-12-02"
-   },
-   "metrics": {
-    "impressions": 10,
-    "position": 10.3
-   },
-   "linked_work": [],
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-12-07",
-     "resolution": "rejected",
-     "work": "2e75f1b7d54cd6e0",
-     "reason": "already catalogued as esp32-c6: the 2026-12-04 snapshot maps the landing page for 'esp c6' to https://esp-atlas.com/parts/esp32-c6, the SoC in data/socs/esp32-c6/chip.md (Espressif datasheet: https://documentation.espressif.com/esp32-c6_datasheet_en.pdf); the query names no board model."
-    }
-   ],
-   "outcome": {
-    "status": "rejected",
-    "reason": "already catalogued as esp32-c6: the 2026-12-04 snapshot maps the landing page for 'esp c6' to https://esp-atlas.com/parts/esp32-c6, the SoC in data/socs/esp32-c6/chip.md (Espressif datasheet: https://documentation.espressif.com/esp32-c6_datasheet_en.pdf); the query names no board model."
-   },
-   "closed_on": "2026-12-07",
-   "snapshot": "docs/demand/2026-12-04.json"
-  },
   "resolver-cccfbf4d131803d86b892949": {
    "term": "resolver adafruit dimensions_mm",
    "source": "gauge_gap",
@@ -2590,6 +2528,68 @@
     "identity_verified": true,
     "term_key": "resolver adafruit dimensions mm"
    }
+  },
+  "teamnerdminer getalby com": {
+   "term": "teamnerdminer@getalby.com",
+   "status": "closed",
+   "source": "gsc_query",
+   "first_seen": "2026-11-25",
+   "last_seen": "2026-11-25",
+   "window": {
+    "start": "2026-10-27",
+    "end": "2026-11-23"
+   },
+   "metrics": {
+    "impressions": 13,
+    "position": 8.2
+   },
+   "linked_work": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-11-25",
+     "resolution": "abandoned",
+     "work": "cd6faa5aa0f3e4e7",
+     "reason": "Not catalog content: 'teamnerdminer@getalby.com' is the NerdMiner_v2 dev team's Lightning (LN) donation address, not a board — README 'Donations/Project contributions' section, https://github.com/BitMaker-hub/NerdMiner_v2/blob/main/README.md (firmware already catalogued as nerdminer-v2)."
+    }
+   ],
+   "outcome": {
+    "status": "abandoned",
+    "reason": "Not catalog content: 'teamnerdminer@getalby.com' is the NerdMiner_v2 dev team's Lightning (LN) donation address, not a board — README 'Donations/Project contributions' section, https://github.com/BitMaker-hub/NerdMiner_v2/blob/main/README.md (firmware already catalogued as nerdminer-v2)."
+   },
+   "closed_on": "2026-11-25",
+   "snapshot": "docs/demand/2026-11-25.json"
+  },
+  "term512": {
+   "term": "term512",
+   "status": "closed",
+   "source": "gsc_query",
+   "first_seen": "2026-11-08",
+   "last_seen": "2026-11-08",
+   "window": {
+    "start": "2026-10-13",
+    "end": "2026-11-10"
+   },
+   "metrics": {
+    "impressions": 21,
+    "position": 7.2
+   },
+   "linked_work": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-11-10",
+     "resolution": "abandoned",
+     "work": "a12a2a3be93aa793",
+     "reason": "term512 is TERM512, a CardputerAdv expansion kit (3D-printed CapTFT enclosure + 2.8in ILI9341 display + AMS1117 module, no MCU) for the already-catalogued area512 firmware, not a board: https://github.com/Prokuon/term512"
+    }
+   ],
+   "outcome": {
+    "status": "abandoned",
+    "reason": "term512 is TERM512, a CardputerAdv expansion kit (3D-printed CapTFT enclosure + 2.8in ILI9341 display + AMS1117 module, no MCU) for the already-catalogued area512 firmware, not a board: https://github.com/Prokuon/term512"
+   },
+   "closed_on": "2026-11-10",
+   "snapshot": "docs/demand/2026-11-10.json"
   }
  }
 }
