@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "complete": true,
  "records": [
   {
@@ -64,48 +64,17 @@
    ]
   },
   {
-   "record": "data/boards/freenove/freenove-fnk0104a/board.md",
-   "id": "freenove-fnk0104a",
+   "record": "data/boards/lilygo/lilygo-t-beam/board.md",
+   "id": "lilygo-t-beam",
    "urls": [
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
-    "https://store.freenove.com/products/fnk0104",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/",
-    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104A_Bottom.png"
+    "https://www.lilygo.cc/products/t-beam",
+    "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam/t_beam_hw.md",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+    "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/ttgo-t-beam.json",
+    "https://lilygo.cc/products/t-beam"
    ],
    "quotes": [
-    "freenove_fnk0104a"
-   ]
-  },
-  {
-   "record": "data/boards/freenove/freenove-fnk0104b/board.md",
-   "id": "freenove-fnk0104b",
-   "urls": [
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
-    "https://store.freenove.com/products/fnk0104",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/",
-    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104B_Bottom.png"
-   ],
-   "quotes": [
-    "freenove_fnk0104b"
-   ]
-  },
-  {
-   "record": "data/boards/freenove/freenove-fnk0104s/board.md",
-   "id": "freenove-fnk0104s",
-   "urls": [
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/Freenove_ESP32S3_Display.html",
-    "https://github.com/Freenove/Freenove_ESP32_S3_Display/blob/90004f874ed567b3c09d534d021172cb716e61a1/README.md#L17",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/12_TFT_Touch_Drawing.html",
-    "https://store.freenove.com/products/fnk0104",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.freenove.com/projects/fnk0104/en/latest/",
-    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104S_Bottom.png"
-   ],
-   "quotes": [
-    "freenove_fnk0104s"
+    "Free: (cross mark)"
    ]
   },
   {
@@ -245,6 +214,32 @@
    ]
   },
   {
+   "record": "data/boards/waveshare/waveshare-esp32-s3-rlcd-42/board.md",
+   "id": "waveshare-esp32-s3-rlcd-42",
+   "urls": [
+    "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.waveshare.com/ESP32-S3-RLCD-4.2",
+    "https://docs.waveshare.com/assets/images/ESP32-S3-RLCD-4.2-IntfIntro-e8c3e55b4a4e70e8df616f3c7682ae6a.webp"
+   ],
+   "quotes": [
+    "waveshare_rlcd42"
+   ]
+  },
+  {
+   "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
+   "id": "waveshare-esp32-s3-touch-lcd-349",
+   "urls": [
+    "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49",
+    "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp"
+   ],
+   "quotes": [
+    "waveshare_touch_lcd_349"
+   ]
+  },
+  {
    "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
    "id": "esp32-c6-devkitc-1__ruview",
    "urls": [
@@ -331,6 +326,54 @@
    ]
   },
   {
+   "record": "data/boards/freenove/freenove-fnk0104a/board.md",
+   "id": "freenove-fnk0104a",
+   "urls": [
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
+    "https://store.freenove.com/products/fnk0104",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104A_Bottom.png"
+   ],
+   "quotes": [
+    "Freenove ESP32 Touch Display ESP32-S3 CYD Wi-Fi Bluetooth, 2.8 3.5 4.0 Inch IPS Touch Screen, Dual-core 32-bit 240 MHz",
+    "freenove_fnk0104a"
+   ]
+  },
+  {
+   "record": "data/boards/freenove/freenove-fnk0104b/board.md",
+   "id": "freenove-fnk0104b",
+   "urls": [
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
+    "https://store.freenove.com/products/fnk0104",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104B_Bottom.png"
+   ],
+   "quotes": [
+    "Freenove ESP32 Touch Display ESP32-S3 CYD Wi-Fi Bluetooth, 2.8 3.5 4.0 Inch IPS Touch Screen, Dual-core 32-bit 240 MHz",
+    "freenove_fnk0104b"
+   ]
+  },
+  {
+   "record": "data/boards/freenove/freenove-fnk0104s/board.md",
+   "id": "freenove-fnk0104s",
+   "urls": [
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/Freenove_ESP32S3_Display.html",
+    "https://github.com/Freenove/Freenove_ESP32_S3_Display/blob/90004f874ed567b3c09d534d021172cb716e61a1/README.md#L17",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/fnk0104/codes/MAIN/12_TFT_Touch_Drawing.html",
+    "https://store.freenove.com/products/fnk0104",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.freenove.com/projects/fnk0104/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_S3_Display/main/Picture/FNK0104S_Bottom.png"
+   ],
+   "quotes": [
+    "Freenove ESP32 Touch Display ESP32-S3 CYD Wi-Fi Bluetooth, 2.8 3.5 4.0 Inch IPS Touch Screen, Dual-core 32-bit 240 MHz",
+    "freenove_fnk0104s"
+   ]
+  },
+  {
    "record": "data/boards/heltec/heltec-wifi-lora-32-v4/board.md",
    "id": "heltec-wifi-lora-32-v4",
    "urls": [
@@ -349,38 +392,6 @@
     "Added SH1.25-8Pin GNSS interface.",
     "Additional Pin",
     "2*18*2.54 Header Pins, 2*2*2.54 Header Pins"
-   ]
-  },
-  {
-   "record": "data/boards/lilygo/lilygo-t-beam/board.md",
-   "id": "lilygo-t-beam",
-   "urls": [
-    "https://www.lilygo.cc/products/t-beam",
-    "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam/t_beam_hw.md",
-    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
-    "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/ttgo-t-beam.json",
-    "https://lilygo.cc/products/t-beam"
-   ],
-   "quotes": [
-    "Free: (cross mark)"
-   ]
-  },
-  {
-   "record": "data/boards/lilygo/lilygo-t-beam-supreme/board.md",
-   "id": "lilygo-t-beam-supreme",
-   "urls": [
-    "https://lilygo.cc/products/t-beam-supreme",
-    "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam_supreme/t_beam_supreme_hw.md",
-    "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T-Beam-S3-Supreme/T-Beam-S3-Core.pdf",
-    "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T-Beam-S3-Supreme/T-Beam-S3-Supreme-V3.1.pdf",
-    "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam_supreme/t_beam_supreme_144_hw.md"
-   ],
-   "quotes": [
-    "ESP32-S3FN8 Dual-core LX7 microprocessor",
-    "2.4 GHz Wi-Fi & Bluetooth5 (LE)",
-    "L76K 144~148 MHz",
-    "Six-axis IMU QMI8658",
-    "Boot (IO00) + Reset + Power Button"
    ]
   },
   {
@@ -439,54 +450,14 @@
    "quotes": [
     "*GPIO: Port Input Only"
    ]
-  },
-  {
-   "record": "data/boards/waveshare/waveshare-esp32-s3-rlcd-42/board.md",
-   "id": "waveshare-esp32-s3-rlcd-42",
-   "urls": [
-    "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.waveshare.com/ESP32-S3-RLCD-4.2",
-    "https://docs.waveshare.com/assets/images/ESP32-S3-RLCD-4.2-IntfIntro-e8c3e55b4a4e70e8df616f3c7682ae6a.webp"
-   ],
-   "quotes": [
-    "RLCD AIoT development board based on ESP32-S3",
-    "Built-in 512KB Static RAM, 384KB ROM, with integrated 16MB Flash and 8MB PSRAM",
-    "4.2inch RLCD, 300 x 400 resolution, features reflective imaging and no backlight required",
-    "black, white",
-    "PCF85063 RTC chip and SHTC3 temperature & humidity sensor",
-    "18650 Lithium Batt holder",
-    "Lithium Batt charging and discharging management circuit",
-    "programmable KEY and BOOT side buttons",
-    "waveshare_rlcd42"
-   ]
-  },
-  {
-   "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
-   "id": "waveshare-esp32-s3-touch-lcd-349",
-   "urls": [
-    "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49",
-    "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp"
-   ],
-   "quotes": [
-    "Equipped with ESP32-S3R8 high-performance Xtensa 32-bit LX7 dual-core processor, up to 240MHz",
-    "stacked with 8MB PSRAM and external 16MB Flash",
-    "3.49inch high-definition capacitive touch IPS screen with a resolution of 172x640, 16.7M colors",
-    "3.7V MX1.25 lithium battery recharge/discharge header",
-    "22PIN 2.54mm pitch through-hole pads",
-    "Type-C port for program flashing and log printing",
-    "waveshare_touch_lcd_349"
-   ]
   }
  ],
  "counts": {
   "with_quotes": 91,
   "judged": 91,
   "fail": 20,
-  "inconclusive": 13,
+  "inconclusive": 12,
   "pages": 384,
-  "pages_read": 351
+  "pages_read": 357
  }
 }
