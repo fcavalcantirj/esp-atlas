@@ -240,7 +240,7 @@
   {
    "reason": "ambiguous_board",
    "recipe": "m5cardputer-adv__launcher",
-   "release": "3.0.0"
+   "release": "3.1.0"
   },
   {
    "reason": "asset_unreadable",
