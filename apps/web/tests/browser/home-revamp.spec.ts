@@ -90,20 +90,20 @@ test("the phone menu's display settings fire font_size_change and theme_change",
 // may take two lines but is never cut.
 const LIVE_NAMES = ["Flipper Zero Meets Cardputers", "Area512 for Cardputer ADV", "Evil Portal for Cardputer", "ESP32 Marauder"];
 
-test("a phone never cuts a firmware name in the roll (three columns, the Bold comp), and none takes more than three lines", async ({ page }, info) => {
+test("a phone wraps full firmware names at a readable size in the Bold comp's three columns", async ({ page }, info) => {
   test.skip(info.project.name !== "mobile", "phone layout");
   await page.goto("/");
   await expect(page.locator(".home-card").first()).toBeVisible();
   const names = await page.locator(".home-card-name").evaluateAll((els, live) => els.map((el, i) => {
     el.textContent = live[i % live.length];
-    const lineHeight = parseFloat(getComputedStyle(el).lineHeight);
+    const fontSize = parseFloat(getComputedStyle(el).fontSize);
     return { name: el.textContent, clipped: el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1,
-      lines: Math.round(el.getBoundingClientRect().height / lineHeight) };
+      fontSize };
   }), LIVE_NAMES);
   expect(names).toHaveLength(12);
   for (const n of names) {
     expect(n.clipped, n.name!).toBe(false);
-    expect(n.lines, n.name!).toBeLessThanOrEqual(3);
+    expect(n.fontSize, n.name!).toBeGreaterThanOrEqual(13.99);
   }
 });
 
