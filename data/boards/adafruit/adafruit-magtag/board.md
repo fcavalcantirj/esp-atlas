@@ -53,6 +53,10 @@ download_mode:
     Don''t let go of it yet! Press and release the Reset button. You should still
     have the BOOT/DFU button pressed while you do this. Now you can release the BOOT/DFU
     button'
+dimensions_mm:
+- 80.0
+- 53.5
+- 12.0
 sources:
 - field: '*'
   url: https://learn.adafruit.com/adafruit-magtag
@@ -69,6 +73,9 @@ sources:
 - field: download_mode
   url: https://learn.adafruit.com/adafruit-magtag/factory-reset
   verified: '2026-12-06'
+- field: dimensions_mm
+  url: https://www.adafruit.com/product/4800
+  verified: '2026-12-09'
 ---
 
 # Adafruit MagTag
