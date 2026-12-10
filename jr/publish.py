@@ -346,12 +346,14 @@ def _err(p) -> str:
 
 
 def _apply_label(pr_url: str, label: str, gh=default_gh, repo_slug: str | None = None) -> tuple[bool, str]:
-    """`gh pr edit --add-label`, then the REST issues endpoint (a different path than pr edit's GraphQL)."""
+    """`gh pr edit --add-label`, then the REST issues endpoint (a different path than pr edit's GraphQL). `pr_url`
+    is the PR's url or its number. On the runner the first always fails (2026-12-10: gh 2.46 asks GraphQL for
+    read:org fields and Jr's token is public_repo only); the REST endpoint is the one that labels there."""
     e = gh("pr", "edit", pr_url, "--add-label", label)
     if _ok(e):
         return True, ""
     why = [f"pr edit --add-label: {_err(e)}"]
-    m = re.search(r"/pull/(\d+)", pr_url)
+    m = re.search(r"/pull/(\d+)", pr_url) or re.fullmatch(r"(\d+)", pr_url)
     if m:
         a = gh("api", "--method", "POST", f"repos/{repo_slug or '{owner}/{repo}'}/issues/{m.group(1)}/labels",
                "-f", f"labels[]={label}")

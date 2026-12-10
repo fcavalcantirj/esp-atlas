@@ -1021,11 +1021,13 @@ def review_tick(n, created=OLD, labels=("jr-review",), **kw):
 class ExpGh(Gh):
     label_ok = True
     comment_ok = True
+    close_ok = True
 
     def __call__(self, *a):
         if a[:2] in (("pr", "close"), ("pr", "comment"), ("pr", "edit")):
             self.calls.append(a)
-            ok = {("pr", "edit"): self.label_ok, ("pr", "comment"): self.comment_ok}.get(a[:2], True)
+            ok = {("pr", "edit"): self.label_ok, ("pr", "comment"): self.comment_ok,
+                  ("pr", "close"): self.close_ok}[a[:2]]
             return SimpleNamespace(returncode=0 if ok else 1, stdout="", stderr="" if ok else "HTTP 502")
         return super().__call__(*a)
 
@@ -1067,6 +1069,26 @@ def test_an_unreadable_upstream_or_fetch_never_closes_anything(tmp_path):
     gh = ExpGh([p])
     out, _ = expire(gh, {p["headRefName"]: RuntimeError("GitHub API: HTTP 502")})
     assert out == {"closed": [], "kept": [], "unreadable": [1839]} and gh.closed() == []
+
+
+def test_an_unreadable_or_eligible_oldest_pr_never_starves_the_ones_behind_it(tmp_path):
+    """Outside review 2026-12-10: only the two oldest were ever looked at, so one unreadable or eligible head kept
+    every younger expired PR open for good. Every expired PR is judged, oldest first; still at most two closes."""
+    prs = [review_tick(n, created=f"2026-11-1{n}T10:00:00Z") for n in (1, 2, 3, 4, 5)]
+    verdicts = {prs[0]["headRefName"]: RuntimeError("HTTP 502"), prs[1]["headRefName"]: []}
+    verdicts.update({p["headRefName"]: ["E1 no receipt"] for p in prs[2:]})
+    gh = ExpGh(prs)
+    out, fetched = expire(gh, verdicts)
+    assert out == {"closed": [3, 4], "kept": [2], "unreadable": [1]} and gh.closed() == [3, 4]
+    assert fetched == [p["headRefName"] for p in prs[:4]]           # stops once two are closed
+
+
+def test_a_failed_close_never_uses_up_a_close_of_the_tick(tmp_path):
+    prs = [review_tick(n, created=f"2026-11-1{n}T10:00:00Z") for n in (1, 2, 3)]
+    gh = ExpGh(prs)
+    gh.close_ok = False
+    out, _ = expire(gh, {p["headRefName"]: ["E1 no receipt"] for p in prs})
+    assert out["closed"] == [] and out["unreadable"] == [1, 2, 3]
 
 
 def test_only_review_routed_tick_prs_of_this_repo_on_main_are_ever_closed(tmp_path):
@@ -1330,6 +1352,97 @@ def test_a_marker_comment_that_fails_closes_nothing(tmp_path):
     assert out["closed"] == [] and out["unreadable"] == [1828] and gh.closed() == []
 
 
+# --- the runner's gh cannot `pr edit` (2026-12-10) ------------------------------------------------------------------
+# Measured on the runner: gh 2.46 with Jr's public_repo token answers every `gh pr edit` with "The 'login' field
+# requires one of the following scopes: ['read:org']", while the REST issues labels endpoint works. The expiry's
+# label step was `pr edit` only, so it returned "unreadable" on every tick and never closed a tick PR (none ever
+# carried jr-timeout; ten sat 126-141 h behind the review cap). The label goes through publish._apply_label, which
+# falls back to REST.
+
+SCOPES = ("GraphQL: Your token has not been granted the required scopes to execute this query. The 'login' field "
+          "requires one of the following scopes: ['read:org'], but your token has only been granted the: "
+          "['public_repo'] scopes.")
+
+
+def _rest_label(a) -> bool:
+    return a[:1] == ("api",) and "POST" in a and any(str(x).endswith("/labels") for x in a)
+
+
+class RunnerGh(ExpGh):
+    """gh 2.46 with Jr's token, as on the runner: `pr edit` fails on read:org, REST labels work."""
+    rest_ok = True
+
+    def __call__(self, *a):
+        if a[:2] == ("pr", "edit"):
+            self.calls.append(a)
+            return SimpleNamespace(returncode=1, stdout="", stderr=SCOPES)
+        if _rest_label(a):
+            self.calls.append(a)
+            return SimpleNamespace(returncode=0 if self.rest_ok else 1, stdout="[]", stderr="" if self.rest_ok else "HTTP 502")
+        return super().__call__(*a)
+
+
+def test_an_expiry_labels_through_rest_when_pr_edit_lacks_read_org_as_on_the_runner(tmp_path):
+    p = review_tick(1828)
+    gh = RunnerGh([p])
+    out, _ = expire(gh, {p["headRefName"]: ["E1 no receipt"]})
+    assert out["closed"] == [1828] and out["unreadable"] == [] and gh.closed() == [1828]
+    rest = [c for c in gh.calls if _rest_label(c)]
+    assert len(rest) == 1 and "repos/{owner}/{repo}/issues/1828/labels" in rest[0] and "labels[]=jr-timeout" in rest[0]
+    order = [("label",) if _rest_label(c) else c[:2] for c in gh.calls if c[:2] != ("pr", "edit")
+             and (_rest_label(c) or c[:2] in (("pr", "comment"), ("pr", "close")))]
+    assert order == [("label",), ("pr", "comment"), ("pr", "close")]
+
+
+def test_an_expiry_whose_label_fails_both_ways_still_closes_nothing(tmp_path):
+    p = review_tick(1828)
+    gh = RunnerGh([p])
+    gh.rest_ok = False
+    out, _ = expire(gh, {p["headRefName"]: ["E1 no receipt"]})
+    assert out["closed"] == [] and out["unreadable"] == [1828] and gh.closed() == []
+    assert not any(c[:2] == ("pr", "comment") for c in gh.calls)
+
+
+def test_a_close_that_fails_is_never_reported_as_closed(tmp_path):
+    """Review BLOCK of #2684 at 67b25b04: `gh pr close` was not checked, so an HTTP 503 on the close left the PR open
+    and still counted it as closed. Labelled and marked but open, it is unreadable: the next tick judges it again."""
+    p = review_tick(1828)
+    gh = RunnerGh([p])
+    gh.close_ok = False
+    out, _ = expire(gh, {p["headRefName"]: ["E1 no receipt"]})
+    assert out["closed"] == [] and out["unreadable"] == [1828]
+
+
+def test_the_chores_say_which_tick_prs_the_expiry_closed_and_which_it_could_not(tmp_path, monkeypatch):
+    p = review_tick(1828)
+    monkeypatch.setattr(chores, "_guard", lambda repo, *, base, head, branch: (["E1 no receipt"], []))
+    monkeypatch.setattr(chores, "_fetch_branch", lambda branch: None)
+    ok = chores.run(RunnerGh([p]), _store(tmp_path), NOW, slug="o/r")
+    assert any("tick PR expiry closed #1828" in w for w in ok["warnings"]), ok["warnings"]
+    stuck = RunnerGh([p])
+    stuck.rest_ok = False
+    bad = chores.run(stuck, _store(tmp_path / "b"), NOW, slug="o/r")
+    assert any("tick PR expiry could not close #1828" in w and "the close" in w for w in bad["warnings"]), bad["warnings"]
+
+
+def test_a_heal_give_up_that_leaves_its_pr_open_is_said_in_the_tick_line(tmp_path, monkeypatch):
+    """Outside review 2026-12-10: run() dropped _give_up_on_pr's result, and ci_watch then holds the incident for
+    its abandon days, so a heal PR whose close failed sat open with nothing said."""
+    rec = {"id": "r1", "state": "abandoned", **_abandoned("jr/heal-acdad64deee3", n=2174)}
+    monkeypatch.setattr(chores, "plan", lambda gh, slug, prs: [SimpleNamespace(check="pr-fix")])
+    monkeypatch.setattr(chores.ci_watch, "is_pr_fix", lambda x: True)
+    store = _store(tmp_path)
+    monkeypatch.setattr(store, "record", lambda v, now: rec)
+    stuck = ExpGh([])
+    stuck.close_ok = False
+    out = chores.run(stuck, store, NOW, slug="o/r")
+    assert any("gave up on #2174" in w and "still open" in w for w in out["warnings"]), out
+    fine = _store(tmp_path / "b")
+    monkeypatch.setattr(fine, "record", lambda v, now: rec)
+    ok = chores.run(ExpGh([]), fine, NOW, slug="o/r")
+    assert not any("gave up on" in w for w in ok["warnings"]), ok
+
+
 def test_backfill_and_build_target_prs_are_never_expired_here_their_owner_is_jr_data_merge(tmp_path):
     prs = [pr(41, branch="jr/tick-20261124-0930-bt", labels=["jr-review", "jr-data"], created=OLD),
            pr(42, branch="jr/tick-20261124-0930-bf", labels=["jr-review", "jr-data"], created=OLD)]
@@ -1344,12 +1457,17 @@ def test_backfill_and_build_target_prs_are_never_expired_here_their_owner_is_jr_
 # the marker with reason=gave-up, then the close, each step checked. A person's PR is only ever commented on.
 
 class GiveUpGh:
-    def __init__(self, label_ok=True, comment_ok=True):
-        self.calls, self.label_ok, self.comment_ok = [], label_ok, comment_ok
+    def __init__(self, label_ok=True, comment_ok=True, rest_ok=None, close_ok=True):
+        self.calls, self.label_ok, self.comment_ok, self.close_ok = [], label_ok, comment_ok, close_ok
+        self.rest_ok = label_ok if rest_ok is None else rest_ok          # a label that fails, fails both ways
 
     def __call__(self, *a):
         self.calls.append(a)
-        ok = {("pr", "edit"): self.label_ok, ("pr", "comment"): self.comment_ok}.get(a[:2], True)
+        if _rest_label(a):
+            ok = self.rest_ok
+        else:
+            ok = {("pr", "edit"): self.label_ok, ("pr", "comment"): self.comment_ok,
+                  ("pr", "close"): self.close_ok}.get(a[:2], True)
         return SimpleNamespace(returncode=0 if ok else 1, stdout="", stderr="" if ok else "HTTP 502")
 
 
@@ -1374,6 +1492,19 @@ def test_a_label_or_marker_that_fails_closes_nothing(label_ok, comment_ok):
     gh = GiveUpGh(label_ok=label_ok, comment_ok=comment_ok)
     assert chores._give_up_on_pr(gh, _abandoned("jr/heal-acdad64deee3")) is False
     assert not any(c[:2] == ("pr", "close") for c in gh.calls)
+
+
+def test_a_heal_give_up_labels_through_rest_when_pr_edit_lacks_read_org_as_on_the_runner():
+    gh = GiveUpGh(label_ok=False, rest_ok=True)
+    assert chores._give_up_on_pr(gh, _abandoned("jr/heal-acdad64deee3")) is True
+    rest = [c for c in gh.calls if _rest_label(c)]
+    assert len(rest) == 1 and "repos/{owner}/{repo}/issues/2174/labels" in rest[0] and "labels[]=jr-timeout" in rest[0]
+    assert gh.calls[-1][:2] == ("pr", "close")
+
+
+def test_a_heal_give_up_whose_close_fails_does_not_say_it_closed():
+    gh = GiveUpGh(close_ok=False)
+    assert chores._give_up_on_pr(gh, _abandoned("jr/heal-acdad64deee3")) is False
 
 
 def test_a_persons_pr_is_only_commented_on_never_closed():
