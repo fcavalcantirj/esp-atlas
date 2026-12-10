@@ -43,6 +43,7 @@ notes:
 getting_started: https://learn.adafruit.com/adafruit-magtag
 images:
   pinout: https://cdn-learn.adafruit.com/assets/assets/000/102/127/medium800/adafruit_products_Adafruit_MagTag_ESP32-S2_pinout.png?1620920094
+  photo: https://www.adafruit.com/images/480x360/4800-10.jpg
 download_mode:
   mode: manual
   steps: 'Entering the ROM bootloader is easy. Complete the following steps. Before
@@ -74,6 +75,9 @@ sources:
   url: https://learn.adafruit.com/adafruit-magtag/factory-reset
   verified: '2026-12-06'
 - field: dimensions_mm
+  url: https://www.adafruit.com/product/4800
+  verified: '2026-12-10'
+- field: images
   url: https://www.adafruit.com/product/4800
   verified: '2026-12-10'
 ---
