@@ -106,7 +106,13 @@ Rules:
 - **A fetch failure is INCONCLUSIVE, never a verdict.**
 - **What a lab PR may change.** A `jr/lab-*` PR (kind `lab`, switch `lab_automerge`, kill `JR_LAB`) may change only:
   - `tested`;
-  - `flash` (adding a release-bin rail equal to the tested asset);
+  - `flash` (adding a release-bin rail equal to the tested asset) **for a `boots` result only**. **A `broken` result
+    never publishes a flash path (2026-12-10):** the site blocks installs on the recipe's `status` alone
+    (`apps/web/lib/flash-rail.ts`, `esp_atlas_core.flash.bin_url_for`), so a rail beside `tested.status: broken` was an
+    install button for an image the lab watched boot-loop (#2389, #2392, 24 resets each). The writer adds no rail for
+    `broken`; `broken` on a recipe that already carries this rail is a named refusal (`RailConflict`, the item is
+    parked, a person decides: the lab never retracts a rail a person put there); and `scripts/check_lab.py` FAILs any
+    broken head that carries `flash.bin_url`, whoever put it there. The recipe's `status` is still never changed.
   - appended sources[] rows for those fields;
   - `verified_at`;
   - files under `docs/lab/`.

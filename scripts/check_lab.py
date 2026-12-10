@@ -134,6 +134,10 @@ def verify_tested(head: dict, *, boards: dict, fetch) -> dict:
         return {"id": rid, "result": FAIL,
                 "problems": [f"board {head.get('board')} with serial {t['board_serial']} is not listed in jr/lab_boards.json"]}
     flash = head.get("flash") or {}
+    if t["status"] == "broken" and flash.get("bin_url"):
+        # the site blocks installs on the recipe's `status` only (2026-12-10): a rail beside a broken result is an
+        # install button for an image the lab watched boot-loop, whoever put the rail there
+        return {"id": rid, "result": FAIL, "problems": ["flash: a broken result never carries a flash path (bin_url present)"]}
     if flash.get("bin_url") and (flash["bin_url"] != t["asset_url"] or flash.get("offset", "0x0") != t["offset"]):
         return {"id": rid, "result": FAIL, "problems": ["flash: the rail is not the tested asset at the tested offset"]}
     try:
