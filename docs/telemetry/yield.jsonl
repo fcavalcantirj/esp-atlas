@@ -894,3 +894,4 @@
 {"calls": 65, "counts": {"cooled": 0, "cooling": 80, "filled": 3, "skipped": 0}, "paths": 3, "produced": 3, "seconds": 65.9, "stage": "backfill", "tick": "2026-12-10T11:00Z", "units": 3}
 {"calls": 65, "counts": {"cooled": 0, "cooling": 80, "filled": 3, "skipped": 0}, "paths": 3, "produced": 3, "seconds": 69.2, "stage": "backfill", "tick": "2026-12-10T12:00Z", "units": 3}
 {"calls": 65, "counts": {"cooled": 0, "cooling": 80, "filled": 3, "skipped": 0}, "paths": 3, "produced": 3, "seconds": 64.4, "stage": "backfill", "tick": "2026-12-10T13:00Z", "units": 3}
+{"calls": 64, "counts": {"cooled": 0, "cooling": 80, "filled": 3, "skipped": 0}, "paths": 3, "produced": 3, "seconds": 60.0, "stage": "backfill", "tick": "2026-12-10T14:00Z", "units": 3}
