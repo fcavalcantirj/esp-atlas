@@ -105,6 +105,30 @@ def _resolver_candidate(row: dict, report: dict) -> dict | None:
             "snapshot": f"{DEMAND_RELDIR}/{RESOLVER_REPORT_NAME}", "resolver": prov}
 
 
+def _held_resolver_gaps(queue: dict, today: str | None) -> set:
+    """The vendor × field gaps whose last resolver work closed `rejected` or `abandoned` within the queue's
+    `reopen_after_days` of `today`: not work again yet, whatever date a later report carries (the key does, so the
+    same gap used to come back under a new key with every report: adafruit form_factor three times, 2026-12-05..10).
+    A delivered gap is not held (its remaining boards are a new lifecycle). An unreadable date holds (fails closed);
+    no `today` holds nothing."""
+    if today is None:
+        return set()
+    window = int(queue.get("reopen_after_days", research_queue.REOPEN_AFTER_DAYS))
+    held = set()
+    for c in queue["candidates"].values():
+        if not isinstance(c, dict):
+            continue
+        prov, outcome = c.get("resolver"), c.get("outcome")
+        if (c.get("source") != rw.SOURCE_RESOLVER or c.get("status") != rw.STATUS_CLOSED
+                or not isinstance(prov, dict) or not isinstance(outcome, dict)
+                or outcome.get("status") not in ("rejected", "abandoned")):
+            continue
+        age = research_queue._days_between(c.get("closed_on"), today)
+        if age is None or age < window:
+            held.add((prov.get("vendor"), prov.get("field")))
+    return held
+
+
 def _quote_candidate(row: dict, report: dict) -> dict | None:
     quote = {**{k: row.get(k) for k in ("record", "id", "quotes", "urls")}, "report_date": report["date"]}
     if not rw.readable_quote_provenance(quote):
@@ -130,7 +154,7 @@ def _gsc_candidate(item, snap: dict) -> dict | None:
 
 def intake(queue, snap: dict, *, pam_state=None, receipts=(), new_pam=True,
            recovering_pam_keys=(), quote_report=None, new_quote=False, resolver_report=None,
-           new_resolver=False) -> dict | None:
+           new_resolver=False, today: str | None = None) -> dict | None:
     """The broker's view: the committed queue's candidates plus each eligible GSC UNRESOLVED item
     whose term the queue does not already hold (the queue carries lifecycle state, so it wins).
     Typed feed gaps join behind search demand; original PAM lifecycle snapshots recover first.
@@ -170,6 +194,7 @@ def intake(queue, snap: dict, *, pam_state=None, receipts=(), new_pam=True,
         open_gaps = {(c["resolver"]["vendor"], c["resolver"]["field"]) for c in view["candidates"].values()
                      if isinstance(c, dict) and c.get("source") == rw.SOURCE_RESOLVER
                      and c.get("status") != rw.STATUS_CLOSED and isinstance(c.get("resolver"), dict)}
+        open_gaps |= _held_resolver_gaps(view, today)
         for row in resolver_report.get("records") or []:
             c = _resolver_candidate(row, resolver_report)
             if c and (c["resolver"]["vendor"], c["resolver"]["field"]) not in open_gaps:
@@ -628,7 +653,7 @@ def _reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | N
     resolver_error = ("resolver report unreadable or absent; no new resolver work"
                       if new_resolver and resolver_report is None else "")
     view = intake(queue, snap, receipts=receipts, quote_report=quote_report, new_quote=new_quote,
-                  resolver_report=resolver_report, new_resolver=new_resolver)
+                  resolver_report=resolver_report, new_resolver=new_resolver, today=today)
     live = [r["branch"] for r in receipts if isinstance(r, dict) and isinstance(r.get("branch"), str)
             and r.get("state") not in rw.TERMINAL_STATES]
     candidates = view.get("candidates", {}).values() if isinstance(view, dict) else []
@@ -646,7 +671,7 @@ def _reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | N
                   if pam_state is not None and remote.complete else set())
     view = intake(queue, snap, pam_state=pam_state, receipts=receipts, new_pam=new_pam,
                   recovering_pam_keys=recovering, quote_report=quote_report, new_quote=new_quote,
-                  resolver_report=resolver_report, new_resolver=new_resolver)
+                  resolver_report=resolver_report, new_resolver=new_resolver, today=today)
     candidates = view.get("candidates", {}).values() if isinstance(view, dict) else []
     open_work = {b for c in candidates if isinstance(c, dict) and c.get("status") != rw.STATUS_CLOSED
                  for b in [_branch(c)] if b}

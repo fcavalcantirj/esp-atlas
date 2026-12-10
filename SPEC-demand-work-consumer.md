@@ -207,7 +207,12 @@ missing, then by page demand (GSC impressions of those boards' `/parts/<id>` pag
 `docs/demand/resolver-report.json`, landed only when the ranking changed, always complete (no network). The
 broker turns each row into one candidate: source `gauge_gap`, term `resolver <vendor> <field>`, key
 `resolver-<sha256(vendor, field, report date)[:24]>`, provenance the row (`resolver: {vendor, field, missing,
-records, boards, report_date}`); a vendor × field with open resolver work is never reserved twice. The
+records, boards, report_date}`); a vendor × field with open resolver work is never reserved twice, nor one whose
+last resolver work closed `rejected` or `abandoned` within the queue's `reopen_after_days` (30) of the run (the key
+carries the report date, so before 2026-12-10 such a gap came back under a new key with every new report: adafruit
+form_factor was reserved three times in five days); a delivered gap is not held, its remaining boards are a new
+lifecycle. Among startable gaps the class starts the one with the most boards missing (the report's own rank; it
+used to start the first by name, 3 boards before 26). The
 executor's path is `docs/demand/EXECUTOR-PROMPT.md` "Resolver work": fixtures saved from the vendor's pages,
 a RED test, the extractor, registered for the vendor and field; only `jr/**` changes. `scripts/demand_guard.py`
 R5 for this class: no `data/**`, no workflow, a changed `jr/test_*.py`, the vendor named in a changed `jr/`

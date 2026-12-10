@@ -555,8 +555,18 @@ def plan_work(queue: dict, receipts: list[dict], today: str, *, remote_complete:
         which = f" {source_class}" if source_class else ""
         return named(Plan(DEFER, reason=f"daily cap of {MAX_NEW_PER_DAY} new{which} work item(s) reached"))
     startable.sort(key=lambda cw: (cw[1].branch not in prefer, cw[1].source == SOURCE_PAM,
-                                  cw[1].phase != PHASE_AUTHOR))  # search demand before market leads
+                                  cw[1].phase != PHASE_AUTHOR,  # search demand before market leads
+                                  -_resolver_missing(cw[0])))   # resolver gaps: most boards missing first
     return named(Plan(START, startable[0][1], reason="new work"))
+
+
+def _resolver_missing(candidate: dict) -> int:
+    """The boards a resolver gap is missing (the report's own rank, SPEC-demand-work-consumer "Resolver work"),
+    0 for any other source. Without it the class started gaps in term order: on 2026-12-10 "resolver adafruit
+    form_factor" (3 boards, row 39) went before "resolver adafruit pinout" (26 boards, row 0)."""
+    prov = candidate.get("resolver") if candidate.get("source") == SOURCE_RESOLVER else None
+    missing = prov.get("missing") if isinstance(prov, dict) else None
+    return missing if isinstance(missing, int) and not isinstance(missing, bool) else 0
 
 
 def _naming(plan: Plan, rows: list[dict], receipts: list[dict], today: str, source_class: str | None) -> Plan:
