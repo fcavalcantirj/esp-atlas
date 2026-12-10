@@ -1,4 +1,4 @@
-"""scripts/tick_canary.py — a review-routed tick PR whose receipts hold merges itself, one a day."""
+"""scripts/tick_canary.py — a review-routed tick PR whose receipts hold merges itself (no daily cap since 2026-12-10)."""
 from __future__ import annotations
 
 import json
@@ -84,17 +84,15 @@ def test_not_a_tick_branch(autonomy, eligible):
     assert run(autonomy(True), gh, branch="jr/research-x") == "not_tick" and gh.calls == []
 
 
-def test_at_most_four_review_routed_merges_per_day(autonomy, eligible):
-    # 2026-11-21: Jr opened 10 review-routed tick PRs Nov 18-20 (about 3.3 a day) and one a day merged, so
-    # the queue only grew and the tick re-proposed nothing its open PRs held (yield 0 over 24 ticks)
-    assert tc.DAILY_CAP == 4
-    three = [(f"jr/tick-20261117-{h}00", "2026-11-17") for h in (10, 11, 12)]
-    gh = FakeGh(merged=three)
+def test_no_daily_cap_every_eligible_review_routed_pr_merges(autonomy, eligible):
+    """2026-12-10: the cap (one a day, four since 2026-11-21) was for auditing the first canary merges. On Dec 5 Jr
+    opened ten review-routed tick PRs in fifteen hours; four a day could never drain the ten-slot review queue, the
+    tick dropped every content stage for five days. The exact-head receipt check (T5) is the one merge rule."""
+    assert not hasattr(tc, "DAILY_CAP")
+    many = [(f"jr/tick-20261117-{h:02d}00", "2026-11-17") for h in range(10, 20)]
+    gh = FakeGh(merged=many)
     assert run(autonomy(True), gh) == "merge_requested" and len(gh.merges()) == 1
-    gh = FakeGh(merged=three + [("jr/tick-20261117-1300", "2026-11-17")])
-    assert run(autonomy(True), gh) == "capped" and gh.merges() == []
-    gh = FakeGh(merged=[(f"jr/tick-20261116-{h}00", "2026-11-16") for h in (10, 11, 12, 13, 14)])
-    assert run(autonomy(True), gh) == "merge_requested"                 # yesterday's merges never count
+    assert not any(a[:2] == ("pr", "list") for a in gh.calls)            # it no longer counts today's merges
 
 
 def test_a_receipt_problem_or_an_unreadable_upstream_never_merges(autonomy, eligible, capsys):

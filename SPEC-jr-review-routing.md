@@ -299,15 +299,16 @@ phase 2.
   misstated receipt cannot merge. An upstream that does not answer is no verdict (exit 2).
 - `tick-canary` (`scripts/tick_canary.py`, needs schema, tests, jr-tests, receipt-guard, jr-pr-guard,
   g2-guard, ledger-guard): when `jr/autonomy.json` has `tick_automerge: true` (a reviewed PR) AND the
-  repository variable `JR_TICK_AUTOMERGE` is not `0` (the kill switch), the PR carries `jr-review`, no
-  fewer than `DAILY_CAP` review-routed tick PRs merged today (UTC; **one a day** until 2026-11-21, **four**
-  since: Jr opened about 3.3 a day and one a day let the queue grow until the tick yielded nothing for 24
-  ticks; the first three canary merges were audited correct), and the receipt guard says eligible, it
-  requests `gh pr merge --auto --match-head-commit <head>`: the merge lands only when every required check
-  is green at exactly that head. The routing itself does not change: the PR is still labelled `jr-review`
-  and the review cap still holds; the canary is the reader. A PR the guard refuses (an edit to an existing
-  record, an UNCERTAIN receipt, a receipt the live upstream no longer supports) waits for the agent
-  reviewer or a person. A person audits the first five canary merges after the fact and holds the switch.
+  repository variable `JR_TICK_AUTOMERGE` is not `0` (the kill switch), the PR carries `jr-review`, and the
+  receipt guard says eligible, it requests `gh pr merge --auto --match-head-commit <head>`: the merge lands
+  only when every required check is green at exactly that head. (A daily cap, one a day until 2026-11-21 and
+  four after, existed to audit the first canary merges; deleted 2026-12-10: on Dec 5 Jr opened ten
+  review-routed tick PRs in fifteen hours, four a day could not drain the ten-slot review queue, and the tick
+  dropped every content stage for five days. The exact-head receipt check is the one merge rule.) The routing
+  itself does not change: the PR is still labelled `jr-review` and the review cap still holds; the canary is
+  the reader. A PR the guard refuses (an edit to an existing record, an UNCERTAIN receipt, a receipt the live
+  upstream no longer supports) waits for the agent reviewer or a person, or for the 72 h expiry
+  (`SPEC-jr-self-heal.md` §1f). A person audits canary merges after the fact and holds the switch.
 - **Every recipe Jr writes carries its receipt (2026-11-21).** The topic stage's drain
   (`jr/drain.author_selected`) wrote "the repo lists X as a supported device" with no evidence check, so the
   receipt guard refused all of them (E1) and Jr closed four tick PRs after 72 h. The drain now runs the
