@@ -343,13 +343,13 @@ def _give_up_on_pr(gh, rec: dict) -> bool:
 
 # --- Jr's own tick PRs never wait for a person ----------------------------------------------------------------
 # A review-routed tick PR merges by itself when scripts/receipt_guard.py can vouch for every recipe it adds
-# (the tick canary, one a day). One the guard cannot vouch for used to sit open until a person read it
+# (the tick canary; no daily cap since 2026-12-10). One the guard cannot vouch for used to sit open until a person read it
 # (2026-11-19: four of them, 25 to 38 hours old). After EXPIRE_HOURS Jr asks the same guard once more and, when
 # it still says no, closes the PR with the reasons. That close is a TIMEOUT, never a veto (only a person's close
 # vetoes; Jr full-autonomy slice 1, 2026-11-29): the jr-timeout label, then the coordinator marker with
 # reason=expired, then the close. jr/pending_prs.py holds what it proposed for EXPIRED_HOLD_DAYS (a cooldown), so Jr
 # does not propose the same unverifiable thing every 72 h, and releases it after. An eligible PR is never closed
-# here: it only waits for the canary's daily slot. An unreadable upstream, or a label or marker comment that
+# here: the canary merges it at its next run. An unreadable upstream, or a label or marker comment that
 # cannot be posted, closes nothing. Backfill and build-target PRs are never touched: their owner is jr-data-merge.
 REPO = Path(__file__).resolve().parent.parent
 EXPIRE_HOURS, EXPIRE_PER_TICK = kinds.KINDS["tick"].timeout_hours, 2
@@ -553,7 +553,7 @@ def daily(gh, store: ci_watch.Store, prs: list, now: str) -> str | None:
     waiting = [f"#{p['number']} needs-human {_hours_since(p.get('updatedAt'), now):.0f} h" for p in mine
                if HUMAN_LABEL in _labels(p)]
     # Jr's own open PRs without that label are Jr's QUEUE, not a wait on a person: an eligible tick PR waits for
-    # the canary's daily slot, one the guard cannot vouch for is closed by expire_tick_prs after EXPIRE_HOURS, a
+    # the canary's next run, one the guard cannot vouch for is closed by expire_tick_prs after EXPIRE_HOURS, a
     # heal PR waits for the agent review. Shown, never counted.
     queue = sorted((p for p in mine if not p.get("isDraft") and HUMAN_LABEL not in _labels(p)),
                    key=lambda p: str(p.get("createdAt") or ""))

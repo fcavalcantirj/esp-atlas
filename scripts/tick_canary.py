@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """The tick canary: a review-routed tick PR whose every added recipe holds its PASS receipt merges itself
 (scripts/tick_canary.py). SPEC-jr-review-routing.md §7, phase 2: fully passing review PRs at their exact
-head, with a kill switch and a daily cap (one a day at first; four since 2026-11-21, see DAILY_CAP).
+head, with a kill switch. (A daily cap, one a day at first and four from 2026-11-21, was deleted 2026-12-10: the
+first canary merges had been audited long since, and on a burst day the cap refilled the ten-slot review queue
+faster than it drained, so the tick dropped every content stage. The one merge rule is T5 at the exact head.)
 
   T1  `jr/autonomy.json` has `tick_automerge: true` (a reviewed PR turns it on);
   T2  the repository variable JR_TICK_AUTOMERGE is not "0" (the instant kill switch);
   T3  the branch is `jr/tick-*` and the PR carries the `jr-review` label (an AUTO-routed tick PR merges
       itself already; this canary is for the ones that used to wait for a person);
-  T4  fewer than DAILY_CAP `jr-review` tick PRs merged today (UTC);
+  T4  (deleted 2026-12-10, see above);
   T5  scripts/receipt_guard.py says the PR is eligible on its receipts alone: every added recipe carries a
       PASS receipt that holds on the live upstream, no existing record edited, nothing deleted;
   T6  then `gh pr merge --merge --auto --match-head-commit <head>`: the merge lands only when every
@@ -32,12 +34,6 @@ import receipt_guard  # noqa: E402
 
 FLAG, VARIABLE = "tick_automerge", "JR_TICK_AUTOMERGE"
 BRANCH_PREFIX, LABEL = "jr/tick-", "jr-review"
-# One a day at first (2026-11-17). 2026-11-21: Jr opened 10 review-routed tick PRs over Nov 18-20 (about 3.3 a
-# day) and one merged a day, so the queue only grew and the tick, which never re-proposes what an open PR
-# holds, yielded nothing for 24 ticks. The first three canary merges (#1835, #1836, #1860) were audited
-# against their upstreams and are correct. Four a day drains the queue; every merge still needs every added
-# recipe's receipt to hold on the live upstream, and JR_TICK_AUTOMERGE=0 stops it.
-DAILY_CAP = 4
 TICK_SCOPE = ("data/", "jr/proposed_ledger.json", "jr/board_cooldown.json", "docs/telemetry/", "docs/lab/queue.json")
 Unreadable = demand_canary.Unreadable
 
@@ -72,11 +68,6 @@ def decide(*, pr: int, head: str, branch: str, base: str, repo_slug: str, today:
         say("T3 scope: " + ("changed paths unreadable" if bad is None else
                             f"changes outside {', '.join(TICK_SCOPE)}: {', '.join(bad[:5])}") + " — never merged by a canary")
         return "out_of_scope"
-    done = demand_canary.merged_today(gh, repo_slug, today, prefix=BRANCH_PREFIX, label=LABEL)
-    if len(done) >= DAILY_CAP:
-        say(f"T4 daily cap: {len(done)} review-routed tick PR(s) merged today ({', '.join(done)}); this one waits")
-        return "capped"
-    say(f"T4 daily cap free ({len(done)} merged today)")
     kw = {k: v for k, v in (("api", api), ("raw", raw)) if v is not None}
     try:
         problems, lines = receipt_guard.check(repo, base=base, head=head, branch=branch, **kw)

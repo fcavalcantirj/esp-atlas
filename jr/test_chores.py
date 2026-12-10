@@ -1009,7 +1009,7 @@ def test_jrs_own_pr_labelled_needs_human_still_breaks_the_day(tmp_path):
 # --- Jr's own tick PRs never wait for a person (2026-11-19) -------------------------------------------------------
 # A review-routed tick PR the evidence check cannot vouch for sat open until a person reviewed it: on Nov 19 four
 # of them were 25 to 38 hours old. Jr now closes such a PR itself after EXPIRE_HOURS, with the reasons, and keeps
-# the ones that ARE eligible: those only wait for the tick canary's daily slot, which is Jr's own throttle.
+# the ones that ARE eligible: those only wait for the tick canary's next run (no daily cap since 2026-12-10).
 
 OLD, YOUNG = "2026-11-16T10:00:00Z", "2026-11-18T10:00:00Z"            # 74 h and 26 h before NOW
 
@@ -1125,7 +1125,7 @@ def test_the_chores_run_the_expiry_and_report_it(tmp_path, monkeypatch):
 
 
 def test_jrs_queued_tick_prs_are_shown_but_are_not_waiting_on_a_person(tmp_path):
-    # an eligible tick PR waits for the canary's daily slot, a not-eligible one for its own expiry: Jr's queue
+    # an eligible tick PR waits for the canary's next run, a not-eligible one for its own expiry: Jr's queue
     prs = [review_tick(1827), review_tick(1875, created=YOUNG)]
     line = _day(_store(tmp_path), Gh(prs, merged=merged_jr("espatlas-jr")), 19)
     assert "self-sufficient 1/7 days" in line and "nothing of Jr's waits on a person" in line
