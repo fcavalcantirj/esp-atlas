@@ -201,6 +201,13 @@ def _ok(p) -> bool:
     return getattr(p, "returncode", 1) == 0
 
 
+def _label(gh, n, label: str) -> bool:
+    """Put `label` on PR n: `gh pr edit`, then the REST issues endpoint (publish._apply_label). On the runner only the
+    second works (2026-12-10: gh 2.46 asks GraphQL for read:org fields, Jr's token is public_repo only), and a
+    `pr edit`-only label had kept every 72 h expiry from closing anything since it shipped."""
+    return publish._apply_label(str(n), label, gh=gh)[0]
+
+
 def canary_retry(gh, slug: str, prs: list, store: ci_watch.Store, now: str, dry_run: bool,
                  autonomy_path: Path = ci_watch.AUTONOMY_PATH) -> dict:
     """One more canary decision for an open Jr content PR, at most once per PR per UTC day and RETRY_PER_TICK
@@ -326,7 +333,7 @@ def _give_up_on_pr(gh, rec: dict) -> bool:
     if not branch.startswith(kinds.HEAL_PREFIX):
         gh("pr", "comment", str(n), "--body", text)
         return False
-    if not _ok(gh("pr", "edit", str(n), "--add-label", kinds.TIMEOUT_LABEL)):
+    if not _label(gh, n, kinds.TIMEOUT_LABEL):
         gh("pr", "comment", str(n), "--body", text)
         return False
     if not _ok(gh("pr", "comment", str(n), "--body", f"{kinds.TIMEOUT_MARKER}\n{pending_prs.GAVE_UP_REASON}\n{text}")):
@@ -392,7 +399,7 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
             continue
         if not dry_run:
             why = "\n".join(f"- {x}" for x in problems[:8])
-            if not _ok(gh("pr", "edit", str(n), "--add-label", kinds.TIMEOUT_LABEL)):
+            if not _label(gh, n, kinds.TIMEOUT_LABEL):
                 out["unreadable"].append(n)              # no label, no timeout: closing now would be a veto
                 continue
             body = (f"{kinds.TIMEOUT_MARKER}\n{pending_prs.EXPIRED_REASON}\n"
@@ -668,8 +675,15 @@ def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False
                                          _closed(gh, store, {p["number"] for p in prs}), now)
         progress["resolved"] += store.resolve_pr_red(reds["fingerprints"], now)
         lane = review_lane_warning(now)
+        warnings = [lane] if lane else []
+        if expired["closed"]:
+            warnings.append("tick PR expiry closed " + ", ".join(f"#{n}" for n in expired["closed"])
+                            + f" ({EXPIRE_HOURS} h, not eligible: a 7-day hold, not a veto)")
+        if expired["unreadable"]:
+            warnings.append("tick PR expiry could not close " + ", ".join(f"#{n}" for n in expired["unreadable"])
+                            + " (git, the guard, the label or the marker failed; the next tick tries again)")
         return {"status": "ok", "recorded": recorded, "labels_created": ensure_labels(gh, store, now),
-                "warnings": [lane] if lane else [],
+                "warnings": warnings,
                 "reruns": [n for n, _ in reds["reruns"]],
                 "canary_retries": [n for n, _ in retries["update_branch"] + retries["rerun"]],
                 "canary_retry_failed": retries["failed"],
