@@ -898,17 +898,67 @@ def _pio_tree():
     return {"tree": [{"path": "platformio.ini", "type": "blob"}, {"path": "src/main.cpp", "type": "blob"}], "truncated": False}
 
 
-def test_a_candidate_naming_no_board_is_admitted_on_its_platformio_board(root, monkeypatch):
+AURA_META = _meta("c/aura", stars=797, description="ESP32-S3 air-quality station with LVGL UI, MQTT, Home Assistant", rid=61)
+AURA_README = "Hardware: an ESP32-S3-DevKitC-1 and a SEN55 sensor."
+
+
+def _aura(root, metas_extra=None):
+    metas = {"repos/c/aura": AURA_META, "repos/c/aura/git/trees/main?recursive=1": _pio_tree(), **(metas_extra or {})}
+    return _counting_ctx(root, metas, Budget(max_calls=150, clock=lambda: 0.0))
+
+
+# 2026-12-10: a build-file board no longer "carries its own evidence". Twelve recipes written on a platformio.ini
+# line alone (#2460..#2491) carried no evidence receipt, so the receipt guard refused them (E1), the tick canary
+# could not merge them, the agent reviewer skips tick PRs, and the ten PRs held the review queue full for five
+# days (every content stage dropped). The build-file board now passes the SAME check the guard re-runs, on the
+# guard's own four sources, and is written on a PASS only; anything else defers the firmware, nothing written.
+def test_a_candidate_naming_no_board_is_admitted_on_its_platformio_board_when_the_upstream_names_it(root, monkeypatch):
     monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Project Aura", "https://github.com/c/aura", category=None)])
-    metas = {"repos/c/aura": _meta("c/aura", stars=797, description="ESP32-S3 air-quality station with LVGL UI, MQTT, Home Assistant", rid=61),
-             "repos/c/aura/git/trees/main?recursive=1": _pio_tree()}
-    ctx, asked = _counting_ctx(root, metas, Budget(max_calls=150, clock=lambda: 0.0))
+    ctx, asked = _aura(root, {"repos/c/aura/readme": _readme(AURA_README)})
     res = stage_admit.run(ctx, budget=3, raw=_ini_raw(AURA_INI))
     assert res.admitted == 1 and "data/firmware/aura/firmware.md" in res.paths, res.summary
     recipe = (root / "data/recipes/esp32-s3-devkitc-1__aura/recipe.md").read_text()
-    assert "platformio.ini#L4" in recipe                                   # the build file line is the citation
+    assert "platformio.ini#L4" in recipe                                   # the build file line is still the citation
+    assert "Evidence check v4 PASS" in recipe                               # and the recipe carries the guard's receipt
+    assert "in its platformio.ini;" in recipe and "in its release" not in recipe
     assert asked.count("repos/c/aura/git/trees/main?recursive=1") == 1      # the gate ran once, not twice
+    assert asked.count("repos/c/aura/readme") == 1 and asked.count("repos/c/aura/releases?per_page=10") == 1
     assert "aura: board esp32-s3-devkitc-1 from platformio" in res.summary
+
+
+def test_a_build_file_board_the_upstream_never_names_is_deferred_with_nothing_written(root, monkeypatch):
+    monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Project Aura", "https://github.com/c/aura", category=None)])
+    ctx, _ = _aura(root)                                                   # no README: the description names no board
+    res = stage_admit.run(ctx, budget=3, raw=_ini_raw(AURA_INI))
+    assert res.admitted == 0 and res.rejects.get("evidence_check") == 1, res.summary
+    assert not (root / "data/firmware/aura").exists() and not (root / "data/recipes/esp32-s3-devkitc-1__aura").exists()
+    rec = memory.load(root / "jr" / "proposed_ledger.json")["by_id"]["aura"]
+    assert rec["status"] == "rejected" and rec["reason"].startswith("evidence_check: ") and rec["expires"]
+
+
+def test_a_build_file_board_whose_evidence_sources_do_not_answer_is_deferred_for_a_week(root, monkeypatch):
+    monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Project Aura", "https://github.com/c/aura", category=None)])
+    ctx, _ = _aura(root, {"repos/c/aura/readme": _readme(AURA_README), "repos/c/aura/releases?per_page=10": {"__status__": "HTTP 502"}})
+    res = stage_admit.run(ctx, budget=3, raw=_ini_raw(AURA_INI))
+    assert res.admitted == 0 and res.rejects.get("evidence_unreadable") == 1, res.summary
+    assert not (root / "data/firmware/aura").exists()
+    rec = memory.load(root / "jr" / "proposed_ledger.json")["by_id"]["aura"]
+    assert rec["status"] == "rejected" and rec["expires"].startswith("2026-09-14")     # UNRESOLVED_REJECT_DAYS after NOW
+
+
+def test_admit_judges_a_build_file_board_on_the_receipt_guards_own_sources(root):
+    """No drift: the sources admit hands the checker are byte for byte what scripts/receipt_guard.live_sources reads
+    for the same upstream, so the receipt written here is the one the tick canary re-checks."""
+    import receipt_guard
+    rels = [{"tag_name": "v1", "assets": [{"name": "aura-esp32s3.bin"}, {"name": "aura-esp32s3.bin"}, {"name": "aura.elf"}]}]
+    metas = {"repos/c/aura/readme": _readme(AURA_README), "repos/c/aura/releases?per_page=10": rels}
+    ctx, _ = _aura(root, metas)
+    mine = stage_admit._guard_sources(ctx, "c/aura", AURA_META, raw=_ini_raw(AURA_INI))
+    docs = {"repos/c/aura": {"description": AURA_META["description"], "default_branch": "main"}, **metas}
+    theirs = receipt_guard.live_sources("c/aura", api=lambda path: docs.get(path), raw=_ini_raw(AURA_INI))
+    assert mine == theirs == {"description": AURA_META["description"], "readme": AURA_README, "platformio": AURA_INI,
+                              "assets": "aura-esp32s3.bin aura.elf"}
+    assert stage_admit._guard_sources(ctx, "c/aura", AURA_META, raw=lambda url: (_ for _ in ()).throw(OSError("down"))) is None
 
 
 def test_a_build_file_naming_only_a_generic_target_is_still_no_board_evidence(root, monkeypatch):

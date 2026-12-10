@@ -265,9 +265,21 @@ A `PASS` says only that the cited upstream text targets the claimed board. The r
 
 **Step 1: the gate inside generation (owner, 2026-11-15: "algorithm must clearly improve").** The same
 check runs **before** Jr writes an edge, at both write points: the admit stage's first recipe (the board
-picked from the repo's name or description; submissions and build-file signals keep their own evidence)
+picked from the repo's name or description; a board the submitter named keeps its own evidence, the issue)
 and boardmap's `writers.plan_recipes`. The evidence is what Jr already read (description, the
 `platformio.ini` derive fetched, release asset names) plus one counted README read per candidate.
+- **A build-file board passes the guard's own check, or nothing is written (2026-12-10).** Until then a board
+  taken from the repo's `platformio.ini`, sketch or IDF project "carried its own evidence" and its recipe was
+  written with no receipt. Phase 2's guard refuses such a recipe (E1), the tick canary cannot merge it, and the
+  agent reviewer does not read tick PRs: twelve such recipes in ten PRs (#2460..#2491) held the review queue full
+  from Dec 5 to Dec 10 and every content stage was dropped. Now admit reads the SAME four sources the guard
+  re-checks (`scripts/receipt_guard.live_sources`: description, README, root `platformio.ini`, release asset
+  names) through the tick's counted readers and runs the same check. `PASS` writes the firmware and its first
+  recipe, the build-file line still the citation, the receipt in the notes. `UNCERTAIN` or `FAIL` writes nothing
+  and records `evidence_check: <reason>` (the usual TTL); sources that do not answer record
+  `evidence_unreadable` for a week (a submission is left open instead). Measured on the twelve live upstreams
+  before the change: 7 PASS, 5 FAIL ("the source never names the board"); the build-target path
+  (`scripts/check_claims.py`) would have proved 0 of 12 (unpinned platforms, boards without definitions).
 - `FAIL` → the edge is not written (admit records `evidence_check: <reason>`; boardmap lists it refused).
 - "Cardputer" named only generically beside an ADV-only source, where the Cardputer-Adv passes → the
   Cardputer-Adv edge is written instead (`writers.evidence_gate`).

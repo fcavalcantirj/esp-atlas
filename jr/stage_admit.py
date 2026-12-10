@@ -17,12 +17,14 @@ from __future__ import annotations
 
 import json
 import random
+import sys
 from datetime import datetime
 from pathlib import Path
 
 import re
 
 import admit_sources
+import autoreview
 import board_alias
 import derive
 import device_evidence
@@ -142,6 +144,38 @@ def _device_evidence(ctx, owner_repo: str, ref: str | None, raw=None) -> dict:
                                  fetch=ctx.budget.wrap(device_evidence.default_fetch, "raw"), ref=ref)
 
 
+def _guard_sources(ctx, owner_repo: str, meta: dict, raw=None) -> dict | None:
+    """The receipt guard's OWN sources for one repo (scripts/receipt_guard.live_sources: description, README,
+    root platformio.ini, release asset names), read through the tick's counted gh and raw readers, so the
+    receipt admit writes is the one the tick canary's guard re-checks on the live upstream. The repo page is
+    answered from the meta already paid for (no second call). A missing README or file is an empty source, as
+    in the guard; an endpoint that fails any other way makes the whole read None: no verdict, never a refusal."""
+    scripts = str(Path(__file__).resolve().parent.parent / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import receipt_guard  # noqa: E402  (scripts/, imported late: it imports jr/ itself)
+
+    def api(path):
+        if path == f"repos/{owner_repo}":
+            return {"description": meta.get("description"), "default_branch": meta.get("default_branch")}
+        p = ctx.gh("api", path)
+        if getattr(p, "returncode", 1) != 0:
+            if "404" in (getattr(p, "stderr", "") or ""):
+                return None
+            raise receipt_guard.Unreadable(f"gh api {path}: {(getattr(p, 'stderr', '') or '').strip()[:120]}")
+        try:
+            return json.loads(p.stdout or "null")
+        except ValueError as e:
+            raise receipt_guard.Unreadable(f"gh api {path}: {e}") from e
+
+    try:
+        return receipt_guard.live_sources(owner_repo, api=api, raw=ctx.budget.wrap(raw or derive.default_raw, "raw"))
+    except BudgetExceeded:
+        raise
+    except Exception:  # noqa: BLE001 — Unreadable or a transport error: no verdict
+        return None
+
+
 def _answer(ctx, slug: str, issue: int, text: str, close: bool = True) -> None:
     """Comment the verdict on the submission issue and close it. Dry-run: nothing."""
     if ctx.dry_run or not issue:
@@ -175,6 +209,7 @@ REJECT_TTLS = {
     device_evidence.NOT_DEVICE_FIRMWARE: memory.NO_BUILD_SIGNAL_DAYS,
     device_evidence.NEEDS_REVIEW_TARGET: memory.NO_BUILD_SIGNAL_DAYS,
     device_evidence.EVIDENCE_UNREADABLE: memory.UNRESOLVED_REJECT_DAYS,
+    "evidence_unreadable": memory.UNRESOLVED_REJECT_DAYS,   # the evidence check's sources did not answer: no verdict
 }
 
 
@@ -864,15 +899,36 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
         # The evidence gate (SPEC-jr-review-routing.md §7): a board picked from the repo's name or
         # description passes the independent check, which also reads the README (one charged call).
         # FAIL refuses the candidate; "Cardputer" named only generically next to an ADV-only README
-        # becomes the Cardputer-Adv edge. Submissions and build-file signals carry their own evidence.
+        # becomes the Cardputer-Adv edge. A submitter's named board carries its own evidence (the issue).
+        # A BUILD-FILE board (2026-12-10) passes the same check on the receipt guard's own four sources, and
+        # is written on a PASS only: twelve recipes without a receipt (#2460..#2491) held the review queue
+        # full for five days, refused by the guard (E1) and read by no machine. Nothing else is written for
+        # the candidate: the firmware waits (TTL) until its upstream names the board.
         receipt, ev_text = None, None
-        if not (evidence is not None and rec["board"] == hint_board):
-            ev_text = {"description": " ".join(x for x in (entry.get("name"), meta.get("description"),
-                                                         entry.get("description")) if x),
-                       "readme": _fetch_readme(ctx.gh, owner_repo)}
+        build_file = evidence is not None and rec["board"] == hint_board and evidence.get("kind") != "submission"
+        if build_file or evidence is None or rec["board"] != hint_board:
+            if build_file:
+                ev_text = _guard_sources(ctx, owner_repo, meta, raw=raw)
+                if ev_text is None:
+                    if issue:
+                        lines.append(f"submission #{issue}: deferred, the evidence check's sources did not answer")
+                        continue
+                    note(skip_reject(out_id, owner_repo, "evidence_unreadable: the evidence check's sources did not answer",
+                                     repo_id))
+                    continue
+            else:
+                ev_text = {"description": " ".join(x for x in (entry.get("name"), meta.get("description"),
+                                                             entry.get("description")) if x),
+                           "readme": _fetch_readme(ctx.gh, owner_repo)}
             target, receipt, refusals = writers.evidence_gate(rec["board"], ev_text, board_alias.atlas_boards(ctx.root))
             if target is None:
                 reason = "evidence_check: " + refusals[0][1].split(": ", 1)[1]
+                note(skip_reject(out_id, owner_repo, reason, repo_id, issue=issue))
+                if issue:
+                    _answer(ctx, slug, issue, _verdict_text(reason, False, False))
+                continue
+            if build_file and target == rec["board"] and writers.receipt_verdict(receipt) != autoreview.PASS:
+                reason = f"evidence_check: {receipt} (a build-file board is written on a PASS only)"
                 note(skip_reject(out_id, owner_repo, reason, repo_id, issue=issue))
                 if issue:
                     _answer(ctx, slug, issue, _verdict_text(reason, False, False))
