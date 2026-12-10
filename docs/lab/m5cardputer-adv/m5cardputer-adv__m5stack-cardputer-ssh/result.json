@@ -1,0 +1,15 @@
+{
+ "as_of": "2026-12-10",
+ "asset_url": "https://github.com/MangoX0567/M5Stack-Cardputer-SSH/releases/download/v1.0.0/M5Stack-Cardputer-SSH-full.bin",
+ "board": "m5cardputer-adv",
+ "board_serial": "70:AF:09:DF:B4:FC",
+ "capture_seconds": 30,
+ "log": "20261210T235110Z.log",
+ "offset": "0x0",
+ "recipe": "m5cardputer-adv__m5stack-cardputer-ssh",
+ "resets": 24,
+ "run": "20261210T235110Z",
+ "sha256": "6c4678ba3303d7e68ca503bb1aa31d06154b0539c76c6953e84492fbcad39c98",
+ "status": "broken",
+ "version": "v1.0.0"
+}
