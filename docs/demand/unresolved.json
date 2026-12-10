@@ -19,19 +19,19 @@
     "pages": 7,
     "source": "outcomes-2026-12-06.json"
    },
-   "impressions": 64,
+   "impressions": 62,
    "clicks": 1,
-   "ctr": 0.0156,
-   "position": 9.5,
+   "ctr": 0.0161,
+   "position": 9.6,
    "events": null,
    "zero_result": null,
-   "weight": 59.85,
+   "weight": 58.56,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/area512",
    "first_seen": "2026-11-08",
-   "last_seen": "2026-12-09"
+   "last_seen": "2026-12-10"
   },
   {
    "term": "teamnerdminer@getalby.com",
@@ -63,7 +63,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/nerdminer-v2",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-09"
+   "last_seen": "2026-12-10"
   },
   {
    "term": "esp32 firmware",
@@ -102,7 +102,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-09"
+   "last_seen": "2026-12-10"
   },
   {
    "term": "esp32 firmware list",
@@ -141,7 +141,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware",
    "first_seen": "2026-12-06",
-   "last_seen": "2026-12-09"
+   "last_seen": "2026-12-10"
   },
   {
    "term": "esp c6",
@@ -173,7 +173,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/parts/esp32-c6",
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-09"
+   "last_seen": "2026-12-10"
   },
   {
    "term": "keeloq_mfcodes",
@@ -205,7 +205,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/flipper-zero-esp32-adv",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-12-09"
+   "last_seen": "2026-12-10"
   },
   {
    "term": "esp32 groovebox",
@@ -244,7 +244,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/microgroove",
    "first_seen": "2026-12-01",
-   "last_seen": "2026-12-09"
+   "last_seen": "2026-12-10"
   }
  ]
 }
