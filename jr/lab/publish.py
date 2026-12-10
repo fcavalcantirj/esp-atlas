@@ -56,9 +56,16 @@ def apply_tested(text: str, result: dict, url: str) -> str:
     fm = yaml.safe_load("\n".join(lines)) or {}
     asset = result["asset_url"]
     flash = fm.get("flash") or {}
-    add_rail = not flash.get("bin_url")
-    if not add_rail and (flash["bin_url"] != asset or str(flash.get("offset", "0x0")) != result["offset"]):
+    has_rail = bool(flash.get("bin_url"))
+    if has_rail and (flash["bin_url"] != asset or str(flash.get("offset", "0x0")) != result["offset"]):
         raise RailConflict(f"{fm.get('id')}: flash.bin_url is {flash['bin_url']}, not the tested asset")
+    # A broken result publishes no flash path (2026-12-10): the site blocks installs on the recipe's `status` only, so a
+    # rail beside `tested.status: broken` is an install button for an image the lab watched boot-loop (#2389, #2392).
+    # `boots` adds the rail when the recipe has none; `broken` adds nothing, and `broken` on a recipe that already
+    # carries this rail is a named refusal: the lab never retracts a rail a person or an earlier boot put there.
+    if result["status"] == "broken" and has_rail:
+        raise RailConflict(f"{fm.get('id')}: tested broken on an existing rail {flash['bin_url']}; a person decides")
+    add_rail = result["status"] == "boots" and not has_rail
     if add_rail and flash.get("offset") not in (None, result["offset"]):
         raise RailConflict(f"{fm.get('id')}: flash.offset is {flash.get('offset')}, not {result['offset']}")
     old = _block(lines, "tested")

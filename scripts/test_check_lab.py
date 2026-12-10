@@ -53,10 +53,28 @@ def test_a_true_boots_record_passes():
     assert r["result"] == check_lab.PASS, r
 
 
+RAIL = f"  bin_url: {ASSET}\n  offset: '0x0'\n"
+RAIL_ROW = f"- field: flash.bin_url\n  url: {ASSET}\n  verified: '2026-12-01'\n"
+BROKEN_NO_RAIL = HEAD.replace("status: boots", "status: broken").replace(RAIL, "").replace(RAIL_ROW, "")
+
+
 def test_a_broken_record_passes_when_the_log_shows_the_loop():
-    head = HEAD.replace("status: boots", "status: broken")
-    r = check(head=head, table={ASSET: IMAGE, LOGURL: log_text("broken", capture=LOOP)})
+    assert "bin_url" not in BROKEN_NO_RAIL.split("tested:")[0] and "flash.bin_url" not in BROKEN_NO_RAIL
+    r = check(head=BROKEN_NO_RAIL, table={ASSET: IMAGE, LOGURL: log_text("broken", capture=LOOP)})
     assert r["result"] == check_lab.PASS, r
+
+
+def test_a_broken_record_that_carries_a_flash_path_fails_whoever_put_it_there():
+    """2026-12-10: #2389 and #2392 added `flash.bin_url` beside `tested.status: broken`. The site blocks installs on the
+    recipe's `status` only, so that is an install button for an image the lab watched boot-loop. The writer no longer
+    adds the rail; this check refuses the head itself, a rail the lab added or one that was already there alike."""
+    head = HEAD.replace("status: boots", "status: broken")                        # the lab's rail, matching the asset
+    r = check(head=head, table={ASSET: IMAGE, LOGURL: log_text("broken", capture=LOOP)})
+    assert r["result"] == check_lab.FAIL and "broken result never carries a flash path" in r["problems"][0]
+    already = BASE.replace("  method: release-bin\n", "  method: release-bin\n" + RAIL)   # a rail already on main
+    head = BROKEN_NO_RAIL.replace("  method: release-bin\n", "  method: release-bin\n" + RAIL)
+    r = check(base=already, head=head, table={ASSET: IMAGE, LOGURL: log_text("broken", capture=LOOP)})
+    assert r["result"] == check_lab.FAIL and "broken result never carries a flash path" in r["problems"][0]
 
 
 def test_a_status_the_log_does_not_show_fails():

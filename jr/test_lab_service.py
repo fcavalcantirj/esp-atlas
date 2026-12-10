@@ -67,6 +67,32 @@ def test_a_retest_replaces_tested_and_only_appends_sources():
     assert second.count("- field: tested.log_url") == 2                            # history kept, append-only
 
 
+def test_a_broken_result_writes_tested_and_no_flash_path():
+    """2026-12-10: #2389/#2392 carried a release-bin rail beside `tested.status: broken`; the site blocks installs on the
+    recipe's `status` only. A broken result now adds `tested` and its two sources rows, never a rail, and main's own
+    check_lab passes the head."""
+    broken = {**RESULT, "status": "broken", "resets": 24}
+    log_url = publish.log_url("a" * 40, broken)
+    head = publish.apply_tested(BASE, broken, log_url)
+    assert "status: 'broken'" in head and "bin_url" not in head and "flash.bin_url" not in head
+    assert head.count("- field: tested.") == 2 and "flash:\n  method: release-bin\n" in head       # the base's flash block untouched
+    loop = (JR / "fixtures" / "lab" / "cardputer-adv-corrupted-bootloop.log").read_text()
+    log = log_text().replace("status boots resets 1", "status broken resets 24").replace(CLEAN, loop)
+    r = check_lab.check_recipe(BASE, head, boards=BOARDS, fetch=lambda url: {ASSET: IMAGE, log_url: log.encode()}[url])
+    assert r["result"] == check_lab.PASS, r
+
+
+def test_a_broken_result_on_a_recipe_that_already_carries_this_rail_is_refused():
+    """The lab never retracts a rail a person (or an earlier boot) put there: broken on an existing rail is parked
+    (RailConflict), the daily lab line names it, a person decides."""
+    railed = BASE.replace("  method: release-bin\n", f"  method: release-bin\n  bin_url: {ASSET}\n  offset: '0x0'\n")
+    broken = {**RESULT, "status": "broken", "resets": 24}
+    with pytest.raises(publish.RailConflict, match="broken on an existing rail"):
+        publish.apply_tested(railed, broken, publish.log_url("a" * 40, broken))
+    boots = publish.apply_tested(railed, RESULT, publish.log_url("a" * 40, RESULT))           # boots on that rail: fine
+    assert "status: 'boots'" in boots and boots.count("bin_url") == 1
+
+
 def test_a_recipe_whose_rail_is_another_asset_is_not_rewritten():
     other = BASE.replace("  method: release-bin\n", "  method: release-bin\n  bin_url: https://github.com/x/y/releases/download/1/z.bin\n")
     with pytest.raises(publish.RailConflict):
