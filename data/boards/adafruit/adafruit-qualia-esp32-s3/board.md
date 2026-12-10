@@ -33,6 +33,7 @@ notes:
 getting_started: https://learn.adafruit.com/adafruit-qualia-esp32-s3-for-rgb666-displays
 images:
   pinout: https://cdn-learn.adafruit.com/assets/assets/000/124/795/original/circuitpython_Pinouts.jpg?1696267315
+  photo: https://www.adafruit.com/images/480x360/5800-06.jpg
 download_mode:
   mode: manual
   steps: 'Entering the ROM bootloader is easy. Complete the following steps. Before
@@ -62,6 +63,9 @@ sources:
   url: https://learn.adafruit.com/adafruit-qualia-esp32-s3-for-rgb666-displays/factory-reset
   verified: '2026-12-07'
 - field: dimensions_mm
+  url: https://www.adafruit.com/product/5800
+  verified: '2026-12-10'
+- field: images
   url: https://www.adafruit.com/product/5800
   verified: '2026-12-10'
 ---
