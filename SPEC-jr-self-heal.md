@@ -164,7 +164,7 @@ tick canary, four a day since 2026-11-21). One the guard cannot vouch for used t
 25 to 38 hours old, on Nov 19). `jr/chores.py expire_tick_prs`, every tick: a `jr/tick-*` PR labelled
 `jr-review`, open 72 h (`EXPIRE_HOURS`), is checked by the same guard once more (branch fetched, live
 upstream); when it still cannot vouch for it, Jr closes the PR with the guard's reasons, at most two a tick,
-oldest first. The close is a timeout, never a veto: the `jr-timeout` label, then the coordinator marker with
+oldest first. Every expired PR is judged until two are closed, so an unreadable or eligible oldest PR never keeps the younger ones open. The close is a timeout, never a veto: the `jr-timeout` label, then the coordinator marker with
 `reason=expired`, then the close, each step checked; `jr/pending_prs.py` holds what it proposed for 7 days, so the
 same unverifiable thing is not proposed every hour. An eligible PR is never closed (it waits for the canary's daily
 slot); an unreadable git or upstream, or a label or marker that fails, closes nothing. The label goes through

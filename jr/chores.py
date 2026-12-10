@@ -378,14 +378,17 @@ def _guard(repo, *, base, head, branch):
 
 def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=None) -> dict:
     """Close the review-routed tick PRs older than EXPIRE_HOURS that the receipt guard still cannot vouch for:
-    at most EXPIRE_PER_TICK a tick, oldest first. {"closed", "kept" (eligible), "unreadable"}."""
+    at most EXPIRE_PER_TICK closes a tick, oldest first. Every expired PR is judged until that many are closed: an
+    unreadable or eligible oldest one never keeps the younger ones open. {"closed", "kept" (eligible), "unreadable"}."""
     guard, fetch = guard or _guard, fetch or _fetch_branch
     out = {"closed": [], "kept": [], "unreadable": []}
     old = sorted((p for p in prs if kinds.kind_of(str(p.get("headRefName") or "")) == "tick"
                   and kinds.REVIEW_LABEL in _labels(p) and not p.get("isDraft") and not p.get("isCrossRepository")
                   and p.get("baseRefName") == "main" and _hours_since(p.get("createdAt"), now) >= EXPIRE_HOURS),
                  key=lambda p: (str(p.get("createdAt") or ""), p["number"]))
-    for p in old[:EXPIRE_PER_TICK]:
+    for p in old:
+        if len(out["closed"]) >= EXPIRE_PER_TICK:
+            break
         n, branch = p["number"], p["headRefName"]
         try:
             fetch(branch)
@@ -664,13 +667,15 @@ def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False
         acted = {n for n, _ in retries["update_branch"] + retries["rerun"]}
         expired = expire_tick_prs(gh, [p for p in rest if p.get("number") not in acted], now, False)
         snaps = refresh_snapshots(gh, slug, [p for p in rest if p.get("number") not in acted], store, now, False)
-        recorded = []
+        recorded, gave_up_open = [], []
         for v in wanted:
             rec = store.record(v, now)
             if rec:
                 recorded.append(rec["id"])
                 if rec["state"] == "abandoned" and ci_watch.is_pr_fix(rec):
-                    _give_up_on_pr(gh, rec)
+                    ev = rec["context"].get("evidence") or {}
+                    if not _give_up_on_pr(gh, rec) and str(ev.get("pr_branch") or "").startswith(kinds.HEAL_PREFIX):
+                        gave_up_open.append(ev.get("pr"))      # a heal PR whose label, marker or close failed
         progress = store.pr_fix_progress({p["number"]: p.get("headRefOid") for p in prs},
                                          {v.check for v in wanted if ci_watch.is_pr_fix(v.check)},
                                          _closed(gh, store, {p["number"] for p in prs}), now)
@@ -680,6 +685,10 @@ def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False
         if expired["closed"]:
             warnings.append("tick PR expiry closed " + ", ".join(f"#{n}" for n in expired["closed"])
                             + f" ({EXPIRE_HOURS} h, not eligible: a 7-day hold, not a veto)")
+        if gave_up_open:
+            warnings.append("heal: gave up on " + ", ".join(f"#{n}" for n in gave_up_open)
+                            + " but the PR is still open (the label, the marker or the close failed; nobody retries"
+                            + f" it for {ci_watch.ABANDON_DAYS} days)")
         if expired["unreadable"]:
             warnings.append("tick PR expiry could not close " + ", ".join(f"#{n}" for n in expired["unreadable"])
                             + " (git, the guard, the label, the marker or the close failed; the next tick tries again)")

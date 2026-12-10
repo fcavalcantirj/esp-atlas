@@ -1071,6 +1071,26 @@ def test_an_unreadable_upstream_or_fetch_never_closes_anything(tmp_path):
     assert out == {"closed": [], "kept": [], "unreadable": [1839]} and gh.closed() == []
 
 
+def test_an_unreadable_or_eligible_oldest_pr_never_starves_the_ones_behind_it(tmp_path):
+    """Outside review 2026-12-10: only the two oldest were ever looked at, so one unreadable or eligible head kept
+    every younger expired PR open for good. Every expired PR is judged, oldest first; still at most two closes."""
+    prs = [review_tick(n, created=f"2026-11-1{n}T10:00:00Z") for n in (1, 2, 3, 4, 5)]
+    verdicts = {prs[0]["headRefName"]: RuntimeError("HTTP 502"), prs[1]["headRefName"]: []}
+    verdicts.update({p["headRefName"]: ["E1 no receipt"] for p in prs[2:]})
+    gh = ExpGh(prs)
+    out, fetched = expire(gh, verdicts)
+    assert out == {"closed": [3, 4], "kept": [2], "unreadable": [1]} and gh.closed() == [3, 4]
+    assert fetched == [p["headRefName"] for p in prs[:4]]           # stops once two are closed
+
+
+def test_a_failed_close_never_uses_up_a_close_of_the_tick(tmp_path):
+    prs = [review_tick(n, created=f"2026-11-1{n}T10:00:00Z") for n in (1, 2, 3)]
+    gh = ExpGh(prs)
+    gh.close_ok = False
+    out, _ = expire(gh, {p["headRefName"]: ["E1 no receipt"] for p in prs})
+    assert out["closed"] == [] and out["unreadable"] == [1, 2, 3]
+
+
 def test_only_review_routed_tick_prs_of_this_repo_on_main_are_ever_closed(tmp_path):
     bad = ["E1 no receipt"]
     prs = [review_tick(1, labels=()),                                     # AUTO route: merges itself
@@ -1403,6 +1423,24 @@ def test_the_chores_say_which_tick_prs_the_expiry_closed_and_which_it_could_not(
     stuck.rest_ok = False
     bad = chores.run(stuck, _store(tmp_path / "b"), NOW, slug="o/r")
     assert any("tick PR expiry could not close #1828" in w and "the close" in w for w in bad["warnings"]), bad["warnings"]
+
+
+def test_a_heal_give_up_that_leaves_its_pr_open_is_said_in_the_tick_line(tmp_path, monkeypatch):
+    """Outside review 2026-12-10: run() dropped _give_up_on_pr's result, and ci_watch then holds the incident for
+    its abandon days, so a heal PR whose close failed sat open with nothing said."""
+    rec = {"id": "r1", "state": "abandoned", **_abandoned("jr/heal-acdad64deee3", n=2174)}
+    monkeypatch.setattr(chores, "plan", lambda gh, slug, prs: [SimpleNamespace(check="pr-fix")])
+    monkeypatch.setattr(chores.ci_watch, "is_pr_fix", lambda x: True)
+    store = _store(tmp_path)
+    monkeypatch.setattr(store, "record", lambda v, now: rec)
+    stuck = ExpGh([])
+    stuck.close_ok = False
+    out = chores.run(stuck, store, NOW, slug="o/r")
+    assert any("gave up on #2174" in w and "still open" in w for w in out["warnings"]), out
+    fine = _store(tmp_path / "b")
+    monkeypatch.setattr(fine, "record", lambda v, now: rec)
+    ok = chores.run(ExpGh([]), fine, NOW, slug="o/r")
+    assert not any("gave up on" in w for w in ok["warnings"]), ok
 
 
 def test_backfill_and_build_target_prs_are_never_expired_here_their_owner_is_jr_data_merge(tmp_path):
