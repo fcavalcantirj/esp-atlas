@@ -41,6 +41,10 @@ download_mode:
     Press and hold the BOOT/DFU button down. Don''t let go of it yet! Press and release
     the Reset button. You should still have the BOOT/DFU button pressed while you
     do this. Now you can release the BOOT/DFU button'
+dimensions_mm:
+- 57.3
+- 44.4
+- 7.1
 sources:
 - field: '*'
   url: https://learn.adafruit.com/adafruit-qualia-esp32-s3-for-rgb666-displays
@@ -57,6 +61,9 @@ sources:
 - field: download_mode
   url: https://learn.adafruit.com/adafruit-qualia-esp32-s3-for-rgb666-displays/factory-reset
   verified: '2026-12-07'
+- field: dimensions_mm
+  url: https://www.adafruit.com/product/5800
+  verified: '2026-12-10'
 ---
 
 # Adafruit Qualia ESP32-S3 for RGB-666 Displays
