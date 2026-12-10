@@ -338,8 +338,7 @@ def _give_up_on_pr(gh, rec: dict) -> bool:
         return False
     if not _ok(gh("pr", "comment", str(n), "--body", f"{kinds.TIMEOUT_MARKER}\n{pending_prs.GAVE_UP_REASON}\n{text}")):
         return False
-    gh("pr", "close", str(n))
-    return True
+    return _ok(gh("pr", "close", str(n)))
 
 
 # --- Jr's own tick PRs never wait for a person ----------------------------------------------------------------
@@ -407,7 +406,9 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
             if not _ok(gh("pr", "comment", str(n), "--body", body)):
                 out["unreadable"].append(n)              # no marker, no timeout: closing now would be a veto
                 continue
-            gh("pr", "close", str(n))
+            if not _ok(gh("pr", "close", str(n))):
+                out["unreadable"].append(n)              # labelled and marked, still open: the next tick judges it again
+                continue
         out["closed"].append(n)
     return out
 
@@ -681,7 +682,7 @@ def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False
                             + f" ({EXPIRE_HOURS} h, not eligible: a 7-day hold, not a veto)")
         if expired["unreadable"]:
             warnings.append("tick PR expiry could not close " + ", ".join(f"#{n}" for n in expired["unreadable"])
-                            + " (git, the guard, the label or the marker failed; the next tick tries again)")
+                            + " (git, the guard, the label, the marker or the close failed; the next tick tries again)")
         return {"status": "ok", "recorded": recorded, "labels_created": ensure_labels(gh, store, now),
                 "warnings": warnings,
                 "reruns": [n for n, _ in reds["reruns"]],
