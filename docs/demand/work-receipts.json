@@ -3403,7 +3403,7 @@
    "branch": "jr/research-resolver-e9cb2fbb1640a9f98bc97d1f",
    "term": "resolver adafruit download_mode",
    "phase": "research",
-   "state": "reserved",
+   "state": "abandoned",
    "started_on": "2026-12-08",
    "source": "gauge_gap",
    "linked_work": [],
@@ -3438,6 +3438,67 @@
       "adafruit-feather-esp32-s2",
       "adafruit-qt-py-esp32",
       "adafruit-qt-py-esp32-c3"
+     ],
+     "report_date": "2026-12-07"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-12-07",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   },
+   "resolution": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-08)",
+    "closed_on": "2026-12-10",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
+   }
+  },
+  {
+   "key": "resolver-05eabd48e04871dd83c7285d",
+   "branch": "jr/research-resolver-05eabd48e04871dd83c7285d",
+   "term": "resolver adafruit form_factor",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-10",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "form_factor",
+    "missing": 3,
+    "records": 26,
+    "boards": [
+     "adafruit-sparkle-motion",
+     "adafruit-sparkle-motion-mini",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-12-07"
+   },
+   "candidate": {
+    "term": "resolver adafruit form_factor",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-12-07",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "adafruit",
+     "field": "form_factor",
+     "missing": 3,
+     "records": 26,
+     "boards": [
+      "adafruit-sparkle-motion",
+      "adafruit-sparkle-motion-mini",
+      "adafruit-sparkle-motion-stick"
      ],
      "report_date": "2026-12-07"
     }
