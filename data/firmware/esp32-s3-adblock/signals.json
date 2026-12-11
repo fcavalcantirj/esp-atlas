@@ -1,0 +1,189 @@
+{
+ "calls": 11,
+ "errors": 0,
+ "fetched": "2026-12-11",
+ "notes": [],
+ "ref": "main",
+ "repo": "denzilrdz/esp32-s3-adblock",
+ "resolved": {
+  "boards": [],
+  "socs": [
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "actions",
+   "blocklist",
+   "c-cpp",
+   "dns_query",
+   "dns_response",
+   "esp32-s3-devkitc-1",
+   "factory-esp32s3",
+   "firmware-esp32s3",
+   "javascript-typescript",
+   "python",
+   "rules",
+   "settings",
+   "stream"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "factory-esp32s3-v0.8.2.bin",
+    "release": "v0.8.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "factory-esp32s3",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/releases/download/v0.8.2/factory-esp32s3-v0.8.2.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-esp32s3-v0.8.2.bin",
+    "release": "v0.8.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-esp32s3",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/releases/download/v0.8.2/firmware-esp32s3-v0.8.2.bin"
+  },
+  {
+   "extra": {
+    "env": "esp32s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 35,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/blob/main/platformio.ini#L35"
+  },
+  {
+   "extra": {
+    "env": "esp32s3_selftest",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 35,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/blob/main/platformio.ini#L35"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/codeql.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "actions",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/blob/main/.github/workflows/codeql.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/codeql.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "c-cpp",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/blob/main/.github/workflows/codeql.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/codeql.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "javascript-typescript",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/blob/main/.github/workflows/codeql.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/codeql.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "python",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/blob/main/.github/workflows/codeql.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/fuzz.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "dns_query",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/blob/main/.github/workflows/fuzz.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/fuzz.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "dns_response",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/blob/main/.github/workflows/fuzz.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/fuzz.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "stream",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/blob/main/.github/workflows/fuzz.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/fuzz.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "blocklist",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/blob/main/.github/workflows/fuzz.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/fuzz.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "settings",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/blob/main/.github/workflows/fuzz.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/fuzz.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "rules",
+   "url": "https://github.com/denzilrdz/esp32-s3-adblock/blob/main/.github/workflows/fuzz.yml"
+  }
+ ]
+}
