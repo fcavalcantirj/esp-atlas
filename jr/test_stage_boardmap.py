@@ -420,3 +420,43 @@ def test_select_firmware_does_not_count_a_removed_recipe_as_missing(root):
         "resolved": {"boards": ["m5stick-cplus2"], "socs": [], "unresolved": []}}))
     _override(root, "full", "m5cardputer__full", "m5nanoc6__full")      # both of full's boards were removed
     assert sb.select_firmware(root, 1, NOW) == ["other"]                 # full has 0 missing, other has 1
+
+
+# --- boardmap names every refused edge and counts it by its own kind (SPEC-jr-review-routing.md §7) ----
+# 2026-12-11: every refusal but a chip clash was counted `no_soc` and the line named none, so meshtastic's DOIT
+# edge (refused by the evidence check: its build files use the DOIT id only as the base of other products) read
+# as a missing chip in the tick PR's "Skipped" counts.
+
+@pytest.mark.parametrize("why,kind", [
+    ("evidence check v3: named: the source never names esp32-doit-devkit-v1", "evidence_check"),
+    ("evidence check v3: sibling: the source names only the Cardputer-Adv; wrote m5stack-cardputer-adv instead",
+     "evidence_check"),
+    ("signal chip esp32s3 disagrees with the board's esp32", "chip_clash"),
+    ("removed by a person: jr/overrides/marauder__edges.json", "removed_by_person"),
+    ("edge override jr/overrides/marauder__edges.json is unreadable: a person decides", "override_unreadable"),
+    ("board has no catalogued soc", "no_soc"),
+    ("a reason no writer gives today", "refused"),
+])
+def test_refusal_kind_names_each_writer_reason(why, kind):
+    assert sb.refusal_kind(why) == kind
+
+
+def test_stage_run_names_a_refused_edge_and_counts_it_by_its_kind(root):
+    _override(root, "marauder", "m5cardputer__marauder")
+    res = sb.run(ctx(root), budget=1, raw=fake_raw)
+    assert res.rejects == {"removed_by_person": 1}
+    assert "refused m5cardputer (removed_by_person)" in res.summary
+
+
+def test_stage_run_counts_an_evidence_refusal_as_evidence_check_not_no_soc(root, monkeypatch):
+    real = sb.map_one
+
+    def refusing(fid, **kw):
+        r = real(fid, **kw)
+        r["refused"] = list(r["refused"]) + [("esp32-doit-devkit-v1",
+                                              "evidence check v3: named: the source never names esp32-doit-devkit-v1")]
+        return r
+    monkeypatch.setattr(sb, "map_one", refusing)
+    res = sb.run(ctx(root), budget=1, raw=fake_raw)
+    assert res.rejects == {"evidence_check": 1}
+    assert "refused esp32-doit-devkit-v1 (evidence_check)" in res.summary
