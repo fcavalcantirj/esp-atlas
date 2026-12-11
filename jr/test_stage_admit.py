@@ -960,11 +960,13 @@ def test_a_readme_endpoint_that_fails_without_a_404_is_unreadable_not_missing(ro
     assert res.admitted == 0 and not (root / "data/firmware/aura").exists()
 
 
-def test_an_empty_successful_reply_is_unreadable_not_missing(root, monkeypatch):
-    """gh exiting 0 with no body is not a 404: read as missing, the README that alone names the board would turn a
-    bad reply into a FAIL kept for the usual TTL; it is the seven-day evidence_unreadable instead."""
+@pytest.mark.parametrize("body", ["", "null", "not json"])
+def test_an_empty_successful_reply_is_unreadable_not_missing(root, monkeypatch, body):
+    """gh exiting 0 with no body, a JSON null or no JSON is not a 404: only a reported 404 is a missing source. Read as
+    missing, the README that alone names the board would turn a bad reply into a FAIL kept for the usual TTL; it is the
+    seven-day evidence_unreadable instead."""
     monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Project Aura", "https://github.com/c/aura", category=None)])
-    ctx, _ = _aura(root, {"repos/c/aura/readme": {"__body__": ""}, "repos/c/aura/releases?per_page=10": []})
+    ctx, _ = _aura(root, {"repos/c/aura/readme": {"__body__": body}, "repos/c/aura/releases?per_page=10": []})
     res = stage_admit.run(ctx, budget=3, raw=_ini_raw(AURA_INI))
     assert res.rejects.get("evidence_unreadable") == 1 and not res.rejects.get("evidence_check"), res.summary
     assert res.admitted == 0 and not (root / "data/firmware/aura").exists()

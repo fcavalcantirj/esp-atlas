@@ -165,9 +165,12 @@ def _guard_sources(ctx, owner_repo: str, meta: dict, raw=None) -> dict | None:
                 return None
             raise receipt_guard.Unreadable(f"gh api {path}: {(getattr(p, 'stderr', '') or '').strip()[:120]}")
         try:
-            return json.loads(p.stdout or "")     # an empty successful reply is unreadable, never a missing file
+            doc = json.loads(p.stdout or "")
         except ValueError as e:
             raise receipt_guard.Unreadable(f"gh api {path}: {e}") from e
+        if doc is None:     # None is the reported 404's answer only: an empty, null or non-JSON success is unreadable
+            raise receipt_guard.Unreadable(f"gh api {path}: a successful reply with no document")
+        return doc
 
     try:
         return receipt_guard.live_sources(owner_repo, api=api, raw=ctx.budget.wrap(raw or derive.default_raw, "raw"))
