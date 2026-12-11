@@ -17,7 +17,7 @@ import device_evidence
 import stage_admit
 import tools
 from budget import Budget
-from test_stage_admit import REPO, NOW, _counting_ctx, _entry, _meta, _pio_tree, root  # noqa: F401 — `root` is a fixture
+from test_stage_admit import REPO, NOW, _counting_ctx, _entry, _meta, _pio_tree, _readme, root  # noqa: F401 — `root` is a fixture
 
 pytestmark = pytest.mark.usefixtures("esp_sketch_raw")
 
@@ -97,11 +97,13 @@ def test_a_board_search_hit_is_admitted_with_its_first_recipe_on_that_board(root
     assert board == "lolin-s3"
     metas = {_search_path(name): _hits("c/stage"),
              "repos/c/stage": _meta("c/stage", stars=80, description="An ESP32-S3 stage light controller", rid=71),
-             "repos/c/stage/git/trees/main?recursive=1": _pio_tree()}
+             "repos/c/stage/git/trees/main?recursive=1": _pio_tree(),
+             "repos/c/stage/readme": _readme("Built for the LOLIN S3 (also builds for the DevKitC).")}   # the guard's receipt (2026-12-10)
     ctx, asked = _counting_ctx(root, metas, Budget(max_calls=150, clock=lambda: 0.0))
     res = stage_admit.run(ctx, budget=3, raw=_raw(TWO_BOARDS_INI))
     assert res.admitted == 1, res.summary
-    assert (root / "data/recipes/lolin-s3__stage/recipe.md").exists()
+    recipe = root / "data/recipes/lolin-s3__stage/recipe.md"
+    assert recipe.exists() and "Evidence check v4 PASS" in recipe.read_text()
     assert not (root / "data/recipes/esp32-s3-devkitc-1__stage").exists()
     assert "stage: +record (source: discover:lolin-s3)" in res.summary
     assert "discover: lolin-s3 (1 hits)" in res.summary
@@ -114,7 +116,8 @@ def test_without_build_evidence_naming_the_board_the_recipe_is_todays_choice(roo
     _board, name = admit_sources.discover_slot(NOW, admit_sources.discover_boards(root, NOW))
     metas = {_search_path(name): _hits("c/stage"),
              "repos/c/stage": _meta("c/stage", stars=80, description="An ESP32-S3 stage light controller", rid=71),
-             "repos/c/stage/git/trees/main?recursive=1": _pio_tree()}
+             "repos/c/stage/git/trees/main?recursive=1": _pio_tree(),
+             "repos/c/stage/readme": _readme("Runs on an ESP32-S3-DevKitC-1.")}            # the guard's receipt (2026-12-10)
     ctx, _ = _counting_ctx(root, metas, Budget(max_calls=150, clock=lambda: 0.0))
     res = stage_admit.run(ctx, budget=3, raw=_raw(DEVKIT_ONLY_INI))
     assert res.admitted == 1 and (root / "data/recipes/esp32-s3-devkitc-1__stage/recipe.md").exists(), res.summary
@@ -127,7 +130,8 @@ def test_a_launcher_candidate_keeps_todays_choice(root, monkeypatch, live_discov
     _board, name = admit_sources.discover_slot(NOW, admit_sources.discover_boards(root, NOW))
     metas = {_search_path(name): _hits(),
              "repos/c/stage": _meta("c/stage", stars=80, description="An ESP32-S3 stage light controller", rid=71),
-             "repos/c/stage/git/trees/main?recursive=1": _pio_tree()}
+             "repos/c/stage/git/trees/main?recursive=1": _pio_tree(),
+             "repos/c/stage/readme": _readme("Runs on an ESP32-S3-DevKitC-1.")}            # the guard's receipt (2026-12-10)
     ctx, _ = _counting_ctx(root, metas, Budget(max_calls=150, clock=lambda: 0.0))
     res = stage_admit.run(ctx, budget=3, raw=_raw(TWO_BOARDS_INI))
     assert res.admitted == 1 and (root / "data/recipes/esp32-s3-devkitc-1__stage/recipe.md").exists(), res.summary

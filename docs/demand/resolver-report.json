@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-07",
+ "date": "2026-12-11",
  "complete": true,
  "records": [
   {
@@ -36,8 +36,8 @@
     "adafruit-sparkle-motion-mini",
     "adafruit-sparkle-motion-stick"
    ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
+   "demand_impressions": 131,
+   "ranks_poorly": 1
   },
   {
    "vendor": "m5stack",
@@ -205,26 +205,6 @@
   },
   {
    "vendor": "adafruit",
-   "field": "dimensions_mm",
-   "missing": 10,
-   "records": 26,
-   "boards": [
-    "adafruit-feather-esp32-c6",
-    "adafruit-feather-esp32-s3-no-psram",
-    "adafruit-feather-esp32-s3-reverse-tft",
-    "adafruit-funhouse",
-    "adafruit-magtag",
-    "adafruit-metro-esp32-s3",
-    "adafruit-pycamera-s3",
-    "adafruit-qt-py-esp32",
-    "adafruit-qualia-esp32-s3",
-    "adafruit-sparkle-motion-stick"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
-  },
-  {
-   "vendor": "adafruit",
    "field": "usb_serial",
    "missing": 8,
    "records": 26,
@@ -258,6 +238,23 @@
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
+  },
+  {
+   "vendor": "adafruit",
+   "field": "dimensions_mm",
+   "missing": 7,
+   "records": 26,
+   "boards": [
+    "adafruit-feather-esp32-c6",
+    "adafruit-feather-esp32-s3-no-psram",
+    "adafruit-feather-esp32-s3-reverse-tft",
+    "adafruit-metro-esp32-s3",
+    "adafruit-pycamera-s3",
+    "adafruit-qt-py-esp32",
+    "adafruit-sparkle-motion-stick"
+   ],
+   "demand_impressions": 131,
+   "ranks_poorly": 1
   },
   {
    "vendor": "lilygo",
@@ -492,8 +489,8 @@
     "adafruit-qt-py-esp32",
     "adafruit-qt-py-esp32-c3"
    ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
+   "demand_impressions": 131,
+   "ranks_poorly": 1
   },
   {
    "vendor": "dfrobot",
@@ -746,6 +743,6 @@
  "counts": {
   "vendors": 17,
   "gaps": 44,
-  "boards_missing_total": 299
+  "boards_missing_total": 296
  }
 }
