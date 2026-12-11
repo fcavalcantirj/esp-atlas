@@ -259,7 +259,9 @@ that's a coverage hole to close, not a silent gap.
       `seen`/`rejected` record **with `expires`** is copied when this ledger lacks it or holds an older
       unprotected one that is not a live owner-review decision. Since 2026-12-11 that includes a record
       with a `review` block (a "no ESP target stated" decision, `SPEC-jr-review-routing.md` §5): it rides
-      an AUTO tick PR, which `review_memory.reconcile` (labelled PRs only) never reads. What the
+      an AUTO tick PR, which `review_memory.reconcile` (labelled PRs only) never reads. Such a record also
+      replaces a live owner-review decision in this ledger when it is newer and taken on a different
+      evidence revision (§5 reconsiders once on new evidence); nothing else replaces one. What the
       older record knew is kept as `memory._write` keeps it: its history and itself go into `history`,
       aliases are unioned (#1705 review, 2026-11-14). Never over a merged, proposed or permanent
       record, never under a repo id another protected record owns: `memory._write`'s refusals, so

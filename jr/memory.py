@@ -444,7 +444,11 @@ def _carry_refusal(led: dict, view: dict, fid, rec, now: datetime) -> str | None
     if is_protected(ours):
         return "protected"
     if ours is not None and ours.get("review") and ours.get("status") != "expired" and not is_expired(ours, now):
-        return "live owner-review decision here"   # review_memory owns it; it is replaced only through _write
+        # replaced only through _write, or (2026-12-11) by a newer decision on the same question taken on
+        # different evidence: §5 reconsiders once on new evidence, and that raise rides an AUTO PR that
+        # review_memory.reconcile never reads. The timestamp rule below still requires it to be newer.
+        if not (rec.get("review") and rec["review"].get("evidence_rev") != ours["review"].get("evidence_rev")):
+            return "live owner-review decision here"
     if ours is not None:
         mine, theirs = _parse(ours.get("timestamp")), _parse(rec.get("timestamp"))
         if theirs is None or (mine is not None and _aware(mine) >= _aware(theirs)):
@@ -489,7 +493,9 @@ def carry_decisions(sources, path: Path | None = None, now: datetime | None = No
     `rejected` decision WITH `expires`, and either this ledger lacks it or holds an older unprotected one
     that is not a live owner-review decision. A record with a `review` block (a "no ESP target stated"
     question) is carried too since 2026-12-11: it rides a tick PR that is no longer labelled jr-review, so
-    review_memory.reconcile, which reads only labelled PRs, would never hold it while that PR is open. What the older record knew is kept
+    review_memory.reconcile, which reads only labelled PRs, would never hold it while that PR is open. Such
+    a record also replaces a live owner-review decision here when it is newer and taken on a different
+    evidence revision (§5's one reconsideration on new evidence); nothing else does. What the older record knew is kept
     as _write keeps it (`_kept`: its history and itself into `history`, aliases unioned). Never over a merged, proposed or permanent record;
     never under a repo id a different protected record owns; by_repo never moves off a protected record.
     Those are memory._write's refusals, so scripts/ledger_guard.py passes by construction.

@@ -159,3 +159,26 @@ def test_the_reader_itself_reads_only_the_jr_bots_own_prs():
     sources, warnings = tick._open_pr_ledgers(gh, "o/r", prs)
     assert [ref for ref, _ in sources] == ["#1"] and warnings == []
     assert _reads(gh) == ["repos/o/r/contents/jr/proposed_ledger.json?ref=oid1"]
+
+
+def test_a_new_evidence_question_held_in_an_open_tick_pr_is_carried_over_mains_older_one(wt_dir, monkeypatch):
+    """Lane BLOCK on #2712 round 2: main holds the decision on revision A, a push raises revision B in an AUTO
+    PR that is still open; the next tick carries B and neither asks again nor re-reads the device evidence."""
+    sim = _sim(wt_dir, monkeypatch)
+    sim.tick(T0)                                                 # raised, merged: main holds revision A
+    _jr_own(sim)
+    rev_a = sim.main_rec()["review"]["evidence_rev"]
+    sim.pushed = "2026-11-06T16:30:00Z"                          # revision B, still no ESP target
+    sim.hold_merges = True
+    r2 = sim.tick(T0 + timedelta(hours=1))
+    _jr_own(sim)
+    pr_b = sim.prs[-1]
+    rev_b = json.loads(pr_b["ledger"])["by_id"][FID]["review"]["evidence_rev"]
+    assert r2.publish["route"] == "auto" and pr_b["state"] == "OPEN" and _raised(pr_b) and rev_b != rev_a
+    sim.hold_merges = False
+    reads = len(sim.device_calls())
+    r3 = sim.tick(T0 + timedelta(hours=2))
+    _jr_own(sim)
+    assert {"pr": f"#{pr_b['number']}", "id": FID} in r3.carried
+    assert _asked_after(sim, pr_b["number"]) == [] and len(sim.device_calls()) == reads
+    assert sim.main_rec()["review"]["evidence_rev"] == rev_b

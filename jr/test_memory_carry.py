@@ -10,6 +10,8 @@ import random
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pytest
+
 import memory
 
 NOW = datetime(2026, 11, 14, 17, 0, tzinfo=timezone.utc)
@@ -209,4 +211,27 @@ def test_a_carried_question_never_replaces_a_live_review_decision_here(tmp_path)
     lp = write(tmp_path / "l.json", ours)
     theirs = rec("q", hours_ago=0, reason="needs_review_target: …", review={"outcome": "raised"})
     assert memory.carry_decisions([("#9", {"q": theirs})], path=lp, now=NOW) == []
+    assert by_id(lp)["q"] == ours
+
+
+def test_a_newer_question_on_new_evidence_replaces_the_older_live_one(tmp_path):
+    """Lane BLOCK on #2712 round 2: main holds a live decision on revision A; a push raised revision B in an
+    open AUTO PR. B must be carried, or the next tick asks about B again (reconcile never reads that PR)."""
+    ours = rec("q", hours_ago=5, reason="needs_review_target: …", review={"outcome": "raised", "evidence_rev": "A"})
+    lp = write(tmp_path / "l.json", ours)
+    theirs = rec("q", hours_ago=1, reason="needs_review_target: …", review={"outcome": "raised", "evidence_rev": "B"})
+    assert memory.carry_decisions([("#9", {"q": theirs})], path=lp, now=NOW) == [("#9", "q")]
+    got = by_id(lp)["q"]
+    assert got["review"]["evidence_rev"] == "B" and ours in got["history"]          # what A knew is kept
+
+
+@pytest.mark.parametrize("theirs_kw", [
+    {"hours_ago": 1, "review": {"outcome": "raised", "evidence_rev": "A"}},    # same evidence: nothing new
+    {"hours_ago": 9, "review": {"outcome": "raised", "evidence_rev": "B"}},    # older than ours
+    {"hours_ago": 1},                                                          # a plain rejection
+], ids=["same-evidence", "older", "plain"])
+def test_anything_else_never_replaces_a_live_question_decision(tmp_path, theirs_kw):
+    ours = rec("q", hours_ago=5, reason="needs_review_target: …", review={"outcome": "closed", "pr_ref": "#1703", "evidence_rev": "A"})
+    lp = write(tmp_path / "l.json", ours)
+    assert memory.carry_decisions([("#9", {"q": rec("q", **theirs_kw)})], path=lp, now=NOW) == []
     assert by_id(lp)["q"] == ours
