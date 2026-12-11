@@ -23,7 +23,7 @@ names every path/stage that forced review.
 - any new or changed `data/recipes/**` (a compatibility claim);
 - any change to the flashing fields of a `data/boards/**` record — `usb`, `usb_serial`,
   `download_mode`, `first_flash_notes`, `flash_mb`;
-- any device-evidence `needs_review` item a stage reported, or any stage asking for a human;
+- any stage asking for a human (`needs_human`: a blind stage, a failed write);
 - **anything not on the AUTO list** — when unsure, review. That includes an empty or unreadable
   staged diff, a deletion outside bookkeeping, and a record edit beyond a star/date refresh.
 
@@ -38,6 +38,14 @@ names every path/stage that forced review.
   unrelated citation additions, removals or URL edits route to REVIEW. The legacy
   `field: popularity` citation may only advance its verification date with an old-style
   count refresh, never change URL or scope.
+
+- a device-evidence `needs_review` item ("no ESP target stated") **forces nothing** (2026-12-11). It is a
+  rejection Jr records with its evidence revision (§5) and lists in the PR body; the PR routes on its
+  files alone. Why, measured: §5 keeps the candidate unadmitted whatever the reviewer does, so the
+  question could never change the catalog. Of the 20 tick PRs that asked it between 2026-11-07 and
+  2026-12-11, 14 carried no record and only held a review slot (up to 72 h), and a person's close of the
+  other 4 vetoed the records riding with the question for 30 days. Cite-or-omit already answers it: a
+  repo whose build evidence names no ESP target is omitted until that evidence changes.
 
 - **Jr's own retraction (owner, 2026-11-11).** A recipe deletion is AUTO only when the same diff adds
   `jr/overrides/<firmware>__edges.json` with `directed_by: jr-self-correction`, a known classification,
@@ -133,8 +141,12 @@ bookkeeping change (signals refreshes, other floor rejects, cooldowns) onto revi
   not its own `duplicate_of`). An expired decision is reconsidered like any expired record.
 - **History.** Overwriting a review decision (or a record that already has `history`) appends the
   previous record, minus its own `history`, to `history`. Records are never deleted.
-- **Nothing is weakened.** The classifier, the floor, the cap and every gate are unchanged: a new
-  or changed target still opens a `jr-review` PR, and new firmware/recipes still route to review.
+- **Nothing is weakened.** The floor, the cap and every gate are unchanged: a new or changed target
+  is recorded and reported again, and new firmware/recipes still route to review.
+- **No person is asked (2026-12-11).** The tick PR that records a decision routes on its files (§1), so
+  a decision-only PR is bookkeeping and goes AUTO; while it is open, the next tick carries its ledger
+  (memory.carry_decisions), and once merged main's ledger holds it. `reconcile` still reads the
+  `jr-review` PRs that raised a target before this date, so their decisions keep holding.
 
 ### 6. Pending and vetoed proposals — never re-stage what a Jr PR already holds
 

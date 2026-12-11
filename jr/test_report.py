@@ -111,14 +111,15 @@ def test_pr_body_lists_repos_that_need_the_owner_to_review_their_esp_target():
                    {"name": "boardmap", "paths": [], "summary": "t", "needs_human": False}],
            rejects={"needs_review_target": 1})
     body = report.render_pr_body(r)
-    assert "### Needs owner review — no ESP target stated (not admitted)" in body
+    assert "### Not admitted — no ESP target stated" in body and "Needs owner review" not in body
+    assert "admit by hand" not in body and "no person is asked" in body
     assert "- `z/zap` (`zap`) — arduino_sketch https://github.com/z/zap/blob/HEAD/zap.ino: a .ino but no ESP board named" in body
-    assert body.index("### Skipped this tick") < body.index("### Needs owner review") < body.index("### Summary")
+    assert body.index("### Skipped this tick") < body.index("### Not admitted — no ESP target") < body.index("### Summary")
     assert r.review == review
 
 
 def test_pr_body_without_review_items_has_no_review_section():
-    assert "Needs owner review" not in report.render_pr_body(_r())
+    assert "no ESP target stated" not in report.render_pr_body(_r())
 
 
 def _proposed_lines(body):

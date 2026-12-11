@@ -397,7 +397,7 @@ def test_a_stage_review_list_reaches_the_published_pr_body(wt_dir):
     assert r.review == review
     body = [c for c in gh.calls if c[:2] == ("pr", "create")][0]
     text = body[body.index("--body") + 1]
-    assert "### Needs owner review" in text and "- `z/zap` (`zap`) — arduino_sketch https://github.com/z/zap/blob/main/zap.ino" in text
+    assert "### Not admitted — no ESP target stated" in text and "- `z/zap` (`zap`) — arduino_sketch https://github.com/z/zap/blob/main/zap.ino" in text
 
 
 def test_needs_human_withholds_auto_merge(wt_dir):

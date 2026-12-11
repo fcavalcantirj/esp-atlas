@@ -128,11 +128,13 @@ def _jr_own(sim):
         p.update(JR_OWN)
 
 
-def test_a_decision_held_in_an_open_review_pr_is_never_paid_again(wt_dir, monkeypatch):
+def test_a_decision_held_in_an_open_tick_pr_is_never_paid_again(wt_dir, monkeypatch):
     sim = _sim(wt_dir, monkeypatch)
+    sim.hold_merges = True                                       # auto-merge armed, checks still running
     r1 = sim.tick(T0)
     _jr_own(sim)
-    assert r1.publish["route"] == "review"                       # held for the owner: never merges here
+    assert r1.publish["route"] == "auto" and sim.prs[0]["state"] == "OPEN"
+    sim.hold_merges = False
     held = json.loads(sim.prs[0]["ledger"])["by_id"]["tiny"]
     assert held["reason"].startswith("below_floor")
     tiny_fetches = sum(1 for c in sim.calls if c[:2] == ("api", "repos/t/tiny"))
@@ -142,7 +144,6 @@ def test_a_decision_held_in_an_open_review_pr_is_never_paid_again(wt_dir, monkey
     assert {"pr": "#1481", "id": "tiny"} in r2.carried
     assert sum(1 for c in sim.calls if c[:2] == ("api", "repos/t/tiny")) == tiny_fetches   # not fetched again
     assert sim.main_rec("tiny") == held                          # verbatim, landed on main via the AUTO PR
-    assert sim.prs[0]["state"] == "OPEN"                         # the owner's question still waits
 
 
 def test_the_reader_itself_reads_only_the_jr_bots_own_prs():

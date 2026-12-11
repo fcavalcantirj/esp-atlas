@@ -1,5 +1,10 @@
 """Sequential multi-tick regressions for the repeat jr-review bug (SPEC-jr-review-routing.md §5).
 
+Since 2026-12-11 the question routes nothing (§1): the tick PR that records it goes on its files alone, so
+a decision-only PR is bookkeeping and merges, and main's ledger holds the decision. The properties are
+unchanged: never admitted, asked once, held while its PR is open or after it merged, reconsidered only
+when the decision expires or the evidence meaningfully changes. Legacy jr-review PRs still hold theirs.
+
 Every hourly tick re-opened a bookkeeping-only jr-review PR for gdantas04/cardputer-system-monitor
 (#1478 … #1488, #1490): the needs_review decision only ever lived in the unmerged review PR's
 ledger, so main never learnt it. Here a small simulated GitHub keeps PRs (number, state, labels,
@@ -47,6 +52,7 @@ class GitHubSim:
     def __init__(self, wt, main_ledger, stars=30, pushed="2026-10-01T00:00:00Z"):
         self.wt, self.main, self.prs, self.n = wt, main_ledger, [], 1480
         self.stars, self.pushed, self.list_rc = stars, pushed, 0
+        self.hold_merges = False          # True: auto-merge armed, checks still running, the PR stays open
         self.base, self.calls, self.committed = gh_ok(), [], None
 
     # -- GitHub -----------------------------------------------------------------------------------
@@ -88,6 +94,8 @@ class GitHubSim:
             return Proc()
         if a[:2] == ("pr", "merge"):
             pr = self._pr(a[2])
+            if self.hold_merges:
+                return Proc()
             pr.update(state="MERGED", mergedAt=_iso(self.now))
             self.main = json.loads(pr["ledger"])
             return Proc()
@@ -163,33 +171,41 @@ def _routes(*reports):
     return [(r.publish or {}).get("route") for r in reports]
 
 
-# --- the incident: an OPEN review PR is never re-asked ---------------------------------------------
+def _raised(pr):
+    """This tick PR recorded the question (its body lists the target)."""
+    return f"`{REPO}` (`{FID}`)" in (pr.get("body") or "")
 
-def test_an_open_review_pr_is_asked_once_and_the_decision_lands_on_main_via_bookkeeping(wt_dir, monkeypatch):
+
+def _asked_after(gh, number):
+    return [p["number"] for p in gh.prs if p["number"] > number and _raised(p)]
+
+
+# --- the incident: a question is recorded once and never re-asked -------------------------------------
+
+def test_a_question_is_recorded_once_and_its_decision_lands_on_main_with_the_tick_pr(wt_dir, monkeypatch):
     gh = _sim(wt_dir, monkeypatch)
     r1 = gh.tick(T0)
-    assert r1.publish["route"] == "review" and [p["number"] for p in gh.review_prs()] == [1481]
-    assert gh.main_rec() == MAIN_EXPIRED                                   # the review PR did not merge
+    assert r1.publish["route"] == "auto" and gh.review_prs() == [] and _raised(gh.prs[-1])
+    assert gh.prs[-1]["state"] == "MERGED"                                 # no person holds it
+    rec = gh.main_rec()
+    assert rec["status"] == "rejected" and rec["repo_id"] == RID and rec["reason"].startswith("needs_review_target:")
+    assert rec["history"][0] == MAIN_EXPIRED                               # appended, never deleted
     r2 = gh.tick(T0 + timedelta(hours=1))
     r3 = gh.tick(T0 + timedelta(hours=2))
     assert not (r2.aborted or r3.aborted) and _routes(r2, r3) == ["auto", "auto"]
-    assert [p["number"] for p in gh.review_prs()] == [1481]               # no second equivalent review PR
-    assert all(p["state"] == "MERGED" for p in gh.prs if p["number"] > 1481)
-    rec = gh.main_rec()
-    assert rec["status"] == "rejected" and rec["repo_id"] == RID and rec["reason"].startswith("needs_review_target:")
-    assert rec["review"]["outcome"] == "open" and rec["review"]["pr_ref"] == "#1481"
-    assert rec["history"][0] == MAIN_EXPIRED                               # appended, never deleted
-    # unrelated bookkeeping in the same ticks shipped on the AUTO path, not onto review
+    assert _asked_after(gh, 1481) == [] and gh.review_prs() == []         # asked once
+    assert gh.main_rec()["status"] == "rejected" and gh.main_rec()["reason"].startswith("needs_review_target:")
+    # unrelated bookkeeping in the same ticks shipped on the AUTO path too
     assert gh.main_rec("tiny")["reason"].startswith("below_floor") and SIGNALS in gh.prs[-1]["files"]
 
 
-def test_a_restart_reads_the_same_decision_from_github_and_main(wt_dir, monkeypatch):
+def test_a_restart_reads_the_same_decision_from_main(wt_dir, monkeypatch):
     gh = _sim(wt_dir, monkeypatch)
     gh.tick(T0)
     restarted = GitHubSim(wt_dir, gh.main)                                 # a new process: only GitHub + main survive
     restarted.prs, restarted.n = gh.prs, gh.n
     r = restarted.tick(T0 + timedelta(hours=1))
-    assert r.publish["route"] == "auto" and len(restarted.review_prs()) == 1
+    assert r.publish["route"] == "auto" and _asked_after(restarted, 1481) == [] and restarted.device_calls() == []
 
 
 def test_an_unchanged_decision_on_main_is_quiet_no_rewrite_no_rebuild_evidence(wt_dir, monkeypatch):
@@ -204,13 +220,15 @@ def test_an_unchanged_decision_on_main_is_quiet_no_rewrite_no_rebuild_evidence(w
 
 # --- closed unmerged ----------------------------------------------------------------------------
 
-def test_a_review_pr_closed_unmerged_keeps_the_decision_and_is_not_reasked(wt_dir, monkeypatch):
+def test_a_legacy_review_pr_closed_unmerged_keeps_the_decision_and_is_not_reasked(wt_dir, monkeypatch):
     gh = _sim(wt_dir, monkeypatch)
-    gh.tick(T0)
-    gh.owner_closes(1481)
-    r2 = gh.tick(T0 + timedelta(hours=1))
-    r3 = gh.tick(T0 + timedelta(hours=2))
-    assert _routes(r2, r3) == ["auto", "auto"] and len(gh.review_prs()) == 1
+    gh.prs.append({"number": 1470, "state": "CLOSED", "createdAt": _iso(T0 - timedelta(hours=1)), "mergedAt": None,
+                   "headRefName": "jr/tick-20261106-1400", "mergeable": "MERGEABLE",
+                   "labels": [{"name": "jr-review"}], "body": LEGACY_BODY, "files": [SIGNALS], "ledger": None})
+    gh.n = 1470
+    r2 = gh.tick(T0)
+    r3 = gh.tick(T0 + timedelta(hours=1))
+    assert _routes(r2, r3) == ["auto", "auto"] and _asked_after(gh, 1470) == []
     assert gh.main_rec()["review"]["outcome"] == "closed" and gh.main_rec()["status"] == "rejected"
 
 
@@ -228,16 +246,16 @@ def test_the_incident_legacy_open_review_prs_without_a_marker_stop_the_repeat(wt
 
 # --- what IS reconsidered ---------------------------------------------------------------------------
 
-def test_an_expired_decision_is_reconsidered_and_asked_again(wt_dir, monkeypatch):
+def test_an_expired_decision_is_reconsidered_and_recorded_again(wt_dir, monkeypatch):
     gh = _sim(wt_dir, monkeypatch)
     gh.tick(T0)
-    gh.owner_closes(1481)
     gh.tick(T0 + timedelta(hours=1))
     later = T0 + timedelta(days=memory.NO_BUILD_SIGNAL_DAYS, hours=2)
     r = gh.tick(later)
-    assert r.publish["route"] == "review" and len(gh.review_prs()) == 2
+    assert r.publish["route"] == "auto" and _raised(gh.prs[-1]) and r.admitted == 0
+    asked = gh.prs[-1]["number"]
     nxt = gh.tick(later + timedelta(hours=1))                             # …and then held again
-    assert nxt.publish["route"] == "auto" and len(gh.review_prs()) == 2
+    assert nxt.publish["route"] == "auto" and _asked_after(gh, asked) == [] and gh.review_prs() == []
 
 
 def test_meaningful_new_evidence_is_reconsidered_once_a_star_is_not(wt_dir, monkeypatch):
@@ -245,23 +263,25 @@ def test_meaningful_new_evidence_is_reconsidered_once_a_star_is_not(wt_dir, monk
     gh.tick(T0)
     gh.tick(T0 + timedelta(hours=1))
     gh.stars = 31                                                          # not news
-    assert gh.tick(T0 + timedelta(hours=2)).publish["route"] == "auto"
+    assert gh.tick(T0 + timedelta(hours=2)).publish["route"] == "auto" and _asked_after(gh, 1481) == []
     gh.pushed = "2026-11-06T16:30:00Z"                                     # a new source revision is
     r = gh.tick(T0 + timedelta(hours=3))
-    assert r.publish["route"] == "review" and len(gh.review_prs()) == 2
-    assert review_routing.has_review_label(gh.prs[-1]) and "jr-review-targets" in gh.prs[-1]["body"]
-    assert gh.tick(T0 + timedelta(hours=4)).publish["route"] == "auto" and len(gh.review_prs()) == 2
+    assert r.publish["route"] == "auto" and _raised(gh.prs[-1]) and "jr-review-targets" in gh.prs[-1]["body"]
+    assert not review_routing.has_review_label(gh.prs[-1]) and r.admitted == 0
+    asked = gh.prs[-1]["number"]
+    assert gh.tick(T0 + timedelta(hours=4)).publish["route"] == "auto" and _asked_after(gh, asked) == []
 
 
 # --- nothing weakened -------------------------------------------------------------------------------
 
-def test_the_first_raise_still_routes_review_and_never_admits(wt_dir, monkeypatch):
+def test_the_first_raise_never_admits_asks_no_one_and_routes_on_its_files(wt_dir, monkeypatch):
     gh = _sim(wt_dir, monkeypatch)
     r = gh.tick(T0)
-    assert r.publish["route"] == "review" and not r.publish["auto_merge"] and r.admitted == 0
-    assert any(REPO in x for x in r.publish["review_reasons"])
+    assert r.publish["route"] == "auto" and r.publish["auto_merge"] and r.admitted == 0
+    assert not any(REPO in x for x in r.publish.get("review_reasons") or [])
     body = gh.prs[-1]["body"]
     assert f"`{REPO}`" in body and "jr-review-targets" in body and str(RID) in body
+    assert "### Not admitted — no ESP target stated" in body and "Needs owner review" not in body
 
 
 def test_a_failed_review_lookup_warns_and_never_aborts(wt_dir, monkeypatch):

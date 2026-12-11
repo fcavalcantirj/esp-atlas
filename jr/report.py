@@ -289,14 +289,15 @@ def _fmt_recipes_item(it: dict) -> list[str]:
 
 def render_review_section(r: TickReport) -> list[str]:
     """Repos the device-build evidence gate would not guess about (jr/device_evidence.py
-    needs_review): one line each, the citing URL and why it is ambiguous. Empty when none."""
+    needs_review): one line each, the citing URL and why it is ambiguous. Empty when none. Since
+    2026-12-11 nobody is asked: the rejection is recorded and the PR routes on its files alone."""
     if not r.review:
         return []
-    lines = ["### Needs owner review — no ESP target stated (not admitted)"]
+    lines = ["### Not admitted — no ESP target stated"]
     for it in r.review:
         lines.append(f"- `{it.get('repo')}` (`{it.get('id')}`) — {it.get('kind')} {it.get('url')}: {it.get('why')}")
-    lines.append("Asked once: Jr does not ask again until the evidence changes or the decision expires; "
-                 "admit by hand if it does target an ESP.")
+    lines.append("Recorded, and no person is asked: cite-or-omit omits a repo whose build evidence names no ESP "
+                 "target. Jr re-checks it when that evidence changes or the decision expires.")
     lines.append(review_memory.render_marker(r.review))
     lines.append("")
     return lines

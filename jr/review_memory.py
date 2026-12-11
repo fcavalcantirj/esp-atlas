@@ -1,9 +1,11 @@
 """EspAtlas Jr — durable owner-review decisions (jr/review_memory.py, SPEC-jr-review-routing.md §5).
 
-ONE question: has the owner already been asked about this target, on this evidence? A needs_review
-target routes its tick PR to `jr-review`, and a review PR is not merged on its own — so a decision
+ONE question: has this target already been judged, on this evidence? A needs_review target routed its
+tick PR to `jr-review` until 2026-12-11, and a review PR is not merged on its own — so a decision
 recorded only in that PR's ledger never reached main, and every hourly tick asked again
-(#1478 … #1490, gdantas04/cardputer-system-monitor). Two halves close it:
+(#1478 … #1490, gdantas04/cardputer-system-monitor). Since 2026-12-11 the target routes nothing
+(SPEC-jr-review-routing.md §1): its decision rides the tick PR's files like any rejection. Two halves
+still close the repeat, and keep every decision the older review PRs raised:
 
 - `reconcile` reads GitHub's jr-review PRs (open AND closed, one counted `gh pr list`) and writes
   each target they raised into the tick's worktree ledger as a live decision

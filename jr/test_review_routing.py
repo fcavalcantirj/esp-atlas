@@ -144,11 +144,14 @@ def test_an_empty_staged_diff_is_review_fail_closed():
     assert route.route == rr.REVIEW and route.reasons
 
 
-def test_a_device_evidence_needs_review_item_is_review_even_on_a_bookkeeping_diff():
+def test_a_device_evidence_needs_review_item_forces_nothing_the_files_decide():
+    """2026-12-11: the question is a recorded rejection (SPEC §5), never a reason a person must look."""
     stages = [{"name": "admit_topics", "needs_human": False,
                "review": [{"id": "zap", "repo": "z/zap", "kind": "release_bin", "url": "u", "why": "w"}]}]
     route = rr.classify([Change("jr/proposed_ledger.json", "M")], stages)
-    assert route.route == rr.REVIEW and any("needs_review" in r and "z/zap" in r for r in route.reasons)
+    assert route.route == rr.AUTO and not any("z/zap" in r for r in route.reasons)
+    route = rr.classify([Change("data/firmware/zap/firmware.md", "A")], stages)
+    assert route.route == rr.REVIEW and not any("z/zap" in r for r in route.reasons)   # a new firmware, on its own
 
 
 def test_a_stage_or_caller_asking_for_a_human_is_review():
