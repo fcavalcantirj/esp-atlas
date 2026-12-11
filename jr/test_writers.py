@@ -408,3 +408,22 @@ def test_a_source_that_rules_the_original_out_writes_the_adv(tmp_path):
     plan = _plan({"boards": {"m5cardputer": [SIG_REPO]}, "socs": {}}, ev, tmp_path)
     assert [n[1] for n in plan["new"]] == ["m5cardputer-adv"]
     assert plan["refused"][0][0] == "m5cardputer" and "m5cardputer-adv instead" in plan["refused"][0][1]
+
+
+def test_a_build_file_signal_is_named_by_its_file_never_its_release():
+    """2026-12-10: twelve public recipes read 'names this board as X in its release' for a platformio.ini line."""
+    sig = {"rank": 1, "kind": "platformio", "token": "esp32-s3-devkitc-1",
+           "url": "https://github.com/c/aura/blob/main/platformio.ini#L4", "soc": None, "line": None, "extra": {}}
+    text = writers.render_recipe("esp32-s3-devkitc-1__aura", "esp32-s3-devkitc-1", "aura", "esp32-s3",
+                                 "https://github.com/c/aura", [sig], "2026-12-10", receipt="v4 PASS — named: x")
+    assert "in its platformio.ini;" in text and "in its release" not in text and "Evidence check v4 PASS" in text
+    for kind, what in (("idf_project", "ESP-IDF project"), ("arduino_sketch", "Arduino sketch")):
+        assert f"in its {what}" in writers.render_recipe("b__f", "b", "f", "esp32", "https://github.com/c/f",
+                                                         [dict(sig, kind=kind)], "2026-12-10")
+
+
+def test_receipt_verdict_reads_the_gates_receipt():
+    assert writers.receipt_verdict("v4 PASS — named: the source names x") == "PASS"
+    assert writers.receipt_verdict("v4 UNCERTAIN — negation: ...") == "UNCERTAIN"
+    assert writers.receipt_verdict("") == "" and writers.receipt_verdict(None) == ""
+    assert writers.receipt_verdict("Evidence check v4 PASS") == ""          # the bare receipt, not the rendered note

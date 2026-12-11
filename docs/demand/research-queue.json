@@ -2467,9 +2467,19 @@
   "resolver-cccfbf4d131803d86b892949": {
    "term": "resolver adafruit dimensions_mm",
    "source": "gauge_gap",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-07",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-11",
+     "resolution": "delivered",
+     "work": "resolver-cccfbf4d131803d86b892949",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2581",
+     "merge_sha": "2d740e3456fc8cb484904dfcbaccc573f9fe93af",
+     "snapshot": "docs/demand/2026-12-11.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/2581"
    ],
@@ -2527,7 +2537,73 @@
     "notes": "The existing extractor read only a product page the board cites; six boards cite only their Learn guide. The guide names its board's product page (its one product badged Primary), whose Technical Details state the size. Expected to fill after merge (dry run over pages fetched 2026-12-07): adafruit-funhouse, adafruit-magtag, adafruit-pycamera-s3, adafruit-qt-py-esp32, adafruit-qualia-esp32-s3. Omitted by cite-or-omit: adafruit-feather-esp32-c6 (5933), -s3-no-psram (5323), -s3-reverse-tft (5691) and adafruit-metro-esp32-s3 (5500) cite product pages whose Technical Details state no size (and their guides give it only as an inch fab print drawing); adafruit-sparkle-motion-stick's guide badges two Primary products (the board 6332 and its enclosure kit 6333).",
     "identity_verified": true,
     "term_key": "resolver adafruit dimensions mm"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2581",
+    "merge_sha": "2d740e3456fc8cb484904dfcbaccc573f9fe93af",
+    "merged_at": "2026-12-07T15:38:44Z",
+    "verification_kind": "resolver_live",
+    "query": "resolver adafruit dimensions_mm",
+    "checked_at": "2026-12-11T11:15:58.313948+00:00",
+    "expected_ids": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-qualia-esp32-s3",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "forbidden_ids": [],
+    "source": "gauge_gap",
+    "vendor": "adafruit",
+    "field": "dimensions_mm",
+    "gained": [
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-qualia-esp32-s3"
+    ],
+    "verdict": "PASS"
+   },
+   "closed_on": "2026-12-11"
+  },
+  "resolver-e9cb2fbb1640a9f98bc97d1f": {
+   "term": "resolver adafruit download_mode",
+   "source": "gauge_gap",
+   "status": "closed",
+   "first_seen": "2026-12-07",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-10",
+     "resolution": "abandoned",
+     "work": "resolver-e9cb2fbb1640a9f98bc97d1f",
+     "reason": "research window over: no PR in 2 UTC days (started 2026-12-08)"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "download_mode",
+    "missing": 4,
+    "records": 26,
+    "boards": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s2",
+     "adafruit-qt-py-esp32",
+     "adafruit-qt-py-esp32-c3"
+    ],
+    "report_date": "2026-12-07"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-08)"
+   },
+   "closed_on": "2026-12-10"
   },
   "teamnerdminer getalby com": {
    "term": "teamnerdminer@getalby.com",
@@ -2590,41 +2666,6 @@
    },
    "closed_on": "2026-11-10",
    "snapshot": "docs/demand/2026-11-10.json"
-  },
-  "resolver-e9cb2fbb1640a9f98bc97d1f": {
-   "term": "resolver adafruit download_mode",
-   "source": "gauge_gap",
-   "status": "closed",
-   "first_seen": "2026-12-07",
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-12-10",
-     "resolution": "abandoned",
-     "work": "resolver-e9cb2fbb1640a9f98bc97d1f",
-     "reason": "research window over: no PR in 2 UTC days (started 2026-12-08)"
-    }
-   ],
-   "linked_work": [],
-   "snapshot": "docs/demand/resolver-report.json",
-   "resolver": {
-    "vendor": "adafruit",
-    "field": "download_mode",
-    "missing": 4,
-    "records": 26,
-    "boards": [
-     "adafruit-feather-esp32-c6",
-     "adafruit-feather-esp32-s2",
-     "adafruit-qt-py-esp32",
-     "adafruit-qt-py-esp32-c3"
-    ],
-    "report_date": "2026-12-07"
-   },
-   "outcome": {
-    "status": "abandoned",
-    "reason": "research window over: no PR in 2 UTC days (started 2026-12-08)"
-   },
-   "closed_on": "2026-12-10"
   }
  }
 }

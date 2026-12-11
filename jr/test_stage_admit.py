@@ -82,13 +82,15 @@ pytestmark = pytest.mark.usefixtures("esp_sketch_raw")
 
 def _reply(doc, path):
     """A fake `gh api` reply: a missing doc is 404 (a tree defaults to DEVICE_TREE), a doc
-    {"__status__": msg} a failed call with that stderr."""
+    {"__status__": msg} a failed call with that stderr, a doc {"__body__": text} a successful call printing `text`."""
     if doc is None and "/git/trees/" in path:
         doc = DEVICE_TREE
     if doc is None:
-        return SimpleNamespace(returncode=1, stdout="", stderr="404 not found")
+        return SimpleNamespace(returncode=1, stdout="", stderr="gh: Not Found (HTTP 404)")
     if isinstance(doc, dict) and "__status__" in doc:
         return SimpleNamespace(returncode=1, stdout="", stderr=doc["__status__"])
+    if isinstance(doc, dict) and "__body__" in doc:
+        return SimpleNamespace(returncode=0, stdout=doc["__body__"], stderr="")
     return SimpleNamespace(returncode=0, stdout=json.dumps(doc), stderr="")
 
 
@@ -898,17 +900,130 @@ def _pio_tree():
     return {"tree": [{"path": "platformio.ini", "type": "blob"}, {"path": "src/main.cpp", "type": "blob"}], "truncated": False}
 
 
-def test_a_candidate_naming_no_board_is_admitted_on_its_platformio_board(root, monkeypatch):
+AURA_META = _meta("c/aura", stars=797, description="ESP32-S3 air-quality station with LVGL UI, MQTT, Home Assistant", rid=61)
+AURA_README = "Hardware: an ESP32-S3-DevKitC-1 and a SEN55 sensor."
+
+
+def _aura(root, metas_extra=None):
+    metas = {"repos/c/aura": AURA_META, "repos/c/aura/git/trees/main?recursive=1": _pio_tree(), **(metas_extra or {})}
+    return _counting_ctx(root, metas, Budget(max_calls=150, clock=lambda: 0.0))
+
+
+# 2026-12-10: a build-file board no longer "carries its own evidence". Twelve recipes written on a platformio.ini
+# line alone (#2460..#2491) carried no evidence receipt, so the receipt guard refused them (E1), the tick canary
+# could not merge them, the agent reviewer skips tick PRs, and the ten PRs held the review queue full for five
+# days (every content stage dropped). The build-file board now passes the SAME check the guard re-runs, on the
+# guard's own four sources, and is written on a PASS only; anything else defers the firmware, nothing written.
+def test_a_candidate_naming_no_board_is_admitted_on_its_platformio_board_when_the_upstream_names_it(root, monkeypatch):
     monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Project Aura", "https://github.com/c/aura", category=None)])
-    metas = {"repos/c/aura": _meta("c/aura", stars=797, description="ESP32-S3 air-quality station with LVGL UI, MQTT, Home Assistant", rid=61),
-             "repos/c/aura/git/trees/main?recursive=1": _pio_tree()}
-    ctx, asked = _counting_ctx(root, metas, Budget(max_calls=150, clock=lambda: 0.0))
+    ctx, asked = _aura(root, {"repos/c/aura/readme": _readme(AURA_README)})
     res = stage_admit.run(ctx, budget=3, raw=_ini_raw(AURA_INI))
     assert res.admitted == 1 and "data/firmware/aura/firmware.md" in res.paths, res.summary
     recipe = (root / "data/recipes/esp32-s3-devkitc-1__aura/recipe.md").read_text()
-    assert "platformio.ini#L4" in recipe                                   # the build file line is the citation
+    assert "platformio.ini#L4" in recipe                                   # the build file line is still the citation
+    assert "Evidence check v4 PASS" in recipe                               # and the recipe carries the guard's receipt
+    assert "in its platformio.ini;" in recipe and "in its release" not in recipe
     assert asked.count("repos/c/aura/git/trees/main?recursive=1") == 1      # the gate ran once, not twice
+    assert asked.count("repos/c/aura/readme") == 1 and asked.count("repos/c/aura/releases?per_page=10") == 1
     assert "aura: board esp32-s3-devkitc-1 from platformio" in res.summary
+
+
+def test_a_build_file_board_the_upstream_never_names_is_deferred_with_nothing_written(root, monkeypatch):
+    monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Project Aura", "https://github.com/c/aura", category=None)])
+    ctx, _ = _aura(root)                                                   # no README: the description names no board
+    res = stage_admit.run(ctx, budget=3, raw=_ini_raw(AURA_INI))
+    assert res.admitted == 0 and res.rejects.get("evidence_check") == 1, res.summary
+    assert not (root / "data/firmware/aura").exists() and not (root / "data/recipes/esp32-s3-devkitc-1__aura").exists()
+    rec = memory.load(root / "jr" / "proposed_ledger.json")["by_id"]["aura"]
+    assert rec["status"] == "rejected" and rec["reason"].startswith("evidence_check: ") and rec["expires"]
+
+
+def test_a_build_file_board_whose_evidence_sources_do_not_answer_is_deferred_for_a_week(root, monkeypatch):
+    monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Project Aura", "https://github.com/c/aura", category=None)])
+    ctx, _ = _aura(root, {"repos/c/aura/readme": _readme(AURA_README), "repos/c/aura/releases?per_page=10": {"__status__": "HTTP 502"}})
+    res = stage_admit.run(ctx, budget=3, raw=_ini_raw(AURA_INI))
+    assert res.admitted == 0 and res.rejects.get("evidence_unreadable") == 1, res.summary
+    assert not (root / "data/firmware/aura").exists()
+    rec = memory.load(root / "jr" / "proposed_ledger.json")["by_id"]["aura"]
+    assert rec["status"] == "rejected" and rec["expires"].startswith("2026-09-14")     # UNRESOLVED_REJECT_DAYS after NOW
+
+
+def test_a_readme_endpoint_that_fails_without_a_404_is_unreadable_not_missing(root, monkeypatch):
+    """A transport error is not a missing file: `Get ".../repos/team404/aura/readme": EOF` carries "404" in its URL
+    and is still no 404 (gh reports one as "(HTTP 404)"). Read as missing, the README that alone names the board
+    would turn a flaky upstream into a FAIL kept for the usual TTL; it is the seven-day evidence_unreadable instead."""
+    monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Project Aura", "https://github.com/c/aura", category=None)])
+    eof = {"__status__": 'Get "https://api.github.com/repos/team404/aura/readme": EOF'}
+    ctx, _ = _aura(root, {"repos/c/aura/readme": eof, "repos/c/aura/releases?per_page=10": []})
+    res = stage_admit.run(ctx, budget=3, raw=_ini_raw(AURA_INI))
+    assert res.rejects.get("evidence_unreadable") == 1 and not res.rejects.get("evidence_check"), res.summary
+    assert res.admitted == 0 and not (root / "data/firmware/aura").exists()
+
+
+@pytest.mark.parametrize("body", ["", "null", "not json"])
+def test_an_empty_successful_reply_is_unreadable_not_missing(root, monkeypatch, body):
+    """gh exiting 0 with no body, a JSON null or no JSON is not a 404: only a reported 404 is a missing source. Read as
+    missing, the README that alone names the board would turn a bad reply into a FAIL kept for the usual TTL; it is the
+    seven-day evidence_unreadable instead."""
+    monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Project Aura", "https://github.com/c/aura", category=None)])
+    ctx, _ = _aura(root, {"repos/c/aura/readme": {"__body__": body}, "repos/c/aura/releases?per_page=10": []})
+    res = stage_admit.run(ctx, budget=3, raw=_ini_raw(AURA_INI))
+    assert res.rejects.get("evidence_unreadable") == 1 and not res.rejects.get("evidence_check"), res.summary
+    assert res.admitted == 0 and not (root / "data/firmware/aura").exists()
+
+
+def test_the_suite_refuses_the_guards_network_reader_even_after_a_test_patches_its_name(monkeypatch):
+    """jr/conftest's stub of receipt_guard.live_sources compares against the network readers it captured at setup:
+    a test that patches receipt_guard.default_raw and omits `raw` still holds the original reader, and is refused."""
+    import receipt_guard
+    monkeypatch.setattr(receipt_guard, "default_raw", lambda url: "")
+    with pytest.raises(receipt_guard.Unreadable, match="did not stub"):
+        receipt_guard.live_sources("c/aura", api=lambda path: {"default_branch": "main"} if path == "repos/c/aura" else None)
+
+
+@pytest.mark.parametrize("stderr, missing", [
+    ("gh: Not Found (HTTP 404)", True),
+    ("gh: Not Found (HTTP 404)\n", True),
+    ("gh: upstream returned HTTP 404 (HTTP 502)", False),      # the status gh reports is the last one: 502
+    ("gh: Bad Gateway (HTTP 502)", False),
+    ('Get "https://api.github.com/repos/team404/aura/readme": EOF', False),
+    ("HTTP 404", False),                                       # no status in gh's form at the end
+])
+def test_only_the_status_gh_reports_last_reads_as_a_missing_source(stderr, missing):
+    assert stage_admit._gh_reported_404(stderr) is missing
+
+
+def test_the_suite_keeps_a_build_file_board_offline_when_a_test_passes_no_raw_reader(root, monkeypatch):
+    """A stage call with no raw reader reads through derive.default_raw as it stands at call time, so the suite's own
+    stub of that reader governs it. Both halves are checked: the stub is in place (it raises its own message, which a
+    failed real request would not), and the stage calls exactly that reader for the upstream platformio.ini."""
+    import derive
+    ctx, _ = _aura(root, {"repos/c/aura/readme": _readme(AURA_README), "repos/c/aura/releases?per_page=10": []})
+    with pytest.raises(RuntimeError, match="live network in a jr test"):
+        derive.default_raw("https://raw.githubusercontent.com/c/aura/main/platformio.ini")
+    seen = []
+
+    def recorder(url):
+        seen.append(url)
+        raise RuntimeError("live network in a jr test")
+    monkeypatch.setattr(derive, "default_raw", recorder)
+    assert stage_admit._guard_sources(ctx, "c/aura", AURA_META) is None
+    assert seen == ["https://raw.githubusercontent.com/c/aura/main/platformio.ini"]
+
+
+def test_admit_judges_a_build_file_board_on_the_receipt_guards_own_sources(root):
+    """No drift: the sources admit hands the checker are byte for byte what scripts/receipt_guard.live_sources reads
+    for the same upstream, so the receipt written here is the one the tick canary re-checks."""
+    import receipt_guard
+    rels = [{"tag_name": "v1", "assets": [{"name": "aura-esp32s3.bin"}, {"name": "aura-esp32s3.bin"}, {"name": "aura.elf"}]}]
+    metas = {"repos/c/aura/readme": _readme(AURA_README), "repos/c/aura/releases?per_page=10": rels}
+    ctx, _ = _aura(root, metas)
+    mine = stage_admit._guard_sources(ctx, "c/aura", AURA_META, raw=_ini_raw(AURA_INI))
+    docs = {"repos/c/aura": {"description": AURA_META["description"], "default_branch": "main"}, **metas}
+    theirs = receipt_guard.live_sources("c/aura", api=lambda path: docs.get(path), raw=_ini_raw(AURA_INI))
+    assert mine == theirs == {"description": AURA_META["description"], "readme": AURA_README, "platformio": AURA_INI,
+                              "assets": "aura-esp32s3.bin aura.elf"}
+    assert stage_admit._guard_sources(ctx, "c/aura", AURA_META, raw=lambda url: (_ for _ in ()).throw(OSError("down"))) is None
 
 
 def test_a_build_file_naming_only_a_generic_target_is_still_no_board_evidence(root, monkeypatch):

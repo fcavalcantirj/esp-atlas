@@ -3332,7 +3332,7 @@
    "branch": "jr/research-resolver-cccfbf4d131803d86b892949",
    "term": "resolver adafruit dimensions_mm",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-07",
    "source": "gauge_gap",
    "linked_work": [
@@ -3396,7 +3396,42 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-07",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2581"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2581",
+   "resolution": {
+    "status": "delivered",
+    "reason": "resolver_live postcondition observed",
+    "closed_on": "2026-12-11",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2581",
+     "merge_sha": "2d740e3456fc8cb484904dfcbaccc573f9fe93af",
+     "merged_at": "2026-12-07T15:38:44Z",
+     "verification_kind": "resolver_live",
+     "query": "resolver adafruit dimensions_mm",
+     "checked_at": "2026-12-11T11:15:58.313948+00:00",
+     "expected_ids": [
+      "adafruit-feather-esp32-c6",
+      "adafruit-feather-esp32-s3-no-psram",
+      "adafruit-feather-esp32-s3-reverse-tft",
+      "adafruit-funhouse",
+      "adafruit-magtag",
+      "adafruit-metro-esp32-s3",
+      "adafruit-pycamera-s3",
+      "adafruit-qt-py-esp32",
+      "adafruit-qualia-esp32-s3",
+      "adafruit-sparkle-motion-stick"
+     ],
+     "forbidden_ids": [],
+     "source": "gauge_gap",
+     "vendor": "adafruit",
+     "field": "dimensions_mm",
+     "gained": [
+      "adafruit-funhouse",
+      "adafruit-magtag",
+      "adafruit-qualia-esp32-s3"
+     ],
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "resolver-e9cb2fbb1640a9f98bc97d1f",
