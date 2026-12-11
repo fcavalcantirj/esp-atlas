@@ -123,13 +123,22 @@ def receipt_of(frontmatter: dict) -> tuple[str, str] | None:
     return (m.group(1), m.group(2)) if m else None
 
 
+def _list_of(fm: dict, key: str, kind: type):
+    """fm[key] as a list whose items are all `kind`; [] when absent; None when it is anything else."""
+    value = fm.get(key)
+    if value is None:
+        return []
+    return list(value) if isinstance(value, list) and all(isinstance(v, kind) for v in value) else None
+
+
 def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalog: dict, files: dict) -> tuple[list[str] | None, str]:
     """E3's one exception (2026-12-11, SPEC-jr-review-routing.md §7): an append-only chip widening of an existing
     firmware record — what stage_boardmap writes through writers.merge_socs — verified here on the live upstream.
     The body and every field but `socs`/`sources` are unchanged, `socs` only grows, `sources` keeps every row and
     only appends `field: socs` rows, every appended row cites a line of the firmware's own repository that, read
     now, is a `board = <id>` line whose chip (board_alias.resolve_token against the catalog) is an added chip, and
-    every added chip has such a line. Returns (receipt lines, "") when it holds, (None, why) otherwise; a cited
+    every added chip has such a line. The cited file is a PlatformIO config (`.ini`), never documentation; a field
+    added, removed or set to null counts as changed; a `socs` or `sources` value of the wrong shape is a refusal. Returns (receipt lines, "") when it holds, (None, why) otherwise; a cited
     file that cannot be read (not a 404) raises Unreadable: no verdict."""
     if not _FIRMWARE.match(path):
         return None, "not a firmware record"
@@ -137,14 +146,19 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
     new, new_body = parse_frontmatter_text(_git(repo, "show", f"{head}:{path}"))
     if old_body != new_body:
         return None, "body changed"
-    other = sorted(k for k in set(old) | set(new) if k not in ("socs", "sources") and old.get(k) != new.get(k))
+    other = sorted(k for k in set(old) | set(new)
+                   if k not in ("socs", "sources") and ((k in old) != (k in new) or old.get(k) != new.get(k)))
     if other:
         return None, f"fields changed: {', '.join(other)}"
-    old_socs, new_socs = list(old.get("socs") or []), list(new.get("socs") or [])
+    old_socs, new_socs = _list_of(old, "socs", str), _list_of(new, "socs", str)
+    if old_socs is None or new_socs is None:
+        return None, "socs is not a list of chips"
     if not set(old_socs) <= set(new_socs):
         return None, "a chip removed"
     added = sorted(set(new_socs) - set(old_socs))
-    old_src, new_src = list(old.get("sources") or []), list(new.get("sources") or [])
+    old_src, new_src = _list_of(old, "sources", dict), _list_of(new, "sources", dict)
+    if old_src is None or new_src is None:
+        return None, "sources is not a list of rows"
     if new_src[:len(old_src)] != old_src:
         return None, "an existing source row changed"
     appended = new_src[len(old_src):]
@@ -161,6 +175,8 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
         if not b or b.group(1).lower() != own:
             return None, f"{url} is not a line of the firmware's own repository"
         slug, ref, file, n = b.group(1), b.group(2), b.group(3), int(b.group(4))
+        if not file.lower().endswith(".ini"):              # platformio.ini and its extra_configs; never docs
+            return None, f"{file} is not a PlatformIO config (.ini)"
         key = f"https://raw.githubusercontent.com/{slug}/{ref}/{file}"
         if key not in files:
             files[key] = raw(key)

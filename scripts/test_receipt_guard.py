@@ -250,3 +250,46 @@ def test_an_unreadable_cited_build_file_is_no_verdict(repo):
         raise rg.Unreadable(f"{url}: HTTP 503")
     with pytest.raises(rg.Unreadable):
         rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=raw, catalog=CATALOG)
+
+
+def _rewrite_seed(repo, old, new):
+    p = repo / "data/firmware/seed/firmware.md"
+    text = p.read_text()
+    assert old in text, old
+    _write(repo, "data/firmware/seed/firmware.md", text.replace(old, new, 1))
+    _commit(repo, "feat(jr): boardmap — seed, edited")
+
+
+def _e3_only(problems, why):
+    e3 = [p for p in problems if p.startswith("E3")]
+    assert len(e3) == 1 and "data/firmware/seed/firmware.md" in e3[0] and why in e3[0], problems
+    assert "E4 no recipe added: nothing receipted to vouch for" in problems
+
+
+def test_a_board_line_in_documentation_is_not_build_evidence(repo):
+    """Lane BLOCK on #2713: a README's fenced `board = …` example is not a build configuration."""
+    readme = "https://github.com/o/seed/blob/main/README.md#L5"
+    widen(repo, rows=(("socs", readme),))
+    api, _ = fake_upstream()
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda url: PIO, catalog=CATALOG)
+    _e3_only(problems, "README.md is not a PlatformIO config")
+
+
+@pytest.mark.parametrize("old, new, why", [
+    ("category: multi\n", "category: multi\nnotes: null\n", "fields changed: notes"),      # absent vs explicit null
+    ("socs:\n- esp32-c6\n- esp32-s3\n", "socs: 42\n", "socs is not a list of chips"),
+    ("socs:\n- esp32-c6\n- esp32-s3\n", "socs:\n- esp32-c6\n- 7\n", "socs is not a list of chips"),
+], ids=["null-field-added", "socs-not-a-list", "socs-not-strings"])
+def test_a_malformed_or_added_field_is_an_e3_refusal_never_a_crash(repo, old, new, why):
+    widen(repo)
+    _rewrite_seed(repo, old, new)
+    _e3_only(run(repo, pio=PIO)[0], why)
+
+
+def test_a_sources_value_that_is_not_a_list_is_an_e3_refusal(repo):
+    widen(repo)
+    p = repo / "data/firmware/seed/firmware.md"
+    text = p.read_text()
+    head, rest = text.split("sources:\n", 1)
+    _rewrite_seed(repo, "sources:\n" + rest.split("---\n", 1)[0], "sources: 42\n")
+    _e3_only(run(repo, pio=PIO)[0], "sources is not a list")
