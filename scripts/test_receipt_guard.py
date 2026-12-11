@@ -45,7 +45,8 @@ sources:
 # {board} x {fid}
 """
 CATALOG = {"m5cardputer-adv": {"id": "m5cardputer-adv", "name": "Cardputer-Adv", "aka": [], "soc": "esp32-s3", "brand": "m5stack"},
-           "m5cardputer": {"id": "m5cardputer", "name": "Cardputer", "aka": ["m5stack_cardputer"], "soc": "esp32-s3", "brand": "m5stack"}}
+           "m5cardputer": {"id": "m5cardputer", "name": "Cardputer", "aka": ["m5stack_cardputer"], "soc": "esp32-s3", "brand": "m5stack"},
+           "m5nanoc6": {"id": "m5nanoc6", "name": "NanoC6", "aka": [], "soc": "esp32-c6", "brand": "m5stack"}}
 
 
 def _git(repo, *args):
@@ -188,3 +189,64 @@ def test_report_only_prints_the_verdict_and_exits_zero_when_not_eligible(repo, m
     assert rg.main(args) == 1
     assert rg.main(args + ["--report-only"]) == 0
     assert "NOT ELIGIBLE" in capsys.readouterr().out
+
+
+# --- E3's one exception (2026-12-11): an append-only chip widening the guard verifies live ----------------------
+
+PIO = "[env:cardputer]\nboard = m5stack-cardputer\n\n[env:nanoc6]\nboard = m5stack-nanoc6  ; the C6 build\n"
+ROW = "- field: {field}\n  url: {url}\n  verified: '2026-12-11'\n"
+LINE5 = "https://github.com/o/seed/blob/main/platformio.ini#L5"
+
+
+def widen(repo, socs=("esp32-c6", "esp32-s3"), rows=(("socs", LINE5),), name="Seed", body="Body.\n", base_row=None):
+    """Tick-style widening of the seed firmware: socs grow, `field: socs` rows appended (stage_boardmap/merge_socs)."""
+    text = FW.format(fid="seed", name=name).replace("socs:\n- esp32-s3\n", "socs:\n" + "".join(f"- {s}\n" for s in socs))
+    text = text.replace("---\n\nBody.\n", "".join(ROW.format(field=f, url=u) for f, u in rows) + "---\n\n" + body)
+    if base_row:
+        text = text.replace("verified: '2026-11-17'", base_row, 1)
+    _write(repo, "data/firmware/seed/firmware.md", text)
+    _commit(repo, "feat(jr): boardmap — seed socs")
+
+
+def test_an_append_only_chip_widening_proven_by_a_live_build_file_line_is_eligible(repo):
+    widen(repo)
+    problems, lines = run(repo, pio=PIO)
+    assert problems == [], problems                       # no recipe, yet a verified widening is something to vouch for
+    assert any("data/firmware/seed/firmware.md: esp32-c6 verified live" in ln and "m5stack-nanoc6" in ln for ln in lines), lines
+
+
+def test_a_widening_rides_with_a_receipted_recipe_like_the_fan_out_of_2710(repo):
+    add_edge(repo)
+    widen(repo)
+    problems, _ = run(repo, pio=PIO, description="UHF expansion firmware for the M5Stack Cardputer-Adv")
+    assert problems == [], problems
+
+
+@pytest.mark.parametrize("kw, pio, why", [
+    ({}, PIO.replace("m5stack-nanoc6", "m5stack-cardputer"), "names m5stack-cardputer (esp32-s3)"),   # upstream moved on
+    ({"rows": (("socs", LINE5.replace("#L5", "#L4")),)}, PIO, "line 4 is not a `board =` line"),
+    ({}, "", "line 5 is not a `board =` line"),                                                     # the file is gone
+    ({"rows": (("socs", "https://github.com/x/other/blob/main/platformio.ini#L5"),)}, PIO, "own repository"),
+    ({"socs": ("esp32-c6", "esp32-h2", "esp32-s3")}, PIO, "esp32-h2 not proven"),
+    ({"socs": ("esp32-c6",)}, PIO, "a chip removed"),
+    ({"name": "Seed v2"}, PIO, "fields changed: name"),
+    ({"body": "Body, edited.\n"}, PIO, "body changed"),
+    ({"base_row": "verified: '2026-12-11'"}, PIO, "an existing source row changed"),
+    ({"rows": (("'*'", LINE5),)}, PIO, "not a socs row"),
+], ids=["line-moved", "not-a-board-line", "file-gone", "other-repo", "unproven-chip", "narrowed", "other-field",
+        "body", "row-rewritten", "row-not-socs"])
+def test_anything_but_a_live_proven_append_only_widening_stays_e3(repo, kw, pio, why):
+    widen(repo, **kw)
+    problems, _ = run(repo, pio=pio)
+    e3 = [p for p in problems if p.startswith("E3")]
+    assert len(e3) == 1 and "data/firmware/seed/firmware.md" in e3[0] and why in e3[0], problems
+    assert "E4 no recipe added: nothing receipted to vouch for" in problems
+
+
+def test_an_unreadable_cited_build_file_is_no_verdict(repo):
+    widen(repo)
+    api, _ = fake_upstream()
+    def raw(url):
+        raise rg.Unreadable(f"{url}: HTTP 503")
+    with pytest.raises(rg.Unreadable):
+        rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=raw, catalog=CATALOG)

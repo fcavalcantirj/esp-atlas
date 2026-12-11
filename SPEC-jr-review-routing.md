@@ -307,8 +307,26 @@ phase 2.
 - `receipt-guard` (`scripts/receipt_guard.py`): eligible on receipts alone when every recipe the PR ADDS
   carries a `PASS` receipt (E1) that holds AGAIN when the checker is re-run here on the live upstream —
   the firmware repo's description, README, root `platformio.ini`, release asset names (E2); the PR edits no
-  existing record and deletes nothing under `data/` (E3); it adds at least one recipe (E4). A stale or
-  misstated receipt cannot merge. An upstream that does not answer is no verdict (exit 2).
+  existing record and deletes nothing under `data/` (E3); it adds at least one recipe or one verified chip
+  widening (E4). A stale or misstated receipt cannot merge. An upstream that does not answer is no verdict
+  (exit 2).
+  **E3's one exception: a chip widening the guard verifies itself (2026-12-11).** When the tick maps more
+  boards for a firmware already in the catalog, `stage_boardmap` widens its `socs` and appends one
+  `field: socs` source per build-file line that proves an added chip (`writers.merge_socs`). The guard
+  accepts that edit of `data/firmware/<id>/firmware.md` only when all of these hold:
+  - the body and every field except `socs` and `sources` are unchanged;
+  - `socs` only grows;
+  - `sources` keeps every existing row and only appends `field: socs` rows;
+  - every appended row cites a line of the firmware's own repository (`…/blob/<ref>/<file>#L<n>`) that, read
+    live now, is a `board = <id>` line whose chip (`board_alias.resolve_token` against the catalog) is one of
+    the added chips;
+  - every added chip is proven by such a line.
+
+  Anything else is still E3, and a cited file that does not answer is no verdict. Why: from 2026-11-22 to
+  2026-12-11 seven tick PRs widened an existing firmware's chips; a person merged the six that were decided,
+  and #2710 (15 PASS recipes plus the widening) waited. Four of the seven had every added chip on a live cited
+  `board =` line. A rule limited to the chips of the PR's new recipes would have passed none of them: most
+  added chips come from a chip-only line (`board = esp32-s2-saola-1`) or ride with no new recipe.
 - `tick-canary` (`scripts/tick_canary.py`, needs schema, tests, jr-tests, receipt-guard, jr-pr-guard,
   g2-guard, ledger-guard): when `jr/autonomy.json` has `tick_automerge: true` (a reviewed PR) AND the
   repository variable `JR_TICK_AUTOMERGE` is not `0` (the kill switch), the PR carries `jr-review`, and the

@@ -11,8 +11,11 @@ This guard reads them instead:
       on the live upstream: the firmware repo's description, README, root platformio.ini and release
       asset names — a stale or misstated receipt cannot merge;
   E3  the PR edits no existing catalog record (a modified data/**/*.md is a content change the checker
-      does not cover) and deletes nothing under data/;
-  E4  it adds at least one recipe (a PR with nothing receipted has nothing this guard can vouch for).
+      does not cover) and deletes nothing under data/ — except an append-only chip widening of a firmware
+      record whose every added chip a cited build-file line proves when read live now (chip_widening,
+      2026-12-11);
+  E4  it adds at least one recipe or one verified chip widening (with nothing verified there is nothing
+      this guard can vouch for).
 
 Bookkeeping (ledger, signals, snapshots) is free. Exit 0: eligible (every receipt printed). Exit 1: not
 eligible, the rule named. Exit 2: not a `jr/tick-*` branch, or git / upstream unreadable (an unreadable
@@ -46,6 +49,9 @@ BRANCH_PREFIX = "jr/tick-"
 _RECEIPT = re.compile(r"Evidence check v(\d+) (PASS|UNCERTAIN|FAIL)")
 _RECIPE = re.compile(r"^data/recipes/([^/]+)/recipe\.md$")
 _OWNER_REPO = re.compile(r"^https?://github\.com/([^/]+)/([^/#?]+)")
+_FIRMWARE = re.compile(r"^data/firmware/[^/]+/firmware\.md$")
+_BLOB_LINE = re.compile(r"^https://github\.com/([^/]+/[^/]+)/blob/([^/]+)/([^#]+)#L(\d+)$")
+_BOARD_LINE = re.compile(r"^\s*board\s*=\s*([A-Za-z0-9_.+-]+)\s*(?:[;#].*)?$")
 USER_AGENT = "esp-atlas-receipt-guard/1.0 (+https://github.com/fcavalcantirj/esp-atlas)"
 TIMEOUT = 15.0
 
@@ -117,6 +123,63 @@ def receipt_of(frontmatter: dict) -> tuple[str, str] | None:
     return (m.group(1), m.group(2)) if m else None
 
 
+def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalog: dict, files: dict) -> tuple[list[str] | None, str]:
+    """E3's one exception (2026-12-11, SPEC-jr-review-routing.md §7): an append-only chip widening of an existing
+    firmware record — what stage_boardmap writes through writers.merge_socs — verified here on the live upstream.
+    The body and every field but `socs`/`sources` are unchanged, `socs` only grows, `sources` keeps every row and
+    only appends `field: socs` rows, every appended row cites a line of the firmware's own repository that, read
+    now, is a `board = <id>` line whose chip (board_alias.resolve_token against the catalog) is an added chip, and
+    every added chip has such a line. Returns (receipt lines, "") when it holds, (None, why) otherwise; a cited
+    file that cannot be read (not a 404) raises Unreadable: no verdict."""
+    if not _FIRMWARE.match(path):
+        return None, "not a firmware record"
+    old, old_body = parse_frontmatter_text(_git(repo, "show", f"{old_rev}:{path}"))
+    new, new_body = parse_frontmatter_text(_git(repo, "show", f"{head}:{path}"))
+    if old_body != new_body:
+        return None, "body changed"
+    other = sorted(k for k in set(old) | set(new) if k not in ("socs", "sources") and old.get(k) != new.get(k))
+    if other:
+        return None, f"fields changed: {', '.join(other)}"
+    old_socs, new_socs = list(old.get("socs") or []), list(new.get("socs") or [])
+    if not set(old_socs) <= set(new_socs):
+        return None, "a chip removed"
+    added = sorted(set(new_socs) - set(old_socs))
+    old_src, new_src = list(old.get("sources") or []), list(new.get("sources") or [])
+    if new_src[:len(old_src)] != old_src:
+        return None, "an existing source row changed"
+    appended = new_src[len(old_src):]
+    if not added or not appended:
+        return None, "no chip added with its source"
+    if any(not isinstance(r, dict) or r.get("field") != "socs" for r in appended):
+        return None, "an appended source row is not a socs row"
+    m = _OWNER_REPO.match(str(new.get("url") or ""))
+    own = f"{m.group(1)}/{m.group(2)}".lower() if m else None
+    proven, lines = set(), []
+    for r in appended:
+        url = str(r.get("url") or "")
+        b = _BLOB_LINE.match(url)
+        if not b or b.group(1).lower() != own:
+            return None, f"{url} is not a line of the firmware's own repository"
+        slug, ref, file, n = b.group(1), b.group(2), b.group(3), int(b.group(4))
+        key = f"https://raw.githubusercontent.com/{slug}/{ref}/{file}"
+        if key not in files:
+            files[key] = raw(key)
+        text_lines = (files[key] or "").split("\n")
+        bl = _BOARD_LINE.match(text_lines[n - 1]) if 1 <= n <= len(text_lines) else None
+        if not bl:
+            return None, f"{file} line {n} is not a `board =` line now"
+        hit = board_alias.resolve_token(bl.group(1), boards=catalog) or {}
+        chip = (catalog.get(hit["atlas_id"]) or {}).get("soc") if hit.get("atlas_id") else hit.get("soc")
+        if chip not in added:
+            return None, f"{file} line {n} names {bl.group(1)} ({chip}), not an added chip"
+        proven.add(chip)
+        lines.append(f"E3 {path}: {chip} verified live — {file}#L{n} `board = {bl.group(1)}`")
+    missing = [c for c in added if c not in proven]
+    if missing:
+        return None, f"{', '.join(missing)} not proven by a cited line"
+    return lines, ""
+
+
 def check(repo: Path, *, base: str, head: str, branch: str, api=default_api, raw=default_raw,
           catalog: dict | None = None) -> tuple[list[str], list[str]]:
     """(problems, receipt lines). Raises Unreadable when git, the catalog or an upstream cannot be read."""
@@ -128,11 +191,20 @@ def check(repo: Path, *, base: str, head: str, branch: str, api=default_api, raw
     added_recipes = [p for s, p in changes if s == "A" and _RECIPE.match(p)]
     edited = sorted(p for s, p in changes if s == "M" and p.startswith("data/") and p.endswith(".md"))
     deleted = sorted(p for s, p in changes if s == "D" and p.startswith("data/"))
-    if edited:
-        problems.append(f"E3 existing record(s) edited: {', '.join(edited[:5])}")
+    widened, unverified, files = [], [], {}
+    old_rev = _git(repo, "merge-base", base, head).strip() if edited else ""
+    for path in edited:
+        ok, why = chip_widening(repo, old_rev, head, path, raw=raw, catalog=catalog, files=files)
+        if ok is None:
+            unverified.append(f"{path} ({why})")
+        else:
+            widened.append(path)
+            lines += ok
+    if unverified:
+        problems.append(f"E3 existing record(s) edited: {', '.join(unverified[:5])}")
     if deleted:
         problems.append(f"E3 data deleted: {', '.join(deleted[:5])}")
-    if not added_recipes:
+    if not added_recipes and not widened:
         problems.append("E4 no recipe added: nothing receipted to vouch for")
     checked: dict[str, dict] = {}
     for path in added_recipes:
@@ -164,7 +236,8 @@ def check(repo: Path, *, base: str, head: str, branch: str, api=default_api, raw
             problems.append(f"E2 {path}: receipt v{version} PASS, but the live re-check is {v.verdict} (rules v{v.rules_version}): {why}")
             continue
         lines.append(f"E1/E2 {path}: receipt v{version} PASS; live re-check v{v.rules_version} PASS — {why}")
-    lines.append("E3 no existing record edited, nothing deleted" if not (edited or deleted) else "E3 see above")
+    lines.append("E3 no existing record edited, nothing deleted" if not (edited or deleted) else
+                 "E3 nothing deleted; every edit is a chip widening verified live" if not (unverified or deleted) else "E3 see above")
     return problems, lines
 
 
