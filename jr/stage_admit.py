@@ -165,7 +165,7 @@ def _guard_sources(ctx, owner_repo: str, meta: dict, raw=None) -> dict | None:
                 return None
             raise receipt_guard.Unreadable(f"gh api {path}: {(getattr(p, 'stderr', '') or '').strip()[:120]}")
         try:
-            return json.loads(p.stdout or "null")
+            return json.loads(p.stdout or "")     # an empty successful reply is unreadable, never a missing file
         except ValueError as e:
             raise receipt_guard.Unreadable(f"gh api {path}: {e}") from e
 

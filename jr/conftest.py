@@ -135,9 +135,11 @@ def _the_drains_evidence_gate_never_reaches_the_network(monkeypatch):
         _sys.path.insert(0, scripts)
     import receipt_guard
     original = receipt_guard.live_sources
+    net_api, net_raw = receipt_guard.default_api, receipt_guard.default_raw   # captured: a later patch of the name
+                                                                             # does not change what an omitted arg holds
 
-    def offline_only(owner_repo, api=receipt_guard.default_api, raw=receipt_guard.default_raw):
-        if api is receipt_guard.default_api or raw is receipt_guard.default_raw:
+    def offline_only(owner_repo, api=net_api, raw=net_raw):
+        if api is net_api or raw is net_raw:
             raise receipt_guard.Unreadable("this test did not stub the live evidence check (a real upstream read)")
         return original(owner_repo, api=api, raw=raw)
     monkeypatch.setattr(receipt_guard, "live_sources", offline_only)

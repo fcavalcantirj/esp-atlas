@@ -82,13 +82,15 @@ pytestmark = pytest.mark.usefixtures("esp_sketch_raw")
 
 def _reply(doc, path):
     """A fake `gh api` reply: a missing doc is 404 (a tree defaults to DEVICE_TREE), a doc
-    {"__status__": msg} a failed call with that stderr."""
+    {"__status__": msg} a failed call with that stderr, a doc {"__body__": text} a successful call printing `text`."""
     if doc is None and "/git/trees/" in path:
         doc = DEVICE_TREE
     if doc is None:
         return SimpleNamespace(returncode=1, stdout="", stderr="gh: Not Found (HTTP 404)")
     if isinstance(doc, dict) and "__status__" in doc:
         return SimpleNamespace(returncode=1, stdout="", stderr=doc["__status__"])
+    if isinstance(doc, dict) and "__body__" in doc:
+        return SimpleNamespace(returncode=0, stdout=doc["__body__"], stderr="")
     return SimpleNamespace(returncode=0, stdout=json.dumps(doc), stderr="")
 
 
@@ -958,6 +960,25 @@ def test_a_readme_endpoint_that_fails_without_a_404_is_unreadable_not_missing(ro
     assert res.admitted == 0 and not (root / "data/firmware/aura").exists()
 
 
+def test_an_empty_successful_reply_is_unreadable_not_missing(root, monkeypatch):
+    """gh exiting 0 with no body is not a 404: read as missing, the README that alone names the board would turn a
+    bad reply into a FAIL kept for the usual TTL; it is the seven-day evidence_unreadable instead."""
+    monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Project Aura", "https://github.com/c/aura", category=None)])
+    ctx, _ = _aura(root, {"repos/c/aura/readme": {"__body__": ""}, "repos/c/aura/releases?per_page=10": []})
+    res = stage_admit.run(ctx, budget=3, raw=_ini_raw(AURA_INI))
+    assert res.rejects.get("evidence_unreadable") == 1 and not res.rejects.get("evidence_check"), res.summary
+    assert res.admitted == 0 and not (root / "data/firmware/aura").exists()
+
+
+def test_the_suite_refuses_the_guards_network_reader_even_after_a_test_patches_its_name(monkeypatch):
+    """jr/conftest's stub of receipt_guard.live_sources compares against the network readers it captured at setup:
+    a test that patches receipt_guard.default_raw and omits `raw` still holds the original reader, and is refused."""
+    import receipt_guard
+    monkeypatch.setattr(receipt_guard, "default_raw", lambda url: "")
+    with pytest.raises(receipt_guard.Unreadable, match="did not stub"):
+        receipt_guard.live_sources("c/aura", api=lambda path: {"default_branch": "main"} if path == "repos/c/aura" else None)
+
+
 @pytest.mark.parametrize("stderr, missing", [
     ("gh: Not Found (HTTP 404)", True),
     ("gh: Not Found (HTTP 404)\n", True),
@@ -971,11 +992,13 @@ def test_only_the_status_gh_reports_last_reads_as_a_missing_source(stderr, missi
 
 
 def test_the_suite_keeps_a_build_file_board_offline_when_a_test_passes_no_raw_reader(root, monkeypatch):
-    """A stage call with no raw reader wraps derive.default_raw, which jr/conftest's _no_live_device_evidence makes
-    raise: the read is None (the board is deferred), never a network call for the upstream platformio.ini."""
+    """A stage call with no raw reader reads through derive.default_raw as it stands at call time, so the suite's own
+    stub of that reader governs it. Both halves are checked: the stub is in place (it raises its own message, which a
+    failed real request would not), and the stage calls exactly that reader for the upstream platformio.ini."""
     import derive
     ctx, _ = _aura(root, {"repos/c/aura/readme": _readme(AURA_README), "repos/c/aura/releases?per_page=10": []})
-    assert stage_admit._guard_sources(ctx, "c/aura", AURA_META) is None          # the suite's own stub
+    with pytest.raises(RuntimeError, match="live network in a jr test"):
+        derive.default_raw("https://raw.githubusercontent.com/c/aura/main/platformio.ini")
     seen = []
 
     def recorder(url):
