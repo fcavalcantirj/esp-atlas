@@ -1,0 +1,15 @@
+{
+ "as_of": "2026-12-03",
+ "asset_url": "https://github.com/anton-vinogradov/meshtastic-adv/releases/download/v1.1.2/meshtastic-adv-cardputer-adv-merged.bin",
+ "board": "m5cardputer-adv",
+ "board_serial": "70:AF:09:DF:B4:FC",
+ "capture_seconds": 30,
+ "log": "20261203T134806Z.log",
+ "offset": "0x0",
+ "recipe": "m5cardputer-adv__meshtastic-adv",
+ "resets": 1,
+ "run": "20261203T134806Z",
+ "sha256": "533ad6667c5171211bb2d8357ae5ced37e78f1b994ab6ccadcbc658ffe1821a1",
+ "status": "boots",
+ "version": "v1.1.2"
+}
