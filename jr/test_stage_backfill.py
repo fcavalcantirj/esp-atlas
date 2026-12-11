@@ -124,7 +124,9 @@ def _attempted_by_hour(tmp_path, monkeypatch, hours, budget=2, cooldown=None):
         cooldown_path = tmp_path / board_cooldown.RELPATH
         cooldown_path.unlink(missing_ok=True)
         if cooldown is not None:
-            board_cooldown.save(cooldown, cooldown_path)
+            # saved with the test's own clock: save() drops records that have expired by `now`, and the real clock
+            # crossed the fixture's 2026-12-04 + 7 d expiry on 2026-12-11 00:00Z, failing this file on every CI run
+            board_cooldown.save(cooldown, cooldown_path, now=dt.datetime(2026, 12, 5, 0, 0))
         ctx = Ctx(tmp_path)
         ctx.now = now["hour"] = dt.datetime(2026, 12, 5, hour, 0)
         summaries[hour] = stage_backfill.run(ctx, budget=budget, fetch=_404).summary

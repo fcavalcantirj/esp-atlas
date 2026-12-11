@@ -30,8 +30,10 @@ def test_the_committed_switch_file_is_the_reviewed_autonomy_state():
         "build_target_shadow": True, "build_target_automerge": True,
         # 2026-11-26 night, owner: "WERE A MONTH IN THIS" — backfill merges ON; every board still needs the trusted re-derivation PASS
         "backfill_automerge": True,
-        # 2026-11-30: the hardware lab's merges (jr/lab-*), OFF until the owner has read the first lab PRs
-        "lab_automerge": False}
+        # 2026-11-30: the hardware lab's merges (jr/lab-*), OFF until the owner has read the first lab PRs.
+        # 2026-12-11 ON: nine lab PRs read (7 boots sound; the 2 broken ones published a flash rail, fixed by #2689 and
+        # re-run on the hardware as #2692/#2693 with no rail, check-lab PASS). JR_LAB=0 stays the kill.
+        "lab_automerge": True}
     assert cw.stall_dispatch_allowed(REPO / "jr" / "autonomy.json", {}) is True
     assert cw.stall_dispatch_allowed(REPO / "jr" / "autonomy.json", {"JR_STALL_DISPATCH": "0"}) is False   # the kill
 
