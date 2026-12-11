@@ -1,7 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { inspectEspAtlasRequest } from "./lib/browtux";
+import { inspectEspAtlasRequest, isStateChangingRequest } from "./lib/browtux";
 
 export async function proxy(request: NextRequest) {
+  // Page views and reads never call the decision service (2026-12-11, see lib/browtux.ts "Scope").
+  if (!isStateChangingRequest(request.method, new URL(request.url).pathname)) return NextResponse.next();
   const { response } = await inspectEspAtlasRequest(request, process.env, "proxy");
   if (response) return response;
   return NextResponse.next();
