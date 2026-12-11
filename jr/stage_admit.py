@@ -161,7 +161,7 @@ def _guard_sources(ctx, owner_repo: str, meta: dict, raw=None) -> dict | None:
             return {"description": meta.get("description"), "default_branch": meta.get("default_branch")}
         p = ctx.gh("api", path)
         if getattr(p, "returncode", 1) != 0:
-            if "HTTP 404" in (getattr(p, "stderr", "") or ""):   # gh: "Not Found (HTTP 404)"; EOF or a 5xx is no 404
+            if _gh_reported_404(getattr(p, "stderr", "") or ""):
                 return None
             raise receipt_guard.Unreadable(f"gh api {path}: {(getattr(p, 'stderr', '') or '').strip()[:120]}")
         try:
@@ -175,6 +175,16 @@ def _guard_sources(ctx, owner_repo: str, meta: dict, raw=None) -> dict | None:
         raise
     except Exception:  # noqa: BLE001 — Unreadable or a transport error: no verdict
         return None
+
+
+_GH_STATUS = re.compile(r"\(HTTP (\d{3})\)\s*\Z")
+
+
+def _gh_reported_404(stderr: str) -> bool:
+    """gh reports a failed API call's status last, as `(HTTP nnn)` ("gh: Not Found (HTTP 404)"). Only that status
+    reads as a missing source; "404" anywhere else in the message (a URL, an upstream's text) is not one."""
+    m = _GH_STATUS.search(stderr or "")
+    return bool(m) and m.group(1) == "404"
 
 
 def _answer(ctx, slug: str, issue: int, text: str, close: bool = True) -> None:

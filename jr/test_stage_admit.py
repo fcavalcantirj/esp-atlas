@@ -958,6 +958,18 @@ def test_a_readme_endpoint_that_fails_without_a_404_is_unreadable_not_missing(ro
     assert res.admitted == 0 and not (root / "data/firmware/aura").exists()
 
 
+@pytest.mark.parametrize("stderr, missing", [
+    ("gh: Not Found (HTTP 404)", True),
+    ("gh: Not Found (HTTP 404)\n", True),
+    ("gh: upstream returned HTTP 404 (HTTP 502)", False),      # the status gh reports is the last one: 502
+    ("gh: Bad Gateway (HTTP 502)", False),
+    ('Get "https://api.github.com/repos/team404/aura/readme": EOF', False),
+    ("HTTP 404", False),                                       # no status in gh's form at the end
+])
+def test_only_the_status_gh_reports_last_reads_as_a_missing_source(stderr, missing):
+    assert stage_admit._gh_reported_404(stderr) is missing
+
+
 def test_the_suite_keeps_a_build_file_board_offline_when_a_test_passes_no_raw_reader(root, monkeypatch):
     """A stage call with no raw reader wraps derive.default_raw, which jr/conftest's _no_live_device_evidence makes
     raise: the read is None (the board is deferred), never a network call for the upstream platformio.ini."""
