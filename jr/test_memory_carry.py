@@ -229,9 +229,19 @@ def test_a_newer_question_on_new_evidence_replaces_the_older_live_one(tmp_path):
     {"hours_ago": 1, "review": {"outcome": "raised", "evidence_rev": "A"}},    # same evidence: nothing new
     {"hours_ago": 9, "review": {"outcome": "raised", "evidence_rev": "B"}},    # older than ours
     {"hours_ago": 1},                                                          # a plain rejection
-], ids=["same-evidence", "older", "plain"])
+    {"hours_ago": 1, "review": {"outcome": "raised"}},                         # names no revision: proves no change
+], ids=["same-evidence", "older", "plain", "no-revision"])
 def test_anything_else_never_replaces_a_live_question_decision(tmp_path, theirs_kw):
+    """Lane BLOCK on #2712 round 3: a missing evidence_rev is not a different revision."""
     ours = rec("q", hours_ago=5, reason="needs_review_target: …", review={"outcome": "closed", "pr_ref": "#1703", "evidence_rev": "A"})
     lp = write(tmp_path / "l.json", ours)
     assert memory.carry_decisions([("#9", {"q": rec("q", **theirs_kw)})], path=lp, now=NOW) == []
+    assert by_id(lp)["q"] == ours
+
+
+def test_a_live_decision_that_names_no_revision_is_never_replaced_by_a_carried_one(tmp_path):
+    ours = rec("q", hours_ago=5, reason="needs_review_target: …", review={"outcome": "closed", "pr_ref": "#1703"})
+    lp = write(tmp_path / "l.json", ours)
+    theirs = rec("q", hours_ago=1, reason="needs_review_target: …", review={"outcome": "raised", "evidence_rev": "B"})
+    assert memory.carry_decisions([("#9", {"q": theirs})], path=lp, now=NOW) == []
     assert by_id(lp)["q"] == ours

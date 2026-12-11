@@ -15,6 +15,21 @@ import tick
 from test_tick import JR_OWN, NOW, Proc, checkout, git_ok, gh_ok, norm, recorder, run, wt_dir  # noqa: F401
 from test_tick_review_dedup import FID, REPO, T0, _asked_after, _raised, _sim
 
+def test_a_superseded_prs_question_is_read_before_it_is_closed_and_carried(wt_dir):
+    """Lane BLOCK on #2712 round 3: Jr's own close of an AUTO tick PR (superseded bookkeeping) never loses a "no ESP
+    target stated" decision it recorded; the closing tick reads that ledger first (SPEC-jr-review-routing.md §5)."""
+    q = {**_rej("q"), "reason": "needs_review_target: no ESP target stated",
+         "review": {"outcome": "raised", "evidence_rev": "r1"}}
+    gh = _gh([_pr(7, hours_old=4)], {7: _ledger(q)},
+             {("pr", "view", "7", "--json", "files"): (0, json.dumps({"files": [{"path": "jr/proposed_ledger.json"}]}))})
+    r = run(git=git_ok(wt_dir, diff="M\0jr/proposed_ledger.json\0"), gh=gh, pr_state=lambda ref: "open")
+    assert not r.aborted, r.aborted
+    calls = list(gh.calls)
+    assert next(i for i, c in enumerate(calls) if c[:3] == LEDGER_READ) < next(i for i, c in enumerate(calls) if c[:2] == ("pr", "close"))
+    assert r.carried == [{"pr": "#7", "id": "q"}]
+    assert memory.load(wt_dir / "jr" / "proposed_ledger.json")["by_id"]["q"]["review"]["evidence_rev"] == "r1"
+
+
 LEDGER_READ = ("api", "-H", pending_prs.RAW_MEDIA)
 
 

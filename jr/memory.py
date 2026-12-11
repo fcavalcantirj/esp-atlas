@@ -447,7 +447,9 @@ def _carry_refusal(led: dict, view: dict, fid, rec, now: datetime) -> str | None
         # replaced only through _write, or (2026-12-11) by a newer decision on the same question taken on
         # different evidence: §5 reconsiders once on new evidence, and that raise rides an AUTO PR that
         # review_memory.reconcile never reads. The timestamp rule below still requires it to be newer.
-        if not (rec.get("review") and rec["review"].get("evidence_rev") != ours["review"].get("evidence_rev")):
+        theirs_rev = (rec.get("review") or {}).get("evidence_rev")
+        ours_rev = (ours.get("review") or {}).get("evidence_rev")
+        if not (theirs_rev and ours_rev and theirs_rev != ours_rev):   # a missing revision proves no change
             return "live owner-review decision here"
     if ours is not None:
         mine, theirs = _parse(ours.get("timestamp")), _parse(rec.get("timestamp"))

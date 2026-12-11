@@ -147,6 +147,12 @@ bookkeeping change (signals refreshes, other floor rejects, cooldowns) onto revi
   a decision-only PR is bookkeeping and goes AUTO; while it is open, the next tick carries its ledger
   (memory.carry_decisions), and once merged main's ledger holds it. `reconcile` still reads the
   `jr-review` PRs that raised a target before this date, so their decisions keep holding.
+  - A carried decision replaces a live one in this ledger only when it is newer and both name an evidence revision,
+    and the two differ: §5's one reconsideration on new evidence. A record that names no revision proves no change.
+  - Jr's own close of such a PR (superseded bookkeeping) reads its ledger first, so the decision is carried.
+  - A close by anyone else, before the PR merged, loses its decisions as it loses every rejection that PR held. The next
+    tick checks the target once more and records it again. This repeat asks no person anything; it costs one
+    device-evidence read.
 
 ### 6. Pending and vetoed proposals — never re-stage what a Jr PR already holds
 
