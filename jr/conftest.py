@@ -124,7 +124,9 @@ def _the_drains_evidence_gate_never_reaches_the_network(monkeypatch):
     """drain.author_selected runs the receipt guard's live check (2026-11-21), and stage_admit runs the same read
     through the tick's counted readers for a build-file board (2026-12-10). No test may read a real upstream by
     accident: a call with the guard's own network readers is "unreadable" here (no receipt; the drain writes the
-    recipe as before, admit defers the firmware); a call with the test's own api/raw fakes reads them. A test about
+    recipe as before, admit defers the firmware); a call with the test's own api/raw fakes reads them. A raw reader the stage wraps itself (derive.default_raw when a
+    test passed none) is offline too: _no_live_device_evidence makes it raise, and jr/test_stage_admit.py proves the
+    stage then returns None (no verdict). A test about
     the check may still stub live_sources itself or pass its own gate."""
     import sys as _sys
     from pathlib import Path as _Path

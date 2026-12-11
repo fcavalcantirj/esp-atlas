@@ -86,7 +86,7 @@ def _reply(doc, path):
     if doc is None and "/git/trees/" in path:
         doc = DEVICE_TREE
     if doc is None:
-        return SimpleNamespace(returncode=1, stdout="", stderr="404 not found")
+        return SimpleNamespace(returncode=1, stdout="", stderr="gh: Not Found (HTTP 404)")
     if isinstance(doc, dict) and "__status__" in doc:
         return SimpleNamespace(returncode=1, stdout="", stderr=doc["__status__"])
     return SimpleNamespace(returncode=0, stdout=json.dumps(doc), stderr="")
@@ -944,6 +944,34 @@ def test_a_build_file_board_whose_evidence_sources_do_not_answer_is_deferred_for
     assert not (root / "data/firmware/aura").exists()
     rec = memory.load(root / "jr" / "proposed_ledger.json")["by_id"]["aura"]
     assert rec["status"] == "rejected" and rec["expires"].startswith("2026-09-14")     # UNRESOLVED_REJECT_DAYS after NOW
+
+
+def test_a_readme_endpoint_that_fails_without_a_404_is_unreadable_not_missing(root, monkeypatch):
+    """A transport error is not a missing file: `Get ".../repos/team404/aura/readme": EOF` carries "404" in its URL
+    and is still no 404 (gh reports one as "(HTTP 404)"). Read as missing, the README that alone names the board
+    would turn a flaky upstream into a FAIL kept for the usual TTL; it is the seven-day evidence_unreadable instead."""
+    monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Project Aura", "https://github.com/c/aura", category=None)])
+    eof = {"__status__": 'Get "https://api.github.com/repos/team404/aura/readme": EOF'}
+    ctx, _ = _aura(root, {"repos/c/aura/readme": eof, "repos/c/aura/releases?per_page=10": []})
+    res = stage_admit.run(ctx, budget=3, raw=_ini_raw(AURA_INI))
+    assert res.rejects.get("evidence_unreadable") == 1 and not res.rejects.get("evidence_check"), res.summary
+    assert res.admitted == 0 and not (root / "data/firmware/aura").exists()
+
+
+def test_the_suite_keeps_a_build_file_board_offline_when_a_test_passes_no_raw_reader(root, monkeypatch):
+    """A stage call with no raw reader wraps derive.default_raw, which jr/conftest's _no_live_device_evidence makes
+    raise: the read is None (the board is deferred), never a network call for the upstream platformio.ini."""
+    import derive
+    ctx, _ = _aura(root, {"repos/c/aura/readme": _readme(AURA_README), "repos/c/aura/releases?per_page=10": []})
+    assert stage_admit._guard_sources(ctx, "c/aura", AURA_META) is None          # the suite's own stub
+    seen = []
+
+    def recorder(url):
+        seen.append(url)
+        raise RuntimeError("live network in a jr test")
+    monkeypatch.setattr(derive, "default_raw", recorder)
+    assert stage_admit._guard_sources(ctx, "c/aura", AURA_META) is None
+    assert seen == ["https://raw.githubusercontent.com/c/aura/main/platformio.ini"]
 
 
 def test_admit_judges_a_build_file_board_on_the_receipt_guards_own_sources(root):

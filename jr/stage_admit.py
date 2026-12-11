@@ -149,7 +149,8 @@ def _guard_sources(ctx, owner_repo: str, meta: dict, raw=None) -> dict | None:
     root platformio.ini, release asset names), read through the tick's counted gh and raw readers, so the
     receipt admit writes is the one the tick canary's guard re-checks on the live upstream. The repo page is
     answered from the meta already paid for (no second call). A missing README or file is an empty source, as
-    in the guard; an endpoint that fails any other way makes the whole read None: no verdict, never a refusal."""
+    in the guard; an endpoint that fails any other way (a 5xx, `EOF`, a timeout: anything gh does not
+    report as `(HTTP 404)`) makes the whole read None: no verdict, never a refusal."""
     scripts = str(Path(__file__).resolve().parent.parent / "scripts")
     if scripts not in sys.path:
         sys.path.insert(0, scripts)
@@ -160,7 +161,7 @@ def _guard_sources(ctx, owner_repo: str, meta: dict, raw=None) -> dict | None:
             return {"description": meta.get("description"), "default_branch": meta.get("default_branch")}
         p = ctx.gh("api", path)
         if getattr(p, "returncode", 1) != 0:
-            if "404" in (getattr(p, "stderr", "") or ""):
+            if "HTTP 404" in (getattr(p, "stderr", "") or ""):   # gh: "Not Found (HTTP 404)"; EOF or a 5xx is no 404
                 return None
             raise receipt_guard.Unreadable(f"gh api {path}: {(getattr(p, 'stderr', '') or '').strip()[:120]}")
         try:
