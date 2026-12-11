@@ -443,6 +443,8 @@ def _carry_refusal(led: dict, view: dict, fid, rec, now: datetime) -> str | None
         return "not a TTL'd decision"          # proposals: hydrate_open_pr_ledger; vetoes: a closed PR or a human
     if is_expired(rec, now):
         return "expired"
+    if "review" in rec and not isinstance(rec["review"], dict):
+        return "malformed review block"         # names no outcome or revision: never carried, never a crash
     ours = led["by_id"].get(fid)
     if ours == rec:
         return "same"
@@ -455,6 +457,9 @@ def _carry_refusal(led: dict, view: dict, fid, rec, now: datetime) -> str | None
         theirs_rev, ours_rev = _evidence_rev(rec), _evidence_rev(ours)   # a non-object review names no revision
         if not (theirs_rev and ours_rev and theirs_rev != ours_rev):   # a missing revision proves no change
             return "live owner-review decision here"
+        mine, theirs = _parse(ours.get("timestamp")), _parse(rec.get("timestamp"))
+        if mine is None or theirs is None or _aware(theirs) <= _aware(mine):
+            return "live owner-review decision here"     # newer must be shown by both timestamps
     if ours is not None:
         mine, theirs = _parse(ours.get("timestamp")), _parse(rec.get("timestamp"))
         if theirs is None or (mine is not None and _aware(mine) >= _aware(theirs)):

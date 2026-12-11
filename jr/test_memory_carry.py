@@ -247,12 +247,27 @@ def test_a_live_decision_that_names_no_revision_is_never_replaced_by_a_carried_o
     assert by_id(lp)["q"] == ours
 
 
-def test_a_malformed_review_value_refuses_only_its_own_record(tmp_path):
-    """Lane BLOCK on #2712 round 4: a string `review` in one carried record never stops the carry of the others."""
-    ours = rec("q", hours_ago=5, reason="needs_review_target: …", review={"outcome": "closed", "evidence_rev": "A"})
-    lp = write(tmp_path / "l.json", ours)
+@pytest.mark.parametrize("ours_kw", [
+    {"review": {"outcome": "closed", "evidence_rev": "A"}},       # a live question decision here
+    None,                                                          # nothing here at all
+], ids=["live-decision-here", "empty-ledger"])
+def test_a_malformed_review_value_refuses_only_its_own_record(tmp_path, ours_kw):
+    """Lane BLOCKs on #2712 rounds 4-5: a string `review` in one carried record is never carried and never stops
+    the carry of the others, whatever this ledger holds."""
+    seeds = [rec("q", hours_ago=5, reason="needs_review_target: …", **ours_kw)] if ours_kw else [rec("z", hours_ago=5)]
+    lp = write(tmp_path / "l.json", *seeds)
     bad = rec("q", hours_ago=1, reason="needs_review_target: …", review="raised")
     other = rec("o", hours_ago=1)
     carried = memory.carry_decisions([("#9", {"q": bad, "o": other})], path=lp, now=NOW)
     assert [fid for _, fid in carried] == ["o"]
-    assert by_id(lp)["q"] == ours and by_id(lp)["o"]["id"] == "o"
+    assert by_id(lp).get("q") == (seeds[0] if ours_kw else None) and by_id(lp)["o"]["id"] == "o"
+
+
+def test_a_live_decision_without_a_timestamp_is_never_replaced(tmp_path):
+    """Lane BLOCK on #2712 round 5: newer must be shown, so a live decision with no readable timestamp holds."""
+    ours = rec("q", hours_ago=5, reason="needs_review_target: …", review={"outcome": "closed", "evidence_rev": "A"})
+    ours.pop("timestamp")
+    lp = write(tmp_path / "l.json", ours)
+    theirs = rec("q", hours_ago=1, reason="needs_review_target: …", review={"outcome": "raised", "evidence_rev": "B"})
+    assert memory.carry_decisions([("#9", {"q": theirs})], path=lp, now=NOW) == []
+    assert by_id(lp)["q"] == ours
