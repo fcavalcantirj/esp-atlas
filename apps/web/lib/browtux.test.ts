@@ -102,6 +102,14 @@ test("only state-changing requests reach the decision service (2026-12-11)", () 
     ["GET", "/API/Newsletter/confirm"], ["GET", "/%61pi/newsletter/confirm"], ["GET", "/api/newsletter%2Fconfirm"],
     ["GET", "/api/%E0%A4%A"],                                       // undecodable: never guessed safe
   ]) assert.equal(isStateChangingRequest(method, path), true, `${method} ${path} must reach the defender`);
+  // Every newsletter request, encoded or not, is owned by exactly one guarded layer that inspects it: proxy.ts when it
+  // matches the proxy, else the Python ASGI middleware (its mirror, is_state_changing_request, decodes the same way;
+  // scripts/test_browtux_asgi_scope.py pins those paths there).
+  for (const path of ["/api/newsletter", "/api/newsletter/confirm", "/API/Newsletter/confirm", "/%61pi/newsletter/confirm",
+    "/api/newsletter%2Fconfirm"]) {
+    assert.notEqual(isProxyGuardedPath(path), isApiRegionalGuardedPath(path), `${path} must have exactly one owning layer`);
+    assert.equal(isStateChangingRequest("GET", path), true, `${path} must be inspected by its layer`);
+  }
   // proxy.ts asks before it inspects: a page GET never calls the decision service
   const proxySource = readFileSync(join(import.meta.dirname, "..", "proxy.ts"), "utf8");
   assert.match(proxySource, /if \(!isStateChangingRequest\(request\.method, new URL\(request\.url\)\.pathname\)\) return NextResponse\.next\(\);/);
@@ -324,11 +332,14 @@ test("regional /api/ split preserves single-count coverage across proxy, Next ro
   const wrapped: string[] = [];
   for (const file of regionalRoutes) {
     const src = readFileSync(file, "utf8");
-    const writes = /export const (POST|PUT|PATCH|DELETE)\b/.test(src) || file.includes("/app/api/cron/");
+    const writes = /export\s+(?:const|(?:async\s+)?function)\s+(POST|PUT|PATCH|DELETE)\b/.test(src) || file.includes("/app/api/cron/");
     assert.equal(src.includes("withEspAtlasGuard("), writes,
       writes ? `a writing route handler must be guarded: ${file}` : `a read-only route handler must not pay the guard: ${file}`);
     if (writes) wrapped.push(file.slice(file.indexOf("/app/api/")));
   }
+  const writeExport = /export\s+(?:const|(?:async\s+)?function)\s+(POST|PUT|PATCH|DELETE)\b/;
+  for (const src of ["export const POST = h;", "export function POST(r) {}", "export async function POST(r) {}",
+    "export async  function DELETE(r) {}"]) assert.ok(writeExport.test(src), `write export not recognized: ${src}`);
   assert.deepEqual(wrapped.sort(), ["/app/api/cron/newsletter-digest/route.ts", "/app/api/form-grant/route.ts",
     "/app/api/revalidate/popularity/route.ts", "/app/api/revalidate/route.ts", "/app/api/submit/route.ts"]);
 

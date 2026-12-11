@@ -34,8 +34,8 @@ def _run(method, path):
         seen.append(scope["path"])
 
     mw = bg.BrowtuxASGIMiddleware(app, guard=guard)
-    scope = {"type": "http", "method": method, "path": path, "raw_path": path.encode(), "headers": [(b"host", b"esp-atlas.com")],
-             "scheme": "https", "server": ("esp-atlas.com", 443)}
+    scope = {"type": "http", "method": method, "path": path, "raw_path": path.encode(), "headers": [(b"host", b"site.example")],
+             "scheme": "https", "server": ("site.example", 443)}
     asyncio.run(mw(scope, None, None))
     return guard.calls, seen
 
@@ -48,7 +48,8 @@ def test_a_read_never_reaches_the_decision_service(method, path):
 
 
 @pytest.mark.parametrize("method, path", [("POST", "/api/wizard"), ("POST", "/api/intent"), ("DELETE", "/api/x"), ("PURGE", "/api/x"),
-                                          ("GET", "/api/newsletter/confirm"), ("GET", "/API/Newsletter/confirm")])
+                                          ("GET", "/api/newsletter/confirm"), ("GET", "/API/Newsletter/confirm"),
+                                          ("GET", "/api/newsletter%2Fconfirm"), ("GET", "/%61pi/newsletter/confirm")])
 def test_a_state_changing_request_is_still_inspected(method, path):
     calls, seen = _run(method, path)
     assert calls == [(method.upper(), path)] and seen == [path]
