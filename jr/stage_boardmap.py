@@ -122,6 +122,22 @@ def select_firmware(root: Path, budget: int, now: datetime, fresh_days: int = FR
     return [fid for _, _, _, fid in cands[:budget]]
 
 
+def refusal_kind(why: str) -> str:
+    """The kind of one refused edge, from the reason jr/writers.plan_recipes gave it: the stage's reject count
+    and its line both use it (SPEC-jr-review-routing.md §7). `refused` for a reason no writer gives today."""
+    if why.startswith("evidence check"):
+        return "evidence_check"
+    if "disagrees with the board's" in why:
+        return "chip_clash"
+    if why.startswith("removed by a person"):
+        return "removed_by_person"
+    if why.startswith("edge override") and "unreadable" in why:
+        return "override_unreadable"
+    if why == "board has no catalogued soc":
+        return "no_soc"
+    return "refused"
+
+
 def _soc_proof_urls(soc: str, res: dict, refused: set[str], board_soc) -> list[str]:
     """The pages that prove `soc`: the best signal of every accepted board with that chip, plus
     the best chip-only signal for it. Distinct, in rank order."""
@@ -330,9 +346,12 @@ def run(ctx, budget: int = DEFAULT_BUDGET, api=None, raw=None, fresh_days: int =
             items.append({"kind": "recipes", "firmware": fid, "written": list(r["written"]), "existing": len(r["existing"]),
                           "socs_added": list(r["socs_added"]), "signals": r["signals"], "unresolved": r["unresolved"],
                           "kinds": dict(r.get("kinds") or {}), "notes": [n for n in r["notes"] if "release" in n or "degraded" in n]})
-        for _, why in r["refused"]:
-            reject("chip_clash" if "disagrees" in why else "no_soc")
+        refused = [(board, refusal_kind(why)) for board, why in r["refused"]]
+        for _, kind in refused:
+            reject(kind)
         extra = "".join(f"; {n}" for n in r["notes"] if n.startswith(("socs not widened", "degraded read", "retraction deferred")))
+        if refused:
+            extra += "; refused " + ", ".join(f"{board} ({kind})" for board, kind in refused)
         if r["retracted"]:
             extra += f"; retracted {', '.join(r['retracted'])}"
         if ctx.dry_run:

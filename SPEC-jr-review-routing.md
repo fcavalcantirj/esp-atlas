@@ -303,6 +303,11 @@ and boardmap's `writers.plan_recipes`. The evidence is what Jr already read (des
   before the change: 7 PASS, 5 FAIL ("the source never names the board"); the build-target path
   (`scripts/check_claims.py`) would have proved 0 of 12 (unpinned platforms, boards without definitions).
 - `FAIL` → the edge is not written (admit records `evidence_check: <reason>`; boardmap lists it refused).
+  Boardmap's line names every refused edge with its kind (`refused <board> (<kind>)`), and its reject count
+  uses the same kind: `evidence_check`, `chip_clash`, `removed_by_person`, `override_unreadable` or `no_soc`
+  (2026-12-11: every refusal but a chip clash was counted `no_soc` and none was named, so meshtastic's
+  DOIT edge, refused because its build files use the DOIT id only as the base of other products, read as a
+  missing chip).
 - "Cardputer" named only generically beside an ADV-only source, where the Cardputer-Adv passes → the
   Cardputer-Adv edge is written instead (`writers.evidence_gate`).
 - An edge found only for the Cardputer-Adv whose source also names the original explicitly → both edges
