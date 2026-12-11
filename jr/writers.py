@@ -49,7 +49,10 @@ import autoreview
 import tools
 
 RANK_KIND = {0: "repository name/description", 1: "release", 2: "platformio.ini", 3: "CI matrix", 4: "build target"}
-KIND_WHAT = {"submission": "submission issue"}          # kinds whose evidence is not a rank: the page where the claim appears
+# kinds whose evidence is not a rank: the page where the claim appears. The build-file kinds (jr/device_evidence
+# targets, rank 1) are named by their file, never "its release" (2026-12-10: twelve public recipes said so).
+KIND_WHAT = {"submission": "submission issue", "platformio": "platformio.ini", "idf_project": "ESP-IDF project",
+             "arduino_sketch": "Arduino sketch"}
 
 _ASSET_URL = re.compile(r"^(https://github\.com/[^/\s]+/[^/\s]+)/releases/download/([^/\s]+)/[^\s]+$")
 
@@ -180,6 +183,15 @@ def evidence_gate(board: str, evidence: dict, catalog: dict) -> tuple[str | None
     if v.verdict == autoreview.FAIL:
         return None, "", [(board, f"evidence check v{v.rules_version}: {why}")]
     return board, f"v{v.rules_version} {v.verdict} — {why}", []
+
+
+_RECEIPT_VERDICT = re.compile(r"^v\d+ (PASS|UNCERTAIN|FAIL)\b")
+
+
+def receipt_verdict(receipt: str | None) -> str:
+    """The verdict an evidence_gate receipt carries (autoreview.PASS, UNCERTAIN or FAIL); '' for no receipt."""
+    m = _RECEIPT_VERDICT.match(receipt or "")
+    return m.group(1) if m else ""
 
 
 def reverse_siblings(boards, evidence: dict, catalog: dict) -> list[tuple[str, str]]:

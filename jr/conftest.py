@@ -121,16 +121,25 @@ def pytest_collection_modifyitems(config, items):
 
 @pytest.fixture(autouse=True)
 def _the_drains_evidence_gate_never_reaches_the_network(monkeypatch):
-    """drain.author_selected runs the receipt guard's live check (2026-11-21). No test may read a real
-    upstream by accident: the default here is "unreadable" (no receipt, the recipe written as before); a
-    test about the check stubs live_sources or passes its own gate."""
+    """drain.author_selected runs the receipt guard's live check (2026-11-21), and stage_admit runs the same read
+    through the tick's counted readers for a build-file board (2026-12-10). No test may read a real upstream by
+    accident: a call with the guard's own network readers is "unreadable" here (no receipt; the drain writes the
+    recipe as before, admit defers the firmware); a call with the test's own api/raw fakes reads them. A raw reader the stage wraps itself (derive.default_raw when a
+    test passed none) is offline too: _no_live_device_evidence makes it raise, and jr/test_stage_admit.py proves the
+    stage then returns None (no verdict). A test about
+    the check may still stub live_sources itself or pass its own gate."""
     import sys as _sys
     from pathlib import Path as _Path
     scripts = str(_Path(__file__).resolve().parent.parent / "scripts")
     if scripts not in _sys.path:
         _sys.path.insert(0, scripts)
     import receipt_guard
+    original = receipt_guard.live_sources
+    net_api, net_raw = receipt_guard.default_api, receipt_guard.default_raw   # captured: a later patch of the name
+                                                                             # does not change what an omitted arg holds
 
-    def unreadable(*a, **k):
-        raise receipt_guard.Unreadable("this test did not stub the drain's live evidence check")
-    monkeypatch.setattr(receipt_guard, "live_sources", unreadable)
+    def offline_only(owner_repo, api=net_api, raw=net_raw):
+        if api is net_api or raw is net_raw:
+            raise receipt_guard.Unreadable("this test did not stub the live evidence check (a real upstream read)")
+        return original(owner_repo, api=api, raw=raw)
+    monkeypatch.setattr(receipt_guard, "live_sources", offline_only)
