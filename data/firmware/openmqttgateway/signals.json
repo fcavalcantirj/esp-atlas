@@ -1,7 +1,7 @@
 {
  "calls": 19,
  "errors": 0,
- "fetched": "2026-11-30",
+ "fetched": "2026-12-11",
  "notes": [],
  "ref": "development",
  "repo": "1technophile/OpenMQTTGateway",
@@ -9,6 +9,7 @@
   "boards": [
    "adafruit-huzzah32-esp32-feather",
    "esp32-c3-devkitm-1",
+   "esp32-doit-devkit-v1",
    "esp32-s3-devkitc-1",
    "lilygo-t-beam",
    "lolin-c3-mini",
@@ -70,7 +71,6 @@
    "esp32dev-rtl_433-fsk-firmware",
    "esp32dev-somfy-cc1101-firmware",
    "esp32dev-weatherstation-firmware",
-   "esp32doit-devkit-v1",
    "esp32doitv1-aithinker-r01-sx1278-firmware",
    "esp32feather-ble-firmware",
    "esp32s3-atomS3U-firmware",
@@ -1773,15 +1773,27 @@
   },
   {
    "extra": {
+    "env": "heltec-wifi-lora-32-v2",
+    "file": "environments.ini"
+   },
+   "kind": "platformio",
+   "line": 1526,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V2",
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1526"
+  },
+  {
+   "extra": {
     "env": "shelly-plus1",
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1524,
+   "line": 1555,
    "rank": 2,
    "soc": null,
    "token": "esp32-solo1",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1524"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1555"
   },
   {
    "extra": {
@@ -1789,11 +1801,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1558,
+   "line": 1589,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1558"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1589"
   },
   {
    "extra": {
@@ -1801,39 +1813,15 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1618,
+   "line": 1649,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1618"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1649"
   },
   {
    "extra": {
     "env": "nodemcuv2-2g",
-    "file": "environments.ini"
-   },
-   "kind": "platformio",
-   "line": 1632,
-   "rank": 2,
-   "soc": null,
-   "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1632"
-  },
-  {
-   "extra": {
-    "env": "nodemcuv2-ir",
-    "file": "environments.ini"
-   },
-   "kind": "platformio",
-   "line": 1647,
-   "rank": 2,
-   "soc": null,
-   "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1647"
-  },
-  {
-   "extra": {
-    "env": "nodemcuv2-serial",
     "file": "environments.ini"
    },
    "kind": "platformio",
@@ -1845,15 +1833,39 @@
   },
   {
    "extra": {
-    "env": "avatto-bakeey-ir",
+    "env": "nodemcuv2-ir",
     "file": "environments.ini"
    },
    "kind": "platformio",
    "line": 1678,
    "rank": 2,
    "soc": null,
-   "token": "esp01_1m",
+   "token": "nodemcuv2",
    "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1678"
+  },
+  {
+   "extra": {
+    "env": "nodemcuv2-serial",
+    "file": "environments.ini"
+   },
+   "kind": "platformio",
+   "line": 1694,
+   "rank": 2,
+   "soc": null,
+   "token": "nodemcuv2",
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1694"
+  },
+  {
+   "extra": {
+    "env": "avatto-bakeey-ir",
+    "file": "environments.ini"
+   },
+   "kind": "platformio",
+   "line": 1709,
+   "rank": 2,
+   "soc": null,
+   "token": "esp01_1m",
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1709"
   },
   {
    "extra": {
@@ -1861,11 +1873,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1702,
+   "line": 1733,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1702"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1733"
   },
   {
    "extra": {
@@ -1873,11 +1885,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1719,
+   "line": 1750,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1719"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1750"
   },
   {
    "extra": {
@@ -1885,11 +1897,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1738,
+   "line": 1769,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1738"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1769"
   },
   {
    "extra": {
@@ -1897,11 +1909,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1756,
+   "line": 1787,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1756"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1787"
   },
   {
    "extra": {
@@ -1909,11 +1921,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1771,
+   "line": 1802,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1771"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1802"
   },
   {
    "extra": {
@@ -1921,11 +1933,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1788,
+   "line": 1819,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1788"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1819"
   },
   {
    "extra": {
@@ -1933,11 +1945,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1804,
+   "line": 1835,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1804"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1835"
   },
   {
    "extra": {
@@ -1945,11 +1957,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1822,
+   "line": 1853,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1822"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1853"
   },
   {
    "extra": {
@@ -1957,11 +1969,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1839,
+   "line": 1870,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1839"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1870"
   },
   {
    "extra": {
@@ -1969,11 +1981,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1855,
+   "line": 1886,
    "rank": 2,
    "soc": null,
    "token": "esp8285",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1855"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1886"
   },
   {
    "extra": {
@@ -1981,11 +1993,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1878,
+   "line": 1909,
    "rank": 2,
    "soc": null,
    "token": "esp8285",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1878"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1909"
   },
   {
    "extra": {
@@ -1993,11 +2005,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1905,
+   "line": 1936,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1905"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1936"
   },
   {
    "extra": {
@@ -2005,11 +2017,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1927,
+   "line": 1958,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1927"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1958"
   },
   {
    "extra": {
@@ -2017,11 +2029,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1947,
+   "line": 1978,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1947"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1978"
   },
   {
    "extra": {
@@ -2029,11 +2041,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1967,
+   "line": 1998,
    "rank": 2,
    "soc": null,
    "token": "m5stack-atoms3",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1967"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1998"
   },
   {
    "extra": {
@@ -2041,11 +2053,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 1993,
+   "line": 2024,
    "rank": 2,
    "soc": null,
    "token": "esp32-c3-devkitm-1",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L1993"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2024"
   },
   {
    "extra": {
@@ -2053,11 +2065,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 2014,
+   "line": 2045,
    "rank": 2,
    "soc": null,
    "token": "airm2m_core_esp32c3",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2014"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2045"
   },
   {
    "extra": {
@@ -2065,11 +2077,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 2035,
+   "line": 2066,
    "rank": 2,
    "soc": null,
    "token": "esp32-c3-devkitm-1",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2035"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2066"
   },
   {
    "extra": {
@@ -2077,11 +2089,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 2035,
+   "line": 2066,
    "rank": 2,
    "soc": null,
    "token": "esp32-c3-devkitm-1",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2035"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2066"
   },
   {
    "extra": {
@@ -2089,11 +2101,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 2069,
+   "line": 2100,
    "rank": 2,
    "soc": null,
    "token": "lolin_c3_mini",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2069"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2100"
   },
   {
    "extra": {
@@ -2101,11 +2113,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 2069,
+   "line": 2100,
    "rank": 2,
    "soc": null,
    "token": "lolin_c3_mini",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2069"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2100"
   },
   {
    "extra": {
@@ -2113,11 +2125,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 2112,
+   "line": 2143,
    "rank": 2,
    "soc": null,
    "token": "esp32-c3-devkitm-1",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2112"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2143"
   },
   {
    "extra": {
@@ -2125,11 +2137,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 2137,
+   "line": 2168,
    "rank": 2,
    "soc": null,
    "token": "esp32-c3-devkitm-1",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2137"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2168"
   },
   {
    "extra": {
@@ -2137,11 +2149,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 2161,
+   "line": 2192,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2161"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2192"
   },
   {
    "extra": {
@@ -2149,11 +2161,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 2197,
+   "line": 2228,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2197"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2228"
   },
   {
    "extra": {
@@ -2161,11 +2173,11 @@
     "file": "environments.ini"
    },
    "kind": "platformio",
-   "line": 2223,
+   "line": 2254,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2223"
+   "url": "https://github.com/1technophile/OpenMQTTGateway/blob/development/environments.ini#L2254"
   }
  ]
 }
