@@ -41,6 +41,7 @@ usb_serial: ch340
 getting_started: https://wiki.dfrobot.com/dfr0654
 images:
   pinout: https://dfimg.dfrobot.com/62b2fb5caa613609f271523c/wiki/e25b0ab211e60424824371baad2c0c81_0x0.png.webp
+  photo: https://dfimg.dfrobot.com/enshop/DFR0654/DFR0654_Main_01_1200x630.jpg.webp
 sources:
 - field: '*'
   url: https://wiki.dfrobot.com/dfr0654/
@@ -60,6 +61,9 @@ sources:
 - field: images.pinout
   url: https://dfimg.dfrobot.com/62b2fb5caa613609f271523c/wiki/e25b0ab211e60424824371baad2c0c81_0x0.png.webp
   verified: '2026-09-30'
+- field: images
+  url: https://wiki.dfrobot.com/dfr0654/
+  verified: '2026-12-11'
 ---
 
 # DFRobot FireBeetle 2 ESP32-E
