@@ -430,23 +430,36 @@ def record_proposed(firmware_id: str, repo: str, pr_ref: str | None = None,
                   pr_ref, path, now)
 
 
+def _evidence_rev(rec: dict):
+    review = rec.get("review")
+    return review.get("evidence_rev") if isinstance(review, dict) else None
+
+
 def _carry_refusal(led: dict, view: dict, fid, rec, now: datetime) -> str | None:
     """Why record `rec` (keyed `fid` in an open tick PR's ledger) is NOT carried, or None to carry it."""
     if not fid or not isinstance(rec, dict) or rec.get("id") != fid:
         return "malformed"
     if rec.get("status") not in EXPIRABLE_STATUSES or not rec.get("expires"):
         return "not a TTL'd decision"          # proposals: hydrate_open_pr_ledger; vetoes: a closed PR or a human
-    if rec.get("review"):
-        return "owner-review decision"         # review_memory.reconcile owns those
     if is_expired(rec, now):
         return "expired"
+    if "review" in rec and not isinstance(rec["review"], dict):
+        return "malformed review block"         # names no outcome or revision: never carried, never a crash
     ours = led["by_id"].get(fid)
     if ours == rec:
         return "same"
     if is_protected(ours):
         return "protected"
     if ours is not None and ours.get("review") and ours.get("status") != "expired" and not is_expired(ours, now):
-        return "live owner-review decision here"   # review_memory owns it; it is replaced only through _write
+        # replaced only through _write, or (2026-12-11) by a newer decision on the same question taken on
+        # different evidence: §5 reconsiders once on new evidence, and that raise rides an AUTO PR that
+        # review_memory.reconcile never reads. The timestamp rule below still requires it to be newer.
+        theirs_rev, ours_rev = _evidence_rev(rec), _evidence_rev(ours)   # a non-object review names no revision
+        if not (theirs_rev and ours_rev and theirs_rev != ours_rev):   # a missing revision proves no change
+            return "live owner-review decision here"
+        mine, theirs = _parse(ours.get("timestamp")), _parse(rec.get("timestamp"))
+        if mine is None or theirs is None or _aware(theirs) <= _aware(mine):
+            return "live owner-review decision here"     # newer must be shown by both timestamps
     if ours is not None:
         mine, theirs = _parse(ours.get("timestamp")), _parse(rec.get("timestamp"))
         if theirs is None or (mine is not None and _aware(mine) >= _aware(theirs)):
@@ -488,8 +501,12 @@ def carry_decisions(sources, path: Path | None = None, now: datetime | None = No
     jr-review PR waiting for the owner, or a bookkeeping PR about to be closed as superseded — would be
     paid for again every hour. `sources` is [(pr_ref, by_id)] read from those PRs' committed ledgers,
     oldest first. A record is copied (timestamp, expires, reason, repo_id) only when it is a live `seen` /
-    `rejected` decision WITH `expires`, carries no `review` block, and either this ledger lacks it or holds
-    an older unprotected one that is not a live owner-review decision. What the older record knew is kept
+    `rejected` decision WITH `expires`, and either this ledger lacks it or holds an older unprotected one
+    that is not a live owner-review decision. A record with a `review` block (a "no ESP target stated"
+    question) is carried too since 2026-12-11: it rides a tick PR that is no longer labelled jr-review, so
+    review_memory.reconcile, which reads only labelled PRs, would never hold it while that PR is open. Such
+    a record also replaces a live owner-review decision here when it is newer and taken on a different
+    evidence revision (§5's one reconsideration on new evidence); nothing else does. What the older record knew is kept
     as _write keeps it (`_kept`: its history and itself into `history`, aliases unioned). Never over a merged, proposed or permanent record;
     never under a repo id a different protected record owns; by_repo never moves off a protected record.
     Those are memory._write's refusals, so scripts/ledger_guard.py passes by construction.

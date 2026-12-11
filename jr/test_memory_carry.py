@@ -10,6 +10,8 @@ import random
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pytest
+
 import memory
 
 NOW = datetime(2026, 11, 14, 17, 0, tzinfo=timezone.utc)
@@ -83,7 +85,6 @@ def test_skips_what_another_step_owns_or_that_is_not_a_live_ttl_decision(tmp_pat
                rec("prop", status="proposed"),                       # hydrate_open_pr_ledger owns proposals
                rec("merged", status="merged"),
                rec("perm", ttl_days=None),                           # only a closed PR or a human vetoes
-               rec("rev", review={"outcome": "raised"}),             # review_memory owns review decisions
                rec("noexp", status="seen", ttl_days=None),           # a seen note without expires is corrupt
                {**rec("mismatch"), "id": "other"}]
     src_led = {r["id"] if r["id"] != "other" else "mismatch": r for r in records}
@@ -193,3 +194,80 @@ def test_a_lapsed_review_decision_may_be_replaced_and_is_kept_in_history(tmp_pat
     lp = write(tmp_path / "l.json", ours)
     assert memory.carry_decisions([src(rec("a", hours_ago=2, reason="theirs"))], path=lp, now=NOW) == [("#9", "a")]
     assert by_id(lp)["a"]["history"][-1] == ours
+
+
+def test_a_question_raised_in_an_open_auto_tick_pr_is_carried(tmp_path):
+    """2026-12-11 (SPEC-jr-review-routing.md §1/§5): a "no ESP target stated" decision rides a tick PR that is
+    not labelled jr-review, so review_memory.reconcile never reads it; while that PR is open, carry holds it."""
+    lp = write(tmp_path / "l.json")
+    raised = rec("q", reason="needs_review_target: no ESP target stated", repo_id=7,
+                 review={"outcome": "raised", "evidence_rev": "r1"})
+    assert memory.carry_decisions([("#9", {"q": raised})], path=lp, now=NOW) == [("#9", "q")]
+    assert by_id(lp)["q"] == raised
+
+
+def test_a_carried_question_never_replaces_a_live_review_decision_here(tmp_path):
+    ours = rec("q", hours_ago=1, reason="needs_review_target: …", review={"outcome": "closed", "pr_ref": "#1703"})
+    lp = write(tmp_path / "l.json", ours)
+    theirs = rec("q", hours_ago=0, reason="needs_review_target: …", review={"outcome": "raised"})
+    assert memory.carry_decisions([("#9", {"q": theirs})], path=lp, now=NOW) == []
+    assert by_id(lp)["q"] == ours
+
+
+def test_a_newer_question_on_new_evidence_replaces_the_older_live_one(tmp_path):
+    """Lane BLOCK on #2712 round 2: main holds a live decision on revision A; a push raised revision B in an
+    open AUTO PR. B must be carried, or the next tick asks about B again (reconcile never reads that PR)."""
+    ours = rec("q", hours_ago=5, reason="needs_review_target: …", review={"outcome": "raised", "evidence_rev": "A"})
+    lp = write(tmp_path / "l.json", ours)
+    theirs = rec("q", hours_ago=1, reason="needs_review_target: …", review={"outcome": "raised", "evidence_rev": "B"})
+    assert memory.carry_decisions([("#9", {"q": theirs})], path=lp, now=NOW) == [("#9", "q")]
+    got = by_id(lp)["q"]
+    assert got["review"]["evidence_rev"] == "B" and ours in got["history"]          # what A knew is kept
+
+
+@pytest.mark.parametrize("theirs_kw", [
+    {"hours_ago": 1, "review": {"outcome": "raised", "evidence_rev": "A"}},    # same evidence: nothing new
+    {"hours_ago": 9, "review": {"outcome": "raised", "evidence_rev": "B"}},    # older than ours
+    {"hours_ago": 1},                                                          # a plain rejection
+    {"hours_ago": 1, "review": {"outcome": "raised"}},                         # names no revision: proves no change
+], ids=["same-evidence", "older", "plain", "no-revision"])
+def test_anything_else_never_replaces_a_live_question_decision(tmp_path, theirs_kw):
+    """Lane BLOCK on #2712 round 3: a missing evidence_rev is not a different revision."""
+    ours = rec("q", hours_ago=5, reason="needs_review_target: …", review={"outcome": "closed", "pr_ref": "#1703", "evidence_rev": "A"})
+    lp = write(tmp_path / "l.json", ours)
+    assert memory.carry_decisions([("#9", {"q": rec("q", **theirs_kw)})], path=lp, now=NOW) == []
+    assert by_id(lp)["q"] == ours
+
+
+def test_a_live_decision_that_names_no_revision_is_never_replaced_by_a_carried_one(tmp_path):
+    ours = rec("q", hours_ago=5, reason="needs_review_target: …", review={"outcome": "closed", "pr_ref": "#1703"})
+    lp = write(tmp_path / "l.json", ours)
+    theirs = rec("q", hours_ago=1, reason="needs_review_target: …", review={"outcome": "raised", "evidence_rev": "B"})
+    assert memory.carry_decisions([("#9", {"q": theirs})], path=lp, now=NOW) == []
+    assert by_id(lp)["q"] == ours
+
+
+@pytest.mark.parametrize("ours_kw", [
+    {"review": {"outcome": "closed", "evidence_rev": "A"}},       # a live question decision here
+    None,                                                          # nothing here at all
+], ids=["live-decision-here", "empty-ledger"])
+def test_a_malformed_review_value_refuses_only_its_own_record(tmp_path, ours_kw):
+    """Lane BLOCKs on #2712 rounds 4-5: a string `review` in one carried record is never carried and never stops
+    the carry of the others, whatever this ledger holds."""
+    seeds = [rec("q", hours_ago=5, reason="needs_review_target: …", **ours_kw)] if ours_kw else [rec("z", hours_ago=5)]
+    lp = write(tmp_path / "l.json", *seeds)
+    bad = rec("q", hours_ago=1, reason="needs_review_target: …", review="raised")
+    other = rec("o", hours_ago=1)
+    carried = memory.carry_decisions([("#9", {"q": bad, "o": other})], path=lp, now=NOW)
+    assert [fid for _, fid in carried] == ["o"]
+    assert by_id(lp).get("q") == (seeds[0] if ours_kw else None) and by_id(lp)["o"]["id"] == "o"
+
+
+def test_a_live_decision_without_a_timestamp_is_never_replaced(tmp_path):
+    """Lane BLOCK on #2712 round 5: newer must be shown, so a live decision with no readable timestamp holds."""
+    ours = rec("q", hours_ago=5, reason="needs_review_target: …", review={"outcome": "closed", "evidence_rev": "A"})
+    ours.pop("timestamp")
+    lp = write(tmp_path / "l.json", ours)
+    theirs = rec("q", hours_ago=1, reason="needs_review_target: …", review={"outcome": "raised", "evidence_rev": "B"})
+    assert memory.carry_decisions([("#9", {"q": theirs})], path=lp, now=NOW) == []
+    assert by_id(lp)["q"] == ours

@@ -617,13 +617,13 @@ def test_a_star_refresh_reads_head_and_index_text_and_stays_auto():
     assert res.route == "review" and not res.auto_merge
 
 
-def test_a_stage_needs_review_item_routes_the_pr_to_review():
+def test_a_stage_needs_review_item_never_routes_the_pr_to_review():
     stages = [{"name": "admit_topics", "review": [{"id": "z", "repo": "z/z", "kind": "release_bin", "url": "u", "why": "w"}]}]
     gh = recorder({("pr", "create"): (0, "https://github.com/o/r/pull/16\n")})
-    res = publish.publish(WT, [], "s", "b", git=_git_ok(), gh=gh, now=NOW, protection=PROTECTED_OK, trust=TRUSTED,
-                          stages=stages)
-    assert res.route == "review" and res.labelled and not res.auto_merge
-    assert any("z/z" in r for r in res.review_reasons)
+    res = publish.publish(WT, [], "s", "b", git=_git_ok(_z(("M", "jr/proposed_ledger.json"))), gh=gh, now=NOW,
+                          protection=PROTECTED_OK, trust=TRUSTED, stages=stages)
+    assert res.route == "auto" and not res.labelled and res.auto_merge
+    assert not any("z/z" in r for r in res.review_reasons)
 
 
 # --- a PR owned by the data coordinator (root-cause plan step 3, 2026-11-26) ----------------------------------------

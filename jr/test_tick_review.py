@@ -152,13 +152,14 @@ def test_a_bookkeeping_only_tick_pr_stays_auto(wt_dir):
     assert all(c[:2] != ("pr", "edit") for c in gh.calls)
 
 
-def test_the_tick_hands_its_stage_review_items_to_the_classifier(wt_dir):
+def test_a_stage_review_item_reaches_the_report_never_the_route(wt_dir):
     review = [{"id": "zap", "repo": "z/zap", "kind": "release_bin", "url": "u", "why": "w"}]
 
     def stage(ctx):
         return tick.StageResult("admit_topics", paths=["docs/telemetry/data-trend.jsonl"], review=review)
     r = run(git=_git_diff(wt_dir, ("M", "docs/telemetry/data-trend.jsonl")), gh=gh_with_prs([]), stages=[stage])
-    assert r.publish["route"] == "review" and any("z/zap" in x for x in r.publish["review_reasons"])
+    assert r.publish["route"] == "auto" and not any("z/zap" in x for x in r.publish.get("review_reasons") or [])
+    assert [it["repo"] for it in r.review] == ["z/zap"]
 
 
 # --- the report lists the open jr-review PRs and their age ------------------------------------------

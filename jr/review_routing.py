@@ -7,9 +7,11 @@ preflight then knows the PR is waiting on purpose and never treats it as stuck.
 
 The AUTO list is closed and short — bookkeeping, telemetry/demand/signals snapshots, and a
 star/date refresh of an existing record. Everything else is REVIEW, because when unsure, a human
-looks: a new firmware entry, any recipe (a compatibility claim), a board's flashing fields, a
-device-evidence needs_review item, a stage asking for a human, and anything this module does not
-recognise — including a diff it cannot read.
+looks: a new firmware entry, any recipe (a compatibility claim), a board's flashing fields, a stage
+asking for a human, and anything this module does not recognise — including a diff it cannot read.
+A device-evidence needs_review item ("no ESP target stated") forces nothing (2026-12-11): it is a
+rejection recorded with its evidence revision (jr/review_memory.py) that no reviewer could turn into a
+record, so the PR routes on its files alone.
 """
 from __future__ import annotations
 
@@ -276,8 +278,6 @@ def _stage_reasons(stages) -> list[str]:
     for s in stages or ():
         if s.get("needs_human"):
             out.append(f"stage {s.get('name', 'stage')} asked for a human")
-        for it in s.get("review") or ():
-            out.append(f"device-evidence needs_review: {it.get('repo') or it.get('id')}")
     return out
 
 
