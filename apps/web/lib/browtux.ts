@@ -8,6 +8,14 @@
 //   by withEspAtlasGuard (Next.js Route Handlers) and api/index.py BrowtuxASGIMiddleware
 //   (Python FastAPI rewrites), eliminating a cross-region double round-trip on every API call
 //   while keeping every active ingress guarded once.
+//
+// Scope (2026-12-11): only state-changing requests reach the decision service (isStateChangingRequest): any
+// method but GET/HEAD/OPTIONS, plus every /api/newsletter* request (its GET confirm and unsubscribe write the
+// subscriber store). Route handlers are wrapped only when they write, or are the privileged cron that sends mail.
+// Why: a check costs the decision service's Redis one EVAL plus every redis.call inside it (Upstash billing), about
+// eleven commands. Guarding every page view and read API in observe mode spent a shared free 500k/month store in
+// days, took the newsletter's subscriber store down with it, and blocked nothing. Page views stay behind Vercel's
+// edge firewall; page observation comes back only on the decision service's own store at a few commands a check.
 import { createHash, createHmac } from "node:crypto";
 import { ipAddress } from "@vercel/functions";
 import { createWebGuard, type Decision, type GuardTiming, type Mode } from "@browtux/web-guard";
@@ -90,6 +98,22 @@ export function isExcludedStaticPath(pathname: string): boolean {
 /** Exact lowercase /api/* routes (except monetization-isolated /api/newsletter*) are guarded in-region (iad1). */
 export function isApiRegionalGuardedPath(pathname: string): boolean {
   return pathname.startsWith("/api/") && pathname !== "/api/newsletter" && !pathname.startsWith("/api/newsletter/");
+}
+
+const READ_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+
+/** Whether this request may reach the decision service: any method but GET/HEAD/OPTIONS, and every
+ *  /api/newsletter* request after percent-decoding and lowercasing (lookalikes count; an undecodable path is never
+ *  guessed safe). Mirrors api/_browtux_guard.py is_state_changing_request. */
+export function isStateChangingRequest(method: string, pathname: string): boolean {
+  if (!READ_METHODS.has(method.trim().toUpperCase())) return true;
+  let path: string;
+  try {
+    path = decodeURIComponent(pathname).toLowerCase();
+  } catch {
+    return true;
+  }
+  return path === "/api/newsletter" || path.startsWith("/api/newsletter/");
 }
 
 /** Whether proxy.ts Routing Middleware intercepts this path. */

@@ -16,7 +16,7 @@ import re
 import sys
 import time
 from typing import Any, Awaitable, Callable, Mapping
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, unquote, urlparse
 
 try:
     import httpx
@@ -536,8 +536,31 @@ def _block_response(decision: dict[str, Any]) -> tuple[int, dict[str, str], byte
     return int(decision["status"]), headers, b'{"error":"request_not_accepted"}'
 
 
+_READ_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
+_BAD_ESCAPE = re.compile(r"%(?![0-9A-Fa-f]{2})")
+
+
+def is_state_changing_request(method: str, path: str) -> bool:
+    """Whether this request may reach the decision service (2026-12-11): any method but GET/HEAD/OPTIONS, and every
+    /api/newsletter* request after percent-decoding and lowercasing (an undecodable path is never guessed safe).
+    A check costs the decision service's Redis one EVAL plus every redis.call inside it (Upstash billing), about
+    eleven commands; guarding every read in observe mode spent a shared free store in days. Mirrors
+    lib/browtux.ts isStateChangingRequest."""
+    if str(method or "").strip().upper() not in _READ_METHODS:
+        return True
+    raw = str(path or "")
+    if _BAD_ESCAPE.search(raw):                    # decodeURIComponent throws on these: never guessed safe
+        return True
+    try:
+        decoded = unquote(raw, errors="strict").lower()
+    except UnicodeDecodeError:
+        return True
+    return decoded == "/api/newsletter" or decoded.startswith("/api/newsletter/")
+
+
 class BrowtuxASGIMiddleware:
-    """ASGI wrapper that enforces browtux decisions before the inner application runs."""
+    """ASGI wrapper that enforces browtux decisions before the inner application runs. Only state-changing requests
+    are inspected (is_state_changing_request): a read of the public API never calls the decision service."""
 
     def __init__(self, app: Any, guard: BrowtuxGuard | None = None) -> None:
         self._app = app
@@ -558,6 +581,9 @@ class BrowtuxASGIMiddleware:
         scheme = str(scope.get("scheme") or "https")
         method = str(scope.get("method") or "GET").upper()
         path = _extract_request_path(scope)
+        if not is_state_changing_request(method, path):
+            await self._app(scope, receive, send)
+            return
 
         _, blocked = await self._guard.inspect(
             method=method,

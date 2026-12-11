@@ -10,6 +10,7 @@ import {
   isApiRegionalGuardedPath,
   isExcludedStaticPath,
   isProxyGuardedPath,
+  isStateChangingRequest,
   resolveMode,
   resolveTimeoutMs,
   resolveTrustedClientIp,
@@ -84,6 +85,35 @@ test("proxy.ts matcher literal matches documented exclusion contract and preserv
   ]) {
     assert.equal(isExcludedStaticPath(guarded), false, `expected guarded: ${guarded}`);
   }
+});
+
+test("only state-changing requests reach the decision service (2026-12-11)", () => {
+  // A check costs the defender's Redis one EVAL plus each redis.call inside it (Upstash billing), about 11 commands;
+  // guarding every page and read API in observe mode spent a shared free 500k/month store in days, blocking nothing.
+  for (const [method, path] of [
+    ["GET", "/"], ["GET", "/parts/m5stick-s3"], ["HEAD", "/"], ["OPTIONS", "/api/form-grant"], ["get", "/boards"],
+    ["GET", "/api/parts/m5stick-s3"], ["GET", "/api/consent-region"], ["GET", "/api/newsletterish"], ["GET", "/.env"],
+  ]) assert.equal(isStateChangingRequest(method, path), false, `${method} ${path} must not reach the defender`);
+  for (const [method, path] of [
+    ["POST", "/api/form-grant"], ["POST", "/"], ["post", "/api/submit"], ["PUT", "/x"], ["DELETE", "/api/x"],
+    ["PATCH", "/x"], ["PURGE", "/"],
+    // the newsletter's GET confirm and unsubscribe write the subscriber store, and lookalikes still count
+    ["GET", "/api/newsletter"], ["GET", "/api/newsletter/confirm"], ["GET", "/api/newsletter/unsubscribe"],
+    ["GET", "/API/Newsletter/confirm"], ["GET", "/%61pi/newsletter/confirm"], ["GET", "/api/newsletter%2Fconfirm"],
+    ["GET", "/api/%E0%A4%A"],                                       // undecodable: never guessed safe
+  ]) assert.equal(isStateChangingRequest(method, path), true, `${method} ${path} must reach the defender`);
+  // Every newsletter request, encoded or not, is owned by exactly one guarded layer that inspects it: proxy.ts when it
+  // matches the proxy, else the Python ASGI middleware (its mirror, is_state_changing_request, decodes the same way;
+  // scripts/test_browtux_asgi_scope.py pins those paths there).
+  for (const path of ["/api/newsletter", "/api/newsletter/confirm", "/API/Newsletter/confirm", "/%61pi/newsletter/confirm",
+    "/api/newsletter%2Fconfirm"]) {
+    assert.notEqual(isProxyGuardedPath(path), isApiRegionalGuardedPath(path), `${path} must have exactly one owning layer`);
+    assert.equal(isStateChangingRequest("GET", path), true, `${path} must be inspected by its layer`);
+  }
+  // proxy.ts asks before it inspects: a page GET never calls the decision service
+  const proxySource = readFileSync(join(import.meta.dirname, "..", "proxy.ts"), "utf8");
+  assert.match(proxySource, /if \(!isStateChangingRequest\(request\.method, new URL\(request\.url\)\.pathname\)\) return NextResponse\.next\(\);/);
+  assert.ok(proxySource.indexOf("isStateChangingRequest(") < proxySource.indexOf("inspectEspAtlasRequest(request"));
 });
 
 test("resolveMode and resolveTimeoutMs validate strictly", () => {
@@ -284,7 +314,9 @@ test("regional /api/ split preserves single-count coverage across proxy, Next ro
     assert.equal(isProxyGuardedPath(proxyPath), true, `expected proxy-guarded: ${proxyPath}`);
   }
 
-  // Every non-newsletter Next.js API route handler must wrap its exported handlers with withEspAtlasGuard.
+  // 2026-12-11: a route handler is wrapped exactly when it writes (any exported method but GET/HEAD/OPTIONS) or is
+  // the privileged cron that sends mail; a read-only GET route (the consent banner's region check) is not, so no
+  // page view pays the defender's Redis (about 11 billed commands a check).
   const apiRoot = join(import.meta.dirname, "..", "app", "api");
   const routeFiles: string[] = [];
   const walk = (dir: string) => {
@@ -297,10 +329,19 @@ test("regional /api/ split preserves single-count coverage across proxy, Next ro
   walk(apiRoot);
   const regionalRoutes = routeFiles.filter((file) => !file.includes("/app/api/newsletter/"));
   assert.ok(regionalRoutes.length >= 6, `expected >= 6 regional route handlers, found ${regionalRoutes.length}`);
+  const wrapped: string[] = [];
   for (const file of regionalRoutes) {
     const src = readFileSync(file, "utf8");
-    assert.ok(src.includes("withEspAtlasGuard("), `route handler missing withEspAtlasGuard: ${file}`);
+    const writes = /export\s+(?:const|(?:async\s+)?function)\s+(POST|PUT|PATCH|DELETE)\b/.test(src) || file.includes("/app/api/cron/");
+    assert.equal(src.includes("withEspAtlasGuard("), writes,
+      writes ? `a writing route handler must be guarded: ${file}` : `a read-only route handler must not pay the guard: ${file}`);
+    if (writes) wrapped.push(file.slice(file.indexOf("/app/api/")));
   }
+  const writeExport = /export\s+(?:const|(?:async\s+)?function)\s+(POST|PUT|PATCH|DELETE)\b/;
+  for (const src of ["export const POST = h;", "export function POST(r) {}", "export async function POST(r) {}",
+    "export async  function DELETE(r) {}"]) assert.ok(writeExport.test(src), `write export not recognized: ${src}`);
+  assert.deepEqual(wrapped.sort(), ["/app/api/cron/newsletter-digest/route.ts", "/app/api/form-grant/route.ts",
+    "/app/api/revalidate/popularity/route.ts", "/app/api/revalidate/route.ts", "/app/api/submit/route.ts"]);
 
   // Python ASGI entrypoint must install BrowtuxASGIMiddleware.
   const pyIndex = readFileSync(join(import.meta.dirname, "..", "api", "index.py"), "utf8");
