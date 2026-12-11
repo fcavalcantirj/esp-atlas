@@ -58,6 +58,13 @@ either fixes the stage at the cause or writes the finding to `docs/incidents/<id
 outside the code. The incident resolves when the lane produces again over the yield window
 (`Store.resolve_producing`). Nothing here may fill inventory: an LLM solves code problems, never records.
 
+**The window ends with the tick that judges it (2026-12-11).** The yield the allocator reads covers the ticks
+BEFORE this one (it splits units before the stages run); the stall watch runs after them, so it judges the lane
+with this tick's own rows added (`jr/yield_ledger.after_tick`): a lane that produced in this tick is not silent,
+opens nothing, and its open incident resolves in the same tick. Measured: incident `214785f8dec6-4` was opened,
+and the heal delegate dispatched at 23:03Z, by the 23:00Z tick whose own evidence read `backfill: filled 1`
+(backfill had waited 24 ticks for its 7-day cooldowns to lapse, then filled a board).
+
 ### 1c. A tick that keeps aborting is a break too (2026-11-18)
 
 Measured: four hourly ticks in a row (Nov 18, 18Z → 21Z) aborted on the same pending-PR gap (a stale

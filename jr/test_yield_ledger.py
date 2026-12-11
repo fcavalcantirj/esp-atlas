@@ -162,3 +162,40 @@ def test_merging_two_copies_keeps_every_row_once_and_mains_row_on_a_shared_key()
                                                        ("2026-11-18T08:00Z", "admit")]
     assert rows[0]["src"] == "main" and rows[1]["produced"] == 1
     assert yl.merge_text(yl.merge_text(main, pr), pr) == yl.merge_text(main, pr)
+
+
+# --- the stall window ends with the tick that judges it (SPEC-jr-self-heal.md §1b, 2026-12-11) --------------
+# Incident 214785f8dec6-4 was opened, and the heal delegate dispatched, by the 23:00Z tick whose own backfill
+# filled a board: the stall was judged over the 24 ticks BEFORE it (what the allocator needs) and the watch,
+# which runs after the stages, used it as is.
+
+def test_a_lane_that_produced_in_this_tick_leaves_the_stall_and_counts_as_producing():
+    rows = ledger(48)
+    stall = yl.stall(rows, NOW, YCFG)
+    yields = yl.lane_yield(rows, NOW, 24)
+    assert stall["lanes"] == ["backfill", "firmware", "topics"]
+    this_tick = yl.rows_for_tick(stages(backfill=1), SPLIT, NOW, units_topics=2)
+    s, y, recovered = yl.after_tick(stall, yields, this_tick)
+    assert recovered == ["backfill"]
+    assert s["lanes"] == ["firmware", "topics"] and set(s["stall_ticks"]) == {"firmware", "topics"}
+    assert "backfill" not in s["yields"] and set(s["yields"]["ticks_in_window"]) == {"firmware", "topics"}
+    assert y["backfill"]["produced"] == 1 and y["firmware"]["produced"] == 0       # resolve_producing sees backfill now
+    assert yields["backfill"]["produced"] == 0                                    # the allocator's view is not mutated
+
+
+def test_every_stalled_lane_producing_in_this_tick_leaves_no_stall():
+    rows = ledger(30)
+    stall = yl.stall(rows, NOW, YCFG)
+    assert stall["lanes"] == ["backfill", "firmware"]
+    this_tick = yl.rows_for_tick(stages(backfill=1, boardmap=2), SPLIT, NOW, units_topics=2)
+    s, y, recovered = yl.after_tick(stall, yl.lane_yield(rows, NOW, 24), this_tick)
+    assert s is None and recovered == ["backfill", "firmware"] and y["firmware"]["produced"] == 2
+
+
+def test_a_silent_tick_changes_nothing_and_no_stall_stays_none():
+    rows = ledger(30)
+    stall, yields = yl.stall(rows, NOW, YCFG), yl.lane_yield(rows, NOW, 24)
+    silent = yl.rows_for_tick(stages(), SPLIT, NOW, units_topics=2)
+    assert yl.after_tick(stall, yields, silent) == (stall, yields, [])
+    assert yl.after_tick(None, yields, yl.rows_for_tick(stages(backfill=1), SPLIT, NOW, units_topics=2))[0] is None
+    assert yl.after_tick(stall, None, []) == (stall, None, [])

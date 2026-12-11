@@ -192,6 +192,43 @@ def stall(rows: list[dict], now: datetime, ycfg: dict) -> dict | None:
                        "ticks_in_window": {lane: yields[lane]["ticks_in_window"] for lane in lanes}}}
 
 
+def after_tick(stall: dict | None, yields: dict | None, tick_rows: list[dict]) -> tuple[dict | None, dict | None, list[str]]:
+    """The stall and yields as of the END of this tick (SPEC-jr-self-heal.md §1b). `stall` and `yields` were judged
+    before the stages ran, over the ticks BEFORE this one (the allocator needs that); the stall watch runs after the
+    stages. A lane this tick's own rows show producing has not stalled: it leaves the stall, and the returned yields
+    count this tick's production, so the watch resolves an open incident for it now. Returns (stall or None, yields,
+    the stalled lanes that produced this tick); the inputs are never mutated."""
+    made = {lane: sum(int(r.get("produced") or 0) for r in tick_rows or () if r.get("stage") in names)
+            for lane, names in LANES.items()}
+    made = {lane: n for lane, n in made.items() if n > 0}
+    if not made:
+        return stall, yields, []
+    out_yields = yields
+    if isinstance(yields, dict):
+        out_yields = dict(yields)
+        for lane, n in made.items():
+            if isinstance(out_yields.get(lane), dict):
+                out_yields[lane] = {**out_yields[lane], "produced": int(out_yields[lane].get("produced") or 0) + n}
+    if not isinstance(stall, dict) or not stall.get("lanes"):
+        return stall, out_yields, []
+    recovered = [lane for lane in stall["lanes"] if lane in made]
+    lanes = [lane for lane in stall["lanes"] if lane not in made]
+    if not lanes:
+        return None, out_yields, recovered
+
+    def keep(d):
+        return {k: v for k, v in d.items() if k in lanes} if isinstance(d, dict) else d
+    ys = stall.get("yields") or {}
+    return ({"lanes": lanes, "stall_ticks": keep(stall.get("stall_ticks")),
+             "yields": {**{lane: ys[lane] for lane in lanes if lane in ys}, "ticks_in_window": keep(ys.get("ticks_in_window"))}},
+            out_yields, recovered)
+
+
+def stall_warning(stall: dict) -> str:
+    """The tick's warning line for a stall: `stall: backfill produced nothing over 24 ticks, …`."""
+    return "stall: " + ", ".join(f"{lane} produced nothing over {n} ticks" for lane, n in stall["stall_ticks"].items())
+
+
 def summary(yields: dict) -> str:
     """`yield backfill 0/72u firmware 3/72u topics 0/48u (24 ticks)`: produced over units per lane."""
     parts = [f"{lane} {yields.get(lane, {}).get('produced', 0)}/{yields.get(lane, {}).get('units', 0)}u" for lane in LANES]
