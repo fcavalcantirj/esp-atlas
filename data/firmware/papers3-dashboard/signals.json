@@ -1,0 +1,29 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-11",
+ "notes": [],
+ "ref": "main",
+ "repo": "Boisti13/papers3-dashboard",
+ "resolved": {
+  "boards": [
+   "m5stack-papers3"
+  ],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "PaperS3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 5,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitm-1",
+   "url": "https://github.com/Boisti13/papers3-dashboard/blob/main/platformio.ini#L5"
+  }
+ ]
+}
