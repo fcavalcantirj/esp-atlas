@@ -430,6 +430,11 @@ def record_proposed(firmware_id: str, repo: str, pr_ref: str | None = None,
                   pr_ref, path, now)
 
 
+def _evidence_rev(rec: dict):
+    review = rec.get("review")
+    return review.get("evidence_rev") if isinstance(review, dict) else None
+
+
 def _carry_refusal(led: dict, view: dict, fid, rec, now: datetime) -> str | None:
     """Why record `rec` (keyed `fid` in an open tick PR's ledger) is NOT carried, or None to carry it."""
     if not fid or not isinstance(rec, dict) or rec.get("id") != fid:
@@ -447,8 +452,7 @@ def _carry_refusal(led: dict, view: dict, fid, rec, now: datetime) -> str | None
         # replaced only through _write, or (2026-12-11) by a newer decision on the same question taken on
         # different evidence: §5 reconsiders once on new evidence, and that raise rides an AUTO PR that
         # review_memory.reconcile never reads. The timestamp rule below still requires it to be newer.
-        theirs_rev = (rec.get("review") or {}).get("evidence_rev")
-        ours_rev = (ours.get("review") or {}).get("evidence_rev")
+        theirs_rev, ours_rev = _evidence_rev(rec), _evidence_rev(ours)   # a non-object review names no revision
         if not (theirs_rev and ours_rev and theirs_rev != ours_rev):   # a missing revision proves no change
             return "live owner-review decision here"
     if ours is not None:

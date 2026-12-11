@@ -150,9 +150,12 @@ bookkeeping change (signals refreshes, other floor rejects, cooldowns) onto revi
   - A carried decision replaces a live one in this ledger only when it is newer and both name an evidence revision,
     and the two differ: §5's one reconsideration on new evidence. A record that names no revision proves no change.
   - Jr's own close of such a PR (superseded bookkeeping) reads its ledger first, so the decision is carried.
-  - A close by anyone else, before the PR merged, loses its decisions as it loses every rejection that PR held. The next
-    tick checks the target once more and records it again. This repeat asks no person anything; it costs one
-    device-evidence read.
+  - A close by anyone else before the PR merged loses its decisions, as it loses every rejection that PR held. So does a
+    tick that stops after closing a superseded PR and before publishing its own: that exposure has existed for every
+    carried rejection since the carry began. Either way the next tick checks the target once more and records it again.
+    The repeat asks no person anything, writes no record, and costs one device-evidence read.
+  - A record whose `review` is not an object names no evidence revision. It refuses only itself, never the carry of
+    other records.
 
 ### 6. Pending and vetoed proposals — never re-stage what a Jr PR already holds
 
