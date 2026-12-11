@@ -13,7 +13,7 @@ import memory
 import pending_prs
 import tick
 from test_tick import JR_OWN, NOW, Proc, checkout, git_ok, gh_ok, norm, recorder, run, wt_dir  # noqa: F401
-from test_tick_review_dedup import REPO, T0, _sim
+from test_tick_review_dedup import FID, REPO, T0, _asked_after, _raised, _sim
 
 LEDGER_READ = ("api", "-H", pending_prs.RAW_MEDIA)
 
@@ -133,17 +133,23 @@ def test_a_decision_held_in_an_open_tick_pr_is_never_paid_again(wt_dir, monkeypa
     sim.hold_merges = True                                       # auto-merge armed, checks still running
     r1 = sim.tick(T0)
     _jr_own(sim)
-    assert r1.publish["route"] == "auto" and sim.prs[0]["state"] == "OPEN"
+    assert r1.publish["route"] == "auto" and sim.prs[0]["state"] == "OPEN" and _raised(sim.prs[0])
     sim.hold_merges = False
-    held = json.loads(sim.prs[0]["ledger"])["by_id"]["tiny"]
-    assert held["reason"].startswith("below_floor")
+    first = json.loads(sim.prs[0]["ledger"])["by_id"]
+    held, question = first["tiny"], first[FID]
+    assert held["reason"].startswith("below_floor") and question["reason"].startswith("needs_review_target:")
     tiny_fetches = sum(1 for c in sim.calls if c[:2] == ("api", "repos/t/tiny"))
+    device_reads = len(sim.device_calls())
     r2 = sim.tick(T0 + timedelta(hours=1))
     _jr_own(sim)
     assert not r2.aborted and r2.publish["route"] == "auto"
     assert {"pr": "#1481", "id": "tiny"} in r2.carried
     assert sum(1 for c in sim.calls if c[:2] == ("api", "repos/t/tiny")) == tiny_fetches   # not fetched again
     assert sim.main_rec("tiny") == held                          # verbatim, landed on main via the AUTO PR
+    # the question itself (2026-12-11): held by the open AUTO PR, carried, never asked again or re-read
+    assert {"pr": "#1481", "id": FID} in r2.carried
+    assert _asked_after(sim, 1481) == [] and len(sim.device_calls()) == device_reads
+    assert sim.main_rec(FID) == question
 
 
 def test_the_reader_itself_reads_only_the_jr_bots_own_prs():

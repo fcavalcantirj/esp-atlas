@@ -901,7 +901,8 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
             r.warnings.append(f"open-PR ledger hydration failed: {type(e).__name__}: {e}")
         # 3b'. carry the TTL'd decisions open tick PRs committed (read in the preflight, before any
         #     close): a jr-review PR waiting for the owner, or a superseded bookkeeping PR, must not
-        #     hold admit's progress off main — they ride this tick's PR. Best-effort like hydration.
+        #     hold admit's progress off main — they ride this tick's PR. That includes a "no ESP target
+        #     stated" decision (2026-12-11: its PR is AUTO, so 3c never reads it). Best-effort like hydration.
         try:
             r.carried = [] if r.degraded else [{"pr": ref, "id": fid}
                                                for ref, fid in memory.carry_decisions(open_pr_ledgers, path=ledger_path, now=now)]

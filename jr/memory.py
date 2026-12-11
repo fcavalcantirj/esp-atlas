@@ -436,8 +436,6 @@ def _carry_refusal(led: dict, view: dict, fid, rec, now: datetime) -> str | None
         return "malformed"
     if rec.get("status") not in EXPIRABLE_STATUSES or not rec.get("expires"):
         return "not a TTL'd decision"          # proposals: hydrate_open_pr_ledger; vetoes: a closed PR or a human
-    if rec.get("review"):
-        return "owner-review decision"         # review_memory.reconcile owns those
     if is_expired(rec, now):
         return "expired"
     ours = led["by_id"].get(fid)
@@ -488,8 +486,10 @@ def carry_decisions(sources, path: Path | None = None, now: datetime | None = No
     jr-review PR waiting for the owner, or a bookkeeping PR about to be closed as superseded — would be
     paid for again every hour. `sources` is [(pr_ref, by_id)] read from those PRs' committed ledgers,
     oldest first. A record is copied (timestamp, expires, reason, repo_id) only when it is a live `seen` /
-    `rejected` decision WITH `expires`, carries no `review` block, and either this ledger lacks it or holds
-    an older unprotected one that is not a live owner-review decision. What the older record knew is kept
+    `rejected` decision WITH `expires`, and either this ledger lacks it or holds an older unprotected one
+    that is not a live owner-review decision. A record with a `review` block (a "no ESP target stated"
+    question) is carried too since 2026-12-11: it rides a tick PR that is no longer labelled jr-review, so
+    review_memory.reconcile, which reads only labelled PRs, would never hold it while that PR is open. What the older record knew is kept
     as _write keeps it (`_kept`: its history and itself into `history`, aliases unioned). Never over a merged, proposed or permanent record;
     never under a repo id a different protected record owns; by_repo never moves off a protected record.
     Those are memory._write's refusals, so scripts/ledger_guard.py passes by construction.

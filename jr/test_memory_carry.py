@@ -83,7 +83,6 @@ def test_skips_what_another_step_owns_or_that_is_not_a_live_ttl_decision(tmp_pat
                rec("prop", status="proposed"),                       # hydrate_open_pr_ledger owns proposals
                rec("merged", status="merged"),
                rec("perm", ttl_days=None),                           # only a closed PR or a human vetoes
-               rec("rev", review={"outcome": "raised"}),             # review_memory owns review decisions
                rec("noexp", status="seen", ttl_days=None),           # a seen note without expires is corrupt
                {**rec("mismatch"), "id": "other"}]
     src_led = {r["id"] if r["id"] != "other" else "mismatch": r for r in records}
@@ -193,3 +192,21 @@ def test_a_lapsed_review_decision_may_be_replaced_and_is_kept_in_history(tmp_pat
     lp = write(tmp_path / "l.json", ours)
     assert memory.carry_decisions([src(rec("a", hours_ago=2, reason="theirs"))], path=lp, now=NOW) == [("#9", "a")]
     assert by_id(lp)["a"]["history"][-1] == ours
+
+
+def test_a_question_raised_in_an_open_auto_tick_pr_is_carried(tmp_path):
+    """2026-12-11 (SPEC-jr-review-routing.md §1/§5): a "no ESP target stated" decision rides a tick PR that is
+    not labelled jr-review, so review_memory.reconcile never reads it; while that PR is open, carry holds it."""
+    lp = write(tmp_path / "l.json")
+    raised = rec("q", reason="needs_review_target: no ESP target stated", repo_id=7,
+                 review={"outcome": "raised", "evidence_rev": "r1"})
+    assert memory.carry_decisions([("#9", {"q": raised})], path=lp, now=NOW) == [("#9", "q")]
+    assert by_id(lp)["q"] == raised
+
+
+def test_a_carried_question_never_replaces_a_live_review_decision_here(tmp_path):
+    ours = rec("q", hours_ago=1, reason="needs_review_target: …", review={"outcome": "closed", "pr_ref": "#1703"})
+    lp = write(tmp_path / "l.json", ours)
+    theirs = rec("q", hours_ago=0, reason="needs_review_target: …", review={"outcome": "raised"})
+    assert memory.carry_decisions([("#9", {"q": theirs})], path=lp, now=NOW) == []
+    assert by_id(lp)["q"] == ours
