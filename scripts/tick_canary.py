@@ -11,7 +11,8 @@ faster than it drained, so the tick dropped every content stage. The one merge r
       itself already; this canary is for the ones that used to wait for a person);
   T4  (deleted 2026-12-10, see above);
   T5  scripts/receipt_guard.py says the PR is eligible on its receipts alone: every added recipe carries a
-      PASS receipt that holds on the live upstream, no existing record edited, nothing deleted;
+      PASS receipt that holds on the live upstream, no existing record edited (a chip widening verified
+      live excepted), nothing deleted;
   T6  then `gh pr merge --merge --auto --match-head-commit <head>`: the merge lands only when every
       required check is green at EXACTLY this head.
 

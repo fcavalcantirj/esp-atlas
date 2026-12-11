@@ -45,7 +45,8 @@ sources:
 # {board} x {fid}
 """
 CATALOG = {"m5cardputer-adv": {"id": "m5cardputer-adv", "name": "Cardputer-Adv", "aka": [], "soc": "esp32-s3", "brand": "m5stack"},
-           "m5cardputer": {"id": "m5cardputer", "name": "Cardputer", "aka": ["m5stack_cardputer"], "soc": "esp32-s3", "brand": "m5stack"}}
+           "m5cardputer": {"id": "m5cardputer", "name": "Cardputer", "aka": ["m5stack_cardputer"], "soc": "esp32-s3", "brand": "m5stack"},
+           "m5nanoc6": {"id": "m5nanoc6", "name": "NanoC6", "aka": [], "soc": "esp32-c6", "brand": "m5stack"}}
 
 
 def _git(repo, *args):
@@ -188,3 +189,138 @@ def test_report_only_prints_the_verdict_and_exits_zero_when_not_eligible(repo, m
     assert rg.main(args) == 1
     assert rg.main(args + ["--report-only"]) == 0
     assert "NOT ELIGIBLE" in capsys.readouterr().out
+
+
+# --- E3's one exception (2026-12-11): an append-only chip widening the guard verifies live ----------------------
+
+PIO = "[env:cardputer]\nboard = m5stack-cardputer\n\n[env:nanoc6]\nboard = m5stack-nanoc6  ; the C6 build\n"
+ROW = "- field: {field}\n  url: {url}\n  verified: '2026-12-11'\n"
+LINE5 = "https://github.com/o/seed/blob/main/platformio.ini#L5"
+
+
+def widen(repo, socs=("esp32-c6", "esp32-s3"), rows=(("socs", LINE5),), name="Seed", body="Body.\n", base_row=None):
+    """Tick-style widening of the seed firmware: socs grow, `field: socs` rows appended (stage_boardmap/merge_socs)."""
+    text = FW.format(fid="seed", name=name).replace("socs:\n- esp32-s3\n", "socs:\n" + "".join(f"- {s}\n" for s in socs))
+    text = text.replace("---\n\nBody.\n", "".join(ROW.format(field=f, url=u) for f, u in rows) + "---\n\n" + body)
+    if base_row:
+        text = text.replace("verified: '2026-11-17'", base_row, 1)
+    _write(repo, "data/firmware/seed/firmware.md", text)
+    _commit(repo, "feat(jr): boardmap — seed socs")
+
+
+def test_an_append_only_chip_widening_proven_by_a_live_build_file_line_is_eligible(repo):
+    widen(repo)
+    problems, lines = run(repo, pio=PIO)
+    assert problems == [], problems                       # no recipe, yet a verified widening is something to vouch for
+    assert any("data/firmware/seed/firmware.md: esp32-c6 verified live" in ln and "m5stack-nanoc6" in ln for ln in lines), lines
+
+
+def test_a_widening_rides_with_a_receipted_recipe_like_the_fan_out_of_2710(repo):
+    add_edge(repo)
+    widen(repo)
+    problems, _ = run(repo, pio=PIO, description="UHF expansion firmware for the M5Stack Cardputer-Adv")
+    assert problems == [], problems
+
+
+@pytest.mark.parametrize("kw, pio, why", [
+    ({}, PIO.replace("m5stack-nanoc6", "m5stack-cardputer"), "names m5stack-cardputer (esp32-s3)"),   # upstream moved on
+    ({"rows": (("socs", LINE5.replace("#L5", "#L4")),)}, PIO, "line 4 is not a `board =` line"),
+    ({}, "", "line 5 is not a `board =` line"),                                                     # the file is gone
+    ({"rows": (("socs", "https://github.com/x/other/blob/main/platformio.ini#L5"),)}, PIO, "own repository"),
+    ({"socs": ("esp32-c6", "esp32-h2", "esp32-s3")}, PIO, "esp32-h2 not proven"),
+    ({"socs": ("esp32-c6",)}, PIO, "a chip removed"),
+    ({"name": "Seed v2"}, PIO, "fields changed: name"),
+    ({"body": "Body, edited.\n"}, PIO, "body changed"),
+    ({"base_row": "verified: '2026-12-11'"}, PIO, "an existing source row changed"),
+    ({"rows": (("'*'", LINE5),)}, PIO, "not a socs row"),
+], ids=["line-moved", "not-a-board-line", "file-gone", "other-repo", "unproven-chip", "narrowed", "other-field",
+        "body", "row-rewritten", "row-not-socs"])
+def test_anything_but_a_live_proven_append_only_widening_stays_e3(repo, kw, pio, why):
+    widen(repo, **kw)
+    problems, _ = run(repo, pio=pio)
+    e3 = [p for p in problems if p.startswith("E3")]
+    assert len(e3) == 1 and "data/firmware/seed/firmware.md" in e3[0] and why in e3[0], problems
+    assert "E4 no recipe added: nothing receipted to vouch for" in problems
+
+
+def test_an_unreadable_cited_build_file_is_no_verdict(repo):
+    widen(repo)
+    api, _ = fake_upstream()
+    def raw(url):
+        raise rg.Unreadable(f"{url}: HTTP 503")
+    with pytest.raises(rg.Unreadable):
+        rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=raw, catalog=CATALOG)
+
+
+def _rewrite_seed(repo, old, new):
+    p = repo / "data/firmware/seed/firmware.md"
+    text = p.read_text()
+    assert old in text, old
+    _write(repo, "data/firmware/seed/firmware.md", text.replace(old, new, 1))
+    _commit(repo, "feat(jr): boardmap — seed, edited")
+
+
+def _e3_only(problems, why):
+    e3 = [p for p in problems if p.startswith("E3")]
+    assert len(e3) == 1 and "data/firmware/seed/firmware.md" in e3[0] and why in e3[0], problems
+    assert "E4 no recipe added: nothing receipted to vouch for" in problems
+
+
+def test_a_board_line_in_documentation_is_not_build_evidence(repo):
+    """Lane BLOCK on #2713: a README's fenced `board = …` example is not a build configuration."""
+    readme = "https://github.com/o/seed/blob/main/README.md#L5"
+    widen(repo, rows=(("socs", readme),))
+    api, _ = fake_upstream()
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda url: PIO, catalog=CATALOG)
+    _e3_only(problems, "README.md is not the repository's root platformio.ini")
+
+
+@pytest.mark.parametrize("old, new, why", [
+    ("category: multi\n", "category: multi\nnotes: null\n", "fields changed: notes"),      # absent vs explicit null
+    ("socs:\n- esp32-c6\n- esp32-s3\n", "socs: 42\n", "socs is not a list of chips"),
+    ("socs:\n- esp32-c6\n- esp32-s3\n", "socs:\n- esp32-c6\n- 7\n", "socs is not a list of chips"),
+], ids=["null-field-added", "socs-not-a-list", "socs-not-strings"])
+def test_a_malformed_or_added_field_is_an_e3_refusal_never_a_crash(repo, old, new, why):
+    widen(repo)
+    _rewrite_seed(repo, old, new)
+    _e3_only(run(repo, pio=PIO)[0], why)
+
+
+def test_a_sources_value_that_is_not_a_list_is_an_e3_refusal(repo):
+    widen(repo)
+    p = repo / "data/firmware/seed/firmware.md"
+    text = p.read_text()
+    head, rest = text.split("sources:\n", 1)
+    _rewrite_seed(repo, "sources:\n" + rest.split("---\n", 1)[0], "sources: 42\n")
+    _e3_only(run(repo, pio=PIO)[0], "sources is not a list")
+
+
+def test_a_board_line_in_any_file_but_the_root_build_config_is_not_build_evidence(repo):
+    """Lane BLOCK on #2713 round 2: a stray docs/example.ini is not proven to take part in the build."""
+    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/docs/example.ini#L5"),))
+    api, _ = fake_upstream()
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda url: PIO, catalog=CATALOG)
+    _e3_only(problems, "docs/example.ini is not the repository's root platformio.ini")
+
+
+def test_an_explicit_null_chip_list_on_the_base_record_is_a_refusal(repo):
+    """Lane BLOCK on #2713 round 2: `socs: null` is not a list, so no widening from it is verified."""
+    _git(repo, "checkout", "-q", "main")
+    _rewrite_seed(repo, "socs:\n- esp32-s3\n", "socs: null\n")
+    _git(repo, "checkout", "-q", BRANCH)
+    _git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "merge", "-q", "main", "-m", "sync")
+    _rewrite_seed(repo, "socs: null\n", "socs:\n- esp32-c6\n")
+    p = repo / "data/firmware/seed/firmware.md"
+    _rewrite_seed(repo, "---\n\nBody.\n", ROW.format(field="socs", url=LINE5) + "---\n\nBody.\n")
+    _e3_only(run(repo, pio=PIO)[0], "socs is not a list of chips")
+
+
+def test_a_field_whose_yaml_type_changes_is_changed(repo):
+    """Lane BLOCK on #2713 round 2: `revision: 1` to `revision: true` is a change though 1 == True in Python."""
+    _git(repo, "checkout", "-q", "main")
+    _rewrite_seed(repo, "category: multi\n", "category: multi\nrevision: 1\n")
+    _git(repo, "checkout", "-q", BRANCH)
+    _git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "merge", "-q", "main", "-m", "sync")
+    widen(repo)                                     # widen() writes the record afresh: put the field back, retyped
+    _rewrite_seed(repo, "category: multi\n", "category: multi\nrevision: true\n")
+    _e3_only(run(repo, pio=PIO)[0], "fields changed: revision")
