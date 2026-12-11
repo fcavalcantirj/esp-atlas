@@ -1046,8 +1046,7 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
                 ytxt = " · " + yield_ledger.summary(r.yields) + (f" → {', '.join(dead)} at floor" if dead else "")
                 r.stall = yield_ledger.stall(yield_rows, now, ycfg)      # each lane over its own stall window
                 if r.stall:
-                    r.warnings.append("stall: " + ", ".join(f"{lane} produced nothing over {n} ticks"
-                                                            for lane, n in r.stall["stall_ticks"].items()))
+                    r.warnings.append(yield_ledger.stall_warning(r.stall))
             lane_txt = lane_yield.report(lane_latest, yield_share)
             r.allocation = (f"boards {r.boards_pct:.1f}% -> "
                             f"backfill {split['backfill']} / firmware {split['firmware']} (hourly){steer}{ytxt}"
@@ -1110,10 +1109,12 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
         # 6b. yield ledger (SPEC-data-completion.md "Yield"): one row per content stage this tick, an AUTO
         #     bookkeeping path (docs/telemetry/) that rides the tick's commit like the trend snapshot. A ledger
         #     failure warns and never aborts; the dry run lists the would-be rows.
+        tick_rows: list[dict] = []          # this tick's own yield rows: the stall watch (6c) judges with them
         if hourly and r.split is not None:
             try:
                 rows = yield_ledger.rows_for_tick(r.stages, r.split, now, calls=budget.calls,
                                                   seconds=budget.elapsed(), units_topics=TOPICS_PER_TICK)
+                tick_rows = list(rows)
                 rows += yield_ledger.rows_missing(rows, carried_yield)     # the open PRs' rows ride this commit
                 if rows and not dry_run:
                     yield_ledger.append_rows(root / yield_ledger.RELPATH, rows)
@@ -1159,9 +1160,16 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
             # 6c. stall watch (SPEC-jr-self-heal.md §1b): a lane silent over the stall window is an incident
             #     for the heal delegate, with this tick's stage summaries as evidence; a lane producing again
             #     resolves its incident. Never aborts the tick.
+            #     The window ends with THIS tick: a lane its own rows show producing has not stalled (§1b, 2026-12-11).
             if stall_watcher is not None and (r.stall or (r.yields and r.yields.get("ticks_in_window"))):
                 try:
-                    r.stall_watch = stall_watcher(r.stall, r.yields, r.stages, r.rejects, now, dry_run) or {}
+                    stall_now, yields_now, recovered = yield_ledger.after_tick(r.stall, r.yields, tick_rows)
+                    if recovered:
+                        r.stall = stall_now
+                        r.warnings = [w for w in r.warnings if not w.startswith("stall: ")]
+                        if r.stall:
+                            r.warnings.append(yield_ledger.stall_warning(r.stall))
+                    r.stall_watch = stall_watcher(r.stall, yields_now, r.stages, r.rejects, now, dry_run) or {}
                 except Exception as e:  # noqa: BLE001
                     r.stall_watch = {"status": "unavailable", "why": f"{type(e).__name__}: {e}"}
                 _note_stall_watch(r)

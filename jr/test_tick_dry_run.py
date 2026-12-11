@@ -269,3 +269,35 @@ def test_the_stall_watch_runs_only_once_the_ledger_holds_rows_and_gets_the_ticks
     assert calls[0]["stall"]["stall_ticks"]["topics"] == 48 and calls[0]["stall"]["stall_ticks"]["firmware"] == 24
     assert r.stall_watch["incidents"] == ["deadbeef0000"]
     assert any("stall incident deadbeef0000" in w for w in r.warnings) and any(w.startswith("stall:") for w in r.warnings)
+
+
+def test_a_lane_that_produces_in_the_judging_tick_opens_no_stall_incident(tmp_path, monkeypatch, offline):
+    """SPEC-jr-self-heal.md §1b (2026-12-11): the stall window ends with the tick that judges it. Every lane was
+    silent for 48 ticks and this tick's backfill fills the groundable board: backfill leaves the stall the watcher
+    gets (and counts as producing, so an open incident resolves now); the silent lanes stay stalled. Incident
+    214785f8dec6-4 was opened, and the heal delegate dispatched, by exactly such a tick."""
+    import yield_ledger as yl
+    from datetime import timedelta
+    calls = []
+    def watcher(stall, yields, stages, rejects, now, dry_run):
+        calls.append({"stall": stall, "yields": yields})
+        return {"status": "ok", "incidents": [], "resolved": [], "nudges": []}
+    checkout = _checkout(tmp_path / "checkout")
+    rows = []
+    for h in range(48, 0, -1):
+        rows += yl.rows_for_tick([{"name": n, "produced": 0, "paths": [], "counts": {}} for n in ("backfill", "admit", "boardmap", "admit_topics")],
+                                 {"backfill": 3, "firmware": 3}, NOW - timedelta(hours=h), units_topics=2)
+    yl.append_rows(checkout / "docs/telemetry/yield.jsonl", rows)
+    monkeypatch.setattr(tick, "REPO", checkout)
+    wt = tmp_path / "wt"
+    shutil.copytree(checkout, wt)
+    monkeypatch.setattr(publish.tempfile, "mkdtemp", lambda prefix="": str(wt))
+    r = _run(False, git_ok(wt, diff=f"M\0{GROUNDABLE_MD}\0"), tmp_path, stall_watcher=watcher)
+    assert not r.aborted, r.aborted
+    backfill = next(s for s in r.stages if s["name"] == "backfill")
+    assert int(backfill.get("produced") or 0) >= 1                 # this tick's own backfill filled a board
+    assert len(calls) == 1 and "backfill" not in calls[0]["stall"]["lanes"]
+    assert {"firmware", "topics"} <= set(calls[0]["stall"]["lanes"])
+    assert calls[0]["yields"]["backfill"]["produced"] >= 1
+    assert not any(w.startswith("stall:") and "backfill" in w for w in r.warnings)
+    assert any(w.startswith("stall:") and "firmware produced nothing" in w for w in r.warnings)
