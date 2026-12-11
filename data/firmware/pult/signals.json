@@ -1,0 +1,29 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-12-11",
+ "notes": [],
+ "ref": "main",
+ "repo": "pitkadev/pult",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": [
+   "full"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "Pult-1.0.0-full.bin",
+    "release": "v1.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "full",
+   "url": "https://github.com/pitkadev/pult/releases/download/v1.0.0/Pult-1.0.0-full.bin"
+  }
+ ]
+}
