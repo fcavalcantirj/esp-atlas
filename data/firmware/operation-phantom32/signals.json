@@ -1,0 +1,1541 @@
+{
+ "calls": 10,
+ "errors": 0,
+ "fetched": "2026-12-11",
+ "notes": [
+  "latest release v3.6.0 has no binaries; read v3.4.0 instead"
+ ],
+ "ref": "main",
+ "repo": "MehaanM/Operation-Phantom32",
+ "resolved": {
+  "boards": [
+   "adafruit-feather-esp32-c6",
+   "adafruit-feather-esp32-s2",
+   "adafruit-feather-esp32-s3-no-psram",
+   "adafruit-huzzah32-esp32-feather",
+   "adafruit-metro-esp32-s2",
+   "adafruit-metro-esp32-s3",
+   "adafruit-qt-py-esp32-c3",
+   "adafruit-qt-py-esp32-s2",
+   "adafruit-qt-py-esp32-s3",
+   "beetle-esp32-c3",
+   "esp32-c3-devkitc-02",
+   "esp32-c3-devkitm-1",
+   "esp32-c6-devkitm-1",
+   "esp32-doit-devkit-v1",
+   "esp32-s2-devkitm-1",
+   "esp32-s3-devkitc-1",
+   "firebeetle-2-esp32-e",
+   "heltec-wifi-kit-32-v3",
+   "heltec-wifi-lora-32-v3",
+   "lilygo-t-beam",
+   "lilygo-t-display-s3",
+   "lolin-c3-mini",
+   "lolin-d32",
+   "lolin-d32-pro",
+   "lolin-s2-mini",
+   "lolin-s3",
+   "m5atom-lite",
+   "m5atoms3",
+   "m5cardputer",
+   "m5dial",
+   "m5nanoc6",
+   "m5stack-core2",
+   "m5stack-cores3",
+   "m5stack-cores3-se",
+   "m5stack-fire",
+   "m5stamp-s3",
+   "sparkfun-esp32-thing",
+   "sparkfun-thing-plus-esp32-wroom",
+   "um-feathers3",
+   "um-pros3",
+   "um-tinys3",
+   "xiao-esp32c3",
+   "xiao-esp32c6",
+   "xiao-esp32s3"
+  ],
+  "socs": [
+   "esp32",
+   "esp32-c6",
+   "esp32-s2"
+  ],
+  "unresolved": [
+   "airm2m_core_esp32c3",
+   "dfrobot_romeo_esp32s3",
+   "doom",
+   "doom_c3",
+   "doom_heltec",
+   "doom_m5core2",
+   "doom_m5cores3",
+   "doom_m5stack",
+   "doom_nodemcu",
+   "doom_s3",
+   "doom_s3_devkit",
+   "doom_tcall",
+   "doom_tdisplay_s3",
+   "doom_ttgo",
+   "doom_wrover",
+   "esp-wrover-kit",
+   "esp32-c6-devkitc-1",
+   "esp32-pico-kit",
+   "esp32-s2-kaluga-1",
+   "esp32-s2-saola-1",
+   "esp32-s3-box",
+   "esp32-s3-eye",
+   "esp32cam",
+   "firmware_doom",
+   "firmware_doom_c3",
+   "firmware_doom_heltec",
+   "firmware_doom_m5core2",
+   "firmware_doom_m5cores3",
+   "firmware_doom_m5stack",
+   "firmware_doom_nodemcu",
+   "firmware_doom_s3",
+   "firmware_doom_s3_devkit",
+   "firmware_doom_tcall",
+   "firmware_doom_tdisplay_s3",
+   "firmware_doom_ttgo",
+   "firmware_doom_wrover",
+   "franzininho_wifi_msc",
+   "heltec_wifi_kit_32",
+   "heltec_wifi_lora_32",
+   "heltec_wifi_lora_32_V2",
+   "heltec_wireless_stick",
+   "heltec_wireless_stick_lite",
+   "lolin32",
+   "lolin32_lite",
+   "lolin_c6_mini",
+   "lolin_s2_pico",
+   "lolin_s3_pro",
+   "m5stack-atom-s3-lite",
+   "m5stack-capsule",
+   "m5stack-core-esp32",
+   "m5stack-grey",
+   "m5stamp-c3u",
+   "m5stamp-c6",
+   "m5stamp-pico",
+   "nodemcu-32s",
+   "tinypico",
+   "ttgo-lora32-v1",
+   "ttgo-lora32-v2",
+   "ttgo-t1",
+   "um_tinys2"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "firmware_doom.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_doom_c3.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom_c3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom_c3.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_doom_heltec.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom_heltec",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom_heltec.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_doom_m5core2.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom_m5core2",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom_m5core2.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_doom_m5cores3.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom_m5cores3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom_m5cores3.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_doom_m5stack.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom_m5stack",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom_m5stack.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_doom_nodemcu.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom_nodemcu",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom_nodemcu.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_doom_s3.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom_s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom_s3.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_doom_s3_devkit.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom_s3_devkit",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom_s3_devkit.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_doom_tcall.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom_tcall",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom_tcall.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_doom_tdisplay_s3.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom_tdisplay_s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom_tdisplay_s3.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_doom_ttgo.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom_ttgo",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom_ttgo.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_doom_wrover.bin",
+    "release": "v3.4.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_doom_wrover",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/releases/download/v3.4.0/firmware_doom_wrover.bin"
+  },
+  {
+   "extra": {
+    "env": "doom",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 32,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32doit-devkit-v1",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L32"
+  },
+  {
+   "extra": {
+    "env": "doom_nodemcu",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 42,
+   "rank": 2,
+   "soc": null,
+   "token": "nodemcu-32s",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L42"
+  },
+  {
+   "extra": {
+    "env": "doom_wrover",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 52,
+   "rank": 2,
+   "soc": null,
+   "token": "esp-wrover-kit",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L52"
+  },
+  {
+   "extra": {
+    "env": "doom_m5stack",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 63,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core-esp32",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L63"
+  },
+  {
+   "extra": {
+    "env": "doom_m5core2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 73,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core2",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L73"
+  },
+  {
+   "extra": {
+    "env": "doom_ttgo",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 83,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-t1",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L83"
+  },
+  {
+   "extra": {
+    "env": "doom_tcall",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 93,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32doit-devkit-v1",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L93"
+  },
+  {
+   "extra": {
+    "env": "doom_heltec",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 103,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_kit_32",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L103"
+  },
+  {
+   "extra": {
+    "env": "doom_heltec_lora32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 113,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V2",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L113"
+  },
+  {
+   "extra": {
+    "env": "doom_lolin32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 123,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin32",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L123"
+  },
+  {
+   "extra": {
+    "env": "doom_lolin_d32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 133,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_d32",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L133"
+  },
+  {
+   "extra": {
+    "env": "doom_feather32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 143,
+   "rank": 2,
+   "soc": null,
+   "token": "featheresp32",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L143"
+  },
+  {
+   "extra": {
+    "env": "doom_tinypico",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 153,
+   "rank": 2,
+   "soc": null,
+   "token": "tinypico",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L153"
+  },
+  {
+   "extra": {
+    "env": "doom_esp32cam",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 163,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32cam",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L163"
+  },
+  {
+   "extra": {
+    "env": "doom_m5atom",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 173,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-atom",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L173"
+  },
+  {
+   "extra": {
+    "env": "doom_pico_kit",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 183,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-pico-kit",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L183"
+  },
+  {
+   "extra": {
+    "env": "doom_sparkfun",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 193,
+   "rank": 2,
+   "soc": null,
+   "token": "sparkfun_esp32thing",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L193"
+  },
+  {
+   "extra": {
+    "env": "doom_firebeetle32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 203,
+   "rank": 2,
+   "soc": null,
+   "token": "dfrobot_firebeetle2_esp32e",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L203"
+  },
+  {
+   "extra": {
+    "env": "doom_heltec_stick",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 213,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wireless_stick",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L213"
+  },
+  {
+   "extra": {
+    "env": "doom_heltec_stick_lite",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 223,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wireless_stick_lite",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L223"
+  },
+  {
+   "extra": {
+    "env": "doom_heltec_lora32_v1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 233,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L233"
+  },
+  {
+   "extra": {
+    "env": "doom_lolin_d32_pro",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 243,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_d32_pro",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L243"
+  },
+  {
+   "extra": {
+    "env": "doom_lolin32_lite",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 253,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin32_lite",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L253"
+  },
+  {
+   "extra": {
+    "env": "doom_ttgo_lora32_v1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 263,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v1",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L263"
+  },
+  {
+   "extra": {
+    "env": "doom_ttgo_lora32_v2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 273,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v2",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L273"
+  },
+  {
+   "extra": {
+    "env": "doom_ttgo_tbeam",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 283,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-t-beam",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L283"
+  },
+  {
+   "extra": {
+    "env": "doom_m5fire",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 293,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-fire",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L293"
+  },
+  {
+   "extra": {
+    "env": "doom_m5grey",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 303,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-grey",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L303"
+  },
+  {
+   "extra": {
+    "env": "doom_m5stamp_pico",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 313,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stamp-pico",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L313"
+  },
+  {
+   "extra": {
+    "env": "doom_s2_saola",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 327,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s2-saola-1",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L327"
+  },
+  {
+   "extra": {
+    "env": "doom_s2_mini",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 340,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_s2_mini",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L340"
+  },
+  {
+   "extra": {
+    "env": "doom_tinys2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 353,
+   "rank": 2,
+   "soc": null,
+   "token": "um_tinys2",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L353"
+  },
+  {
+   "extra": {
+    "env": "doom_feather_s2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 367,
+   "rank": 2,
+   "soc": null,
+   "token": "adafruit_feather_esp32s2",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L367"
+  },
+  {
+   "extra": {
+    "env": "doom_s2_kaluga",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 380,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s2-kaluga-1",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L380"
+  },
+  {
+   "extra": {
+    "env": "doom_s2_devkitm",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 393,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s2-devkitm-1",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L393"
+  },
+  {
+   "extra": {
+    "env": "doom_qtpy_s2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 406,
+   "rank": 2,
+   "soc": null,
+   "token": "adafruit_qtpy_esp32s2",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L406"
+  },
+  {
+   "extra": {
+    "env": "doom_metro_s2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 419,
+   "rank": 2,
+   "soc": null,
+   "token": "adafruit_metro_esp32s2",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L419"
+  },
+  {
+   "extra": {
+    "env": "doom_s2_pico",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 432,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_s2_pico",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L432"
+  },
+  {
+   "extra": {
+    "env": "doom_franzininho",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 445,
+   "rank": 2,
+   "soc": null,
+   "token": "franzininho_wifi_msc",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L445"
+  },
+  {
+   "extra": {
+    "env": "doom_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 460,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L460"
+  },
+  {
+   "extra": {
+    "env": "doom_s3_devkit",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 475,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L475"
+  },
+  {
+   "extra": {
+    "env": "doom_tdisplay_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 487,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo-t-display-s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L487"
+  },
+  {
+   "extra": {
+    "env": "doom_m5cores3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 499,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L499"
+  },
+  {
+   "extra": {
+    "env": "doom_s3_sense",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 510,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L510"
+  },
+  {
+   "extra": {
+    "env": "doom_m5atom_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 523,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-atom-s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L523"
+  },
+  {
+   "extra": {
+    "env": "doom_tinys3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 535,
+   "rank": 2,
+   "soc": null,
+   "token": "um_tinys3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L535"
+  },
+  {
+   "extra": {
+    "env": "doom_feather_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 547,
+   "rank": 2,
+   "soc": null,
+   "token": "adafruit_feather_esp32s3_nopsram",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L547"
+  },
+  {
+   "extra": {
+    "env": "doom_stamp_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 559,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-stamps3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L559"
+  },
+  {
+   "extra": {
+    "env": "doom_cardputer",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 571,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cardputer",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L571"
+  },
+  {
+   "extra": {
+    "env": "doom_s3_box",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 583,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-box",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L583"
+  },
+  {
+   "extra": {
+    "env": "doom_heltec_v3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 594,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_kit_32_v3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L594"
+  },
+  {
+   "extra": {
+    "env": "doom_heltec_lora32_v3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 606,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L606"
+  },
+  {
+   "extra": {
+    "env": "doom_lolin_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 618,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L618"
+  },
+  {
+   "extra": {
+    "env": "doom_lolin_s3_pro",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 630,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_s3_pro",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L630"
+  },
+  {
+   "extra": {
+    "env": "doom_pros3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 642,
+   "rank": 2,
+   "soc": null,
+   "token": "um_pros3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L642"
+  },
+  {
+   "extra": {
+    "env": "doom_feathers3_um",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 654,
+   "rank": 2,
+   "soc": null,
+   "token": "um_feathers3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L654"
+  },
+  {
+   "extra": {
+    "env": "doom_qtpy_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 666,
+   "rank": 2,
+   "soc": null,
+   "token": "adafruit_qtpy_esp32s3_nopsram",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L666"
+  },
+  {
+   "extra": {
+    "env": "doom_s3_eye",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 678,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-eye",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L678"
+  },
+  {
+   "extra": {
+    "env": "doom_m5atom_s3_lite",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 690,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-atom-s3-lite",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L690"
+  },
+  {
+   "extra": {
+    "env": "doom_m5dial",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 702,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-dial",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L702"
+  },
+  {
+   "extra": {
+    "env": "doom_cores3_se",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 714,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3-se",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L714"
+  },
+  {
+   "extra": {
+    "env": "doom_metro_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 725,
+   "rank": 2,
+   "soc": null,
+   "token": "adafruit_metro_esp32s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L725"
+  },
+  {
+   "extra": {
+    "env": "doom_dfrobot_romeo_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 737,
+   "rank": 2,
+   "soc": null,
+   "token": "dfrobot_romeo_esp32s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L737"
+  },
+  {
+   "extra": {
+    "env": "doom_c3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 755,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32c3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L755"
+  },
+  {
+   "extra": {
+    "env": "doom_c3_devkit",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 767,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L767"
+  },
+  {
+   "extra": {
+    "env": "doom_c3_mini",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 779,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_c3_mini",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L779"
+  },
+  {
+   "extra": {
+    "env": "doom_qtpy_c3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 791,
+   "rank": 2,
+   "soc": null,
+   "token": "adafruit_qtpy_esp32c3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L791"
+  },
+  {
+   "extra": {
+    "env": "doom_c3_devkitc02",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 803,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L803"
+  },
+  {
+   "extra": {
+    "env": "doom_beetle_c3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 815,
+   "rank": 2,
+   "soc": null,
+   "token": "dfrobot_beetle_esp32_c3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L815"
+  },
+  {
+   "extra": {
+    "env": "doom_stamp_c3u",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 827,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stamp-c3u",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L827"
+  },
+  {
+   "extra": {
+    "env": "doom_airm2m_c3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 839,
+   "rank": 2,
+   "soc": null,
+   "token": "airm2m_core_esp32c3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L839"
+  },
+  {
+   "extra": {
+    "env": "doom_sparkfun_c3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 851,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32thing_plus_c",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L851"
+  },
+  {
+   "extra": {
+    "env": "doom_c6",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 867,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c6-devkitc-1",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L867"
+  },
+  {
+   "extra": {
+    "env": "doom_c6_xiao",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 879,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32c6",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L879"
+  },
+  {
+   "extra": {
+    "env": "doom_c6_devkitm",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 891,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c6-devkitm-1",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L891"
+  },
+  {
+   "extra": {
+    "env": "doom_nanoc6",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 903,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-nanoc6",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L903"
+  },
+  {
+   "extra": {
+    "env": "doom_m5capsule",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 915,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-capsule",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L915"
+  },
+  {
+   "extra": {
+    "env": "doom_feather_c6",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 927,
+   "rank": 2,
+   "soc": null,
+   "token": "adafruit_feather_esp32c6",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L927"
+  },
+  {
+   "extra": {
+    "env": "doom_c6_mini",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 939,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_c6_mini",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L939"
+  },
+  {
+   "extra": {
+    "env": "doom_stamp_c6",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 951,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stamp-c6",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L951"
+  },
+  {
+   "extra": {
+    "env": "doom_redboard_c6",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 963,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c6-devkitc-1",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L963"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_nodemcu",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_m5stack",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_m5core2",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_ttgo",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_tcall",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_heltec",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_wrover",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_tdisplay_s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_m5cores3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_c3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_s3_devkit",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_nodemcu",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_m5stack",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_m5core2",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_ttgo",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_tcall",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_heltec",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_wrover",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_tdisplay_s3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_m5cores3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_c3",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "doom_s3_devkit",
+   "url": "https://github.com/MehaanM/Operation-Phantom32/blob/main/.github/workflows/release.yml"
+  }
+ ]
+}

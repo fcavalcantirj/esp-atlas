@@ -13,6 +13,9 @@ popularity:
   downloads_as_of: '2026-12-11'
   as_of: '2026-12-11'
 socs:
+- esp32
+- esp32-c6
+- esp32-s2
 - esp32-s3
 sources:
 - field: '*'
@@ -32,6 +35,30 @@ sources:
   verified: '2026-12-11'
 - field: popularity.downloads_as_of
   url: https://api.launcherhub.net/giveMeTheList
+  verified: '2026-12-11'
+- field: socs
+  url: https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L283
+  verified: '2026-12-11'
+- field: socs
+  url: https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L133
+  verified: '2026-12-11'
+- field: socs
+  url: https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L243
+  verified: '2026-12-11'
+- field: socs
+  url: https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L73
+  verified: '2026-12-11'
+- field: socs
+  url: https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L52
+  verified: '2026-12-11'
+- field: socs
+  url: https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L903
+  verified: '2026-12-11'
+- field: socs
+  url: https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L867
+  verified: '2026-12-11'
+- field: socs
+  url: https://github.com/MehaanM/Operation-Phantom32/blob/main/platformio.ini#L327
   verified: '2026-12-11'
 ---
 
