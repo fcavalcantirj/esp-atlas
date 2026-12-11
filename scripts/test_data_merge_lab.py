@@ -42,9 +42,11 @@ def test_the_lab_kind_is_registered_with_its_own_switch_and_kill():
     assert kinds.kind_of("jr/lab-20261201-1200") == "lab"
 
 
-def test_main_ships_the_lab_switch_off():
+def test_main_ships_the_lab_switch_on_since_2026_12_11():
+    """Off from 2026-11-30 until the first lab PRs were read; on after #2689 (a broken result never publishes a flash
+    path) and the two broken items re-ran on the hardware with no rail (#2692, #2693, check-lab PASS)."""
     auto = json.loads((Path(dm.REPO) / "jr" / "autonomy.json").read_text())
-    assert auto["lab_automerge"] is False
+    assert auto["lab_automerge"] is True
 
 
 def test_a_clean_lab_pr_merges():
