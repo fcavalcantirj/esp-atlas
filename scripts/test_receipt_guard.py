@@ -272,7 +272,7 @@ def test_a_board_line_in_documentation_is_not_build_evidence(repo):
     widen(repo, rows=(("socs", readme),))
     api, _ = fake_upstream()
     problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda url: PIO, catalog=CATALOG)
-    _e3_only(problems, "README.md is not a PlatformIO config")
+    _e3_only(problems, "README.md is not the repository's root platformio.ini")
 
 
 @pytest.mark.parametrize("old, new, why", [
@@ -293,3 +293,34 @@ def test_a_sources_value_that_is_not_a_list_is_an_e3_refusal(repo):
     head, rest = text.split("sources:\n", 1)
     _rewrite_seed(repo, "sources:\n" + rest.split("---\n", 1)[0], "sources: 42\n")
     _e3_only(run(repo, pio=PIO)[0], "sources is not a list")
+
+
+def test_a_board_line_in_any_file_but_the_root_build_config_is_not_build_evidence(repo):
+    """Lane BLOCK on #2713 round 2: a stray docs/example.ini is not proven to take part in the build."""
+    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/docs/example.ini#L5"),))
+    api, _ = fake_upstream()
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda url: PIO, catalog=CATALOG)
+    _e3_only(problems, "docs/example.ini is not the repository's root platformio.ini")
+
+
+def test_an_explicit_null_chip_list_on_the_base_record_is_a_refusal(repo):
+    """Lane BLOCK on #2713 round 2: `socs: null` is not a list, so no widening from it is verified."""
+    _git(repo, "checkout", "-q", "main")
+    _rewrite_seed(repo, "socs:\n- esp32-s3\n", "socs: null\n")
+    _git(repo, "checkout", "-q", BRANCH)
+    _git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "merge", "-q", "main", "-m", "sync")
+    _rewrite_seed(repo, "socs: null\n", "socs:\n- esp32-c6\n")
+    p = repo / "data/firmware/seed/firmware.md"
+    _rewrite_seed(repo, "---\n\nBody.\n", ROW.format(field="socs", url=LINE5) + "---\n\nBody.\n")
+    _e3_only(run(repo, pio=PIO)[0], "socs is not a list of chips")
+
+
+def test_a_field_whose_yaml_type_changes_is_changed(repo):
+    """Lane BLOCK on #2713 round 2: `revision: 1` to `revision: true` is a change though 1 == True in Python."""
+    _git(repo, "checkout", "-q", "main")
+    _rewrite_seed(repo, "category: multi\n", "category: multi\nrevision: 1\n")
+    _git(repo, "checkout", "-q", BRANCH)
+    _git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "merge", "-q", "main", "-m", "sync")
+    widen(repo)                                     # widen() writes the record afresh: put the field back, retyped
+    _rewrite_seed(repo, "category: multi\n", "category: multi\nrevision: true\n")
+    _e3_only(run(repo, pio=PIO)[0], "fields changed: revision")

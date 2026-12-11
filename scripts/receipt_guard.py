@@ -123,11 +123,17 @@ def receipt_of(frontmatter: dict) -> tuple[str, str] | None:
     return (m.group(1), m.group(2)) if m else None
 
 
+def _typed(value) -> str:
+    """A field value with its YAML type kept (1, True and 1.0 differ), for the unchanged-fields comparison."""
+    return json.dumps(value, sort_keys=True, default=lambda v: f"<{type(v).__name__}:{v}>")
+
+
 def _list_of(fm: dict, key: str, kind: type):
-    """fm[key] as a list whose items are all `kind`; [] when absent; None when it is anything else."""
-    value = fm.get(key)
-    if value is None:
+    """fm[key] as a list whose items are all `kind`; [] when the key is absent; None when it is anything else,
+    an explicit null included."""
+    if key not in fm:
         return []
+    value = fm[key]
     return list(value) if isinstance(value, list) and all(isinstance(v, kind) for v in value) else None
 
 
@@ -137,8 +143,9 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
     The body and every field but `socs`/`sources` are unchanged, `socs` only grows, `sources` keeps every row and
     only appends `field: socs` rows, every appended row cites a line of the firmware's own repository that, read
     now, is a `board = <id>` line whose chip (board_alias.resolve_token against the catalog) is an added chip, and
-    every added chip has such a line. The cited file is a PlatformIO config (`.ini`), never documentation; a field
-    added, removed or set to null counts as changed; a `socs` or `sources` value of the wrong shape is a refusal. Returns (receipt lines, "") when it holds, (None, why) otherwise; a cited
+    every added chip has such a line. The cited file is the repository's root `platformio.ini`, never documentation
+    or another file; a field added, removed, set to null or changed in type counts as changed; a `socs` or `sources`
+    value of the wrong shape (null included) is a refusal. Returns (receipt lines, "") when it holds, (None, why) otherwise; a cited
     file that cannot be read (not a 404) raises Unreadable: no verdict."""
     if not _FIRMWARE.match(path):
         return None, "not a firmware record"
@@ -147,7 +154,7 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
     if old_body != new_body:
         return None, "body changed"
     other = sorted(k for k in set(old) | set(new)
-                   if k not in ("socs", "sources") and ((k in old) != (k in new) or old.get(k) != new.get(k)))
+                   if k not in ("socs", "sources") and ((k in old) != (k in new) or _typed(old.get(k)) != _typed(new.get(k))))
     if other:
         return None, f"fields changed: {', '.join(other)}"
     old_socs, new_socs = _list_of(old, "socs", str), _list_of(new, "socs", str)
@@ -175,8 +182,8 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
         if not b or b.group(1).lower() != own:
             return None, f"{url} is not a line of the firmware's own repository"
         slug, ref, file, n = b.group(1), b.group(2), b.group(3), int(b.group(4))
-        if not file.lower().endswith(".ini"):              # platformio.ini and its extra_configs; never docs
-            return None, f"{file} is not a PlatformIO config (.ini)"
+        if file != "platformio.ini":                       # the root build config; never docs or a stray .ini
+            return None, f"{file} is not the repository's root platformio.ini"
         key = f"https://raw.githubusercontent.com/{slug}/{ref}/{file}"
         if key not in files:
             files[key] = raw(key)

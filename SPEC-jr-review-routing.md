@@ -314,12 +314,12 @@ phase 2.
   boards for a firmware already in the catalog, `stage_boardmap` widens its `socs` and appends one
   `field: socs` source per build-file line that proves an added chip (`writers.merge_socs`). The guard
   accepts that edit of `data/firmware/<id>/firmware.md` only when all of these hold:
-  - the body and every field except `socs` and `sources` are unchanged (a field added, removed or set to null
-    counts as changed);
-  - `socs` is a list of chips and only grows; `sources` is a list of rows;
+  - the body and every field except `socs` and `sources` are unchanged (a field added, removed, set to null or
+    changed in YAML type counts as changed);
+  - `socs` is a list of chips and only grows; `sources` is a list of rows (an explicit null is neither);
   - `sources` keeps every existing row and only appends `field: socs` rows;
-  - every appended row cites a line of a PlatformIO config (`.ini`: `platformio.ini` or one of its
-    `extra_configs`) in the firmware's own repository (`…/blob/<ref>/<file>#L<n>`), never documentation, that, read
+  - every appended row cites a line of the root `platformio.ini` of the firmware's own repository
+    (`…/blob/<ref>/platformio.ini#L<n>`), never documentation or another file, that, read
     live now, is a `board = <id>` line whose chip (`board_alias.resolve_token` against the catalog) is one of
     the added chips;
   - every added chip is proven by such a line.
