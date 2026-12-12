@@ -3,7 +3,9 @@ recipe's PASS receipt holds again on the live upstream. Throwaway git repos, fak
 from __future__ import annotations
 
 import base64
+import importlib.util
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -83,6 +85,17 @@ def add_edge(repo, fid="uhf-expansion", board="m5cardputer-adv", name="Cardputer
     _write(repo, f"data/recipes/{board}__{fid}/recipe.md", RECIPE.format(board=board, fid=fid, name=name, receipt=receipt))
     _write(repo, "jr/proposed_ledger.json", json.dumps({"by_id": {fid: {"status": "proposed"}}}))
     _commit(repo, f"feat(jr): tick — {fid}")
+
+
+@pytest.fixture(autouse=True)
+def _platformio_or_skip(monkeypatch):
+    """E3 runs the pinned PlatformIO (jr/requirements-claims.txt). CI installs it and runs every case (a missing
+    install fails there: `CI` is set); a host without it (the runner's keyless review run, a laptop) skips the cases
+    that reach PlatformIO, with the reason, instead of failing them."""
+    if importlib.util.find_spec("platformio") is None and not os.environ.get("CI"):
+        def skip(*_a, **_k):
+            pytest.skip("PlatformIO 6.2.0 (jr/requirements-claims.txt) is not installed on this host; CI installs it")
+        monkeypatch.setattr(rg, "_resolved", skip)
 
 
 SHA = "a" * 40          # what the fake upstream resolves every branch ref to (a widening is read at one commit)
