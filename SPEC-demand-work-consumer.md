@@ -190,7 +190,10 @@ is `docs/demand/EXECUTOR-PROMPT.md` "Hygiene work": quote the page as written or
 only that record, `expected_ids` = the record's id, kind `catalog_quote`. Closure
 (`jr/demand_closure._catalog_quote_receipt`): at the merge, `git show <merge sha>:<record>` is re-checked
 by the same `check_quotes` rule through the closure's page getter; PASS (or no quoted text left)
-delivers, FAIL and INCONCLUSIVE stay pending and are recorded. An unreadable or absent report starts no
+delivers, FAIL and INCONCLUSIVE stay pending and are recorded. Like every kind's, the receipt carries `query` (the
+candidate's term) and `contains_merge` (the merge is an ancestor of the revision the run mined), which
+verify_resolution's shared rules read (2026-12-12: without them a PASS stayed "receipt checks a different query";
+fix-f980089da0041561e9522636, merged 2026-11-28, held the hygiene class for 14 days). An unreadable or absent report starts no
 hygiene work and says so; every fail-closed rule of the pair applies unchanged.
 
 Acceptance: `jr/test_research_work_hygiene.py`, `jr/test_hygiene_work_intake.py`,

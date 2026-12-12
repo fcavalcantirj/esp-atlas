@@ -95,3 +95,28 @@ def test_a_record_without_quoted_text_after_the_fix_passes():
     rec, _ = demand_closure.observe(candidate(), pr(), {}, mined_revision=None, git=git_show(plain), now=NOW,
                                     fetch=fetch({URL: (200, PAGE)}))
     assert rec["verdict"] == "PASS" and rec["quotes"] == []
+
+
+MINED = "a1b2c3d4" + "0" * 32
+
+
+def git_merged():
+    """`git show` the record at the merge, and the merge an ancestor of the revision the run mined."""
+    def git(*args):
+        if args[:1] == ("show",):
+            assert args[1] == f"{MERGE}:{QUOTE['record']}"
+            return SimpleNamespace(returncode=0, stdout=RECORD, stderr="")
+        assert args == ("merge-base", "--is-ancestor", MERGE, MINED)
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+    return git
+
+
+def test_a_pass_at_the_merge_settles_the_work_delivered():
+    """The receipt answers verify_resolution's shared association rules too (2026-12-12): without the query and
+    contains_merge, every PASS stayed "receipt checks a different query" and its live work held the hygiene class
+    (fix-f980089da0041561e9522636: PR #2199 merged 2026-11-28, reconciled daily, never settled, no hygiene work since)."""
+    rec, why = demand_closure.observe(candidate(), pr(), {}, mined_revision=MINED, git=git_merged(), now=NOW,
+                                      fetch=fetch({URL: (200, PAGE)}))
+    assert why == "" and rec["verdict"] == "PASS"
+    res = rw.verify_resolution(candidate(), pr(), rec, DAY)
+    assert res.status == "delivered", res.reason
