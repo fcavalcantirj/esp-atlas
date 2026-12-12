@@ -1,0 +1,29 @@
+{
+ "calls": 6,
+ "errors": 0,
+ "fetched": "2026-12-12",
+ "notes": [],
+ "ref": "main",
+ "repo": "felixrieseberg/strumento",
+ "resolved": {
+  "boards": [
+   "m5stack-core2"
+  ],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "m5core2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 4,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core2",
+   "url": "https://github.com/felixrieseberg/strumento/blob/main/platformio.ini#L4"
+  }
+ ]
+}
