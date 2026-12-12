@@ -201,7 +201,10 @@ Acceptance: `jr/test_research_work_hygiene.py`, `jr/test_hygiene_work_intake.py`
 
 The model boundary (owner, 2026-11-17; `CLAUDE.md` "North star"): an LLM solves code problems, never fills
 inventory. The fourth source class ranks the boards gauge per vendor × field (`scripts/data_completion.per_vendor`)
-in `jr/resolver_run.py`: rows with at least 3 boards of one vendor missing one field, ordered by boards
+in `jr/resolver_run.py`: rows with at least 3 boards of one vendor missing one field the hourly backfill writes
+(`jr/board_backfill.BACKFILL_FIELDS`; 2026-12-12: a gap in a field no stage writes, pinout = `io.gpio_pins`,
+form_factor or usb_connector, has no extractor to deliver, and 4 of the class's first 6 failures were such
+gaps), ordered by boards
 missing, then by page demand (GSC impressions of those boards' `/parts/<id>` pages in the day's snapshot,
 `RANKS_POORLY` count; demand may ORDER data work, never touch SEO text), then vendor and field. The report is
 `docs/demand/resolver-report.json`, landed only when the ranking changed, always complete (no network). The

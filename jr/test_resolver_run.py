@@ -64,3 +64,19 @@ def test_page_demand_reads_landing_pages_only_and_an_error_defers(tmp_path):
     assert d == {"x": {"impressions": 10, "ranks_poorly": False}}
     res = rr.refresh_worktree(tmp_path / "missing", now=NOW, snap=None)
     assert res.status == "unchanged" and res.counts["gaps"] == 0      # an empty tree: an empty report, never landed, never a crash
+
+
+# --- 2026-12-12: a gap no stage can write is no work for the class ----------------------------------------------
+# Measured on main's queue: 4 of the class's 6 failed items were fields the hourly backfill never writes
+# (adafruit form_factor three times, adafruit pinout once: no PR in 2 UTC days), because an extractor the delegate
+# writes is registered for a board_backfill field, and pinout (io.gpio_pins), form_factor and usb_connector are none.
+
+def test_a_field_the_backfill_cannot_write_is_never_a_report_row(tmp_path):
+    import board_backfill
+    root = catalog(tmp_path)
+    rr.refresh_worktree(root, now=NOW, snap=snap())
+    rows = json.loads((root / rr.STATE_PATH).read_text())["records"]
+    fields = {r["field"] for r in rows}
+    assert fields and fields <= set(board_backfill.BACKFILL_FIELDS), fields
+    assert not fields & {"pinout", "form_factor", "usb_connector"}, fields
+    assert {"download_mode", "dimensions_mm"} <= fields                                 # the writable gaps stay
