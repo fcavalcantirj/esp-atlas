@@ -321,6 +321,94 @@ Acceptance: `jr/test_universe_leads.py` (the builder, main's universe as a fixtu
 (class, key, receipts, the live cap, intake holds, the pass, work_record, launcher key, relay shape, the demand
 job's fifth pass).
 
+### Dead-source work: a cited link that died becomes one record fix (class `dead_source`, 2026-12-12)
+
+Owner, 2026-12-12: "even this checks, should be automated. lets say an script, no llm, tries http code for board
+assets, not 200, insert this om a qeue … and daily consume from LLM to proper fix, maybe, with a clear pipeline so we
+dont recursevely waste tokens", and "ALL MUST BE AUTONOMOUS". Measured that day: `scripts/check_sources_live.py`
+checks every cited `sources[].url` once (ALIVE 200/301/302/403; DEAD 404/410 or a request error that is neither a
+timeout nor a network error; INCONCLUSIVE 429/5xx after its retries, a timeout, a network error, any other status).
+It only prints, and the CI job `sources-live` is a non-blocking tracker: nothing repaired a dead link. That day: 1063
+URLs, 2 DEAD, 16 INCONCLUSIVE. Both DEAD are `images.pinout` assets on docs.waveshare.com
+(`waveshare-esp32-s3-rlcd-42`, `waveshare-esp32-s3-touch-lcd-349`). The cited docs page still answers 200, but it now
+shows other images ("-HW-", "-ProductSize-"). So the fix needs judgement: a replacement official asset that shows the
+same thing, or the field and its citation omitted. The sixth source class turns such a record into one fix item:
+
+- **Its own class, not hygiene.** Hygiene's one slot a day is shared by every source in the class, and its pass
+  reconciles one live item and stops. On 2026-12-12 that item, `fix-f980089…`, had been pending since 2026-11-28
+  (#2748). A dead-source item in that class would have waited behind it, and every dead-source start would have
+  taken the quote fixes' slot. Its own class keeps the quote class exactly as it was, with its own slot and its own
+  pass.
+- **The report** (`jr/source_run.py`, deterministic, no LLM). In the run's worktree, every `sources[].url` of every
+  catalog record is checked once through `check_sources_live.check_url`: the script's own status rule, retries and
+  User-Agent, not a copy. Eight URLs are checked at a time, inside a 240 s budget. The result is
+  `docs/demand/source-report.json`, `{version 1, date, complete, records, dead, counts}`, landed only when `records`,
+  `dead` or `complete` changed (counts alone never land it).
+  - `dead` holds this run's DEAD urls, with their detail and the records that cite them: the next run's memory.
+  - `records` holds, per record, the `{field, url, detail}` entries whose url was DEAD in this run AND in the
+    previous committed report's `dead`. That is two consecutive daily runs: a page that is down for one day is no
+    work.
+  - INCONCLUSIVE is never listed, in either list.
+  - `complete` is false when the budget ran out before every url answered, or when more than a quarter of the urls
+    were INCONCLUSIVE (then the network is the problem, not the sites). An incomplete report starts no new work.
+  - Any error is `deferred`, and the previous report stays.
+- **The candidate.** Source `source_check`, term `dead source <id>`, key `dead-<sha256(record, report date)[:24]>`,
+  provenance the row (`dead_source: {record, id, report_date, dead}`), no window and no metrics.
+  - Only a COMPLETE report starts work.
+  - A record with open dead-source work is never reserved twice.
+  - A record whose last dead-source work closed `rejected` or `abandoned` within the queue's `reopen_after_days`
+    (30) of the run is held, as #2685 holds resolver gaps. An unreadable `closed_on` holds too.
+  - A record listed again after the hold, or after a delivery, is a new key, because the key carries the report
+    date.
+- **The pass** (`demand_broker.dead_source_pass`, the sixth pass of `jr/demand_run.py`, after universe). The report
+  itself is refreshed earlier, before the hygiene pass, and the run line names it (`sources …`). The pass does three
+  things, in order:
+  1. It settles dead-source work that is exhausted (the research window, `MAX_WORK_DAYS`) and has no remote trace
+     as `abandoned`, through `work_record.settle`, as the resolver pass does (#2464). No person settles it.
+  2. It reconciles every live item by its own verdict. A PENDING item is skipped for the rest of the pass, so it
+     never holds the class.
+  3. It starts ONE new item a day (`MAX_NEW_PER_DAY`).
+
+  When an earlier pass of the run already closed an item, the pass only plans. No recursion: an item gets delegate
+  runs only while it has no PR, for at most `MAX_WORK_DAYS` UTC days (the launcher's `launch-state`). After that it
+  is abandoned and held for 30 days. A merged item is only ever re-read, never re-run.
+- **The executor** (`docs/demand/EXECUTOR-PROMPT.md` "Dead-source work"):
+  - Re-read the record's cited official page(s).
+  - Replace each dead url with the current official url that shows the same thing (same field meaning; cite it),
+    or remove the field and its citation (cite-or-omit).
+  - Touch only that record. Never invent, never cite a non-official host.
+  - Validation: `expected_ids` is `[<id>]` and the kind defaults to `catalog_source`.
+  - Title: `fix(catalog): <id> dead sources (demand work <key>)`, opened as a draft. The relay's R3 shape
+    `dead_source` is the record (M) plus `docs/demand/`.
+  - The `schema` job's `new_link_check.py` already fails a replacement url that is a confirmed 404/410.
+- **Review**:
+  - `scripts/demand_guard.py` R5 for this source mirrors hygiene: the only `data/**` change is a MODIFICATION of the
+    report's record, and `expected_ids` is its id. This is a human-only file, changed here.
+  - The guard runs from `jr-trusted`, with the tag's `jr/research_work.py` (tag-pinned). Until a person moves the
+    tag past both, a dead-source PR fails R5 there ("records added [] != expected_ids") and stays open, unmerged.
+    No run is spent on it, because it has a PR.
+  - The branch `jr/research-dead-<24 hex>` is the `research` kind (`jr/kinds.py` unchanged), so the demand canary
+    merges it once the guard passes.
+- **The closure** (kind `catalog_source`, `demand_closure._catalog_source_receipt`). At the merge, every
+  `sources[].url` of `git show <merge sha>:<record>` is read once through the closure's injected getter.
+  - Each final status is judged by `check_sources_live.status_verdict`, the script's own status sets. A getter
+    error is INCONCLUSIVE.
+  - Every url ALIVE is PASS: delivered.
+  - Any DEAD is FAIL, and any INCONCLUSIVE is INCONCLUSIVE. Both stay pending, with those urls named on the run
+    line.
+  - The receipt carries `query` (the candidate's term) and `contains_merge` (the merge is an ancestor of the
+    revision this run mined). `research_work.verify_resolution`'s shared rules read both for every kind. #2748 is
+    the lesson: the `catalog_quote` receipt lacked them, and a PASS never settled.
+  - The getter (urllib) follows redirects, so the closure judges the final status. A redirect to a 404 is DEAD
+    there, while the script calls the 301 ALIVE: stricter, never laxer.
+
+Acceptance: `jr/test_source_run.py` (the report: the two-run rule, never INCONCLUSIVE, incomplete on budget and on
+network trouble, unchanged lands nothing, a deferral keeps the previous report, the default path is
+check_sources_live's own `check_url`), `jr/test_dead_source_work.py` (class, key, kind, launcher key, relay shape,
+provenance, intake holds, the pass, work_record, the closure through `verify_resolution`, the demand job's wiring),
+`scripts/test_check_sources_live.py` (`status_verdict` is the rule `check_url` applies), `scripts/test_demand_guard.py`
+(dead-source R5).
+
 ### Verification must match the actual defect
 
 The validation receipt declares a verification kind. For missing catalog content

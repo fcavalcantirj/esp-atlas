@@ -459,6 +459,72 @@ def test_hygiene_work_touching_another_record_or_adding_one_fails(hrepo):
     assert any(p.startswith("R5 hygiene work may only modify") for p in problems)
 
 
+# --- dead-source work (source source_check, 2026-12-12): the PR modifies exactly the record the report named ----
+
+DKEY = "dead-cccccccccccccccccccccccc"
+DBRANCH = f"jr/research-{DKEY}"
+DPR = "https://github.com/o/r/pull/13"
+DPROV = {"record": "data/boards/freenove/freenove-fnk0104a/board.md", "id": "freenove-fnk0104a", "report_date": "2026-12-12",
+         "dead": [{"field": "images.pinout", "url": "https://docs.freenove.com/old.webp", "detail": "HTTP 404"}]}
+
+
+def _dqueue(status="linked", links=(DPR,), expected=("freenove-fnk0104a",)):
+    v = _validation(expected=expected, forbidden=())
+    v["term_key"] = "dead source freenove fnk0104a"
+    v["verification_kind"] = "catalog_source"
+    return {"version": 1, "max_new_per_day": 1, "reopen_after_days": 30, "candidates": {
+        DKEY: {"term": "dead source freenove-fnk0104a", "source": "source_check", "status": status,
+               "first_seen": "2026-12-12", "history": [], "linked_work": list(links), "dead_source": dict(DPROV),
+               "validation": v}}}
+
+
+def _dreceipts(phase="author", pr_url=DPR):
+    r = {"key": DKEY, "branch": DBRANCH, "term": "dead source freenove-fnk0104a", "phase": phase, "state": "reserved",
+         "started_on": "2026-12-12", "source": "source_check", "linked_work": [pr_url] if pr_url else [],
+         "dead_source": dict(DPROV)}
+    if pr_url:
+        r["pr_url"] = pr_url
+    return {"version": 1, "receipts": [r]}
+
+
+@pytest.fixture
+def drepo(tmp_path):
+    r = tmp_path / "repo"
+    r.mkdir()
+    _git(r, "init", "-q", "-b", "main")
+    _write(r, dg.QUEUE, json.dumps(_dqueue(status="validated", links=()), indent=1))
+    _write(r, dg.RECEIPTS, json.dumps(_dreceipts(phase="research", pr_url=None), indent=1))
+    _write(r, DPROV["record"], BOARD.format(bid="freenove-fnk0104a", name="FNK0104A"))
+    _commit(r, "base")
+    _git(r, "checkout", "-q", "-b", DBRANCH)
+    _write(r, DPROV["record"], BOARD.format(bid="freenove-fnk0104a", name="FNK0104A (dead source replaced)"))
+    _commit(r, f"fix(catalog): freenove-fnk0104a dead sources (demand work {DKEY})")
+    _write(r, dg.QUEUE, json.dumps(_dqueue(), indent=1))
+    _write(r, dg.RECEIPTS, json.dumps(_dreceipts(), indent=1))
+    _commit(r, f"chore(demand): link work {DKEY} to draft PR #13")
+    return r
+
+
+def test_dead_source_work_that_modifies_exactly_its_record_passes(drepo):
+    problems, lines = dg.check(drepo, base="main", head="HEAD", branch=DBRANCH, pr_url=DPR)
+    assert problems == [], problems
+    assert any("R5 dead source: record modified data/boards/freenove/freenove-fnk0104a/board.md" in ln for ln in lines)
+
+
+def test_dead_source_work_touching_another_record_or_adding_one_fails(drepo):
+    _write(drepo, "data/boards/freenove/freenove-extra/board.md", BOARD.format(bid="freenove-extra", name="Extra"))
+    _commit(drepo, "feat(catalog): one more board")
+    problems = dg.check(drepo, base="main", head="HEAD", branch=DBRANCH, pr_url=DPR)[0]
+    assert any(p.startswith("R5 dead-source work may only modify") for p in problems)
+
+
+def test_dead_source_expected_ids_must_be_the_records_id(tmp_path, drepo):
+    _write(drepo, dg.QUEUE, json.dumps(_dqueue(expected=("freenove-other",)), indent=1))
+    _commit(drepo, "chore(demand): validate again")
+    problems = dg.check(drepo, base="main", head="HEAD", branch=DBRANCH, pr_url=DPR)[0]
+    assert any(p.startswith("R5 dead-source expected_ids") for p in problems)
+
+
 # --- resolver work (source gauge_gap, 2026-11-17): CODE under jr/**, never data/** ---------------------------
 
 RKEY = "resolver-bbbbbbbbbbbbbbbbbbbbbbbb"
