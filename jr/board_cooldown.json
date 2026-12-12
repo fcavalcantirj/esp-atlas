@@ -750,7 +750,7 @@
     },
     "lolin-d32": {
       "board": "lolin-d32",
-      "expires": "2026-12-12T21:00:59.376778+00:00",
+      "expires": "2026-12-19T21:00:59.731485+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -758,12 +758,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-05T21:00:59.376778+00:00",
+      "timestamp": "2026-12-12T21:00:59.731485+00:00",
       "url": "https://www.wemos.cc/en/latest/d32/d32.html"
     },
     "lolin-d32-pro": {
       "board": "lolin-d32-pro",
-      "expires": "2026-12-12T21:00:59.376778+00:00",
+      "expires": "2026-12-19T21:00:59.731485+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -771,7 +771,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-05T21:00:59.376778+00:00",
+      "timestamp": "2026-12-12T21:00:59.731485+00:00",
       "url": "https://www.wemos.cc/en/latest/d32/d32_pro.html"
     },
     "lolin-s2-mini": {
