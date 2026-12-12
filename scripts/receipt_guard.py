@@ -43,6 +43,7 @@ sys.path.insert(0, str(REPO / "apps" / "core" / "src"))
 
 import autoreview  # noqa: E402
 import board_alias  # noqa: E402
+import derive  # noqa: E402  (PlatformIO's extra_configs, read the way the producer reads them)
 from esp_atlas_core.frontmatter import parse_frontmatter_text  # noqa: E402
 
 BRANCH_PREFIX = "jr/tick-"
@@ -137,14 +138,30 @@ def _list_of(fm: dict, key: str, kind: type):
     return list(value) if isinstance(value, list) and all(isinstance(v, kind) for v in value) else None
 
 
+def _build_config(slug: str, ref: str, file: str, raw, files: dict) -> bool:
+    """True when `file` takes part in the PlatformIO project at `ref`: the root `platformio.ini`, or an `.ini` file
+    that the root file's `[platformio] extra_configs`, read live now, includes (PlatformIO merges those into the
+    project; jr/derive.py reads them the same way, with the same glob rules). Documentation never counts, whatever
+    the glob says."""
+    if file == "platformio.ini":
+        return True
+    if not file.endswith(".ini"):
+        return False
+    key = f"https://raw.githubusercontent.com/{slug}/{ref}/platformio.ini"
+    if key not in files:
+        files[key] = raw(key)
+    globs = derive.parse_platformio(files[key] or "").get("extra_configs") or []
+    return any(derive.glob_to_regex(g).match(file) for g in globs if str(g).strip())
+
+
 def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalog: dict, files: dict) -> tuple[list[str] | None, str]:
     """E3's one exception (2026-12-11, SPEC-jr-review-routing.md §7): an append-only chip widening of an existing
     firmware record — what stage_boardmap writes through writers.merge_socs — verified here on the live upstream.
     The body and every field but `socs`/`sources` are unchanged, `socs` only grows, `sources` keeps every row and
     only appends `field: socs` rows, every appended row cites a line of the firmware's own repository that, read
     now, is a `board = <id>` line whose chip (board_alias.resolve_token against the catalog) is an added chip, and
-    every added chip has such a line. The cited file is the repository's root `platformio.ini`, never documentation
-    or another file; a field added, removed, set to null or changed in type counts as changed; a `socs` or `sources`
+    every added chip has such a line. The cited file is the repository's root `platformio.ini` or an `.ini` its live
+    `extra_configs` includes (`_build_config`), never documentation or a stray file; a field added, removed, set to null or changed in type counts as changed; a `socs` or `sources`
     value of the wrong shape (null included) is a refusal. Returns (receipt lines, "") when it holds, (None, why) otherwise; a cited
     file that cannot be read (not a 404) raises Unreadable: no verdict."""
     if not _FIRMWARE.match(path):
@@ -182,8 +199,8 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
         if not b or b.group(1).lower() != own:
             return None, f"{url} is not a line of the firmware's own repository"
         slug, ref, file, n = b.group(1), b.group(2), b.group(3), int(b.group(4))
-        if file != "platformio.ini":                       # the root build config; never docs or a stray .ini
-            return None, f"{file} is not the repository's root platformio.ini"
+        if not _build_config(slug, ref, file, raw, files):    # the root build config or a file it includes
+            return None, f"{file} is neither the root platformio.ini nor a file its extra_configs includes"
         key = f"https://raw.githubusercontent.com/{slug}/{ref}/{file}"
         if key not in files:
             files[key] = raw(key)

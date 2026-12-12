@@ -345,8 +345,12 @@ phase 2.
     changed in YAML type counts as changed);
   - `socs` is a list of chips and only grows; `sources` is a list of rows (an explicit null is neither);
   - `sources` keeps every existing row and only appends `field: socs` rows;
-  - every appended row cites a line of the root `platformio.ini` of the firmware's own repository
-    (`…/blob/<ref>/platformio.ini#L<n>`), never documentation or another file, that, read
+  - every appended row cites a line of the firmware's own repository's build configuration: the root
+    `platformio.ini` (`…/blob/<ref>/platformio.ini#L<n>`), or an `.ini` file that root file's `[platformio]
+    extra_configs`, read live at the same ref, includes (PlatformIO merges those files into the project, and
+    `jr/derive.py` reads them with the same glob rules; 2026-12-12: #2730 cited Bruce-style
+    `boards/<board>/<board>.ini` files and could only time out). Never documentation or a file the root does
+    not include, whatever a glob says. That line, read
     live now, is a `board = <id>` line whose chip (`board_alias.resolve_token` against the catalog) is one of
     the added chips;
   - every added chip is proven by such a line.

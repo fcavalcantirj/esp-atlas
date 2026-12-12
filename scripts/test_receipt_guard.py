@@ -272,7 +272,7 @@ def test_a_board_line_in_documentation_is_not_build_evidence(repo):
     widen(repo, rows=(("socs", readme),))
     api, _ = fake_upstream()
     problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda url: PIO, catalog=CATALOG)
-    _e3_only(problems, "README.md is not the repository's root platformio.ini")
+    _e3_only(problems, "README.md is neither the root platformio.ini nor a file its extra_configs includes")
 
 
 @pytest.mark.parametrize("old, new, why", [
@@ -300,7 +300,7 @@ def test_a_board_line_in_any_file_but_the_root_build_config_is_not_build_evidenc
     widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/docs/example.ini#L5"),))
     api, _ = fake_upstream()
     problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda url: PIO, catalog=CATALOG)
-    _e3_only(problems, "docs/example.ini is not the repository's root platformio.ini")
+    _e3_only(problems, "docs/example.ini is neither the root platformio.ini nor a file its extra_configs includes")
 
 
 def test_an_explicit_null_chip_list_on_the_base_record_is_a_refusal(repo):
@@ -324,3 +324,55 @@ def test_a_field_whose_yaml_type_changes_is_changed(repo):
     widen(repo)                                     # widen() writes the record afresh: put the field back, retyped
     _rewrite_seed(repo, "category: multi\n", "category: multi\nrevision: true\n")
     _e3_only(run(repo, pio=PIO)[0], "fields changed: revision")
+
+
+# --- a file the root platformio.ini includes through extra_configs is build configuration (2026-12-12) ----------
+# Tick PR #2730 widened bruceevolution (esp32, esp32-c5, esp32-c6) citing boards/CYD-2432S028/CYD-2432S028.ini#L13
+# and two more per-board files; the upstream's root platformio.ini has `extra_configs = boards/*.ini boards/*/*.ini`,
+# PlatformIO merges those files into the project, and jr/derive.py read them that way. The guard refused all three
+# ("not the repository's root platformio.ini"), so the PR could only wait for its 72 h timeout and come back.
+
+ROOT_URL = "https://raw.githubusercontent.com/o/seed/main/platformio.ini"
+SUB = "https://github.com/o/seed/blob/main/boards/nanoc6/nanoc6.ini#L2"
+SUB_RAW = "https://raw.githubusercontent.com/o/seed/main/boards/nanoc6/nanoc6.ini"
+SUB_INI = "[env:nanoc6]\nboard = m5stack-nanoc6\n"
+
+
+def _upstream(root: str, files: dict | None = None):
+    texts = {ROOT_URL: root, **(files or {})}
+    return lambda url: texts.get(url)
+
+
+def test_a_board_line_in_a_file_the_root_extra_configs_includes_is_build_evidence(repo):
+    widen(repo, rows=(("socs", SUB),))
+    api, _ = fake_upstream()
+    root = "[platformio]\nextra_configs =\n\tboards/*.ini\n\tboards/*/*.ini\n\n[env]\nframework = arduino\n"
+    problems, lines = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
+                               raw=_upstream(root, {SUB_RAW: SUB_INI}), catalog=CATALOG)
+    assert problems == [], problems
+    assert any("esp32-c6 verified live" in ln and "boards/nanoc6/nanoc6.ini#L2" in ln for ln in lines), lines
+
+
+@pytest.mark.parametrize("root", [
+    "[env:cardputer]\nboard = m5stack-cardputer\n",                                  # no extra_configs at all
+    "[platformio]\nextra_configs = variants/*.ini\n",                               # a glob that does not match
+    "[platformio]\nextra_configs = boards/*.ini\n",                                 # `*` never crosses `/`
+    None,                                                                             # no root platformio.ini (404)
+], ids=["no-extra-configs", "other-glob", "star-does-not-cross-slash", "no-root-file"])
+def test_an_ini_the_root_does_not_include_is_still_not_build_evidence(repo, root):
+    widen(repo, rows=(("socs", SUB),))
+    api, _ = fake_upstream()
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
+                           raw=_upstream(root, {SUB_RAW: SUB_INI}), catalog=CATALOG)
+    _e3_only(problems, "boards/nanoc6/nanoc6.ini is neither the root platformio.ini nor a file its extra_configs includes")
+
+
+def test_documentation_is_never_build_evidence_even_under_a_catch_all_glob(repo):
+    readme = "https://github.com/o/seed/blob/main/README.md#L2"
+    widen(repo, rows=(("socs", readme),))
+    api, _ = fake_upstream()
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
+                           raw=_upstream("[platformio]\nextra_configs = *\n",
+                                         {"https://raw.githubusercontent.com/o/seed/main/README.md": SUB_INI}),
+                           catalog=CATALOG)
+    _e3_only(problems, "README.md is neither the root platformio.ini nor a file its extra_configs includes")
