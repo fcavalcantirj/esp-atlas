@@ -352,7 +352,9 @@ phase 2.
     `boards/<board>/<board>.ini` files and could only time out). Never documentation or a file the root does
     not include, whatever a glob says. The cited ref is resolved to one commit first and every read is at that
     commit, by the file's repository path (the URL's percent-encoding decoded): an include list and a board
-    line never come from two revisions of a moving branch; a ref that names no commit is a refusal. That line, read
+    line never come from two revisions of a moving branch; a ref that names no commit is a refusal. The repository
+    is the record's own spelling of it (one identity, one commit), the cited path must decode as UTF-8 and be
+    canonical (no empty, `.` or `..` component, no backslash) before any glob or fetch. That line, read
     live now, is a `board = <id>` line whose chip (`board_alias.resolve_token` against the catalog) is one of
     the added chips;
   - every added chip is proven by such a line.

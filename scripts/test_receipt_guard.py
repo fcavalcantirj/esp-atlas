@@ -422,3 +422,49 @@ def test_an_included_file_cited_by_its_url_spelling_is_matched_by_its_repository
                                catalog=CATALOG)
     assert problems == [], problems
     assert any("esp32-c6 verified live" in ln and "boards/nano+usb.ini#L2" in ln for ln in lines), lines
+
+
+# --- lane BLOCK on #2731 round 2: canonical paths, one repository identity, strict decoding ----------------------
+
+@pytest.mark.parametrize("cited", ["boards/../x.ini", "boards/%2E%2E/x.ini", "boards/./x.ini", "boards//x.ini"],
+                         ids=["dotdot", "encoded-dotdot", "dot", "empty-component"])
+def test_a_noncanonical_cited_path_is_refused_before_any_glob_or_fetch(repo, cited):
+    widen(repo, rows=(("socs", f"https://github.com/o/seed/blob/main/{cited}#L2"),))
+    api, _ = fake_upstream()
+    seen = []
+    def raw(url):
+        seen.append(url)
+        return "[platformio]\nextra_configs = boards/*/*.ini boards/*.ini\n" if url == ROOT_URL else SUB_INI
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=raw, catalog=CATALOG)
+    e3 = [p for p in problems if p.startswith("E3")]
+    assert len(e3) == 1 and "is not a canonical repository path" in e3[0], problems
+    assert not [u for u in seen if "/o/seed/" in u], seen                 # refused before any read of the widening
+
+
+def test_one_repository_spelled_two_ways_is_one_identity_and_one_commit(repo):
+    """Rows citing o/seed and O/Seed name one repository: one commit lookup, every read at that commit."""
+    widen(repo, socs=("esp32-c6", "esp32-s3", "esp32"),
+          rows=(("socs", SUB), ("socs", "https://github.com/O/Seed/blob/main/boards/devkit/devkit.ini#L2")))
+    api0, _ = fake_upstream()
+    lookups = []
+    def api(path):
+        if "/commits/" in path:
+            lookups.append(path)
+        return api0(path)
+    root = "[platformio]\nextra_configs = boards/*/*.ini\n"
+    files = {SUB_RAW: SUB_INI,
+             f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/devkit/devkit.ini": "[env:devkit]\nboard = esp32\n"}
+    problems, lines = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=_upstream(root, files), catalog=CATALOG)
+    assert problems == [], problems
+    assert len(lookups) == 1, lookups
+    assert any("esp32 verified live" in ln for ln in lines) and any("esp32-c6 verified live" in ln for ln in lines), lines
+
+
+def test_a_cited_path_that_is_not_utf_8_is_refused_never_decoded_lossily(repo):
+    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/boards/caf%FF.ini#L2"),))
+    api, _ = fake_upstream()
+    texts = {ROOT_URL: "[platformio]\nextra_configs = boards/*.ini\n",
+             f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/caf%EF%BF%BD.ini": SUB_INI}
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda u: texts.get(u), catalog=CATALOG)
+    e3 = [p for p in problems if p.startswith("E3")]
+    assert len(e3) == 1 and "does not name a UTF-8 repository path" in e3[0], problems

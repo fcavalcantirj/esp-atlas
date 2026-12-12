@@ -152,6 +152,14 @@ def _build_config(slug: str, ref: str, file: str, raw, files: dict) -> bool:
     return any(derive.glob_to_regex(g).match(file) for g in globs if str(g).strip())
 
 
+def _canonical(path: str) -> bool:
+    """A repository path as git stores it: relative, `/`-separated, no empty, `.` or `..` component, no backslash
+    (lane BLOCK on #2731: `*` matches `..` as text, and a raw endpoint that normalises the path would read a file
+    outside the included directory)."""
+    parts = path.split("/")
+    return bool(path) and "\\" not in path and all(part not in ("", ".", "..") for part in parts)
+
+
 def _read(slug: str, sha: str, path: str, raw, files: dict) -> str | None:
     """One file of the upstream at one commit (a repository path, URL-encoded for the fetch), read once per run."""
     key = f"https://raw.githubusercontent.com/{slug}/{sha}/{quote(path, safe='/')}"
@@ -213,14 +221,22 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
     if any(not isinstance(r, dict) or r.get("field") != "socs" for r in appended):
         return None, "an appended source row is not a socs row"
     m = _OWNER_REPO.match(str(new.get("url") or ""))
-    own = f"{m.group(1)}/{m.group(2)}".lower() if m else None
+    canon = f"{m.group(1)}/{m.group(2)}" if m else None    # the repository as the record names it
+    own = canon.lower() if canon else None
     proven, lines = set(), []
     for r in appended:
         url = str(r.get("url") or "")
         b = _BLOB_LINE.match(url)
         if not b or b.group(1).lower() != own:
             return None, f"{url} is not a line of the firmware's own repository"
-        slug, ref, file, n = b.group(1), unquote(b.group(2)), unquote(b.group(3)), int(b.group(4))
+        try:                                                  # never a lossy decode: two spellings, one file
+            ref = unquote(b.group(2), encoding="utf-8", errors="strict")
+            file = unquote(b.group(3), encoding="utf-8", errors="strict")
+        except UnicodeDecodeError:
+            return None, f"{url} does not name a UTF-8 repository path"
+        if not _canonical(file):
+            return None, f"{file} is not a canonical repository path"
+        slug, n = canon, int(b.group(4))                      # one identity: the record's own spelling of its repo
         sha = _commit(slug, ref, api, files)                  # every read below is at this one commit
         if sha is None:
             return None, f"{slug}@{ref} resolves to no commit"
