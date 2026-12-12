@@ -641,6 +641,49 @@ def test_a_symlink_in_the_tree_refuses_the_whole_config(repo):
     _e3_only(problems, "cannot be read whole")
 
 
+def _with_gitlink(files, path):
+    tree = _tree(files)
+    tree["tree"].append({"path": path, "type": "commit", "mode": "160000", "sha": "d" * 40})
+    return tree
+
+
+def test_a_submodule_an_extra_configs_pattern_reaches_refuses_the_whole_config(repo):
+    """A recursive checkout also loads the submodule's `boards/vendor/nanoc6.ini`, which may set env nanoc6's board
+    again; the commit's tree holds only its pin, so the guard never read it (lane BLOCK on #2731 round 14)."""
+    files = {"platformio.ini": INCLUDES, SUB_PATH: SUB_INI}
+    problems, _, _ = e3(repo, [SUB], files, tree=_with_gitlink(files, "boards/vendor"))
+    _e3_only(problems, "refused whole: [platformio] extra_configs boards/*/*.ini can reach the submodule boards/vendor")
+
+
+def test_a_submodule_no_extra_configs_pattern_reaches_is_not_build_config(repo):
+    """BruceEvolution's seven submodules are all under lib/, which `boards/*.ini` and `boards/*/*.ini` never reach."""
+    files = {"platformio.ini": INCLUDES, SUB_PATH: SUB_INI}
+    problems, lines, _ = e3(repo, [SUB], files, tree=_with_gitlink(files, "lib/SensorLib"))
+    assert problems == [], problems
+    assert any("esp32-c6 verified live" in ln for ln in lines), lines
+
+
+def test_a_recursive_pattern_reaches_every_submodule(repo):
+    files = {"platformio.ini": "[platformio]\nextra_configs = **/*.ini\n", SUB_PATH: SUB_INI}
+    problems, _, _ = e3(repo, [SUB], files, tree=_with_gitlink(files, "lib/SensorLib"))
+    _e3_only(problems, "can reach the submodule lib/SensorLib")
+
+
+@pytest.mark.parametrize("pattern,path,reaches", [
+    ("boards/*/*.ini", "boards/vendor", True), ("boards/*/*.ini", "lib/SensorLib", False),
+    ("boards/*.ini", "boards", True), ("boards/*.ini", "boards/vendor", False), ("**/*.ini", "lib/a/b", True),
+    ("./boards/*/*.ini", "boards/vendor", True), ("boards//*/*.ini", "boards/vendor", True),
+    ("BOARDS/*/*.ini", "boards/vendor", True), ("boards/[ab]*/*.ini", "boards/vendor", False),
+    ("boards/*/*.ini", "boards/.hidden", True), ("boards/v*/x/*.ini", "boards/vendor", True),
+    ("extra.ini", "extra.ini", True), ("extra.ini", "lib", False)],
+    ids=["two-level", "other-tree", "whole-dir-is-a-submodule", "one-level-file-only", "recursive", "dot-prefix",
+         "doubled-slash", "case-folded", "character-class", "hidden-over-approximated", "deeper-pattern",
+         "the-file-itself", "unrelated"])
+def test_reach_over_approximates_glob(pattern, path, reaches):
+    """A refusal on doubt: case folded and hidden names matched, so no checkout glob could reach a path this says no to."""
+    assert rg._reaches(pattern, path) is reaches
+
+
 def test_without_platformio_there_is_no_verdict(repo, monkeypatch):
     widen(repo, rows=(("socs", SUB),))
     api, raw_bytes, _ = world({"platformio.ini": INCLUDES, SUB_PATH: SUB_INI})

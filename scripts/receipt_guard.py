@@ -28,6 +28,7 @@ upstream is never a verdict: the PR simply waits for a person).
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import base64
 import importlib.util
 import json
@@ -159,6 +160,23 @@ def _canonical(path: str) -> bool:
     return bool(path) and "\\" not in path and "\x00" not in path and all(part not in ("", ".", "..") for part in parts)
 
 
+def _reaches(pattern: str, path: str) -> bool:
+    """Whether `glob.glob(pattern, recursive=True)` in the project root could return `path` or a path below it, as a
+    refusal on doubt: names case folded, hidden names matched, `**` any number of components (lane BLOCK on #2731
+    round 14: a recursive checkout globs inside a submodule, whose files the commit's tree does not hold)."""
+    pat = [c.lower() for c in pattern.split("/") if c not in ("", ".")]
+    tgt = [c.lower() for c in path.split("/") if c]
+    def at(i: int, j: int) -> bool:
+        if j == len(tgt):                                  # all of `path` matched: it or a file below it may match
+            return True
+        if i == len(pat):                                  # the pattern ends above `path`
+            return False
+        if pat[i] == "**":
+            return at(i + 1, j) or at(i, j + 1)
+        return fnmatch.fnmatchcase(tgt[j], pat[i]) and at(i + 1, j + 1)
+    return at(0, 0)
+
+
 def default_raw_bytes(url: str) -> bytes | None:
     """GET a raw file as its exact bytes (PlatformIO reads them as UTF-8 itself); None on a 404."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -237,7 +255,8 @@ def _resolved(slug: str, sha: str, meta: dict, cited: list[tuple[str, int]], api
     no root platformio.ini is `refused`) and every other file of the tree is an empty placeholder, so the pinned
     PlatformIO's glob sees the real tree (claims_pio.resolve_project). The project is `refused` whole when its
     structural [platformio] options interpolate or reach outside the tree (claims_pio), when two loaded files set
-    the same [platformio] option (which files load would follow the host's glob order), when PlatformIO loads a
+    the same [platformio] option (which files load would follow the host's glob order), when an extra_configs
+    pattern can reach a submodule (its files are not in the commit's tree), when PlatformIO loads a
     file that is not a copied config (a placeholder: its real content was never read), or when a loaded file has a
     lone carriage return (GitHub's line numbers and PlatformIO's would differ). Then each cited `board =` line is
     swapped to PROBE and the project resolved again: `probes[(file, line)]` is every env's board after the swap."""
@@ -273,8 +292,14 @@ def _resolved(slug: str, sha: str, meta: dict, cited: list[tuple[str, int]], api
             raise Unreadable(f"PlatformIO did not answer for {slug}@{sha[:7]}") from e
         out["texts"] = {rel: (dest / rel).read_bytes().decode("utf-8", "replace")   # bytes: no newline translation
                         for rel in res["loaded"] if rel in copied}
+        patterns = (res.get("platformio_eff") or {}).get("extra_configs") or []   # PlatformIO's own list, globbed
+        gitlinks = [str(e.get("path") or "") for e in tree.get("tree") or []
+                    if e.get("type") == "commit" or e.get("mode") == "160000"]
         whole = (claims_pio._structural_inputs(res) + claims_pio._outside_tree(res)
                  + claims_pio._order_conflicts(res, ["platformio"])      # which files load is the host's then
+                 + [f"[platformio] extra_configs {pat} can reach the submodule {g}, whose files the commit does not hold"
+                    for pat in ([patterns] if isinstance(patterns, str) else patterns) for g in gitlinks
+                    if _reaches(str(pat), g)]
                  + [f"PlatformIO loads {rel}, which is not a config file" for rel in res["loaded"] if rel not in copied]
                  + [f"{rel} has a lone carriage return" for rel, t in out["texts"].items() if re.search(r"\r(?!\n)", t)])
         if whole:
