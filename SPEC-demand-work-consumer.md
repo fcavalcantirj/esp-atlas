@@ -332,7 +332,10 @@ It only prints, and the CI job `sources-live` is a non-blocking tracker: nothing
 URLs, 2 DEAD, 16 INCONCLUSIVE. Both DEAD are `images.pinout` assets on docs.waveshare.com
 (`waveshare-esp32-s3-rlcd-42`, `waveshare-esp32-s3-touch-lcd-349`). The cited docs page still answers 200, but it now
 shows other images ("-HW-", "-ProductSize-"). So the fix needs judgement: a replacement official asset that shows the
-same thing, or the field and its citation omitted. The sixth source class turns such a record into one fix item:
+same thing, or the field and its citation omitted. Later the same day the first live run of `jr/source_run.py` over
+main's catalog (fd7bad4d) took 159 s for the same 1063 URLs: 0 DEAD, 12 INCONCLUSIVE, and both Waveshare assets
+answered 200 `image/webp` again. One 404 is no evidence a link is gone; the two-run rule below exists for that. The
+sixth source class turns such a record into one fix item:
 
 - **Its own class, not hygiene.** Hygiene's one slot a day is shared by every source in the class, and its pass
   reconciles one live item and stops. On 2026-12-12 that item, `fix-f980089…`, had been pending since 2026-11-28
@@ -406,7 +409,7 @@ Acceptance: `jr/test_source_run.py` (the report: the two-run rule, never INCONCL
 network trouble, unchanged lands nothing, a deferral keeps the previous report, the default path is
 check_sources_live's own `check_url`), `jr/test_dead_source_work.py` (class, key, kind, launcher key, relay shape,
 provenance, intake holds, the pass, work_record, the closure through `verify_resolution`, the demand job's wiring),
-`scripts/test_check_sources_live.py` (`status_verdict` is the rule `check_url` applies), `scripts/test_demand_guard.py`
+`apps/core/tests/test_check_sources_live.py` (`status_verdict` is the rule `check_url` applies), `scripts/test_demand_guard.py`
 (dead-source R5).
 
 ### Verification must match the actual defect

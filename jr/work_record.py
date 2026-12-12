@@ -162,12 +162,13 @@ def _materialize(queue: dict, receipt: dict) -> tuple[str, dict, bool]:
     present = [(k, c) for k, c in queue["candidates"].items() if isinstance(c, dict) and rw.candidate_key(c) == key]
     if present:
         return present[0][0], present[0][1], False
-    if receipt.get("source") in (rw.SOURCE_PAM, rw.SOURCE_QUOTE, rw.SOURCE_RESOLVER, rw.SOURCE_UNIVERSE):
+    if receipt.get("source") in (rw.SOURCE_PAM, rw.SOURCE_QUOTE, rw.SOURCE_RESOLVER, rw.SOURCE_UNIVERSE, rw.SOURCE_DEAD):
         candidate, qkey = copy.deepcopy(receipt.get("candidate")), key
         readers = {rw.SOURCE_PAM: lambda c: pam_leads.readable_work_provenance(c.get("feed")),
                    rw.SOURCE_QUOTE: lambda c: rw.readable_quote_provenance(c.get("quote")),
                    rw.SOURCE_RESOLVER: lambda c: rw.readable_resolver_provenance(c.get("resolver")),
-                   rw.SOURCE_UNIVERSE: lambda c: rw.readable_universe_provenance(c.get("universe"))}
+                   rw.SOURCE_UNIVERSE: lambda c: rw.readable_universe_provenance(c.get("universe")),
+                   rw.SOURCE_DEAD: lambda c: rw.readable_dead_source_provenance(c.get("dead_source"))}
         readable = readers[receipt["source"]](candidate) if isinstance(candidate, dict) else False
         if not readable:
             raise RecordError(f"work {key}: the receipt carries no readable candidate snapshot")

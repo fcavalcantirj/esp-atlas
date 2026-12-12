@@ -290,6 +290,57 @@ def _catalog_quote_receipt(candidate: dict, validation: dict, pr: dict, *, fetch
             "checked_at": now.astimezone(timezone.utc).isoformat()}, ""
 
 
+def _source_status(fetch, url: str) -> tuple[str, str]:
+    """(ALIVE | DEAD | INCONCLUSIVE, detail) of one cited url read once through the injected getter, judged by
+    scripts/check_sources_live.status_verdict (the script's own status sets). A getter that raises or answers
+    unreadably is INCONCLUSIVE: a url that did not answer is never evidence either way."""
+    import check_sources_live
+    try:
+        status, _body = fetch(url)
+    except Exception as e:  # noqa: BLE001 — a timeout, a network error, a malformed answer: no verdict
+        return "INCONCLUSIVE", type(e).__name__
+    if not isinstance(status, int) or isinstance(status, bool):
+        return "INCONCLUSIVE", f"unreadable status {status!r}"
+    return check_sources_live.status_verdict(status), f"HTTP {status}"
+
+
+def _catalog_source_receipt(candidate: dict, validation: dict, pr: dict, *, fetch, git, now: datetime,
+                            mined_revision=None) -> tuple[dict | None, str]:
+    """The catalog_source receipt verify_resolution judges, or (None, why): dead-source work is verified on the record
+    AS MERGED (`git show <merge sha>:<record>`): every sources[].url is read once through the injected getter. All
+    ALIVE is PASS; any DEAD is FAIL; otherwise any INCONCLUSIVE is INCONCLUSIVE (both stay pending, the urls named).
+    `query` and `contains_merge` are verify_resolution's shared association rules for every kind (#2748: the
+    catalog_quote receipt lacked them and a PASS never settled)."""
+    prov = candidate.get("dead_source") if isinstance(candidate.get("dead_source"), dict) else None
+    if not rw.readable_dead_source_provenance(prov):
+        return None, "catalog_source check: the candidate carries no readable dead-source provenance"
+    if fetch is None:
+        return None, "catalog_source verification needs a live page getter; none was injected, so none is invented"
+    merge = pr.get("merge_sha")
+    if not (isinstance(merge, str) and _SHA_RE.fullmatch(merge)):
+        return None, "catalog_source check: the merged PR names no readable merge sha"
+    shown = git("show", f"{merge}:{prov['record']}")
+    if getattr(shown, "returncode", 1) != 0 or not (getattr(shown, "stdout", "") or "").strip():
+        return None, f"catalog_source check: {prov['record']} not readable at {merge[:8]}"
+    from esp_atlas_core.frontmatter import parse_frontmatter_text
+    try:
+        fm, _ = parse_frontmatter_text(shown.stdout)
+    except ValueError as e:
+        return None, f"catalog_source check: record unparsable at the merge ({e})"
+    cited = [s for s in (fm.get("sources") or []) if isinstance(s, dict) and isinstance(s.get("url"), str) and s["url"].strip()]
+    urls = []
+    for url in dict.fromkeys(s["url"] for s in cited):
+        status, detail = _source_status(fetch, url)
+        urls.append({"url": url, "fields": [str(s.get("field") or "") for s in cited if s["url"] == url],
+                     "status": status, "detail": detail})
+    states = {u["status"] for u in urls}
+    verdict = "FAIL" if "DEAD" in states else "INCONCLUSIVE" if "INCONCLUSIVE" in states else "PASS"
+    return {"kind": rw.KIND_CATALOG_SOURCE, "query": candidate.get("term"),
+            "contains_merge": contains_merge(git, merge, mined_revision),
+            "record": prov["record"], "id": fm.get("id") or prov["id"], "merge_sha": merge, "verdict": verdict,
+            "urls": urls, "checked_at": now.astimezone(timezone.utc).isoformat()}, ""
+
+
 def _board_has_field(git, ref: str, path: str, dotted: str) -> bool | None:
     """Whether the record at `ref` carries the gauge field (`dotted`), None when unreadable there."""
     import data_completion
@@ -357,6 +408,9 @@ def observe(candidate: dict, pr: dict, snap: dict, *, mined_revision, git, now: 
         return _catalog_quote_receipt(candidate, validation, pr, fetch=fetch, git=git, now=now)
     if kind == rw.KIND_RESOLVER_LIVE:
         return _resolver_live_receipt(candidate, validation, pr, git=git, now=now, mined_revision=mined_revision)
+    if kind == rw.KIND_CATALOG_SOURCE:
+        return _catalog_source_receipt(candidate, validation, pr, fetch=fetch, git=git, now=now,
+                                       mined_revision=mined_revision)
     return _miner_receipt(candidate, pr, snap, mined_revision=mined_revision, git=git, now=now)
 
 
