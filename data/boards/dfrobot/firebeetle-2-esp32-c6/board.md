@@ -38,6 +38,7 @@ notes:
 getting_started: https://wiki.dfrobot.com/dfr1075
 images:
   pinout: https://dfimg.dfrobot.com/5d57611a3416442fa39bffca/wiki/1fa8b29bf6d340347ccdc39f4648b949_0x0.png.webp
+  photo: https://dfimg.dfrobot.com/enshop/DFR1075/DFR1075_Main_01_1200x630.jpg.webp
 sources:
 - field: '*'
   url: https://wiki.dfrobot.com/dfr1075/
@@ -57,6 +58,9 @@ sources:
 - field: images.pinout
   url: https://dfimg.dfrobot.com/5d57611a3416442fa39bffca/wiki/1fa8b29bf6d340347ccdc39f4648b949_0x0.png.webp
   verified: '2026-09-30'
+- field: images
+  url: https://wiki.dfrobot.com/dfr1075/
+  verified: '2026-12-12'
 ---
 
 # DFRobot FireBeetle 2 ESP32-C6
