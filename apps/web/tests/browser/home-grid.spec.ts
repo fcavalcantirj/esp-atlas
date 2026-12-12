@@ -84,15 +84,15 @@ test("the phone menu opens from the keyboard and holds the site's links", async 
 });
 
 // The owner's Bold comp: console, firmware, by board, nothing else between them; the ask box (IA-r1's typing mode) is its
-// own frame under the board row; the atlas is one link in the "more ways in" row.
-test("the ask frame sits under the comp's sections, and the atlas is linked once", async ({ page }) => {
+// own frame under the board row; the atlas is linked from the footer.
+test("the ask frame sits under the comp's sections, and the atlas is linked in the footer", async ({ page }) => {
   await page.goto("/");
   const boards = (await page.locator("section.board-row").boundingBox())!;
   const prompt = (await page.locator(".home-ask .intent-prompt").boundingBox())!;
   expect(prompt.y).toBeGreaterThanOrEqual(boards.y + boards.height);
   await expect(page.getByLabel("Tell me what you want to build or run…")).toBeVisible();
-  const atlas = await page.locator("main a[href='/atlas']").allTextContents();
-  expect(atlas.map((t) => t.trim())).toEqual(["Atlas"]);
+  await expect(page.locator("main a[href='/atlas']")).toHaveCount(0);
+  await expect(page.locator("footer a[href='/atlas']")).toBeVisible();
 });
 
 // The shelf's design language on the first screen (owner, 2026-11-30: "missing orange details, look below, then

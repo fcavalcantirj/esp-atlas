@@ -28,6 +28,7 @@ body:has(main.home-console) .site-footer { margin-top: 1.5rem; }
 .console-head { display: flex; align-items: flex-start; gap: 1rem; }
 .console-sentence {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -382,7 +383,7 @@ body:has(main.home-console) .site-footer { margin-top: 1.5rem; }
      a column; both slots framed, their text vertically centred, the caret inside the frame. */
   .console-sentence {
     display: grid;
-    grid-template-columns: repeat(4, max-content);
+    grid-template-columns: max-content max-content minmax(0, max-content) max-content;
     justify-content: start;
     align-items: center;
     gap: 0.35rem 0.3rem;
@@ -449,6 +450,38 @@ body:has(main.home-console) .site-footer { margin-top: 1.5rem; }
   .board-tile-picture .board-photo { max-height: 4.5rem; }
   .board-tile-name { font-size: 0.6875rem; }
   .board-tile-count { font-size: 0.625rem; }
+}
+
+/* The home uses the existing small-text token (14px before A+); /boards shares tile classes, not these overrides. */
+@media (max-width: 1199px) {
+  .console-sentence:has(.console-slot) {
+    display: grid;
+    grid-template-columns: max-content max-content minmax(0, max-content) max-content;
+    justify-content: start;
+  }
+  .console-sentence > .console-word { justify-self: end; }
+  .home-console :is(.home-card-name, .home-card-meta, .home-card .popularity-glance,
+    .board-tile-name, .board-tile-count, .console-titlebar, .console-pane-title,
+    .console-fw-text, .console-recipe-line, .console-leaders, .console-status,
+    .console-open-recipe, .console-live, .console-section-all) { font-size: var(--t-sm); }
+  .home-console .flash-console .flash-action .flash-action-summary { font-size: var(--t-sm); }
+  .home-console .home-card-meta { flex-wrap: wrap; white-space: normal; row-gap: 0.2rem; }
+}
+
+/* The desktop's fixed image + text widths cannot fit three panes at tablet widths. Keep the path, but put each
+   image above its labels and let the shared card row grow with the longest content rather than clipping it. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .console-path {
+    grid-template-columns: minmax(0, 1fr) 1.5rem minmax(0, 1fr) 1.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+  .console-fw, .console-board { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  .console-fw-text { width: 100%; }
+  .console-mark, .console-board-picture { width: 5rem; height: 5rem; }
+  .console-board-picture .board-photo { max-height: 5rem; }
+  .console-recipe { align-content: start; padding: 0.75rem; }
+  .console-leaders li { padding-left: 1.1rem; }
+  .console-leaders li::before { left: 0; width: 0.75rem; }
 }
 
 /* ---- /boards: the same board tiles as the home, every board, a batch at a time (owner, 2026-12-04) --------------- */
