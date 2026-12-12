@@ -652,7 +652,7 @@ def test_a_submodule_an_extra_configs_pattern_reaches_refuses_the_whole_config(r
     again; the commit's tree holds only its pin, so the guard never read it (lane BLOCK on #2731 round 14)."""
     files = {"platformio.ini": INCLUDES, SUB_PATH: SUB_INI}
     problems, _, _ = e3(repo, [SUB], files, tree=_with_gitlink(files, "boards/vendor"))
-    _e3_only(problems, "refused whole: [platformio] extra_configs boards/*/*.ini can reach the submodule boards/vendor")
+    _e3_only(problems, "can reach the submodule boards/vendor, whose files the commit does not hold")
 
 
 def test_a_submodule_no_extra_configs_pattern_reaches_is_not_build_config(repo):
@@ -671,16 +671,21 @@ def test_a_recursive_pattern_reaches_every_submodule(repo):
 
 @pytest.mark.parametrize("pattern,path,reaches", [
     ("boards/*/*.ini", "boards/vendor", True), ("boards/*/*.ini", "lib/SensorLib", False),
-    ("boards/*.ini", "boards", True), ("boards/*.ini", "boards/vendor", False), ("**/*.ini", "lib/a/b", True),
+    ("boards/*.ini", "boards", True), ("boards/*.ini", "boards/vendor", True), ("**/*.ini", "lib/a/b", True),
     ("./boards/*/*.ini", "boards/vendor", True), ("boards//*/*.ini", "boards/vendor", True),
-    ("BOARDS/*/*.ini", "boards/vendor", True), ("boards/[ab]*/*.ini", "boards/vendor", False),
+    ("BOARDS/*/*.ini", "boards/vendor", True), ("boards/[ab]*/*.ini", "boards/vendor", True),
+    ("boards/[!A-Z]*/*.ini", "boards/vendor", True), ("boards/[!V]endor/*.ini", "boards/vendor", True),
     ("boards/*/*.ini", "boards/.hidden", True), ("boards/v*/x/*.ini", "boards/vendor", True),
-    ("extra.ini", "extra.ini", True), ("extra.ini", "lib", False)],
-    ids=["two-level", "other-tree", "whole-dir-is-a-submodule", "one-level-file-only", "recursive", "dot-prefix",
-         "doubled-slash", "case-folded", "character-class", "hidden-over-approximated", "deeper-pattern",
-         "the-file-itself", "unrelated"])
+    ("extra.ini", "extra.ini", True), ("extra.ini", "lib", False), ("boards/nanoc6/*.ini", "boards/vendor", False),
+    ("[lb]*/x.ini", "lib/SensorLib", True), ("lib?/x.ini", "lib/SensorLib", True)],
+    ids=["two-level", "other-tree", "whole-dir-is-a-submodule", "a-glob-in-the-last-component-reaches-below",
+         "recursive", "dot-prefix", "doubled-slash", "case-folded-literal", "character-class", "negated-range",
+         "negated-literal", "hidden", "deeper-pattern", "the-file-itself", "unrelated", "literal-prefix-differs",
+         "glob-in-the-first-component", "question-mark"])
 def test_reach_over_approximates_glob(pattern, path, reaches):
-    """A refusal on doubt: case folded and hidden names matched, so no checkout glob could reach a path this says no to."""
+    """A refusal on doubt: only a pattern's literal leading components, case folded, can rule a path out; from its
+    first glob character on it reaches everything, so no fnmatch rule (classes, negation, hidden names) can be
+    modelled wrong (lane BLOCK on #2731 round 15: lowercasing turned `[!A-Z]` into `[!a-z]`)."""
     assert rg._reaches(pattern, path) is reaches
 
 

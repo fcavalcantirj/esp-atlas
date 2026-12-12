@@ -28,7 +28,6 @@ upstream is never a verdict: the PR simply waits for a person).
 from __future__ import annotations
 
 import argparse
-import fnmatch
 import base64
 import importlib.util
 import json
@@ -160,21 +159,24 @@ def _canonical(path: str) -> bool:
     return bool(path) and "\\" not in path and "\x00" not in path and all(part not in ("", ".", "..") for part in parts)
 
 
+_GLOB = re.compile(r"[*?\[]")
+
+
 def _reaches(pattern: str, path: str) -> bool:
     """Whether `glob.glob(pattern, recursive=True)` in the project root could return `path` or a path below it, as a
-    refusal on doubt: names case folded, hidden names matched, `**` any number of components (lane BLOCK on #2731
-    round 14: a recursive checkout globs inside a submodule, whose files the commit's tree does not hold)."""
-    pat = [c.lower() for c in pattern.split("/") if c not in ("", ".")]
-    tgt = [c.lower() for c in path.split("/") if c]
-    def at(i: int, j: int) -> bool:
-        if j == len(tgt):                                  # all of `path` matched: it or a file below it may match
-            return True
+    refusal on doubt (lane BLOCK on #2731 round 14: a recursive checkout globs inside a submodule, whose files the
+    commit's tree does not hold). Only the pattern's literal leading components, case folded, can rule `path` out;
+    from its first component with a glob character on, it reaches everything, so no glob rule is modelled at all
+    (round 15: lowercasing a whole pattern turned `[!A-Z]` into `[!a-z]`)."""
+    pat = [c for c in pattern.split("/") if c not in ("", ".")]
+    for i, name in enumerate(c for c in path.split("/") if c):
         if i == len(pat):                                  # the pattern ends above `path`
             return False
-        if pat[i] == "**":
-            return at(i + 1, j) or at(i, j + 1)
-        return fnmatch.fnmatchcase(tgt[j], pat[i]) and at(i + 1, j + 1)
-    return at(0, 0)
+        if _GLOB.search(pat[i]):                           # glob from here on: anything below may match
+            return True
+        if pat[i].lower() != name.lower():
+            return False
+    return True                                            # `path` itself, or a pattern below it
 
 
 def default_raw_bytes(url: str) -> bytes | None:

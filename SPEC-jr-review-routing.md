@@ -362,8 +362,9 @@ phase 2.
     (`jr/claims_pio.resolve_project`). The whole config is refused when a structural `[platformio]` option
     interpolates or reaches outside the tree (`claims_pio`), when two loaded files set the same `[platformio]` option
     (which files load would follow the host's glob order), when an `extra_configs` pattern can reach a submodule
-    (a recursive checkout globs inside it, and the commit's tree holds only its pin; judged on doubt: case folded,
-    hidden names matched), when PlatformIO loads a file that is not a copied
+    (a recursive checkout globs inside it, and the commit's tree holds only its pin; judged on doubt: only the
+    pattern's literal leading folders, case folded, rule a submodule out, and from its first glob character on it
+    reaches everything), when PlatformIO loads a file that is not a copied
     config (its real content was never read), or when a loaded file has a lone carriage return (GitHub's line
     numbers and PlatformIO's would differ). The cited line is a `board = <id>` line of a file PlatformIO loads, and
     some env resolves its board to that `<id>` with: swapping that one line to a probe value makes the env resolve
