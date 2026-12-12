@@ -2666,6 +2666,40 @@
    },
    "closed_on": "2026-11-10",
    "snapshot": "docs/demand/2026-11-10.json"
+  },
+  "resolver-05eabd48e04871dd83c7285d": {
+   "term": "resolver adafruit form_factor",
+   "source": "gauge_gap",
+   "status": "closed",
+   "first_seen": "2026-12-07",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-12",
+     "resolution": "abandoned",
+     "work": "resolver-05eabd48e04871dd83c7285d",
+     "reason": "research window over: no PR in 2 UTC days (started 2026-12-10)"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "form_factor",
+    "missing": 3,
+    "records": 26,
+    "boards": [
+     "adafruit-sparkle-motion",
+     "adafruit-sparkle-motion-mini",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-12-07"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-10)"
+   },
+   "closed_on": "2026-12-12"
   }
  }
 }
