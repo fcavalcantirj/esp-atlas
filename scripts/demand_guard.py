@@ -17,7 +17,9 @@ PR adds are the ones the validation receipt promised. This script is that readin
       data/** file changes. Hygiene work (source quote_check, 2026-11-17) instead MODIFIES exactly the one
       record its quote row names, and expected_ids is that record's id. Resolver work (source gauge_gap)
       changes only jr/** and docs/demand/ (an extractor, fixtures, a test naming the vendor), never data/**,
-      and expected_ids is the row's boards;
+      and expected_ids is the row's boards. Dead-source work (source source_check, 2026-12-12) MODIFIES exactly the
+      one record its source-report row names (a dead url replaced or its field omitted), and expected_ids is that
+      record's id;
   R6  every commit that touches docs/demand has a subject starting with `chore(demand):`. Not counted: a
       two-parent merge of the base's history whose docs/demand is exactly git's automatic merge of its
       parents (a refresh of the branch, GitHub's test merge). A hand-resolved or edited merge is counted.
@@ -201,6 +203,8 @@ def check(repo: Path, *, base: str, head: str, branch: str, pr_url: str | None) 
 
     quote = cand.get("quote") if cand.get("source") == rw.SOURCE_QUOTE and isinstance(cand.get("quote"), dict) else None
     resolver = cand.get("resolver") if cand.get("source") == rw.SOURCE_RESOLVER and isinstance(cand.get("resolver"), dict) else None
+    dead = (cand.get("dead_source") if cand.get("source") == rw.SOURCE_DEAD and isinstance(cand.get("dead_source"), dict)
+            else None)
     if resolver is not None:
         # Resolver work (2026-11-17, the model boundary): the delegate writes CODE. The PR may touch only jr/**
         # (an extractor, its fixtures under jr/fixtures/, its tests) and the demand bookkeeping; never data/**,
@@ -227,6 +231,16 @@ def check(repo: Path, *, base: str, head: str, branch: str, pr_url: str | None) 
         if expected != {quote.get("id")}:
             problems.append(f"R5 hygiene expected_ids {sorted(expected)} != the record's id [{quote.get('id')}]")
         lines.append(f"R5 hygiene: record modified {quote.get('record')}")
+    elif dead is not None:
+        # Dead-source work (2026-12-12): as hygiene, the one allowed catalog change is a MODIFICATION of the record the
+        # source report named (a dead url replaced by the current official one, or its field and citation omitted),
+        # and the validation's expected id is that record's id. Nothing added, nothing else.
+        data_changes = sorted((s, p) for s, p in changes if p.startswith("data/"))
+        if data_changes != [("M", dead.get("record"))]:
+            problems.append(f"R5 dead-source work may only modify {dead.get('record')}; data changes: {data_changes}")
+        if expected != {dead.get("id")}:
+            problems.append(f"R5 dead-source expected_ids {sorted(expected)} != the record's id [{dead.get('id')}]")
+        lines.append(f"R5 dead source: record modified {dead.get('record')}")
     else:
         added_ids = {m.group(1) for s, p in changes if s == "A" and (m := _BOARD.match(p))}
         other_data = sorted(p for s, p in changes if p.startswith("data/") and not (s == "A" and _BOARD.match(p)))

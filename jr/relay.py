@@ -11,7 +11,8 @@ Per branch, binding everything to ONE commit (TIP), exactly as RELAY v5 did, plu
      except the one case R6 finishes: a single open DRAFT PR of a resolver branch, which is marked ready;
   R2 `git merge-base --all origin/main TIP` is exactly one sha; a remote branch, if any, is an ancestor of TIP;
   R3 the paths TIP changes (against that merge base) fit the work class: resolver = jr/** + docs/demand/
-     (never a human-only path); hygiene = the quoted record + docs/demand/; settle = docs/demand/ only; a
+     (never a human-only path); hygiene = the quoted record + docs/demand/; dead_source = the record whose cited url
+     died (modified) + docs/demand/; settle = docs/demand/ only; a
      board (search/pam) = added data/boards/**/board.md + docs/demand/; every class but settle changes more than
      docs/demand/ and its queue candidate at TIP is validated (work_record.link's own gate, which R7 runs);
   R4 in a throwaway worktree at TIP, with no tokens in the environment: scripts/validate.py and
@@ -99,18 +100,20 @@ def _require_validated(clone: Path, tip: str, key: str) -> None:
 
 
 def work_class(receipt: dict) -> str:
-    """settle | resolver | hygiene | board — the shape of the branch's change."""
+    """settle | resolver | hygiene | dead_source | board — the shape of the branch's change."""
     if receipt.get("state") in SETTLE_STATES:
         return "settle"
     c = rw.class_of(receipt.get("source"))
-    return {rw.CLASS_RESOLVER: "resolver", rw.CLASS_HYGIENE: "hygiene"}.get(c, "board")
+    return {rw.CLASS_RESOLVER: "resolver", rw.CLASS_HYGIENE: "hygiene",
+            rw.CLASS_DEAD_SOURCE: "dead_source"}.get(c, "board")
 
 
 def path_problems(kind: str, changes: list[tuple[str, str]], receipt: dict) -> list[str]:
     """R3: the changed (status, path) pairs outside the class's allowlist; [] when the change fits."""
     import code_canary
     bad = []
-    record = ((receipt.get("quote") or {}).get("record") or "") if kind == "hygiene" else ""
+    record = (((receipt.get("quote") or {}).get("record") or "") if kind == "hygiene"
+              else ((receipt.get("dead_source") or {}).get("record") or "") if kind == "dead_source" else "")
     for status, path in changes:
         if code_canary.is_human_only(path):
             bad.append(f"human-only path {path}")
@@ -118,7 +121,7 @@ def path_problems(kind: str, changes: list[tuple[str, str]], receipt: dict) -> l
             continue
         elif kind == "resolver" and path.startswith("jr/"):
             continue
-        elif kind == "hygiene" and path == record and status == "M":
+        elif kind in ("hygiene", "dead_source") and record and path == record and status == "M":
             continue
         elif kind == "board" and status == "A" and path.startswith("data/boards/") and path.endswith("/board.md"):
             continue
@@ -144,6 +147,8 @@ def title_for(kind: str, key: str, receipt: dict, board_name: str | None = None)
         return f"feat(jr): {prov.get('vendor')} {prov.get('field')} extractor (demand work {key})"
     if kind == "hygiene":
         return f"fix(catalog): {(receipt.get('quote') or {}).get('id')} quotes (demand work {key})"
+    if kind == "dead_source":
+        return f"fix(catalog): {(receipt.get('dead_source') or {}).get('id')} dead sources (demand work {key})"
     if not board_name:
         raise Defer("board branch: no added board.md with a name")
     return f"feat(catalog): {board_name} (demand work {key})"

@@ -27,7 +27,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "apps" / "core" / "src"))
 
-import httpx  # noqa: E402
+try:  # the daily dead-source report and the closure import this rule; a host without httpx must still read it
+    import httpx  # noqa: E402
+except ImportError:  # pragma: no cover — CI installs httpx; jr/source_run.py defers without it
+    httpx = None
 
 from esp_atlas_core.frontmatter import iter_data_files, parse_frontmatter  # noqa: E402
 from esp_atlas_core.paths import REPO_ROOT  # noqa: E402
@@ -70,6 +73,17 @@ def _retry_after(response, attempt):
     return min(BACKOFF_SECONDS * (2 ** (attempt - 1)), MAX_BACKOFF_SECONDS)
 
 
+def status_verdict(code) -> str:
+    """'ALIVE', 'DEAD' or 'INCONCLUSIVE' for one HTTP status: the one status rule. check_url applies it to each
+    answer; jr/source_run.py (the daily dead-source report) runs check_url itself, and the dead-source closure
+    (jr/demand_closure.py) judges its page getter's status with this function."""
+    if code in DEAD_STATUS_CODES:
+        return "DEAD"
+    if code in ALIVE_STATUS_CODES:
+        return "ALIVE"
+    return "INCONCLUSIVE"   # declining to answer (429/5xx) or an unexpected status: never evidence of a dead link
+
+
 def check_url(client, url, sleep=time.sleep):
     """Return (status, detail): 'ALIVE', 'DEAD', or 'INCONCLUSIVE'."""
     last_detail = None
@@ -87,10 +101,9 @@ def check_url(client, url, sleep=time.sleep):
             # A host that will not resolve, or a malformed URL: really broken.
             return "DEAD", f"{type(e).__name__}: {e}"
 
-        if response.status_code in DEAD_STATUS_CODES:
-            return "DEAD", f"HTTP {response.status_code}"
-        if response.status_code in ALIVE_STATUS_CODES:
-            return "ALIVE", f"HTTP {response.status_code}"
+        verdict = status_verdict(response.status_code)
+        if verdict != "INCONCLUSIVE":
+            return verdict, f"HTTP {response.status_code}"
         if response.status_code in INCONCLUSIVE_STATUS_CODES:
             last_detail = f"HTTP {response.status_code}"
             if attempt < MAX_RETRIES:
@@ -107,6 +120,9 @@ _MARKS = {"ALIVE": "✓", "DEAD": "✗", "INCONCLUSIVE": "?"}
 
 
 def main():
+    if httpx is None:
+        print("httpx is required to check the cited urls", file=sys.stderr)
+        sys.exit(2)
     urls = collect_urls()
     dead, inconclusive = [], []
 

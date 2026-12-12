@@ -82,3 +82,15 @@ def test_timeout_is_inconclusive_but_unresolvable_host_is_dead():
     timeout = httpx.ConnectTimeout("timed out")
     assert _check(timeout, timeout, timeout)[0] == "INCONCLUSIVE"
     assert _check(httpx.UnsupportedProtocol("no such scheme"))[0] == "DEAD"
+
+
+@pytest.mark.parametrize("status", [200, 301, 302, 403, 404, 410, 429, 500, 503, 307, 308, 401, 418])
+def test_status_verdict_is_the_one_rule_check_url_applies(status):
+    """`status_verdict` is shared (SPEC-demand-work-consumer.md "Dead-source work"): jr/source_run.py runs check_url,
+    and the dead-source closure judges its page getter's status with status_verdict. Declined or unexpected statuses
+    are never DEAD."""
+    expected = ("ALIVE" if status in checker.ALIVE_STATUS_CODES else
+                "DEAD" if status in checker.DEAD_STATUS_CODES else "INCONCLUSIVE")
+    assert checker.status_verdict(status) == expected
+    replies = (status,) * (checker.MAX_RETRIES if status in checker.INCONCLUSIVE_STATUS_CODES else 1)
+    assert _check(*replies) == (expected, f"HTTP {status}")

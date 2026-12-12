@@ -53,6 +53,7 @@ import publish  # noqa: E402
 import pam_run  # noqa: E402
 import quote_run  # noqa: E402
 import resolver_run  # noqa: E402
+import source_run  # noqa: E402
 import universe_leads  # noqa: E402
 import research_queue  # noqa: E402
 import research_work as rw  # noqa: E402
@@ -87,6 +88,7 @@ class RunResult:
     quotes: str = ""          # the hygiene source line (jr/quote_run.py)
     resolvers: str = ""       # the resolver class's source line (jr/resolver_run.py)
     universe: str = ""        # the universe class's source line (jr/universe_leads.py)
+    sources: str = ""         # the dead_source class's source line (jr/source_run.py)
     source_error: str = ""    # search failed, but independent PAM metadata may still have landed
 
     def line(self) -> str:
@@ -95,6 +97,7 @@ class RunResult:
                 + (f" · {self.quotes}" if self.quotes else "")
                 + (f" · {self.resolvers}" if self.resolvers else "")
                 + (f" · {self.universe}" if self.universe else "")
+                + (f" · {self.sources}" if self.sources else "")
                 + (f" · search deferred: {self.source_error}" if self.source_error else ""))
 
     def _head(self) -> str:
@@ -146,6 +149,9 @@ class Decision:
     resolver_paths: tuple = ()       # docs/demand/resolver-report.json when the gauge's gap ranking changed
     resolver_ready: bool = False     # a complete resolver report this run: the resolver class may start new work
     resolver_summary: str = ""
+    source_paths: tuple = ()         # docs/demand/source-report.json when the dead-source report's lists changed
+    source_ready: bool = False       # a COMPLETE source report this run: the dead_source class may start new work
+    source_summary: str = ""
 
 
 # --- the no-op rule ----------------------------------------------------------------------------------
@@ -464,20 +470,27 @@ def _publication(d: Decision) -> tuple[list[str], str, str]:
         note += (f"\n\nResolver report: {d.resolver_summary} (`{resolver_run.STATE_PATH}`, the boards gauge per vendor × "
                  "field, ordered by boards missing then page demand). Each row is one CODE work item for the delegate: "
                  "write the extractor with fixtures and a RED test; the hourly backfill fills the boards.")
+    if d.source_paths:
+        note += (f"\n\nSource report: {d.source_summary} (`{source_run.STATE_PATH}`, scripts/check_sources_live.py's rule "
+                 "over every cited url). Each listed record is one dead-source work item: replace the dead url with the "
+                 "current official one that shows the same thing, or omit the field and its citation.")
     if d.pam_only:
-        return (list(d.pam_paths) + list(d.quote_paths) + list(d.resolver_paths) + d.bookkeeping,
+        return (list(d.pam_paths) + list(d.quote_paths) + list(d.resolver_paths) + list(d.source_paths) + d.bookkeeping,
                 f"chore(jr): PAM discovery metadata {snap['date']}" if d.pam_paths
-                else f"chore(jr): quote report {snap['date']}" if d.quote_paths else f"chore(jr): resolver report {snap['date']}",
+                else f"chore(jr): quote report {snap['date']}" if d.quote_paths
+                else f"chore(jr): resolver report {snap['date']}" if d.resolver_paths
+                else f"chore(jr): source report {snap['date']}",
                 "PAM discovery metadata only. The dated search-demand snapshot is not included; "
                 "the prior committed steer is preserved. No catalog writes.\n\n"
                 "Source: the two fixed public PAM feeds, through jr/pam_run.py and the existing "
                 "daily runner. No new job or monitor." + note)
     if d.queue_only:
-        return ([*d.bookkeeping, *d.pam_paths, *d.quote_paths, *d.resolver_paths],
+        return ([*d.bookkeeping, *d.pam_paths, *d.quote_paths, *d.resolver_paths, *d.source_paths],
                 f"chore(jr): research queue {snap['date']} — demand snapshot not landed (0 items)",
                 _queue_only_body(snap, d.why, d.research) + note)
     paths = [f"{DEMAND_RELDIR}/{snap['date']}.json", f"{DEMAND_RELDIR}/{UNRESOLVED_NAME}", *d.bookkeeping]
-    return (paths + list(d.pam_paths) + list(d.quote_paths) + list(d.resolver_paths), f"chore(jr): demand snapshot {snap['date']} — {len(snap['items'])} item(s)",
+    return (paths + list(d.pam_paths) + list(d.quote_paths) + list(d.resolver_paths) + list(d.source_paths),
+            f"chore(jr): demand snapshot {snap['date']} — {len(snap['items'])} item(s)",
             _pr_body(snap, d.why, d.research) + note)
 
 
@@ -585,6 +598,35 @@ def _universe_work(wt_path: Path, d: Decision, gh, now: datetime, repo_slug: str
     return "; ".join(w.line() for w in outs)
 
 
+def _dead_source_work(wt_path: Path, d: Decision, gh, now: datetime, repo_slug: str | None, *, git=None,
+                      mined_revision: str | None = None, fetch=None, new_source: bool = False,
+                      close: bool = True) -> str:
+    """The dead_source class's pass (2026-12-12, demand_broker.dead_source_pass): exhausted dead-source work with no
+    remote trace is settled `abandoned`, every live item is reconciled by its own catalog_source verdict without
+    holding the class, then one new item a day from a complete source report. Each step lands exactly as
+    _reserve_work's single step does; a broker failure is reported on the run line, and a closure the broker reported
+    durable before it raised still lands."""
+    today = now.astimezone(timezone.utc).date().isoformat()
+    closures: list = []
+    _note_foreign(d, wt_path / DEMAND_RELDIR)
+    expected = None if d.base is None else {n: d.owned.get(n, d.base.get(n)) for n in PAIR}
+    try:
+        outs = demand_broker.dead_source_pass(wt_path / DEMAND_RELDIR, d.snap, gh=gh, today=today, repo_slug=repo_slug,
+                                              git=git, mined_revision=mined_revision, now=now, fetch=fetch,
+                                              writes=d.owned, expected=expected, closures=closures,
+                                              new_source=new_source, close=close)
+    except RunAbort:
+        raise
+    except Exception as e:  # noqa: BLE001
+        for closed in closures:
+            _note_work(d, closed)
+        return f"defer: broker error {type(e).__name__}: {e}"
+    for work in outs:
+        d.work_action = work.action
+        _note_work(d, work)
+    return "; ".join(w.line() for w in outs)
+
+
 def _read_universe(wt_path: Path, reader) -> tuple[dict | None, str]:
     """(lead state, source line) of the universe class: the worktree's committed universe read against its own
     catalog (jr/universe_leads.read). No reader, or a failed read, starts no new universe work; live work is still
@@ -638,6 +680,40 @@ def _refresh_resolvers(wt_path: Path, d: Decision, res: RunResult, refresh, now:
         raise
     except Exception as exc:  # noqa: BLE001
         res.resolvers = f"resolvers deferred: {type(exc).__name__}"
+
+
+def _refresh_sources(wt_path: Path, d: Decision, res: RunResult, refresh, now: datetime) -> None:
+    """The dead_source class's source (jr/source_run.py): every cited url checked by scripts/check_sources_live.py's
+    rule, landed when the report's lists changed. A deferred or failed check never prevents publishing the rest; only
+    a COMPLETE report lets the class start new work. The same manifest discipline: the one allowed changed path."""
+    if refresh is None:
+        return
+    try:
+        result = refresh(wt_path, now=now)
+        paths = tuple(result.changed_paths)
+        if (result.status not in {"updated", "unchanged", "deferred"}
+                or (result.status == "updated" and paths != (source_run.STATE_PATH,))
+                or (result.status != "updated" and paths)
+                or (paths and not (wt_path / source_run.STATE_PATH).is_file())):
+            res.sources = "sources deferred: invalid changed-path manifest"
+            return
+        d.source_ready = result.status in ("updated", "unchanged") and bool(result.complete)
+        c = result.counts or {}
+        res.sources = (f"sources {result.status}: {c.get('records', '?')} record(s) with a twice-dead url / "
+                       f"{c.get('urls', '?')} url(s) checked, {c.get('dead', '?')} dead, "
+                       f"{c.get('inconclusive', '?')} inconclusive"
+                       + ("" if result.complete or result.status == "deferred" else " (incomplete: no new dead-source work)")
+                       + (f"; {result.error}" if result.error else ""))
+        if paths:
+            d.source_paths = paths
+            d.source_summary = f"{c.get('records', '?')} record(s) whose cited url was dead on two daily runs"
+            if not d.land:
+                d.land, d.pam_only = True, True
+                d.why = f"source report changed ({d.why})"
+    except RunAbort:
+        raise                           # a timeout must stop every source, not become a deferral
+    except Exception as exc:  # noqa: BLE001 — secondary-source failure is independently reported
+        res.sources = f"sources deferred: {type(exc).__name__}"
 
 
 def _refresh_quotes(wt_path: Path, d: Decision, res: RunResult, refresh, now: datetime) -> None:
@@ -705,7 +781,7 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
         python: str = DEFAULT_DEMAND_PYTHON, telegram: bool = False, now: datetime | None = None,
         root: Path | None = None, repo_slug: str | None = None, auto_merge: bool = True,
         pam_refresh=None, fetch=demand_closure.default_fetch, quote_refresh=None, resolver_refresh=None,
-        universe_reader=None) -> RunResult:
+        universe_reader=None, source_refresh=None) -> RunResult:
     now = now or datetime.now(timezone.utc)
     res = RunResult()
     wt = branch = None
@@ -751,6 +827,9 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
             second = _reserve_work(wt.path, decision, gh, now, repo_slug, new_pam=decision.pam_ready,
                                    source_class=rw.CLASS_PAM, close=not decision.work_closed, **closer)
             res.work = f"{res.work} · then {second}"
+        # The dead-source report (2026-12-12, jr/source_run.py) is refreshed before the hygiene pass; its class's
+        # own pass runs sixth, after universe, so no earlier class's pass changes.
+        _refresh_sources(wt.path, decision, res, source_refresh, now)
         # The third pass is the hygiene class's own (2026-11-17): the day's quote report (jr/quote_run.py)
         # lists the records whose quoted text no cited page holds; a COMPLETE report may start ONE such
         # fix item a day, and the pass recovers/reconciles its own live work every run.
@@ -775,6 +854,13 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
             fifth = _universe_work(wt.path, decision, gh, now, repo_slug, universe=universe,
                                    close=not decision.work_closed, **closer)
             res.work = f"{res.work} · then {fifth}"
+        # The sixth pass is the dead_source class (2026-12-12, owner: "tries http code for board assets, not 200,
+        # insert this om a qeue … and daily consume from LLM to proper fix"): a record whose cited url was DEAD on two
+        # daily runs is one fix item, one a day; exhausted work is settled abandoned by the pass itself.
+        if not res.source_error:
+            sixth = _dead_source_work(wt.path, decision, gh, now, repo_slug, new_source=decision.source_ready,
+                                      close=not decision.work_closed, **closer)
+            res.work = f"{res.work} · then {sixth}"
         if res.pam_receipt:
             revision = git("rev-parse", "HEAD")
             res.pam_receipt["runner_revision"] = ((getattr(revision, "stdout", "") or "").strip()
@@ -796,7 +882,7 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
             res.work = _withheld_line(decision, res.work)
             decision.research = None                            # the queue's digest no longer lands
             if decision.pair_landed:                            # the withheld pair was the reason to land
-                if not (decision.pam_paths or decision.quote_paths or decision.resolver_paths):
+                if not (decision.pam_paths or decision.quote_paths or decision.resolver_paths or decision.source_paths):
                     raise RunAbort(f"bookkeeping not landed: {decision.withheld}; nothing else to publish")
                 decision.pam_only, decision.queue_only = True, False
                 decision.why = f"PAM metadata changed; bookkeeping not landed: {decision.withheld}"
@@ -838,7 +924,8 @@ def main(argv=None) -> int:
     r = run(python=os.environ.get("JR_DEMAND_PYTHON") or DEFAULT_DEMAND_PYTHON,
             telegram=args.telegram, auto_merge=not args.no_auto_merge,
             pam_refresh=pam_run.refresh_worktree, quote_refresh=quote_run.refresh_worktree,
-            resolver_refresh=resolver_run.refresh_worktree, universe_reader=universe_leads.read)
+            resolver_refresh=resolver_run.refresh_worktree, universe_reader=universe_leads.read,
+            source_refresh=source_run.refresh_worktree)
     print(r.line())
     if r.pam_receipt:
         print("PAM receipt: " + json.dumps(r.pam_receipt, sort_keys=True))

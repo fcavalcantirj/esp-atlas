@@ -65,7 +65,7 @@ def test_a_ranked_gap_reserves_one_resolver_item_and_lands_the_report(tmp_path):
     mine = [r for r in receipts(root) if r.get("source") == rw.SOURCE_RESOLVER]
     assert len(mine) == 1 and mine[0]["key"].startswith("resolver-") and mine[0]["resolver"]["vendor"] == "adafruit"
     assert mine[0]["term"] == "resolver adafruit download_mode"
-    assert "resolvers updated: 1 vendor×field gap(s)" in result.line() and result.work.count("then") == 4
+    assert "resolvers updated: 1 vendor×field gap(s)" in result.line() and result.work.count("then") == 5
     assert refresh.seen["snap"] is not None and refresh.seen["snap"].get("date") == SNAP["date"]   # the day's snapshot orders ties
 
 

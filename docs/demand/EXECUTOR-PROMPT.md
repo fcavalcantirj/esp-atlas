@@ -9,7 +9,7 @@ branch.
 ## Inputs the job gives you
 
 - `WORK_KEY`: the receipt's `key` in `docs/demand/work-receipts.json` (a 16-hex search key, a
-  `pam-<24 hex>` market-lead key, a `universe-<24 hex>` registry-board key, or a `fix-`/`resolver-` key).
+  `pam-<24 hex>` market-lead key, a `universe-<24 hex>` registry-board key, or a `fix-`/`dead-`/`resolver-` key).
   `BRANCH`: the receipt's `branch` (`jr/research-<key>`), already
   checked out by the delegate harness; you never create another branch, never merge, never push to
   `main`, never ship.
@@ -27,7 +27,10 @@ branch.
    the vendor's boards are `missing` it and which (`boards`); this is CODE work, the "Resolver work" path
    below, and you never edit a catalog record. For a **universe key (`universe-…`)** read
    `candidate.universe.lead` (`name_hint`, `chip_hint`, `vendor_hint`, `brand`, `page`, `registry_url`,
-   `entries`); it is a board, steps 2-6 with the "Universe work" notes below. Then `python3 jr/work_record.py attempt WORK_KEY --date TODAY` and
+   `entries`); it is a board, steps 2-6 with the "Universe work" notes below. For a **dead-source key
+   (`dead-…`)** read `candidate.dead_source`: the `record` (one `data/**/*.md` path), its `id` and the `dead`
+   entries (`field`, `url`, `detail`: each cited url that answered 404/410 on two daily checks in a row); this work
+   is the "Dead-source work" path below, not steps 2-4. Then `python3 jr/work_record.py attempt WORK_KEY --date TODAY` and
    commit it: `git add -A docs/demand && git commit -m "chore(demand): attempt WORK_KEY on TODAY"`.
    **Every `work_record.py` write below is committed on `BRANCH` the same way, right after it**: the
    receipts and queue live in `docs/demand/`, and a change left in the working tree is lost when the
@@ -125,6 +128,35 @@ PR and the daily runner over the whole catalog). Fix exactly that, nothing else:
 4. Validation (step 3 of the main path): `expected_ids` is `[<the record's id>]`, `forbidden_ids` `[]`;
    the kind defaults to `catalog_quote` (the record's quotes PASS at the merge). Commit, open the ONE
    draft PR titled `fix(catalog): <id> quotes (demand work WORK_KEY)`, `link`, push, stop (steps 5-6).
+
+## Dead-source work (a `dead-…` key, source `source_check`)
+
+The record exists, and a url it cites is gone: the daily check (`jr/source_run.py`, the rule of
+`scripts/check_sources_live.py`) got 404/410 for it on two days in a row. The value that url backed may still be true
+and may still be on the vendor's site under another address; or it may be gone. Fix exactly that record, nothing
+else:
+
+1. `attempt` and commit as in step 1.
+2. For each entry of `candidate.dead_source.dead`, open the record's OTHER cited pages first (its `sources[]`; the
+   page the record cites for `*` or `getting_started` is usually where the dead asset was shown), then the
+   manufacturer's own site. Decide, per entry:
+   - **The same thing at a new official address.** The manufacturer's own host (the domain the record already cites
+     for that vendor, or its documented docs/CDN host) serves the same content for the same field: the same image
+     view (a pinout is a pinout, not a product photo or a dimension drawing), the same document, the same page. Put
+     that url in the field's value (when the field holds the url, e.g. `images.pinout`) and in its `sources[]` entry,
+     with `verified` = TODAY. Nothing else in the field changes.
+   - **No longer published.** Remove the field and its `sources[]` entry (cite-or-omit). If the dead url is the only
+     citation of a field, the field goes with it; if it is one of several citations, only its entry goes.
+   Never cite a store, a reseller, a wiki, a forum, a mirror, an archive copy or a search result. Never invent a url
+   or guess one from a pattern without opening it. Never change a value the dead url did not back.
+3. Run `python3 scripts/check_sources_live.py` and `python3 scripts/validate.py`: no record of yours DEAD, both
+   pass. Touch only that record (`data/**/*.md` the item names), plus the demand bookkeeping.
+4. Validation (step 3 of the main path): `expected_ids` is `[<the record's id>]`, `forbidden_ids` `[]`,
+   `primary_sources` the official pages you read; the kind defaults to `catalog_source` (after the merge the daily
+   runner reads every url the record cites; all of them must answer). Commit, open the ONE draft PR titled
+   `fix(catalog): <id> dead sources (demand work WORK_KEY)` (body: each dead url, what replaced it or why it was
+   removed, the page that shows it), `link`, push, stop (steps 5-6). If no entry can be fixed with evidence and none
+   can honestly be removed, `settle --state abandoned --reason "<each url you tried and what it returned>"`.
 
 ## Resolver work (a `resolver-…` key, source `gauge_gap`)
 

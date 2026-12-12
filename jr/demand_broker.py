@@ -72,6 +72,7 @@ def _gsc_metrics(item: dict) -> dict:
 QUOTE_REPORT_NAME = "quote-report.json"
 UNIVERSE_SNAPSHOT = "data/board_universe.json"     # the universe class's committed source (jr/universe_leads.py)
 RESOLVER_REPORT_NAME = "resolver-report.json"
+SOURCE_REPORT_NAME = "source-report.json"         # the dead_source class's daily report (jr/source_run.py)
 
 
 def read_quote_report(path: Path) -> dict | None:
@@ -95,6 +96,45 @@ def read_resolver_report(path: Path) -> dict | None:
     {version 1, date, complete, records: [{vendor, field, missing, records, boards, ...}]} ordered by the gauge.
     None when absent or unreadable; an incomplete report starts no new work."""
     return read_quote_report(path)          # the same envelope; the rows are judged by readable_resolver_provenance
+
+
+def read_source_report(path: Path) -> dict | None:
+    """The daily dead-source report the demand run writes (`docs/demand/source-report.json`, jr/source_run.py):
+    {version 1, date, complete, records: [{record, id, dead: [{field, url, detail}]}], dead, counts}. None when absent
+    or unreadable; an incomplete report starts no new work."""
+    return read_quote_report(path)          # the same envelope; the rows are judged by readable_dead_source_provenance
+
+
+def _dead_source_candidate(row: dict, report: dict) -> dict | None:
+    prov = {**{k: row.get(k) for k in ("record", "id", "dead")}, "report_date": report["date"]}
+    if not rw.readable_dead_source_provenance(prov):
+        return None
+    return {"term": rw.dead_source_term(prov), "source": rw.SOURCE_DEAD, "status": rw.STATUS_NEW,
+            "first_seen": report["date"], "history": [], "linked_work": [],
+            "snapshot": f"{DEMAND_RELDIR}/{SOURCE_REPORT_NAME}", "dead_source": prov}
+
+
+def _held_dead_records(queue: dict, today: str | None) -> set:
+    """The records whose dead-source work closed `rejected` or `abandoned` within the queue's `reopen_after_days` of
+    `today` (SPEC "Dead-source work", #2685's hold): no new item for them until then, whatever date a later report
+    carries. A delivered record is not held (dead again later is a new lifecycle). An unreadable date holds; no
+    `today` holds nothing."""
+    if today is None:
+        return set()
+    window = int(queue.get("reopen_after_days", research_queue.REOPEN_AFTER_DAYS))
+    held = set()
+    for c in queue["candidates"].values():
+        if not isinstance(c, dict):
+            continue
+        prov, outcome = c.get("dead_source"), c.get("outcome")
+        if (c.get("source") != rw.SOURCE_DEAD or c.get("status") != rw.STATUS_CLOSED
+                or not isinstance(prov, dict) or not isinstance(outcome, dict)
+                or outcome.get("status") not in ("rejected", "abandoned")):
+            continue
+        age = research_queue._days_between(c.get("closed_on"), today)
+        if age is None or age < window:
+            held.add(prov.get("record"))
+    return held
 
 
 def _resolver_candidate(row: dict, report: dict) -> dict | None:
@@ -215,7 +255,8 @@ def _gsc_candidate(item, snap: dict) -> dict | None:
 
 def intake(queue, snap: dict, *, pam_state=None, receipts=(), new_pam=True,
            recovering_pam_keys=(), quote_report=None, new_quote=False, resolver_report=None,
-           new_resolver=False, today: str | None = None, universe_state=None) -> dict | None:
+           new_resolver=False, today: str | None = None, universe_state=None, source_report=None,
+           new_source=False) -> dict | None:
     """The broker's view: the committed queue's candidates plus each eligible GSC UNRESOLVED item
     whose term the queue does not already hold (the queue carries lifecycle state, so it wins).
     Typed feed gaps join behind search demand; original PAM lifecycle snapshots recover first.
@@ -236,7 +277,7 @@ def intake(queue, snap: dict, *, pam_state=None, receipts=(), new_pam=True,
         # resolver too (review BLOCK of #2137): its report is rewritten almost daily with a new date, so a live
         # reservation must not lose its candidate and turn into an orphan that DEFERs every class
         if isinstance(receipt, dict) and receipt.get("source") in (rw.SOURCE_PAM, rw.SOURCE_QUOTE, rw.SOURCE_RESOLVER,
-                                                                    rw.SOURCE_UNIVERSE):
+                                                                    rw.SOURCE_UNIVERSE, rw.SOURCE_DEAD):
             c = receipt.get("candidate")
             if isinstance(c, dict) and rw.candidate_key(c) == receipt.get("key"):
                 view["candidates"].setdefault(receipt["key"], copy.deepcopy(c))
@@ -265,6 +306,18 @@ def intake(queue, snap: dict, *, pam_state=None, receipts=(), new_pam=True,
                 view["candidates"].setdefault(rw.resolver_key(c["resolver"]), c)
     # Universe work (2026-12-12): registry boards the catalog lacks, after every live item was restored above.
     _universe_join(view, universe_state, today)
+    # Dead-source work (2026-12-12): a record whose cited url was DEAD on two daily runs is one fix item, unless it
+    # already has open dead-source work or its last one closed rejected/abandoned within the reopen window.
+    if new_source and isinstance(source_report, dict) and source_report.get("complete") is True:
+        open_records = {c["dead_source"]["record"] for c in view["candidates"].values()
+                        if isinstance(c, dict) and c.get("source") == rw.SOURCE_DEAD
+                        and c.get("status") != rw.STATUS_CLOSED and isinstance(c.get("dead_source"), dict)}
+        open_records |= _held_dead_records(view, today)
+        for row in source_report.get("records") or []:
+            c = _dead_source_candidate(row, source_report)
+            if c and c["dead_source"]["record"] not in open_records:
+                open_records.add(c["dead_source"]["record"])
+                view["candidates"].setdefault(rw.dead_source_key(c["dead_source"]), c)
     if pam_state is not None:
         handled = {r.get("key") for r in receipts if isinstance(r, dict)}
         recovering = set(recovering_pam_keys)
@@ -459,6 +512,8 @@ def _receipt(work: rw.Work, candidate: dict, remote: Remote, today: str) -> dict
         receipt.update(resolver=copy.deepcopy(work.resolver), candidate=copy.deepcopy(candidate))
     elif work.source == rw.SOURCE_UNIVERSE:
         receipt.update(universe=copy.deepcopy(work.universe), candidate=copy.deepcopy(candidate))
+    elif work.source == rw.SOURCE_DEAD:
+        receipt.update(dead_source=copy.deepcopy(work.dead_source), candidate=copy.deepcopy(candidate))
     else:
         receipt.update(window=copy.deepcopy(work.window), metrics=copy.deepcopy(work.metrics))
     if prs:
@@ -493,7 +548,7 @@ def reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | No
             now: datetime | None = None, close: bool = True, closures: list | None = None,
             writes: dict | None = None, expected: dict | None = None, fetch=None,
             source_class: str | None = None, new_quote: bool = False, new_resolver: bool = False,
-            skip: frozenset = frozenset(), universe=None) -> Outcome:
+            skip: frozenset = frozenset(), universe=None, new_source: bool = False) -> Outcome:
     """Plan one action over the committed queue + snapshot + feed state + receipts. START appends ONE
     reservation atomically. RECONCILE verifies the linked work (jr/demand_closure.py) against `snap`,
     which must be the snapshot this run just mined at `mined_revision`; a delivered or rejected
@@ -510,14 +565,15 @@ def reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | No
     live getter a catalog_search closure reads the public site through (demand_closure.default_fetch
     in production); without one such work stays pending. `source_class` (research_work.CLASS_SEARCH
     or CLASS_PAM) narrows this pass — and the re-plan after a closure — to one daily-slot class. `universe`
-    (jr/universe_leads.py's lead state) lets new universe leads join the view."""
+    (jr/universe_leads.py's lead state) lets new universe leads join the view; `new_source` (a complete dead-source
+    report this run) lets its records join."""
     if source_class is not None and source_class not in rw.CLASSES:
         raise ValueError(f"unknown work source class {source_class!r}: one of {sorted(rw.CLASSES)}")
     closer = _Closer(git, mined_revision, now or datetime.now(timezone.utc), closures, fetch) if close else None
     return _reserve(Path(demand_dir), snap, gh=gh, today=today, repo_slug=repo_slug, new_pam=new_pam,
                     closer=closer, writes={} if writes is None else writes, expected=expected,
                     source_class=source_class, new_quote=new_quote, new_resolver=new_resolver, skip=skip,
-                    universe=universe)
+                    universe=universe, new_source=new_source)
 
 
 def _abandon_exhausted(demand_dir: Path, *, gh, today: str, repo_slug: str | None, writes: dict,
@@ -588,6 +644,45 @@ def resolver_pass(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: st
                       mined_revision=mined_revision, now=now, close=True, closures=closures, writes=writes,
                       expected=now_expected(), fetch=fetch, source_class=rw.CLASS_RESOLVER,
                       new_resolver=new_resolver, skip=frozenset(skip))
+        outs.append(out)
+        if out.closed:
+            continue                                    # closed one: plan again over the pair it wrote
+        if out.action == rw.RECONCILE and out.key and out.key not in skip:
+            skip.add(out.key)                           # verified this pass and still pending
+            continue
+        break
+    return outs
+
+
+def dead_source_pass(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | None = None, git=None,
+                     mined_revision: str | None = None, now: datetime | None = None, fetch=None,
+                     writes: dict | None = None, expected: dict | None = None, closures: list | None = None,
+                     new_source: bool = False, close: bool = True) -> list[Outcome]:
+    """The demand job's dead-source class pass (2026-12-12, SPEC "Dead-source work"), the resolver pass's shape:
+    exhausted dead-source work with no remote trace is settled `abandoned` (_abandon_exhausted: no person settles
+    it), then EVERY live item is reconciled by its own catalog_source verdict, a PENDING one skipped for the rest of
+    the pass, so the class may still start its one new item a day. `close=False` (an earlier pass of this run already
+    closed an item) is one plan, no closure, nothing settled. Returns each step's Outcome in order."""
+    writes = {} if writes is None else writes
+    if not close:
+        return [reserve(demand_dir, snap, gh=gh, today=today, repo_slug=repo_slug, new_pam=False, git=git,
+                        mined_revision=mined_revision, now=now, close=False, closures=closures, writes=writes,
+                        expected=expected, fetch=fetch, source_class=rw.CLASS_DEAD_SOURCE, new_source=new_source)]
+    base = dict(expected) if expected is not None else None
+
+    def now_expected():
+        return None if base is None else {n: writes.get(n, base.get(n)) for n in base}
+
+    outs = _abandon_exhausted(Path(demand_dir), gh=gh, today=today, repo_slug=repo_slug, writes=writes,
+                              expected=now_expected(), source=rw.SOURCE_DEAD)
+    if any(o.foreign for o in outs):
+        return outs
+    skip: set = set()
+    for _ in range(len(_read_receipt_keys(Path(demand_dir))) + 2):
+        out = reserve(demand_dir, snap, gh=gh, today=today, repo_slug=repo_slug, new_pam=False, git=git,
+                      mined_revision=mined_revision, now=now, close=True, closures=closures, writes=writes,
+                      expected=now_expected(), fetch=fetch, source_class=rw.CLASS_DEAD_SOURCE,
+                      new_source=new_source, skip=frozenset(skip))
         outs.append(out)
         if out.closed:
             continue                                    # closed one: plan again over the pair it wrote
@@ -697,7 +792,7 @@ def _undo_queue(qpath: Path, queue_raw: bytes | None, queue_bytes: bytes, why: s
 def _close(demand_dir: Path, snap: dict, plan: rw.Plan, reason: str, state: dict, *, gh, today: str,
            repo_slug, new_pam: bool, closer: _Closer, writes: dict, source_class: str | None = None,
            new_quote: bool = False, new_resolver: bool = False, skip: frozenset = frozenset(),
-           universe=None) -> Outcome:
+           universe=None, new_source: bool = False) -> Outcome:
     key = plan.work.key
     if len(state["remote"].prs.get(plan.work.branch, [])) > 1:      # START's duplicate check, before any verdict
         return Outcome(rw.DEFER, f"duplicate remote PRs on {plan.work.branch}: no closure", key)
@@ -718,7 +813,7 @@ def _close(demand_dir: Path, snap: dict, plan: rw.Plan, reason: str, state: dict
     following = _reserve(demand_dir, snap, gh=gh, today=today, repo_slug=repo_slug, new_pam=new_pam,
                          closer=None, writes=writes, expected=own,   # re-plan ONCE, only over its own bytes
                          source_class=source_class, new_quote=new_quote, new_resolver=new_resolver, skip=skip,
-                         universe=universe)
+                         universe=universe, new_source=new_source)
     return dataclasses.replace(following, changed=True, queue_changed=True,
                                receipts_changed=following.receipts_changed or closure.receipts_changed,
                                closed=key, resolution=closure.status)
@@ -738,7 +833,7 @@ def _foreign(expected: dict | None, read: dict) -> Outcome | None:
 def _reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | None,
              new_pam: bool, closer: _Closer | None, writes: dict, expected: dict | None = None,
              source_class: str | None = None, new_quote: bool = False, new_resolver: bool = False,
-             skip: frozenset = frozenset(), universe=None) -> Outcome:
+             skip: frozenset = frozenset(), universe=None, new_source: bool = False) -> Outcome:
     path = Path(demand_dir) / RECEIPTS_NAME
     raw = _read(path)
     queue_raw, queue = _load_queue(Path(demand_dir))
@@ -766,8 +861,12 @@ def _reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | N
     resolver_report = read_resolver_report(Path(demand_dir) / RESOLVER_REPORT_NAME)
     resolver_error = ("resolver report unreadable or absent; no new resolver work"
                       if new_resolver and resolver_report is None else "")
+    source_report = read_source_report(Path(demand_dir) / SOURCE_REPORT_NAME)
+    source_error = ("source report unreadable or absent; no new dead-source work"
+                    if new_source and source_report is None else "")
     view = intake(queue, snap, receipts=receipts, quote_report=quote_report, new_quote=new_quote,
-                  resolver_report=resolver_report, new_resolver=new_resolver, today=today, universe_state=universe)
+                  resolver_report=resolver_report, new_resolver=new_resolver, today=today, universe_state=universe,
+                  source_report=source_report, new_source=new_source)
     live = [r["branch"] for r in receipts if isinstance(r, dict) and isinstance(r.get("branch"), str)
             and r.get("state") not in rw.TERMINAL_STATES]
     candidates = view.get("candidates", {}).values() if isinstance(view, dict) else []
@@ -785,7 +884,8 @@ def _reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | N
                   if pam_state is not None and remote.complete else set())
     view = intake(queue, snap, pam_state=pam_state, receipts=receipts, new_pam=new_pam,
                   recovering_pam_keys=recovering, quote_report=quote_report, new_quote=new_quote,
-                  resolver_report=resolver_report, new_resolver=new_resolver, today=today, universe_state=universe)
+                  resolver_report=resolver_report, new_resolver=new_resolver, today=today, universe_state=universe,
+                  source_report=source_report, new_source=new_source)
     candidates = view.get("candidates", {}).values() if isinstance(view, dict) else []
     open_work = {b for c in candidates if isinstance(c, dict) and c.get("status") != rw.STATUS_CLOSED
                  for b in [_branch(c)] if b}
@@ -800,12 +900,12 @@ def _reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | N
                  "remote": remote}
         return _close(Path(demand_dir), snap, plan, reason, state, gh=gh, today=today, repo_slug=repo_slug,
                       new_pam=new_pam, closer=closer, writes=writes, source_class=source_class, new_quote=new_quote, new_resolver=new_resolver,
-                      skip=skip, universe=universe)
+                      skip=skip, universe=universe, new_source=new_source)
     if plan.action != rw.START:
         if plan.action == rw.NOOP and pam_error:
             return Outcome(rw.DEFER, pam_error)
-        if plan.action == rw.NOOP and (quote_error or resolver_error):
-            return Outcome(rw.NOOP, "; ".join(filter(None, [reason, quote_error, resolver_error])))
+        if plan.action == rw.NOOP and (quote_error or resolver_error or source_error):
+            return Outcome(rw.NOOP, "; ".join(filter(None, [reason, quote_error, resolver_error, source_error])))
         return Outcome(plan.action, reason, key)
     stray = sorted(unrecorded - open_work)
     if stray:

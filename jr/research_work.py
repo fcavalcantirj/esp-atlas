@@ -49,11 +49,13 @@ KIND_DEMAND_RESOLUTION = "demand_resolution"  # miner-resolver repair: a fresh r
 KIND_CATALOG_PART = "catalog_part"         # missing board: the exact public part endpoint serves each id
 KIND_CATALOG_QUOTE = "catalog_quote"       # record hygiene: every quoted span holds on a cited page at the merge
 KIND_RESOLVER_LIVE = "resolver_live"       # resolver work: boards of the vendor gained the field on main after the merge
+KIND_CATALOG_SOURCE = "catalog_source"     # dead-source work: every cited url of the record answers ALIVE at the merge
 COVERED_GAP = "COVERED_OK"
 SOURCE_PAM = "pam_feed"
 SOURCE_QUOTE = "quote_check"               # scripts/check_quotes.py's FAIL on a record of main (daily report)
 SOURCE_RESOLVER = "gauge_gap"              # the data gauge's vendor × field gap (daily resolver report): CODE work, never a record
 SOURCE_UNIVERSE = "board_universe"         # a registry board the catalog lacks (data/board_universe.json, jr/universe_leads.py)
+SOURCE_DEAD = "source_check"               # a cited url of a record of main DEAD on two daily runs (jr/source_run.py report)
 
 # One daily work slot PER SOURCE CLASS (decision 2026-11-08): search demand (GSC/GA4) and PAM market
 # leads each start at most MAX_NEW_PER_DAY new items a day and each recover their own live item, so a
@@ -63,7 +65,10 @@ SOURCE_UNIVERSE = "board_universe"         # a registry board the catalog lacks 
 # are live at once, the coding runs a day jr/providers.json allows (3 OpenAI + 3 subscription, shared).
 CLASS_SEARCH, CLASS_PAM, CLASS_HYGIENE, CLASS_RESOLVER = "search", "pam", "hygiene", "resolver"
 CLASS_UNIVERSE = "universe"
-CLASSES = {CLASS_SEARCH, CLASS_PAM, CLASS_HYGIENE, CLASS_RESOLVER, CLASS_UNIVERSE}
+# Dead-source work (2026-12-12) is its own class, not hygiene: hygiene's slot and pass belong to the quote fixes, whose
+# live item had been pending since 2026-11-28 that day; one new dead-source item a day (MAX_NEW_PER_DAY), as any class.
+CLASS_DEAD_SOURCE = "dead_source"
+CLASSES = {CLASS_SEARCH, CLASS_PAM, CLASS_HYGIENE, CLASS_RESOLVER, CLASS_UNIVERSE, CLASS_DEAD_SOURCE}
 UNIVERSE_MAX_LIVE = 3
 
 
@@ -76,6 +81,8 @@ def class_of(source) -> str:
         return CLASS_RESOLVER
     if source == SOURCE_UNIVERSE:
         return CLASS_UNIVERSE
+    if source == SOURCE_DEAD:
+        return CLASS_DEAD_SOURCE
     return CLASS_HYGIENE if source == SOURCE_QUOTE else CLASS_SEARCH
 
 
@@ -203,6 +210,40 @@ def quote_term(quote: dict) -> str:
     return f"quote fix {quote['id']}"
 
 
+# --- the source_check source (class dead_source, 2026-12-12) ----------------------------------------------------
+# The daily `jr/source_run.py` report lists, per record of main, the cited urls that answered DEAD (by
+# scripts/check_sources_live.py's rule) on two consecutive daily runs. Each such record is one work item for the
+# executor: replace each dead url with the current official url that shows the same thing, or omit the field and its
+# citation (cite-or-omit). Its provenance is the report row itself.
+
+_DEAD_SOURCE_FIELDS = {"record", "id", "report_date", "dead"}
+_DEAD_ENTRY_FIELDS = {"field", "url", "detail"}
+
+
+def readable_dead_source_provenance(value) -> bool:
+    """The report row a dead-source item carries: a record path under data/, its id, the report's date and the
+    record's dead entries (non-empty), each {field, url (http or https), detail}. Anything else fails closed."""
+    if not isinstance(value, dict) or set(value) != _DEAD_SOURCE_FIELDS:
+        return False
+    record, dead = value.get("record"), value.get("dead")
+    return (_text(record) and record.startswith("data/") and record.endswith(".md") and _text(value.get("id"))
+            and _date(value.get("report_date")) is not None
+            and isinstance(dead, list) and bool(dead)
+            and all(isinstance(d, dict) and set(d) == _DEAD_ENTRY_FIELDS and _text(d.get("field"))
+                    and _http_url(d.get("url")) and _text(d.get("detail")) for d in dead))
+
+
+def dead_source_key(prov: dict) -> str:
+    """`dead-<24 hex>` of the record and the report day: the same record listed on a later report, once its earlier
+    item closed (and any hold is over), is a new lifecycle; the dead urls never move the key."""
+    digest = hashlib.sha256(f"{prov['record']}\n{prov['report_date']}".encode()).hexdigest()
+    return "dead-" + digest[:24]
+
+
+def dead_source_term(prov: dict) -> str:
+    return f"dead source {prov['id']}"
+
+
 source_class = class_of
 
 
@@ -216,6 +257,8 @@ def default_verification_kind(candidate: dict) -> str:
         return KIND_CATALOG_PART
     if source == SOURCE_RESOLVER:
         return KIND_RESOLVER_LIVE
+    if source == SOURCE_DEAD:
+        return KIND_CATALOG_SOURCE
     return KIND_CATALOG_QUOTE if source == SOURCE_QUOTE else KIND_CATALOG_SEARCH
 
 _TOKEN_RE = re.compile(r"[^\W_]+")
@@ -245,10 +288,11 @@ def work_key(term: str, opening_date: str) -> str:
 
 
 # Every key the broker mints, one pattern (2026-11-27): search work_key (16 hex), pam_leads.work_key (pam-),
-# quote_key (fix-), resolver_key (resolver-) and universe_key (universe-, 2026-12-12). The operator's launcher reads it through
-# `work_record.py launchable`, never a copy: a copy in the launcher accepted only the first two shapes and
+# quote_key (fix-), resolver_key (resolver-), universe_key (universe-) and dead_source_key (dead-, both 2026-12-12). The
+# operator's launcher reads it through `work_record.py launchable`, never a copy: a copy in the launcher accepted only
+# the first two shapes and
 # skipped the first resolver and quote items as unsafe (2026-11-27 16:20Z).
-KEY_RE = re.compile(r"[0-9a-f]{16}|(?:pam|fix|resolver|universe)-[0-9a-f]{24}")
+KEY_RE = re.compile(r"[0-9a-f]{16}|(?:pam|fix|resolver|universe|dead)-[0-9a-f]{24}")
 
 
 def safe_key(key) -> bool:
@@ -272,6 +316,9 @@ def candidate_key(candidate: dict) -> str | None:
     if candidate.get("source") == SOURCE_UNIVERSE:
         prov = candidate.get("universe")
         return universe_key(prov) if readable_universe_provenance(prov) else None
+    if candidate.get("source") == SOURCE_DEAD:
+        prov = candidate.get("dead_source")
+        return dead_source_key(prov) if readable_dead_source_provenance(prov) else None
     term, opening = candidate.get("term"), opened_on(candidate)
     return work_key(term, opening) if term_key(term) and _date(opening) else None
 
@@ -378,6 +425,11 @@ def _readable_receipt(r) -> bool:
                 or r["key"] != universe_key(r["universe"])
                 or term_key(r.get("term")) != term_key(universe_term(r["universe"]))):
             return False
+    elif r.get("source") == SOURCE_DEAD:
+        if ("window" in r or "metrics" in r or not readable_dead_source_provenance(r.get("dead_source"))
+                or r["key"] != dead_source_key(r["dead_source"])
+                or term_key(r.get("term")) != term_key(dead_source_term(r["dead_source"]))):
+            return False
     elif any(f in r and not check(r) for f, check in _SNAPSHOT_CHECKS.items()):
         return False
     if r.get("branch") != branch_for(r["key"]) or _date(r.get("started_on")) is None:
@@ -405,6 +457,7 @@ class Work:
     quote: dict = field(default_factory=dict)
     resolver: dict = field(default_factory=dict)
     universe: dict = field(default_factory=dict)
+    dead_source: dict = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -419,7 +472,8 @@ def _provenance(candidate: dict, own: list[dict]) -> dict:
     """The signal this work answers: the earliest receipt's snapshot when one was persisted (the
     queue refreshes window/counts daily, so the reservation's copy is the original), else the
     candidate's current fields."""
-    snapshots = sorted((r for r in own if (r.get("source") in (SOURCE_PAM, SOURCE_QUOTE, SOURCE_RESOLVER, SOURCE_UNIVERSE)
+    snapshots = sorted((r for r in own if (r.get("source") in (SOURCE_PAM, SOURCE_QUOTE, SOURCE_RESOLVER, SOURCE_UNIVERSE,
+                                                               SOURCE_DEAD)
                         or all(f in r for f in _SNAPSHOT_CHECKS))), key=lambda r: r["started_on"])
     row = snapshots[0] if snapshots else candidate
     if row.get("source") == SOURCE_PAM:
@@ -434,6 +488,9 @@ def _provenance(candidate: dict, own: list[dict]) -> dict:
     if row.get("source") == SOURCE_UNIVERSE:
         return {"source": SOURCE_UNIVERSE, "window": None, "metrics": None,
                 "universe": copy.deepcopy(row.get("universe"))}
+    if row.get("source") == SOURCE_DEAD:
+        return {"source": SOURCE_DEAD, "window": None, "metrics": None,
+                "dead_source": copy.deepcopy(row.get("dead_source"))}
     return {"source": row.get("source"), "window": _window(row), "metrics": _metrics(row)}
 
 
@@ -465,6 +522,11 @@ def _work(candidate: dict, receipts: list[dict]) -> Work | None:
     elif prov["source"] == SOURCE_UNIVERSE:
         if ("window" in candidate or "metrics" in candidate or not readable_universe_provenance(prov["universe"])
                 or key != universe_key(prov["universe"]) or term_key(term) != term_key(universe_term(prov["universe"]))):
+            return None
+    elif prov["source"] == SOURCE_DEAD:
+        if ("window" in candidate or "metrics" in candidate or not readable_dead_source_provenance(prov["dead_source"])
+                or key != dead_source_key(prov["dead_source"])
+                or term_key(term) != term_key(dead_source_term(prov["dead_source"]))):
             return None
     elif not (_text(prov["source"]) and prov["window"] and prov["metrics"]):
         return None
@@ -803,9 +865,24 @@ def _resolver_live_problem(receipt: dict, expected: list, forbidden: list) -> st
     return None
 
 
+def _catalog_source_problem(receipt: dict, expected: list, forbidden: list) -> str | None:
+    """Dead-source work: at the merge, every sources[].url of the record answers ALIVE by
+    scripts/check_sources_live.status_verdict (PASS). A DEAD url (FAIL) or one that did not answer (INCONCLUSIVE)
+    stays open and is named; the record must be the one the validation expected."""
+    if receipt.get("verdict") != "PASS":
+        urls = receipt.get("urls") if isinstance(receipt.get("urls"), list) else []
+        named = [f"{u.get('url')} ({u.get('detail')})" for u in urls
+                 if isinstance(u, dict) and u.get("status") != "ALIVE"]
+        return f"sources {receipt.get('verdict')!r} at the merge, not PASS: {', '.join(named) or 'no urls read'}"
+    if not _text(receipt.get("record")) or receipt.get("id") not in expected:
+        return f"the checked record {receipt.get('id')!r} is not the expected {expected}"
+    return None
+
+
 _KIND_CHECKS = {KIND_CATALOG_SEARCH: (_catalog_search_problem, ("http", "deployment", "ids")),
                 KIND_CATALOG_QUOTE: (_catalog_quote_problem, ("record", "merge_sha", "verdict")),
                 KIND_RESOLVER_LIVE: (_resolver_live_problem, ("vendor", "field", "merge_sha", "gained", "verdict")),
+                KIND_CATALOG_SOURCE: (_catalog_source_problem, ("record", "merge_sha", "verdict", "urls")),
                 KIND_DEMAND_RESOLUTION: (_demand_resolution_problem,
                                          ("mined_revision", "exit_code", "resolved", "gap")),
                 KIND_CATALOG_PART: (_catalog_part_problem,
