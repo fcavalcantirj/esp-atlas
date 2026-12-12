@@ -392,8 +392,10 @@ def include_form(pattern: str) -> list[str] | None:
     with exactly one `*` that does not start with `.` (`boards/*/*.ini`, `*_env.ini`, `custom_*.ini`). In that form
     glob is an exact string match (config_includes; its oracle runs the real glob on a real tree). Anything else
     (`**`, `?`, `[`, two `*` in a name, an empty, `.` or `..` component, NUL, backslash, a leading `~`, which PlatformIO
-    expands with the host's users, or `/`) is outside the form and includes nothing: a PR resting on it goes to a
-    person, never a guess (2026-12-12: seven review rounds on #2731 each found an edge of a fuller glob emulation)."""
+    expands with the host's users, or `/`) is outside the form, and a root holding such an entry is not read at all
+    (platformio_signals derives no chip from it, the guard refuses it): a file that entry includes may set an env's
+    board again, so a partial config would be a wrong chip, not a missing one. A PR resting on it goes to a person,
+    never a guess (2026-12-12: seven review rounds on #2731 each found an edge of a fuller glob emulation)."""
     p = str(pattern).strip()
     while p.startswith("./"):
         p = p[2:]
@@ -473,15 +475,16 @@ def platformio_signals(owner_repo: str, ref: str, calls: _Calls, notes: list[str
     files = [("platformio.ini", text)]
     root = parse_ini(text)
     globs = list((root.get("platformio", {}).get("extra_configs") or {"values": []})["values"])
+    odd = [g for g in globs if include_form(g) is None]
+    if odd:  # a file such an entry includes may set any env's board again: a partial config is a wrong chip, not a gap
+        notes.append(f"extra_configs entry {odd[0]!r} is outside the supported form; no PlatformIO chip derived")
+        return []
     if globs:
         if tree is None:
             notes.append("extra_configs present but no tree listing; globs not expanded")
         else:
             matched = []
             for g in globs:
-                if include_form(g) is None:
-                    notes.append(f"extra_configs entry {g!r} is outside the supported form; not expanded")
-                    continue
                 matched += [p for p in tree if config_includes(g, p) and p != "platformio.ini"]
             matched = list(dict.fromkeys(matched))
             if len(matched) > MAX_EXTRA_CONFIG_FILES:

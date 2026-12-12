@@ -139,18 +139,26 @@ def _list_of(fm: dict, key: str, kind: type):
     return list(value) if isinstance(value, list) and all(isinstance(v, kind) for v in value) else None
 
 
-def _build_config(slug: str, ref: str, file: str, raw, files: dict) -> bool:
-    """True when `file` takes part in the PlatformIO project at `ref`: the root `platformio.ini`, or an `.ini` file
+def _build_config(slug: str, ref: str, file: str, raw, files: dict) -> str | None:
+    """None when `file` takes part in the PlatformIO project at `ref`: the root `platformio.ini`, or an `.ini` file
     that the root file's `[platformio] extra_configs`, read live now, includes (PlatformIO merges those into the
-    project; jr/derive.py reads them the same way, with the same glob rules). Documentation never counts, whatever
-    the glob says."""
-    if file == "platformio.ini":
-        return True
-    if not file.endswith(".ini"):
-        return False
-    globs = derive.parse_platformio(_read(slug, ref, "platformio.ini", raw, files) or "").get("extra_configs") or []
-    # glob's own answer for an entry in the supported form, nothing for any other (derive.include_form)
-    return any(derive.config_includes(str(g), file) for g in globs)
+    project; jr/derive.py reads them the same way, with the same glob rules); otherwise the refusal. Documentation
+    never counts, whatever the glob says. A root with an entry outside the supported form (derive.include_form)
+    refuses every row, its own lines included: a file that entry includes may set the cited env's board again, and
+    the producer derives nothing from such a root (lane BLOCK on #2731 round 10)."""
+    globs = [str(g) for g in derive.parse_platformio(_read(slug, ref, "platformio.ini", raw, files) or "").get("extra_configs") or []]
+    odd = [g for g in globs if derive.include_form(g) is None]
+    if odd:
+        return f"extra_configs entry {odd[0]!r} is outside the supported form: the build config cannot be read whole"
+    if file == "platformio.ini" or (file.endswith(".ini") and any(derive.config_includes(g, file) for g in globs)):
+        return None
+    return f"{file} is neither the root platformio.ini nor a file its extra_configs includes"
+
+
+def _control(text: str) -> bool:
+    """A C0 control character or DEL: a browser drops a tab or line break from a link, so a path holding one names a
+    different file from the one the link opens (lane BLOCK on #2731 round 10)."""
+    return any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in text)
 
 
 def _canonical(path: str) -> bool:
@@ -240,6 +248,8 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
     branch = _default_branch(canon, api, files) if canon else None
     for r in appended:
         url = str(r.get("url") or "")
+        if _control(url):                                     # literal, before any match or decode
+            return None, f"{url!r} holds a control character: the link opens another file"
         b = _BLOB_LINE.match(url)
         if not b or b.group(1).lower() != own:
             return None, f"{url} is not a line of the firmware's own repository"
@@ -249,6 +259,8 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
             rest = unquote(b.group(2), encoding="utf-8", errors="strict")
         except UnicodeDecodeError:
             return None, f"{url} does not name a UTF-8 repository path"
+        if _control(rest):                                    # encoded: no path the producer cites holds one
+            return None, f"{url} holds a control character: the link opens another file"
         if not rest.startswith(branch + "/"):                 # one branch, read whole, so one commit proves it all
             return None, f"{url} does not cite the default branch {branch}: one commit must prove it all"
         file = rest[len(branch) + 1:]
@@ -258,8 +270,9 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
         sha = _commit(slug, branch, api, files)               # every read below is at this one commit
         if sha is None:
             return None, f"{slug}@{branch} resolves to no commit"
-        if not _build_config(slug, sha, file, raw, files):    # the root build config or a file it includes
-            return None, f"{file} is neither the root platformio.ini nor a file its extra_configs includes"
+        why = _build_config(slug, sha, file, raw, files)      # the root build config or a file it includes
+        if why:
+            return None, why
         text_lines = (_read(slug, sha, file, raw, files) or "").split("\n")
         bl = _BOARD_LINE.match(text_lines[n - 1]) if 1 <= n <= len(text_lines) else None
         if not bl:

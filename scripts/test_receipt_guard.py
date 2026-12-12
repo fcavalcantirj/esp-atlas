@@ -438,7 +438,8 @@ def test_a_noncanonical_cited_path_is_refused_before_any_glob_or_fetch(repo, cit
         return "[platformio]\nextra_configs = boards/*/*.ini boards/*.ini\n" if url == ROOT_URL else SUB_INI
     problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=raw, catalog=CATALOG)
     e3 = [p for p in problems if p.startswith("E3")]
-    assert len(e3) == 1 and "is not a canonical repository path" in e3[0], problems
+    why = "holds a control character" if "%00" in cited else "is not a canonical repository path"   # NUL: round 10
+    assert len(e3) == 1 and why in e3[0], problems
     assert not [u for u in seen if "/o/seed/" in u], seen                 # refused before any read of the widening
 
 
@@ -502,12 +503,12 @@ def test_a_file_in_a_hidden_directory_is_not_included_by_a_wildcard(repo):
     ("user_setups/esp32/_esp32.ini", "user_setups/esp32/_esp32.ini", True),
     ("boards/*.ini", "boards/sub/dev.ini", False),           # a `*` is one name, never a directory chain
     ("boards/*/*.ini", "boards/.archive/old.ini", False),    # never a hidden name
-    # outside the form: includes nothing (a person reviews), whatever glob would make of it
-    ("boards/**.ini", "boards/archive/old.ini", False), ("boards/**.ini", "boards/old.ini", False),
-    ("boards/[ab].ini", "boards/a.ini", False), ("boards/[ab].ini", "boards/[ab].ini", False),
-    ("boards/./*.ini", "boards/dev.ini", False), ("boards/*/**", "boards/a/dev.ini", False),
-    ("boards/*.ini/.", "boards/dev.ini", False), ("~boards/*.ini", "~boards/dev.ini", False),
-    ("x/../boards/*.ini", "boards/dev.ini", False),
+    # outside the form: the build config cannot be read whole, so no row of the firmware passes (None)
+    ("boards/**.ini", "boards/archive/old.ini", None), ("boards/**.ini", "boards/old.ini", None),
+    ("boards/[ab].ini", "boards/a.ini", None), ("boards/[ab].ini", "boards/[ab].ini", None),
+    ("boards/./*.ini", "boards/dev.ini", None), ("boards/*/**", "boards/a/dev.ini", None),
+    ("boards/*.ini/.", "boards/dev.ini", None), ("~boards/*.ini", "~boards/dev.ini", None),
+    ("x/../boards/*.ini", "boards/dev.ini", None),
 ], ids=["two-stars-form", "env-suffix", "empty-star", "literal-path", "star-one-name", "hidden",
         "starstar-in-name-no-cross", "starstar-in-name", "class-member", "class-literal", "dot-component",
         "trailing-starstar", "terminal-dot", "tilde", "climb"])
@@ -519,6 +520,8 @@ def test_the_include_check_accepts_only_the_supported_form(repo, include, cited,
                            raw=_upstream(f"[platformio]\nextra_configs = {include}\n", files), catalog=CATALOG)
     if included:
         assert problems == [], problems
+    elif included is None:
+        _e3_only(problems, f"extra_configs entry {include!r} is outside the supported form: the build config cannot be read whole")
     else:
         _e3_only(problems, f"{cited} is neither the root platformio.ini nor a file its extra_configs includes")
 
@@ -565,3 +568,42 @@ def test_a_question_mark_in_a_file_name_is_cited_encoded_and_read_by_its_path(re
                                raw=_upstream("[platformio]\nextra_configs = boards/*.ini\n", files), catalog=CATALOG)
     assert problems == [], problems
     assert any("esp32-c6 verified live" in ln and "boards/dev?old.ini#L2" in ln for ln in lines), lines
+
+
+# --- lane BLOCK on #2731 round 10: an unreadable include list proves nothing; a control character is no path ------
+
+def test_a_root_line_is_refused_when_an_include_is_outside_the_supported_form(repo):
+    """`boards/**/*.ini` may include a file that sets `[env:demo] board` again; PlatformIO builds the override, so the
+    root's own board line is no proof while the include list cannot be read whole."""
+    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/platformio.ini#L5"),))
+    api, _ = fake_upstream()
+    root = "[platformio]\nextra_configs = boards/**/*.ini\n\n[env:demo]\nboard = m5stack-nanoc6\n"
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=_upstream(root), catalog=CATALOG)
+    _e3_only(problems, "extra_configs entry 'boards/**/*.ini' is outside the supported form: the build config cannot be read whole")
+
+
+def test_one_entry_outside_the_form_refuses_a_file_another_entry_includes(repo):
+    widen(repo, rows=(("socs", SUB),))
+    api, _ = fake_upstream()
+    root = "[platformio]\nextra_configs =\n  boards/*/*.ini\n  overrides/**/*.ini\n"
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
+                           raw=_upstream(root, {SUB_RAW: SUB_INI}), catalog=CATALOG)
+    _e3_only(problems, "extra_configs entry 'overrides/**/*.ini' is outside the supported form: the build config cannot be read whole")
+
+
+@pytest.mark.parametrize("spelled, stored", [
+    ("nano\\tc6.ini", "nano\tc6.ini"), ("nano\\nc6.ini", "nano\nc6.ini"), ("nano\\rc6.ini", "nano\rc6.ini"),
+    ("nano%09c6.ini", "nano\tc6.ini"), ("nano%0Ac6.ini", "nano\nc6.ini"), ("nano%7Fc6.ini", "nano\x7fc6.ini"),
+], ids=["tab", "line-feed", "carriage-return", "encoded-tab", "encoded-line-feed", "encoded-delete"])
+def test_a_control_character_in_a_citation_is_refused(repo, spelled, stored):
+    """A browser drops a literal tab or line break from a link (`boards/nano<TAB>c6.ini` opens `boards/nanoc6.ini`),
+    so the file the guard reads would not be the one the link opens. No repository path the producer cites holds a
+    control character, literal or encoded: either is a refusal, before any decode or fetch."""
+    url = f"https://github.com/o/seed/blob/main/boards/{spelled}#L2"
+    widen(repo, rows=(("socs", f'"{url}"'),))
+    api, _ = fake_upstream()
+    files = {f"https://raw.githubusercontent.com/o/seed/{SHA}/{rg.quote('boards/' + stored, safe='/')}": SUB_INI}
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
+                           raw=_upstream("[platformio]\nextra_configs = boards/*.ini\n", files), catalog=CATALOG)
+    e3 = [p for p in problems if p.startswith("E3")]
+    assert len(e3) == 1 and "control character" in e3[0], problems

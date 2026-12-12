@@ -380,6 +380,15 @@ def test_platformio_platform_in_an_extra_config_file_counts():
     assert res["verdict"] == dev.ESP_TARGET and res["url"] == "https://github.com/o/r/blob/main/arch/esp32/esp32.ini#L2"
 
 
+def test_platformio_with_an_include_outside_the_supported_form_is_not_evidence():
+    """Lane BLOCK on #2731 round 10: an include list the reader cannot read whole (`arch/**/*.ini`) may hold the file
+    that overrides the platform; no citation is made from the partial configuration."""
+    root_ini = "[platformio]\nextra_configs =\n  arch/**/*.ini\n\n[env:x]\nplatform = espressif32\nboard = esp32dev\n"
+    res, _ = check(tree=["platformio.ini", "arch/nrf52/nrf52.ini"],
+                   files={"platformio.ini": root_ini, "arch/nrf52/nrf52.ini": "[env:x]\nplatform = nordicnrf52\n"}, releases=[])
+    assert res["verdict"] != dev.ESP_TARGET
+
+
 def test_platformio_platform_interpolated_from_another_option_counts():
     ini = "[common]\nesp32_platform = espressif32@6.4.0\n\n[env:x]\nplatform = ${common.esp32_platform}\nboard = esp32dev\n"
     res, _ = check(tree=["platformio.ini"], files={"platformio.ini": ini}, releases=[])

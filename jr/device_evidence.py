@@ -274,11 +274,14 @@ def _dir(path: str) -> str:
 
 # --- platformio ------------------------------------------------------------------------------------
 
-def _extra_configs(path: str, text: str, tree: list[str] | None) -> list[str]:
+def _extra_configs(path: str, text: str, tree: list[str] | None) -> list[str] | None:
     """The tree files a platformio.ini's `extra_configs` globs match (relative to its directory),
-    ESP32-named first (derive._chip_priority), at most MAX_BUILD_FILES."""
+    ESP32-named first (derive._chip_priority), at most MAX_BUILD_FILES. None when an entry is outside the supported
+    form (derive.include_form): a file it includes may override the platform, so the file is read as no evidence."""
     base = _dir(path)
     globs = (derive.parse_ini(text, path).get("platformio", {}).get("extra_configs") or {"values": []})["values"]
+    if any(derive.include_form(g) is None for g in globs):
+        return None
     matched = [p for g in globs for p in (tree or [])
                if p.startswith(base) and p != path and derive.config_includes(g, p[len(base):])]
     return sorted(dict.fromkeys(matched), key=derive._chip_priority)[:MAX_BUILD_FILES]
@@ -292,7 +295,10 @@ def _platformio_hit(repo: _Repo, path: str) -> tuple[str, int] | None:
     if not text:
         return None
     files = [(path, text)]
-    for extra in _extra_configs(path, text, repo.tree):
+    extras = _extra_configs(path, text, repo.tree)
+    if extras is None:
+        return None
+    for extra in extras:
         t = repo.read(extra)
         if t:
             files.append((extra, t))

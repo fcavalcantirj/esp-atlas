@@ -354,14 +354,17 @@ phase 2.
     commit, by the file's repository path (the URL's percent-encoding decoded): an include list and a board
     line never come from two revisions of a moving branch; a ref that names no commit is a refusal. The repository
     is the record's own spelling of it (one identity, one commit), the cited path must decode as UTF-8 and be
-    canonical (no empty, `.` or `..` component, no backslash or NUL) before any glob or fetch. Every row cites the
+    canonical (no empty, `.` or `..` component, no backslash, no control character literal or percent-encoded: a
+    browser drops a tab or line break from a link, so it would open another file) before any glob or fetch. Every row cites the
     repository's default branch, the ref the producer derives at, read as a whole prefix (`release/v1` is one ref)
     of a link with no query string (a `?` in a file name is cited `%3F`),
     so one commit proves all of it. The include check accepts the supported form only (`jr/derive.include_form`,
     shared by the producer): `/`-separated plain names and single-`*` names, the form every catalog firmware uses
     (measured 2026-12-12: 30 entries in 13 of 191), in which PlatformIO's `glob.glob(recursive=True)` is an exact
-    string match (`config_includes`, checked against the real glob on a real tree); any other entry includes
-    nothing, so the PR goes to a person. That line, read
+    string match (`config_includes`, checked against the real glob on a real tree). A root with any other entry
+    is not read at all: a file that entry includes may set an env's board again, so the producer derives no
+    PlatformIO chip from it and the guard refuses every row of that firmware, root lines included; the PR goes
+    to a person. That line, read
     live now, is a `board = <id>` line whose chip (`board_alias.resolve_token` against the catalog) is one of
     the added chips;
   - every added chip is proven by such a line.

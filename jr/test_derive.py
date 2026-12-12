@@ -609,3 +609,20 @@ def test_release_signals_fall_back_to_the_newest_release_that_carries_binaries()
     g = Fake(api={"repos/o/r/releases/latest": v101})
     derive.release_signals("o/r", derive._Calls(g.api, g.raw, 30), [])
     assert not any("releases?per_page" in c[1] for c in g.calls)   # a latest WITH binaries never pays the second call
+
+
+# --- lane BLOCK on #2731 round 10: an include list the producer cannot read whole derives no PlatformIO chip --------
+
+@pytest.mark.parametrize("extra", ["boards/**/*.ini", "boards/*/*.ini\n  boards/**/*.ini", "~/boards.ini"])
+def test_an_include_outside_the_supported_form_stops_the_platformio_derivation(extra):
+    """`boards/**/*.ini` may include `boards/demo/override.ini` setting `[env:demo] board = m5stack-nanoc6`; PlatformIO
+    builds that, so deriving ESP32 from the root's superseded `board = esp32dev` would be a wrong chip, not a missing
+    one. A root whose extra_configs holds any entry outside the supported form yields no PlatformIO signal at all."""
+    root = f"[platformio]\nextra_configs =\n  {extra}\n\n[env:demo]\nboard = esp32dev\n"
+    tree = ["platformio.ini", "boards/demo/override.ini"]
+    f = Fake(raw={"https://raw.githubusercontent.com/o/r/main/platformio.ini": root,
+                  "https://raw.githubusercontent.com/o/r/main/boards/demo/override.ini": "[env:demo]\nboard = m5stack-nanoc6\n"})
+    notes = []
+    sigs = derive.platformio_signals("o/r", "main", derive._Calls(f.api, f.raw, 60), notes, tree=tree)
+    assert sigs == []
+    assert any("outside the supported form" in n and "no PlatformIO chip derived" in n for n in notes), notes
