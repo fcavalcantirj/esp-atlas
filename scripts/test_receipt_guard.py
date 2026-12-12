@@ -481,7 +481,7 @@ def test_a_widening_citing_two_refs_is_refused_one_commit_must_prove_it_all(repo
     files = {SUB_RAW: SUB_INI, f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/devkit/devkit.ini": "[env:devkit]\nboard = esp32\n"}
     problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=_upstream(root, files), catalog=CATALOG)
     e3 = [p for p in problems if p.startswith("E3")]
-    assert len(e3) == 1 and "cites more than one ref" in e3[0], problems
+    assert len(e3) == 1 and "does not cite the default branch main" in e3[0], problems
 
 
 def test_a_file_in_a_hidden_directory_is_not_included_by_a_wildcard(repo):
@@ -496,19 +496,22 @@ def test_a_file_in_a_hidden_directory_is_not_included_by_a_wildcard(repo):
 # --- lane BLOCK on #2731 round 4: the include check is glob's, component by component -----------------------------
 
 @pytest.mark.parametrize("include,cited,included", [
-    ("boards/**.ini", "boards/archive/old.ini", False),      # `**` inside a name is `*`: it never crosses a directory
-    ("boards/**.ini", "boards/old.ini", True),
-    ("boards/[ab].ini", "boards/a.ini", True),               # a character class, not literal text
-    ("boards/[ab].ini", "boards/[ab].ini", False),
-    ("boards/./*.ini", "boards/dev.ini", True),              # a `.` component is the directory itself
-    ("boards/*/**", "boards/dev.ini", False),                # round 5: `*` there must be a directory, never a file
-    ("boards/*/**", "boards/a/dev.ini", True),
-    ("boards/*.ini/.", "boards/dev.ini", False),             # `dev.ini/.` needs dev.ini to be a directory
-    ("~boards/*.ini", "~boards/dev.ini", False),             # PlatformIO expands `~` with the host's users
-    ("x/../boards/*.ini", "boards/dev.ini", False),          # climbs through a directory the citation does not show
-], ids=["starstar-in-name-no-cross", "starstar-in-name", "class-member", "class-literal", "dot-component",
-        "file-is-no-directory", "starstar-under-dir", "terminal-dot", "tilde", "climb-unshown"])
-def test_the_include_check_follows_glob_for_each_cited_file(repo, include, cited, included):
+    ("boards/*/*.ini", "boards/a/dev.ini", True),             # the supported form: names and single-`*` components
+    ("*_env.ini", "esp32_env.ini", True),
+    ("custom_*.ini", "custom_.ini", True),
+    ("user_setups/esp32/_esp32.ini", "user_setups/esp32/_esp32.ini", True),
+    ("boards/*.ini", "boards/sub/dev.ini", False),           # a `*` is one name, never a directory chain
+    ("boards/*/*.ini", "boards/.archive/old.ini", False),    # never a hidden name
+    # outside the form: includes nothing (a person reviews), whatever glob would make of it
+    ("boards/**.ini", "boards/archive/old.ini", False), ("boards/**.ini", "boards/old.ini", False),
+    ("boards/[ab].ini", "boards/a.ini", False), ("boards/[ab].ini", "boards/[ab].ini", False),
+    ("boards/./*.ini", "boards/dev.ini", False), ("boards/*/**", "boards/a/dev.ini", False),
+    ("boards/*.ini/.", "boards/dev.ini", False), ("~boards/*.ini", "~boards/dev.ini", False),
+    ("x/../boards/*.ini", "boards/dev.ini", False),
+], ids=["two-stars-form", "env-suffix", "empty-star", "literal-path", "star-one-name", "hidden",
+        "starstar-in-name-no-cross", "starstar-in-name", "class-member", "class-literal", "dot-component",
+        "trailing-starstar", "terminal-dot", "tilde", "climb"])
+def test_the_include_check_accepts_only_the_supported_form(repo, include, cited, included):
     widen(repo, rows=(("socs", f"https://github.com/o/seed/blob/main/{cited}#L2"),))
     api, _ = fake_upstream()
     files = {f"https://raw.githubusercontent.com/o/seed/{SHA}/{rg.quote(cited, safe='/')}": SUB_INI}
@@ -518,3 +521,23 @@ def test_the_include_check_follows_glob_for_each_cited_file(repo, include, cited
         assert problems == [], problems
     else:
         _e3_only(problems, f"{cited} is neither the root platformio.ini nor a file its extra_configs includes")
+
+
+def test_a_default_branch_with_a_slash_is_read_whole(repo):
+    """The producer cites the repository's default branch; the guard reads it as a whole prefix, so `release/v1` is
+    one ref, never `release` (lane BLOCK on #2731 round 7)."""
+    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/release/v1/boards/nanoc6/nanoc6.ini#L2"),))
+    api0, _ = fake_upstream()
+    asked = []
+    def api(path):
+        if path == "repos/o/seed":
+            return {"description": "", "default_branch": "release/v1"}
+        if "/commits/" in path:
+            asked.append(path)
+        return api0(path)
+    problems, lines = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
+                               raw=_upstream("[platformio]\nextra_configs = boards/*/*.ini\n", {SUB_RAW: SUB_INI}),
+                               catalog=CATALOG)
+    assert problems == [], problems
+    assert asked == ["repos/o/seed/commits/release%2Fv1"], asked
+    assert any("esp32-c6 verified live" in ln for ln in lines), lines

@@ -25,12 +25,9 @@ BudgetExceeded is the one exception that passes through untouched.
 """
 from __future__ import annotations
 
-import glob
 import json
 import os
-import posixpath
 import re
-import tempfile
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 
@@ -386,47 +383,47 @@ def parse_platformio(text: str) -> dict:
             "default_envs": list((plat.get("default_envs") or {"values": []})["values"])}
 
 
-def glob_files(patterns, files) -> list[set[str]] | None:
-    """For each extra_configs pattern, the files of `files` (repository paths of a tree's blobs) that PlatformIO would
-    read: `glob.glob(pattern, recursive=True)` at the project root (platformio/project/config.py `read`), run for
-    real on an empty-file copy of the tree, each hit normalised (`boards/./x.ini`, `boards/../x.ini`).
+def include_form(pattern: str) -> list[str] | None:
+    """The components of an extra_configs entry in the supported form, or None when it is outside it.
 
-    It is glob itself, never an emulation (2026-12-12: five review rounds on #2731 each found an edge of a hand-made
-    matcher); directories are the ones the files imply, as in a checkout. A pattern starting with `~` (PlatformIO
-    expands it with the host's user database) or `/` (outside the repository) includes nothing: neither is a fact of
-    the repository at a commit; nor does one with a `..` component, so glob never climbs out of the copy and the
-    host's files never shape the work (round 6). None when this filesystem cannot lay the tree out faithfully (a
-    name it refuses, two paths it folds into one): the copy is walked and compared with the tree before glob runs.
-    No answer, never a guess."""
-    pats = [str(p).strip() for p in patterns]
-    out: list[set[str]] = [set() for _ in pats]
-    live = [i for i, p in enumerate(pats)
-            if p and not p.startswith(("~", "/")) and ".." not in p.split("/")]   # never climbs out of the copy
-    if not live or not files:
-        return out
-    known = set(files)
-    want = {"/".join(f.split("/")[:n]) for f in known for n in range(1, f.count("/") + 2)}   # files and their dirs
-    with tempfile.TemporaryDirectory(prefix="jr-glob-") as tmp:
-        root = os.path.join(tmp, "tree")
-        os.mkdir(root)
-        for f in known:
-            target = os.path.join(root, *f.split("/"))
-            try:
-                os.makedirs(os.path.dirname(target), exist_ok=True)
-                with open(target, "x"):
-                    pass
-            except (OSError, ValueError):               # refused name, NUL, case fold, file where a dir must be
-                return None
-        laid = {os.path.relpath(os.path.join(top, n), root).replace(os.sep, "/")
-                for top, dirs, names in os.walk(root) for n in dirs + names}
-        if laid != want:                                # the filesystem merged or renamed what git keeps apart
+    PlatformIO expands each entry with glob.glob(pattern, recursive=True) (platformio/project/config.py `read`). The
+    supported form is the one every catalog firmware uses (measured 2026-12-12 on all 191: 13 use extra_configs, 30
+    distinct entries, jr/test_derive.CATALOG_EXTRA_CONFIGS): `/`-separated components, each a plain name or a name
+    with exactly one `*` that does not start with `.` (`boards/*/*.ini`, `*_env.ini`, `custom_*.ini`). In that form
+    glob is an exact string match (config_includes; its oracle runs the real glob on a real tree). Anything else
+    (`**`, `?`, `[`, two `*` in a name, an empty, `.` or `..` component, NUL, backslash, a leading `~`, which PlatformIO
+    expands with the host's users, or `/`) is outside the form and includes nothing: a PR resting on it goes to a
+    person, never a guess (2026-12-12: seven review rounds on #2731 each found an edge of a fuller glob emulation)."""
+    p = str(pattern).strip()
+    while p.startswith("./"):
+        p = p[2:]
+    if not p or p.startswith("~"):
+        return None
+    comps = p.split("/")
+    for c in comps:
+        if (c in ("", ".", "..") or any(ch in c for ch in "?[\\\x00") or c.count("*") > 1
+                or ("*" in c and c.startswith("."))):
             return None
-        for i in live:
-            for hit in glob.glob(pats[i], root_dir=root, recursive=True):
-                n = posixpath.normpath(hit)
-                if n in known:
-                    out[i].add(n)
-    return out
+    return comps
+
+
+def config_includes(pattern: str, path: str) -> bool:
+    """True when glob.glob(pattern, recursive=True) at the repository root returns the repository file `path`, for an
+    entry in the supported form (include_form); False for any entry outside it. A `*` matches one name that does not
+    start with `.` (glob's hidden-name rule), possibly empty between its prefix and suffix; a plain name matches
+    itself, case-sensitive as git and Linux are."""
+    comps = include_form(pattern)
+    names = path.split("/")
+    if comps is None or len(comps) != len(names):
+        return False
+    for c, n in zip(comps, names):
+        if "*" in c:
+            pre, suf = c.split("*")
+            if n.startswith(".") or len(n) < len(pre) + len(suf) or not (n.startswith(pre) and n.endswith(suf)):
+                return False
+        elif c != n:
+            return False
+    return True
 
 
 def _chip_priority(path: str) -> tuple:
@@ -481,12 +478,11 @@ def platformio_signals(owner_repo: str, ref: str, calls: _Calls, notes: list[str
             notes.append("extra_configs present but no tree listing; globs not expanded")
         else:
             matched = []
-            hits = glob_files(globs, tree)
-            if hits is None:
-                notes.append("extra_configs present but the tree cannot be laid out here; globs not expanded")
-                hits = []
-            for h in hits:
-                matched += [p for p in tree if p in h and p != "platformio.ini"]
+            for g in globs:
+                if include_form(g) is None:
+                    notes.append(f"extra_configs entry {g!r} is outside the supported form; not expanded")
+                    continue
+                matched += [p for p in tree if config_includes(g, p) and p != "platformio.ini"]
             matched = list(dict.fromkeys(matched))
             if len(matched) > MAX_EXTRA_CONFIG_FILES:
                 matched = sorted(matched, key=_chip_priority)[:MAX_EXTRA_CONFIG_FILES]

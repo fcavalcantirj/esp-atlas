@@ -52,7 +52,7 @@ _RECEIPT = re.compile(r"Evidence check v(\d+) (PASS|UNCERTAIN|FAIL)")
 _RECIPE = re.compile(r"^data/recipes/([^/]+)/recipe\.md$")
 _OWNER_REPO = re.compile(r"^https?://github\.com/([^/]+)/([^/#?]+)")
 _FIRMWARE = re.compile(r"^data/firmware/[^/]+/firmware\.md$")
-_BLOB_LINE = re.compile(r"^https://github\.com/([^/]+/[^/]+)/blob/([^/]+)/([^#]+)#L(\d+)$")
+_BLOB_LINE = re.compile(r"^https://github\.com/([^/]+/[^/]+)/blob/([^#]+)#L(\d+)$")   # ref/path: split at the default branch
 _BOARD_LINE = re.compile(r"^\s*board\s*=\s*([A-Za-z0-9_.+-]+)\s*(?:[;#].*)?$")
 USER_AGENT = "esp-atlas-receipt-guard/1.0 (+https://github.com/fcavalcantirj/esp-atlas)"
 TIMEOUT = 15.0
@@ -149,10 +149,8 @@ def _build_config(slug: str, ref: str, file: str, raw, files: dict) -> bool:
     if not file.endswith(".ini"):
         return False
     globs = derive.parse_platformio(_read(slug, ref, "platformio.ini", raw, files) or "").get("extra_configs") or []
-    # glob itself, on the cited file alone: whether glob returns a file follows from its own path (each component,
-    # every ancestor a directory); a `..` pattern includes nothing (derive.glob_files never lets glob climb).
-    hits = derive.glob_files(globs, [file])
-    return bool(hits) and any(file in h for h in hits)
+    # glob's own answer for an entry in the supported form, nothing for any other (derive.include_form)
+    return any(derive.config_includes(str(g), file) for g in globs)
 
 
 def _canonical(path: str) -> bool:
@@ -168,6 +166,18 @@ def _read(slug: str, sha: str, path: str, raw, files: dict) -> str | None:
     key = f"https://raw.githubusercontent.com/{slug}/{sha}/{quote(path, safe='/')}"
     if key not in files:
         files[key] = raw(key)
+    return files[key]
+
+
+def _default_branch(slug: str, api, files: dict) -> str | None:
+    """The repository's default branch, the ref the producer derives and cites at (derive.derive). A widening must
+    cite it: one branch, read whole (`release/v1` is one ref), one commit. None when the repository does not answer
+    with one (a 404); an API that does not answer raises Unreadable (no verdict)."""
+    key = f"branch:{slug}"
+    if key not in files:
+        doc = api(f"repos/{slug}")
+        name = doc.get("default_branch") if isinstance(doc, dict) else None
+        files[key] = name if isinstance(name, str) and name.strip() else None
     return files[key]
 
 
@@ -193,7 +203,7 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
     only appends `field: socs` rows, every appended row cites a line of the firmware's own repository that, read
     now, is a `board = <id>` line whose chip (board_alias.resolve_token against the catalog) is an added chip, and
     every added chip has such a line. The cited file is the repository's root `platformio.ini` or an `.ini` its live
-    `extra_configs` includes (`_build_config`), both read at the one commit the widening's single cited ref resolves to (`_commit`), never
+    `extra_configs` includes (`_build_config`), both read at the one commit the default branch every row must cite resolves to (`_commit`), never
     documentation or a stray file; a field added, removed, set to null or changed in type counts as changed; a `socs` or `sources`
     value of the wrong shape (null included) is a refusal. Returns (receipt lines, "") when it holds, (None, why) otherwise; a cited
     file that cannot be read (not a 404) raises Unreadable: no verdict."""
@@ -226,26 +236,28 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
     m = _OWNER_REPO.match(str(new.get("url") or ""))
     canon = f"{m.group(1)}/{m.group(2)}" if m else None    # the repository as the record names it
     own = canon.lower() if canon else None
-    proven, lines, refs = set(), [], set()
+    proven, lines = set(), []
+    branch = _default_branch(canon, api, files) if canon else None
     for r in appended:
         url = str(r.get("url") or "")
         b = _BLOB_LINE.match(url)
         if not b or b.group(1).lower() != own:
             return None, f"{url} is not a line of the firmware's own repository"
+        if branch is None:
+            return None, f"{canon} names no default branch"
         try:                                                  # never a lossy decode: two spellings, one file
-            ref = unquote(b.group(2), encoding="utf-8", errors="strict")
-            file = unquote(b.group(3), encoding="utf-8", errors="strict")
+            rest = unquote(b.group(2), encoding="utf-8", errors="strict")
         except UnicodeDecodeError:
             return None, f"{url} does not name a UTF-8 repository path"
+        if not rest.startswith(branch + "/"):                 # one branch, read whole, so one commit proves it all
+            return None, f"{url} does not cite the default branch {branch}: one commit must prove it all"
+        file = rest[len(branch) + 1:]
         if not _canonical(file):
             return None, f"{file} is not a canonical repository path"
-        refs.add(ref)
-        if len(refs) > 1:                                     # one commit proves the whole widening
-            return None, f"the widening cites more than one ref ({', '.join(sorted(refs))}): one commit must prove it all"
-        slug, n = canon, int(b.group(4))                      # one identity: the record's own spelling of its repo
-        sha = _commit(slug, ref, api, files)                  # every read below is at this one commit
+        slug, n = canon, int(b.group(3))                      # one identity: the record's own spelling of its repo
+        sha = _commit(slug, branch, api, files)               # every read below is at this one commit
         if sha is None:
-            return None, f"{slug}@{ref} resolves to no commit"
+            return None, f"{slug}@{branch} resolves to no commit"
         if not _build_config(slug, sha, file, raw, files):    # the root build config or a file it includes
             return None, f"{file} is neither the root platformio.ini nor a file its extra_configs includes"
         text_lines = (_read(slug, sha, file, raw, files) or "").split("\n")

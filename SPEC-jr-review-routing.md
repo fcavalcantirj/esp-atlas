@@ -354,11 +354,13 @@ phase 2.
     commit, by the file's repository path (the URL's percent-encoding decoded): an include list and a board
     line never come from two revisions of a moving branch; a ref that names no commit is a refusal. The repository
     is the record's own spelling of it (one identity, one commit), the cited path must decode as UTF-8 and be
-    canonical (no empty, `.` or `..` component, no backslash) before any glob or fetch. A widening cites ONE ref
-    (the producer derives at one), so one commit proves all of it; a glob's wildcard never matches a hidden name,
-    because the include check IS Python's `glob.glob(recursive=True)`, PlatformIO's own call, run on an empty-file
-    copy of the tree, checked against the tree before glob runs (`jr/derive.glob_files`, shared by the producer;
-    the guard lays out the cited file alone); a `~`, absolute or `..` pattern includes nothing. That line, read
+    canonical (no empty, `.` or `..` component, no backslash or NUL) before any glob or fetch. Every row cites the
+    repository's default branch, the ref the producer derives at, read as a whole prefix (`release/v1` is one ref),
+    so one commit proves all of it. The include check accepts the supported form only (`jr/derive.include_form`,
+    shared by the producer): `/`-separated plain names and single-`*` names, the form every catalog firmware uses
+    (measured 2026-12-12: 30 entries in 13 of 191), in which PlatformIO's `glob.glob(recursive=True)` is an exact
+    string match (`config_includes`, checked against the real glob on a real tree); any other entry includes
+    nothing, so the PR goes to a person. That line, read
     live now, is a `board = <id>` line whose chip (`board_alias.resolve_token` against the catalog) is one of
     the added chips;
   - every added chip is proven by such a line.
