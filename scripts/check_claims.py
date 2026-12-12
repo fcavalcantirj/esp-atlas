@@ -209,8 +209,10 @@ print(json.dumps(e, default=str))
 def main_rederiver(main_root: Path, data_dir: Path, today: str, timeout: int = 300):
     """`rederive_main` for check_board_backfill: main's checkout re-derives the pre-change board in a child process
     (`python -I`, an environment of PATH, LANG and a throwaway HOME only: no token, no key), returning its entry, or None
-    when the child fails, times out or prints no JSON (the field then stays omitted)."""
+    when the child fails, times out or prints no JSON (the field then stays omitted). Both paths are resolved here:
+    CI passes a relative `--state-root main`, and the child runs in a throwaway directory (#2749 review)."""
     import os
+    main_root, data_dir = Path(main_root).resolve(), Path(data_dir).resolve()
 
     def rederive(base_text: str):
         with tempfile.TemporaryDirectory(prefix="bf-main-") as tmp:

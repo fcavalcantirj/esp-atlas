@@ -193,3 +193,18 @@ def test_the_child_runs_mains_resolver_isolated_and_without_credentials(tmp_path
     assert e == {"values": {"dimensions_mm": [1.0, 2.0, 3.0]}, "url": "u", "status": "backfilled", "leaked": []}
     (root / "jr" / "board_backfill.py").write_text("raise SystemExit(3)\n")
     assert cc.main_rederiver(root, REPO / "data", TODAY)(BASE) is None
+
+
+def test_a_relative_state_root_reaches_mains_checkout_from_the_childs_temp_dir(tmp_path, monkeypatch):
+    """CI passes `--state-root main` (validate.yml claims job), relative to the job's workspace. The child runs in a
+    throwaway directory, so the paths it is handed must already be absolute (#2749 review, 2026-12-12)."""
+    root = tmp_path / "main"
+    (root / "jr").mkdir(parents=True)
+    (root / "data").mkdir()
+    (root / "jr" / "board_backfill.py").write_text(
+        "def default_fetch(url):\n    return {'ok': False}\n"
+        "def backfill_board(path, data_root, fetch, today, write=True):\n"
+        "    return {'values': {'x': data_root.is_dir()}, 'url': 'u', 'status': 'backfilled'}\n")
+    monkeypatch.chdir(tmp_path)
+    e = cc.main_rederiver(Path("main"), Path("main/data"), TODAY)(BASE)
+    assert e == {"values": {"x": True}, "url": "u", "status": "backfilled"}
