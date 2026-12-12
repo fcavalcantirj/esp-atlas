@@ -465,7 +465,7 @@ class Plan:
     action: str
     work: Work | None = None
     reason: str = ""
-    exhausted: tuple = ()             # live work past its research window: needs a human settle or retry
+    exhausted: tuple = ()             # live work past its research window, not settled yet (its class pass settles it)
 
 
 def _provenance(candidate: dict, own: list[dict]) -> dict:
@@ -728,8 +728,9 @@ def _universe_unbranded(candidate: dict) -> bool:
 
 
 def _naming(plan: Plan, rows: list[dict], receipts: list[dict], today: str, source_class: str | None) -> Plan:
-    """`plan` carrying every exhausted work item of its class in `exhausted` and in its reason, so
-    every broker pass reports what needs a human."""
+    """`plan` carrying every exhausted work item of its class in `exhausted` and in its reason, so every broker
+    pass reports what is not settled yet: each class's pass settles it `abandoned` itself when the remote holds no
+    work for it (SPEC "Every class settles its own exhausted work", 2026-12-12); one it names was not settled."""
     keys = set()
     for c in rows:
         status = c.get("status")
@@ -741,8 +742,8 @@ def _naming(plan: Plan, rows: list[dict], receipts: list[dict], today: str, sour
                 keys.add(work.key)
     if not keys:
         return plan
-    note = (f"exhausted after {MAX_WORK_DAYS} days without a PR, needs a human settle or retry: "
-            + ", ".join(sorted(keys)))
+    note = (f"exhausted after {MAX_WORK_DAYS} days without a PR, settled abandoned by its class pass when the "
+            "remote holds no work for it: " + ", ".join(sorted(keys)))
     return dataclasses.replace(plan, exhausted=tuple(sorted(keys)),
                                reason="; ".join(filter(None, [plan.reason, note])))
 

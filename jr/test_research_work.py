@@ -285,7 +285,8 @@ def test_work_without_a_pr_is_exhausted_on_its_third_day_and_frees_its_class():
     r = reserve(stuck)
     p = rw.plan_work(queue(stuck, nxt), [r], D3, remote_complete=True)
     assert p.action == "start" and p.work.term == "next123x"
-    assert p.exhausted == (r["key"],) and r["key"] in p.reason and "human" in p.reason
+    assert p.exhausted == (r["key"],) and r["key"] in p.reason
+    assert "settled abandoned by its class pass" in p.reason and "human" not in p.reason   # every class, 2026-12-12
 
 
 def test_an_exhausted_item_alone_is_a_noop_that_still_names_it():

@@ -61,9 +61,11 @@ inference availability monitor. Implementation is not activation.
   starting anything else): a live receipt without a PR may be worked on its start day and the next
   UTC day (`MAX_WORK_DAYS = 2`, counted from `retry_on` when a human re-armed it, else `started_on`).
   From the third day it is **exhausted**: the broker never resumes it, the operator's launcher never
-  launches it, and it no longer holds its class, so the next candidate of that class may start. It
-  stays live and is reported in every broker pass as needing a human settle (`work_record.py settle`)
-  or one more window (`work_record.py retry`, allowed only on an exhausted receipt). The window is
+  launches it, and it no longer holds its class, so the next candidate of that class may start. Its
+  class's own daily pass settles it `abandoned` when the remote holds no work for it (every class since
+  2026-12-12: "Every class settles its own exhausted work" below). A person's `work_record.py settle`, or
+  one more window (`work_record.py retry`, allowed only on an exhausted receipt), stays available and
+  is never required. The window is
   computed from `started_on`, which main always holds; attempt stamps live on the work branch and
   reach main only with a PR, so a count of attempts would never fire where the broker reads.
   `work_record.py launch-state <key>` is the one rule the launcher applies to a receipts file (main's
@@ -419,6 +421,61 @@ provenance, intake holds, the pass, work_record, the closure through `verify_res
 `apps/core/tests/test_check_sources_live.py` (`status_verdict` is the rule `check_url` applies), `scripts/test_demand_guard.py`
 (dead-source R5).
 
+### Every class settles its own exhausted work (2026-12-12)
+
+Owner, 2026-12-12: "aim at 100% autonomous", "ALL MUST BE AUTONOMOUS". No step of the loop may wait for a person.
+Before this change only the resolver pass (#2464) and the universe and dead-source passes settled their own exhausted
+work. An exhausted search (`gsc_query`, GA4), PAM (`pam_feed`) or hygiene (`quote_check`) receipt stayed live until a
+person ran `work_record.py settle` or `retry`. Measured on main `fd7bad4d`: `pam-63e3…` was settled on a hand-opened
+branch, `jr/settle-pam-63e3…` (#1685). `2e75f1b7…` was re-armed with `retry` on 2026-12-07 (its `retry_on`) and settled
+`rejected` the same day (#2578). One rule now holds for every class:
+
+- **Exhausted work settles itself.** Before it plans, every class's daily pass settles each exhausted receipt of its
+  class (the resolver, universe and dead-source passes only when they may close, as before; the research window above: no PR on main after `MAX_WORK_DAYS` UTC days) as `abandoned`, through
+  `work_record.settle`, with the reason `research window over: no PR in 2 UTC days (started <date>)`. The receipt must
+  have no trace on the remote: no deterministic branch, no PR in any state, and the listing complete.
+  - The step is `demand_broker.abandon_exhausted`, the resolver pass's step of #2464 (`_abandon_exhausted` before,
+    made public for `jr/demand_run.py`). It is unchanged except that it selects receipts by class
+    (`research_work.class_of`), so the search class covers GSC and GA4 alike.
+  - An uncertain listing, any remote trace (an open PR above all) or a refused settle settles nothing. The run line
+    names the receipt.
+  - Then the pass plans exactly as before. The class starts its next item in the same run when its own rules allow it
+    (its daily cap, the remote listing, the holds below).
+- **A PR closed unmerged** is settled `rejected` by the RECONCILE closure (`verify_resolution`) wherever the work is
+  linked on main, unchanged. A closed PR on the branch of work never linked on main is a remote trace, so it is not
+  settled: `resolver-3c85c6dc…` (#2539 closed unmerged) was settled on a hand-opened branch,
+  `chore/settle-3c85c6dc-20261207` (#2575), and that case still needs one.
+- **The hold.** An item closed `abandoned` or `rejected` is not started again for the queue's `reopen_after_days`
+  (30). After that, a new attempt follows the class's own key rule:
+  - Search: the closed queue row holds the term. The GSC intake never adds a term the queue already holds, so a
+    closed GSC term stays closed, as a delivered or rejected one has since 2026-11-06.
+    `research_queue.update_queue` reopens a GA4 term only `reopen_after_days` after its `closed_on`, as a new
+    lifecycle (a new opening date, so a new key).
+  - PAM: a lead whose key has any receipt is never proposed again (`pam_leads.candidate_leads(handled_keys=…)`). A
+    changed feed fingerprint is a new identity, so a new key.
+  - Hygiene: a record whose last quote work closed `rejected` or `abandoned` within the window is held, as dead-source
+    records and resolver gaps are (#2685's hold). An unreadable `closed_on` holds too. After the window, the record
+    listed on a later report is a new key, because the key carries the report date. A delivered record is not held.
+  - Resolver, universe and dead-source: unchanged.
+- **These settles never take a later pass's closure turn.** The search, PAM and hygiene passes settle on every run,
+  whether or not an earlier pass of the run closed linked work. Their settles never make a later pass plan-only
+  (`Decision.turn_closed` in `jr/demand_run.py`). A RECONCILE closure still does, and so do the resolver, universe and
+  dead-source passes' own settles, exactly as before. So the three classes settle on the same run, and the resolver,
+  universe and dead-source passes get the same `close` as before.
+- A person's `settle` and `retry` stay available but are never required.
+- `jr/research_work.py` is tag-pinned (the gates run the `jr-trusted` copy until a person moves the tag). Its only
+  change here is the words the plan names an unsettled exhausted item with. No human-only file changes.
+- **Measured** (offline replay of one daily run over main's `docs/demand` at `fd7bad4d`, gh and git faked, one receipt
+  per source seeded through the broker on 2026-12-10: a GSC term, the PAM lead `ESP32-C3-DevKitM-1`, the quote fix of
+  `adafruit-feather-esp32-s2-tft`). On 2026-12-12 the run settles all three `abandoned` in passes 1-3. Then search and
+  PAM plan `noop` (nothing else is open), and hygiene reconciles its live `fix-f980089…`, pending since 2026-11-28.
+  `work_record.py check` reports 0 problems. The same replay on the code before this change settles nothing, and names
+  all three "needs a human settle or retry".
+
+Acceptance: `jr/test_demand_self_settle.py` (the three classes settled on one run, each pass only its own class, a
+remote trace or an incomplete listing settles nothing, the next item the same run, the holds, the later passes'
+`close` unchanged, `work_record.py check` clean), `jr/test_research_work.py` (the plan's words).
+
 ### Verification must match the actual defect
 
 The validation receipt declares a verification kind. For missing catalog content
@@ -519,7 +576,8 @@ it itself (`jr/demand_closure.py`, called from `demand_broker.reserve`):
   it runs after every search pass, recovers/reconciles existing feed work from its durable
   snapshot even when the feed refresh failed, and starts a new lead only after a successful
   refresh (`new_pam` = the refresh succeeded, 304 included). That pass is `close=False` when the
-  search pass already closed an item, so a run closes at most one item.
+  search pass already closed an item, so linked work closes in one pass of a run. A search, PAM or
+  hygiene settle of exhausted work is not such a closure ("Every class settles its own exhausted work").
 
 The first genuine candidate identified is GSC `fnk0104s`, snapshot 2026-11-05,
 window 2026-10-08..2026-11-05: 22 impressions, 1 click, position 8.2, UNRESOLVED.
@@ -545,7 +603,8 @@ autonomously authored PR.
 8. Merged PR plus exact live postcondition: outcome and closure persist on main,
    with original provenance and a readable verification receipt.
 9. A live receipt without a PR on its third UTC day is exhausted: the broker's plan neither
-   resumes nor reconciles it, names it as needing a human, and starts the class's next candidate;
+   resumes nor reconciles it and starts the class's next candidate; the class's daily pass settles it
+   `abandoned` when the remote holds no work for it, and the plan names it while it is not settled;
    `launch-state` answers `exhausted`; `retry` re-arms it once for a new window and is refused on
    a receipt that is not exhausted.
 10. Report controlled fixture results, configured activation, an actual no-op run,

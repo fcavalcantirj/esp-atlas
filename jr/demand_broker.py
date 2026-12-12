@@ -114,11 +114,12 @@ def _dead_source_candidate(row: dict, report: dict) -> dict | None:
             "snapshot": f"{DEMAND_RELDIR}/{SOURCE_REPORT_NAME}", "dead_source": prov}
 
 
-def _held_dead_records(queue: dict, today: str | None) -> set:
-    """The records whose dead-source work closed `rejected` or `abandoned` within the queue's `reopen_after_days` of
-    `today` (SPEC "Dead-source work", #2685's hold): no new item for them until then, whatever date a later report
-    carries. A delivered record is not held (dead again later is a new lifecycle). An unreadable date holds; no
-    `today` holds nothing."""
+def _held_records(queue: dict, today: str | None, source: str = rw.SOURCE_DEAD, field: str = "dead_source") -> set:
+    """The records whose `source` work (dead-source; hygiene's quote fixes too, SPEC "Every class settles its own
+    exhausted work") closed `rejected` or `abandoned` within the queue's `reopen_after_days` of `today` (SPEC
+    "Dead-source work", #2685's hold): no new item for them until then, whatever date a later report carries. A
+    delivered record is not held (failing again later is a new lifecycle). An unreadable date holds; no `today`
+    holds nothing. `field` is the candidate's provenance field that names the record."""
     if today is None:
         return set()
     window = int(queue.get("reopen_after_days", research_queue.REOPEN_AFTER_DAYS))
@@ -126,8 +127,8 @@ def _held_dead_records(queue: dict, today: str | None) -> set:
     for c in queue["candidates"].values():
         if not isinstance(c, dict):
             continue
-        prov, outcome = c.get("dead_source"), c.get("outcome")
-        if (c.get("source") != rw.SOURCE_DEAD or c.get("status") != rw.STATUS_CLOSED
+        prov, outcome = c.get(field), c.get("outcome")
+        if (c.get("source") != source or c.get("status") != rw.STATUS_CLOSED
                 or not isinstance(prov, dict) or not isinstance(outcome, dict)
                 or outcome.get("status") not in ("rejected", "abandoned")):
             continue
@@ -282,11 +283,13 @@ def intake(queue, snap: dict, *, pam_state=None, receipts=(), new_pam=True,
             if isinstance(c, dict) and rw.candidate_key(c) == receipt.get("key"):
                 view["candidates"].setdefault(receipt["key"], copy.deepcopy(c))
     # Hygiene (2026-11-17): a record the daily quote report lists as FAIL is one work item, unless that
-    # record already has open quote work (a later report naming it again is the same job, not a second).
+    # record already has open quote work (a later report naming it again is the same job, not a second), or its
+    # last quote work closed rejected/abandoned within the reopen window (2026-12-12: the pass settles it itself).
     if new_quote and isinstance(quote_report, dict) and quote_report.get("complete") is True:
         open_records = {c["quote"]["record"] for c in view["candidates"].values()
                         if isinstance(c, dict) and c.get("source") == rw.SOURCE_QUOTE
                         and c.get("status") != rw.STATUS_CLOSED and isinstance(c.get("quote"), dict)}
+        open_records |= _held_records(view, today, rw.SOURCE_QUOTE, "quote")
         for row in quote_report.get("records") or []:
             c = _quote_candidate(row, quote_report)
             if c and c["quote"]["record"] not in open_records:
@@ -312,7 +315,7 @@ def intake(queue, snap: dict, *, pam_state=None, receipts=(), new_pam=True,
         open_records = {c["dead_source"]["record"] for c in view["candidates"].values()
                         if isinstance(c, dict) and c.get("source") == rw.SOURCE_DEAD
                         and c.get("status") != rw.STATUS_CLOSED and isinstance(c.get("dead_source"), dict)}
-        open_records |= _held_dead_records(view, today)
+        open_records |= _held_records(view, today)
         for row in source_report.get("records") or []:
             c = _dead_source_candidate(row, source_report)
             if c and c["dead_source"]["record"] not in open_records:
@@ -576,12 +579,13 @@ def reserve(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: str | No
                     universe=universe, new_source=new_source)
 
 
-def _abandon_exhausted(demand_dir: Path, *, gh, today: str, repo_slug: str | None, writes: dict,
-                       expected: dict | None, source: str = rw.SOURCE_RESOLVER) -> list[Outcome]:
-    """Resolver (or `source`'s: universe, 2026-12-12) work whose research window is over (rw.exhausted: no PR on main after MAX_WORK_DAYS UTC days)
-    and that left no trace on the remote (no deterministic branch, no PR in any state, listing complete) is
-    settled `abandoned` through jr/work_record.py, the one write path: the receipt turns terminal and its
-    candidate closes, which frees its vendor × field for the rota. Anything uncertain settles nothing."""
+def abandon_exhausted(demand_dir: Path, *, gh, today: str, repo_slug: str | None, writes: dict,
+                      expected: dict | None, source_class: str = rw.CLASS_RESOLVER) -> list[Outcome]:
+    """Work of `source_class` (resolver #2464; universe and dead-source; search, PAM and hygiene since 2026-12-12, SPEC
+    "Every class settles its own exhausted work") whose research window is over (rw.exhausted: no PR on main after
+    MAX_WORK_DAYS UTC days) and that left no trace on the remote (no deterministic branch, no PR in any state, listing
+    complete) is settled `abandoned` through jr/work_record.py, the one write path: the receipt turns terminal and its
+    candidate closes, so the class's holds apply to it. Anything uncertain settles nothing and is named."""
     import work_record                                  # it imports this module: resolved at call time
     demand_dir = Path(demand_dir)
     qpath, rpath = demand_dir / research_queue.QUEUE_NAME, demand_dir / RECEIPTS_NAME
@@ -591,12 +595,12 @@ def _abandon_exhausted(demand_dir: Path, *, gh, today: str, repo_slug: str | Non
     doc = _load_receipts(_read(rpath))
     if doc is None or not all(rw._readable_receipt(r) for r in doc["receipts"]):
         return []                                       # the planning pass names the corrupt pair
-    stale = [r for r in doc["receipts"] if r.get("source") == source and rw.exhausted(r, today)]
+    stale = [r for r in doc["receipts"] if rw.class_of(r.get("source")) == source_class and rw.exhausted(r, today)]
     if not stale:
         return []
     remote = remote_listing(gh, {r["branch"] for r in stale}, repo_slug)
     if not remote.complete:
-        return [Outcome(rw.DEFER, f"exhausted {rw.class_of(source)} work not settled: {remote.reason}")]
+        return [Outcome(rw.DEFER, f"exhausted {source_class} work not settled: {remote.reason}")]
     outs = []
     for r in stale:
         if r["branch"] in remote.branches or remote.prs.get(r["branch"]):
@@ -619,7 +623,7 @@ def resolver_pass(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: st
                   writes: dict | None = None, expected: dict | None = None, closures: list | None = None,
                   new_resolver: bool = False, close: bool = True) -> list[Outcome]:
     """The demand job's resolver class pass (2026-12-05): first exhausted resolver work is settled `abandoned`
-    (_abandon_exhausted), then EVERY live resolver item is reconciled, each by its own resolver_live verdict:
+    (abandon_exhausted), then EVERY live resolver item is reconciled, each by its own resolver_live verdict:
     a PENDING one is skipped for the rest of the pass instead of holding the class, so the next one is
     checked and the class may still start its one new item a day. Returns each step's Outcome in order.
     `close=False` (an earlier pass of this run already closed an item: a run's closures stay with the first pass
@@ -634,8 +638,8 @@ def resolver_pass(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: st
     def now_expected():
         return None if base is None else {n: writes.get(n, base.get(n)) for n in base}
 
-    outs = _abandon_exhausted(Path(demand_dir), gh=gh, today=today, repo_slug=repo_slug, writes=writes,
-                              expected=now_expected())
+    outs = abandon_exhausted(Path(demand_dir), gh=gh, today=today, repo_slug=repo_slug, writes=writes,
+                             expected=now_expected())
     if any(o.foreign for o in outs):
         return outs
     skip: set = set()
@@ -659,7 +663,7 @@ def dead_source_pass(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug:
                      writes: dict | None = None, expected: dict | None = None, closures: list | None = None,
                      new_source: bool = False, close: bool = True) -> list[Outcome]:
     """The demand job's dead-source class pass (2026-12-12, SPEC "Dead-source work"), the resolver pass's shape:
-    exhausted dead-source work with no remote trace is settled `abandoned` (_abandon_exhausted: no person settles
+    exhausted dead-source work with no remote trace is settled `abandoned` (abandon_exhausted: no person settles
     it), then EVERY live item is reconciled by its own catalog_source verdict, a PENDING one skipped for the rest of
     the pass, so the class may still start its one new item a day. `close=False` (an earlier pass of this run already
     closed an item) is one plan, no closure, nothing settled. Returns each step's Outcome in order."""
@@ -673,8 +677,8 @@ def dead_source_pass(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug:
     def now_expected():
         return None if base is None else {n: writes.get(n, base.get(n)) for n in base}
 
-    outs = _abandon_exhausted(Path(demand_dir), gh=gh, today=today, repo_slug=repo_slug, writes=writes,
-                              expected=now_expected(), source=rw.SOURCE_DEAD)
+    outs = abandon_exhausted(Path(demand_dir), gh=gh, today=today, repo_slug=repo_slug, writes=writes,
+                             expected=now_expected(), source_class=rw.CLASS_DEAD_SOURCE)
     if any(o.foreign for o in outs):
         return outs
     skip: set = set()
@@ -711,8 +715,8 @@ def universe_pass(demand_dir: Path, snap: dict, *, gh, today: str, repo_slug: st
 
     outs = []
     if close:
-        outs = _abandon_exhausted(Path(demand_dir), gh=gh, today=today, repo_slug=repo_slug, writes=writes,
-                                  expected=now_expected(), source=rw.SOURCE_UNIVERSE)
+        outs = abandon_exhausted(Path(demand_dir), gh=gh, today=today, repo_slug=repo_slug, writes=writes,
+                                 expected=now_expected(), source_class=rw.CLASS_UNIVERSE)
         if any(o.foreign for o in outs):
             return outs
     skip: set = set()
