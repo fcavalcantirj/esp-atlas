@@ -60,12 +60,22 @@ def page_demand(snap: dict | None) -> dict:
     return out
 
 
+def _writable() -> tuple:
+    """The fields a vendor × field extractor can deliver: the ones the hourly backfill writes. A gap in any other
+    gauge field (pinout = io.gpio_pins, form_factor, usb_connector on 2026-12-12) has no stage to fill it, so its item
+    could only fail: 4 of the class's first 6 failures were such gaps (adafruit form_factor x3, adafruit pinout)."""
+    import board_backfill
+    return tuple(board_backfill.BACKFILL_FIELDS)
+
+
 def rank_gaps(per_vendor: dict, demand: dict, *, min_missing: int = MIN_MISSING) -> list[dict]:
     """The report rows: one per vendor × field with >= min_missing boards missing, ordered by boards
     missing (desc), page impressions of those boards (desc), vendor, field."""
     rows = []
     for vendor, v in (per_vendor.get("vendors") or {}).items():
         for fld, info in (v.get("fields") or {}).items():
+            if fld not in _writable():                    # no stage writes it: no extractor can deliver (2026-12-12)
+                continue
             boards = list(info.get("boards") or [])
             if len(boards) < min_missing:
                 continue
