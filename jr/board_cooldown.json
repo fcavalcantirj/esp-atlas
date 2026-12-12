@@ -538,7 +538,7 @@
     },
     "heltec-wireless-tracker": {
       "board": "heltec-wireless-tracker",
-      "expires": "2026-12-12T22:00:59.966559+00:00",
+      "expires": "2026-12-19T23:00:59.644176+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -546,12 +546,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-05T22:00:59.966559+00:00",
+      "timestamp": "2026-12-12T23:00:59.644176+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wireless_tracker/index.html"
     },
     "lilygo-t-beam": {
       "board": "lilygo-t-beam",
-      "expires": "2026-12-12T22:00:59.966559+00:00",
+      "expires": "2026-12-19T23:00:59.644176+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -559,12 +559,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-05T22:00:59.966559+00:00",
+      "timestamp": "2026-12-12T23:00:59.644176+00:00",
       "url": "https://lilygo.cc/products/t-beam"
     },
     "lilygo-t-beam-supreme": {
       "board": "lilygo-t-beam-supreme",
-      "expires": "2026-12-12T22:00:59.966559+00:00",
+      "expires": "2026-12-19T23:00:59.644176+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -575,7 +575,7 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-12-05T22:00:59.966559+00:00",
+      "timestamp": "2026-12-12T23:00:59.644176+00:00",
       "url": null
     },
     "lilygo-t-deck": {
