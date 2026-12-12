@@ -1,0 +1,29 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-12",
+ "notes": [],
+ "ref": "main",
+ "repo": "Autilos/agent-pilot-m5sticks3",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": [
+   "agent-pilot-m5sticks3-factory"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "agent-pilot-0.1.0-m5sticks3-factory.bin",
+    "release": "v0.1.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "agent-pilot-m5sticks3-factory",
+   "url": "https://github.com/Autilos/agent-pilot-m5sticks3/releases/download/v0.1.0/agent-pilot-0.1.0-m5sticks3-factory.bin"
+  }
+ ]
+}
