@@ -75,7 +75,7 @@ def test_the_happy_path_marks_ready_and_requests_the_merge_at_the_exact_head(aut
     assert gh.writes() == [("pr", "ready", "1800", "--repo", "o/r"),
                            ("pr", "merge", "1800", "--repo", "o/r", "--merge", "--auto", "--match-head-commit", HEAD)]
     out = capsys.readouterr().out
-    assert "D4 daily cap free" in out and "D5 quotes PASS" in out and "D6 #1800 marked ready" in out
+    assert "D5 quotes PASS" in out and "D6 #1800 marked ready" in out
 
 
 def test_the_file_switch_off_means_no_gh_call_at_all(autonomy, capsys):
@@ -101,12 +101,14 @@ def test_not_a_demand_branch_does_nothing(autonomy):
     assert run(autonomy(True), gh, fake_fetch(pages()), branch="feat/x") == "not_demand" and gh.calls == []
 
 
-def test_one_demand_merge_per_utc_day(autonomy, capsys):
-    gh = FakeGh(merged=[("jr/research-pam-other", "2026-11-17"), ("jr/tick-20261117-1200", "2026-11-17")])
-    assert run(autonomy(True), gh, fake_fetch(pages())) == "capped"
-    assert gh.writes() == [] and "jr/research-pam-other" in capsys.readouterr().out
-    gh = FakeGh(merged=[("jr/research-pam-other", "2026-11-16")])                 # yesterday's does not count
+def test_no_daily_cap_a_second_demand_pr_the_same_utc_day_merges(autonomy, capsys):
+    """Owner, 2026-12-12: "no cap." on new boards. D4 (one jr/research-* merge a UTC day) is deleted: a PR every
+    machine check accepts merges whatever else merged or is queued today; the exact-head checks are the merge rule."""
+    gh = FakeGh(merged=[("jr/research-pam-other", "2026-11-17"), ("jr/research-universe-x", "2026-11-17")],
+                queued=["jr/research-universe-y"])
     assert run(autonomy(True), gh, fake_fetch(pages())) == "merge_requested"
+    assert gh.writes()[-1] == ("pr", "merge", "1800", "--repo", "o/r", "--merge", "--auto", "--match-head-commit", HEAD)
+    assert not hasattr(dc, "DAILY_CAP") and "daily cap" not in capsys.readouterr().out
 
 
 def test_a_failing_quote_comments_labels_and_never_merges(autonomy, capsys):
@@ -177,9 +179,3 @@ def test_the_switch_is_read_from_main_never_from_the_prs_tree(tmp_path):
     p = demand_canary.trusted_autonomy("main", tmp_path)
     assert __import__("json").loads(p.read_text()) == {"demand_automerge": False, "tick_automerge": False}
     assert not demand_canary.trusted_autonomy("no-such-ref", tmp_path).exists()
-
-
-
-def test_a_merge_already_queued_today_counts_against_the_daily_cap(autonomy):
-    gh = FakeGh(queued=["jr/research-pam-other"])
-    assert run(autonomy(True), gh, fake_fetch(pages())) == "capped" and gh.writes() == []

@@ -9,7 +9,7 @@ the catalog's own schema/guards — so the click is the only step left, and this
   D1  `jr/autonomy.json` has `demand_automerge: true` (turned on by a reviewed PR);
   D2  the repository variable JR_DEMAND_AUTOMERGE is not "0" (the instant kill switch, no PR needed);
   D3  the branch is `jr/research-<KEY>`;
-  D4  no other `jr/research-*` PR merged today (UTC): at most ONE demand auto-merge per day;
+  D4  (deleted 2026-12-12, owner: "no cap."): there is no daily limit; the checks at the exact head are the rule;
   D5  the quotes check, run again here on the records this PR changes, has no FAIL and no INCONCLUSIVE —
       a FAIL gets a PR comment naming the quote and the label `needs-human` (the executor's retry sees
       it; nobody waits for a person); an INCONCLUSIVE page is re-checked on the next run of this job;
@@ -41,7 +41,6 @@ AUTONOMY = REPO / "jr" / "autonomy.json"
 FLAG, VARIABLE = "demand_automerge", "JR_DEMAND_AUTOMERGE"
 BRANCH_PREFIX = "jr/research-"
 LABEL = "needs-human"
-DAILY_CAP = 1
 
 
 class Unreadable(Exception):
@@ -127,30 +126,6 @@ def switches(autonomy_path: Path, env: dict, flag: str = FLAG, variable: str = V
     return True, f"D1 {flag} true; D2 {variable} not 0"
 
 
-def merged_today(gh, repo_slug: str, today: str, prefix: str = BRANCH_PREFIX, label: str | None = None) -> list[str]:
-    """Head branches of the `prefix*` PRs merged on `today` (UTC); with `label`, only those carrying it."""
-    args = ["pr", "list", "--repo", repo_slug, "--state", "merged", "--search", f"merged:>={today}",
-            "--json", "headRefName,mergedAt", "--limit", "50"]
-    if label:
-        args += ["--label", label]
-    out = gh(*args)
-    try:
-        rows = json.loads(out or "[]")
-    except json.JSONDecodeError as e:
-        raise Unreadable(f"merged list unparsable: {e}") from e
-    queued_args = ["pr", "list", "--repo", repo_slug, "--state", "open", "--json", "headRefName,autoMergeRequest",
-                   "--limit", "100"] + (["--label", label] if label else [])
-    try:
-        waiting = json.loads(gh(*queued_args) or "[]")
-    except json.JSONDecodeError as e:
-        raise Unreadable(f"open list unparsable: {e}") from e
-    # a merge already requested with --auto counts like a merged one (3rd review of #1809, 2026-11-19)
-    return sorted([r["headRefName"] for r in rows
-                   if str(r.get("headRefName", "")).startswith(prefix) and str(r.get("mergedAt", ""))[:10] == today]
-                  + [f"{r['headRefName']} (queued)" for r in waiting
-                     if str(r.get("headRefName", "")).startswith(prefix) and r.get("autoMergeRequest")])
-
-
 def quotes_verdict(base: str, fetch=None, repo: Path = REPO) -> tuple[str, list[str]]:
     """('PASS'|'FAIL'|'INCONCLUSIVE'|'NONE', the failing or inconclusive quotes) over the records the PR changes."""
     paths = check_quotes.changed_records(base, repo)
@@ -197,11 +172,6 @@ def decide(*, pr: int, head: str, branch: str, base: str, repo_slug: str, today:
         say("D3 scope: " + ("changed paths unreadable" if bad is None else
                             f"changes outside {', '.join(DEMAND_SCOPE)}: {', '.join(bad[:5])}") + " — never merged by a canary")
         return "out_of_scope"
-    done = merged_today(gh, repo_slug, today)
-    if len(done) >= DAILY_CAP:
-        say(f"D4 daily cap: {len(done)} demand PR(s) merged today ({', '.join(done)}); this one waits for tomorrow")
-        return "capped"
-    say(f"D4 daily cap free ({len(done)} merged today)")
     verdict, details = quotes_verdict(base, fetch=fetch, repo=repo)
     if verdict == check_quotes.FAIL:
         say(f"D5 quotes FAIL: {len(details)} quote(s) not on any cited page")
