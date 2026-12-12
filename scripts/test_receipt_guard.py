@@ -87,12 +87,17 @@ def add_edge(repo, fid="uhf-expansion", board="m5cardputer-adv", name="Cardputer
     _commit(repo, f"feat(jr): tick — {fid}")
 
 
+def _host_skips_platformio(environ, have_platformio: bool) -> bool:
+    """Only a host with no `CI` variable at all and no PlatformIO skips (lane BLOCK on #2731 round 12: `CI=` is CI)."""
+    return not have_platformio and "CI" not in environ
+
+
 @pytest.fixture(autouse=True)
 def _platformio_or_skip(monkeypatch):
     """E3 runs the pinned PlatformIO (jr/requirements-claims.txt). CI installs it and runs every case (a missing
     install fails there: `CI` is set); a host without it (the runner's keyless review run, a laptop) skips the cases
     that reach PlatformIO, with the reason, instead of failing them."""
-    if importlib.util.find_spec("platformio") is None and not os.environ.get("CI"):
+    if _host_skips_platformio(os.environ, importlib.util.find_spec("platformio") is not None):
         def skip(*_a, **_k):
             pytest.skip("PlatformIO 6.2.0 (jr/requirements-claims.txt) is not installed on this host; CI installs it")
         monkeypatch.setattr(rg, "_resolved", skip)
@@ -616,3 +621,43 @@ def test_without_platformio_there_is_no_verdict(repo, monkeypatch):
     with pytest.raises(rg.Unreadable, match="PlatformIO is not installed"):
         rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda u: None, raw_bytes=raw_bytes,
                  catalog=CATALOG)
+
+
+# --- lane BLOCK on #2731 round 12: any option two files set picks the board by glob order; a probe timeout --------
+
+def test_an_env_whose_extends_two_files_set_is_refused(repo):
+    """boards/a.ini and boards/b.ini both set [env:demo] extends; the file read last picks the base, so the board. The
+    probe holds for the winning base and no `board` has two owners: the order rule over every option refuses it."""
+    root = ("[platformio]\nextra_configs =\n  boards/a.ini\n  boards/b.ini\n\n"
+            "[base_c6]\nboard = m5stack-nanoc6\n\n[base_s3]\nboard = m5stack-cardputer\n")
+    files = {"platformio.ini": root, "boards/a.ini": "[env:demo]\nextends = base_s3\n",
+             "boards/b.ini": "[env:demo]\nextends = base_c6\n"}
+    problems, _, _ = e3(repo, [BLOB + "platformio.ini#L7"], files)
+    _e3_only(problems, "platformio.ini line 7 `board = m5stack-nanoc6` is not the board PlatformIO resolves for any env")
+
+
+def test_a_platformio_option_two_loaded_files_set_refuses_the_whole_config(repo):
+    files = {"platformio.ini": INCLUDES, SUB_PATH: "[platformio]\nextra_configs = more/*.ini\n\n" + SUB_INI}
+    problems, _, _ = e3(repo, [BLOB + SUB_PATH + "#L5"], files)
+    _e3_only(problems, "refused whole: [platformio] extra_configs in ['boards/nanoc6/nanoc6.ini', 'platformio.ini']")
+
+
+def test_a_probe_that_times_out_is_no_verdict(repo, monkeypatch):
+    widen(repo, rows=(("socs", SUB),))
+    api, raw_bytes, _ = world({"platformio.ini": INCLUDES, SUB_PATH: SUB_INI})
+    real, seen = rg.claims_pio.resolve_project, []
+    def resolve(project, *a, **k):
+        seen.append(project)
+        if len(seen) > 1:                                    # the first resolution answers, the probe does not
+            raise rg.subprocess.TimeoutExpired("platformio", 120)
+        return real(project, *a, **k)
+    monkeypatch.setattr(rg.claims_pio, "resolve_project", resolve)
+    with pytest.raises(rg.Unreadable, match="did not answer"):
+        rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda u: None, raw_bytes=raw_bytes,
+                 catalog=CATALOG)
+
+
+@pytest.mark.parametrize("environ, have, skips", [({}, False, True), ({"CI": ""}, False, False),
+                                                  ({"CI": "true"}, False, False), ({}, True, False)])
+def test_only_a_host_with_no_ci_variable_and_no_platformio_skips(environ, have, skips):
+    assert _host_skips_platformio(environ, have) is skips

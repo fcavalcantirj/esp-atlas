@@ -223,6 +223,8 @@ def _boards(project: Path) -> dict:
         res = claims_pio.resolve_project(project)
     except RuntimeError:
         return {}
+    except subprocess.TimeoutExpired as e:                    # the probe's timeout is the first resolution's: no verdict
+        raise Unreadable(f"PlatformIO did not answer for a probe of {project.name}") from e
     return {env: e["board"].strip() for env, e in (res.get("envs") or {}).items() if isinstance(e.get("board"), str)}
 
 
@@ -232,7 +234,8 @@ def _resolved(slug: str, sha: str, meta: dict, cited: list[tuple[str, int]], api
     Every `.ini` of the commit's tree is copied (claims_pio_sources.fetch_project_at: a truncated tree, a symlink or
     no root platformio.ini is `refused`) and every other file of the tree is an empty placeholder, so the pinned
     PlatformIO's glob sees the real tree (claims_pio.resolve_project). The project is `refused` whole when its
-    structural [platformio] options interpolate or reach outside the tree (claims_pio), when PlatformIO loads a
+    structural [platformio] options interpolate or reach outside the tree (claims_pio), when two loaded files set
+    the same [platformio] option (which files load would follow the host's glob order), when PlatformIO loads a
     file that is not a copied config (a placeholder: its real content was never read), or when a loaded file has a
     lone carriage return (GitHub's line numbers and PlatformIO's would differ). Then each cited `board =` line is
     swapped to PROBE and the project resolved again: `probes[(file, line)]` is every env's board after the swap."""
@@ -241,7 +244,7 @@ def _resolved(slug: str, sha: str, meta: dict, cited: list[tuple[str, int]], api
         return files[key]
     if importlib.util.find_spec("platformio") is None:
         raise Unreadable("PlatformIO is not installed (pip install -r jr/requirements-claims.txt)")
-    out = {"refused": "", "loaded": [], "envs": {}, "owners": {}, "texts": {}, "probes": {}}
+    out = {"refused": "", "loaded": [], "envs": {}, "file_options": {}, "texts": {}, "probes": {}}
     files[key] = out
     http = _Http(api, raw_bytes)
     with tempfile.TemporaryDirectory(prefix="receipt-guard-pio-") as tmp:
@@ -269,16 +272,13 @@ def _resolved(slug: str, sha: str, meta: dict, cited: list[tuple[str, int]], api
         out["texts"] = {rel: (dest / rel).read_bytes().decode("utf-8", "replace")   # bytes: no newline translation
                         for rel in res["loaded"] if rel in copied}
         whole = (claims_pio._structural_inputs(res) + claims_pio._outside_tree(res)
+                 + claims_pio._order_conflicts(res, ["platformio"])      # which files load is the host's then
                  + [f"PlatformIO loads {rel}, which is not a config file" for rel in res["loaded"] if rel not in copied]
                  + [f"{rel} has a lone carriage return" for rel, t in out["texts"].items() if re.search(r"\r(?!\n)", t)])
         if whole:
             out["refused"] = f"the build config is refused whole: {whole[0]}"
             return out
-        out["loaded"], out["envs"] = res["loaded"], res["envs"]
-        for rel, pairs in (res.get("file_options") or {}).items():
-            for sec, opt in pairs:
-                if opt == "board":
-                    out["owners"].setdefault(sec, set()).add(rel)
+        out["loaded"], out["envs"], out["file_options"] = res["loaded"], res["envs"], res.get("file_options") or {}
         for file, n in cited:
             text_lines = out["texts"].get(file, "").split("\n")
             bl = _BOARD_LINE.match(text_lines[n - 1]) if file in out["texts"] and 1 <= n <= len(text_lines) else None
@@ -301,9 +301,10 @@ def _effective_line(pio: dict, file: str, n: int) -> tuple[str | None, str]:
 
     The line is a `board = <id>` line of a file PlatformIO loads, and some env E resolves `board` to that id, with:
     swapping that one line to PROBE makes E resolve PROBE (PlatformIO itself reads the line as E's board: never a
-    continuation, a superseded line or another section's option; lane BLOCK on #2731 round 11); no section E uses
-    has its `board` set in two loaded files (glob returns files in the host's order, so the winner would be the
-    host's); nothing env-, time- or caller-dependent reaches E's board (claims_pio._external)."""
+    continuation, a superseded line or another section's option; lane BLOCK on #2731 round 11); no option of any
+    section E uses is set in two loaded files (claims_pio._order_conflicts: glob returns files in the host's order,
+    so a second `board`, or an `extends` that picks another base, would make the board the host's; round 12);
+    nothing env-, time- or caller-dependent reaches E's board (claims_pio._external)."""
     if pio["refused"]:
         return None, pio["refused"]
     if file not in pio["loaded"] or file not in pio["texts"]:
@@ -318,7 +319,7 @@ def _effective_line(pio: dict, file: str, n: int) -> tuple[str | None, str]:
             continue
         if probe.get(env) != PROBE:
             continue
-        if any(len(pio["owners"].get(s, ())) > 1 for s in e.get("sections") or []) or claims_pio._external(e):
+        if claims_pio._order_conflicts(pio, e.get("sections") or []) or claims_pio._external(e):
             continue
         return board, env
     return None, f"{file} line {n} `board = {board}` is not the board PlatformIO resolves for any env"

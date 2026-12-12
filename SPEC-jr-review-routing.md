@@ -359,13 +359,15 @@ phase 2.
     or no root `platformio.ini` is a refusal), every other file is an empty placeholder so glob sees the real
     tree, and the pinned PlatformIO (`jr/requirements-claims.txt`) resolves the project hermetic
     (`jr/claims_pio.resolve_project`). The whole config is refused when a structural `[platformio]` option
-    interpolates or reaches outside the tree (`claims_pio`), when PlatformIO loads a file that is not a copied
+    interpolates or reaches outside the tree (`claims_pio`), when two loaded files set the same `[platformio]` option
+    (which files load would follow the host's glob order), when PlatformIO loads a file that is not a copied
     config (its real content was never read), or when a loaded file has a lone carriage return (GitHub's line
     numbers and PlatformIO's would differ). The cited line is a `board = <id>` line of a file PlatformIO loads, and
     some env resolves its board to that `<id>` with: swapping that one line to a probe value makes the env resolve
     the probe (PlatformIO reads the line as the env's board: never a value's continuation, a superseded line or
-    another section's option); no section the env uses has its `board` set in two loaded files (glob returns
-    files in the host's order, so the winner would be the host's); nothing env-, time- or caller-dependent reaches
+    another section's option); no option of any section the env uses is set in two loaded files
+    (`claims_pio._order_conflicts`: glob returns files in the host's order, so a second `board`, or an `extends`
+    that picks another base, would make the board the host's); nothing env-, time- or caller-dependent reaches
     the env's board (`claims_pio._external`). That `<id>`'s chip (`board_alias.resolve_token` against the catalog)
     is one of the added chips;
   - every added chip is proven by such a line.
