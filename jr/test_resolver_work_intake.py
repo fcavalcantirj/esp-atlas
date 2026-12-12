@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+
+import pytest
 from copy import deepcopy
 
 import demand_broker as broker
@@ -142,21 +144,39 @@ def _closed_gap(path, row, outcome, closed_on, report_date="2026-11-10"):
     (path / "research-queue.json").write_text(json.dumps(q))
 
 
+BIG = dict(LOW, missing=30)                                        # outranks ROW2 (17): only the hold keeps it back
+
+
 def test_a_gap_closed_rejected_or_abandoned_waits_the_queues_reopen_window_on_a_later_report(tmp_path):
     for outcome in ("rejected", "abandoned"):
         d = tmp_path / outcome
-        prepare(d, LOW, ROW2)                                     # LOW would start first by name AND is re-listed
+        prepare(d, BIG, ROW2)                                     # BIG starts first by boards missing AND is re-listed
         _closed_gap(d, LOW, outcome, closed_on="2026-11-15")
         out = reserve(d, new_resolver=True)                       # DAY = 2026-11-18: 3 days later
         assert out.action == rw.START and out.key == rw.resolver_key(prov(ROW2)), (outcome, out)
 
 
+@pytest.mark.parametrize("closed_on,window,held", [("2026-10-20", None, True), ("2026-10-19", None, False),
+                                                   ("not-a-date", None, True), ("2026-11-12", 5, False),
+                                                   ("2026-11-14", 5, True)],
+                         ids=["29-days-held", "30-days-work-again", "unreadable-date-holds", "queue-window-passed",
+                              "queue-window-holds"])
+def test_the_hold_ends_at_the_queues_reopen_window_and_an_unreadable_date_holds(tmp_path, closed_on, window, held):
+    prepare(tmp_path, BIG, ROW2)
+    _closed_gap(tmp_path, LOW, "rejected", closed_on=closed_on)
+    if window is not None:
+        q = json.loads((tmp_path / "research-queue.json").read_text())
+        (tmp_path / "research-queue.json").write_text(json.dumps({**q, "reopen_after_days": window}))
+    out = reserve(tmp_path, new_resolver=True)
+    assert out.action == rw.START and out.key == rw.resolver_key(prov(ROW2 if held else BIG)), out
+
+
 def test_after_the_reopen_window_or_after_a_delivery_the_gap_is_work_again(tmp_path):
     late = tmp_path / "late"
-    prepare(late, dict(LOW, missing=30), ROW2)
+    prepare(late, BIG, ROW2)
     _closed_gap(late, LOW, "rejected", closed_on="2026-10-15")    # 34 days before DAY: past the 30-day window
-    assert reserve(late, new_resolver=True).key == rw.resolver_key(prov(dict(LOW, missing=30)))
+    assert reserve(late, new_resolver=True).key == rw.resolver_key(prov(BIG))
     done = tmp_path / "done"
-    prepare(done, dict(LOW, missing=30), ROW2)
+    prepare(done, BIG, ROW2)
     _closed_gap(done, LOW, "delivered", closed_on="2026-11-17")   # the rest of a delivered gap is a new lifecycle
-    assert reserve(done, new_resolver=True).key == rw.resolver_key(prov(dict(LOW, missing=30)))
+    assert reserve(done, new_resolver=True).key == rw.resolver_key(prov(BIG))
