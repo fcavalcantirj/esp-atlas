@@ -536,6 +536,34 @@ def test_a_question_mark_in_a_file_name_is_cited_encoded_and_read_by_its_path(re
     assert ("raw", f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/dev%3Fold.ini") in calls
 
 
+@pytest.mark.parametrize("anchor", ["L\u0662", "L\uff12", "L0", "L02", "L2x", "l2"],
+                         ids=["arabic-indic-digit", "fullwidth-digit", "zero", "leading-zero", "trailing-text", "lowercase"])
+def test_a_line_anchor_github_does_not_select_is_refused_before_any_fetch(repo, anchor):
+    """GitHub selects a line by `#L<n>`, `n` ASCII digits with no leading zero; Python's `\\d` also takes `\u0662`
+    and `int` reads it as 2, so the receipt would name a line the link does not select (lane BLOCK on #2731 round 13)."""
+    problems, _, calls = e3(repo, [BLOB + SUB_PATH + "#" + anchor], {"platformio.ini": INCLUDES, SUB_PATH: SUB_INI})
+    _e3_only(problems, "is not a line of the firmware's own repository")
+    assert calls == [], calls
+
+
+def test_a_citation_naming_no_file_after_its_ref_is_refused_before_any_fetch(repo):
+    """`blob/main#L2` cannot be split into a ref and a file, so no fetch can prove it (lane BLOCK on #2731 round 13)."""
+    problems, _, calls = e3(repo, ["https://github.com/o/seed/blob/main#L2"], {"platformio.ini": INCLUDES})
+    _e3_only(problems, "names no file after its ref")
+    assert calls == [], calls
+
+
+@pytest.mark.parametrize("cited", ["main%2Fboards/nanoc6/nanoc6.ini", "main/boards%2fnanoc6/nanoc6.ini", "main%2Fplatformio.ini"],
+                         ids=["ref-separator", "lowercase-in-path", "no-literal-separator"])
+def test_a_path_separator_spelled_percent_2f_is_refused_before_any_fetch(repo, cited):
+    """A git path component never holds `/`, so `%2F` is only a second spelling of a separator, and which ref and file
+    GitHub opens for it is GitHub's guess, not the guard's (lane BLOCK on #2731 round 13, same class)."""
+    problems, _, calls = e3(repo, ["https://github.com/o/seed/blob/" + cited + "#L2"],
+                            {"platformio.ini": INCLUDES, SUB_PATH: SUB_INI})
+    _e3_only(problems, "spells a path separator as %2F")
+    assert calls == [], calls
+
+
 @pytest.mark.parametrize("spelled", ["nano\\tc6.ini", "nano\\nc6.ini", "nano\\rc6.ini", "nano%09c6.ini",
                                      "nano%0Ac6.ini", "nano%7Fc6.ini"],
                          ids=["tab", "line-feed", "carriage-return", "encoded-tab", "encoded-line-feed", "encoded-delete"])

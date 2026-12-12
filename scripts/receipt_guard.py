@@ -56,7 +56,9 @@ _RECEIPT = re.compile(r"Evidence check v(\d+) (PASS|UNCERTAIN|FAIL)")
 _RECIPE = re.compile(r"^data/recipes/([^/]+)/recipe\.md$")
 _OWNER_REPO = re.compile(r"^https?://github\.com/([^/]+)/([^/#?]+)")
 _FIRMWARE = re.compile(r"^data/firmware/[^/]+/firmware\.md$")
-_BLOB_LINE = re.compile(r"^https://github\.com/([^/]+/[^/]+)/blob/([^#?]+)#L(\d+)$")  # ref/path, no query: a `?` in a name is `%3F`
+# ref/path, no query (a `?` in a name is `%3F`); GitHub's line anchor is ASCII digits with no leading zero (`\d` also
+# takes U+0662, which `int` reads as 2: lane BLOCK on #2731 round 13)
+_BLOB_LINE = re.compile(r"^https://github\.com/([^/]+/[^/]+)/blob/([^#?]+)#L([1-9][0-9]*)\Z")
 _BOARD_LINE = re.compile(r"^\s*board\s*=\s*([A-Za-z0-9_.+-]+)\s*(?:[;#].*)?$")
 USER_AGENT = "esp-atlas-receipt-guard/1.0 (+https://github.com/fcavalcantirj/esp-atlas)"
 TIMEOUT = 15.0
@@ -374,6 +376,10 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, catalog: di
         b = _BLOB_LINE.match(url)
         if not b or b.group(1).lower() != own:
             return None, f"{url} is not a line of the firmware's own repository"
+        if "%2f" in b.group(2).lower():                       # a component never holds `/`: a second spelling
+            return None, f"{url} spells a path separator as %2F: which ref and file it opens is GitHub's guess"
+        if "/" not in b.group(2):                             # round 13: nothing to split into a ref and a file
+            return None, f"{url} names no file after its ref"
         try:                                                  # never a lossy decode: two spellings, one file
             rest = unquote(b.group(2), encoding="utf-8", errors="strict")
         except UnicodeDecodeError:

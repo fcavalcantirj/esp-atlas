@@ -351,7 +351,8 @@ phase 2.
     hand-made model of PlatformIO's includes, so the guard asks PlatformIO). First, before any fetch, the link
     itself: no control character, literal or percent-encoded (a browser drops a tab or line break from a link, so it
     would open another file); `https://github.com/<repo>/blob/<ref>/<path>#L<n>` with no query string (a `?` in a
-    file name is cited `%3F`); the record's own repository (one identity: the record's spelling); a path that
+    file name is cited `%3F`), `n` in ASCII digits with no leading zero (the anchor GitHub selects), a literal `/`
+    after the ref and no `%2F` anywhere (a path component never holds `/`, so `%2F` is a second spelling); the record's own repository (one identity: the record's spelling); a path that
     decodes as UTF-8 and is canonical (no empty, `.` or `..` component, no backslash). Then the default branch, the
     ref the producer derives at: every row cites it, read as a whole prefix (`release/v1` is one ref), and it is
     resolved to ONE commit (a ref that names no commit is a refusal), so every read is at that commit. At that
