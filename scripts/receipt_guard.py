@@ -52,7 +52,7 @@ _RECEIPT = re.compile(r"Evidence check v(\d+) (PASS|UNCERTAIN|FAIL)")
 _RECIPE = re.compile(r"^data/recipes/([^/]+)/recipe\.md$")
 _OWNER_REPO = re.compile(r"^https?://github\.com/([^/]+)/([^/#?]+)")
 _FIRMWARE = re.compile(r"^data/firmware/[^/]+/firmware\.md$")
-_BLOB_LINE = re.compile(r"^https://github\.com/([^/]+/[^/]+)/blob/([^#]+)#L(\d+)$")   # ref/path: split at the default branch
+_BLOB_LINE = re.compile(r"^https://github\.com/([^/]+/[^/]+)/blob/([^#?]+)#L(\d+)$")  # ref/path, no query: a `?` in a name is `%3F`
 _BOARD_LINE = re.compile(r"^\s*board\s*=\s*([A-Za-z0-9_.+-]+)\s*(?:[;#].*)?$")
 USER_AGENT = "esp-atlas-receipt-guard/1.0 (+https://github.com/fcavalcantirj/esp-atlas)"
 TIMEOUT = 15.0

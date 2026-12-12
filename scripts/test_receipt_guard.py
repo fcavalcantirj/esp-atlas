@@ -541,3 +541,27 @@ def test_a_default_branch_with_a_slash_is_read_whole(repo):
     assert problems == [], problems
     assert asked == ["repos/o/seed/commits/release%2Fv1"], asked
     assert any("esp32-c6 verified live" in ln for ln in lines), lines
+
+
+# --- lane BLOCK on #2731 round 8: a query string is never part of the cited path ---------------------------------
+
+def test_a_citation_with_a_query_string_is_refused_never_read_as_a_path(repo):
+    """`/blob/main/boards/dev?old.ini#L2` links `boards/dev` with query `old.ini`; reading the whole string as a path
+    would verify a file the link does not cite. The producer never writes a query, so a citation with one is refused;
+    a `?` in a file name is cited as `%3F`."""
+    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/boards/dev?old.ini#L2"),))
+    api, _ = fake_upstream()
+    files = {f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/dev%3Fold.ini": SUB_INI}
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
+                           raw=_upstream("[platformio]\nextra_configs = boards/*.ini\n", files), catalog=CATALOG)
+    _e3_only(problems, "https://github.com/o/seed/blob/main/boards/dev?old.ini#L2 is not a line of the firmware's own repository")
+
+
+def test_a_question_mark_in_a_file_name_is_cited_encoded_and_read_by_its_path(repo):
+    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/boards/dev%3Fold.ini#L2"),))
+    api, _ = fake_upstream()
+    files = {f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/dev%3Fold.ini": SUB_INI}
+    problems, lines = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
+                               raw=_upstream("[platformio]\nextra_configs = boards/*.ini\n", files), catalog=CATALOG)
+    assert problems == [], problems
+    assert any("esp32-c6 verified live" in ln and "boards/dev?old.ini#L2" in ln for ln in lines), lines

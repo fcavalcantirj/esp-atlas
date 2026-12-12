@@ -355,7 +355,8 @@ phase 2.
     line never come from two revisions of a moving branch; a ref that names no commit is a refusal. The repository
     is the record's own spelling of it (one identity, one commit), the cited path must decode as UTF-8 and be
     canonical (no empty, `.` or `..` component, no backslash or NUL) before any glob or fetch. Every row cites the
-    repository's default branch, the ref the producer derives at, read as a whole prefix (`release/v1` is one ref),
+    repository's default branch, the ref the producer derives at, read as a whole prefix (`release/v1` is one ref)
+    of a link with no query string (a `?` in a file name is cited `%3F`),
     so one commit proves all of it. The include check accepts the supported form only (`jr/derive.include_form`,
     shared by the producer): `/`-separated plain names and single-`*` names, the form every catalog firmware uses
     (measured 2026-12-12: 30 entries in 13 of 191), in which PlatformIO's `glob.glob(recursive=True)` is an exact
