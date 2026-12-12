@@ -1,0 +1,121 @@
+{
+ "calls": 7,
+ "errors": 0,
+ "fetched": "2026-12-12",
+ "notes": [],
+ "ref": "main",
+ "repo": "Kaayoos/ClawPal",
+ "resolved": {
+  "boards": [
+   "lcdwiki-es3c28p",
+   "m5stack-cores3"
+  ],
+  "socs": [],
+  "unresolved": [
+   "guition-4848s040",
+   "waveshare-2.8c",
+   "waveshare-4.3b",
+   "waveshare-5",
+   "waveshare-7-16mb",
+   "waveshare-7-8mb"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "clawpal-guition-4848s040.bin",
+    "release": "v0.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "guition-4848s040",
+   "url": "https://github.com/Kaayoos/ClawPal/releases/download/v0.16.0/clawpal-guition-4848s040.bin"
+  },
+  {
+   "extra": {
+    "asset": "clawpal-lcdwiki-es3c28p.bin",
+    "release": "v0.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "lcdwiki-es3c28p",
+   "url": "https://github.com/Kaayoos/ClawPal/releases/download/v0.16.0/clawpal-lcdwiki-es3c28p.bin"
+  },
+  {
+   "extra": {
+    "asset": "clawpal-m5stack-cores3.bin",
+    "release": "v0.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/Kaayoos/ClawPal/releases/download/v0.16.0/clawpal-m5stack-cores3.bin"
+  },
+  {
+   "extra": {
+    "asset": "clawpal-waveshare-2.8c.bin",
+    "release": "v0.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "waveshare-2.8c",
+   "url": "https://github.com/Kaayoos/ClawPal/releases/download/v0.16.0/clawpal-waveshare-2.8c.bin"
+  },
+  {
+   "extra": {
+    "asset": "clawpal-waveshare-4.3b.bin",
+    "release": "v0.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "waveshare-4.3b",
+   "url": "https://github.com/Kaayoos/ClawPal/releases/download/v0.16.0/clawpal-waveshare-4.3b.bin"
+  },
+  {
+   "extra": {
+    "asset": "clawpal-waveshare-5.bin",
+    "release": "v0.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "waveshare-5",
+   "url": "https://github.com/Kaayoos/ClawPal/releases/download/v0.16.0/clawpal-waveshare-5.bin"
+  },
+  {
+   "extra": {
+    "asset": "clawpal-waveshare-7-16mb.bin",
+    "release": "v0.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "waveshare-7-16mb",
+   "url": "https://github.com/Kaayoos/ClawPal/releases/download/v0.16.0/clawpal-waveshare-7-16mb.bin"
+  },
+  {
+   "extra": {
+    "asset": "clawpal-waveshare-7-8mb.bin",
+    "release": "v0.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "waveshare-7-8mb",
+   "url": "https://github.com/Kaayoos/ClawPal/releases/download/v0.16.0/clawpal-waveshare-7-8mb.bin"
+  }
+ ]
+}
