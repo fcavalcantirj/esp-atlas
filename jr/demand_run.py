@@ -53,6 +53,7 @@ import publish  # noqa: E402
 import pam_run  # noqa: E402
 import quote_run  # noqa: E402
 import resolver_run  # noqa: E402
+import universe_leads  # noqa: E402
 import research_queue  # noqa: E402
 import research_work as rw  # noqa: E402
 import review_routing  # noqa: E402
@@ -85,6 +86,7 @@ class RunResult:
     pam_receipt: dict = field(default_factory=dict)
     quotes: str = ""          # the hygiene source line (jr/quote_run.py)
     resolvers: str = ""       # the resolver class's source line (jr/resolver_run.py)
+    universe: str = ""        # the universe class's source line (jr/universe_leads.py)
     source_error: str = ""    # search failed, but independent PAM metadata may still have landed
 
     def line(self) -> str:
@@ -92,6 +94,7 @@ class RunResult:
                 + (f" · {self.pam}" if self.pam else "")
                 + (f" · {self.quotes}" if self.quotes else "")
                 + (f" · {self.resolvers}" if self.resolvers else "")
+                + (f" · {self.universe}" if self.universe else "")
                 + (f" · search deferred: {self.source_error}" if self.source_error else ""))
 
     def _head(self) -> str:
@@ -554,6 +557,49 @@ def _resolver_work(wt_path: Path, d: Decision, gh, now: datetime, repo_slug: str
     return "; ".join(w.line() for w in outs)
 
 
+def _universe_work(wt_path: Path, d: Decision, gh, now: datetime, repo_slug: str | None, *, git=None,
+                   mined_revision: str | None = None, fetch=None, universe=None, close: bool = True) -> str:
+    """The universe class's pass (2026-12-12, demand_broker.universe_pass): exhausted universe work with no remote
+    trace is settled `abandoned`, every live universe item is reconciled or resumed without holding the class, and
+    new board items start while fewer than UNIVERSE_MAX_LIVE are live (no daily cap). Each step lands exactly as
+    _reserve_work's single step does; a broker failure is reported on the run line, and a closure the broker
+    reported durable before it raised still lands."""
+    today = now.astimezone(timezone.utc).date().isoformat()
+    closures: list = []
+    _note_foreign(d, wt_path / DEMAND_RELDIR)
+    expected = None if d.base is None else {n: d.owned.get(n, d.base.get(n)) for n in PAIR}
+    try:
+        outs = demand_broker.universe_pass(wt_path / DEMAND_RELDIR, d.snap, gh=gh, today=today, repo_slug=repo_slug,
+                                           git=git, mined_revision=mined_revision, now=now, fetch=fetch,
+                                           writes=d.owned, expected=expected, closures=closures,
+                                           universe=universe, close=close)
+    except RunAbort:
+        raise
+    except Exception as e:  # noqa: BLE001
+        for closed in closures:
+            _note_work(d, closed)
+        return f"defer: broker error {type(e).__name__}: {e}"
+    for work in outs:
+        d.work_action = work.action
+        _note_work(d, work)
+    return "; ".join(w.line() for w in outs)
+
+
+def _read_universe(wt_path: Path, reader) -> tuple[dict | None, str]:
+    """(lead state, source line) of the universe class: the worktree's committed universe read against its own
+    catalog (jr/universe_leads.read). No reader, or a failed read, starts no new universe work; live work is still
+    recovered by the pass."""
+    if reader is None:
+        return None, ""
+    try:
+        state = reader(wt_path)
+        return state, f"universe {len(state['leads'])} lead(s)"
+    except RunAbort:
+        raise
+    except Exception as exc:  # noqa: BLE001 — a secondary source never blocks the rest
+        return None, f"universe deferred: {type(exc).__name__}: {str(exc)[:160]}"
+
+
 def _inconsistent_landing(demand_dir: Path, d: Decision, receipts_before: bytes | None) -> str:
     """Why this run must not publish: its queue holds a candidate closed by a closure beside a receipt,
     as it would land, still live for that work (the receipts write and the restore both failed), or "".
@@ -658,7 +704,8 @@ def _refresh_pam(wt_path: Path, d: Decision, res: RunResult, refresh, now: datet
 def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
         python: str = DEFAULT_DEMAND_PYTHON, telegram: bool = False, now: datetime | None = None,
         root: Path | None = None, repo_slug: str | None = None, auto_merge: bool = True,
-        pam_refresh=None, fetch=demand_closure.default_fetch, quote_refresh=None, resolver_refresh=None) -> RunResult:
+        pam_refresh=None, fetch=demand_closure.default_fetch, quote_refresh=None, resolver_refresh=None,
+        universe_reader=None) -> RunResult:
     now = now or datetime.now(timezone.utc)
     res = RunResult()
     wt = branch = None
@@ -720,6 +767,14 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
             fourth = _resolver_work(wt.path, decision, gh, now, repo_slug, new_resolver=decision.resolver_ready,
                                     close=not decision.work_closed, **closer)
             res.work = f"{res.work} · then {fourth}"
+        # The fifth pass is the universe class (2026-12-12, owner: "find new boards … ALL MUST BE AUTONOMOUS",
+        # "no cap."): registry boards the catalog lacks (jr/universe_leads.py over this worktree), one board per
+        # item, up to UNIVERSE_MAX_LIVE live at once.
+        universe, res.universe = _read_universe(wt.path, universe_reader)
+        if not res.source_error:
+            fifth = _universe_work(wt.path, decision, gh, now, repo_slug, universe=universe,
+                                   close=not decision.work_closed, **closer)
+            res.work = f"{res.work} · then {fifth}"
         if res.pam_receipt:
             revision = git("rev-parse", "HEAD")
             res.pam_receipt["runner_revision"] = ((getattr(revision, "stdout", "") or "").strip()
@@ -783,7 +838,7 @@ def main(argv=None) -> int:
     r = run(python=os.environ.get("JR_DEMAND_PYTHON") or DEFAULT_DEMAND_PYTHON,
             telegram=args.telegram, auto_merge=not args.no_auto_merge,
             pam_refresh=pam_run.refresh_worktree, quote_refresh=quote_run.refresh_worktree,
-            resolver_refresh=resolver_run.refresh_worktree)
+            resolver_refresh=resolver_run.refresh_worktree, universe_reader=universe_leads.read)
     print(r.line())
     if r.pam_receipt:
         print("PAM receipt: " + json.dumps(r.pam_receipt, sort_keys=True))

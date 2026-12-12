@@ -53,13 +53,18 @@ COVERED_GAP = "COVERED_OK"
 SOURCE_PAM = "pam_feed"
 SOURCE_QUOTE = "quote_check"               # scripts/check_quotes.py's FAIL on a record of main (daily report)
 SOURCE_RESOLVER = "gauge_gap"              # the data gauge's vendor × field gap (daily resolver report): CODE work, never a record
+SOURCE_UNIVERSE = "board_universe"         # a registry board the catalog lacks (data/board_universe.json, jr/universe_leads.py)
 
 # One daily work slot PER SOURCE CLASS (decision 2026-11-08): search demand (GSC/GA4) and PAM market
 # leads each start at most MAX_NEW_PER_DAY new items a day and each recover their own live item, so a
 # day with new search demand still starts one feed lead. plan_work(source_class=...) narrows a pass to
 # one class; without it the single shared budget of before applies (direct callers, older tests).
+# The universe class has NO daily cap (owner, 2026-12-12: "no cap."): at most UNIVERSE_MAX_LIVE of its items
+# are live at once, the coding runs a day jr/providers.json allows (3 OpenAI + 3 subscription, shared).
 CLASS_SEARCH, CLASS_PAM, CLASS_HYGIENE, CLASS_RESOLVER = "search", "pam", "hygiene", "resolver"
-CLASSES = {CLASS_SEARCH, CLASS_PAM, CLASS_HYGIENE, CLASS_RESOLVER}
+CLASS_UNIVERSE = "universe"
+CLASSES = {CLASS_SEARCH, CLASS_PAM, CLASS_HYGIENE, CLASS_RESOLVER, CLASS_UNIVERSE}
+UNIVERSE_MAX_LIVE = 3
 
 
 def class_of(source) -> str:
@@ -69,6 +74,8 @@ def class_of(source) -> str:
         return CLASS_PAM
     if source == SOURCE_RESOLVER:
         return CLASS_RESOLVER
+    if source == SOURCE_UNIVERSE:
+        return CLASS_UNIVERSE
     return CLASS_HYGIENE if source == SOURCE_QUOTE else CLASS_SEARCH
 
 
@@ -106,6 +113,63 @@ def resolver_key(prov: dict) -> str:
 
 def resolver_term(prov: dict) -> str:
     return f"resolver {prov['vendor']} {prov['field']}"
+
+
+# --- the board_universe source (class universe, 2026-12-12) -------------------------------------------------
+# A pioarduino registry board the catalog lacks (jr/universe_leads.py) is one BOARD item for the executor: the
+# lead's fields are hints, the vendor's primary sources are the only citations. The provenance is the lead, the
+# universe's date and pinned registry source, and the run date the item was listed for work, which the key
+# carries (a later lifecycle of the same board is a new key, as search work's opening date is).
+
+_UNIVERSE_PROVENANCE = {"lead", "generated", "registry", "listed_on"}
+_UNIVERSE_LEAD = {"source_key", "entries", "name_hint", "chip_hint", "vendor_hint", "brand", "page", "registry_url"}
+_UNIVERSE_REGISTRY = {"name", "repo", "ref", "url", "fetched"}
+_UNIVERSE_ENTRY = re.compile(r"pioarduino:[A-Za-z0-9][A-Za-z0-9._+-]*")
+
+
+def _hint(value, limit: int = 160) -> bool:
+    return _text(value) and len(value) <= limit and not any(ord(c) < 32 for c in value)
+
+
+def _http_url(value, *, https_only: bool = False) -> bool:
+    schemes = ("https://",) if https_only else ("https://", "http://")
+    return (isinstance(value, str) and len(value) <= 2048 and not any(c.isspace() for c in value)
+            and value.startswith(schemes) and len(value) > len("https://"))
+
+
+def readable_universe_provenance(value) -> bool:
+    """A universe item's provenance exactly as jr/universe_leads.provenance writes it. Anything else fails closed."""
+    if not isinstance(value, dict) or set(value) != _UNIVERSE_PROVENANCE:
+        return False
+    lead, registry = value.get("lead"), value.get("registry")
+    if not (isinstance(lead, dict) and set(lead) == _UNIVERSE_LEAD
+            and isinstance(registry, dict) and set(registry) == _UNIVERSE_REGISTRY):
+        return False
+    entries = lead.get("entries")
+    return (isinstance(entries, list) and bool(entries) and all(isinstance(e, str) and _UNIVERSE_ENTRY.fullmatch(e)
+                                                                  for e in entries)
+            and entries == sorted(set(entries)) and lead.get("source_key") == entries[0]
+            and _hint(lead.get("name_hint")) and _hint(lead.get("chip_hint")) and _hint(lead.get("vendor_hint"))
+            and (lead.get("brand") is None or _hint(lead.get("brand")))
+            and _http_url(lead.get("page")) and _http_url(lead.get("registry_url"), https_only=True)
+            and all(_hint(registry.get(f), 2048) for f in _UNIVERSE_REGISTRY) and _date(registry.get("fetched")) is not None
+            and _date(value.get("generated")) is not None and _date(value.get("listed_on")) is not None)
+
+
+def universe_key(prov: dict) -> str:
+    """`universe-<24 hex>` of the lead's universe key and the day it was listed for work."""
+    digest = hashlib.sha256(f"{prov['lead']['source_key']}\n{prov['listed_on']}".encode()).hexdigest()
+    return f"universe-{digest[:24]}"
+
+
+def universe_term(prov: dict) -> str:
+    return prov["lead"]["name_hint"]
+
+
+def universe_provenance(state: dict, lead: dict, listed_on: str) -> dict:
+    """A universe candidate's provenance: one lead of jr/universe_leads.py's state, listed for work on `listed_on`."""
+    return {"lead": copy.deepcopy(lead), "generated": state["generated"], "registry": copy.deepcopy(state["registry"]),
+            "listed_on": listed_on}
 
 
 # --- the quote_check source (class hygiene, 2026-11-17) --------------------------------------------
@@ -148,7 +212,7 @@ def default_verification_kind(candidate: dict) -> str:
     keeps the exact public search of its term. The judge itself (verify_resolution) still reads a
     validation without a kind as catalog_search, as every validation written before 2026-11-08 was."""
     source = candidate.get("source") if isinstance(candidate, dict) else None
-    if source == SOURCE_PAM:
+    if source in (SOURCE_PAM, SOURCE_UNIVERSE):       # a missing board, as a PAM lead (2026-12-12)
         return KIND_CATALOG_PART
     if source == SOURCE_RESOLVER:
         return KIND_RESOLVER_LIVE
@@ -181,10 +245,10 @@ def work_key(term: str, opening_date: str) -> str:
 
 
 # Every key the broker mints, one pattern (2026-11-27): search work_key (16 hex), pam_leads.work_key (pam-),
-# quote_key (fix-) and resolver_key (resolver-). The operator's launcher reads it through
+# quote_key (fix-), resolver_key (resolver-) and universe_key (universe-, 2026-12-12). The operator's launcher reads it through
 # `work_record.py launchable`, never a copy: a copy in the launcher accepted only the first two shapes and
 # skipped the first resolver and quote items as unsafe (2026-11-27 16:20Z).
-KEY_RE = re.compile(r"[0-9a-f]{16}|(?:pam|fix|resolver)-[0-9a-f]{24}")
+KEY_RE = re.compile(r"[0-9a-f]{16}|(?:pam|fix|resolver|universe)-[0-9a-f]{24}")
 
 
 def safe_key(key) -> bool:
@@ -205,6 +269,9 @@ def candidate_key(candidate: dict) -> str | None:
     if candidate.get("source") == SOURCE_RESOLVER:
         prov = candidate.get("resolver")
         return resolver_key(prov) if readable_resolver_provenance(prov) else None
+    if candidate.get("source") == SOURCE_UNIVERSE:
+        prov = candidate.get("universe")
+        return universe_key(prov) if readable_universe_provenance(prov) else None
     term, opening = candidate.get("term"), opened_on(candidate)
     return work_key(term, opening) if term_key(term) and _date(opening) else None
 
@@ -306,6 +373,11 @@ def _readable_receipt(r) -> bool:
                 or r["key"] != resolver_key(r["resolver"])
                 or term_key(r.get("term")) != term_key(resolver_term(r["resolver"]))):
             return False
+    elif r.get("source") == SOURCE_UNIVERSE:
+        if ("window" in r or "metrics" in r or not readable_universe_provenance(r.get("universe"))
+                or r["key"] != universe_key(r["universe"])
+                or term_key(r.get("term")) != term_key(universe_term(r["universe"]))):
+            return False
     elif any(f in r and not check(r) for f, check in _SNAPSHOT_CHECKS.items()):
         return False
     if r.get("branch") != branch_for(r["key"]) or _date(r.get("started_on")) is None:
@@ -332,6 +404,7 @@ class Work:
     feed: dict = field(default_factory=dict)
     quote: dict = field(default_factory=dict)
     resolver: dict = field(default_factory=dict)
+    universe: dict = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -346,7 +419,7 @@ def _provenance(candidate: dict, own: list[dict]) -> dict:
     """The signal this work answers: the earliest receipt's snapshot when one was persisted (the
     queue refreshes window/counts daily, so the reservation's copy is the original), else the
     candidate's current fields."""
-    snapshots = sorted((r for r in own if (r.get("source") in (SOURCE_PAM, SOURCE_QUOTE, SOURCE_RESOLVER)
+    snapshots = sorted((r for r in own if (r.get("source") in (SOURCE_PAM, SOURCE_QUOTE, SOURCE_RESOLVER, SOURCE_UNIVERSE)
                         or all(f in r for f in _SNAPSHOT_CHECKS))), key=lambda r: r["started_on"])
     row = snapshots[0] if snapshots else candidate
     if row.get("source") == SOURCE_PAM:
@@ -358,6 +431,9 @@ def _provenance(candidate: dict, own: list[dict]) -> dict:
     if row.get("source") == SOURCE_RESOLVER:
         return {"source": SOURCE_RESOLVER, "window": None, "metrics": None,
                 "resolver": copy.deepcopy(row.get("resolver"))}
+    if row.get("source") == SOURCE_UNIVERSE:
+        return {"source": SOURCE_UNIVERSE, "window": None, "metrics": None,
+                "universe": copy.deepcopy(row.get("universe"))}
     return {"source": row.get("source"), "window": _window(row), "metrics": _metrics(row)}
 
 
@@ -385,6 +461,10 @@ def _work(candidate: dict, receipts: list[dict]) -> Work | None:
     elif prov["source"] == SOURCE_RESOLVER:
         if ("window" in candidate or "metrics" in candidate or not readable_resolver_provenance(prov["resolver"])
                 or key != resolver_key(prov["resolver"]) or term_key(term) != term_key(resolver_term(prov["resolver"]))):
+            return None
+    elif prov["source"] == SOURCE_UNIVERSE:
+        if ("window" in candidate or "metrics" in candidate or not readable_universe_provenance(prov["universe"])
+                or key != universe_key(prov["universe"]) or term_key(term) != term_key(universe_term(prov["universe"]))):
             return None
     elif not (_text(prov["source"]) and prov["window"] and prov["metrics"]):
         return None
@@ -492,8 +572,9 @@ def plan_work(queue: dict, receipts: list[dict], today: str, *, remote_complete:
     reconciled, only its candidates may start, and the daily cap counts that class's starts; the
     fail-closed checks over the whole pair (unreadable receipts, unknown statuses, orphans,
     inconsistent closures) still block every class. None keeps the single shared budget. `skip` names live
-    work this run already reconciled and found PENDING: it stays live and held, but is not planned again, so
-    the next live item of the class is reconciled (the resolver pass, 2026-12-05)."""
+    work this run already reconciled and found PENDING (or resumed: the universe pass, 2026-12-12): it stays live
+    and held, but is not planned again, so the next live item of the class is reconciled (the resolver pass,
+    2026-12-05). CLASS_UNIVERSE has no daily cap; it starts nothing while UNIVERSE_MAX_LIVE of its items are live."""
     if source_class is not None and source_class not in CLASSES:
         raise ValueError(f"unknown work source class {source_class!r}: one of {sorted(CLASSES)}")
     if _date(today) is None:
@@ -532,8 +613,8 @@ def plan_work(queue: dict, receipts: list[dict], today: str, *, remote_complete:
         action = _existing_action(c, own, today)
         if action == EXHAUSTED:
             continue                           # neither resumed nor startable; _naming reports it
-        if action == RECONCILE and work.key in skip:
-            continue                           # reconciled this run, still pending: held, never re-planned
+        if action in (RECONCILE, RESUME) and work.key in skip:
+            continue                           # reconciled (or resumed) this run, still pending: held, never re-planned
         if action and in_class:
             return _naming(Plan(action, work, reason=f"existing work {work.key}"), rows, receipts, today,
                            source_class)
@@ -549,14 +630,21 @@ def plan_work(queue: dict, receipts: list[dict], today: str, *, remote_complete:
         return named(Plan(DEFER, reason="; ".join(detail)))
     if not startable:
         return named(Plan(NOOP, reason="no open candidate needs work"))
-    started = {r["key"] for r in receipts if r["started_on"] == today
-               and (source_class is None or class_of(r.get("source")) == source_class)}
-    if len(started) >= MAX_NEW_PER_DAY:
-        which = f" {source_class}" if source_class else ""
-        return named(Plan(DEFER, reason=f"daily cap of {MAX_NEW_PER_DAY} new{which} work item(s) reached"))
+    if source_class == CLASS_UNIVERSE:         # no daily cap (owner, 2026-12-12): a bound on live items instead
+        live = {r["key"] for r in receipts if r["state"] not in TERMINAL_STATES
+                and class_of(r.get("source")) == CLASS_UNIVERSE}
+        if len(live) >= UNIVERSE_MAX_LIVE:
+            return named(Plan(DEFER, reason=f"live cap of {UNIVERSE_MAX_LIVE} universe work item(s) reached"))
+    else:
+        started = {r["key"] for r in receipts if r["started_on"] == today
+                   and (source_class is None or class_of(r.get("source")) == source_class)}
+        if len(started) >= MAX_NEW_PER_DAY:
+            which = f" {source_class}" if source_class else ""
+            return named(Plan(DEFER, reason=f"daily cap of {MAX_NEW_PER_DAY} new{which} work item(s) reached"))
     startable.sort(key=lambda cw: (cw[1].branch not in prefer, cw[1].source == SOURCE_PAM,
                                   cw[1].phase != PHASE_AUTHOR,  # search demand before market leads
-                                  -_resolver_missing(cw[0])))   # resolver gaps: most boards missing first
+                                  -_resolver_missing(cw[0]),    # resolver gaps: most boards missing first
+                                  _universe_unbranded(cw[0])))  # universe leads: a catalog brand's first
     return named(Plan(START, startable[0][1], reason="new work"))
 
 
@@ -567,6 +655,14 @@ def _resolver_missing(candidate: dict) -> int:
     prov = candidate.get("resolver") if candidate.get("source") == SOURCE_RESOLVER else None
     missing = prov.get("missing") if isinstance(prov, dict) else None
     return missing if isinstance(missing, int) and not isinstance(missing, bool) else 0
+
+
+def _universe_unbranded(candidate: dict) -> bool:
+    """A universe lead whose vendor names no catalog brand (SPEC "Universe work", order); False for any other
+    source. With the queue's term order behind it, the plan starts leads in jr/universe_leads.py's order."""
+    prov = candidate.get("universe") if candidate.get("source") == SOURCE_UNIVERSE else None
+    lead = prov.get("lead") if isinstance(prov, dict) else None
+    return isinstance(lead, dict) and lead.get("brand") is None
 
 
 def _naming(plan: Plan, rows: list[dict], receipts: list[dict], today: str, source_class: str | None) -> Plan:
@@ -755,6 +851,8 @@ def verify_resolution(candidate: dict, pr: dict, observed_receipt: dict, today: 
                 "source": work.source}
     if work.source == SOURCE_PAM:
         evidence["feed"] = copy.deepcopy(work.feed)
+    elif work.source == SOURCE_UNIVERSE:
+        evidence["universe"] = copy.deepcopy(work.universe)
     elif work.window is not None:      # resolver and quote work carry no GSC window (dict(None) raised, 2026-12-05)
         evidence.update(window=dict(work.window), metrics=work.metrics)
     evidence.update({f: copy.deepcopy(observed_receipt[f]) for f in fields})
