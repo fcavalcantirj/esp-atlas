@@ -166,9 +166,10 @@ star is that none of this needs a person, so each becomes a CI job a PR must pas
   every job it needs is green (schema, tests, jr-tests, quotes, demand-guard, jr-pr-guard, g2-guard,
   ledger-guard), `jr/autonomy.json` has `demand_automerge: true` (turned on by a reviewed PR) AND the
   repository variable `JR_DEMAND_AUTOMERGE` is not `0` (the kill switch, no PR needed), the quotes check
-  re-run on the changed records has no FAIL and no INCONCLUSIVE, and no other `jr/research-*` PR merged
-  today (UTC), the job marks the PR ready and requests `gh pr merge --auto --match-head-commit <head>`: the
-  merge lands only when every required check is green at exactly that head. A quote FAIL gets a PR comment
+  re-run on the changed records has no FAIL and no INCONCLUSIVE, the job marks the PR ready and requests
+  `gh pr merge --auto --match-head-commit <head>`: the merge lands only when every required check is green at
+  exactly that head. There is no daily limit (2026-12-12, owner: "no cap."; the old D4 let one `jr/research-*`
+  PR merge a UTC day, which capped every class, the universe class's new boards included, at one a day). A quote FAIL gets a PR comment
   naming the quote and the label `needs-human`; the receipt stays live, so the executor's next attempt
   fixes it (re-read the page, quote as written or omit). An INCONCLUSIVE page is re-checked on the next
   run. The 11:15Z `catalog_part` verification stays the recorded outcome. A person audits after the fact
