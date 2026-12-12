@@ -75,8 +75,6 @@ TAG_PINNED = ("apps/core/src/esp_atlas_core/__init__.py", "apps/core/src/esp_atl
               "jr/claims_pio_sources.py", "jr/ledger.py", "jr/memory.py", "jr/normalize.py", "jr/notify.py",
               "jr/pam_leads.py", "jr/pending_prs.py", "jr/publish.py", "jr/research_queue.py", "jr/research_work.py",
               "jr/review_routing.py", "jr/tools.py",
-              # scripts/receipt_guard.py's (2026-12-12): PlatformIO's extra_configs, read the way the producer reads them
-              "jr/derive.py", "jr/budget.py",
               # scripts/check_lab.py's (the hardware lab, 2026-11-30): the image validator and the capped fetch
               "jr/esp_image.py", "jr/safe_fetch.py",
               # the vendor × field extractors the resolver lane adds (jr/board_backfill imports them): a directory, so a

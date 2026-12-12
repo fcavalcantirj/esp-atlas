@@ -88,23 +88,34 @@ def add_edge(repo, fid="uhf-expansion", board="m5cardputer-adv", name="Cardputer
 SHA = "a" * 40          # what the fake upstream resolves every branch ref to (a widening is read at one commit)
 
 
+def _tree(paths):
+    return {"truncated": False, "tree": [{"path": p, "type": "blob", "mode": "100644", "sha": "b" * 40} for p in paths]}
+
+
 def fake_upstream(description="", readme="", pio="", assets=()):
     def api(path):
         if "/commits/" in path:
             return {"sha": SHA}
+        if "/git/trees/" in path:
+            return _tree(["platformio.ini", "README.md"])
         if path.endswith("/readme"):
             return {"content": base64.b64encode(readme.encode()).decode()}
         if "/releases" in path:
             return [{"assets": [{"name": a} for a in assets]}]
-        return {"description": description, "default_branch": "main"}
+        return {"description": description, "default_branch": "main", "id": 7, "full_name": "o/seed"}
     def raw(url):
         return pio if url.endswith("platformio.ini") else None
     return api, raw
 
 
+def _bytes(raw):
+    """The guard's byte reader over a test's text reader."""
+    return lambda url: (lambda text: None if text is None else text.encode("utf-8"))(raw(url))
+
+
 def run(repo, **upstream):
     api, raw = fake_upstream(**upstream)
-    return rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=raw, catalog=CATALOG)
+    return rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=raw, raw_bytes=_bytes(raw), catalog=CATALOG)
 
 
 def test_a_pass_receipt_that_holds_live_makes_the_pr_eligible(repo):
@@ -254,7 +265,7 @@ def test_an_unreadable_cited_build_file_is_no_verdict(repo):
     def raw(url):
         raise rg.Unreadable(f"{url}: HTTP 503")
     with pytest.raises(rg.Unreadable):
-        rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=raw, catalog=CATALOG)
+        rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=raw, raw_bytes=raw, catalog=CATALOG)
 
 
 def _rewrite_seed(repo, old, new):
@@ -276,8 +287,9 @@ def test_a_board_line_in_documentation_is_not_build_evidence(repo):
     readme = "https://github.com/o/seed/blob/main/README.md#L5"
     widen(repo, rows=(("socs", readme),))
     api, _ = fake_upstream()
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda url: PIO, catalog=CATALOG)
-    _e3_only(problems, "README.md is neither the root platformio.ini nor a file its extra_configs includes")
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda url: PIO,
+                           raw_bytes=lambda url: PIO.encode(), catalog=CATALOG)
+    _e3_only(problems, "README.md is not a file PlatformIO loads")
 
 
 @pytest.mark.parametrize("old, new, why", [
@@ -304,8 +316,9 @@ def test_a_board_line_in_any_file_but_the_root_build_config_is_not_build_evidenc
     """Lane BLOCK on #2713 round 2: a stray docs/example.ini is not proven to take part in the build."""
     widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/docs/example.ini#L5"),))
     api, _ = fake_upstream()
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda url: PIO, catalog=CATALOG)
-    _e3_only(problems, "docs/example.ini is neither the root platformio.ini nor a file its extra_configs includes")
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda url: PIO,
+                           raw_bytes=lambda url: PIO.encode(), catalog=CATALOG)
+    _e3_only(problems, "docs/example.ini is not a file PlatformIO loads")
 
 
 def test_an_explicit_null_chip_list_on_the_base_record_is_a_refusal(repo):
@@ -331,279 +344,262 @@ def test_a_field_whose_yaml_type_changes_is_changed(repo):
     _e3_only(run(repo, pio=PIO)[0], "fields changed: revision")
 
 
-# --- a file the root platformio.ini includes through extra_configs is build configuration (2026-12-12) ----------
-# Tick PR #2730 widened bruceevolution (esp32, esp32-c5, esp32-c6) citing boards/CYD-2432S028/CYD-2432S028.ini#L13
-# and two more per-board files; the upstream's root platformio.ini has `extra_configs = boards/*.ini boards/*/*.ini`,
-# PlatformIO merges those files into the project, and jr/derive.py read them that way. The guard refused all three
-# ("not the repository's root platformio.ini"), so the PR could only wait for its 72 h timeout and come back.
+# --- a file PlatformIO loads through extra_configs is build configuration; PlatformIO itself decides (2026-12-12) --
+# The upstream at one commit: GitHub's API (the repo, the branch's commit, the tree) and the raw files. E3 runs the
+# pinned PlatformIO (jr/requirements-claims.txt) on a hermetic copy of the tree, as the receipt-guard job does.
 
-ROOT_URL = f"https://raw.githubusercontent.com/o/seed/{SHA}/platformio.ini"
-SUB = "https://github.com/o/seed/blob/main/boards/nanoc6/nanoc6.ini#L2"
-SUB_RAW = f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/nanoc6/nanoc6.ini"
+BLOB = "https://github.com/o/seed/blob/main/"
+SUB_PATH = "boards/nanoc6/nanoc6.ini"
+SUB = BLOB + SUB_PATH + "#L2"
 SUB_INI = "[env:nanoc6]\nboard = m5stack-nanoc6\n"
+INCLUDES = "[platformio]\nextra_configs =\n\tboards/*.ini\n\tboards/*/*.ini\n\n[env]\nframework = arduino\n"
 
 
-def _upstream(root: str, files: dict | None = None):
-    texts = {ROOT_URL: root, **(files or {})}
-    return lambda url: texts.get(url)
+def world(files: dict, branch="main", sha=SHA, tree=None):
+    """(api, raw_bytes, calls) for an upstream whose `branch` names `sha` and whose tree holds `files` (path: text)."""
+    calls = []
+    def api(path):
+        calls.append(("api", path))
+        if path == "repos/o/seed":
+            return {"default_branch": branch, "id": 7, "full_name": "o/seed"}
+        if path == f"repos/o/seed/commits/{rg.quote(branch, safe='')}":
+            return {"sha": sha}
+        if path == f"repos/o/seed/git/trees/{sha}?recursive=1":
+            return tree if tree is not None else _tree(files)
+        return None
+    def raw_bytes(url):
+        calls.append(("raw", url))
+        for p, text in files.items():
+            if url == f"https://raw.githubusercontent.com/o/seed/{sha}/{rg.quote(p, safe='/')}":
+                return text.encode("utf-8")
+        return None
+    return api, raw_bytes, calls
+
+
+def e3(repo, rows, files, **kw):
+    widen(repo, rows=tuple(("socs", u) for u in rows))
+    api, raw_bytes, calls = world(files, **kw)
+    problems, lines = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda url: None,
+                               raw_bytes=raw_bytes, catalog=CATALOG)
+    return problems, lines, calls
 
 
 def test_a_board_line_in_a_file_the_root_extra_configs_includes_is_build_evidence(repo):
-    widen(repo, rows=(("socs", SUB),))
-    api, _ = fake_upstream()
-    root = "[platformio]\nextra_configs =\n\tboards/*.ini\n\tboards/*/*.ini\n\n[env]\nframework = arduino\n"
-    problems, lines = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
-                               raw=_upstream(root, {SUB_RAW: SUB_INI}), catalog=CATALOG)
+    problems, lines, _ = e3(repo, [SUB], {"platformio.ini": INCLUDES, SUB_PATH: SUB_INI})
     assert problems == [], problems
-    assert any("esp32-c6 verified live" in ln and "boards/nanoc6/nanoc6.ini#L2" in ln for ln in lines), lines
+    assert any("esp32-c6 verified live" in ln and "boards/nanoc6/nanoc6.ini#L2" in ln and "PlatformIO env nanoc6" in ln
+               for ln in lines), lines
 
 
-@pytest.mark.parametrize("root", [
-    "[env:cardputer]\nboard = m5stack-cardputer\n",                                  # no extra_configs at all
-    "[platformio]\nextra_configs = variants/*.ini\n",                               # a glob that does not match
-    "[platformio]\nextra_configs = boards/*.ini\n",                                 # `*` never crosses `/`
-    None,                                                                             # no root platformio.ini (404)
-], ids=["no-extra-configs", "other-glob", "star-does-not-cross-slash", "no-root-file"])
-def test_an_ini_the_root_does_not_include_is_still_not_build_evidence(repo, root):
-    widen(repo, rows=(("socs", SUB),))
-    api, _ = fake_upstream()
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
-                           raw=_upstream(root, {SUB_RAW: SUB_INI}), catalog=CATALOG)
-    _e3_only(problems, "boards/nanoc6/nanoc6.ini is neither the root platformio.ini nor a file its extra_configs includes")
+@pytest.mark.parametrize("root, extra", [
+    ("[env]\nframework = arduino\n", {}),                                     # no extra_configs: nothing included
+    ("[platformio]\nextra_configs = boards/*.ini\n", {}),                     # a `*` is one name, not a directory chain
+    ("[platformio]\nextra_configs = boards/*/*.ini boards/*.ini\n", {}),      # one line, no ", ": ONE pattern
+    ("[platformio]\nextra_configs = boards/*/*.ini\n", {"boards/.hidden/x.ini": SUB_INI}),   # glob's hidden rule
+], ids=["no-include", "star-is-one-name", "space-is-not-a-separator", "control"])
+def test_a_file_platformio_does_not_load_is_not_build_evidence(repo, root, extra):
+    files = {"platformio.ini": root, SUB_PATH: SUB_INI, **extra}
+    problems, _, _ = e3(repo, [SUB], files)
+    if extra:                                                                  # the control: the include does load it
+        assert problems == [], problems
+    else:
+        _e3_only(problems, "boards/nanoc6/nanoc6.ini is not a file PlatformIO loads")
+
+
+def test_a_file_in_a_hidden_directory_is_not_loaded_by_a_wildcard(repo):
+    cited = BLOB + "boards/.archive/old.ini#L2"
+    problems, _, _ = e3(repo, [cited], {"platformio.ini": "[platformio]\nextra_configs = boards/*/*.ini\n",
+                                         "boards/.archive/old.ini": SUB_INI})
+    _e3_only(problems, "boards/.archive/old.ini is not a file PlatformIO loads")
+
+
+def test_a_recursive_include_is_followed_the_way_platformio_follows_it(repo):
+    cited = BLOB + "boards/m5/nanoc6/nanoc6.ini#L2"
+    problems, _, _ = e3(repo, [cited], {"platformio.ini": "[platformio]\nextra_configs = boards/**/*.ini\n",
+                                         "boards/m5/nanoc6/nanoc6.ini": SUB_INI})
+    assert problems == [], problems
 
 
 def test_documentation_is_never_build_evidence_even_under_a_catch_all_glob(repo):
-    readme = "https://github.com/o/seed/blob/main/README.md#L2"
-    widen(repo, rows=(("socs", readme),))
-    api, _ = fake_upstream()
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
-                           raw=_upstream("[platformio]\nextra_configs = *\n",
-                                         {f"https://raw.githubusercontent.com/o/seed/{SHA}/README.md": SUB_INI}),
-                           catalog=CATALOG)
-    _e3_only(problems, "README.md is neither the root platformio.ini nor a file its extra_configs includes")
+    """`extra_configs = *` makes PlatformIO read README.md as a config; its real content was never copied, so the
+    whole build config is refused, never judged on a placeholder."""
+    cited = BLOB + "README.md#L2"
+    problems, _, _ = e3(repo, [cited], {"platformio.ini": "[platformio]\nextra_configs = *\n", "README.md": SUB_INI})
+    _e3_only(problems, "PlatformIO loads README.md, which is not a config file")
+
+
+def test_a_non_ini_file_an_include_reaches_refuses_the_whole_config(repo):
+    """`boards/*` reaches boards/override.cfg, which may set the env's board again: PlatformIO loads it, the copy holds
+    only its placeholder, so no line of that config is proof."""
+    files = {"platformio.ini": "[platformio]\nextra_configs = boards/*\n", "boards/nanoc6.ini": SUB_INI,
+             "boards/override.cfg": "[env:nanoc6]\nboard = m5stack-cardputer\n"}
+    problems, _, _ = e3(repo, [BLOB + "boards/nanoc6.ini#L2"], files)
+    _e3_only(problems, "PlatformIO loads boards/override.cfg, which is not a config file")
 
 
 # --- lane BLOCK on #2731: one commit for every read, and the repository path, not its URL spelling -------------
 
 def test_a_widening_is_read_at_one_resolved_commit_never_through_the_moving_branch(repo):
-    """The root's include list and the cited file are read at the commit the ref resolves to once: if the branch moved
-    between two reads, an include from one revision and a board line from another could verify a chip neither has."""
-    widen(repo, rows=(("socs", SUB),))
-    api, _ = fake_upstream()
-    good_root = "[platformio]\nextra_configs = boards/*/*.ini\n"
-    texts = {ROOT_URL: "[env]\nframework = arduino\n", SUB_RAW: SUB_INI,                       # the commit: no include
-             "https://raw.githubusercontent.com/o/seed/main/platformio.ini": good_root,           # the branch, a read later
-             "https://raw.githubusercontent.com/o/seed/main/boards/nanoc6/nanoc6.ini": SUB_INI}
-    seen = []
-    def raw(url):
-        seen.append(url)
-        return texts.get(url)
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=raw, catalog=CATALOG)
-    _e3_only(problems, "boards/nanoc6/nanoc6.ini is neither the root platformio.ini nor a file its extra_configs includes")
-    widening = [u for u in seen if "/o/seed/" in u]
-    assert widening and all(f"/o/seed/{SHA}/" in u for u in widening), seen
+    problems, _, calls = e3(repo, [SUB], {"platformio.ini": INCLUDES, SUB_PATH: SUB_INI})
+    assert problems == [], problems
+    raws = [u for k, u in calls if k == "raw"]
+    assert raws and all(f"/o/seed/{SHA}/" in u for u in raws), raws
+    assert [u for k, u in calls if k == "api" and "/commits/" in u] == ["repos/o/seed/commits/main"]
 
 
 def test_a_ref_that_resolves_to_no_commit_is_a_refusal(repo):
     widen(repo, rows=(("socs", SUB),))
-    api, _ = fake_upstream()
-    gone = lambda path: None if "/commits/" in path else api(path)      # noqa: E731
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=gone,
-                           raw=_upstream("[platformio]\nextra_configs = boards/*/*.ini\n", {SUB_RAW: SUB_INI}), catalog=CATALOG)
+    api0, raw_bytes, _ = world({"platformio.ini": INCLUDES, SUB_PATH: SUB_INI})
+    api = lambda path: None if "/commits/" in path else api0(path)
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda u: None,
+                           raw_bytes=raw_bytes, catalog=CATALOG)
     _e3_only(problems, "o/seed@main resolves to no commit")
 
 
 def test_an_included_file_cited_by_its_url_spelling_is_matched_by_its_repository_path(repo):
-    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/boards/nano%2Busb.ini#L2"),))
-    api, _ = fake_upstream()
-    problems, lines = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
-                               raw=_upstream("[platformio]\nextra_configs = boards/nano+usb.ini\n",
-                                             {f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/nano%2Busb.ini": SUB_INI}),
-                               catalog=CATALOG)
+    problems, lines, calls = e3(repo, [BLOB + "boards/nano%2Busb.ini#L2"],
+                                {"platformio.ini": "[platformio]\nextra_configs = boards/nano+usb.ini\n",
+                                 "boards/nano+usb.ini": SUB_INI})
     assert problems == [], problems
     assert any("esp32-c6 verified live" in ln and "boards/nano+usb.ini#L2" in ln for ln in lines), lines
 
 
-# --- lane BLOCK on #2731 round 2: canonical paths, one repository identity, strict decoding ----------------------
+# --- lane BLOCK on #2731 rounds 2 and 11: every check of the link itself before ANY fetch -------------------------
 
 @pytest.mark.parametrize("cited", ["boards/../x.ini", "boards/%2E%2E/x.ini", "boards/./x.ini", "boards//x.ini",
                                    "boards/dev%00.ini"],
                          ids=["dotdot", "encoded-dotdot", "dot", "empty-component", "nul"])
-def test_a_noncanonical_cited_path_is_refused_before_any_glob_or_fetch(repo, cited):
-    widen(repo, rows=(("socs", f"https://github.com/o/seed/blob/main/{cited}#L2"),))
-    api, _ = fake_upstream()
-    seen = []
-    def raw(url):
-        seen.append(url)
-        return "[platformio]\nextra_configs = boards/*/*.ini boards/*.ini\n" if url == ROOT_URL else SUB_INI
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=raw, catalog=CATALOG)
-    e3 = [p for p in problems if p.startswith("E3")]
-    why = "holds a control character" if "%00" in cited else "is not a canonical repository path"   # NUL: round 10
-    assert len(e3) == 1 and why in e3[0], problems
-    assert not [u for u in seen if "/o/seed/" in u], seen                 # refused before any read of the widening
+def test_a_noncanonical_cited_path_is_refused_before_any_fetch(repo, cited):
+    problems, _, calls = e3(repo, [BLOB + cited + "#L2"], {"platformio.ini": INCLUDES})
+    why = "holds a control character" if "%00" in cited else "is not a canonical repository path"
+    _e3_only(problems, why)
+    assert calls == [], calls                                           # neither the API nor a raw file was asked
 
 
 def test_one_repository_spelled_two_ways_is_one_identity_and_one_commit(repo):
-    """Rows citing o/seed and O/Seed name one repository: one commit lookup, every read at that commit."""
-    widen(repo, socs=("esp32-c6", "esp32-s3", "esp32"),
-          rows=(("socs", SUB), ("socs", "https://github.com/O/Seed/blob/main/boards/devkit/devkit.ini#L2")))
-    api0, _ = fake_upstream()
-    lookups = []
-    def api(path):
-        if "/commits/" in path:
-            lookups.append(path)
-        return api0(path)
-    root = "[platformio]\nextra_configs = boards/*/*.ini\n"
-    files = {SUB_RAW: SUB_INI,
-             f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/devkit/devkit.ini": "[env:devkit]\nboard = esp32\n"}
-    problems, lines = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=_upstream(root, files), catalog=CATALOG)
+    problems, _, calls = e3(repo, [SUB, "https://github.com/O/Seed/blob/main/platformio.ini#L10"],
+                            {"platformio.ini": INCLUDES.replace("framework = arduino\n", "framework = arduino\n\n[env:c]\nboard = m5stack-nanoc6\n"),
+                             SUB_PATH: SUB_INI})
     assert problems == [], problems
-    assert len(lookups) == 1, lookups
-    assert any("esp32 verified live" in ln for ln in lines) and any("esp32-c6 verified live" in ln for ln in lines), lines
+    assert len([u for k, u in calls if k == "api" and "/commits/" in u]) == 1
 
 
 def test_a_cited_path_that_is_not_utf_8_is_refused_never_decoded_lossily(repo):
-    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/boards/caf%FF.ini#L2"),))
-    api, _ = fake_upstream()
-    texts = {ROOT_URL: "[platformio]\nextra_configs = boards/*.ini\n",
-             f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/caf%EF%BF%BD.ini": SUB_INI}
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda u: texts.get(u), catalog=CATALOG)
-    e3 = [p for p in problems if p.startswith("E3")]
-    assert len(e3) == 1 and "does not name a UTF-8 repository path" in e3[0], problems
+    problems, _, calls = e3(repo, [BLOB + "boards/%FF.ini#L2"], {"platformio.ini": INCLUDES})
+    _e3_only(problems, "does not name a UTF-8 repository path")
+    assert calls == []
 
-
-# --- lane BLOCK on #2731 round 3: one commit for the whole widening, and no hidden directory ----------------------
 
 def test_a_widening_citing_two_refs_is_refused_one_commit_must_prove_it_all(repo):
-    widen(repo, socs=("esp32-c6", "esp32-s3", "esp32"),
-          rows=(("socs", SUB), ("socs", "https://github.com/o/seed/blob/v1.0/boards/devkit/devkit.ini#L2")))
-    api, _ = fake_upstream()
-    root = "[platformio]\nextra_configs = boards/*/*.ini\n"
-    files = {SUB_RAW: SUB_INI, f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/devkit/devkit.ini": "[env:devkit]\nboard = esp32\n"}
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=_upstream(root, files), catalog=CATALOG)
-    e3 = [p for p in problems if p.startswith("E3")]
-    assert len(e3) == 1 and "does not cite the default branch main" in e3[0], problems
-
-
-def test_a_file_in_a_hidden_directory_is_not_included_by_a_wildcard(repo):
-    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/boards/.archive/old.ini#L2"),))
-    api, _ = fake_upstream()
-    files = {f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/.archive/old.ini": SUB_INI}
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
-                           raw=_upstream("[platformio]\nextra_configs = boards/*/*.ini\n", files), catalog=CATALOG)
-    _e3_only(problems, "boards/.archive/old.ini is neither the root platformio.ini nor a file its extra_configs includes")
-
-
-# --- lane BLOCK on #2731 round 4: the include check is glob's, component by component -----------------------------
-
-@pytest.mark.parametrize("include,cited,included", [
-    ("boards/*/*.ini", "boards/a/dev.ini", True),             # the supported form: names and single-`*` components
-    ("*_env.ini", "esp32_env.ini", True),
-    ("custom_*.ini", "custom_.ini", True),
-    ("user_setups/esp32/_esp32.ini", "user_setups/esp32/_esp32.ini", True),
-    ("boards/*.ini", "boards/sub/dev.ini", False),           # a `*` is one name, never a directory chain
-    ("boards/*/*.ini", "boards/.archive/old.ini", False),    # never a hidden name
-    # outside the form: the build config cannot be read whole, so no row of the firmware passes (None)
-    ("boards/**.ini", "boards/archive/old.ini", None), ("boards/**.ini", "boards/old.ini", None),
-    ("boards/[ab].ini", "boards/a.ini", None), ("boards/[ab].ini", "boards/[ab].ini", None),
-    ("boards/./*.ini", "boards/dev.ini", None), ("boards/*/**", "boards/a/dev.ini", None),
-    ("boards/*.ini/.", "boards/dev.ini", None), ("~boards/*.ini", "~boards/dev.ini", None),
-    ("x/../boards/*.ini", "boards/dev.ini", None),
-], ids=["two-stars-form", "env-suffix", "empty-star", "literal-path", "star-one-name", "hidden",
-        "starstar-in-name-no-cross", "starstar-in-name", "class-member", "class-literal", "dot-component",
-        "trailing-starstar", "terminal-dot", "tilde", "climb"])
-def test_the_include_check_accepts_only_the_supported_form(repo, include, cited, included):
-    widen(repo, rows=(("socs", f"https://github.com/o/seed/blob/main/{cited}#L2"),))
-    api, _ = fake_upstream()
-    files = {f"https://raw.githubusercontent.com/o/seed/{SHA}/{rg.quote(cited, safe='/')}": SUB_INI}
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
-                           raw=_upstream(f"[platformio]\nextra_configs = {include}\n", files), catalog=CATALOG)
-    if included:
-        assert problems == [], problems
-    elif included is None:
-        _e3_only(problems, f"extra_configs entry {include!r} is outside the supported form: the build config cannot be read whole")
-    else:
-        _e3_only(problems, f"{cited} is neither the root platformio.ini nor a file its extra_configs includes")
+    problems, _, _ = e3(repo, [SUB, "https://github.com/o/seed/blob/dev/boards/nanoc6/nanoc6.ini#L2"],
+                        {"platformio.ini": INCLUDES, SUB_PATH: SUB_INI})
+    _e3_only(problems, "does not cite the default branch main")
 
 
 def test_a_default_branch_with_a_slash_is_read_whole(repo):
-    """The producer cites the repository's default branch; the guard reads it as a whole prefix, so `release/v1` is
-    one ref, never `release` (lane BLOCK on #2731 round 7)."""
-    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/release/v1/boards/nanoc6/nanoc6.ini#L2"),))
-    api0, _ = fake_upstream()
-    asked = []
-    def api(path):
-        if path == "repos/o/seed":
-            return {"description": "", "default_branch": "release/v1"}
-        if "/commits/" in path:
-            asked.append(path)
-        return api0(path)
-    problems, lines = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
-                               raw=_upstream("[platformio]\nextra_configs = boards/*/*.ini\n", {SUB_RAW: SUB_INI}),
-                               catalog=CATALOG)
+    cited = "https://github.com/o/seed/blob/release/v1/boards/nanoc6/nanoc6.ini#L2"
+    problems, _, calls = e3(repo, [cited], {"platformio.ini": INCLUDES, SUB_PATH: SUB_INI}, branch="release/v1")
     assert problems == [], problems
-    assert asked == ["repos/o/seed/commits/release%2Fv1"], asked
-    assert any("esp32-c6 verified live" in ln for ln in lines), lines
+    assert ("api", "repos/o/seed/commits/release%2Fv1") in calls
 
-
-# --- lane BLOCK on #2731 round 8: a query string is never part of the cited path ---------------------------------
 
 def test_a_citation_with_a_query_string_is_refused_never_read_as_a_path(repo):
-    """`/blob/main/boards/dev?old.ini#L2` links `boards/dev` with query `old.ini`; reading the whole string as a path
-    would verify a file the link does not cite. The producer never writes a query, so a citation with one is refused;
-    a `?` in a file name is cited as `%3F`."""
-    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/boards/dev?old.ini#L2"),))
-    api, _ = fake_upstream()
-    files = {f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/dev%3Fold.ini": SUB_INI}
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
-                           raw=_upstream("[platformio]\nextra_configs = boards/*.ini\n", files), catalog=CATALOG)
-    _e3_only(problems, "https://github.com/o/seed/blob/main/boards/dev?old.ini#L2 is not a line of the firmware's own repository")
+    url = BLOB + "boards/dev?old.ini#L2"
+    problems, _, _ = e3(repo, [url], {"platformio.ini": "[platformio]\nextra_configs = boards/*.ini\n",
+                                      "boards/dev?old.ini": SUB_INI})
+    _e3_only(problems, f"{url} is not a line of the firmware's own repository")
 
 
 def test_a_question_mark_in_a_file_name_is_cited_encoded_and_read_by_its_path(repo):
-    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/boards/dev%3Fold.ini#L2"),))
-    api, _ = fake_upstream()
-    files = {f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/dev%3Fold.ini": SUB_INI}
-    problems, lines = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
-                               raw=_upstream("[platformio]\nextra_configs = boards/*.ini\n", files), catalog=CATALOG)
+    problems, lines, calls = e3(repo, [BLOB + "boards/dev%3Fold.ini#L2"],
+                                {"platformio.ini": "[platformio]\nextra_configs = boards/*.ini\n",
+                                 "boards/dev?old.ini": SUB_INI})
     assert problems == [], problems
-    assert any("esp32-c6 verified live" in ln and "boards/dev?old.ini#L2" in ln for ln in lines), lines
+    assert ("raw", f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/dev%3Fold.ini") in calls
 
 
-# --- lane BLOCK on #2731 round 10: an unreadable include list proves nothing; a control character is no path ------
-
-def test_a_root_line_is_refused_when_an_include_is_outside_the_supported_form(repo):
-    """`boards/**/*.ini` may include a file that sets `[env:demo] board` again; PlatformIO builds the override, so the
-    root's own board line is no proof while the include list cannot be read whole."""
-    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/platformio.ini#L5"),))
-    api, _ = fake_upstream()
-    root = "[platformio]\nextra_configs = boards/**/*.ini\n\n[env:demo]\nboard = m5stack-nanoc6\n"
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=_upstream(root), catalog=CATALOG)
-    _e3_only(problems, "extra_configs entry 'boards/**/*.ini' is outside the supported form: the build config cannot be read whole")
-
-
-def test_one_entry_outside_the_form_refuses_a_file_another_entry_includes(repo):
-    widen(repo, rows=(("socs", SUB),))
-    api, _ = fake_upstream()
-    root = "[platformio]\nextra_configs =\n  boards/*/*.ini\n  overrides/**/*.ini\n"
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
-                           raw=_upstream(root, {SUB_RAW: SUB_INI}), catalog=CATALOG)
-    _e3_only(problems, "extra_configs entry 'overrides/**/*.ini' is outside the supported form: the build config cannot be read whole")
-
-
-@pytest.mark.parametrize("spelled, stored", [
-    ("nano\\tc6.ini", "nano\tc6.ini"), ("nano\\nc6.ini", "nano\nc6.ini"), ("nano\\rc6.ini", "nano\rc6.ini"),
-    ("nano%09c6.ini", "nano\tc6.ini"), ("nano%0Ac6.ini", "nano\nc6.ini"), ("nano%7Fc6.ini", "nano\x7fc6.ini"),
-], ids=["tab", "line-feed", "carriage-return", "encoded-tab", "encoded-line-feed", "encoded-delete"])
-def test_a_control_character_in_a_citation_is_refused(repo, spelled, stored):
+@pytest.mark.parametrize("spelled", ["nano\\tc6.ini", "nano\\nc6.ini", "nano\\rc6.ini", "nano%09c6.ini",
+                                     "nano%0Ac6.ini", "nano%7Fc6.ini"],
+                         ids=["tab", "line-feed", "carriage-return", "encoded-tab", "encoded-line-feed", "encoded-delete"])
+def test_a_control_character_in_a_citation_is_refused_before_any_fetch(repo, spelled):
     """A browser drops a literal tab or line break from a link (`boards/nano<TAB>c6.ini` opens `boards/nanoc6.ini`),
-    so the file the guard reads would not be the one the link opens. No repository path the producer cites holds a
-    control character, literal or encoded: either is a refusal, before any decode or fetch."""
-    url = f"https://github.com/o/seed/blob/main/boards/{spelled}#L2"
-    widen(repo, rows=(("socs", f'"{url}"'),))
-    api, _ = fake_upstream()
-    files = {f"https://raw.githubusercontent.com/o/seed/{SHA}/{rg.quote('boards/' + stored, safe='/')}": SUB_INI}
-    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
-                           raw=_upstream("[platformio]\nextra_configs = boards/*.ini\n", files), catalog=CATALOG)
-    e3 = [p for p in problems if p.startswith("E3")]
-    assert len(e3) == 1 and "control character" in e3[0], problems
+    so the file the guard reads would not be the one the link opens (lane BLOCK on #2731 round 10)."""
+    problems, _, calls = e3(repo, [f'"{BLOB}boards/{spelled}#L2"'], {"platformio.ini": INCLUDES})
+    _e3_only(problems, "holds a control character")
+    assert calls == []
+
+
+# --- lane BLOCKs on #2731 rounds 10 and 11: the cited line must be the board PlatformIO resolves -----------------
+
+def test_a_board_line_another_loaded_file_supersedes_is_refused(repo):
+    """Round 11: base.ini then final.ini both set [env:demo] board; PlatformIO builds final.ini's. Neither line is
+    proof: the superseded one names a board the env does not build, and a board set by two files is the host's."""
+    files = {"platformio.ini": "[platformio]\nextra_configs =\n  boards/base.ini\n  boards/final.ini\n",
+             "boards/base.ini": "[env:demo]\nboard = m5stack-nanoc6\n",
+             "boards/final.ini": "[env:demo]\nboard = m5stack-cardputer\n"}
+    problems, _, _ = e3(repo, [BLOB + "boards/base.ini#L2"], files)
+    _e3_only(problems, "boards/base.ini line 2 `board = m5stack-nanoc6` is not the board PlatformIO resolves for any env")
+
+
+def test_a_root_board_line_an_included_file_overrides_is_refused(repo):
+    """Round 10: the root's [env:demo] board is overridden by boards/demo/override.ini (reached by `**`)."""
+    files = {"platformio.ini": "[platformio]\nextra_configs = boards/**/*.ini\n\n[env:demo]\nboard = m5stack-nanoc6\n",
+             "boards/demo/override.ini": "[env:demo]\nboard = m5stack-cardputer\n"}
+    problems, _, _ = e3(repo, [BLOB + "platformio.ini#L5"], files)
+    _e3_only(problems, "platformio.ini line 5 `board = m5stack-nanoc6` is not the board PlatformIO resolves for any env")
+
+
+def test_an_env_board_overrides_its_base_section(repo):
+    """[env:demo] sets its own board; [base]'s line, which [env:demo] extends, is superseded."""
+    files = {"platformio.ini": "[base]\nboard = m5stack-nanoc6\n\n[env:demo]\nextends = base\nboard = m5stack-cardputer\n"}
+    problems, _, _ = e3(repo, [BLOB + "platformio.ini#L2"], files)
+    _e3_only(problems, "is not the board PlatformIO resolves for any env")
+
+
+def test_a_base_section_board_every_env_inherits_is_proof(repo):
+    """Bruce's layout: [CYD_base] board = esp32, the envs extend it (measured on BruceEvolution 4ec6085f)."""
+    files = {"platformio.ini": INCLUDES,
+             "boards/nanoc6/nanoc6.ini": "[nanoc6_base]\nboard = m5stack-nanoc6\n\n[env:nanoc6]\nextends = nanoc6_base\n"}
+    problems, lines, _ = e3(repo, [SUB], files)
+    assert problems == [], problems
+
+
+def test_a_continuation_line_that_reads_like_a_board_is_not_one(repo):
+    files = {"platformio.ini": "[env:demo]\nboard = m5stack-cardputer\nbuild_flags =\n  board = m5stack-nanoc6\n"}
+    problems, _, _ = e3(repo, [BLOB + "platformio.ini#L4"], files)
+    _e3_only(problems, "is not the board PlatformIO resolves for any env")
+
+
+@pytest.mark.parametrize("root, why", [
+    ("[paths]\ndir = boards\n\n[platformio]\nextra_configs = ${paths.dir}/*/*.ini\n", "refused whole: [platformio] extra_configs"),
+    ("[platformio]\nextra_configs = ../shared/*.ini\n", "refused whole: [platformio] extra_configs = ../shared/*.ini"),
+    ("[platformio]\nextra_configs = ~/boards/*.ini\n", "refused whole: [platformio] extra_configs resolves to"),
+], ids=["interpolated", "climbing", "home"])
+def test_an_include_list_that_is_not_a_fact_of_the_commit_refuses_the_whole_config(repo, root, why):
+    """Round 11: `${paths.dir}` is PlatformIO's interpolation, `..` and `~` leave the tree: claims_pio refuses each."""
+    problems, _, _ = e3(repo, [SUB], {"platformio.ini": root, SUB_PATH: SUB_INI})
+    _e3_only(problems, why)
+
+
+def test_a_lone_carriage_return_refuses_the_whole_config(repo):
+    files = {"platformio.ini": INCLUDES, SUB_PATH: "[env:nanoc6]\r[env:other]\nboard = m5stack-nanoc6\n"}
+    problems, _, _ = e3(repo, [SUB], files)
+    _e3_only(problems, "has a lone carriage return")
+
+
+def test_a_symlink_in_the_tree_refuses_the_whole_config(repo):
+    files = {"platformio.ini": INCLUDES, SUB_PATH: SUB_INI}
+    tree = _tree(files)
+    tree["tree"].append({"path": "boards/link.ini", "type": "blob", "mode": "120000", "sha": "c" * 40})
+    problems, _, _ = e3(repo, [SUB], files, tree=tree)
+    _e3_only(problems, "cannot be read whole")
+
+
+def test_without_platformio_there_is_no_verdict(repo, monkeypatch):
+    widen(repo, rows=(("socs", SUB),))
+    api, raw_bytes, _ = world({"platformio.ini": INCLUDES, SUB_PATH: SUB_INI})
+    real = rg.importlib.util.find_spec
+    monkeypatch.setattr(rg.importlib.util, "find_spec", lambda name, *a: None if name == "platformio" else real(name, *a))
+    with pytest.raises(rg.Unreadable, match="PlatformIO is not installed"):
+        rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda u: None, raw_bytes=raw_bytes,
+                 catalog=CATALOG)

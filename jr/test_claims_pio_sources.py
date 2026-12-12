@@ -121,6 +121,18 @@ def test_a_project_is_pinned_to_one_commit_and_its_config_files_carry_their_blob
     assert (tmp_path / "platformio.ini").read_bytes() == b"[env:x]\n" and not (tmp_path / "src").exists()
 
 
+def test_a_config_file_is_fetched_by_its_encoded_path_and_written_under_its_own_name(tmp_path):
+    """A `#`, `?` or `%` in a file name is part of the path, never a fragment, a query or an escape (lane BLOCK on
+    #2731: an unencoded fetch of `boards/dev?old.ini` reads `boards/dev`)."""
+    name = "boards/a#b?c%d+e f.ini"
+    entries = [{"path": "platformio.ini", "type": "blob", "mode": "100644", "sha": "a" * 40},
+               {"path": name, "type": "blob", "mode": "100644", "sha": "b" * 40}]
+    routes = tree_routes(entries, files={"platformio.ini": b"[env:x]\n"})
+    routes[f"https://raw.githubusercontent.com/o/r/{SHA}/boards/a%23b%3Fc%25d%2Be%20f.ini"] = b"[env:y]\n"
+    proj = src.fetch_project(FakeHttp(routes), "o/r", tmp_path)
+    assert proj["blobs"][name] == "b" * 40 and (tmp_path / name).read_bytes() == b"[env:y]\n"
+
+
 @pytest.mark.parametrize("entries, truncated, why", [
     ([{"path": "platformio.ini", "type": "blob", "mode": "100644", "sha": "a" * 40}], True, "truncated"),
     ([{"path": "platformio.ini", "type": "blob", "mode": "100644", "sha": "a" * 40},

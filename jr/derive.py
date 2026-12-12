@@ -383,49 +383,30 @@ def parse_platformio(text: str) -> dict:
             "default_envs": list((plat.get("default_envs") or {"values": []})["values"])}
 
 
-def include_form(pattern: str) -> list[str] | None:
-    """The components of an extra_configs entry in the supported form, or None when it is outside it.
-
-    PlatformIO expands each entry with glob.glob(pattern, recursive=True) (platformio/project/config.py `read`). The
-    supported form is the one every catalog firmware uses (measured 2026-12-12 on all 191: 13 use extra_configs, 30
-    distinct entries, jr/test_derive.CATALOG_EXTRA_CONFIGS): `/`-separated components, each a plain name or a name
-    with exactly one `*` that does not start with `.` (`boards/*/*.ini`, `*_env.ini`, `custom_*.ini`). In that form
-    glob is an exact string match (config_includes; its oracle runs the real glob on a real tree). Anything else
-    (`**`, `?`, `[`, two `*` in a name, an empty, `.` or `..` component, NUL, backslash, a leading `~`, which PlatformIO
-    expands with the host's users, or `/`) is outside the form, and a root holding such an entry is not read at all
-    (platformio_signals derives no chip from it, the guard refuses it): a file that entry includes may set an env's
-    board again, so a partial config would be a wrong chip, not a missing one. A PR resting on it goes to a person,
-    never a guess (2026-12-12: seven review rounds on #2731 each found an edge of a fuller glob emulation)."""
-    p = str(pattern).strip()
+def glob_to_regex(pattern: str) -> re.Pattern:
+    """PlatformIO expands extra_configs with glob.glob(recursive=True): `*` and `?` never cross
+    `/`, `**/` matches zero or more directories. Anchored to the whole path."""
+    p = pattern.strip()
     while p.startswith("./"):
         p = p[2:]
-    if not p or p.startswith("~"):
-        return None
-    comps = p.split("/")
-    for c in comps:
-        if (c in ("", ".", "..") or any(ch in c for ch in "?[\\\x00") or c.count("*") > 1
-                or ("*" in c and c.startswith("."))):
-            return None
-    return comps
-
-
-def config_includes(pattern: str, path: str) -> bool:
-    """True when glob.glob(pattern, recursive=True) at the repository root returns the repository file `path`, for an
-    entry in the supported form (include_form); False for any entry outside it. A `*` matches one name that does not
-    start with `.` (glob's hidden-name rule), possibly empty between its prefix and suffix; a plain name matches
-    itself, case-sensitive as git and Linux are."""
-    comps = include_form(pattern)
-    names = path.split("/")
-    if comps is None or len(comps) != len(names):
-        return False
-    for c, n in zip(comps, names):
-        if "*" in c:
-            pre, suf = c.split("*")
-            if n.startswith(".") or len(n) < len(pre) + len(suf) or not (n.startswith(pre) and n.endswith(suf)):
-                return False
-        elif c != n:
-            return False
-    return True
+    out, i = "", 0
+    while i < len(p):
+        if p.startswith("**/", i):
+            out += "(?:.*/)?"
+            i += 3
+        elif p.startswith("**", i):
+            out += ".*"
+            i += 2
+        elif p[i] == "*":
+            out += "[^/]*"
+            i += 1
+        elif p[i] == "?":
+            out += "[^/]"
+            i += 1
+        else:
+            out += re.escape(p[i])
+            i += 1
+    return re.compile("^" + out + "$")
 
 
 def _chip_priority(path: str) -> tuple:
@@ -475,17 +456,14 @@ def platformio_signals(owner_repo: str, ref: str, calls: _Calls, notes: list[str
     files = [("platformio.ini", text)]
     root = parse_ini(text)
     globs = list((root.get("platformio", {}).get("extra_configs") or {"values": []})["values"])
-    odd = [g for g in globs if include_form(g) is None]
-    if odd:  # a file such an entry includes may set any env's board again: a partial config is a wrong chip, not a gap
-        notes.append(f"extra_configs entry {odd[0]!r} is outside the supported form; no PlatformIO chip derived")
-        return []
     if globs:
         if tree is None:
             notes.append("extra_configs present but no tree listing; globs not expanded")
         else:
             matched = []
             for g in globs:
-                matched += [p for p in tree if config_includes(g, p) and p != "platformio.ini"]
+                rx = glob_to_regex(g)
+                matched += [p for p in tree if rx.match(p) and p != "platformio.ini"]
             matched = list(dict.fromkeys(matched))
             if len(matched) > MAX_EXTRA_CONFIG_FILES:
                 matched = sorted(matched, key=_chip_priority)[:MAX_EXTRA_CONFIG_FILES]

@@ -26,6 +26,7 @@ import tarfile
 import urllib.request
 import zipfile
 from pathlib import Path
+from urllib.parse import quote
 
 REGISTRY = "https://api.registry.platformio.org/v3/packages/platformio/platform/espressif32"
 _OFFICIAL = re.compile(r"^(?:platformio/)?espressif32@(\d+\.\d+\.\d+)$")
@@ -94,7 +95,7 @@ def fetch_project_at(http, slug: str, sha: str, dest: Path, meta: dict | None = 
         raise Unreadable(f"{slug}@{sha[:7]}: no platformio.ini at the root")
     dest = Path(dest)
     for path in sorted(keep):
-        data = http.bytes(f"https://raw.githubusercontent.com/{slug}/{sha}/{path}")
+        data = http.bytes(f"https://raw.githubusercontent.com/{slug}/{sha}/{quote(path, safe='/')}")  # a `#`, `?`, `%` is the name's
         if len(data) > MAX_FILE:
             raise Unreadable(f"{slug}@{sha[:7]}: {path} larger than {MAX_FILE} bytes")
         out = (dest / path).resolve()

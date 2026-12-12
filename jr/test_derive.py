@@ -9,10 +9,7 @@ Run: cd jr && python3 -m pytest test_derive.py -v
 """
 from __future__ import annotations
 
-import glob
-import itertools
 import json
-import posixpath
 from pathlib import Path
 
 import pytest
@@ -273,83 +270,15 @@ def test_extra_config_files_are_merged_into_one_config_before_resolving():
     assert got["baz"] == ("esp32dev", "https://github.com/o/r/blob/main/platformio.ini#L4")       # extends env:foo → [env] default
 
 
-# extra_configs (2026-12-12, after seven review rounds on #2731 each found an edge of a fuller glob emulation): the
-# entries the catalog's firmware use, measured on all 191 of them (87 have a root platformio.ini, 13 use
-# extra_configs). Every one is in the supported form, so nothing the catalog needs is refused.
-CATALOG_EXTRA_CONFIGS = [
-    "boards/*.ini", "boards/*/*.ini", "platformio_override.ini", "variants/*/*.ini", "variants/*/*/platformio.ini",
-    "environments.ini", "tests/*_env.ini", "*_env.ini", "user_setups/lcd_config.ini", "user_setups/esp32/_esp32.ini",
-    "user_setups/esp32s2/_esp32s2.ini", "user_setups/esp32s3/_esp32s3.ini", "user_setups/esp32c3/_esp32c3.ini",
-    "user_setups/custom/*.ini", "src/Hal/Boards/board_configs/t_deck.ini", "src/Hal/Boards/board_configs/cardputer.ini",
-    "src/Hal/Boards/board_configs/t_hmi.ini", "custom_*.ini", "platformio_tasmota32.ini", "platformio_tasmota_env.ini",
-    "platformio_tasmota_env32.ini", "platformio_tasmota_cenv.ini", "meshcore_base.ini", "platformio.local.ini",
-    "firmware/boards/*.ini", "firmware/boards/*/*.ini", "variants/*/diy/*/platformio.ini",
-    "src/graphics/niche/InkHUD/PlatformioConfig.ini", "variants/*/*/*.ini", "platformio_release.ini"]
-
-
-def test_every_extra_configs_entry_the_catalog_uses_is_in_the_supported_form():
-    assert [p for p in CATALOG_EXTRA_CONFIGS if derive.include_form(p) is None] == []
-
-
 @pytest.mark.parametrize("pattern,path,match", [
     ("boards/*.ini", "boards/x.ini", True), ("boards/*.ini", "boards/a/b.ini", False),
     ("boards/*/*.ini", "boards/a/b.ini", True), ("boards/*/*.ini", "boards/a/b/c.ini", False),
-    ("*.ini", "platformio.ini", True), ("*.ini", ".vscode/settings.ini", False), ("./boards/*.ini", "boards/x.ini", True),
-    ("*_env.ini", "esp32_env.ini", True), ("custom_*.ini", "custom_.ini", True),
-    ("variants/*/*/platformio.ini", "variants/esp32/heltec/platformio.ini", True),
-    # a `*` never matches a hidden name (glob's rule); a literal hidden directory is just a name
-    ("boards/*/*.ini", "boards/.archive/old.ini", False), ("boards/*.ini", "boards/.old.ini", False),
-    ("boards/.archive/*.ini", "boards/.archive/old.ini", True),
-    ("boards/*.ini", "Boards/x.ini", False),                               # case-sensitive, as git and Linux are
-    # outside the supported form: includes nothing, so a PR resting on it goes to a person
-    ("boards/**/*.ini", "boards/x.ini", False), ("**/platformio.ini", "platformio.ini", False),
-    ("boards/?ld.ini", "boards/old.ini", False), ("boards/[ab].ini", "boards/a.ini", False),
-    ("boards/.*.ini", "boards/.old.ini", False), ("boards/a*x*.ini", "boards/ax.ini", False),
+    ("boards/**/*.ini", "boards/x.ini", True), ("boards/**/*.ini", "boards/a/b/c.ini", True),
+    ("*.ini", "platformio.ini", True), ("*.ini", ".vscode/settings.ini", False),
+    ("**/platformio.ini", "platformio.ini", True), ("./boards/*.ini", "boards/x.ini", True),
 ])
-def test_config_includes_follows_glob_in_the_supported_form(pattern, path, match):
-    assert derive.config_includes(pattern, path) is match
-
-
-# The oracle: Python's own glob.glob(recursive=True), what PlatformIO runs on every extra_configs entry
-# (platformio/project/config.py `read`), on a real tree. Every pattern of up to three components over FORM_PARTS: in
-# the supported form, config_includes returns exactly the files glob returns; outside it, none.
-GLOB_TREE = ["platformio.ini", "a.ini", "x.ini", ".old.ini", "esp32_env.ini", "custom_.ini", "boards/x.ini",
-             "boards/a.ini", "boards/ab.ini", "boards/[ab].ini", "boards/.old.ini", "boards/a.x.ini",
-             "boards/esp32_env.ini", "boards/custom_.ini", "boards/custom_s3.ini", "boards/a/x.ini", "boards/a/b.ini",
-             "boards/a/.old.ini", "boards/a/a/x.ini", "boards/.archive/x.ini", "boards/.archive/old.ini",
-             "boards/archive/x.ini", "a/x.ini", "a/a/x.ini", ".archive/x.ini"]
-FORM_PARTS = ["boards", "a", ".archive", "*", "*.ini", "a*", "*_env.ini", "x.ini", ".old.ini", "custom_*.ini",
-              "**", "?.ini", "[ab].ini", ".", ".*.ini"]
-
-
-def test_in_the_supported_form_config_includes_is_exactly_python_glob_on_a_real_tree(tmp_path):
-    for f in GLOB_TREE:
-        (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / f).write_text("")
-    in_form = 0
-    for depth in (1, 2, 3):
-        for comps in itertools.product(FORM_PARTS, repeat=depth):
-            pattern = "/".join(comps)
-            got = {f for f in GLOB_TREE if derive.config_includes(pattern, f)}
-            if derive.include_form(pattern) is None:
-                assert got == set(), pattern
-                continue
-            in_form += 1
-            want = {posixpath.normpath(h) for h in glob.glob(pattern, root_dir=tmp_path, recursive=True)} & set(GLOB_TREE)
-            assert got == want, pattern
-    assert in_form > 1000                                                   # the oracle is not vacuous
-
-
-@pytest.mark.parametrize("pattern", ["~/a.ini", "~boards/*.ini", "/a.ini", "", "  ", "boards/../*.ini", "*/../a.ini",
-                                     "../a.ini", "../../shared-configs/**/*.ini", "boards/..", "boards/", "boards//x.ini",
-                                     "boards/x\x00.ini", "boards\\x.ini"])
-def test_a_host_dependent_climbing_or_malformed_entry_includes_nothing(pattern):
-    """PlatformIO expands a leading `~` with the host's user database (`~boards/x` is that user's home when the user
-    exists, the literal path when not); an absolute or climbing entry leaves the repository; an empty component, a
-    NUL or a backslash is no repository name. None of these is a fact of the repository at a commit: each includes
-    nothing (a person reviews), never a guess."""
-    assert derive.include_form(pattern) is None
-    assert not any(derive.config_includes(pattern, f) for f in GLOB_TREE + ["~boards/dev.ini"])
+def test_glob_semantics_match_python_glob_not_fnmatch(pattern, path, match):
+    assert bool(derive.glob_to_regex(pattern).match(path)) is match
 
 
 def test_a_glob_that_matches_the_root_file_does_not_refetch_it():
@@ -609,20 +538,3 @@ def test_release_signals_fall_back_to_the_newest_release_that_carries_binaries()
     g = Fake(api={"repos/o/r/releases/latest": v101})
     derive.release_signals("o/r", derive._Calls(g.api, g.raw, 30), [])
     assert not any("releases?per_page" in c[1] for c in g.calls)   # a latest WITH binaries never pays the second call
-
-
-# --- lane BLOCK on #2731 round 10: an include list the producer cannot read whole derives no PlatformIO chip --------
-
-@pytest.mark.parametrize("extra", ["boards/**/*.ini", "boards/*/*.ini\n  boards/**/*.ini", "~/boards.ini"])
-def test_an_include_outside_the_supported_form_stops_the_platformio_derivation(extra):
-    """`boards/**/*.ini` may include `boards/demo/override.ini` setting `[env:demo] board = m5stack-nanoc6`; PlatformIO
-    builds that, so deriving ESP32 from the root's superseded `board = esp32dev` would be a wrong chip, not a missing
-    one. A root whose extra_configs holds any entry outside the supported form yields no PlatformIO signal at all."""
-    root = f"[platformio]\nextra_configs =\n  {extra}\n\n[env:demo]\nboard = esp32dev\n"
-    tree = ["platformio.ini", "boards/demo/override.ini"]
-    f = Fake(raw={"https://raw.githubusercontent.com/o/r/main/platformio.ini": root,
-                  "https://raw.githubusercontent.com/o/r/main/boards/demo/override.ini": "[env:demo]\nboard = m5stack-nanoc6\n"})
-    notes = []
-    sigs = derive.platformio_signals("o/r", "main", derive._Calls(f.api, f.raw, 60), notes, tree=tree)
-    assert sigs == []
-    assert any("outside the supported form" in n and "no PlatformIO chip derived" in n for n in notes), notes
