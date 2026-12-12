@@ -363,6 +363,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
+      - name: Install the pinned PlatformIO (a chip widening is judged by PlatformIO's own resolution, jr/claims_pio.py)
+        run: pip install -r trusted/jr/requirements-claims.txt
       - name: Install core (the guard reads frontmatter and the board catalog)
         run: pip install -e trusted/apps/core
       - name: Every added recipe's PASS receipt holds on the live upstream
@@ -410,6 +412,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
+      - name: Install the pinned PlatformIO (the canary re-runs the receipt guard, chip widenings included)
+        run: pip install -r trusted/jr/requirements-claims.txt
       - name: Install core
         run: pip install -e trusted/apps/core
       - name: Decide and, when every switch and receipt allows, request the merge at the exact head

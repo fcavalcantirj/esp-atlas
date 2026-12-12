@@ -345,10 +345,34 @@ phase 2.
     changed in YAML type counts as changed);
   - `socs` is a list of chips and only grows; `sources` is a list of rows (an explicit null is neither);
   - `sources` keeps every existing row and only appends `field: socs` rows;
-  - every appended row cites a line of the root `platformio.ini` of the firmware's own repository
-    (`…/blob/<ref>/platformio.ini#L<n>`), never documentation or another file, that, read
-    live now, is a `board = <id>` line whose chip (`board_alias.resolve_token` against the catalog) is one of
-    the added chips;
+  - every appended row cites a line of the firmware's own repository's build configuration **as PlatformIO itself
+    resolves it** (2026-12-12: #2730 cited Bruce-style `boards/<board>/<board>.ini` files, which the root's
+    `extra_configs` includes, and could only time out; eleven review rounds on #2731 each found another edge of a
+    hand-made model of PlatformIO's includes, so the guard asks PlatformIO). First, before any fetch, the link
+    itself: no control character, literal or percent-encoded (a browser drops a tab or line break from a link, so it
+    would open another file); `https://github.com/<repo>/blob/<ref>/<path>#L<n>` with no query string (a `?` in a
+    file name is cited `%3F`), `n` in ASCII digits with no leading zero (the anchor GitHub selects), a literal `/`
+    after the ref and no `%2F` anywhere (a path component never holds `/`, so `%2F` is a second spelling); the record's own repository (one identity: the record's spelling); a path that
+    decodes as UTF-8 and is canonical (no empty, `.` or `..` component, no backslash). Then the default branch, the
+    ref the producer derives at: every row cites it, read as a whole prefix (`release/v1` is one ref), and it is
+    resolved to ONE commit (a ref that names no commit is a refusal), so every read is at that commit. At that
+    commit every `.ini` of the tree is copied (`jr/claims_pio_sources.fetch_project_at`; a truncated tree, a symlink
+    or no root `platformio.ini` is a refusal), every other file is an empty placeholder so glob sees the real
+    tree, and the pinned PlatformIO (`jr/requirements-claims.txt`) resolves the project hermetic
+    (`jr/claims_pio.resolve_project`). The whole config is refused when a structural `[platformio]` option
+    interpolates or reaches outside the tree (`claims_pio`), when two loaded files set the same `[platformio]` option
+    (which files load would follow the host's glob order), when an `extra_configs` pattern can reach a submodule
+    (a recursive checkout globs inside it, and the commit's tree holds only its pin; judged on doubt: case folded,
+    hidden names matched), when PlatformIO loads a file that is not a copied
+    config (its real content was never read), or when a loaded file has a lone carriage return (GitHub's line
+    numbers and PlatformIO's would differ). The cited line is a `board = <id>` line of a file PlatformIO loads, and
+    some env resolves its board to that `<id>` with: swapping that one line to a probe value makes the env resolve
+    the probe (PlatformIO reads the line as the env's board: never a value's continuation, a superseded line or
+    another section's option); no option of any section the env uses is set in two loaded files
+    (`claims_pio._order_conflicts`: glob returns files in the host's order, so a second `board`, or an `extends`
+    that picks another base, would make the board the host's); nothing env-, time- or caller-dependent reaches
+    the env's board (`claims_pio._external`). That `<id>`'s chip (`board_alias.resolve_token` against the catalog)
+    is one of the added chips;
   - every added chip is proven by such a line.
 
   Anything else is still E3, and a cited file that does not answer is no verdict. Why: from 2026-11-22 to
