@@ -308,7 +308,14 @@ The fifth source class turns those registry boards into board work, one board pe
   (measured: `data/boards/arduino/` has no `data/brands/arduino`). Verification kind `catalog_part`, its
   `expected_ids` the authored id. The branch `jr/research-universe-<24 hex>` is the `research` kind
   (`jr/kinds.py`): the demand canary merges it at its exact head (its D4 still merges one `jr/research-*` PR a day,
-  unchanged here). No human-only file changes.
+  unchanged here). No human-only file changes. `jr/research_work.py` is tag-pinned: the gates run it from
+  `jr-trusted`, and the tag's `demand_guard` already judges a universe board PR as a board (R2-R5 read no source).
+- **Measured** (offline replay of main's universe, catalog and demand pair, gh faked, 2026-12-12): 204 leads, 68
+  of a catalog brand; one pass reserves `featheresp32-s2`, `adafruit_qtpy_esp32s3_n4r2`, `arduino_nesso_n1` and
+  stops at the live cap; the other four classes plan as before over the result. The first lead (page
+  `adafruit.com/product/4769`) sits beside the catalog's `adafruit-feather-esp32-s2` (which cites `product/5000`):
+  whether they are one board is the executor's research, and if they are, its `rejected` path ("already
+  catalogued as <id>") holds the lead 30 days.
 
 Acceptance: `jr/test_universe_leads.py` (the builder, main's universe as a fixture), `jr/test_universe_work.py`
 (class, key, receipts, the live cap, intake holds, the pass, work_record, launcher key, relay shape, the demand

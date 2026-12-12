@@ -8,8 +8,9 @@ branch.
 
 ## Inputs the job gives you
 
-- `WORK_KEY`: the receipt's `key` in `docs/demand/work-receipts.json` (a 16-hex search key or a
-  `pam-<24 hex>` market-lead key). `BRANCH`: the receipt's `branch` (`jr/research-<key>`), already
+- `WORK_KEY`: the receipt's `key` in `docs/demand/work-receipts.json` (a 16-hex search key, a
+  `pam-<24 hex>` market-lead key, a `universe-<24 hex>` registry-board key, or a `fix-`/`resolver-` key).
+  `BRANCH`: the receipt's `branch` (`jr/research-<key>`), already
   checked out by the delegate harness; you never create another branch, never merge, never push to
   `main`, never ship.
 - `TODAY`: the UTC date. Pass it as `--date` to every `jr/work_record.py` call.
@@ -24,7 +25,9 @@ branch.
    cited pages, and the cited `urls`; this work is the "Hygiene work" path below, not steps 2-4. For a
    **resolver key (`resolver-…`)** read `candidate.resolver`: the `vendor`, the gauge `field`, how many of
    the vendor's boards are `missing` it and which (`boards`); this is CODE work, the "Resolver work" path
-   below, and you never edit a catalog record. Then `python3 jr/work_record.py attempt WORK_KEY --date TODAY` and
+   below, and you never edit a catalog record. For a **universe key (`universe-…`)** read
+   `candidate.universe.lead` (`name_hint`, `chip_hint`, `vendor_hint`, `brand`, `page`, `registry_url`,
+   `entries`); it is a board, steps 2-6 with the "Universe work" notes below. Then `python3 jr/work_record.py attempt WORK_KEY --date TODAY` and
    commit it: `git add -A docs/demand && git commit -m "chore(demand): attempt WORK_KEY on TODAY"`.
    **Every `work_record.py` write below is committed on `BRANCH` the same way, right after it**: the
    receipts and queue live in `docs/demand/`, and a change left in the working tree is lost when the
@@ -57,8 +60,8 @@ branch.
    siblings). First `python3 jr/work_record.py adopt WORK_KEY --date TODAY` (every key: the committed
    queue row is what the closure verifies against), then
    `python3 jr/work_record.py validate WORK_KEY --json <file> --date TODAY`, then commit
-   (`chore(demand): validate WORK_KEY`). The kind defaults to `catalog_part` for a PAM lead and
-   `catalog_search` for a search term; do not override it.
+   (`chore(demand): validate WORK_KEY`). The kind defaults to `catalog_part` for a PAM or universe lead
+   and `catalog_search` for a search term; do not override it.
 4. **Author the record exactly as `AGENTS.md` says** (one-pass record authoring, cite-or-omit): every
    hard spec quoted from a cited primary url with a `verified` date, derived values with their
    derivation and both inputs cited, nothing from memory. Run `python3 scripts/validate.py` and
@@ -81,6 +84,28 @@ branch.
    your next attempt must fix (re-read the page; quote it as written, or omit the claim). The owner can
    still veto by closing. The daily runner verifies the deployed result and records the outcome. Never
    mark anything delivered yourself.
+
+## Universe work (a `universe-…` key, source `board_universe`)
+
+A board the toolchains build for (the pioarduino registry, `data/board_universe.json`) that the catalog lacks.
+It is the main path (steps 2-6), for ONE board:
+
+1. **The lead is a hint, never a source.** `page` is the vendor's product page as the registry names it: start
+   there, then find the manufacturer's own product page, datasheet and schematic. The registry file
+   (`registry_url`) may be cited only for what that file itself states, and never for a hardware spec it does not
+   state; a store, a reseller, a wiki or a board list is not a primary source. Cite-or-omit: a spec no primary
+   page states is omitted.
+2. **One board.** `entries` are the registry entries of this one board; a sibling SKU (another memory option,
+   another revision) stays distinct, named in `forbidden_ids` when it must not appear. If the board is already
+   catalogued under another id (search `data/boards/` for its name, model number and aliases), `settle --state
+   rejected --reason "already catalogued as <id>: <evidence>"`; a generic chip definition, a kit or a module
+   without one specific board is `abandoned` as not catalog content; no live manufacturer page is `abandoned`
+   with each url you tried.
+3. **The record.** Only `data/boards/<brand>/<id>/board.md`: `brand` is the brand folder (`candidate.universe.
+   lead.brand` names the catalog brand the vendor matches, when one does; otherwise a new folder named for the
+   manufacturer). No brand record, no firmware, no recipe: the machine review refuses any other `data/**` path.
+4. Validation: `expected_ids` is `[<the id you author>]`; the kind defaults to `catalog_part`. Then the PR
+   (step 5, title `feat(catalog): <board name> (demand work WORK_KEY)`), `link`, stop.
 
 ## Hygiene work (a `fix-…` key, source `quote_check`)
 
