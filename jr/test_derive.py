@@ -276,6 +276,12 @@ def test_extra_config_files_are_merged_into_one_config_before_resolving():
     ("boards/**/*.ini", "boards/x.ini", True), ("boards/**/*.ini", "boards/a/b/c.ini", True),
     ("*.ini", "platformio.ini", True), ("*.ini", ".vscode/settings.ini", False),
     ("**/platformio.ini", "platformio.ini", True), ("./boards/*.ini", "boards/x.ini", True),
+    # a wildcard never matches a hidden name, as in Python's glob (PlatformIO expands extra_configs with it; lane BLOCK
+    # on #2731: `boards/.archive/old.ini` is not part of a `boards/*/*.ini` project)
+    ("boards/*/*.ini", "boards/.archive/old.ini", False), ("boards/*.ini", "boards/.old.ini", False),
+    ("boards/**/*.ini", "boards/.git/x.ini", False), ("boards/**/*.ini", "boards/a/.b/c.ini", False),
+    ("boards/?ld.ini", "boards/.ld.ini", False), ("boards/.*.ini", "boards/.old.ini", True),
+    ("boards/.archive/*.ini", "boards/.archive/old.ini", True), ("boards/a*.ini", "boards/a.x.ini", True),
 ])
 def test_glob_semantics_match_python_glob_not_fnmatch(pattern, path, match):
     assert bool(derive.glob_to_regex(pattern).match(path)) is match

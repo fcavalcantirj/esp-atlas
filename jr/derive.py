@@ -385,23 +385,27 @@ def parse_platformio(text: str) -> dict:
 
 def glob_to_regex(pattern: str) -> re.Pattern:
     """PlatformIO expands extra_configs with glob.glob(recursive=True): `*` and `?` never cross
-    `/`, `**/` matches zero or more directories. Anchored to the whole path."""
+    `/`, `**/` matches zero or more directories, and a wildcard never matches a hidden name (one starting with
+    `.`), at the start of a component or through `**` (2026-12-12, lane BLOCK on #2731: `boards/*/*.ini` does not
+    include `boards/.archive/old.ini`). Anchored to the whole path."""
     p = pattern.strip()
     while p.startswith("./"):
         p = p[2:]
+    visible = r"(?!\.)[^/]*"                  # one path component that is not hidden
     out, i = "", 0
     while i < len(p):
+        first = i == 0 or p[i - 1] == "/"      # a wildcard here may not match a leading dot
         if p.startswith("**/", i):
-            out += "(?:.*/)?"
+            out += f"(?:{visible}/)*"
             i += 3
         elif p.startswith("**", i):
-            out += ".*"
+            out += f"(?:{visible}(?:/{visible})*)?"
             i += 2
         elif p[i] == "*":
-            out += "[^/]*"
+            out += visible if first else "[^/]*"
             i += 1
         elif p[i] == "?":
-            out += "[^/]"
+            out += "[^/.]" if first else "[^/]"
             i += 1
         else:
             out += re.escape(p[i])

@@ -190,7 +190,7 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
     only appends `field: socs` rows, every appended row cites a line of the firmware's own repository that, read
     now, is a `board = <id>` line whose chip (board_alias.resolve_token against the catalog) is an added chip, and
     every added chip has such a line. The cited file is the repository's root `platformio.ini` or an `.ini` its live
-    `extra_configs` includes (`_build_config`), both read at the one commit the cited ref resolves to (`_commit`), never
+    `extra_configs` includes (`_build_config`), both read at the one commit the widening's single cited ref resolves to (`_commit`), never
     documentation or a stray file; a field added, removed, set to null or changed in type counts as changed; a `socs` or `sources`
     value of the wrong shape (null included) is a refusal. Returns (receipt lines, "") when it holds, (None, why) otherwise; a cited
     file that cannot be read (not a 404) raises Unreadable: no verdict."""
@@ -223,7 +223,7 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
     m = _OWNER_REPO.match(str(new.get("url") or ""))
     canon = f"{m.group(1)}/{m.group(2)}" if m else None    # the repository as the record names it
     own = canon.lower() if canon else None
-    proven, lines = set(), []
+    proven, lines, refs = set(), [], set()
     for r in appended:
         url = str(r.get("url") or "")
         b = _BLOB_LINE.match(url)
@@ -236,6 +236,9 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
             return None, f"{url} does not name a UTF-8 repository path"
         if not _canonical(file):
             return None, f"{file} is not a canonical repository path"
+        refs.add(ref)
+        if len(refs) > 1:                                     # one commit proves the whole widening
+            return None, f"the widening cites more than one ref ({', '.join(sorted(refs))}): one commit must prove it all"
         slug, n = canon, int(b.group(4))                      # one identity: the record's own spelling of its repo
         sha = _commit(slug, ref, api, files)                  # every read below is at this one commit
         if sha is None:

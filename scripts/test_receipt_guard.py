@@ -468,3 +468,25 @@ def test_a_cited_path_that_is_not_utf_8_is_refused_never_decoded_lossily(repo):
     problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=lambda u: texts.get(u), catalog=CATALOG)
     e3 = [p for p in problems if p.startswith("E3")]
     assert len(e3) == 1 and "does not name a UTF-8 repository path" in e3[0], problems
+
+
+# --- lane BLOCK on #2731 round 3: one commit for the whole widening, and no hidden directory ----------------------
+
+def test_a_widening_citing_two_refs_is_refused_one_commit_must_prove_it_all(repo):
+    widen(repo, socs=("esp32-c6", "esp32-s3", "esp32"),
+          rows=(("socs", SUB), ("socs", "https://github.com/o/seed/blob/v1.0/boards/devkit/devkit.ini#L2")))
+    api, _ = fake_upstream()
+    root = "[platformio]\nextra_configs = boards/*/*.ini\n"
+    files = {SUB_RAW: SUB_INI, f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/devkit/devkit.ini": "[env:devkit]\nboard = esp32\n"}
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=_upstream(root, files), catalog=CATALOG)
+    e3 = [p for p in problems if p.startswith("E3")]
+    assert len(e3) == 1 and "cites more than one ref" in e3[0], problems
+
+
+def test_a_file_in_a_hidden_directory_is_not_included_by_a_wildcard(repo):
+    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/boards/.archive/old.ini#L2"),))
+    api, _ = fake_upstream()
+    files = {f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/.archive/old.ini": SUB_INI}
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
+                           raw=_upstream("[platformio]\nextra_configs = boards/*/*.ini\n", files), catalog=CATALOG)
+    _e3_only(problems, "boards/.archive/old.ini is neither the root platformio.ini nor a file its extra_configs includes")
