@@ -38,6 +38,46 @@ keep increasing week over week; a week they do not is a week we did it wrong**, 
 tripwire numbers (records a day, the scoreboard's consecutive ok days, impressions the shipped pages earn); never a new
 layer. The pipeline itself: `docs/DARK-FACTORY.md`.
 
+## The site is autonomous — every new board must work (owner, 2026-12-12)
+
+> **We need the site to be autonomous. New boards will arrive. All must work. Find new boards, fill their specs,
+> search for firmware, test on actual hardware, publish, repeat.** … **ALL MUST BE AUTONOMOUS.**
+
+No step of that loop is a person. A step that cannot take a new board through without a hand is the bug: a field
+no stage can write, a vendor with no resolver, a board no bench has run. Each is a gap measured by the gauge and fixed
+as code, never by filling the record by hand. Measured state when this was written (main `009aa563`):
+
+| Step | Who does it | Measured 2026-12-12 |
+|---|---|---|
+| Find new boards | daily demand executor (search and PAM classes, one new board a day) | 8 boards added Nov 12–Dec 12, the last on Nov 30; 123 in the catalog |
+| Fill their specs | hourly backfill (deterministic extractors per vendor × field) | gauge 65.6 %, flat since Dec 7. Pinout 17 % has no writer at all (`SPEC-board-grounding.md` Phase 1 never shipped) |
+| Search for firmware | hourly tick | 40 firmware added in 30 days; 194 in the catalog |
+| Test on actual hardware | the lab (`docs/lab/`, `lab_automerge` on) | one board on the bench (m5cardputer-adv): 9 results (7 boot, 2 broken), 6 queued |
+| Publish | machine merge, then deploy | Dec 12: 14 tick PRs merged by the machine, 8–14 min each |
+| Repeat | the runner's hourly and daily timers | |
+
+Where a person is still in the loop (measured 2026-12-12); each one is a gap to close in code:
+- **The `jr-trusted` tag** (DEPLOY.md "Moving jr-trusted"): only a person moves it, at most once a day, and its closure
+  holds every vendor extractor and `jr/board_backfill.py` (57 modules). A new extractor's values cannot pass
+  `check_claims` until the tag moves: the Adafruit dimensions extractor merged Dec 7, its values reached main Dec 10.
+  Since #2749 (once the tag holds it) a field the tag's resolver omits is re-derived by main's code, so a NEW extractor's
+  values pass the same day; a fix to an extractor the tag already holds still waits for the move.
+- **Human-only paths** (`scripts/code_canary.py` `HUMAN_ONLY`, 30 paths: the gates, switches, `jr/gated_fields.json`,
+  providers, kinds): a change to one merges only by a person. Giving pinout a writer is one such change.
+- **The bench**: a board reaches the lab only when someone plugs it in (`jr/lab_boards.json`, human-only).
+- **An exhausted search, PAM or hygiene receipt** waited for a person's `settle` or `retry` until #2756 (2026-12-12):
+  every class now settles its own. Left: a PR closed before it was linked on main.
+
+**No cap on new boards (owner, 2026-12-12: "no cap.").** This replaces the "one a day; it is not widened" limit on the
+demand executor authoring brand-new boards (2026-11-17 above); cite-or-omit, the quotes job and the guards still apply
+to every board. The source of new boards is the official board registries (`data/board_universe.json`, built by
+`scripts/build_board_universe.py` from arduino-esp32 and pioarduino): measured 2026-12-12, 740 entries live (706 when
+pinned on Sep 7; 34 arrived since), 574 not in the catalog, all 219 pioarduino ones naming the vendor's product page.
+What still bounds the rate is machine capacity: the coding lane's runs a day (`jr/providers.json`). Since #2752 the
+`universe` demand class turns those entries into board work (no daily new-item cap, at most 3 live), and since #2753 the
+demand canary has no daily merge cap. A dead citation is repaired the same way since #2754: `jr/source_run.py` lists a
+url DEAD on two consecutive daily runs, one record fix a day, verified live at the merge (`catalog_source`).
+
 ## How to work here
 - **Contributor mechanics** (data model, schema, validate, one-pass record authoring): see `AGENTS.md`.
 - **Ownership map / vocabulary** (which spec owns what): see `SPEC-INDEX.md` — it wins on any conflict.
