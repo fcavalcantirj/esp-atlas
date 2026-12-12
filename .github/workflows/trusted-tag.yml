@@ -7,7 +7,8 @@ name: trusted-tag
 # at that commit, a gate closure that changed, and provenance for every commit that changed it. Anything it cannot
 # prove leaves the tag where it is; the owner's account stays the manual fallback.
 # It runs after every validate and agent-review run on main (validate runs on every tick merge, the runner dispatches
-# agent-review hourly), so it is evaluated at least hourly. `workflow_run` always runs main's copy of this file.
+# agent-review hourly), so it is evaluated at least hourly; an agent-review run started by a PR comment is skipped.
+# `workflow_run` always runs main's copy of this file.
 # The deploy key lives in the environment `jr-trusted-tag`, whose deployment branch policy allows main only, so no
 # pull request's workflow can read it.
 
@@ -34,7 +35,11 @@ concurrency:
 
 jobs:
   trusted-tag:
-    if: github.ref == 'refs/heads/main'
+    # main only; and not after an agent-review run that a PR comment started (anyone can comment on a public repo):
+    # validate's push runs and the runner's hourly agent-review dispatch still start it
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.event != 'issue_comment')
     runs-on: ubuntu-latest
     environment: jr-trusted-tag
     timeout-minutes: 15

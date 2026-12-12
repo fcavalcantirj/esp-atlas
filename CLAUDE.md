@@ -65,7 +65,8 @@ Where a person is still in the loop (measured 2026-12-12); each one is a gap to 
   automatic once PR B flips `trusted_tag_automove` in `jr/autonomy.json`:** the `trusted-tag` workflow
   (`scripts/trusted_tag.py`, human-only, run from the tag) moves it to a commit of main that soaked 24 h with a green
   validate run, when every commit that changed the gates' closure was the owner's merge, a machine merge with a trusted
-  agent-review PASS at its exact head, or a direct push; anything else refuses and waits for a person.
+  agent-review PASS at its exact head, or an admin's direct push (never a GitHub-made commit with no PR found);
+  anything else refuses and waits for a person.
   `JR_TAG_AUTOMOVE=0` kills it, and the owner's account stays the manual fallback.
 - **Human-only paths** (`scripts/code_canary.py` `HUMAN_ONLY`, 31 paths: the gates, switches, `jr/gated_fields.json`,
   providers, kinds): a change to one merges only by a person. Giving pinout a writer is one such change.

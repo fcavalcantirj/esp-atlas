@@ -26,10 +26,10 @@ OWNER = "fcavalcantirj"
 
 
 # --- a real git history -------------------------------------------------------------------------------------------
-def _env(when: datetime | None = None) -> dict:
+def _env(when: datetime | None = None, committer: tuple = ("t", "t@t")) -> dict:
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    env.update({"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
-                "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_NOSYSTEM": "1", "HOME": os.environ.get("HOME", "/tmp")})
+    env.update({"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": committer[0],
+                "GIT_COMMITTER_EMAIL": committer[1], "GIT_CONFIG_NOSYSTEM": "1", "HOME": os.environ.get("HOME", "/tmp")})
     if when is not None:
         stamp = f"@{int(when.timestamp())} +0000"
         env.update({"GIT_AUTHOR_DATE": stamp, "GIT_COMMITTER_DATE": stamp})
@@ -47,17 +47,17 @@ class History:
                                 "jr/other.py": "B = 1\n", "data/x.md": "x\n"}, hours_ago=72)
         self.git("tag", "jr-trusted", self.tag)
 
-    def git(self, *args, when=None) -> str:
-        return subprocess.run(["git", *args], cwd=self.path, env=_env(when), check=True, capture_output=True,
-                              text=True).stdout.strip()
+    def git(self, *args, when=None, committer=("t", "t@t")) -> str:
+        return subprocess.run(["git", *args], cwd=self.path, env=_env(when, committer), check=True,
+                              capture_output=True, text=True).stdout.strip()
 
-    def commit(self, files: dict, hours_ago: float, msg: str = "c") -> str:
+    def commit(self, files: dict, hours_ago: float, msg: str = "c", committer=("t", "t@t")) -> str:
         for rel, text in files.items():
             p = self.path / rel
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(text)
         self.git("add", "-A")
-        self.git("commit", "-qm", msg, when=NOW - timedelta(hours=hours_ago))
+        self.git("commit", "-qm", msg, when=NOW - timedelta(hours=hours_ago), committer=committer)
         return self.git("rev-parse", "HEAD")
 
 
@@ -346,6 +346,30 @@ def test_a_direct_push_is_accepted(h, switch):
     assert any(line.startswith("T4 ") and "direct push" in line and "accepted" in line for line in log)
 
 
+@pytest.mark.parametrize("committer", [("GitHub", "noreply@github.com"), ("GitHub", "web-flow@example.com"),
+                                       ("someone", "noreply@github.com")])
+def test_no_pr_for_a_commit_github_made_is_a_missing_association_and_refuses(h, switch, committer):
+    # GitHub commits every API and UI merge as `GitHub <noreply@github.com>`; commits/{sha}/pulls can lag or come back
+    # empty for one, which must never read as an admin's direct push
+    x = h.commit({"jr/helper.py": "A = 2\n"}, hours_ago=30, committer=committer)
+    gh = GH()
+    gh.runs = {x: green(x)}
+    log = []
+    assert run(h, gh, switch(), push=never, log=log) == "refuse"
+    assert any(line.startswith("T4 ") and x[:8] in line and "REFUSED" in line and "association missing" in line
+               for line in log)
+
+
+def test_no_pr_for_a_commit_the_admin_pushed_is_accepted(h, switch):
+    x = h.commit({"jr/helper.py": "A = 2\n"}, hours_ago=30, committer=(OWNER, "owner@example.com"))
+    gh = GH()
+    gh.runs = {x: green(x)}
+    remote = Remote(h.tag)
+    log = []
+    assert run(h, gh, switch(), remote=remote, push=Push(remote), log=log) == "moved"
+    assert any(line.startswith("T4 ") and "direct push" in line and "accepted" in line and OWNER in line for line in log)
+
+
 def test_only_commits_that_touch_the_closure_need_provenance(h, switch):
     data = h.commit({"data/x.md": "machine data\n"}, hours_ago=40)     # merged by the bot, no review: not the gates'
     x = h.commit({"jr/helper.py": "A = 2\n"}, hours_ago=30)
@@ -470,3 +494,12 @@ def test_the_workflow_runs_the_tag_s_mover_from_main_with_the_key_in_its_environ
     assert steps[mover]["env"]["JR_TAG_AUTOMOVE"] == "${{ vars.JR_TAG_AUTOMOVE }}"
     assert key < mover < len(steps) - 1
     assert steps[-1].get("if") == "always()" and "rm -f" in runs[-1]
+
+
+def test_an_agent_review_run_started_by_a_comment_does_not_start_the_mover():
+    # anyone can comment on a public repo; the runner's hourly agent-review dispatch and validate's push runs still do
+    wf = yaml.safe_load((REPO / ".github" / "workflows" / "trusted-tag.yml").read_text())
+    (_name, job), = wf["jobs"].items()
+    cond = " ".join(str(job["if"]).split())
+    assert "github.ref == 'refs/heads/main'" in cond
+    assert "(github.event_name != 'workflow_run' || github.event.workflow_run.event != 'issue_comment')" in cond

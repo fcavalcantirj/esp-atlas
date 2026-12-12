@@ -225,7 +225,8 @@ that import closure. `scripts/test_trusted_closure.py` keeps it equal to `HUMAN_
   While `trusted_tag_automove` is false in `jr/autonomy.json` (it goes on only by its own reviewed PR), the mover stops
   at T1 and only the owner moves the tag.
 - **When:** after every `validate` and `agent-review` run on main (validate runs on every tick merge, the runner
-  dispatches agent-review hourly: at least hourly), and on `workflow_dispatch` (input `dry_run`: decide, never push).
+  dispatches agent-review hourly: at least hourly; an agent-review run that a PR comment started is skipped, since
+  anyone can comment on a public repo), and on `workflow_dispatch` (input `dry_run`: decide, never push).
   One run at a time (concurrency group `trusted-tag`). A commit becomes a candidate after a 24 h soak, the owner's
   audit window, so the tag moves only on days a gate change goes live.
 - **The rules** (`scripts/trusted_tag.py`; every decision is printed with its id):
@@ -242,8 +243,10 @@ that import closure. `scripts/test_trusted_closure.py` keeps it equal to `HUMAN_
     looked up as the merge commit of its PR (`commits/{sha}/pulls`, `merge_commit_sha` equal to the commit). Merged by
     the owner: accepted. Merged by `github-actions` or `espatlas-jr`: accepted only with a PASS from
     `jr/agent_review.py` `TRUSTED_AUTHORS` at that PR's exact head (`verdict_for_head`, the code canary's reader; a
-    newer BLOCK wins). No PR at all: a direct push, which only an admin can make (main ruleset), accepted. Anything
-    else, a commit of a PR that is not its merge commit (a rebase merge) included, refuses the whole move.
+    newer BLOCK wins). No PR, and a committer that is not GitHub: a direct push, which only an admin can make (main
+    ruleset), accepted. No PR for a commit GitHub made (committer `GitHub <noreply@github.com>`, as for every API, UI
+    and auto-merge): the PR association is missing (it can lag or come back empty), refused. Anything else, a commit
+    of a PR that is not its merge commit (a rebase merge) included, refuses the whole move.
   - **T5 move:** `git push --force-with-lease=refs/tags/jr-trusted:<old> X:refs/tags/jr-trusted` over ssh with the
     deploy key (`ssh -F /dev/null -i <key> -o IdentitiesOnly=yes`). The lease makes a move by hand in the meantime win.
     `git ls-remote` must then show X. A failed push or a mismatch fails the job (exit 1); an unreadable input exits 2.

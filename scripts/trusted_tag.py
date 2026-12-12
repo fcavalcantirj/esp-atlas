@@ -16,7 +16,9 @@ fallback. The rules, in order:
   T4  provenance, fail closed: every first-parent commit in (tag, X] that touches a file of either closure must be
       the owner's merge, a machine merge (github-actions, espatlas-jr) of a PR with a trusted agent-review PASS at
       that PR's exact head (jr/agent_review.py verdict_for_head, the code canary's reader), or a direct push (only an
-      admin can push main). Anything else, a commit of a PR that is not its merge commit included, refuses the move.
+      admin can push main): no PR, and a committer that is not GitHub. No PR for a commit GitHub made (committer
+      `GitHub <noreply@github.com>`, every API and UI merge) is a missing association and refuses. Anything else, a
+      commit of a PR that is not its merge commit included, refuses the move.
   T5  the move: `git push --force-with-lease=refs/tags/jr-trusted:<tag> X:refs/tags/jr-trusted` over ssh with the
       deploy key, then `git ls-remote` must show X.
 
@@ -52,6 +54,7 @@ SOAK = timedelta(hours=24)
 WORKFLOW = "validate.yml"
 OWNER = "fcavalcantirj"
 MACHINE_MERGERS = ("github-actions[bot]", "github-actions", "espatlas-jr")
+GITHUB_COMMITTER = ("GitHub", "noreply@github.com")      # name OR email: either one marks a merge GitHub made
 Unreadable = demand_canary.Unreadable
 
 
@@ -129,13 +132,24 @@ def validate_run(gh, slug: str, sha: str) -> dict | None:
     return max(runs, key=lambda r: int(r.get("id") or 0)) if runs else None
 
 
-def provenance(gh, slug: str, sha: str) -> tuple[bool, str]:
-    """(accepted, why) for one first-parent commit that touches the gates' closure."""
+def made_by_github(committer: tuple[str, str]) -> bool:
+    """GitHub commits every merge it makes (API, UI, auto-merge) as `GitHub <noreply@github.com>` (web-flow)."""
+    name, email = committer
+    return name.strip() == GITHUB_COMMITTER[0] or email.strip().lower() == GITHUB_COMMITTER[1]
+
+
+def provenance(gh, slug: str, sha: str, committer: tuple[str, str]) -> tuple[bool, str]:
+    """(accepted, why) for one first-parent commit that touches the gates' closure; `committer` = (name, email)."""
     pulls = _json(gh("api", f"repos/{slug}/commits/{sha}/pulls?per_page=100"))
     if not isinstance(pulls, list):
         raise Unreadable(f"the PRs of {sha[:8]} unreadable")
     if not pulls:
-        return True, "no PR introduced it: accepted, a direct push to main (only an admin can push main)"
+        if made_by_github(committer):
+            # commits/{sha}/pulls can lag or come back empty for a merge GitHub made: never read that as a direct push
+            return False, (f"no PR found for a GitHub-made merge commit (committer {committer[0]} <{committer[1]}>): "
+                           "association missing, refusing")
+        return True, (f"no PR introduced it: accepted, a direct push to main by {committer[0]} <{committer[1]}> "
+                      "(only an admin can push main)")
     merged = [p for p in pulls if isinstance(p, dict) and p.get("merge_commit_sha") == sha and p.get("merged_at")]
     if not merged:
         return False, (f"it belongs to PR {', '.join('#' + str(p.get('number')) for p in pulls if isinstance(p, dict))} "
@@ -238,7 +252,8 @@ def decide(*, repo: Path, slug: str, now: datetime, env: dict, autonomy_path: Pa
         if not touched:
             continue
         checked += 1
-        ok, why = provenance(gh, slug, sha)
+        name, _, email = git("log", "-1", "--format=%cn%x00%ce", sha).strip().partition("\0")
+        ok, why = provenance(gh, slug, sha, (name, email))
         refused += not ok
         say(f"T4 {sha[:8]} ({', '.join(sorted(touched)[:3])}{', ...' if len(touched) > 3 else ''}): "
             + (why if ok else f"REFUSED: {why}"))
