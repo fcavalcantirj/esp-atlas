@@ -57,12 +57,18 @@ as code, never by filling the record by hand. Measured state when this was writt
 | Repeat | the runner's hourly and daily timers | |
 
 Where a person is still in the loop (measured 2026-12-12); each one is a gap to close in code:
-- **The `jr-trusted` tag** (DEPLOY.md "Moving jr-trusted"): only a person moves it, at most once a day, and its closure
-  holds every vendor extractor and `jr/board_backfill.py` (57 modules). A new extractor's values cannot pass
+- **The `jr-trusted` tag** (DEPLOY.md "Moving jr-trusted"): only a person moves it today, at most once a day, and its
+  closure holds every vendor extractor and `jr/board_backfill.py` (58 modules). A new extractor's values cannot pass
   `check_claims` until the tag moves: the Adafruit dimensions extractor merged Dec 7, its values reached main Dec 10.
   Since #2749 (once the tag holds it) a field the tag's resolver omits is re-derived by main's code, so a NEW extractor's
-  values pass the same day; a fix to an extractor the tag already holds still waits for the move.
-- **Human-only paths** (`scripts/code_canary.py` `HUMAN_ONLY`, 30 paths: the gates, switches, `jr/gated_fields.json`,
+  values pass the same day; a fix to an extractor the tag already holds still waits for the move. **The move becomes
+  automatic once PR B flips `trusted_tag_automove` in `jr/autonomy.json`:** the `trusted-tag` workflow
+  (`scripts/trusted_tag.py`, human-only, run from the tag) moves it to a commit of main that soaked 24 h with a green
+  validate run, when every commit that changed the gates' closure was the owner's merge, a machine merge with a trusted
+  agent-review PASS at its exact head, or an admin's direct push (never a GitHub-made commit with no PR found);
+  anything else refuses and waits for a person.
+  `JR_TAG_AUTOMOVE=0` kills it, and the owner's account stays the manual fallback.
+- **Human-only paths** (`scripts/code_canary.py` `HUMAN_ONLY`, 31 paths: the gates, switches, `jr/gated_fields.json`,
   providers, kinds): a change to one merges only by a person. Giving pinout a writer is one such change.
 - **The bench**: a board reaches the lab only when someone plugs it in (`jr/lab_boards.json`, human-only).
 - **An exhausted search, PAM or hygiene receipt** waited for a person's `settle` or `retry` until #2756 (2026-12-12):

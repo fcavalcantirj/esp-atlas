@@ -2,14 +2,15 @@
 """The import closure of Jr's trusted gates (Jr autonomy slice 4, 2026-11-30).
 
 Every gate that decides a merge or a verdict runs its code, and everything that code imports, from the `jr-trusted`
-tag that only a person moves (DEPLOY.md "Moving jr-trusted"). This module says what "everything that code imports"
+tag (DEPLOY.md "Moving jr-trusted"). This module says what "everything that code imports"
 is: an AST walk over every `import` / `from` at any depth (function-local imports too) and every
 `importlib.import_module("literal")`, resolved against the roots the gates put on sys.path. Stdlib and third-party
 names resolve to nothing and drop out. A non-literal dynamic import is reported, never guessed.
 
 Uses: `scripts/test_trusted_closure.py` keeps `code_canary.HUMAN_ONLY` + `code_canary.TAG_PINNED` equal to the
 closure (no drift either way); `check_claims` and `data_merge` compare the closure they run (the tag's) with main's
-and say INCONCLUSIVE, never FAIL, while the two differ (`skew`); the validator reads `--diff` before moving the tag.
+and say INCONCLUSIVE, never FAIL, while the two differ (`skew`); `scripts/trusted_tag.py` (the mover) and a person
+moving the tag by hand read the same diff (`--diff`) before the tag moves.
 
     python3 scripts/trusted_closure.py                                # the union closure, one path per line
     python3 scripts/trusted_closure.py --diff jr-trusted origin/main  # closure modules that differ, then the diff
@@ -31,7 +32,7 @@ GATES = ("scripts/check_claims.py", "scripts/check_quotes.py", "scripts/demand_g
          "scripts/receipt_guard.py", "scripts/tick_canary.py", "scripts/g2_guard.py", "scripts/ledger_guard.py",
          "scripts/jr_pr_guard.py", "scripts/validate_main.py", "scripts/code_canary.py", "scripts/data_merge.py",
          "jr/agent_review.py", "scripts/monetization_guard.py",
-         "scripts/funding_check.py", "scripts/check_lab.py")
+         "scripts/funding_check.py", "scripts/check_lab.py", "scripts/trusted_tag.py")
 
 
 def _resolve(root: Path, name: str) -> Path | None:
@@ -143,13 +144,13 @@ def verdict_skew(entry: str, own_root: Path, read_main) -> dict:
             "own": closure_hash(files, own), "main": closure_hash(files, read_main)}
 
 
-def _closure_at(repo: Path, ref: str) -> list[str]:
+def _closure_at(repo: Path, ref: str, gates=GATES) -> list[str]:
     with tempfile.TemporaryDirectory() as tmp:
         present = [r for r in ROOTS if subprocess.run(["git", "cat-file", "-e", f"{ref}:{r}"], cwd=repo,
                                                       capture_output=True).returncode == 0]
         archive = subprocess.run(["git", "archive", ref, *present], cwd=repo, capture_output=True, check=True).stdout
         subprocess.run(["tar", "-x", "-C", tmp], input=archive, check=True)
-        return gate_closure(Path(tmp), [g for g in GATES if (Path(tmp) / g).is_file()])
+        return gate_closure(Path(tmp), [g for g in gates if (Path(tmp) / g).is_file()])
 
 
 def main(argv=None) -> int:
