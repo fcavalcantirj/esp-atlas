@@ -357,8 +357,8 @@ phase 2.
     canonical (no empty, `.` or `..` component, no backslash) before any glob or fetch. A widening cites ONE ref
     (the producer derives at one), so one commit proves all of it; a glob's wildcard never matches a hidden name,
     because the include check IS Python's `glob.glob(recursive=True)`, PlatformIO's own call, run on an empty-file
-    copy of the tree (`jr/derive.glob_files`, shared by the producer; the guard lays out the cited file alone, so a
-    `..` through a directory it does not show is a refusal); a `~` or absolute pattern includes nothing. That line, read
+    copy of the tree, checked against the tree before glob runs (`jr/derive.glob_files`, shared by the producer;
+    the guard lays out the cited file alone); a `~`, absolute or `..` pattern includes nothing. That line, read
     live now, is a `board = <id>` line whose chip (`board_alias.resolve_token` against the catalog) is one of
     the added chips;
   - every added chip is proven by such a line.

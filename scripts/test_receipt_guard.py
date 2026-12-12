@@ -426,8 +426,9 @@ def test_an_included_file_cited_by_its_url_spelling_is_matched_by_its_repository
 
 # --- lane BLOCK on #2731 round 2: canonical paths, one repository identity, strict decoding ----------------------
 
-@pytest.mark.parametrize("cited", ["boards/../x.ini", "boards/%2E%2E/x.ini", "boards/./x.ini", "boards//x.ini"],
-                         ids=["dotdot", "encoded-dotdot", "dot", "empty-component"])
+@pytest.mark.parametrize("cited", ["boards/../x.ini", "boards/%2E%2E/x.ini", "boards/./x.ini", "boards//x.ini",
+                                   "boards/dev%00.ini"],
+                         ids=["dotdot", "encoded-dotdot", "dot", "empty-component", "nul"])
 def test_a_noncanonical_cited_path_is_refused_before_any_glob_or_fetch(repo, cited):
     widen(repo, rows=(("socs", f"https://github.com/o/seed/blob/main/{cited}#L2"),))
     api, _ = fake_upstream()

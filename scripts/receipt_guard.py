@@ -150,18 +150,17 @@ def _build_config(slug: str, ref: str, file: str, raw, files: dict) -> bool:
         return False
     globs = derive.parse_platformio(_read(slug, ref, "platformio.ini", raw, files) or "").get("extra_configs") or []
     # glob itself, on the cited file alone: whether glob returns a file follows from its own path (each component,
-    # every ancestor a directory). A pattern that climbs with `..` through a directory the citation does not show
-    # finds that directory absent, so the file is refused, never admitted on a guess.
+    # every ancestor a directory); a `..` pattern includes nothing (derive.glob_files never lets glob climb).
     hits = derive.glob_files(globs, [file])
     return bool(hits) and any(file in h for h in hits)
 
 
 def _canonical(path: str) -> bool:
-    """A repository path as git stores it: relative, `/`-separated, no empty, `.` or `..` component, no backslash
+    """A repository path as git stores it: relative, `/`-separated, no empty, `.` or `..` component, no backslash or NUL
     (lane BLOCK on #2731: `*` matches `..` as text, and a raw endpoint that normalises the path would read a file
     outside the included directory)."""
     parts = path.split("/")
-    return bool(path) and "\\" not in path and all(part not in ("", ".", "..") for part in parts)
+    return bool(path) and "\\" not in path and "\x00" not in path and all(part not in ("", ".", "..") for part in parts)
 
 
 def _read(slug: str, sha: str, path: str, raw, files: dict) -> str | None:

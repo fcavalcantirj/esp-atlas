@@ -394,14 +394,18 @@ def glob_files(patterns, files) -> list[set[str]] | None:
     It is glob itself, never an emulation (2026-12-12: five review rounds on #2731 each found an edge of a hand-made
     matcher); directories are the ones the files imply, as in a checkout. A pattern starting with `~` (PlatformIO
     expands it with the host's user database) or `/` (outside the repository) includes nothing: neither is a fact of
-    the repository at a commit. None when this filesystem cannot lay the tree out faithfully (a name it refuses, two
-    paths it folds into one): no answer, never a guess."""
+    the repository at a commit; nor does one with a `..` component, so glob never climbs out of the copy and the
+    host's files never shape the work (round 6). None when this filesystem cannot lay the tree out faithfully (a
+    name it refuses, two paths it folds into one): the copy is walked and compared with the tree before glob runs.
+    No answer, never a guess."""
     pats = [str(p).strip() for p in patterns]
     out: list[set[str]] = [set() for _ in pats]
-    live = [i for i, p in enumerate(pats) if p and not p.startswith(("~", "/"))]
+    live = [i for i, p in enumerate(pats)
+            if p and not p.startswith(("~", "/")) and ".." not in p.split("/")]   # never climbs out of the copy
     if not live or not files:
         return out
     known = set(files)
+    want = {"/".join(f.split("/")[:n]) for f in known for n in range(1, f.count("/") + 2)}   # files and their dirs
     with tempfile.TemporaryDirectory(prefix="jr-glob-") as tmp:
         root = os.path.join(tmp, "tree")
         os.mkdir(root)
@@ -411,8 +415,12 @@ def glob_files(patterns, files) -> list[set[str]] | None:
                 os.makedirs(os.path.dirname(target), exist_ok=True)
                 with open(target, "x"):
                     pass
-            except OSError:                             # refused name, case fold, file where a directory must be
+            except (OSError, ValueError):               # refused name, NUL, case fold, file where a dir must be
                 return None
+        laid = {os.path.relpath(os.path.join(top, n), root).replace(os.sep, "/")
+                for top, dirs, names in os.walk(root) for n in dirs + names}
+        if laid != want:                                # the filesystem merged or renamed what git keeps apart
+            return None
         for i in live:
             for hit in glob.glob(pats[i], root_dir=root, recursive=True):
                 n = posixpath.normpath(hit)

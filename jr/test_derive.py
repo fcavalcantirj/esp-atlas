@@ -302,8 +302,8 @@ GLOB_PATTERNS = ["boards/*.ini", "boards/*/*.ini", "boards/**/*.ini", "boards/**
                  "boards/*/.*/*.ini", "boards/a*.ini", "boards/a.x.ini", "boards/[[]ab].ini", "boards/nano+usb.ini",
                  "envs/**/", "envs/*/*.ini", "envs/**/f.ini", "boards/*.in?", "*/*/*.ini", "boards/**/**/*.ini",
                  "[.]vscode/*.ini", ".*/*.ini", "boards/a/b.ini", "boards/*.ini/", "envs/esp32/**", "boards/[a-b].ini",
-                 # round 5: a directory boundary is glob's (a file is never a directory), and `..` climbs as glob does
-                 "boards/*/**", "boards/*.ini/.", "boards/../*.ini", "*/../a.ini", "envs/*/../e.ini", "../a.ini"]
+                 # round 5: a directory boundary is glob's (a file is never a directory)
+                 "boards/*/**", "boards/*.ini/."]
 
 
 @pytest.mark.parametrize("pattern", GLOB_PATTERNS)
@@ -315,17 +315,31 @@ def test_glob_files_agrees_with_python_glob_on_a_real_tree(tmp_path, pattern):
     assert derive.glob_files([pattern], GLOB_TREE) == [want]
 
 
-@pytest.mark.parametrize("pattern", ["~/a.ini", "~boards/*.ini", "/a.ini", "", "  "])
-def test_a_host_dependent_or_outside_pattern_includes_nothing(pattern):
+@pytest.mark.parametrize("pattern", ["~/a.ini", "~boards/*.ini", "/a.ini", "", "  ", "boards/../*.ini", "*/../a.ini",
+                                     "envs/*/../e.ini", "../a.ini", "../../shared-configs/**/*.ini", "boards/..",
+                                     "boards/../../tree/a.ini"])
+def test_a_host_dependent_or_climbing_pattern_includes_nothing(pattern):
     """PlatformIO expands a leading `~` with the host's user database (`~boards/x` is that user's home when the user
     exists, the literal path when not), and an absolute pattern is outside the repository: neither is a fact of the
-    repository at a commit, so each includes nothing (a person reviews), never a guess."""
+    repository at a commit. A `..` component climbs, and past the copy's root it would scan the host (lane BLOCK on
+    #2731 round 6), so glob never sees one. Each includes nothing (a person reviews), never a guess."""
     tree = GLOB_TREE + ["~boards/dev.ini"]
     assert derive.glob_files([pattern], tree) == [set()]
 
 
 def test_a_tree_this_filesystem_cannot_lay_out_is_no_answer_never_a_guess():
     assert derive.glob_files(["*.ini"], ["a" * 300 + ".ini"]) is None              # a name longer than NAME_MAX
+    assert derive.glob_files(["*.ini"], ["a\x00.ini"]) is None                      # a name no filesystem takes
+
+
+def test_two_directories_a_case_insensitive_filesystem_would_merge_are_no_answer(tmp_path):
+    """Git keeps `Boards/` and `boards/` apart; a case-insensitive volume merges them. The copy is checked against
+    the tree after it is laid out, so a merge is no answer (None); where the filesystem keeps them apart, glob runs."""
+    tree = ["Boards/only/marker", "boards/dev.ini"]
+    (tmp_path / "probe").write_text("")
+    folds = (tmp_path / "PROBE").exists()
+    got = derive.glob_files(["boards/*.ini"], tree)
+    assert got is None if folds else got == [{"boards/dev.ini"}]
 
 
 def test_a_glob_that_matches_the_root_file_does_not_refetch_it():
