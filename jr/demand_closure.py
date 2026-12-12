@@ -261,7 +261,7 @@ def _page_through(fetch, url: str):
 
 
 def _catalog_quote_receipt(candidate: dict, validation: dict, pr: dict, *, fetch, git,
-                           now: datetime) -> tuple[dict | None, str]:
+                           now: datetime, mined_revision=None) -> tuple[dict | None, str]:
     """The catalog_quote receipt verify_resolution judges, or (None, why): record hygiene is verified by
     re-running scripts/check_quotes.py on the record AS MERGED (`git show <merge sha>:<record>`), reading
     every cited page through the injected getter. PASS closes; FAIL and INCONCLUSIVE are recorded and stay
@@ -284,7 +284,10 @@ def _catalog_quote_receipt(candidate: dict, validation: dict, pr: dict, *, fetch
     except ValueError as e:
         return None, f"catalog_quote check: record unparsable at the merge ({e})"
     report = check_quotes.check_record(Path(quote["record"]), fm, {}, lambda url: _page_through(fetch, url))
+    # query + contains_merge: verify_resolution's shared association rules (_receipt_problem) read them for every
+    # kind; without them a PASS stayed "receipt checks a different query" and held the hygiene class (2026-12-12)
     return {"kind": rw.KIND_CATALOG_QUOTE, "record": quote["record"], "id": fm.get("id") or quote["id"],
+            "query": candidate.get("term"), "contains_merge": contains_merge(git, merge, mined_revision),
             "merge_sha": merge, "verdict": report.verdict if report.quotes else "PASS",
             "quotes": [{"quote": q.quote, "verdict": q.verdict, "where": q.where} for q in report.quotes],
             "checked_at": now.astimezone(timezone.utc).isoformat()}, ""
@@ -354,7 +357,8 @@ def observe(candidate: dict, pr: dict, snap: dict, *, mined_revision, git, now: 
     if kind == rw.KIND_CATALOG_PART:
         return _catalog_part_receipt(candidate, validation, pr, fetch=fetch, git=git, now=now)
     if kind == rw.KIND_CATALOG_QUOTE:
-        return _catalog_quote_receipt(candidate, validation, pr, fetch=fetch, git=git, now=now)
+        return _catalog_quote_receipt(candidate, validation, pr, fetch=fetch, git=git, now=now,
+                                      mined_revision=mined_revision)
     if kind == rw.KIND_RESOLVER_LIVE:
         return _resolver_live_receipt(candidate, validation, pr, git=git, now=now, mined_revision=mined_revision)
     return _miner_receipt(candidate, pr, snap, mined_revision=mined_revision, git=git, now=now)
