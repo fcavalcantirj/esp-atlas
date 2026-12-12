@@ -424,11 +424,12 @@ branch, `jr/settle-pam-63e3…` (#1685). `2e75f1b7…` was re-armed with `retry`
 `rejected` the same day (#2578). One rule now holds for every class:
 
 - **Exhausted work settles itself.** Before it plans, every class's daily pass settles each exhausted receipt of its
-  class (the research window above: no PR on main after `MAX_WORK_DAYS` UTC days) as `abandoned`, through
+  class (the resolver, universe and dead-source passes only when they may close, as before; the research window above: no PR on main after `MAX_WORK_DAYS` UTC days) as `abandoned`, through
   `work_record.settle`, with the reason `research window over: no PR in 2 UTC days (started <date>)`. The receipt must
   have no trace on the remote: no deterministic branch, no PR in any state, and the listing complete.
-  - The step is `demand_broker.abandon_exhausted`, the resolver pass's step of #2464. It is unchanged except that it
-    selects receipts by class (`research_work.class_of`), so the search class covers GSC and GA4 alike.
+  - The step is `demand_broker.abandon_exhausted`, the resolver pass's step of #2464 (`_abandon_exhausted` before,
+    made public for `jr/demand_run.py`). It is unchanged except that it selects receipts by class
+    (`research_work.class_of`), so the search class covers GSC and GA4 alike.
   - An uncertain listing, any remote trace (an open PR above all) or a refused settle settles nothing. The run line
     names the receipt.
   - Then the pass plans exactly as before. The class starts its next item in the same run when its own rules allow it
@@ -457,6 +458,12 @@ branch, `jr/settle-pam-63e3…` (#1685). `2e75f1b7…` was re-armed with `retry`
 - A person's `settle` and `retry` stay available but are never required.
 - `jr/research_work.py` is tag-pinned (the gates run the `jr-trusted` copy until a person moves the tag). Its only
   change here is the words the plan names an unsettled exhausted item with. No human-only file changes.
+- **Measured** (offline replay of one daily run over main's `docs/demand` at `fd7bad4d`, gh and git faked, one receipt
+  per source seeded through the broker on 2026-12-10: a GSC term, the PAM lead `ESP32-C3-DevKitM-1`, the quote fix of
+  `adafruit-feather-esp32-s2-tft`). On 2026-12-12 the run settles all three `abandoned` in passes 1-3. Then search and
+  PAM plan `noop` (nothing else is open), and hygiene reconciles its live `fix-f980089…`, pending since 2026-11-28.
+  `work_record.py check` reports 0 problems. The same replay on the code before this change settles nothing, and names
+  all three "needs a human settle or retry".
 
 Acceptance: `jr/test_demand_self_settle.py` (the three classes settled on one run, each pass only its own class, a
 remote trace or an incomplete listing settles nothing, the next item the same run, the holds, the later passes'

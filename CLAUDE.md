@@ -126,10 +126,13 @@ needed a person. The direction, built slice by slice (each one reviewed at its e
   **`jr/work_record.py` is the only write path** into the queue/receipts pair for anyone but the broker
   (adopt, validate, link, attempt, settle, retry, check); it refuses any state the broker would defer on. Never
   edit those two JSON files by hand. A live receipt without a PR gets two UTC days of work; from the third it
-  is exhausted (never resumed or launched, no longer holds its class) until a human settles or `retry`s it (a RESOLVER receipt is the exception since #2464: the daily demand pass settles it `abandoned`
-  itself and reconciles every live resolver item each run, so one PENDING proof never blocks the class; a
-  UNIVERSE receipt too since 2026-12-12: registry boards the catalog lacks, no daily cap, at most 3 live),
-  and `work_record.py launch-state <key>` is the one launch rule for the operator's launcher. The relay's R8 (2026-12-07) refreshes a work branch onto main when only that pair conflicts (the second item of a
+  is exhausted (never resumed or launched, no longer holds its class), and its own class's daily demand pass settles
+  it `abandoned` itself when the remote holds no work for it: every class since 2026-12-12 (SPEC-demand-work-consumer
+  "Every class settles its own exhausted work"), the resolver first (#2464, whose pass also reconciles every live
+  resolver item each run, so one PENDING proof never blocks the class; universe: registry boards the catalog lacks,
+  no daily cap, at most 3 live). An abandoned or rejected item is not started again for 30 days; a person's `settle`
+  or `retry` stays available and is never required. `work_record.py launch-state <key>` is the one launch rule for
+  the operator's launcher. The relay's R8 (2026-12-07) refreshes a work branch onto main when only that pair conflicts (the second item of a
   day collides with the first once it merges); GitHub runs no pull_request workflow on a conflicted PR, so a demand PR
   showing only the Vercel check is that case, fixed at the next relay, never by a hand merge. **Review of a
   demand PR is the machine's** (2026-11-17): the `quotes` job (every quoted span on a cited page),
