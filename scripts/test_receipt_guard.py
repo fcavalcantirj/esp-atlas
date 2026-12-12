@@ -85,8 +85,13 @@ def add_edge(repo, fid="uhf-expansion", board="m5cardputer-adv", name="Cardputer
     _commit(repo, f"feat(jr): tick — {fid}")
 
 
+SHA = "a" * 40          # what the fake upstream resolves every branch ref to (a widening is read at one commit)
+
+
 def fake_upstream(description="", readme="", pio="", assets=()):
     def api(path):
+        if "/commits/" in path:
+            return {"sha": SHA}
         if path.endswith("/readme"):
             return {"content": base64.b64encode(readme.encode()).decode()}
         if "/releases" in path:
@@ -332,9 +337,9 @@ def test_a_field_whose_yaml_type_changes_is_changed(repo):
 # PlatformIO merges those files into the project, and jr/derive.py read them that way. The guard refused all three
 # ("not the repository's root platformio.ini"), so the PR could only wait for its 72 h timeout and come back.
 
-ROOT_URL = "https://raw.githubusercontent.com/o/seed/main/platformio.ini"
+ROOT_URL = f"https://raw.githubusercontent.com/o/seed/{SHA}/platformio.ini"
 SUB = "https://github.com/o/seed/blob/main/boards/nanoc6/nanoc6.ini#L2"
-SUB_RAW = "https://raw.githubusercontent.com/o/seed/main/boards/nanoc6/nanoc6.ini"
+SUB_RAW = f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/nanoc6/nanoc6.ini"
 SUB_INI = "[env:nanoc6]\nboard = m5stack-nanoc6\n"
 
 
@@ -373,6 +378,47 @@ def test_documentation_is_never_build_evidence_even_under_a_catch_all_glob(repo)
     api, _ = fake_upstream()
     problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
                            raw=_upstream("[platformio]\nextra_configs = *\n",
-                                         {"https://raw.githubusercontent.com/o/seed/main/README.md": SUB_INI}),
+                                         {f"https://raw.githubusercontent.com/o/seed/{SHA}/README.md": SUB_INI}),
                            catalog=CATALOG)
     _e3_only(problems, "README.md is neither the root platformio.ini nor a file its extra_configs includes")
+
+
+# --- lane BLOCK on #2731: one commit for every read, and the repository path, not its URL spelling -------------
+
+def test_a_widening_is_read_at_one_resolved_commit_never_through_the_moving_branch(repo):
+    """The root's include list and the cited file are read at the commit the ref resolves to once: if the branch moved
+    between two reads, an include from one revision and a board line from another could verify a chip neither has."""
+    widen(repo, rows=(("socs", SUB),))
+    api, _ = fake_upstream()
+    good_root = "[platformio]\nextra_configs = boards/*/*.ini\n"
+    texts = {ROOT_URL: "[env]\nframework = arduino\n", SUB_RAW: SUB_INI,                       # the commit: no include
+             "https://raw.githubusercontent.com/o/seed/main/platformio.ini": good_root,           # the branch, a read later
+             "https://raw.githubusercontent.com/o/seed/main/boards/nanoc6/nanoc6.ini": SUB_INI}
+    seen = []
+    def raw(url):
+        seen.append(url)
+        return texts.get(url)
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api, raw=raw, catalog=CATALOG)
+    _e3_only(problems, "boards/nanoc6/nanoc6.ini is neither the root platformio.ini nor a file its extra_configs includes")
+    widening = [u for u in seen if "/o/seed/" in u]
+    assert widening and all(f"/o/seed/{SHA}/" in u for u in widening), seen
+
+
+def test_a_ref_that_resolves_to_no_commit_is_a_refusal(repo):
+    widen(repo, rows=(("socs", SUB),))
+    api, _ = fake_upstream()
+    gone = lambda path: None if "/commits/" in path else api(path)      # noqa: E731
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=gone,
+                           raw=_upstream("[platformio]\nextra_configs = boards/*/*.ini\n", {SUB_RAW: SUB_INI}), catalog=CATALOG)
+    _e3_only(problems, "o/seed@main resolves to no commit")
+
+
+def test_an_included_file_cited_by_its_url_spelling_is_matched_by_its_repository_path(repo):
+    widen(repo, rows=(("socs", "https://github.com/o/seed/blob/main/boards/nano%2Busb.ini#L2"),))
+    api, _ = fake_upstream()
+    problems, lines = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
+                               raw=_upstream("[platformio]\nextra_configs = boards/nano+usb.ini\n",
+                                             {f"https://raw.githubusercontent.com/o/seed/{SHA}/boards/nano%2Busb.ini": SUB_INI}),
+                               catalog=CATALOG)
+    assert problems == [], problems
+    assert any("esp32-c6 verified live" in ln and "boards/nano+usb.ini#L2" in ln for ln in lines), lines

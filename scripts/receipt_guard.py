@@ -35,6 +35,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+from urllib.parse import quote, unquote
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -147,21 +148,42 @@ def _build_config(slug: str, ref: str, file: str, raw, files: dict) -> bool:
         return True
     if not file.endswith(".ini"):
         return False
-    key = f"https://raw.githubusercontent.com/{slug}/{ref}/platformio.ini"
-    if key not in files:
-        files[key] = raw(key)
-    globs = derive.parse_platformio(files[key] or "").get("extra_configs") or []
+    globs = derive.parse_platformio(_read(slug, ref, "platformio.ini", raw, files) or "").get("extra_configs") or []
     return any(derive.glob_to_regex(g).match(file) for g in globs if str(g).strip())
 
 
-def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalog: dict, files: dict) -> tuple[list[str] | None, str]:
+def _read(slug: str, sha: str, path: str, raw, files: dict) -> str | None:
+    """One file of the upstream at one commit (a repository path, URL-encoded for the fetch), read once per run."""
+    key = f"https://raw.githubusercontent.com/{slug}/{sha}/{quote(path, safe='/')}"
+    if key not in files:
+        files[key] = raw(key)
+    return files[key]
+
+
+def _commit(slug: str, ref: str, api, files: dict) -> str | None:
+    """The commit `ref` names now, resolved ONCE per run (lane BLOCK on #2731): every read of a widening is at that
+    commit, so an include list and a board line can never come from two revisions of a moving branch. None when the
+    ref names no commit (a 404); an API that does not answer raises Unreadable (no verdict)."""
+    if re.fullmatch(r"[0-9a-f]{40}", ref):
+        return ref
+    key = f"commit:{slug}@{ref}"
+    if key not in files:
+        doc = api(f"repos/{slug}/commits/{quote(ref, safe='')}")
+        sha = doc.get("sha") if isinstance(doc, dict) else None
+        files[key] = sha if isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{40}", sha) else None
+    return files[key]
+
+
+def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalog: dict, files: dict,
+                  api=default_api) -> tuple[list[str] | None, str]:
     """E3's one exception (2026-12-11, SPEC-jr-review-routing.md §7): an append-only chip widening of an existing
     firmware record — what stage_boardmap writes through writers.merge_socs — verified here on the live upstream.
     The body and every field but `socs`/`sources` are unchanged, `socs` only grows, `sources` keeps every row and
     only appends `field: socs` rows, every appended row cites a line of the firmware's own repository that, read
     now, is a `board = <id>` line whose chip (board_alias.resolve_token against the catalog) is an added chip, and
     every added chip has such a line. The cited file is the repository's root `platformio.ini` or an `.ini` its live
-    `extra_configs` includes (`_build_config`), never documentation or a stray file; a field added, removed, set to null or changed in type counts as changed; a `socs` or `sources`
+    `extra_configs` includes (`_build_config`), both read at the one commit the cited ref resolves to (`_commit`), never
+    documentation or a stray file; a field added, removed, set to null or changed in type counts as changed; a `socs` or `sources`
     value of the wrong shape (null included) is a refusal. Returns (receipt lines, "") when it holds, (None, why) otherwise; a cited
     file that cannot be read (not a 404) raises Unreadable: no verdict."""
     if not _FIRMWARE.match(path):
@@ -198,13 +220,13 @@ def chip_widening(repo: Path, old_rev: str, head: str, path: str, *, raw, catalo
         b = _BLOB_LINE.match(url)
         if not b or b.group(1).lower() != own:
             return None, f"{url} is not a line of the firmware's own repository"
-        slug, ref, file, n = b.group(1), b.group(2), b.group(3), int(b.group(4))
-        if not _build_config(slug, ref, file, raw, files):    # the root build config or a file it includes
+        slug, ref, file, n = b.group(1), unquote(b.group(2)), unquote(b.group(3)), int(b.group(4))
+        sha = _commit(slug, ref, api, files)                  # every read below is at this one commit
+        if sha is None:
+            return None, f"{slug}@{ref} resolves to no commit"
+        if not _build_config(slug, sha, file, raw, files):    # the root build config or a file it includes
             return None, f"{file} is neither the root platformio.ini nor a file its extra_configs includes"
-        key = f"https://raw.githubusercontent.com/{slug}/{ref}/{file}"
-        if key not in files:
-            files[key] = raw(key)
-        text_lines = (files[key] or "").split("\n")
+        text_lines = (_read(slug, sha, file, raw, files) or "").split("\n")
         bl = _BOARD_LINE.match(text_lines[n - 1]) if 1 <= n <= len(text_lines) else None
         if not bl:
             return None, f"{file} line {n} is not a `board =` line now"
@@ -234,7 +256,7 @@ def check(repo: Path, *, base: str, head: str, branch: str, api=default_api, raw
     widened, unverified, files = [], [], {}
     old_rev = _git(repo, "merge-base", base, head).strip() if edited else ""
     for path in edited:
-        ok, why = chip_widening(repo, old_rev, head, path, raw=raw, catalog=catalog, files=files)
+        ok, why = chip_widening(repo, old_rev, head, path, raw=raw, catalog=catalog, files=files, api=api)
         if ok is None:
             unverified.append(f"{path} ({why})")
         else:

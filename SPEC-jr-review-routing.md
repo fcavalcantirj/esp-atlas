@@ -350,7 +350,9 @@ phase 2.
     extra_configs`, read live at the same ref, includes (PlatformIO merges those files into the project, and
     `jr/derive.py` reads them with the same glob rules; 2026-12-12: #2730 cited Bruce-style
     `boards/<board>/<board>.ini` files and could only time out). Never documentation or a file the root does
-    not include, whatever a glob says. That line, read
+    not include, whatever a glob says. The cited ref is resolved to one commit first and every read is at that
+    commit, by the file's repository path (the URL's percent-encoding decoded): an include list and a board
+    line never come from two revisions of a moving branch; a ref that names no commit is a refusal. That line, read
     live now, is a `board = <id>` line whose chip (`board_alias.resolve_token` against the catalog) is one of
     the added chips;
   - every added chip is proven by such a line.
