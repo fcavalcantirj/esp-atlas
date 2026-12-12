@@ -3501,7 +3501,7 @@
    "branch": "jr/research-resolver-05eabd48e04871dd83c7285d",
    "term": "resolver adafruit form_factor",
    "phase": "research",
-   "state": "reserved",
+   "state": "abandoned",
    "started_on": "2026-12-10",
    "source": "gauge_gap",
    "linked_work": [],
@@ -3541,6 +3541,75 @@
    "provenance": {
     "snapshot": "docs/demand/resolver-report.json",
     "opened_on": "2026-12-07",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   },
+   "resolution": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-10)",
+    "closed_on": "2026-12-12",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
+   }
+  },
+  {
+   "key": "resolver-1997a1d71d2880b9ac97ba10",
+   "branch": "jr/research-resolver-1997a1d71d2880b9ac97ba10",
+   "term": "resolver adafruit dimensions_mm",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-12",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "dimensions_mm",
+    "missing": 7,
+    "records": 26,
+    "boards": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-12-11"
+   },
+   "candidate": {
+    "term": "resolver adafruit dimensions_mm",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-12-11",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "adafruit",
+     "field": "dimensions_mm",
+     "missing": 7,
+     "records": 26,
+     "boards": [
+      "adafruit-feather-esp32-c6",
+      "adafruit-feather-esp32-s3-no-psram",
+      "adafruit-feather-esp32-s3-reverse-tft",
+      "adafruit-metro-esp32-s3",
+      "adafruit-pycamera-s3",
+      "adafruit-qt-py-esp32",
+      "adafruit-sparkle-motion-stick"
+     ],
+     "report_date": "2026-12-11"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-12-11",
     "status": "new",
     "remote": {
      "branch": false,
