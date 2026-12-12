@@ -280,7 +280,7 @@ def _extra_configs(path: str, text: str, tree: list[str] | None) -> list[str]:
     base = _dir(path)
     globs = (derive.parse_ini(text, path).get("platformio", {}).get("extra_configs") or {"values": []})["values"]
     matched = [p for g in globs for p in (tree or [])
-               if p.startswith(base) and p != path and derive.glob_to_regex(g).match(p[len(base):])]
+               if p.startswith(base) and p != path and derive.glob_includes(g, p[len(base):])]
     return sorted(dict.fromkeys(matched), key=derive._chip_priority)[:MAX_BUILD_FILES]
 
 

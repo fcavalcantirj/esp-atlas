@@ -149,7 +149,7 @@ def _build_config(slug: str, ref: str, file: str, raw, files: dict) -> bool:
     if not file.endswith(".ini"):
         return False
     globs = derive.parse_platformio(_read(slug, ref, "platformio.ini", raw, files) or "").get("extra_configs") or []
-    return any(derive.glob_to_regex(g).match(file) for g in globs if str(g).strip())
+    return any(derive.glob_includes(str(g), file) for g in globs)   # glob's own rules, component by component
 
 
 def _canonical(path: str) -> bool:

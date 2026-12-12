@@ -490,3 +490,24 @@ def test_a_file_in_a_hidden_directory_is_not_included_by_a_wildcard(repo):
     problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
                            raw=_upstream("[platformio]\nextra_configs = boards/*/*.ini\n", files), catalog=CATALOG)
     _e3_only(problems, "boards/.archive/old.ini is neither the root platformio.ini nor a file its extra_configs includes")
+
+
+# --- lane BLOCK on #2731 round 4: the include check is glob's, component by component -----------------------------
+
+@pytest.mark.parametrize("include,cited,included", [
+    ("boards/**.ini", "boards/archive/old.ini", False),      # `**` inside a name is `*`: it never crosses a directory
+    ("boards/**.ini", "boards/old.ini", True),
+    ("boards/[ab].ini", "boards/a.ini", True),               # a character class, not literal text
+    ("boards/[ab].ini", "boards/[ab].ini", False),
+    ("boards/./*.ini", "boards/dev.ini", True),              # a `.` component is the directory itself
+], ids=["starstar-in-name-no-cross", "starstar-in-name", "class-member", "class-literal", "dot-component"])
+def test_the_include_check_follows_glob_for_each_cited_file(repo, include, cited, included):
+    widen(repo, rows=(("socs", f"https://github.com/o/seed/blob/main/{cited}#L2"),))
+    api, _ = fake_upstream()
+    files = {f"https://raw.githubusercontent.com/o/seed/{SHA}/{rg.quote(cited, safe='/')}": SUB_INI}
+    problems, _ = rg.check(repo, base="main", head="HEAD", branch=BRANCH, api=api,
+                           raw=_upstream(f"[platformio]\nextra_configs = {include}\n", files), catalog=CATALOG)
+    if included:
+        assert problems == [], problems
+    else:
+        _e3_only(problems, f"{cited} is neither the root platformio.ini nor a file its extra_configs includes")

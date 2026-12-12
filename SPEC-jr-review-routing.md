@@ -356,7 +356,8 @@ phase 2.
     is the record's own spelling of it (one identity, one commit), the cited path must decode as UTF-8 and be
     canonical (no empty, `.` or `..` component, no backslash) before any glob or fetch. A widening cites ONE ref
     (the producer derives at one), so one commit proves all of it; a glob's wildcard never matches a hidden name,
-    as in Python's `glob` (`jr/derive.glob_to_regex`, shared by the producer). That line, read
+    as in Python's `glob`, whose algorithm `jr/derive.glob_includes` follows component by component (shared by
+    the producer; its oracle is the real `glob.glob` on a real tree). That line, read
     live now, is a `board = <id>` line whose chip (`board_alias.resolve_token` against the catalog) is one of
     the added chips;
   - every added chip is proven by such a line.

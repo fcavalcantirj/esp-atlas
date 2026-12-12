@@ -25,6 +25,7 @@ BudgetExceeded is the one exception that passes through untouched.
 """
 from __future__ import annotations
 
+import fnmatch
 import json
 import os
 import re
@@ -383,34 +384,52 @@ def parse_platformio(text: str) -> dict:
             "default_envs": list((plat.get("default_envs") or {"values": []})["values"])}
 
 
-def glob_to_regex(pattern: str) -> re.Pattern:
-    """PlatformIO expands extra_configs with glob.glob(recursive=True): `*` and `?` never cross
-    `/`, `**/` matches zero or more directories, and a wildcard never matches a hidden name (one starting with
-    `.`), at the start of a component or through `**` (2026-12-12, lane BLOCK on #2731: `boards/*/*.ini` does not
-    include `boards/.archive/old.ini`). Anchored to the whole path."""
+_GLOB_MAGIC = re.compile(r"[*?[]")            # glob.has_magic
+
+
+def glob_includes(pattern: str, path: str) -> bool:
+    """True when `glob.glob(pattern, recursive=True)`, run at the repository root, returns the repository file `path`.
+    PlatformIO expands every extra_configs entry that way (platformio/project/config.py `read`).
+
+    It follows CPython's glob one path component at a time, never a translated regex (2026-12-12: a regex lost an
+    edge in each of four review rounds on #2731; the oracle is test_derive's run of the real glob on a real tree):
+    - a component with `*`, `?` or `[` is matched by fnmatch.fnmatchcase, the function glob filters names with, so
+      `**.ini` is `*.ini` and `[ab]` is a character class; it never matches a hidden name unless it starts with `.`;
+    - a whole `**` component is zero or more non-hidden directories (recursive=True);
+    - any other component must equal the name; `.` and empty components are the directory itself.
+    A pattern that is absolute, starts with `~`, ends with `/` (directories only) or has a `..` component includes
+    nothing: climbing needs the directories it climbs out of to exist, which a path alone cannot show."""
     p = pattern.strip()
-    while p.startswith("./"):
-        p = p[2:]
-    visible = r"(?!\.)[^/]*"                  # one path component that is not hidden
-    out, i = "", 0
-    while i < len(p):
-        first = i == 0 or p[i - 1] == "/"      # a wildcard here may not match a leading dot
-        if p.startswith("**/", i):
-            out += f"(?:{visible}/)*"
-            i += 3
-        elif p.startswith("**", i):
-            out += f"(?:{visible}(?:/{visible})*)?"
-            i += 2
-        elif p[i] == "*":
-            out += visible if first else "[^/]*"
-            i += 1
-        elif p[i] == "?":
-            out += "[^/.]" if first else "[^/]"
-            i += 1
+    if not p or p.startswith(("~", "/")) or p.endswith("/"):
+        return False
+    comps = [c for c in p.split("/") if c not in ("", ".")]
+    if not comps or ".." in comps:
+        return False
+    names = path.split("/")
+
+    def match(i: int, j: int) -> bool:
+        if i == len(comps):
+            return j == len(names)
+        c = comps[i]
+        if c == "**":
+            k = j
+            while True:
+                if match(i + 1, k):
+                    return True
+                if k < len(names) and not names[k].startswith("."):
+                    k += 1
+                else:
+                    return False
+        if j == len(names):
+            return False
+        name = names[j]
+        if _GLOB_MAGIC.search(c):
+            ok = (c.startswith(".") or not name.startswith(".")) and fnmatch.fnmatchcase(name, c)
         else:
-            out += re.escape(p[i])
-            i += 1
-    return re.compile("^" + out + "$")
+            ok = name == c
+        return ok and match(i + 1, j + 1)
+
+    return match(0, 0)
 
 
 def _chip_priority(path: str) -> tuple:
@@ -466,8 +485,7 @@ def platformio_signals(owner_repo: str, ref: str, calls: _Calls, notes: list[str
         else:
             matched = []
             for g in globs:
-                rx = glob_to_regex(g)
-                matched += [p for p in tree if rx.match(p) and p != "platformio.ini"]
+                matched += [p for p in tree if glob_includes(g, p) and p != "platformio.ini"]
             matched = list(dict.fromkeys(matched))
             if len(matched) > MAX_EXTRA_CONFIG_FILES:
                 matched = sorted(matched, key=_chip_priority)[:MAX_EXTRA_CONFIG_FILES]

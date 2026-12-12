@@ -9,7 +9,9 @@ Run: cd jr && python3 -m pytest test_derive.py -v
 """
 from __future__ import annotations
 
+import glob
 import json
+import posixpath
 from pathlib import Path
 
 import pytest
@@ -284,7 +286,38 @@ def test_extra_config_files_are_merged_into_one_config_before_resolving():
     ("boards/.archive/*.ini", "boards/.archive/old.ini", True), ("boards/a*.ini", "boards/a.x.ini", True),
 ])
 def test_glob_semantics_match_python_glob_not_fnmatch(pattern, path, match):
-    assert bool(derive.glob_to_regex(pattern).match(path)) is match
+    assert derive.glob_includes(pattern, path) is match
+
+
+# The oracle (lane BLOCK on #2731, round 4: three regex edges in a row): Python's own glob.glob(recursive=True), what
+# PlatformIO runs on every extra_configs entry (platformio/project/config.py `read`), on a real tree. Every file the
+# glob returns, normalised, and no other, is what glob_includes must include.
+GLOB_TREE = ["platformio.ini", "a.ini", "boards/x.ini", "boards/dev.ini", "boards/a.ini", "boards/b.ini",
+             "boards/[ab].ini", "boards/.old.ini", "boards/.ld.ini", "boards/a.x.ini", "boards/a/b.ini", "boards/a/b/c.ini",
+             "boards/a/.b/c.ini", "boards/.archive/old.ini", "boards/.git/x.ini", "boards/archive/old.ini",
+             "boards/nano+usb.ini", ".vscode/settings.ini", "envs/esp32/e.ini", "envs/esp32/sub/f.ini"]
+GLOB_PATTERNS = ["boards/*.ini", "boards/*/*.ini", "boards/**/*.ini", "boards/**.ini", "boards/**", "**/*.ini", "**",
+                 "*.ini", "**/platformio.ini", "./boards/*.ini", "boards/./*.ini", "boards//*.ini", "boards/[ab].ini",
+                 "boards/[!a]*.ini", "boards/?.ini", "boards/?ld.ini", "boards/.*.ini", "boards/.archive/*.ini",
+                 "boards/*/.*/*.ini", "boards/a*.ini", "boards/a.x.ini", "boards/[[]ab].ini", "boards/nano+usb.ini",
+                 "envs/**/", "envs/*/*.ini", "envs/**/f.ini", "boards/*.in?", "*/*/*.ini", "boards/**/**/*.ini",
+                 "[.]vscode/*.ini", ".*/*.ini", "boards/a/b.ini", "boards/*.ini/", "envs/esp32/**", "boards/[a-b].ini"]
+
+
+@pytest.mark.parametrize("pattern", GLOB_PATTERNS)
+def test_glob_includes_agrees_with_python_glob_on_a_real_tree(tmp_path, pattern):
+    for f in GLOB_TREE:
+        (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / f).write_text("")
+    want = {posixpath.normpath(p) for p in glob.glob(pattern, root_dir=tmp_path, recursive=True)} & set(GLOB_TREE)
+    assert {f for f in GLOB_TREE if derive.glob_includes(pattern, f)} == want
+
+
+@pytest.mark.parametrize("pattern", ["boards/../*.ini", "*/../a.ini", "../a.ini", "~/a.ini", "/a.ini", "", "  "])
+def test_a_pattern_that_cannot_be_proven_inside_the_repository_from_a_path_includes_nothing(pattern):
+    """Climbing with `..` needs the directories it climbs out of to exist, which a path alone cannot show; `~` and
+    absolute patterns are outside the repository. Each includes nothing (a person reviews), never a guess."""
+    assert not any(derive.glob_includes(pattern, f) for f in GLOB_TREE)
 
 
 def test_a_glob_that_matches_the_root_file_does_not_refetch_it():
