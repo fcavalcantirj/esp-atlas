@@ -25,10 +25,12 @@ BudgetExceeded is the one exception that passes through untouched.
 """
 from __future__ import annotations
 
-import fnmatch
+import glob
 import json
 import os
+import posixpath
 import re
+import tempfile
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 
@@ -384,52 +386,39 @@ def parse_platformio(text: str) -> dict:
             "default_envs": list((plat.get("default_envs") or {"values": []})["values"])}
 
 
-_GLOB_MAGIC = re.compile(r"[*?[]")            # glob.has_magic
+def glob_files(patterns, files) -> list[set[str]] | None:
+    """For each extra_configs pattern, the files of `files` (repository paths of a tree's blobs) that PlatformIO would
+    read: `glob.glob(pattern, recursive=True)` at the project root (platformio/project/config.py `read`), run for
+    real on an empty-file copy of the tree, each hit normalised (`boards/./x.ini`, `boards/../x.ini`).
 
-
-def glob_includes(pattern: str, path: str) -> bool:
-    """True when `glob.glob(pattern, recursive=True)`, run at the repository root, returns the repository file `path`.
-    PlatformIO expands every extra_configs entry that way (platformio/project/config.py `read`).
-
-    It follows CPython's glob one path component at a time, never a translated regex (2026-12-12: a regex lost an
-    edge in each of four review rounds on #2731; the oracle is test_derive's run of the real glob on a real tree):
-    - a component with `*`, `?` or `[` is matched by fnmatch.fnmatchcase, the function glob filters names with, so
-      `**.ini` is `*.ini` and `[ab]` is a character class; it never matches a hidden name unless it starts with `.`;
-    - a whole `**` component is zero or more non-hidden directories (recursive=True);
-    - any other component must equal the name; `.` and empty components are the directory itself.
-    A pattern that is absolute, starts with `~`, ends with `/` (directories only) or has a `..` component includes
-    nothing: climbing needs the directories it climbs out of to exist, which a path alone cannot show."""
-    p = pattern.strip()
-    if not p or p.startswith(("~", "/")) or p.endswith("/"):
-        return False
-    comps = [c for c in p.split("/") if c not in ("", ".")]
-    if not comps or ".." in comps:
-        return False
-    names = path.split("/")
-
-    def match(i: int, j: int) -> bool:
-        if i == len(comps):
-            return j == len(names)
-        c = comps[i]
-        if c == "**":
-            k = j
-            while True:
-                if match(i + 1, k):
-                    return True
-                if k < len(names) and not names[k].startswith("."):
-                    k += 1
-                else:
-                    return False
-        if j == len(names):
-            return False
-        name = names[j]
-        if _GLOB_MAGIC.search(c):
-            ok = (c.startswith(".") or not name.startswith(".")) and fnmatch.fnmatchcase(name, c)
-        else:
-            ok = name == c
-        return ok and match(i + 1, j + 1)
-
-    return match(0, 0)
+    It is glob itself, never an emulation (2026-12-12: five review rounds on #2731 each found an edge of a hand-made
+    matcher); directories are the ones the files imply, as in a checkout. A pattern starting with `~` (PlatformIO
+    expands it with the host's user database) or `/` (outside the repository) includes nothing: neither is a fact of
+    the repository at a commit. None when this filesystem cannot lay the tree out faithfully (a name it refuses, two
+    paths it folds into one): no answer, never a guess."""
+    pats = [str(p).strip() for p in patterns]
+    out: list[set[str]] = [set() for _ in pats]
+    live = [i for i, p in enumerate(pats) if p and not p.startswith(("~", "/"))]
+    if not live or not files:
+        return out
+    known = set(files)
+    with tempfile.TemporaryDirectory(prefix="jr-glob-") as tmp:
+        root = os.path.join(tmp, "tree")
+        os.mkdir(root)
+        for f in known:
+            target = os.path.join(root, *f.split("/"))
+            try:
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                with open(target, "x"):
+                    pass
+            except OSError:                             # refused name, case fold, file where a directory must be
+                return None
+        for i in live:
+            for hit in glob.glob(pats[i], root_dir=root, recursive=True):
+                n = posixpath.normpath(hit)
+                if n in known:
+                    out[i].add(n)
+    return out
 
 
 def _chip_priority(path: str) -> tuple:
@@ -484,8 +473,12 @@ def platformio_signals(owner_repo: str, ref: str, calls: _Calls, notes: list[str
             notes.append("extra_configs present but no tree listing; globs not expanded")
         else:
             matched = []
-            for g in globs:
-                matched += [p for p in tree if glob_includes(g, p) and p != "platformio.ini"]
+            hits = glob_files(globs, tree)
+            if hits is None:
+                notes.append("extra_configs present but the tree cannot be laid out here; globs not expanded")
+                hits = []
+            for h in hits:
+                matched += [p for p in tree if p in h and p != "platformio.ini"]
             matched = list(dict.fromkeys(matched))
             if len(matched) > MAX_EXTRA_CONFIG_FILES:
                 matched = sorted(matched, key=_chip_priority)[:MAX_EXTRA_CONFIG_FILES]

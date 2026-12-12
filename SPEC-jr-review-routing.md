@@ -356,8 +356,9 @@ phase 2.
     is the record's own spelling of it (one identity, one commit), the cited path must decode as UTF-8 and be
     canonical (no empty, `.` or `..` component, no backslash) before any glob or fetch. A widening cites ONE ref
     (the producer derives at one), so one commit proves all of it; a glob's wildcard never matches a hidden name,
-    as in Python's `glob`, whose algorithm `jr/derive.glob_includes` follows component by component (shared by
-    the producer; its oracle is the real `glob.glob` on a real tree). That line, read
+    because the include check IS Python's `glob.glob(recursive=True)`, PlatformIO's own call, run on an empty-file
+    copy of the tree (`jr/derive.glob_files`, shared by the producer; the guard lays out the cited file alone, so a
+    `..` through a directory it does not show is a refusal); a `~` or absolute pattern includes nothing. That line, read
     live now, is a `board = <id>` line whose chip (`board_alias.resolve_token` against the catalog) is one of
     the added chips;
   - every added chip is proven by such a line.

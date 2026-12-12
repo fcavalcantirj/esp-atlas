@@ -500,7 +500,13 @@ def test_a_file_in_a_hidden_directory_is_not_included_by_a_wildcard(repo):
     ("boards/[ab].ini", "boards/a.ini", True),               # a character class, not literal text
     ("boards/[ab].ini", "boards/[ab].ini", False),
     ("boards/./*.ini", "boards/dev.ini", True),              # a `.` component is the directory itself
-], ids=["starstar-in-name-no-cross", "starstar-in-name", "class-member", "class-literal", "dot-component"])
+    ("boards/*/**", "boards/dev.ini", False),                # round 5: `*` there must be a directory, never a file
+    ("boards/*/**", "boards/a/dev.ini", True),
+    ("boards/*.ini/.", "boards/dev.ini", False),             # `dev.ini/.` needs dev.ini to be a directory
+    ("~boards/*.ini", "~boards/dev.ini", False),             # PlatformIO expands `~` with the host's users
+    ("x/../boards/*.ini", "boards/dev.ini", False),          # climbs through a directory the citation does not show
+], ids=["starstar-in-name-no-cross", "starstar-in-name", "class-member", "class-literal", "dot-component",
+        "file-is-no-directory", "starstar-under-dir", "terminal-dot", "tilde", "climb-unshown"])
 def test_the_include_check_follows_glob_for_each_cited_file(repo, include, cited, included):
     widen(repo, rows=(("socs", f"https://github.com/o/seed/blob/main/{cited}#L2"),))
     api, _ = fake_upstream()

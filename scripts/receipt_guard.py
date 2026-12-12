@@ -149,7 +149,11 @@ def _build_config(slug: str, ref: str, file: str, raw, files: dict) -> bool:
     if not file.endswith(".ini"):
         return False
     globs = derive.parse_platformio(_read(slug, ref, "platformio.ini", raw, files) or "").get("extra_configs") or []
-    return any(derive.glob_includes(str(g), file) for g in globs)   # glob's own rules, component by component
+    # glob itself, on the cited file alone: whether glob returns a file follows from its own path (each component,
+    # every ancestor a directory). A pattern that climbs with `..` through a directory the citation does not show
+    # finds that directory absent, so the file is refused, never admitted on a guess.
+    hits = derive.glob_files(globs, [file])
+    return bool(hits) and any(file in h for h in hits)
 
 
 def _canonical(path: str) -> bool:

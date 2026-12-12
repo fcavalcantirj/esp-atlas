@@ -279,8 +279,9 @@ def _extra_configs(path: str, text: str, tree: list[str] | None) -> list[str]:
     ESP32-named first (derive._chip_priority), at most MAX_BUILD_FILES."""
     base = _dir(path)
     globs = (derive.parse_ini(text, path).get("platformio", {}).get("extra_configs") or {"values": []})["values"]
-    matched = [p for g in globs for p in (tree or [])
-               if p.startswith(base) and p != path and derive.glob_includes(g, p[len(base):])]
+    rel = [p[len(base):] for p in (tree or []) if p.startswith(base) and p != path]
+    hits = derive.glob_files(globs, rel) or []          # glob itself, at the platformio.ini's directory
+    matched = [base + p for h in hits for p in rel if p in h]
     return sorted(dict.fromkeys(matched), key=derive._chip_priority)[:MAX_BUILD_FILES]
 
 
