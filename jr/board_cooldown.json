@@ -357,7 +357,7 @@
     },
     "firebeetle-2-esp32-c6": {
       "board": "firebeetle-2-esp32-c6",
-      "expires": "2026-12-11T22:00:59.976323+00:00",
+      "expires": "2026-12-19T01:00:59.728739+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -370,12 +370,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-04T22:00:59.976323+00:00",
+      "timestamp": "2026-12-12T01:00:59.728739+00:00",
       "url": "https://wiki.dfrobot.com/dfr1075"
     },
     "firebeetle-2-esp32-e": {
       "board": "firebeetle-2-esp32-e",
-      "expires": "2026-12-11T22:00:59.976323+00:00",
+      "expires": "2026-12-19T01:00:59.728739+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -383,7 +383,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-04T22:00:59.976323+00:00",
+      "timestamp": "2026-12-12T01:00:59.728739+00:00",
       "url": "https://wiki.dfrobot.com/dfr0654"
     },
     "firebeetle-2-esp32-s3": {
