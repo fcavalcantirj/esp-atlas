@@ -118,9 +118,15 @@ def added_fields(fb: dict, fh: dict) -> list:
     return [k for k in fh if (k not in fb or (k == "images" and _photo_claim(fb, fh))) and k != "sources"]
 
 
-def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, today: str) -> dict | None:
+def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, today: str,
+                         rederive_main=None) -> dict | None:
     """The backfill verdict for one board.md change, or None when it adds no gated field (not a backfill claim). The
-    verdict's `fields` are the gated fields it judged."""
+    verdict's `fields` are the gated fields it judged.
+
+    This checkout's resolver (the tag, in CI) is the authority for every field it re-derives. A gated field it OMITS (an
+    extractor the tag does not hold yet) is re-derived by `rederive_main(base_text)` (main's resolver, main_rederiver)
+    when one is given, and passes only on main's value AND citation (2026-12-12: "ALL MUST BE AUTONOMOUS"; a new
+    extractor's values no longer wait for a person to move the tag). Main is never asked about a field the tag covers."""
     import hashlib
     import board_backfill
     from esp_atlas_core.frontmatter import parse_frontmatter_text
@@ -134,7 +140,7 @@ def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, 
     if not gated:
         return None
     rid = fh.get("id") or fb.get("id")
-    reasons = []
+    reasons, notes = [], []
     changed = sorted(k for k in fb if k != "sources" and fh.get(k) != fb.get(k) and not (k == "images" and only_photo))
     if changed:
         reasons.append(f"existing field changed or removed: {', '.join(changed)}")
@@ -160,21 +166,73 @@ def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, 
         path = Path(tmp) / "board.md"
         path.write_text(base_text, encoding="utf-8")
         entry = board_backfill.backfill_board(path, Path(data_dir), fetch_rec, today, write=False)
-    if entry.get("status") == "skipped" and not hashes:
+    values = entry.get("values") or {}
+    unread = entry.get("status") == "skipped" and not hashes
+    main = rederive_main(base_text) if rederive_main is not None and any(f not in values for f in gated) else None
+    main_values = (main.get("values") if isinstance(main, dict) and isinstance(main.get("values"), dict) else None) or {}
+    if unread and not any(f in main_values for f in gated):
         return {"verdict": INCONCLUSIVE, "id": rid, "fields": gated,
                 "reasons": [f"source unreadable: {entry.get('reason') or entry.get('url')}"]}
-    values = entry.get("values") or {}
     for f in gated:
-        if f not in values:
+        src = entry
+        if f not in values and f in main_values:
+            src = main
+            reasons_note = f"{f}: re-derived by main's code (the tag's omits it)"
+        if f not in (src.get("values") or {}):
             reasons.append(f"{f}: the re-derivation omits it ({entry.get('status')})")
-        elif values[f] != fh.get(f):
-            reasons.append(f"{f}: recorded {fh.get(f)!r} differs from the re-derived {values[f]!r}")
+        elif src["values"][f] != fh.get(f):
+            who = "main's re-derived" if src is main else "the re-derived"
+            reasons.append(f"{f}: recorded {fh.get(f)!r} differs from {who} {src['values'][f]!r}")
         cited = [s.get("url") for s in extra if s.get("field") == f]
-        if cited and cited[0] != entry.get("url"):
-            reasons.append(f"{f}: cited URL {cited[0]} is not the resolver's {entry.get('url')}")
+        if cited and cited[0] != src.get("url"):
+            reasons.append(f"{f}: cited URL {cited[0]} is not the resolver's {src.get('url')}")
+        if src is main:
+            notes.append(reasons_note)
     verdict = FAIL if reasons else PASS
     return {"verdict": verdict, "id": rid, "fields": gated,
-            "reasons": reasons + [f"source sha256 {h} {u}" for u, h in sorted(hashes.items())]}
+            "reasons": reasons + notes + [f"source sha256 {h} {u}" for u, h in sorted(hashes.items())]}
+
+
+# main_rederiver's child: main's resolver on the pre-change board, one JSON line out. It imports ONLY main's checkout
+# (python -I: no PYTHONPATH, no user site) and runs with no credentials in its environment.
+_MAIN_CHILD = """
+import json, sys
+from pathlib import Path
+root, board, data, today = sys.argv[1:5]
+sys.path[:0] = [root + "/jr", root + "/scripts", root + "/apps/core/src"]
+import board_backfill
+e = board_backfill.backfill_board(Path(board), Path(data), board_backfill.default_fetch, today, write=False)
+print(json.dumps(e, default=str))
+"""
+
+
+def main_rederiver(main_root: Path, data_dir: Path, today: str, timeout: int = 300):
+    """`rederive_main` for check_board_backfill: main's checkout re-derives the pre-change board in a child process
+    (`python -I`, an environment of PATH, LANG and a throwaway HOME only: no token, no key), returning its entry, or None
+    when the child fails, times out or prints no JSON (the field then stays omitted)."""
+    import os
+
+    def rederive(base_text: str):
+        with tempfile.TemporaryDirectory(prefix="bf-main-") as tmp:
+            board = Path(tmp) / "board" / "board.md"
+            board.parent.mkdir()
+            board.write_text(base_text, encoding="utf-8")
+            env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": "C.UTF-8", "HOME": tmp}
+            try:
+                r = subprocess.run([sys.executable, "-I", "-c", _MAIN_CHILD, str(main_root), str(board), str(data_dir),
+                                    today], capture_output=True, text=True, env=env, timeout=timeout, cwd=tmp)
+            except (OSError, subprocess.TimeoutExpired):
+                return None
+        if r.returncode != 0:
+            return None
+        for line in reversed((r.stdout or "").splitlines()):
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            return e if isinstance(e, dict) else None
+        return None
+    return rederive
 
 
 def _board_targets(base: str, pr_dir: Path) -> list[str]:
@@ -250,10 +308,13 @@ def main(argv=None) -> int:
         heads = {k: subprocess.run(["git", "rev-parse", "HEAD"], cwd=d, capture_output=True, text=True).stdout.strip()
                  for k, d in (("HEAD", pr), ("checker", REPO))}      # 2026-11-27: printed 'checker=checker' before
         print(f"binding: pr_head={heads['HEAD']} base={mb or '?'} checker={heads['checker']}")
+        # a field the tag's resolver omits is re-derived by main's (--state-root), never by the PR's
+        rederive_main = main_rederiver(state, Path(args.data_dir), _dt.date.today().isoformat()) if state else None
         for rel in _board_targets(args.base, pr):
             base_text = subprocess.run(["git", "show", f"{mb}:{rel}"], cwd=pr, capture_output=True, text=True).stdout
             r = check_board_backfill(base_text, (pr / rel).read_text(encoding="utf-8"), Path(args.data_dir),
-                                     board_backfill.default_fetch, _dt.date.today().isoformat())
+                                     board_backfill.default_fetch, _dt.date.today().isoformat(),
+                                     rederive_main=rederive_main)
             if r is not None:
                 backfills.append(r)
     results, backfills = apply_skew(results, skew), apply_skew(backfills, skew)

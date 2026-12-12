@@ -227,7 +227,11 @@ them on main; a gate sees the change only when the tag moves) in `scripts/code_c
   git tag -f jr-trusted <the sha you reviewed> && git push --force origin refs/tags/jr-trusted
   ```
   Then log it in the Jr ledger: the old and new shas, both closure hashes, and who reviewed.
-- **Between moves:** Jr's tick produces with main's resolvers while `check_claims` re-derives with the tag's copy. While
+- **Between moves:** Jr's tick produces with main's resolvers while `check_claims` re-derives with the tag's copy. A
+  backfilled field the tag's resolver omits (an extractor the tag does not hold yet) is re-derived by main's resolver,
+  in a `python -I` child with no credentials, and passes only on main's value and citation; where the tag's resolver
+  derives a value it stays the authority (2026-12-12, "ALL MUST BE AUTONOMOUS": a new extractor's values no longer wait
+  for this move; the Adafruit dimensions extractor merged Dec 7 and its values waited until Dec 10). While
   the two closures differ, a value that fails to re-derive is INCONCLUSIVE, never FAIL. The verdict names both closure
   hashes and the files that differ, the PR times out as `jr-timeout` (never a veto), and it is regenerated after the tag
   moves.
