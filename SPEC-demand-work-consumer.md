@@ -253,6 +253,67 @@ Acceptance: `jr/test_research_work_resolver.py`, `jr/test_resolver_work_intake.p
 `jr/test_demand_run_resolver.py`, `jr/test_demand_closure_resolver_live.py`, `scripts/test_demand_guard.py`
 (resolver R5), `scripts/test_data_completion.py` (per_vendor).
 
+### Universe work: a registry board the catalog lacks becomes one board item (class `universe`, 2026-12-12)
+
+Owner, 2026-12-12: "find new boards, fill its specs, search for firmware, test on actual hardware, publish,
+repeat … ALL MUST BE AUTONOMOUS", and on the one-new-board-a-day cap: "no cap.". Measured on main `703f6376`: no
+board entered the catalog since 2026-11-30; the search and PAM passes print `noop: no open candidate needs work`
+(all 19 PAM leads done since 2026-11-26), while `data/board_universe.json` (scripts/build_board_universe.py,
+generated 2026-09-07) holds 706 entries (408 arduino-esp32, 298 pioarduino) of which 541 resolve to no catalog
+board (`jr/board_alias.resolve_entry`), 212 of them pioarduino. Every pioarduino entry carries `vendor` and
+`vendor_url`, the vendor's product page; an arduino-esp32 entry has no product URL and is not a lead in this slice.
+The fifth source class turns those registry boards into board work, one board per item:
+
+- **Leads** (`jr/universe_leads.py`, pure, from the worktree's committed universe and catalog; refreshing the
+  universe itself is not this class's job). A lead is a pioarduino entry that (1) resolves to no catalog board
+  (explicit aliases of `jr/board_aliases.json` included); (2) is not the same board as any universe entry that does
+  resolve, by board_alias's own compact rules applied entry to entry (an arduino-esp32 twin may resolve:
+  `adafruit_qtpy_esp32s3_nopsram`); (3) has a `soc` the catalog has a record for; (4) is not a **generic core
+  definition**: its name, without a leading "Espressif", contains the word "generic", or is an ESP32 chip name
+  followed only by "Dev Module"/"Module", or only by memory words (`16MB`, `4 MB`, QIO, QD, OPI, PSRAM, Flash).
+  Entries board_alias's compact rules make the same board (equal compact id or name, or containment with only the
+  vendor as prefix and a memory SKU as suffix; same soc) are ONE lead, represented by the smallest universe key.
+  On main: 212 unmatched pioarduino entries, 6 generic (`esp32dev`, `esp32-p4`, `esp32-p4_r3`, `esp32-solo1`,
+  `esp32s3_120_16_8-qio_opi`, `esp32-s3-fh4r2`), 1 catalogued through its twin, 2 entries of one Freenove board:
+  **204 leads**.
+- **Lead fields are hints, never catalog facts** (as `SPEC-pam-discovery.md`): `key` and `entries` (universe keys),
+  `name_hint`, `chip_hint` (the soc), `vendor_hint`, `brand` (the catalog brand the vendor names, else null),
+  `page` (the vendor's product page: the research start) and `registry_url` (the pinned registry file). The
+  candidate: source `board_universe`, term = `name_hint`, provenance `universe: {lead, generated, registry: {name,
+  repo, ref, url, fetched}, listed_on}`, key `universe-<sha256(lead key, listed_on)[:24]>`, `listed_on` the run date
+  the item joined (a later lifecycle of the same board is a new key, as search work's opening date is).
+- **Order**: leads whose vendor is a catalog brand (a brand record or a board folder) first, because the executor
+  then has that vendor's site, brand folder and sibling records to follow, and those vendors are where the
+  catalog's search demand already lands; then the term, then the key. Deterministic; the plan starts the first
+  startable lead.
+- **Cap**: no daily new-item cap for this class (owner: "no cap."). At most `UNIVERSE_MAX_LIVE = 3` universe
+  receipts are live at once: machine capacity, `jr/providers.json` allows 3 OpenAI + 3 subscription coding runs a
+  day shared with every class, and the launcher runs each eligible live receipt once a day. A pass's intake joins
+  at most 3 new leads (the remote listing stays bounded). Every other class keeps `MAX_NEW_PER_DAY = 1`.
+- **Never twice**: a lead joins only when none of its entries belongs to an open universe candidate, to one closed
+  `rejected` or `abandoned` within the queue's `reopen_after_days` (30) of the run (#2685's hold), or to one closed
+  `delivered` at any age (the board is catalogued under the id the executor chose, which board_alias may still not
+  match). A lead whose term is another source's candidate term (search, PAM, hygiene, resolver) is skipped: that
+  identity owns its work, as for PAM leads.
+- **The pass** (`demand_broker.universe_pass`, after the resolver pass in `jr/demand_run.py`): (1) universe work
+  that is exhausted (the research window) with no remote trace is settled `abandoned` through `work_record.settle`,
+  as the resolver pass does; (2) every live universe item is reconciled or resumed and then skipped for the rest of
+  the pass (`plan_work(skip=…)` holds RESUME as it holds a pending RECONCILE), so no item holds the class; (3) new
+  items start while fewer than 3 are live. When an earlier pass of the run already closed an item, the pass settles
+  and closes nothing (a run's closures stay with the first pass that closes); it may still start items.
+- **Executor and review**: `docs/demand/EXECUTOR-PROMPT.md` "Universe work": ONE board from the vendor's primary
+  sources, cite-or-omit, the registry entry a lead (a fact read in the pinned registry file may be cited to that
+  file only for what the file states). Only `data/boards/<brand>/<id>/board.md` is added: `scripts/demand_guard.py`
+  R5 and the relay's R3 board shape refuse any other `data/**` path, and the PAM path never authored a brand record
+  (measured: `data/boards/arduino/` has no `data/brands/arduino`). Verification kind `catalog_part`, its
+  `expected_ids` the authored id. The branch `jr/research-universe-<24 hex>` is the `research` kind
+  (`jr/kinds.py`): the demand canary merges it at its exact head (its D4 still merges one `jr/research-*` PR a day,
+  unchanged here). No human-only file changes.
+
+Acceptance: `jr/test_universe_leads.py` (the builder, main's universe as a fixture), `jr/test_universe_work.py`
+(class, key, receipts, the live cap, intake holds, the pass, work_record, launcher key, relay shape, the demand
+job's fifth pass).
+
 ### Verification must match the actual defect
 
 The validation receipt declares a verification kind. For missing catalog content
