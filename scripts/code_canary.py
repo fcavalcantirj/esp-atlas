@@ -60,13 +60,16 @@ HUMAN_ONLY = ("jr/autonomy.json", "jr/kinds.py", ".github/", "scripts/code_canar
               # SPEC-monetization.md §5: the guard that keeps money off facts is itself a trusted gate
               "scripts/monetization_guard.py",
               # SPEC-monetization.md §3: FUNDING.yml agrees with the owner's repo variables
-              "scripts/funding_check.py")
+              "scripts/funding_check.py",
+              # the mover of the jr-trusted tag itself (DEPLOY.md "Moving jr-trusted", 2026-12-12)
+              "scripts/trusted_tag.py")
 # Human-only modules that no gate imports (each runs as its own process); the trusted-closure drift test keeps them out
 # of its "stale" check and fails if one of them ever enters a gate's import closure (then it belongs in the check).
 HUMAN_ONLY_NOT_IMPORTED = ("jr/key_proxy.py",)              # model_lanes: agent_review imports it
 # Modules the gates import that Jr also uses and fixes (self-heal keeps its reach): agents edit them on main, and the
-# gates run them from the `jr-trusted` tag, so a change reaches a gate only when a person moves the tag after reading
-# `scripts/trusted_closure.py --diff jr-trusted origin/main` (DEPLOY.md "Moving jr-trusted"). Not merge-blocking;
+# gates run them from the `jr-trusted` tag, so a change reaches a gate only when the tag moves past it (the mover
+# `scripts/trusted_tag.py`, or a person after reading `scripts/trusted_closure.py --diff jr-trusted origin/main`;
+# DEPLOY.md "Moving jr-trusted"). Not merge-blocking;
 # scripts/test_trusted_closure.py keeps HUMAN_ONLY + TAG_PINNED equal to the gates' import closure.
 TAG_PINNED = ("apps/core/src/esp_atlas_core/__init__.py", "apps/core/src/esp_atlas_core/floor.py",
               "apps/core/src/esp_atlas_core/frontmatter.py", "apps/core/src/esp_atlas_core/paths.py",

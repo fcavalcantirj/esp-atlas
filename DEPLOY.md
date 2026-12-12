@@ -209,24 +209,61 @@ result's error and cost. The Console's "Spend limits" page is a ceiling, not a b
 caps what this lane may spend in a month.
 Stop it: `gh variable set JR_CODE_AUTOMERGE --body 0`. Stop the tick canary: `gh variable set JR_TICK_AUTOMERGE --body 0`.
 
-## Moving jr-trusted (Jr autonomy slice 4, 2026-11-30)
+## Moving jr-trusted (Jr autonomy slice 4, 2026-11-30; the machine moves it, 2026-12-12)
 
 Every trusted gate (the `claims` and `quotes` checks, the demand, receipt, G2, ledger and PR guards, the three canaries,
-the merger and the agent reviewer) runs its code, and every module that code imports, from the `jr-trusted` tag. The
-PR is only data, and the switches and state come from main. `scripts/trusted_closure.py` measures that import closure.
-`scripts/test_trusted_closure.py` keeps it equal to `HUMAN_ONLY` (merged only by a person) plus `TAG_PINNED` (Jr edits
-them on main; a gate sees the change only when the tag moves) in `scripts/code_canary.py`.
+the merger, the agent reviewer and the tag's own mover) runs its code, and every module that code imports, from the
+`jr-trusted` tag. The PR is only data, and the switches and state come from main. `scripts/trusted_closure.py` measures
+that import closure. `scripts/test_trusted_closure.py` keeps it equal to `HUMAN_ONLY` (merged only by a person) plus
+`TAG_PINNED` (Jr edits them on main; a gate sees the change only when the tag moves) in `scripts/code_canary.py`.
 
-- **Who:** the owner or the validator session, and nobody else. The tag ruleset "jr-trusted tag" restricts creating,
-  moving and deleting `jr-trusted`, with the owner's account as the only bypass actor; no workflow, Jr job or agent can
-  move it.
-- **When:** at most once a UTC day, after reading the closure diff at the exact commit you will tag:
+- **Who:** the `trusted-tag` workflow (`.github/workflows/trusted-tag.yml`), which runs `scripts/trusted_tag.py`
+  (human-only) from the tag with the repository's write deploy key. The key is the secret `JR_TRUSTED_TAG_KEY` of the
+  environment `jr-trusted-tag`, whose deployment branch policy allows `main` only, so no pull request's workflow can
+  read it. The tag ruleset "jr-trusted tag" restricts creating, moving and deleting `jr-trusted`; its bypass actors are
+  the owner's account (the manual fallback, below) and `DeployKey`. No other workflow, Jr job or agent can move it.
+  While `trusted_tag_automove` is false in `jr/autonomy.json` (it goes on only by its own reviewed PR), the mover stops
+  at T1 and only the owner moves the tag.
+- **When:** after every `validate` and `agent-review` run on main (validate runs on every tick merge, the runner
+  dispatches agent-review hourly: at least hourly), and on `workflow_dispatch` (input `dry_run`: decide, never push).
+  One run at a time (concurrency group `trusted-tag`). A commit becomes a candidate after a 24 h soak, the owner's
+  audit window, so the tag moves only on days a gate change goes live.
+- **The rules** (`scripts/trusted_tag.py`; every decision is printed with its id):
+  - **T1 switches:** main's `jr/autonomy.json` has `trusted_tag_automove: true`, and the repository variable
+    `JR_TAG_AUTOMOVE` is not `0`. Off: nothing else is read.
+  - **T2 candidate X:** the newest first-parent commit of main after the tag whose committer date is at least 24 h
+    old and whose `validate` run for event `push` at exactly X concluded `success`. A commit with no such run (a canary
+    merge by the workflow token starts none; `validate_main.py` dispatches one instead), or a red or unfinished one, is
+    skipped for an older one; none left: noop. A tag that is not on main's history, or not an ancestor of X, is
+    refused.
+  - **T3 closure diff:** the gates' closure at the tag and at X (each with the gate list the running code holds plus
+    the one X holds), compared file by file. No file differs: noop, the gates' code is unchanged.
+  - **T4 provenance, fail closed:** every first-parent commit in (tag, X] that touches a file of either closure is
+    looked up as the merge commit of its PR (`commits/{sha}/pulls`, `merge_commit_sha` equal to the commit). Merged by
+    the owner: accepted. Merged by `github-actions` or `espatlas-jr`: accepted only with a PASS from
+    `jr/agent_review.py` `TRUSTED_AUTHORS` at that PR's exact head (`verdict_for_head`, the code canary's reader; a
+    newer BLOCK wins). No PR at all: a direct push, which only an admin can make (main ruleset), accepted. Anything
+    else, a commit of a PR that is not its merge commit (a rebase merge) included, refuses the whole move.
+  - **T5 move:** `git push --force-with-lease=refs/tags/jr-trusted:<old> X:refs/tags/jr-trusted` over ssh with the
+    deploy key (`ssh -F /dev/null -i <key> -o IdentitiesOnly=yes`). The lease makes a move by hand in the meantime win.
+    `git ls-remote` must then show X. A failed push or a mismatch fails the job (exit 1); an unreadable input exits 2.
+- **Kill switch:** `gh variable set JR_TAG_AUTOMOVE --body 0` (no PR); the next run prints T1 off and pushes nothing.
+  Re-enable by deleting the variable or setting `1`.
+- **Audit record:** each run's job summary (Actions, trusted-tag): every decision line, old and new sha, both closure
+  hashes, the files that differ and one provenance line per commit. Log every move in the Jr ledger.
+- **A refusal** leaves the tag where it is and repeats on every run until a person reads the commit it names and moves
+  the tag past it by hand.
+- **Exactly one write deploy key.** A ruleset bypass for `DeployKey` names no key: it covers every deploy key of the
+  repository. The repository therefore holds exactly one write deploy key, the mover's; any other write deploy key
+  could move the tag. A read-only deploy key cannot push and changes nothing.
+- **Manual fallback (the owner's account):** read the closure diff at the exact commit you will tag, then move it:
   ```
   git fetch origin --tags --force
   python3 scripts/trusted_closure.py --diff jr-trusted origin/main   # the closure modules that changed, then their diff
   git tag -f jr-trusted <the sha you reviewed> && git push --force origin refs/tags/jr-trusted
   ```
-  Then log it in the Jr ledger: the old and new shas, both closure hashes, and who reviewed.
+  Then log it in the Jr ledger: the old and new shas, both closure hashes, and who reviewed. The mover treats a tag
+  moved by hand like any other: its next candidate is a commit after it.
 - **Between moves:** Jr's tick produces with main's resolvers while `check_claims` re-derives with the tag's copy. A
   backfilled field the tag's resolver omits (an extractor the tag does not hold yet) is re-derived by main's resolver,
   in a `python -I` child with no credentials, and passes only on main's value and citation; where the tag's resolver
@@ -236,7 +273,8 @@ them on main; a gate sees the change only when the tag moves) in `scripts/code_c
   hashes and the files that differ, the PR times out as `jr-timeout` (never a veto), and it is regenerated after the tag
   moves.
 - **No tag, no gate:** a gate job that cannot find `refs/tags/jr-trusted` fails with a message pointing here. It never
-  falls back to main or to the PR.
+  falls back to main or to the PR. Until the tag holds `scripts/trusted_tag.py`, the trusted-tag workflow says it
+  skipped: the first tag that carries the mover is a move by hand.
 
 ## Deploy only when the site changed (2026-11-21)
 

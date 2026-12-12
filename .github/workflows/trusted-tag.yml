@@ -1,0 +1,88 @@
+name: trusted-tag
+
+# The machine moves `jr-trusted`, the tag every trusted gate runs its code from (DEPLOY.md "Moving jr-trusted").
+# The mover is itself a trusted gate (scripts/trusted_tag.py, human-only): it runs from the tag, reads main as data,
+# and moves the tag to a commit of main only when every rule allows: the two switches (jr/autonomy.json
+# `trusted_tag_automove`, the repository variable JR_TAG_AUTOMOVE=0 kills), a 24 h soak and a green validate push run
+# at that commit, a gate closure that changed, and provenance for every commit that changed it. Anything it cannot
+# prove leaves the tag where it is; the owner's account stays the manual fallback.
+# It runs after every validate and agent-review run on main (validate runs on every tick merge, the runner dispatches
+# agent-review hourly), so it is evaluated at least hourly. `workflow_run` always runs main's copy of this file.
+# The deploy key lives in the environment `jr-trusted-tag`, whose deployment branch policy allows main only, so no
+# pull request's workflow can read it.
+
+on:
+  workflow_run:
+    workflows: [validate, agent-review]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Decide and print every rule, never push"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: trusted-tag
+  cancel-in-progress: false
+
+jobs:
+  trusted-tag:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: jr-trusted-tag
+    timeout-minutes: 15
+    steps:
+      - name: jr-trusted exists (no tag, no gate; DEPLOY.md "Moving jr-trusted")
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+        run: git ls-remote --exit-code "$REPO_URL" refs/tags/jr-trusted > /dev/null || { echo "::error::jr-trusted is missing - gates run only from the tag a person moves (DEPLOY.md, Moving jr-trusted)"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/jr-trusted
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: main
+          fetch-depth: 0          # the walk from the tag to main's tip, and the closure at both ends
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # the mover imports demand_canary -> check_quotes -> esp_atlas_core (yaml), like the code canary
+      - run: pip install httpx pyyaml pypdf
+      - name: The deploy key, in a file only this job reads (removed by the last step)
+        env:
+          JR_TRUSTED_TAG_KEY: ${{ secrets.JR_TRUSTED_TAG_KEY }}
+        run: |
+          key="$RUNNER_TEMP/jr-trusted-tag.key"
+          if [ -z "$JR_TRUSTED_TAG_KEY" ]; then
+            echo "no JR_TRUSTED_TAG_KEY in the environment jr-trusted-tag: the mover decides, and a move would fail (DEPLOY.md, Moving jr-trusted)"
+            exit 0
+          fi
+          ( umask 077; printf '%s\n' "$JR_TRUSTED_TAG_KEY" > "$key" )
+          chmod 600 "$key"
+      - name: Decide, and when every rule allows, move jr-trusted
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JR_TAG_AUTOMOVE: ${{ vars.JR_TAG_AUTOMOVE }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(--key-file "$RUNNER_TEMP/jr-trusted-tag.key")
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ -f trusted/scripts/trusted_tag.py ]; then
+            python3 -I trusted/scripts/trusted_tag.py --repo main "${args[@]}"
+          else
+            echo "trusted tag: jr-trusted predates scripts/trusted_tag.py; skipped until a person moves the tag (DEPLOY.md, Moving jr-trusted)"
+          fi
+      - name: Remove the deploy key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/jr-trusted-tag.key"
