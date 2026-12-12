@@ -1,0 +1,675 @@
+{
+ "calls": 30,
+ "errors": 0,
+ "fetched": "2026-12-12",
+ "notes": [
+  "extra_configs matched more than 40 files; kept the 40 naming an ESP32 family first",
+  "call budget exhausted while expanding extra_configs",
+  "call budget exhausted at 30"
+ ],
+ "ref": "main",
+ "repo": "MrSpy00/BruceEvolution",
+ "resolved": {
+  "boards": [],
+  "socs": [
+   "esp32",
+   "esp32-c5",
+   "esp32-c6",
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "m5stack-sticks3",
+   "m5stack-sticks3-lite"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "BruceEvolution-m5stack-sticks3-lite.bin",
+    "release": "v0.4"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stack-sticks3-lite",
+   "url": "https://github.com/MrSpy00/BruceEvolution/releases/download/v0.4/BruceEvolution-m5stack-sticks3-lite.bin"
+  },
+  {
+   "extra": {
+    "asset": "BruceEvolution-m5stack-sticks3.bin",
+    "release": "v0.4"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stack-sticks3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/releases/download/v0.4/BruceEvolution-m5stack-sticks3.bin"
+  },
+  {
+   "extra": {
+    "env": "esp32-c5-tft",
+    "file": "boards/ESP32-C5-tft/ESP32-C5-tft.ini"
+   },
+   "kind": "platformio",
+   "line": 12,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32c5",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/ESP32-C5-tft/ESP32-C5-tft.ini#L12"
+  },
+  {
+   "extra": {
+    "env": "esp32-c5-tft-ST7789-170x320",
+    "file": "boards/ESP32-C5-tft/ESP32-C5-tft.ini"
+   },
+   "kind": "platformio",
+   "line": 12,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32c5",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/ESP32-C5-tft/ESP32-C5-tft.ini#L12"
+  },
+  {
+   "extra": {
+    "env": "esp32-c5-tft-ST7789-240x320",
+    "file": "boards/ESP32-C5-tft/ESP32-C5-tft.ini"
+   },
+   "kind": "platformio",
+   "line": 12,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32c5",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/ESP32-C5-tft/ESP32-C5-tft.ini#L12"
+  },
+  {
+   "extra": {
+    "env": "esp32-c5",
+    "file": "boards/ESP32-C5/ESP32-C5.ini"
+   },
+   "kind": "platformio",
+   "line": 12,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32c5",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/ESP32-C5/ESP32-C5.ini#L12"
+  },
+  {
+   "extra": {
+    "env": "esp32-s3-n16r8-st7789v",
+    "file": "boards/esp32-s3-n16r8-st7789v/esp32-s3-n16r8-st7789v.ini"
+   },
+   "kind": "platformio",
+   "line": 6,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/esp32-s3-n16r8-st7789v/esp32-s3-n16r8-st7789v.ini#L6"
+  },
+  {
+   "extra": {
+    "env": "esp32s3-ili9341",
+    "file": "boards/esp32s3-ili9341/esp32s3-ili9341.ini"
+   },
+   "kind": "platformio",
+   "line": 9,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/esp32s3-ili9341/esp32s3-ili9341.ini#L9"
+  },
+  {
+   "extra": {
+    "env": "esp32s3-st7789",
+    "file": "boards/esp32s3-st7789/esp32s3-st7789.ini"
+   },
+   "kind": "platformio",
+   "line": 9,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/esp32s3-st7789/esp32s3-st7789.ini#L9"
+  },
+  {
+   "extra": {
+    "env": "seeedstudio-xiao-esp32s3",
+    "file": "boards/seeedstudio-xiao-esp32s3/seeedstudio-xiao-esp32s3.ini"
+   },
+   "kind": "platformio",
+   "line": 24,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/seeedstudio-xiao-esp32s3/seeedstudio-xiao-esp32s3.ini#L24"
+  },
+  {
+   "extra": {
+    "env": "CYD-2432S028",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L13"
+  },
+  {
+   "extra": {
+    "env": "CYD-2USB",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L13"
+  },
+  {
+   "extra": {
+    "env": "LAUNCHER_CYD-2USB",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L13"
+  },
+  {
+   "extra": {
+    "env": "CYD-2432W328C",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L13"
+  },
+  {
+   "extra": {
+    "env": "LAUNCHER_CYD-2432S028",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L13"
+  },
+  {
+   "extra": {
+    "env": "CYD-2432W328C_2",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L13"
+  },
+  {
+   "extra": {
+    "env": "LAUNCHER_CYD-2432W328C",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L13"
+  },
+  {
+   "extra": {
+    "env": "CYD-2432W328R-or-S024R",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L13"
+  },
+  {
+   "extra": {
+    "env": "LAUNCHER_CYD-2432W328R-or-S024R",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L13"
+  },
+  {
+   "extra": {
+    "env": "CYD-3248S035R",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 73,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L73"
+  },
+  {
+   "extra": {
+    "env": "LAUNCHER_CYD-3248S035R",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 73,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L73"
+  },
+  {
+   "extra": {
+    "env": "CYD-3248S035C",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 73,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L73"
+  },
+  {
+   "extra": {
+    "env": "LAUNCHER_CYD-3248S035C",
+    "file": "boards/CYD-2432S028/CYD-2432S028.ini"
+   },
+   "kind": "platformio",
+   "line": 73,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/CYD-2432S028/CYD-2432S028.ini#L73"
+  },
+  {
+   "extra": {
+    "env": "ES3C28P",
+    "file": "boards/ES3C28P/ES3C28P.ini"
+   },
+   "kind": "platformio",
+   "line": 17,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/ES3C28P/ES3C28P.ini#L17"
+  },
+  {
+   "extra": {
+    "env": "esp32-s3-devkitc-1-psram",
+    "file": "boards/ESP-General/ESP-General.ini"
+   },
+   "kind": "platformio",
+   "line": 32,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/ESP-General/ESP-General.ini#L32"
+  },
+  {
+   "extra": {
+    "env": "esp32-s3-devkitc-1",
+    "file": "boards/ESP-General/ESP-General.ini"
+   },
+   "kind": "platformio",
+   "line": 32,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/ESP-General/ESP-General.ini#L32"
+  },
+  {
+   "extra": {
+    "env": "Freenove-FNK0104AB",
+    "file": "boards/Freenove-FNK0104AB/Freenove-FNK0104AB.ini"
+   },
+   "kind": "platformio",
+   "line": 17,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/Freenove-FNK0104AB/Freenove-FNK0104AB.ini#L17"
+  },
+  {
+   "extra": {
+    "env": "Mako",
+    "file": "boards/Mako/Mako.ini"
+   },
+   "kind": "platformio",
+   "line": 12,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32c5",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/Mako/Mako.ini#L12"
+  },
+  {
+   "extra": {
+    "env": "Pebble",
+    "file": "boards/Pebble/Pebble.ini"
+   },
+   "kind": "platformio",
+   "line": 12,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32c5",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/Pebble/Pebble.ini#L12"
+  },
+  {
+   "extra": {
+    "env": "S3_supermini_madara",
+    "file": "boards/S3_supermini_madara/S3_supermini_madara.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/S3_supermini_madara/S3_supermini_madara.ini#L13"
+  },
+  {
+   "extra": {
+    "env": "NewDeviceModel",
+    "file": "boards/_New-Device-Model/_New-Device-Model.ini"
+   },
+   "kind": "platformio",
+   "line": 12,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/_New-Device-Model/_New-Device-Model.ini#L12"
+  },
+  {
+   "extra": {
+    "env": "arduino-nesso-n1",
+    "file": "boards/arduino-nesso-n1/arduino-nesso-n1.ini"
+   },
+   "kind": "platformio",
+   "line": 12,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32c6",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/arduino-nesso-n1/arduino-nesso-n1.ini#L12"
+  },
+  {
+   "extra": {
+    "env": "elecrow-24B",
+    "file": "boards/elecrow/elecrow.ini"
+   },
+   "kind": "platformio",
+   "line": 20,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/elecrow/elecrow.ini#L20"
+  },
+  {
+   "extra": {
+    "env": "LAUNCHER_elecrow-24B",
+    "file": "boards/elecrow/elecrow.ini"
+   },
+   "kind": "platformio",
+   "line": 20,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/elecrow/elecrow.ini#L20"
+  },
+  {
+   "extra": {
+    "env": "elecrow-28B",
+    "file": "boards/elecrow/elecrow.ini"
+   },
+   "kind": "platformio",
+   "line": 20,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/elecrow/elecrow.ini#L20"
+  },
+  {
+   "extra": {
+    "env": "LAUNCHER_elecrow-28B",
+    "file": "boards/elecrow/elecrow.ini"
+   },
+   "kind": "platformio",
+   "line": 20,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/elecrow/elecrow.ini#L20"
+  },
+  {
+   "extra": {
+    "env": "elecrow-35B",
+    "file": "boards/elecrow/elecrow.ini"
+   },
+   "kind": "platformio",
+   "line": 20,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/elecrow/elecrow.ini#L20"
+  },
+  {
+   "extra": {
+    "env": "LAUNCHER_elecrow-35B",
+    "file": "boards/elecrow/elecrow.ini"
+   },
+   "kind": "platformio",
+   "line": 20,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/elecrow/elecrow.ini#L20"
+  },
+  {
+   "extra": {
+    "env": "elecrow-35Bv2_2",
+    "file": "boards/elecrow/elecrow.ini"
+   },
+   "kind": "platformio",
+   "line": 20,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/elecrow/elecrow.ini#L20"
+  },
+  {
+   "extra": {
+    "env": "LAUNCHER_elecrow-35Bv2_2",
+    "file": "boards/elecrow/elecrow.ini"
+   },
+   "kind": "platformio",
+   "line": 20,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/elecrow/elecrow.ini#L20"
+  },
+  {
+   "extra": {
+    "env": "elecrow-advance-35-s3",
+    "file": "boards/elecrow_advance_s3/elecrow_advance_s3.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/elecrow_advance_s3/elecrow_advance_s3.ini#L13"
+  },
+  {
+   "extra": {
+    "env": "esp-wroom32-ili9341",
+    "file": "boards/esp-wroom32-ili9341/esp-wroom32-ili9341.ini"
+   },
+   "kind": "platformio",
+   "line": 8,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/esp-wroom32-ili9341/esp-wroom32-ili9341.ini#L8"
+  },
+  {
+   "extra": {
+    "env": "esp-wroom32-st7789",
+    "file": "boards/esp-wroom32-st7789/esp-wroom32-st7789.ini"
+   },
+   "kind": "platformio",
+   "line": 9,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/esp-wroom32-st7789/esp-wroom32-st7789.ini#L9"
+  },
+  {
+   "extra": {
+    "env": "freenove-fnk0103",
+    "file": "boards/freenove-fnk0103/freenove-fnk0103.ini"
+   },
+   "kind": "platformio",
+   "line": 4,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/freenove-fnk0103/freenove-fnk0103.ini#L4"
+  },
+  {
+   "extra": {
+    "env": "lilka",
+    "file": "boards/lilka/lilka.ini"
+   },
+   "kind": "platformio",
+   "line": 2,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/lilka/lilka.ini#L2"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-deck-pro",
+    "file": "boards/lilygo-t-deck/lilygo-t-deck.ini"
+   },
+   "kind": "platformio",
+   "line": 12,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/lilygo-t-deck/lilygo-t-deck.ini#L12"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-deck",
+    "file": "boards/lilygo-t-deck/lilygo-t-deck.ini"
+   },
+   "kind": "platformio",
+   "line": 12,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/lilygo-t-deck/lilygo-t-deck.ini#L12"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-display-c5",
+    "file": "boards/lilygo-t-display-c5/lilygo-t-display-c5.ini"
+   },
+   "kind": "platformio",
+   "line": 7,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32c5",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/lilygo-t-display-c5/lilygo-t-display-c5.ini#L7"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-display-S3-pro",
+    "file": "boards/lilygo-t-display-s3-pro/lilygo-t-display-s3-pro.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/lilygo-t-display-s3-pro/lilygo-t-display-s3-pro.ini#L13"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-display-s3",
+    "file": "boards/lilygo-t-display-s3/lilygo-t-display-s3.ini"
+   },
+   "kind": "platformio",
+   "line": 2,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/lilygo-t-display-s3/lilygo-t-display-s3.ini#L2"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-display-s3-touch",
+    "file": "boards/lilygo-t-display-s3/lilygo-t-display-s3.ini"
+   },
+   "kind": "platformio",
+   "line": 2,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/lilygo-t-display-s3/lilygo-t-display-s3.ini#L2"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-display-s3-mmc",
+    "file": "boards/lilygo-t-display-s3/lilygo-t-display-s3.ini"
+   },
+   "kind": "platformio",
+   "line": 2,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/lilygo-t-display-s3/lilygo-t-display-s3.ini#L2"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-display-s3-touch-mmc",
+    "file": "boards/lilygo-t-display-s3/lilygo-t-display-s3.ini"
+   },
+   "kind": "platformio",
+   "line": 2,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/lilygo-t-display-s3/lilygo-t-display-s3.ini#L2"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-display-ttgo",
+    "file": "boards/lilygo-t-display-ttgo/lilygo-t-display-s3.ini"
+   },
+   "kind": "platformio",
+   "line": 2,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/MrSpy00/BruceEvolution/blob/main/boards/lilygo-t-display-ttgo/lilygo-t-display-s3.ini#L2"
+  }
+ ]
+}
