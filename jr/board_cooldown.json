@@ -879,7 +879,7 @@
     },
     "m5cardputer": {
       "board": "m5cardputer",
-      "expires": "2026-12-12T16:00:59.511033+00:00",
+      "expires": "2026-12-19T16:00:59.636599+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -887,7 +887,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-05T16:00:59.511033+00:00",
+      "timestamp": "2026-12-12T16:00:59.636599+00:00",
       "url": "https://docs.m5stack.com/en/core/Cardputer"
     },
     "m5nanoc6": {
@@ -910,7 +910,7 @@
     },
     "m5stack-core": {
       "board": "m5stack-core",
-      "expires": "2026-12-12T16:00:59.511033+00:00",
+      "expires": "2026-12-19T16:00:59.636599+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -923,12 +923,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-05T16:00:59.511033+00:00",
+      "timestamp": "2026-12-12T16:00:59.636599+00:00",
       "url": "https://docs.m5stack.com/en/core/basic"
     },
     "m5stack-core-aws": {
       "board": "m5stack-core-aws",
-      "expires": "2026-12-12T16:00:59.511033+00:00",
+      "expires": "2026-12-19T16:00:59.636599+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -941,7 +941,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-05T16:00:59.511033+00:00",
+      "timestamp": "2026-12-12T16:00:59.636599+00:00",
       "url": "https://docs.m5stack.com/en/core/core2_for_aws"
     },
     "m5stack-core2": {
