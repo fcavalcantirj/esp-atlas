@@ -676,9 +676,9 @@ def test_missing_labels_are_created_once_a_day(tmp_path):
 # CONFLICTING tick PRs, and a canary runs only on a pull-request event. "Capped today", a quote page that did
 # not answer, a guard fixed on main since: each left the PR waiting for a person.
 
-def check(name, conclusion="SUCCESS", run=900, job=901, status="COMPLETED"):
-    return {"name": name, "status": status, "conclusion": conclusion,
-            "detailsUrl": f"https://github.com/o/r/actions/runs/{run}/job/{job}"}
+def check(name, conclusion="SUCCESS", run=900, job=901, status="COMPLETED", workflow="validate"):
+    return {"__typename": "CheckRun", "name": name, "status": status, "conclusion": conclusion,
+            "detailsUrl": f"https://github.com/o/r/actions/runs/{run}/job/{job}", "workflowName": workflow}
 
 
 def content(n, branch, checks, **kw):
@@ -1020,22 +1020,28 @@ def review_tick(n, created=OLD, labels=("jr-review",), **kw):
 
 class ExpGh(Gh):
     label_ok = True
+    unlabel_ok = True
     comment_ok = True
     close_ok = True
     view_ok = True
 
     def __call__(self, *a):
-        if a[:2] == ("pr", "view") and "headRefOid,state" in a:
+        if a[:2] == ("pr", "view") and "headRefOid,state,isDraft,baseRefName" in a:
             self.calls.append(a)
             n = int(a[2])
-            listed = next((p.get("headRefOid") for p in self.prs if p.get("number") == n), None)
-            doc = {"headRefOid": getattr(self, "heads", {}).get(n, listed), "state": self.states.get(n, "OPEN")}
-            return SimpleNamespace(returncode=0 if self.view_ok else 1, stdout=json.dumps(doc) if self.view_ok else "",
-                                   stderr="" if self.view_ok else "HTTP 502")
+            listed = next((p for p in self.prs if p.get("number") == n), {})
+            doc = {"headRefOid": getattr(self, "heads", {}).get(n, listed.get("headRefOid")),
+                   "state": self.states.get(n, "OPEN"), "isDraft": getattr(self, "drafts", {}).get(n, bool(listed.get("isDraft"))),
+                   "baseRefName": getattr(self, "bases", {}).get(n, listed.get("baseRefName"))}
+            seq = getattr(self, "view_seq", {}).get(n)
+            step = seq.pop(0) if seq else {}
+            if not self.view_ok or step == "fail":
+                return SimpleNamespace(returncode=1, stdout="", stderr="HTTP 502")
+            return SimpleNamespace(returncode=0, stdout=json.dumps({**doc, **step}), stderr="")
         if a[:2] in (("pr", "close"), ("pr", "comment"), ("pr", "edit")):
             self.calls.append(a)
-            ok = {("pr", "edit"): self.label_ok, ("pr", "comment"): self.comment_ok,
-                  ("pr", "close"): self.close_ok}[a[:2]]
+            ok = {("pr", "edit"): self.unlabel_ok if "--remove-label" in a else self.label_ok,
+                  ("pr", "comment"): self.comment_ok, ("pr", "close"): self.close_ok}[a[:2]]
             return SimpleNamespace(returncode=0 if ok else 1, stdout="", stderr="" if ok else "HTTP 502")
         return super().__call__(*a)
 
@@ -1323,7 +1329,12 @@ def test_a_conflicting_demand_snapshot_is_never_a_heal_job(tmp_path):
 
 def _replayed(gh, n):
     """The closed PR as GitHub would list it after Jr's own calls: its labels and comments, by Jr's bot."""
-    labels = [{"name": c[c.index("--add-label") + 1]} for c in gh.calls if c[:2] == ("pr", "edit") and str(n) in c]
+    labels = []
+    for c in gh.calls:
+        if c[:2] == ("pr", "edit") and str(n) in c and "--add-label" in c:
+            labels.append({"name": c[c.index("--add-label") + 1]})
+        if c[:2] == ("pr", "edit") and str(n) in c and "--remove-label" in c:
+            labels = [l for l in labels if l["name"] != c[c.index("--remove-label") + 1]]
     comments = [{"author": {"login": "espatlas-jr"}, "body": c[c.index("--body") + 1]}
                 for c in gh.calls if c[:2] == ("pr", "comment") and str(n) in c]
     return {"labels": labels, "comments": comments}
@@ -1560,16 +1571,20 @@ class RequiredGh(ExpGh):
             self.calls.append(a)
             if self.required is None:
                 return SimpleNamespace(returncode=1, stdout="", stderr="HTTP 502")
-            return SimpleNamespace(returncode=0, stdout=json.dumps(
-                {"protection": {"required_status_checks": {"contexts": list(self.required)}}}), stderr="")
+            rsc = {"contexts": list(self.required)}
+            if isinstance(self.required, dict):
+                rsc["checks"] = [{"context": c, "app_id": a} for c, a in self.required.items()]
+            return SimpleNamespace(returncode=0, stdout=json.dumps({"protection": {"required_status_checks": rsc}}),
+                                   stderr="")
         if a[:1] == ("api",) and str(a[1]).startswith("repos/o/r/rules/branches/main"):
             self.calls.append(a)
             if self.ruleset is None:
                 return SimpleNamespace(returncode=1, stdout="", stderr="HTTP 502")
+            rows = ([{"context": c, "integration_id": a} for c, a in self.ruleset.items()]
+                    if isinstance(self.ruleset, dict) else [{"context": c} for c in self.ruleset])
             pages = [[{"type": "deletion"}, {"type": "required_status_checks", "parameters": {
-                         "required_status_checks": [{"context": c} for c in self.ruleset[:1]]}}],
-                     [{"type": "required_status_checks", "parameters": {
-                         "required_status_checks": [{"context": c} for c in self.ruleset[1:]]}}]]
+                         "required_status_checks": rows[:1]}}],
+                     [{"type": "required_status_checks", "parameters": {"required_status_checks": rows[1:]}}]]
             rules = pages[0] + pages[1] if "--paginate" in a else pages[0]
             return SimpleNamespace(returncode=0, stdout=json.dumps(rules), stderr="")
         return super().__call__(*a)
@@ -1747,11 +1762,13 @@ def test_at_most_two_heal_prs_a_tick_oldest_first_and_a_dry_run_closes_nothing(t
 
 def test_both_expiries_close_through_the_one_timeout_helper(tmp_path, monkeypatch):
     seen = []
-    monkeypatch.setattr(chores, "_timeout_close", lambda gh, n, reason, text: seen.append((n, reason)) or True)
+    monkeypatch.setattr(chores, "_timeout_close", lambda gh, n, head, reason, text, dry_run=False:
+                        seen.append((n, head, reason, dry_run)) or "closed")
     import pending_prs
     expire_red(RequiredGh([red_tick(2768, [check("schema", conclusion="FAILURE")])]), {})
-    heal_expire(ExpGh([heal_pr(2767)], comments={2767: [block(H1)]}))
-    assert seen == [(2768, pending_prs.EXPIRED_REASON), (2767, pending_prs.EXPIRED_REASON)]
+    heal_expire(ExpGh([heal_pr(2767)], comments={2767: [block(H1)]}), dry_run=True)
+    # each passes the LISTED head: the one its red check or BLOCK was read at, re-checked before and after the label
+    assert seen == [(2768, H1, pending_prs.EXPIRED_REASON, False), (2767, H1, pending_prs.EXPIRED_REASON, True)]
 
 
 def test_the_chores_run_both_expiries_with_mains_required_checks_and_report_them(tmp_path, monkeypatch):
@@ -1777,7 +1794,7 @@ def test_a_heal_pr_whose_head_moved_or_that_closed_since_the_listing_is_never_cl
     gh = ExpGh([moved, gone], comments={1: [block(H1)], 2: [block(H1)]}, states={2: "CLOSED"})
     gh.heads = {1: H2}
     assert heal_expire(gh) == {"closed": [], "kept": [1, 2], "unreadable": []} and gh.closed() == []
-    assert ("pr", "view", "1", "--json", "headRefOid,state") in gh.calls
+    assert ("pr", "view", "1", "--json", "headRefOid,state,isDraft,baseRefName") in gh.calls
     assert not any(c[:2] in (("pr", "edit"), ("pr", "comment")) for c in gh.calls)
 
 
@@ -1785,7 +1802,7 @@ def test_the_heal_pr_is_read_again_right_before_its_close_and_an_unreadable_read
     gh = ExpGh([heal_pr(2767)], comments={2767: [block(H1)]})
     assert heal_expire(gh)["closed"] == [2767]
     acts = [c[:2] for c in gh.calls if c[:2] in (("pr", "view"), ("pr", "edit"), ("pr", "comment"), ("pr", "close"))]
-    assert acts == [("pr", "view"), ("pr", "edit"), ("pr", "comment"), ("pr", "close")]
+    assert acts == [("pr", "view"), ("pr", "edit"), ("pr", "comment"), ("pr", "view"), ("pr", "close")]
     broken = ExpGh([heal_pr(2767)], comments={2767: [block(H1)]})
     broken.view_ok = False
     assert heal_expire(broken) == {"closed": [], "kept": [], "unreadable": [2767]} and broken.closed() == []
@@ -1833,3 +1850,148 @@ def test_the_two_caps_are_separate_two_tick_closes_and_two_heal_closes_a_tick(tm
     out = chores.run(gh, _store(tmp_path), NOW, slug="o/r")
     assert out["expired"] == [1, 2] and out["heal_expired"] == [11, 12], out
     assert chores.EXPIRE_PER_TICK == 2
+
+
+# --- second review BLOCK of #2783 (2026-12-13): the close is re-checked around the label and marker; app pins ------
+
+ACTS = (("pr", "view"), ("pr", "edit"), ("pr", "comment"), ("pr", "close"))
+
+
+def _acts(gh):
+    return [c[:2] if "--remove-label" not in c else ("pr", "unlabel") for c in gh.calls
+            if c[:2] in ACTS or (c[:2] == ("api", "--method") and "DELETE" in c)]
+
+
+def _one(kind, n=7, **kw):
+    """One PR of `kind` that its expiry closes: a tick PR red on a required Actions run, or a heal PR BLOCKed at H1."""
+    if kind == "tick":
+        gh = RequiredGh([red_tick(n, [check("schema", conclusion="FAILURE", run=77, job=78)])], **kw)
+        return gh, lambda dry_run=False: expire_red(gh, {}, dry_run=dry_run)[0]
+    gh = ExpGh([heal_pr(n)], comments={n: [block(H1)]}, **kw)
+    return gh, lambda dry_run=False: heal_expire(gh, dry_run=dry_run)
+
+
+@pytest.mark.parametrize("kind", ["tick", "heal"])
+def test_a_pr_is_read_again_before_its_label_and_after_its_marker_right_before_the_close(tmp_path, kind):
+    gh, run = _one(kind)
+    assert run()["closed"] == [7]
+    assert _acts(gh) == [("pr", "view"), ("pr", "edit"), ("pr", "comment"), ("pr", "view"), ("pr", "close")]
+    assert ("pr", "view", "7", "--json", "headRefOid,state,isDraft,baseRefName") in gh.calls
+
+
+@pytest.mark.parametrize("kind", ["tick", "heal"])
+@pytest.mark.parametrize("change", [{"headRefOid": H2}, {"state": "CLOSED"}, {"state": "MERGED"}, {"isDraft": True},
+                                    {"baseRefName": "release"}])
+def test_a_pr_that_changed_since_the_listing_is_kept_and_nothing_is_posted(tmp_path, kind, change):
+    """The red check and the BLOCK were read at the listed head of an open, ready PR based on main: a moved head (a
+    push nobody judged), a PR no longer open, a draft or another base is not that PR any more."""
+    gh, run = _one(kind)
+    gh.view_seq = {7: [change]}
+    assert run() == {"closed": [], "kept": [7], "unreadable": []}
+    assert _acts(gh) == [("pr", "view")]
+
+
+@pytest.mark.parametrize("kind", ["tick", "heal"])
+def test_a_re_read_that_fails_before_the_label_is_unreadable_and_posts_nothing(tmp_path, kind):
+    gh, run = _one(kind)
+    gh.view_seq = {7: ["fail"]}
+    assert run() == {"closed": [], "kept": [], "unreadable": [7]} and _acts(gh) == [("pr", "view")]
+
+
+@pytest.mark.parametrize("kind", ["tick", "heal"])
+def test_a_head_that_moves_after_the_marker_is_not_closed_and_the_label_comes_off(tmp_path, kind):
+    """D: GitHub's close cannot be made conditional on a head, so the last read is after the label and the marker.
+    A push landing between the first read and that one is not closed. While the PR is open the label and marker hold
+    and veto nothing (jr/pending_prs.py reads coordinator_timeout on closed PRs only); left on, a person's later close
+    would read as Jr's timeout (a 7-day cooldown instead of a veto), so the label comes off and the marker stays."""
+    import pending_prs
+    gh, run = _one(kind)
+    gh.view_seq = {7: [{}, {"headRefOid": H2}]}
+    assert run() == {"closed": [], "kept": [7], "unreadable": []}
+    assert _acts(gh) == [("pr", "view"), ("pr", "edit"), ("pr", "comment"), ("pr", "view"), ("pr", "unlabel")]
+    assert ("pr", "edit", "7", "--remove-label", "jr-timeout") in gh.calls
+    later = _replayed(gh, 7)                    # a person closes it afterwards: their close is a veto, not a timeout
+    assert not pending_prs.coordinator_timeout(later) and not pending_prs.expired_timeout(later)
+
+
+@pytest.mark.parametrize("kind", ["tick", "heal"])
+@pytest.mark.parametrize("last", ["fail", {"state": "CLOSED"}])
+def test_a_label_that_will_not_come_off_or_a_last_read_that_fails_is_unreadable(tmp_path, kind, last):
+    gh, run = _one(kind)
+    gh.view_seq = {7: [{}, last]}
+    gh.unlabel_ok = last == "fail"
+    out = run()
+    assert out == {"closed": [], "kept": [], "unreadable": [7]} and gh.closed() == []
+    assert ("pr", "unlabel") in _acts(gh)       # the label is always asked off when the PR is not closed
+
+
+def test_an_open_pr_with_the_label_and_marker_holds_exactly_what_it_holds_without_them():
+    """What a stuck label and marker mean while the PR is open: nothing. pending_prs.build holds an open tick PR's
+    firmware as OPEN whatever its labels and comments; coordinator_timeout matters only once the PR is closed."""
+    import pending_prs
+    from datetime import datetime, timezone
+    bare = {**review_tick(9), "files": [{"path": "data/recipes/esp32-s3-devkitc-1__frothfet-firmware/recipe.md"}]}
+    marked = {**bare, "labels": bare["labels"] + [{"name": "jr-timeout"}],
+              "comments": [{"author": {"login": "espatlas-jr"},
+                            "body": f"{pending_prs.TIMEOUT_MARKER}\n{pending_prs.EXPIRED_REASON}\nJr closes this"}]}
+    now = datetime(2026, 11, 19, 12, 5, tzinfo=timezone.utc)
+    a, b = pending_prs.build([bare], [], now), pending_prs.build([marked], [], now)
+    assert {k: h.state for k, h in a.holds.items()} == {k: h.state for k, h in b.holds.items()} == {"frothfet-firmware": "open"}
+
+
+@pytest.mark.parametrize("kind", ["tick", "heal"])
+def test_a_dry_run_reads_the_pr_once_and_posts_nothing(tmp_path, kind):
+    gh, run = _one(kind)
+    assert run(dry_run=True)["closed"] == [7] and _acts(gh) == [("pr", "view")]
+    gh2, run2 = _one(kind)
+    gh2.view_seq = {7: [{"headRefOid": H2}]}
+    assert run2(dry_run=True) == {"closed": [], "kept": [7], "unreadable": []}
+
+
+def test_main_required_reads_each_checks_app_pin_from_both_sources():
+    gh = RequiredGh([], required={"schema": 15368, "tests": 15368}, ruleset={"ledger-guard": 15368, "g2-guard": None})
+    assert chores._main_required(gh, "o/r") == {"schema": 15368, "tests": 15368, "ledger-guard": 15368, "g2-guard": None}
+    gh = RequiredGh([], required=("schema", "tests"), ruleset=("ledger-guard",))      # no pins anywhere: unpinned
+    assert chores._main_required(gh, "o/r") == {"schema": None, "tests": None, "ledger-guard": None}
+    # a check two rules name: a red check that breaks either rule blocks the merge, so the looser pin wins
+    gh = RequiredGh([], required={"schema": 99, "tests": 99, "quotes": -1}, ruleset={"schema": None, "tests": 15368})
+    assert chores._main_required(gh, "o/r") == {"schema": None, "tests": 15368, "quotes": None}
+
+
+def non_actions(name, conclusion="FAILURE"):
+    """A check run another app made: its detailsUrl is no Actions job and it belongs to no workflow."""
+    return {"__typename": "CheckRun", "name": name, "status": "COMPLETED", "conclusion": conclusion,
+            "detailsUrl": "https://ci.example/builds/7"}
+
+
+@pytest.mark.parametrize("red", [
+    status("schema", "FAILURE"),                                        # a status can never satisfy a pinned rule
+    status("schema", "ERROR"),
+    non_actions("schema"),                                              # another app's check run
+    {**check("schema", conclusion="FAILURE"), "workflowName": ""},      # an Actions-looking url with no workflow
+])
+def test_a_red_check_beside_an_actions_pinned_requirement_is_not_the_required_one_and_closes_nothing(tmp_path, red):
+    p = red_tick(2768, [check("tests"), red])
+    gh = RequiredGh([p], required={"schema": 15368, "tests": 15368}, ruleset={})
+    out, fetched = expire_red(gh, {})
+    assert out == {"closed": [], "kept": [2768], "unreadable": []} and gh.closed() == [] and fetched
+
+
+def test_an_actions_run_red_on_an_actions_pinned_requirement_closes(tmp_path):
+    p = red_tick(2768, [check("tests"), check("schema", conclusion="FAILURE", run=77, job=78)])
+    gh = RequiredGh([p], required={"schema": 15368, "tests": 15368}, ruleset={})
+    out, fetched = expire_red(gh, {})
+    assert out["closed"] == [2768] and fetched == []
+    assert "(run 77)" in next(c for c in gh.calls if c[:2] == ("pr", "comment"))[-1]
+
+
+@pytest.mark.parametrize("red", [check("schema", conclusion="FAILURE"), status("schema", "FAILURE"), non_actions("schema")])
+def test_a_check_pinned_to_another_app_never_counts_we_cannot_prove_who_made_it(tmp_path, red):
+    gh = RequiredGh([red_tick(2768, [red])], required={"schema": 4242}, ruleset={})
+    assert expire_red(gh, {})[0] == {"closed": [], "kept": [2768], "unreadable": []}
+
+
+@pytest.mark.parametrize("red", [check("schema", conclusion="FAILURE"), status("schema", "FAILURE"), non_actions("schema")])
+def test_an_unpinned_requirement_counts_any_red_check_run_or_status_by_that_name(tmp_path, red):
+    gh = RequiredGh([red_tick(2768, [red])], required={"schema": None}, ruleset={})
+    assert expire_red(gh, {})[0]["closed"] == [2768]

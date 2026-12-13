@@ -175,17 +175,25 @@ tick (their own cap; the heal expiry below has another), oldest first. Every exp
 `reason=expired`, then the close, each step checked; `jr/pending_prs.py` holds what it proposed for 7 days, so the
 same unverifiable thing is not proposed every hour. A PR with a REQUIRED check red at its
 head (a check run whose conclusion is FAILURE, or a commit status whose state is FAILURE or ERROR; main's required list
-is branch protection's plus the rulesets', read whole) is not eligible whatever the guard says, since the canary never
+is branch protection's plus the rulesets', read whole, each check with the app it is pinned to: unpinned, any check by
+that name counts; pinned to the GitHub Actions app, only an Actions run (an Actions job url, a workflow), never a
+status; pinned to another app, nothing counts, since nothing proves which app made it) is not eligible whatever the guard says, since the canary never
 merges it, and closes the same way with the red checks as its reasons (2026-12-13: #2768 `schema` red and #2730 `ledger-guard` red had passed the guard and were kept
 for good, holding their firmware). An eligible PR is never closed (the canary merges it at its next
 run); an unreadable git or upstream, or a label or marker that fails, closes nothing. An unreadable required-check
 list never closes or keeps a PR the guard vouches for (it waits for the next tick); a guard problem closes the PR
-whatever that list says.
+whatever that list says. Before the label the PR is read again (head, state, draft, base), and once more after the
+marker, right before the close: a head that moved from the listed one (where the red check or the verdict was read),
+or a PR no longer open, ready and based on main, is kept, and when that happens after the marker the label comes off
+again (the marker stays). While the PR is open the label and marker hold and veto nothing (`pending_prs` reads
+`coordinator_timeout` on closed PRs only), but left on, a person's later close would read as Jr's timeout. GitHub's
+close cannot be made conditional on a head: a push in the second between the last read and the close is closed as
+the timeout, which a person can reopen.
 Jr's own heal PRs (`jr/heal-*`) time out too (2026-12-13: #2767 and #2773, doc-only and BLOCKed, had no timeout and
 waited for a person): `expire_heal_prs`, every tick, closes one open 48 h (`jr/kinds.py` heal `timeout_hours`) whose
 newest trusted agent-review verdict at its current head is BLOCK, at most two heal PRs a tick (a cap of their own,
-so a tick closes at most two tick PRs and two heal PRs), with the same label, marker and close. Right before the close
-the PR is read again: a head that moved since the listing (a fix nobody judged yet) or a PR no longer open waits. A PASS at the head waits for the code canary; no verdict at the head (a fix pushed late and not judged yet, or
+so a tick closes at most two tick PRs and two heal PRs), with the same label, marker and close, and the same two reads: a head that moved since the listing (a fix nobody judged yet), or a PR no longer
+open, ready and based on main, waits. A PASS at the head waits for the code canary; no verdict at the head (a fix pushed late and not judged yet, or
 the review lane down) waits for the review, so an unreviewed fix is never closed (with one live record per fingerprint
 no new heal would be dispatched for it); comments that cannot be read close nothing. Its `review-fix` incident then resolves as closed (`pr_fix_progress`); the incident the heal answered
 resolves by its own condition. The label goes through
