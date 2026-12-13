@@ -260,7 +260,7 @@
     },
     "adafruit-sparkle-motion": {
       "board": "adafruit-sparkle-motion",
-      "expires": "2026-12-13T01:00:59.744270+00:00",
+      "expires": "2026-12-20T01:00:59.765323+00:00",
       "field_reasons": {
         "images": {
           "product_page": "no_source_page",
@@ -268,20 +268,7 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-12-06T01:00:59.744270+00:00",
-      "url": null
-    },
-    "adafruit-sparkle-motion-mini": {
-      "board": "adafruit-sparkle-motion-mini",
-      "expires": "2026-12-13T01:00:59.744270+00:00",
-      "field_reasons": {
-        "images": {
-          "product_page": "no_source_page",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-06T01:00:59.744270+00:00",
+      "timestamp": "2026-12-13T01:00:59.765323+00:00",
       "url": null
     },
     "adafruit-sparkle-motion-stick": {
