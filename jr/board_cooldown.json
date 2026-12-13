@@ -1135,6 +1135,19 @@
       "timestamp": "2026-12-06T17:00:59.805280+00:00",
       "url": "https://esp32s3.com/pros3.html"
     },
+    "um-tinys3": {
+      "board": "um-tinys3",
+      "expires": "2026-12-20T10:00:59.650221+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-13T10:00:59.650221+00:00",
+      "url": "https://esp32s3.com/tinys3.html"
+    },
     "waveshare-esp32-s3-rlcd-42": {
       "board": "waveshare-esp32-s3-rlcd-42",
       "expires": "2026-12-20T06:01:00.438248+00:00",
