@@ -1145,16 +1145,106 @@ def _copy_root(src, dst):
     (dst / "data" / "recipes").mkdir()
     (dst / "jr").mkdir()
 
-def test_the_default_check_is_the_dataset_link_rule(monkeypatch):
-    """stage_admit.homepage_status asks scripts/check_sources_live.check_url with its own timeout and User-Agent."""
-    import check_sources_live
-    seen = {}
+class _FakeHttpx:
+    """A stand-in for check_sources_live's httpx: the Client it builds is recorded, nothing is sent."""
+    def __init__(self):
+        self.clients = []
 
-    def fake_check(client, url, sleep=None):
-        seen.update(url=url, ua=client.headers.get("user-agent"), timeout=client.timeout.read)
-        return "DEAD", "HTTP 404"
-    monkeypatch.setattr(check_sources_live, "check_url", fake_check)
-    assert stage_admit.homepage_status(BUZZER_HOME) == ("DEAD", "HTTP 404")
-    assert seen == {"url": BUZZER_HOME, "ua": check_sources_live.USER_AGENT, "timeout": check_sources_live.TIMEOUT_SECONDS}
+    def Client(self, **kw):                                    # noqa: N802 — httpx's name
+        self.clients.append(kw)
+        return _FakeClient(kw)
+
+
+class _FakeClient:
+    def __init__(self, kw):
+        self.kw = kw
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _public(host, port, *a, **k):
+    return [(2, 1, 6, "", ("140.82.112.3", port))]
+
+
+def _homepage_fakes(monkeypatch):
+    """check_sources_live with a fake httpx and a recording check_url: (sent urls, fake httpx)."""
+    import check_sources_live
+    sent, fake = [], _FakeHttpx()
+    monkeypatch.setattr(check_sources_live, "httpx", fake)
+    monkeypatch.setattr(check_sources_live, "check_url", lambda client, url, sleep=None: sent.append(
+        (url, client.kw)) or ("DEAD", "HTTP 404"))
+    return sent, fake
+
+
+def test_the_default_check_is_the_dataset_link_rule(monkeypatch):
+    """stage_admit.homepage_status asks scripts/check_sources_live.check_url with its own timeout and User-Agent,
+    once the host resolves to public addresses only. The fake httpx makes the test independent of httpx being
+    installed; no httpx is no verdict."""
+    import check_sources_live
+    sent, fake = _homepage_fakes(monkeypatch)
+    assert stage_admit.homepage_status(BUZZER_HOME, resolve=_public) == ("DEAD", "HTTP 404")
+    assert sent == [(BUZZER_HOME, {"timeout": check_sources_live.TIMEOUT_SECONDS,
+                                   "headers": {"User-Agent": check_sources_live.USER_AGENT}})]
     monkeypatch.setattr(check_sources_live, "httpx", None)
-    assert stage_admit.homepage_status(BUZZER_HOME)[0] == "INCONCLUSIVE"        # no client on this host: no verdict
+    assert stage_admit.homepage_status(BUZZER_HOME, resolve=_public)[0] == "INCONCLUSIVE"   # no client: no verdict
+
+
+def _resolves_to(*addrs):
+    seen = []
+
+    def resolve(host, port, *a, **k):
+        seen.append((host, port))
+        return [(10 if ":" in a_ else 2, 1, 6, "", (a_, port)) for a_ in addrs]
+    resolve.seen = seen
+    return resolve
+
+
+@pytest.mark.parametrize("url,resolved", [
+    ("http://127.0.0.1/admin", None),                     # an IP literal: never resolved, never asked
+    ("http://192.168.1.10/", None),
+    ("http://[::1]:8080/", None),
+    ("https://intranet.example/", ("10.0.0.5",)),          # a name that resolves to a private address
+    ("https://split.example/", ("140.82.112.3", "169.254.169.254")),   # ANY address not global is enough
+    ("ftp://example.com/pub/", None),                      # not http(s)
+    ("file:///etc/passwd", None),
+    ("https:///no-host", None),
+])
+def test_a_homepage_on_a_non_public_host_is_never_requested(monkeypatch, url, resolved):
+    """SSRF guard: the admit stage fetches a URL a repository's owner wrote. Before any request the host is checked:
+    an http(s) scheme, a name (not an IP literal), and every address it resolves to global. Anything else is
+    INCONCLUSIVE (no verdict, the homepage still counts) and nothing is sent."""
+    sent, fake = _homepage_fakes(monkeypatch)
+    resolve = _resolves_to(*(resolved or ("140.82.112.3",)))
+    status, detail = stage_admit.homepage_status(url, resolve=resolve)
+    assert status == "INCONCLUSIVE" and detail, (status, detail)
+    assert sent == [] and fake.clients == []
+    assert resolve.seen == ([] if resolved is None else [(url.split("/")[2], 443)])
+
+
+def test_a_host_that_does_not_resolve_is_inconclusive_and_never_requested(monkeypatch):
+    import socket
+    sent, fake = _homepage_fakes(monkeypatch)
+
+    def fails(host, port, *a, **k):
+        raise socket.gaierror(8, "nodename nor servname provided, or not known")
+    assert stage_admit.homepage_status("https://gone.example/", resolve=fails)[0] == "INCONCLUSIVE"
+    assert stage_admit.homepage_status("https://empty.example/", resolve=lambda *a, **k: [])[0] == "INCONCLUSIVE"
+    assert sent == [] and fake.clients == []
+
+
+def test_a_host_that_resolves_to_public_addresses_is_requested(monkeypatch):
+    sent, _ = _homepage_fakes(monkeypatch)
+    resolve = _resolves_to("140.82.112.3", "2606:50c0:8000::153")
+    assert stage_admit.homepage_status("http://bytebed.com:8080/x", resolve=resolve) == ("DEAD", "HTTP 404")
+    assert [u for u, _ in sent] == ["http://bytebed.com:8080/x"] and resolve.seen == [("bytebed.com", 8080)]
+
+
+def test_the_resolver_defaults_to_the_system_one(monkeypatch):
+    import socket
+    sent, _ = _homepage_fakes(monkeypatch)
+    monkeypatch.setattr(socket, "getaddrinfo", _resolves_to("10.1.2.3"))
+    assert stage_admit.homepage_status("https://photobooth-app.org/")[0] == "INCONCLUSIVE" and sent == []

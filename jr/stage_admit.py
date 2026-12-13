@@ -15,11 +15,14 @@ worktree. Track B widens the recipes from the build files, in the same tick (adm
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import random
+import socket
 import sys
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import re
 
@@ -183,10 +186,50 @@ def _guard_sources(ctx, owner_repo: str, meta: dict, raw=None) -> dict | None:
 _GH_STATUS = re.compile(r"\(HTTP (\d{3})\)\s*\Z")
 
 
-def homepage_status(url: str) -> tuple[str, str]:
+def _public_host(url: str, resolve) -> str | None:
+    """Why the homepage must not be requested, or None when it may be. The URL is a repository owner's text and the
+    request leaves the runner, so (SSRF) it goes out only to an http(s) URL naming a host (not an IP literal) whose
+    every resolved address is global; a host that does not resolve is not requested either."""
+    try:
+        parts = urlsplit(url)
+        host, port = parts.hostname, parts.port
+    except ValueError as e:
+        return f"unreadable URL: {e}"
+    if parts.scheme not in ("http", "https"):
+        return f"not http(s): {parts.scheme or 'no scheme'}"
+    if not host:
+        return "no host"
+    try:
+        ipaddress.ip_address(host)
+        return f"host is an IP literal: {host}"
+    except ValueError:
+        pass
+    try:
+        infos = resolve(host, port or (443 if parts.scheme == "https" else 80), proto=socket.IPPROTO_TCP)
+    except (OSError, UnicodeError) as e:
+        return f"host does not resolve: {e}"
+    addrs = [str(i[4][0]) for i in infos or []]
+    if not addrs:
+        return "host resolves to no address"
+    for a in addrs:
+        try:
+            public = ipaddress.ip_address(a).is_global
+        except ValueError:
+            public = False
+        if not public:
+            return f"host resolves to a non-public address: {a}"
+    return None
+
+
+def homepage_status(url: str, resolve=None) -> tuple[str, str]:
     """(ALIVE | DEAD | INCONCLUSIVE, detail) of one homepage by scripts/check_sources_live.check_url, the dataset's link
-    rule (404/410 or a host that will not resolve is DEAD; 429, 5xx and timeouts are INCONCLUSIVE), with its timeout
-    and User-Agent. No httpx on this host is no verdict."""
+    rule (404/410 is DEAD; 429, 5xx and timeouts are INCONCLUSIVE; no redirect is followed), with its timeout and
+    User-Agent. Before any request `_public_host` checks the host (`resolve`: socket.getaddrinfo unless injected):
+    a non-http(s) URL, an IP literal, a host that does not resolve, or any address that is not global is INCONCLUSIVE
+    with nothing sent. No httpx on this host is no verdict."""
+    blocked = _public_host(url, resolve or socket.getaddrinfo)
+    if blocked:
+        return "INCONCLUSIVE", blocked
     scripts = str(Path(__file__).resolve().parent.parent / "scripts")
     if scripts not in sys.path:
         sys.path.insert(0, scripts)
