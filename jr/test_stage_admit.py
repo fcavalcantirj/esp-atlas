@@ -6,6 +6,7 @@ from __future__ import annotations
 import autoreview
 import json
 import shutil
+import socket
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -1203,36 +1204,61 @@ def _resolves_to(*addrs):
     return resolve
 
 
-@pytest.mark.parametrize("url,resolved", [
-    ("http://127.0.0.1/admin", None),                     # an IP literal: never resolved, never asked
-    ("http://192.168.1.10/", None),
-    ("http://[::1]:8080/", None),
-    ("https://intranet.example/", ("10.0.0.5",)),          # a name that resolves to a private address
-    ("https://split.example/", ("140.82.112.3", "169.254.169.254")),   # ANY address not global is enough
-    ("ftp://example.com/pub/", None),                      # not http(s)
-    ("file:///etc/passwd", None),
-    ("https:///no-host", None),
+@pytest.mark.parametrize("url,resolved,reason", [
+    ("http://127.0.0.1/admin", None, "not a public host"),     # an IP literal: never resolved, never asked
+    ("http://192.168.1.10/", None, "not a public host"),
+    ("http://[::1]:8080/", None, "not a public host"),
+    ("https://8.8.8.8/", None, "not a public host"),           # any IP literal, public or not
+    ("https://intranet.example/", ("10.0.0.5",), "not a public host"),     # a name resolving to a private address
+    ("https://split.example/", ("140.82.112.3", "169.254.169.254"), "not a public host"),   # ANY address is enough
+    ("ftp://example.com/pub/", None, "http"),                  # not http(s)
+    ("file:///etc/passwd", None, "http"),
+    ("https:///no-host", None, "no host"),
+    ("http://[::1/", None, "unreadable"),                       # unparseable
+    ("http://board.example:99999/", None, "unreadable"),
 ])
-def test_a_homepage_on_a_non_public_host_is_never_requested(monkeypatch, url, resolved):
+def test_a_homepage_on_a_non_public_host_is_no_homepage_and_never_requested(monkeypatch, url, resolved, reason):
     """SSRF guard: the admit stage fetches a URL a repository's owner wrote. Before any request the host is checked:
-    an http(s) scheme, a name (not an IP literal), and every address it resolves to global. Anything else is
-    INCONCLUSIVE (no verdict, the homepage still counts) and nothing is sent."""
+    an http(s) scheme, a name (not an IP literal), and every address it resolves to global. Anything else is DEAD
+    (it counts as no homepage, for the floor and the stamp) and nothing is sent."""
     sent, fake = _homepage_fakes(monkeypatch)
     resolve = _resolves_to(*(resolved or ("140.82.112.3",)))
     status, detail = stage_admit.homepage_status(url, resolve=resolve)
-    assert status == "INCONCLUSIVE" and detail, (status, detail)
+    assert status == "DEAD" and reason in detail, (status, detail)
     assert sent == [] and fake.clients == []
     assert resolve.seen == ([] if resolved is None else [(url.split("/")[2], 443)])
 
 
-def test_a_host_that_does_not_resolve_is_inconclusive_and_never_requested(monkeypatch):
-    import socket
-    sent, fake = _homepage_fakes(monkeypatch)
+def _raises(exc):
+    def resolve(host, port, *a, **k):
+        raise exc
+    return resolve
 
-    def fails(host, port, *a, **k):
-        raise socket.gaierror(8, "nodename nor servname provided, or not known")
-    assert stage_admit.homepage_status("https://gone.example/", resolve=fails)[0] == "INCONCLUSIVE"
-    assert stage_admit.homepage_status("https://empty.example/", resolve=lambda *a, **k: [])[0] == "INCONCLUSIVE"
+
+NO_SUCH_HOST = [socket.EAI_NONAME] + ([socket.EAI_NODATA] if hasattr(socket, "EAI_NODATA") else [])
+
+
+@pytest.mark.parametrize("errno", NO_SUCH_HOST)
+def test_a_host_that_does_not_exist_is_dead_and_never_requested(monkeypatch, errno):
+    """The CI link check calls an unresolvable host DEAD, so admit never stamps one (a red tick PR, the #2768 class)."""
+    sent, fake = _homepage_fakes(monkeypatch)
+    status, detail = stage_admit.homepage_status("https://gone.example/", resolve=_raises(
+        socket.gaierror(errno, "nodename nor servname provided, or not known")))
+    assert status == "DEAD" and "does not exist" in detail, (status, detail)
+    assert stage_admit.homepage_status("https://empty.example/", resolve=lambda *a, **k: [])[0] == "DEAD"
+    assert stage_admit.homepage_status("https://" + "a" * 64 + ".example/",
+                                       resolve=_raises(UnicodeError("label too long")))[0] == "DEAD"
+    assert sent == [] and fake.clients == []
+
+
+def test_a_temporary_resolver_failure_is_inconclusive_and_never_requested(monkeypatch):
+    """EAI_AGAIN (the resolver could not answer now) says nothing about the homepage: no verdict, it still counts."""
+    sent, fake = _homepage_fakes(monkeypatch)
+    status, detail = stage_admit.homepage_status("https://bytebed.com/", resolve=_raises(
+        socket.gaierror(socket.EAI_AGAIN, "temporary failure in name resolution")))
+    assert status == "INCONCLUSIVE" and "resolver" in detail, (status, detail)
+    for exc in (socket.gaierror(socket.EAI_FAIL, "non-recoverable failure"), OSError("network is unreachable")):
+        assert stage_admit.homepage_status("https://bytebed.com/", resolve=_raises(exc))[0] == "INCONCLUSIVE"
     assert sent == [] and fake.clients == []
 
 
@@ -1244,7 +1270,7 @@ def test_a_host_that_resolves_to_public_addresses_is_requested(monkeypatch):
 
 
 def test_the_resolver_defaults_to_the_system_one(monkeypatch):
-    import socket
     sent, _ = _homepage_fakes(monkeypatch)
     monkeypatch.setattr(socket, "getaddrinfo", _resolves_to("10.1.2.3"))
-    assert stage_admit.homepage_status("https://photobooth-app.org/")[0] == "INCONCLUSIVE" and sent == []
+    assert stage_admit.homepage_status("https://photobooth-app.org/") == (
+        "DEAD", "not a public host: photobooth-app.org resolves to 10.1.2.3") and sent == []
