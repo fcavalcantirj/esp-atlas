@@ -69,7 +69,7 @@ def test_with_the_switch_off_claim_skips_stall_incidents_and_still_hands_out_ci_
 
 def test_the_cli_claim_consults_the_switch(tmp_path, monkeypatch, capsys):
     store_path = tmp_path / "incidents.json"
-    cw.stall_watch(cw.Store(store_path), {**STALL, "lanes": ["backfill"]}, Y, NOW, stages=STAGES)
+    cw.stall_watch(cw.Store(store_path), {**STALL, "lanes": ["firmware"]}, Y, NOW, stages=STAGES)
     monkeypatch.setattr(cw, "AUTONOMY_PATH", tmp_path / "autonomy.json")
     assert cw.main(["claim", "--state", str(store_path)]) == 3                          # off: nothing to claim
     (tmp_path / "autonomy.json").write_text(json.dumps({"stall_dispatch": True}))
@@ -77,7 +77,7 @@ def test_the_cli_claim_consults_the_switch(tmp_path, monkeypatch, capsys):
     assert cw.main(["claim", "--state", str(store_path)]) == 3                          # killed
     monkeypatch.delenv("JR_STALL_DISPATCH")
     assert cw.main(["claim", "--state", str(store_path)]) == 0
-    assert json.loads(capsys.readouterr().out)["context"]["check"] == "stall:backfill"
+    assert json.loads(capsys.readouterr().out)["context"]["check"] == "stall:firmware"
 
 
 def test_the_pr_body_carries_the_autonomy_audit(tmp_path):
