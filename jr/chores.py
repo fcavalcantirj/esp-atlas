@@ -19,6 +19,7 @@ Incidents are recorded always; they reach the delegate only through `ci_watch.py
 from __future__ import annotations
 
 import json
+import re
 import time
 from datetime import datetime, timedelta
 import os
@@ -379,15 +380,19 @@ HEAL_EXPIRED = ("Jr closes this heal PR after {hours} h: the agent review blocke
 RECHECK_FIELDS = "headRefOid,state,isDraft,baseRefName"
 
 
-def _recheck(gh, n, head) -> str:
-    """PR n read again: "same" (OPEN, not a draft, based on main, its head still `head`, the listed head every verdict
-    and red check was read at), "changed", or "unreadable"."""
-    d = ci_watch._json(gh, "pr", "view", str(n), "--json", RECHECK_FIELDS)
+def _recheck(gh, n, head, fields: str = RECHECK_FIELDS, label: str | None = None, still=None) -> str:
+    """PR n read again (`fields`): "same" (OPEN, not a draft, based on main, its head still `head`, the listed head
+    every verdict and red check was read at, carrying `label` when one is named, and `still(doc)` true: the reason for
+    the close still holds), "changed", or "unreadable" (the PR, or what `still` reads, cannot be read: None)."""
+    d = ci_watch._json(gh, "pr", "view", str(n), "--json", fields)
     if not isinstance(d, dict) or not d.get("state") or not d.get("headRefOid"):
         return "unreadable"
     same = (d.get("state") == "OPEN" and not d.get("isDraft") and d.get("baseRefName") == "main"
-            and str(d.get("headRefOid")).lower() == str(head or "").lower())
-    return "same" if same else "changed"
+            and str(d.get("headRefOid")).lower() == str(head or "").lower() and (label is None or label in _labels(d)))
+    if not same:
+        return "changed"
+    held = True if still is None else still(d)
+    return "unreadable" if held is None else "same" if held else "changed"
 
 
 def _unlabel(gh, n, label: str) -> bool:
@@ -398,18 +403,23 @@ def _unlabel(gh, n, label: str) -> bool:
     return _ok(gh("api", "--method", "DELETE", f"repos/{{owner}}/{{repo}}/issues/{n}/labels/{label}"))
 
 
-def _timeout_close(gh, n, head, reason: str, text: str, dry_run: bool = False) -> str:
+def _timeout_close(gh, n, head, reason: str, text: str, dry_run: bool = False, *, label: str | None = None,
+                   still=None, still_fields: str = "") -> str:
     """Jr's close of its own PR as a TIMEOUT, never a veto (jr/pending_prs.py coordinator_timeout): "closed" (in a dry
-    run: would close), "kept" or "unreadable". The PR is read again first (`_recheck`): one that changed since the
-    listing is kept and nothing is posted. Then the jr-timeout label, then the coordinator marker with `reason` and
-    `text`, each step checked (no label or no marker, no close: a close then would read as a person's veto), then a
-    last read right before `pr close`. GitHub's close cannot be made conditional on a head, so a PR that changed by
-    that last read is not closed and its label comes off again: while a PR is open the label and marker hold and veto
-    nothing (pending_prs reads coordinator_timeout on closed PRs only), but left on, a person's later close would read
-    as Jr's timeout. The marker comment stays. A label that will not come off, or a last read that fails, is
-    "unreadable". Left open: a push in the second between the last read and `pr close` is closed as this timeout,
-    which a person can reopen."""
-    first = _recheck(gh, n, head)
+    run: would close), "kept" or "unreadable". The PR is read again first (`_recheck`, with `label` when the kind
+    needs one): one that changed since the listing is kept and nothing is posted. Then the jr-timeout label, then the
+    coordinator marker with `reason` and `text`, each step checked (no label or no marker, no close: a close then
+    would read as a person's veto), then a last read right before `pr close` that also re-checks the reason
+    (`still(doc)` on the fields `still_fields` adds: the same required check still red, the same BLOCK still the
+    newest verdict). GitHub's close cannot be made conditional on a head, so a PR that changed by that last read is
+    not closed and its label comes off again: while a PR is open the label and marker hold and veto nothing
+    (pending_prs reads coordinator_timeout on closed PRs only), but left on, a person's later close would read as
+    Jr's timeout. The marker comment stays. A `pr close` that fails is read once more: still open, its label comes off
+    the same way ("unreadable"); closed after all, it is "closed". A label that will not come off, or a read that
+    fails, is "unreadable". Left open: a push in the second between the last read and `pr close` is closed as this
+    timeout, which a person can reopen."""
+    fields = RECHECK_FIELDS + (",labels" if label else "")
+    first = _recheck(gh, n, head, fields, label)
     if first != "same":
         return "kept" if first == "changed" else "unreadable"
     if dry_run:
@@ -418,11 +428,19 @@ def _timeout_close(gh, n, head, reason: str, text: str, dry_run: bool = False) -
         return "unreadable"
     if not _ok(gh("pr", "comment", str(n), "--body", f"{kinds.TIMEOUT_MARKER}\n{reason}\n{text}")):
         return "unreadable"
-    last = _recheck(gh, n, head)
+    last = _recheck(gh, n, head, fields + still_fields, label, still)
     if last != "same":
         unlabelled = _unlabel(gh, n, kinds.TIMEOUT_LABEL)
         return "kept" if last == "changed" and unlabelled else "unreadable"
-    return "closed" if _ok(gh("pr", "close", str(n))) else "unreadable"
+    if _ok(gh("pr", "close", str(n))):
+        return "closed"
+    after = ci_watch._json(gh, "pr", "view", str(n), "--json", RECHECK_FIELDS)
+    state = after.get("state") if isinstance(after, dict) else None
+    if state == "CLOSED":
+        return "closed"                       # the close went through although gh reported an error
+    if state == "OPEN":
+        _unlabel(gh, n, kinds.TIMEOUT_LABEL)  # still open: a person's later close must stay a veto
+    return "unreadable"
 
 
 def _fetch_branch(branch: str) -> None:
@@ -497,21 +515,48 @@ def _add_pin(pins: dict, context: str, app) -> None:
         pins[context] = new
 
 
-def _protection_pins(data) -> dict | None:
-    """{context: app id or None} of a branch protection `required_status_checks`: its `checks` (with `app_id`) when
-    present, else its `contexts`, unpinned. None when it names none."""
-    if not isinstance(data, dict):
+def _checks_pins(data) -> dict | None:
+    """{context: app id} of a `required_status_checks` that lists `checks` (with `app_id`); None when it lists none."""
+    checks = data.get("checks") if isinstance(data, dict) else None
+    if not isinstance(checks, list) or not checks:
         return None
     pins: dict = {}
-    checks = data.get("checks")
-    if isinstance(checks, list) and checks:
-        for c in checks:
-            if isinstance(c, dict) and c.get("context"):
-                _add_pin(pins, str(c["context"]), c.get("app_id"))
-    else:
-        for c in ci_watch._contexts(data) or []:
-            _add_pin(pins, c, None)
-    return pins or None
+    for c in checks:
+        if isinstance(c, dict) and c.get("context"):
+            _add_pin(pins, str(c["context"]), c.get("app_id"))
+    return pins
+
+
+def _api_read(gh, path: str):
+    """(doc, None) of a read, or (None, the HTTP status gh names on a failure, or None)."""
+    p = gh("api", path)
+    if getattr(p, "returncode", 1) == 0:
+        try:
+            return json.loads(p.stdout or "null"), None
+        except ValueError:
+            return None, None
+    m = re.search(r"HTTP (\d{3})", str(getattr(p, "stderr", "") or ""))
+    return None, int(m.group(1)) if m else None
+
+
+def _classic_pins(gh, slug: str) -> dict | None:
+    """{context: app id or None} of branch protection's required checks; {} when it requires none; None when it
+    cannot be read. The branch summary first (any token that reads the repo): its `checks` carry the app ids. When it
+    gives contexts without `checks`, or nothing, the protection endpoint (as ci_watch.required_checks falls back) has
+    them; that endpoint needs admin rights, and its 404 or 403 leaves the summary's contexts unpinned. Any other
+    failure, or an unreadable summary with no endpoint answer, is None."""
+    branch = ci_watch._json(gh, "api", f"repos/{slug}/branches/main")
+    protection = branch.get("protection") if isinstance(branch, dict) else None
+    rsc = protection.get("required_status_checks") if isinstance(protection, dict) else None
+    pins = _checks_pins(rsc)
+    if pins is not None:
+        return pins
+    doc, status = _api_read(gh, f"repos/{slug}/branches/main/protection/required_status_checks")
+    if isinstance(doc, dict):
+        return _checks_pins(doc) or {c: None for c in ci_watch._contexts(doc) or []}
+    if isinstance(branch, dict) and status in (403, 404):
+        return {c: None for c in ci_watch._contexts(rsc) or []}
+    return None
 
 
 def _main_required(gh, slug: str | None) -> dict | None:
@@ -519,13 +564,11 @@ def _main_required(gh, slug: str | None) -> dict | None:
     (the branch read as ci_watch.required_checks does, then the protection endpoint; `checks[].app_id`) and the
     rulesets' (`rules/branches/main`, `integration_id`; measured 2026-12-13: ledger-guard, g2-guard and jr-pr-guard
     are required by a ruleset only, so #2730's red ledger-guard was invisible to branch protection's list). The rules
-    are read whole (`--paginate`, 100 a page). None when either cannot be read."""
+    are read whole (`--paginate`, 100 a page). An empty list that was read is a list ({}: the rulesets' pins alone);
+    None when either cannot be read."""
     if not slug:
         return None
-    branch = ci_watch._json(gh, "api", f"repos/{slug}/branches/main")
-    protection = branch.get("protection") if isinstance(branch, dict) else None
-    classic = (_protection_pins(protection.get("required_status_checks") if isinstance(protection, dict) else None)
-               or _protection_pins(ci_watch._json(gh, "api", f"repos/{slug}/branches/main/protection/required_status_checks")))
+    classic = _classic_pins(gh, slug)
     rules = ci_watch._json(gh, "api", f"repos/{slug}/rules/branches/main?per_page=100", "--paginate")
     if classic is None or not isinstance(rules, list):
         return None
@@ -580,8 +623,15 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
                 continue
             why = "\n".join(f"- {x}" for x in problems[:8])
             text = EXPIRED.format(hours=EXPIRE_HOURS, why=why, days=pending_prs.EXPIRED_HOLD_DAYS)
-        # "unreadable": no label or marker (no timeout), or still open: the next tick judges it again
-        out[_timeout_close(gh, n, p.get("headRefOid"), pending_prs.EXPIRED_REASON, text, dry_run)].append(n)
+        # the last read re-checks the reason: the same required check still red at that head (a guard close stands
+        # on the guard's own reasons); "unreadable": no label or marker (no timeout), or still open: judged next tick
+        still = None
+        if red:
+            def still(d, names=frozenset(c for c, _ in red)):
+                return bool(names & {c for c, _ in _expiry_red(d, required)})
+        out[_timeout_close(gh, n, p.get("headRefOid"), pending_prs.EXPIRED_REASON, text, dry_run,
+                           label=kinds.REVIEW_LABEL, still=still,
+                           still_fields=",statusCheckRollup" if red else "")].append(n)
     return out
 
 
@@ -611,8 +661,16 @@ def expire_heal_prs(gh, slug: str, prs: list, now: str, dry_run: bool) -> dict:
         if not v or v["verdict"] != "BLOCK":
             out["kept"].append(n)
             continue
+        def still(_d, n=n, head=head):
+            # the last read re-checks the verdict: a newer PASS at the same head keeps the PR for the code canary
+            again = ci_watch._json(gh, "api", f"repos/{slug}/issues/{n}/comments", "--paginate")
+            if not isinstance(again, list):
+                return None
+            now_v = agent_review.verdict_for_head(again, head)
+            return bool(now_v and now_v["verdict"] == "BLOCK")
         out[_timeout_close(gh, n, head, pending_prs.EXPIRED_REASON,
-                           HEAL_EXPIRED.format(hours=HEAL_EXPIRE_HOURS, verdict=f"BLOCK at {head[:8]}"), dry_run)].append(n)
+                           HEAL_EXPIRED.format(hours=HEAL_EXPIRE_HOURS, verdict=f"BLOCK at {head[:8]}"), dry_run,
+                           still=still)].append(n)
     return out
 
 

@@ -182,10 +182,15 @@ merges it, and closes the same way with the red checks as its reasons (2026-12-1
 for good, holding their firmware). An eligible PR is never closed (the canary merges it at its next
 run); an unreadable git or upstream, or a label or marker that fails, closes nothing. An unreadable required-check
 list never closes or keeps a PR the guard vouches for (it waits for the next tick); a guard problem closes the PR
-whatever that list says. Before the label the PR is read again (head, state, draft, base), and once more after the
-marker, right before the close: a head that moved from the listed one (where the red check or the verdict was read),
-or a PR no longer open, ready and based on main, is kept, and when that happens after the marker the label comes off
-again (the marker stays). While the PR is open the label and marker hold and veto nothing (`pending_prs` reads
+whatever that list says (an empty list that was read is a list: the rulesets' alone). Branch protection's app pins
+come from the branch summary's `checks`, else from the protection endpoint; that endpoint's 404 or 403 (no admin
+rights) leaves the summary's contexts unpinned, and any other failure is no list. Before the label the PR is read
+again (head, state, draft, base, and for a tick PR its `jr-review` label), and once more after the marker, right
+before the close, when the reason is re-checked too: the same required check still red at that head (a guard close
+stands on the guard's reasons), or for a heal PR the same BLOCK still the newest trusted verdict at it. A head that
+moved from the listed one (where the red check or the verdict was read), a PR no longer open, ready, based on main
+and labelled, or a reason that no longer holds, is kept, and when that happens after the marker the label comes off
+again (the marker stays); so does it after a `pr close` that failed on a PR still open. While the PR is open the label and marker hold and veto nothing (`pending_prs` reads
 `coordinator_timeout` on closed PRs only), but left on, a person's later close would read as Jr's timeout. GitHub's
 close cannot be made conditional on a head: a push in the second between the last read and the close is closed as
 the timeout, which a person can reopen.
