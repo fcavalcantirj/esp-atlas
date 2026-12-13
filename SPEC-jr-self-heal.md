@@ -170,18 +170,22 @@ A review-routed tick PR merges by itself when `scripts/receipt_guard.py` vouches
 tick canary; its daily cap was deleted 2026-12-10). One the guard cannot vouch for used to sit open until a person read it (four of them,
 25 to 38 hours old, on Nov 19). `jr/chores.py expire_tick_prs`, every tick: a `jr/tick-*` PR labelled
 `jr-review`, open 72 h (`EXPIRE_HOURS`), is checked by the same guard once more (branch fetched, live
-upstream); when it still cannot vouch for it, Jr closes the PR with the guard's reasons, at most two a tick,
-oldest first. Every expired PR is judged until two are closed, so an unreadable or eligible oldest PR never keeps the younger ones open. The close is a timeout, never a veto: the `jr-timeout` label, then the coordinator marker with
+upstream); when it still cannot vouch for it, Jr closes the PR with the guard's reasons, at most two tick PRs a
+tick (their own cap; the heal expiry below has another), oldest first. Every expired PR is judged until two are closed, so an unreadable or eligible oldest PR never keeps the younger ones open. The close is a timeout, never a veto: the `jr-timeout` label, then the coordinator marker with
 `reason=expired`, then the close, each step checked; `jr/pending_prs.py` holds what it proposed for 7 days, so the
-same unverifiable thing is not proposed every hour. A PR whose REQUIRED check (main's branch protection) FAILED at its
-head is not eligible whatever the guard says, since the canary never merges it, and closes the same way with the red
-checks as its reasons (2026-12-13: #2768 `schema` red and #2730 `ledger-guard` red had passed the guard and were kept
+same unverifiable thing is not proposed every hour. A PR with a REQUIRED check red at its
+head (a check run whose conclusion is FAILURE, or a commit status whose state is FAILURE or ERROR; main's required list
+is branch protection's plus the rulesets', read whole) is not eligible whatever the guard says, since the canary never
+merges it, and closes the same way with the red checks as its reasons (2026-12-13: #2768 `schema` red and #2730 `ledger-guard` red had passed the guard and were kept
 for good, holding their firmware). An eligible PR is never closed (the canary merges it at its next
-run); an unreadable git, upstream or required-check list, or a label or marker that fails, closes nothing.
+run); an unreadable git or upstream, or a label or marker that fails, closes nothing. An unreadable required-check
+list never closes or keeps a PR the guard vouches for (it waits for the next tick); a guard problem closes the PR
+whatever that list says.
 Jr's own heal PRs (`jr/heal-*`) time out too (2026-12-13: #2767 and #2773, doc-only and BLOCKed, had no timeout and
 waited for a person): `expire_heal_prs`, every tick, closes one open 48 h (`jr/kinds.py` heal `timeout_hours`) whose
-newest trusted agent-review verdict at its current head is BLOCK, at most two a tick, with the same label, marker and
-close. A PASS at the head waits for the code canary; no verdict at the head (a fix pushed late and not judged yet, or
+newest trusted agent-review verdict at its current head is BLOCK, at most two heal PRs a tick (a cap of their own,
+so a tick closes at most two tick PRs and two heal PRs), with the same label, marker and close. Right before the close
+the PR is read again: a head that moved since the listing (a fix nobody judged yet) or a PR no longer open waits. A PASS at the head waits for the code canary; no verdict at the head (a fix pushed late and not judged yet, or
 the review lane down) waits for the review, so an unreviewed fix is never closed (with one live record per fingerprint
 no new heal would be dispatched for it); comments that cannot be read close nothing. Its `review-fix` incident then resolves as closed (`pr_fix_progress`); the incident the heal answered
 resolves by its own condition. The label goes through

@@ -351,8 +351,9 @@ def _give_up_on_pr(gh, rec: dict) -> bool:
 # does not propose the same unverifiable thing every 72 h, and releases it after. An eligible PR is never closed
 # here: the canary merges it at its next run. A PR red on a REQUIRED check at its head is not eligible, whatever the
 # guard says: the canary never merges it (2026-12-13: #2768 `schema` red, #2730 `ledger-guard` red, both kept for good
-# and holding their firmware). An unreadable upstream, required-check list, or a label or marker comment that
-# cannot be posted, closes nothing. Backfill and build-target PRs are never touched: their owner is jr-data-merge.
+# and holding their firmware). An unreadable upstream, or a label or marker comment that cannot be posted, closes
+# nothing; an unreadable required-check list never closes or keeps a PR the guard vouches for, while a guard problem
+# closes the PR whatever that list says. Backfill and build-target PRs are never touched: their owner is jr-data-merge.
 REPO = Path(__file__).resolve().parent.parent
 EXPIRE_HOURS, EXPIRE_PER_TICK = kinds.KINDS["tick"].timeout_hours, 2
 EXPIRED = ("Jr closes this tick PR after {hours} h: the evidence check cannot vouch for everything it adds, so "
@@ -403,18 +404,42 @@ def _guard(repo, *, base, head, branch):
     return receipt_guard.check(repo, base=base, head=head, branch=branch)
 
 
+STATUS_RED = ("FAILURE", "ERROR")     # a commit status (StatusContext) that failed: `state`, it has no `conclusion`
+
+
+def _is_red(c: dict) -> bool:
+    return (str(c.get("conclusion") or "").upper() == ci_watch.FAILURE
+            or (bool(c.get("context")) and str(c.get("state") or "").upper() in STATUS_RED))
+
+
 def _has_failure(pr: dict) -> bool:
-    return any(str(c.get("conclusion") or "").upper() == ci_watch.FAILURE for c in pr.get("statusCheckRollup") or [])
+    return any(_is_red(c) for c in pr.get("statusCheckRollup") or [] if isinstance(c, dict))
+
+
+def _expiry_red(pr: dict, required: list) -> list[tuple[str, str]]:
+    """(check, where) of every REQUIRED check red at the PR's head, for the expiry only: a check run whose conclusion
+    is FAILURE (by `name`) or a commit status whose `state` is FAILURE or ERROR (by `context`). `_red_required` and its
+    callers (red_prs, canary_retry) still read check runs only: a status has no job to rerun or heal."""
+    out = []
+    for c in pr.get("statusCheckRollup") or []:
+        if not isinstance(c, dict) or not _is_red(c):
+            continue
+        name = c.get("name") or c.get("context")
+        if name in required:
+            m = ci_watch._RUN_JOB.search(str(c.get("detailsUrl") or ""))
+            out.append((name, f"run {m.group(1)}" if m else f"status {str(c.get('state') or '').upper() or 'FAILURE'}"))
+    return out
 
 
 def _main_required(gh, slug: str | None) -> list[str] | None:
     """Every check main requires: branch protection's (ci_watch.required_checks) and the rulesets' (`rules/branches/
     main`; measured 2026-12-13: ledger-guard, g2-guard and jr-pr-guard are required by a ruleset only, so #2730's red
-    ledger-guard was invisible to branch protection's list). None when either cannot be read."""
+    ledger-guard was invisible to branch protection's list). The rules are read whole (`--paginate`, 100 a page). None
+    when either cannot be read."""
     if not slug:
         return None
     classic = ci_watch.required_checks(gh, slug)
-    rules = ci_watch._json(gh, "api", f"repos/{slug}/rules/branches/main")
+    rules = ci_watch._json(gh, "api", f"repos/{slug}/rules/branches/main?per_page=100", "--paginate")
     if classic is None or not isinstance(rules, list):
         return None
     ruled = [str(c.get("context")) for r in rules if isinstance(r, dict) and r.get("type") == "required_status_checks"
@@ -425,11 +450,12 @@ def _main_required(gh, slug: str | None) -> list[str] | None:
 
 def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=None, slug: str | None = None) -> dict:
     """Close the review-routed tick PRs older than EXPIRE_HOURS that the canary can never merge: a REQUIRED check
-    FAILED at the head (`_main_required`: branch protection and rulesets, read once a call and only when a PR shows a
-    failure), or the receipt guard still cannot vouch for it. At most EXPIRE_PER_TICK closes a tick, oldest first.
-    Every expired PR is judged until that many are closed: an unreadable or eligible oldest one never keeps the
-    younger ones open. A PR the guard vouches for with a failure the required-check list cannot place (unreadable)
-    is neither kept nor closed. {"closed", "kept" (eligible), "unreadable"}."""
+    red at the head (`_expiry_red`: a failed check run or commit status; `_main_required`: branch protection and
+    rulesets, read once a call and only when a PR shows a failure), or the receipt guard still cannot vouch for it.
+    At most EXPIRE_PER_TICK tick closes a tick (its own cap: expire_heal_prs has another), oldest first. Every expired
+    PR is judged until that many are closed: an unreadable or eligible oldest one never keeps the younger ones open.
+    An unreadable required-check list never closes or keeps a PR the guard vouches for (it is `unreadable`); a guard
+    problem closes the PR whatever that list says. {"closed", "kept" (eligible), "unreadable"}."""
     guard, fetch = guard or _guard, fetch or _fetch_branch
     out = {"closed": [], "kept": [], "unreadable": []}
     required, read_required = None, False
@@ -444,10 +470,9 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
         failed = _has_failure(p)
         if failed and not read_required:
             required, read_required = _main_required(gh, slug), True
-        red = _red_required(p, required) if failed and required else []
+        red = _expiry_red(p, required) if failed and required else []
         if red:
-            why = "\n".join(f"- required check `{check}` failed at the head (run {run_id})"
-                            for check, run_id, _ in red[:8])
+            why = "\n".join(f"- required check `{check}` failed at the head ({where})" for check, where in red[:8])
             text = EXPIRED_RED.format(hours=EXPIRE_HOURS, why=why, days=pending_prs.EXPIRED_HOLD_DAYS)
         else:
             try:
@@ -472,9 +497,11 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
 def expire_heal_prs(gh, slug: str, prs: list, now: str, dry_run: bool) -> dict:
     """Close Jr's own heal PRs (kind `heal`: same repository, based on main, not draft) open HEAL_EXPIRE_HOURS whose
     newest trusted agent-review verdict at their CURRENT head is BLOCK, as a timeout through `_timeout_close`: at most
-    EXPIRE_PER_TICK a tick, oldest first. A PASS at the head waits for the code canary; no trusted verdict at the head
-    (a fix pushed and not judged yet, a BLOCK of an older head only, the review lane down) waits for the review.
-    Comments that cannot be read close nothing. {"closed", "kept" (PASS or no verdict at the head), "unreadable"}."""
+    EXPIRE_PER_TICK heal closes a tick (its own cap, beside expire_tick_prs's), oldest first. A PASS at the head waits
+    for the code canary; no trusted verdict at the head (a fix pushed and not judged yet, a BLOCK of an older head
+    only, the review lane down) waits for the review. Right before the close the PR is read again (`pr view`): a head
+    that moved since the listing, or a PR no longer OPEN, waits too. Comments or a re-read that cannot be read close
+    nothing. {"closed", "kept" (PASS, no verdict, a moved head or not open), "unreadable"}."""
     out = {"closed": [], "kept": [], "unreadable": []}
     old = sorted((p for p in prs if kinds.kind_of(str(p.get("headRefName") or "")) == "heal" and p.get("headRefOid")
                   and not p.get("isDraft") and not p.get("isCrossRepository") and p.get("baseRefName") == "main"
@@ -491,6 +518,13 @@ def expire_heal_prs(gh, slug: str, prs: list, now: str, dry_run: bool) -> dict:
         v = agent_review.verdict_for_head(comments, head)
         if not v or v["verdict"] != "BLOCK":
             out["kept"].append(n)
+            continue
+        now_pr = ci_watch._json(gh, "pr", "view", str(n), "--json", "headRefOid,state")
+        if not isinstance(now_pr, dict) or not now_pr.get("state"):
+            out["unreadable"].append(n)       # the PR cannot be read again: never close on a guess
+            continue
+        if now_pr.get("state") != "OPEN" or str(now_pr.get("headRefOid") or "").lower() != head.lower():
+            out["kept"].append(n)             # a fix pushed since the listing (nobody judged it) or no longer open
             continue
         if not dry_run and not _timeout_close(gh, n, pending_prs.EXPIRED_REASON,
                                               HEAL_EXPIRED.format(hours=HEAL_EXPIRE_HOURS, verdict=f"BLOCK at {head[:8]}")):

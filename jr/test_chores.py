@@ -1022,8 +1022,16 @@ class ExpGh(Gh):
     label_ok = True
     comment_ok = True
     close_ok = True
+    view_ok = True
 
     def __call__(self, *a):
+        if a[:2] == ("pr", "view") and "headRefOid,state" in a:
+            self.calls.append(a)
+            n = int(a[2])
+            listed = next((p.get("headRefOid") for p in self.prs if p.get("number") == n), None)
+            doc = {"headRefOid": getattr(self, "heads", {}).get(n, listed), "state": self.states.get(n, "OPEN")}
+            return SimpleNamespace(returncode=0 if self.view_ok else 1, stdout=json.dumps(doc) if self.view_ok else "",
+                                   stderr="" if self.view_ok else "HTTP 502")
         if a[:2] in (("pr", "close"), ("pr", "comment"), ("pr", "edit")):
             self.calls.append(a)
             ok = {("pr", "edit"): self.label_ok, ("pr", "comment"): self.comment_ok,
@@ -1554,12 +1562,15 @@ class RequiredGh(ExpGh):
                 return SimpleNamespace(returncode=1, stdout="", stderr="HTTP 502")
             return SimpleNamespace(returncode=0, stdout=json.dumps(
                 {"protection": {"required_status_checks": {"contexts": list(self.required)}}}), stderr="")
-        if a[:2] == ("api", "repos/o/r/rules/branches/main"):
+        if a[:1] == ("api",) and str(a[1]).startswith("repos/o/r/rules/branches/main"):
             self.calls.append(a)
             if self.ruleset is None:
                 return SimpleNamespace(returncode=1, stdout="", stderr="HTTP 502")
-            rules = [{"type": "deletion"}, {"type": "required_status_checks", "parameters": {
-                "required_status_checks": [{"context": c} for c in self.ruleset]}}]
+            pages = [[{"type": "deletion"}, {"type": "required_status_checks", "parameters": {
+                         "required_status_checks": [{"context": c} for c in self.ruleset[:1]]}}],
+                     [{"type": "required_status_checks", "parameters": {
+                         "required_status_checks": [{"context": c} for c in self.ruleset[1:]]}}]]
+            rules = pages[0] + pages[1] if "--paginate" in a else pages[0]
             return SimpleNamespace(returncode=0, stdout=json.dumps(rules), stderr="")
         return super().__call__(*a)
 
@@ -1755,3 +1766,70 @@ def test_the_chores_run_both_expiries_with_mains_required_checks_and_report_them
     dry = chores.run(RequiredGh(prs, comments={2767: [block(H1)]}), _store(tmp_path / "d"), NOW, slug="o/r", dry_run=True)
     assert "close tick PR #2768 (72 h, not eligible)" in dry["would"]
     assert any(w.startswith("close heal PR #2767 (48 h") for w in dry["would"]), dry["would"]
+
+
+# --- review BLOCK of #2783 (2026-12-13) -----------------------------------------------------------------------------
+
+def test_a_heal_pr_whose_head_moved_or_that_closed_since_the_listing_is_never_closed(tmp_path):
+    """The BLOCK belongs to the listed head: a fix pushed between the listing and the close is a new head nobody has
+    judged. The PR is read again right before the close; a moved head or a PR no longer open waits."""
+    moved, gone = heal_pr(1, created="2026-11-16T10:00:00Z"), heal_pr(2)
+    gh = ExpGh([moved, gone], comments={1: [block(H1)], 2: [block(H1)]}, states={2: "CLOSED"})
+    gh.heads = {1: H2}
+    assert heal_expire(gh) == {"closed": [], "kept": [1, 2], "unreadable": []} and gh.closed() == []
+    assert ("pr", "view", "1", "--json", "headRefOid,state") in gh.calls
+    assert not any(c[:2] in (("pr", "edit"), ("pr", "comment")) for c in gh.calls)
+
+
+def test_the_heal_pr_is_read_again_right_before_its_close_and_an_unreadable_read_closes_nothing(tmp_path):
+    gh = ExpGh([heal_pr(2767)], comments={2767: [block(H1)]})
+    assert heal_expire(gh)["closed"] == [2767]
+    acts = [c[:2] for c in gh.calls if c[:2] in (("pr", "view"), ("pr", "edit"), ("pr", "comment"), ("pr", "close"))]
+    assert acts == [("pr", "view"), ("pr", "edit"), ("pr", "comment"), ("pr", "close")]
+    broken = ExpGh([heal_pr(2767)], comments={2767: [block(H1)]})
+    broken.view_ok = False
+    assert heal_expire(broken) == {"closed": [], "kept": [], "unreadable": [2767]} and broken.closed() == []
+
+
+def status(context, state):
+    """A commit status in statusCheckRollup (a StatusContext): `context` and `state`, no name, no conclusion."""
+    return {"__typename": "StatusContext", "context": context, "state": state, "targetUrl": "https://ci.example/x"}
+
+
+@pytest.mark.parametrize("state", ["FAILURE", "ERROR", "failure"])
+def test_a_required_commit_status_that_failed_closes_the_tick_pr_too(tmp_path, state):
+    p = red_tick(2730, [check("schema"), status("ledger-guard", state)])
+    gh = RequiredGh([p])
+    out, fetched = expire_red(gh, {})
+    assert out["closed"] == [2730] and fetched == []
+    assert "`ledger-guard`" in next(c for c in gh.calls if c[:2] == ("pr", "comment"))[-1]
+
+
+def test_a_status_that_is_not_required_or_not_failed_keeps_a_vouched_tick_pr(tmp_path):
+    p = red_tick(2730, [check("schema"), status("ledger-guard", "PENDING"), status("vercel", "ERROR")])
+    out, _ = expire_red(RequiredGh([p]), {})
+    assert out == {"closed": [], "kept": [2730], "unreadable": []}
+
+
+def test_red_prs_and_the_canary_retry_still_read_check_runs_only():
+    """_red_required's callers (red_prs, canary_retry) are unchanged: a commit status is never a rerun or a heal job."""
+    p = red_tick(2730, [status("ledger-guard", "ERROR")])
+    assert chores._red_required(p, ["ledger-guard"]) == []
+
+
+def test_the_rulesets_are_read_whole_across_pages(tmp_path):
+    p = red_tick(2730, [check("schema"), check("g2-guard", conclusion="FAILURE")])      # g2-guard: page 2 only
+    gh = RequiredGh([p])
+    assert expire_red(gh, {})[0]["closed"] == [2730]
+    assert ("api", "repos/o/r/rules/branches/main?per_page=100", "--paginate") in gh.calls
+
+
+def test_the_two_caps_are_separate_two_tick_closes_and_two_heal_closes_a_tick(tmp_path, monkeypatch):
+    quiet = {"reruns": [], "verdicts": [], "fingerprints": set(), "update_branch": []}
+    monkeypatch.setattr(chores, "red_prs", lambda *a, **k: quiet)
+    ticks = [red_tick(n, [check("schema", conclusion="FAILURE")], created=f"2026-11-1{n}T10:00:00Z") for n in (1, 2, 3)]
+    heals = [heal_pr(n, created=f"2026-11-1{n - 10}T10:00:00Z") for n in (11, 12, 13)]
+    gh = RequiredGh(ticks + heals, comments={n: [block(H1)] for n in (11, 12, 13)})
+    out = chores.run(gh, _store(tmp_path), NOW, slug="o/r")
+    assert out["expired"] == [1, 2] and out["heal_expired"] == [11, 12], out
+    assert chores.EXPIRE_PER_TICK == 2
