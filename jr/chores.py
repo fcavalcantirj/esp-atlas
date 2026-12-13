@@ -364,11 +364,13 @@ EXPIRED_RED = ("Jr closes this tick PR after {hours} h: a required check is red 
                "never merge it, and Jr does not wait for a person.\n\n{why}\n\n"
                "This is a timeout, not a rejection: Jr does not propose these firmware again for {days} days, then "
                "they come back by themselves. A person who has fixed it can reopen and merge it.")
-# Jr's own heal PRs (jr/kinds.py `heal`, 2026-12-13): one the agent review has not passed at its current head after the
-# kind's timeout is closed the same way. Measured: #2767 and #2773 changed only docs/incidents/*.md, were BLOCKed, and
-# nothing ever closed them. A PASS at the head is left for the code canary.
+# Jr's own heal PRs (jr/kinds.py `heal`, 2026-12-13): one the agent review BLOCKed at its current head is closed the
+# same way after the kind's timeout. Measured: #2767 and #2773 changed only docs/incidents/*.md, were BLOCKed, and
+# nothing ever closed them. A PASS at the head is left for the code canary; no verdict at the head (a fix pushed late
+# and not judged yet, or the review lane down) waits: an unreviewed fix is never closed, and with one live record per
+# fingerprint no new heal would be dispatched for it.
 HEAL_EXPIRE_HOURS = kinds.KINDS["heal"].timeout_hours
-HEAL_EXPIRED = ("Jr closes this heal PR after {hours} h: the agent review has not passed its current head ({verdict}), "
+HEAL_EXPIRED = ("Jr closes this heal PR after {hours} h: the agent review blocked its current head ({verdict}), "
                 "so it cannot merge without a person, and Jr does not wait for one.\n\n"
                 "This is a timeout, not a rejection. A person who has verified the fix can reopen and merge it.")
 
@@ -469,9 +471,10 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
 
 def expire_heal_prs(gh, slug: str, prs: list, now: str, dry_run: bool) -> dict:
     """Close Jr's own heal PRs (kind `heal`: same repository, based on main, not draft) open HEAL_EXPIRE_HOURS whose
-    newest trusted agent-review verdict at their CURRENT head is not PASS (a BLOCK, or no verdict for that head), as a
-    timeout through `_timeout_close`: at most EXPIRE_PER_TICK a tick, oldest first. A PASS at the head is left for the
-    code canary. Comments that cannot be read close nothing. {"closed", "kept" (PASS at the head), "unreadable"}."""
+    newest trusted agent-review verdict at their CURRENT head is BLOCK, as a timeout through `_timeout_close`: at most
+    EXPIRE_PER_TICK a tick, oldest first. A PASS at the head waits for the code canary; no trusted verdict at the head
+    (a fix pushed and not judged yet, a BLOCK of an older head only, the review lane down) waits for the review.
+    Comments that cannot be read close nothing. {"closed", "kept" (PASS or no verdict at the head), "unreadable"}."""
     out = {"closed": [], "kept": [], "unreadable": []}
     old = sorted((p for p in prs if kinds.kind_of(str(p.get("headRefName") or "")) == "heal" and p.get("headRefOid")
                   and not p.get("isDraft") and not p.get("isCrossRepository") and p.get("baseRefName") == "main"
@@ -486,12 +489,11 @@ def expire_heal_prs(gh, slug: str, prs: list, now: str, dry_run: bool) -> dict:
             out["unreadable"].append(n)       # no verdict could be read: never close on a guess
             continue
         v = agent_review.verdict_for_head(comments, head)
-        if v and v["verdict"] == "PASS":
+        if not v or v["verdict"] != "BLOCK":
             out["kept"].append(n)
             continue
-        verdict = f"{v['verdict']} at {head[:8]}" if v else f"no verdict at {head[:8]}"
         if not dry_run and not _timeout_close(gh, n, pending_prs.EXPIRED_REASON,
-                                              HEAL_EXPIRED.format(hours=HEAL_EXPIRE_HOURS, verdict=verdict)):
+                                              HEAL_EXPIRED.format(hours=HEAL_EXPIRE_HOURS, verdict=f"BLOCK at {head[:8]}")):
             out["unreadable"].append(n)
             continue
         out["closed"].append(n)
@@ -637,7 +639,7 @@ def daily(gh, store: ci_watch.Store, prs: list, now: str) -> str | None:
     # Jr's own open PRs without that label are Jr's QUEUE, not a wait on a person: an eligible tick PR waits for
     # the canary's next run, one the guard cannot vouch for (or red on a required check) is closed by expire_tick_prs
     # after EXPIRE_HOURS, a heal PR waits for the agent review (expire_heal_prs closes it after HEAL_EXPIRE_HOURS
-    # without a PASS at its head). Shown, never counted.
+    # when the review BLOCKed its head). Shown, never counted.
     queue = sorted((p for p in mine if not p.get("isDraft") and HUMAN_LABEL not in _labels(p)),
                    key=lambda p: str(p.get("createdAt") or ""))
     stuck = [f"{r['id']} {r['state']}" for r in data["incidents"].values() if r["state"] in ("needs_human", "stalled")]
@@ -739,7 +741,7 @@ def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False
                     + [f"canary retry #{n} (merge main)" for n, _ in retries["update_branch"]]
                     + [f"canary retry #{n} (rerun {r})" for n, r in retries["rerun"]]
                     + [f"close tick PR #{n} ({EXPIRE_HOURS} h, not eligible)" for n in expired["closed"]]
-                    + [f"close heal PR #{n} ({HEAL_EXPIRE_HOURS} h, no PASS at its head)" for n in healed["closed"]]
+                    + [f"close heal PR #{n} ({HEAL_EXPIRE_HOURS} h, BLOCK at its head)" for n in healed["closed"]]
                     + [f"merge main into demand snapshot #{n}" for n in snaps], "digest": None}
         for _, run_id in reds["reruns"]:
             gh("run", "rerun", str(run_id), "--failed")
@@ -781,7 +783,7 @@ def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False
                             + " tick tries again)")
         if healed["closed"]:
             warnings.append("heal PR expiry closed " + ", ".join(f"#{n}" for n in healed["closed"])
-                            + f" ({HEAL_EXPIRE_HOURS} h, no PASS at its head: a timeout, not a veto)")
+                            + f" ({HEAL_EXPIRE_HOURS} h, BLOCK at its head: a timeout, not a veto)")
         if healed["unreadable"]:
             warnings.append("heal PR expiry could not close " + ", ".join(f"#{n}" for n in healed["unreadable"])
                             + " (the comments, the label, the marker or the close failed; the next tick tries again)")

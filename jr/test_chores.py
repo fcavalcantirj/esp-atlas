@@ -1668,10 +1668,16 @@ def test_a_heal_pr_blocked_at_its_head_closes_as_a_timeout_after_48_h(tmp_path):
     assert pending_prs.coordinator_timeout(_replayed(gh, 2767))
 
 
-def test_a_heal_pr_with_no_verdict_or_only_an_older_heads_pass_closes_too(tmp_path):
-    none, stale = heal_pr(1, created="2026-11-16T10:00:00Z"), heal_pr(2)
-    gh = ExpGh([none, stale], comments={2: [pass_(H2)]})          # PASS for an older head, none for H1
-    assert heal_expire(gh)["closed"] == [1, 2] and gh.closed() == [1, 2]
+def test_a_heal_pr_with_no_verdict_at_its_current_head_waits_for_the_review(tmp_path):
+    """Coordinator, 2026-12-13: a code fix pushed late must never close unreviewed (and with one live record per
+    fingerprint no new heal would be dispatched). Only a trusted BLOCK at the CURRENT head closes; no verdict there
+    (a review-fix push not judged yet, or the review lane down) waits."""
+    none = heal_pr(1, created="2026-11-16T10:00:00Z")
+    pushed = heal_pr(2, created="2026-11-16T11:00:00Z")                # BLOCK for the older head H2, none for H1 yet
+    passed_before = heal_pr(3)                                          # PASS for the older head, none for H1
+    gh = ExpGh([none, pushed, passed_before], comments={2: [block(H2)], 3: [pass_(H2)]})
+    assert heal_expire(gh) == {"closed": [], "kept": [1, 2, 3], "unreadable": []} and gh.closed() == []
+    assert not any(c[:2] in (("pr", "edit"), ("pr", "comment")) for c in gh.calls)
 
 
 def test_a_pass_at_the_current_head_is_left_for_the_code_canary_and_the_newest_verdict_counts(tmp_path):
@@ -1680,10 +1686,10 @@ def test_a_pass_at_the_current_head_is_left_for_the_code_canary_and_the_newest_v
     assert heal_expire(gh) == {"closed": [2], "kept": [1], "unreadable": []} and gh.closed() == [2]
 
 
-def test_a_pass_from_an_untrusted_account_is_no_pass(tmp_path):
-    forged = {**pass_(H1), "user": {"login": "someone"}}
+def test_a_block_from_an_untrusted_account_closes_nothing(tmp_path):
+    forged = {**block(H1), "user": {"login": "someone"}}
     gh = ExpGh([heal_pr(3)], comments={3: [forged]})
-    assert heal_expire(gh)["closed"] == [3]
+    assert heal_expire(gh) == {"closed": [], "kept": [3], "unreadable": []} and gh.closed() == []
 
 
 def test_only_old_ready_heal_prs_of_this_repo_on_main_are_ever_looked_at(tmp_path):
@@ -1721,8 +1727,9 @@ def test_a_heal_expiry_step_that_fails_is_never_reported_as_closed(tmp_path, ste
 def test_at_most_two_heal_prs_a_tick_oldest_first_and_a_dry_run_closes_nothing(tmp_path):
     prs = [heal_pr(30, created="2026-11-15T10:00:00Z"), heal_pr(10, created="2026-11-13T10:00:00Z"),
            heal_pr(20, created="2026-11-14T10:00:00Z")]
-    assert heal_expire(ExpGh(prs))["closed"] == [10, 20]
-    dry = ExpGh(prs)
+    blocks = {n: [block(H1)] for n in (10, 20, 30)}
+    assert heal_expire(ExpGh(prs, comments=blocks))["closed"] == [10, 20]
+    dry = ExpGh(prs, comments=blocks)
     assert heal_expire(dry, dry_run=True)["closed"] == [10, 20] and dry.closed() == []
     assert not any(c[:2] in (("pr", "edit"), ("pr", "comment")) for c in dry.calls)
 
@@ -1732,7 +1739,7 @@ def test_both_expiries_close_through_the_one_timeout_helper(tmp_path, monkeypatc
     monkeypatch.setattr(chores, "_timeout_close", lambda gh, n, reason, text: seen.append((n, reason)) or True)
     import pending_prs
     expire_red(RequiredGh([red_tick(2768, [check("schema", conclusion="FAILURE")])]), {})
-    heal_expire(ExpGh([heal_pr(2767)]))
+    heal_expire(ExpGh([heal_pr(2767)], comments={2767: [block(H1)]}))
     assert seen == [(2768, pending_prs.EXPIRED_REASON), (2767, pending_prs.EXPIRED_REASON)]
 
 

@@ -180,9 +180,10 @@ for good, holding their firmware). An eligible PR is never closed (the canary me
 run); an unreadable git, upstream or required-check list, or a label or marker that fails, closes nothing.
 Jr's own heal PRs (`jr/heal-*`) time out too (2026-12-13: #2767 and #2773, doc-only and BLOCKed, had no timeout and
 waited for a person): `expire_heal_prs`, every tick, closes one open 48 h (`jr/kinds.py` heal `timeout_hours`) whose
-newest trusted agent-review verdict at its current head is not PASS (a BLOCK, or none), at most two a tick, with the
-same label, marker and close; a PASS at the head is left for the code canary, and comments that cannot be read close
-nothing. Its `review-fix` incident then resolves as closed (`pr_fix_progress`); the incident the heal answered
+newest trusted agent-review verdict at its current head is BLOCK, at most two a tick, with the same label, marker and
+close. A PASS at the head waits for the code canary; no verdict at the head (a fix pushed late and not judged yet, or
+the review lane down) waits for the review, so an unreviewed fix is never closed (with one live record per fingerprint
+no new heal would be dispatched for it); comments that cannot be read close nothing. Its `review-fix` incident then resolves as closed (`pr_fix_progress`); the incident the heal answered
 resolves by its own condition. The label goes through
 `publish._apply_label` (`gh pr edit`, then the REST issues endpoint): on the runner `gh pr edit` always fails
 (2026-12-10, measured: gh 2.46 asks GraphQL for `read:org` fields, Jr's token is `public_repo` only), and while the
