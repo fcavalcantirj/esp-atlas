@@ -2743,7 +2743,7 @@
    "branch": "jr/research-fix-f980089da0041561e9522636",
    "term": "quote fix adafruit-feather-esp32-c6",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-11-27",
    "source": "quote_check",
    "linked_work": [
@@ -2801,7 +2801,27 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-11-28",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2199"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2199",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_quote postcondition observed",
+    "closed_on": "2026-12-13",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2199",
+     "merge_sha": "5731100555a1dac68bdc981203610cb513d02e57",
+     "merged_at": "2026-11-28T17:25:14Z",
+     "verification_kind": "catalog_quote",
+     "query": "quote fix adafruit-feather-esp32-c6",
+     "checked_at": "2026-12-13T11:15:58.351935+00:00",
+     "expected_ids": [
+      "adafruit-feather-esp32-c6"
+     ],
+     "forbidden_ids": [],
+     "source": "quote_check",
+     "record": "data/boards/adafruit/adafruit-feather-esp32-c6/board.md",
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "resolver-0cc6631792bcf99e9934f54b",
@@ -3610,6 +3630,294 @@
    "provenance": {
     "snapshot": "docs/demand/resolver-report.json",
     "opened_on": "2026-12-11",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "fix-d9f7418f5b9e0528ce1f0b4b",
+   "branch": "jr/research-fix-d9f7418f5b9e0528ce1f0b4b",
+   "term": "quote fix adafruit-feather-esp32-s2-tft",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-13",
+   "source": "quote_check",
+   "linked_work": [],
+   "quote": {
+    "record": "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md",
+    "id": "adafruit-feather-esp32-s2-tft",
+    "quotes": [
+     "IPS TFT, 240x135 pixels, ST7789 chipset (vendor:"
+    ],
+    "urls": [
+     "https://www.adafruit.com/product/5300",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/overview",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather",
+     "https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset"
+    ],
+    "report_date": "2026-12-13"
+   },
+   "candidate": {
+    "term": "quote fix adafruit-feather-esp32-s2-tft",
+    "source": "quote_check",
+    "status": "new",
+    "first_seen": "2026-12-13",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/quote-report.json",
+    "quote": {
+     "record": "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md",
+     "id": "adafruit-feather-esp32-s2-tft",
+     "quotes": [
+      "IPS TFT, 240x135 pixels, ST7789 chipset (vendor:"
+     ],
+     "urls": [
+      "https://www.adafruit.com/product/5300",
+      "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/overview",
+      "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts",
+      "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+      "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather",
+      "https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115",
+      "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset"
+     ],
+     "report_date": "2026-12-13"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/quote-report.json",
+    "opened_on": "2026-12-13",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "universe-e9cf82c5b1fa9ec6c4f9d2c1",
+   "branch": "jr/research-universe-e9cf82c5b1fa9ec6c4f9d2c1",
+   "term": "Adafruit ESP32-S2 Feather Development Board",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-13",
+   "source": "board_universe",
+   "linked_work": [],
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:featheresp32-s2",
+     "entries": [
+      "pioarduino:featheresp32-s2"
+     ],
+     "name_hint": "Adafruit ESP32-S2 Feather Development Board",
+     "chip_hint": "esp32-s2",
+     "vendor_hint": "Adafruit",
+     "brand": "adafruit",
+     "page": "https://www.adafruit.com/product/4769",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/featheresp32-s2.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-13"
+   },
+   "candidate": {
+    "term": "Adafruit ESP32-S2 Feather Development Board",
+    "source": "board_universe",
+    "status": "new",
+    "first_seen": "2026-12-13",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "data/board_universe.json",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:featheresp32-s2",
+      "entries": [
+       "pioarduino:featheresp32-s2"
+      ],
+      "name_hint": "Adafruit ESP32-S2 Feather Development Board",
+      "chip_hint": "esp32-s2",
+      "vendor_hint": "Adafruit",
+      "brand": "adafruit",
+      "page": "https://www.adafruit.com/product/4769",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/featheresp32-s2.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-13"
+    }
+   },
+   "provenance": {
+    "snapshot": "data/board_universe.json",
+    "opened_on": "2026-12-13",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "universe-e45664fe17092568c4150771",
+   "branch": "jr/research-universe-e45664fe17092568c4150771",
+   "term": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-13",
+   "source": "board_universe",
+   "linked_work": [],
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:adafruit_qtpy_esp32s3_n4r2",
+     "entries": [
+      "pioarduino:adafruit_qtpy_esp32s3_n4r2"
+     ],
+     "name_hint": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "Adafruit",
+     "brand": "adafruit",
+     "page": "https://www.adafruit.com/product/5700",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/adafruit_qtpy_esp32s3_n4r2.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-13"
+   },
+   "candidate": {
+    "term": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
+    "source": "board_universe",
+    "status": "new",
+    "first_seen": "2026-12-13",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "data/board_universe.json",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:adafruit_qtpy_esp32s3_n4r2",
+      "entries": [
+       "pioarduino:adafruit_qtpy_esp32s3_n4r2"
+      ],
+      "name_hint": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
+      "chip_hint": "esp32-s3",
+      "vendor_hint": "Adafruit",
+      "brand": "adafruit",
+      "page": "https://www.adafruit.com/product/5700",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/adafruit_qtpy_esp32s3_n4r2.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-13"
+    }
+   },
+   "provenance": {
+    "snapshot": "data/board_universe.json",
+    "opened_on": "2026-12-13",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "universe-cc27644eefcc367f73a44763",
+   "branch": "jr/research-universe-cc27644eefcc367f73a44763",
+   "term": "Arduino Nesso-N1",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-13",
+   "source": "board_universe",
+   "linked_work": [],
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:arduino_nesso_n1",
+     "entries": [
+      "pioarduino:arduino_nesso_n1"
+     ],
+     "name_hint": "Arduino Nesso-N1",
+     "chip_hint": "esp32-c6",
+     "vendor_hint": "Arduino",
+     "brand": "arduino",
+     "page": "https://store.arduino.cc/products/nesso-n1",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/arduino_nesso_n1.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-13"
+   },
+   "candidate": {
+    "term": "Arduino Nesso-N1",
+    "source": "board_universe",
+    "status": "new",
+    "first_seen": "2026-12-13",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "data/board_universe.json",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:arduino_nesso_n1",
+      "entries": [
+       "pioarduino:arduino_nesso_n1"
+      ],
+      "name_hint": "Arduino Nesso-N1",
+      "chip_hint": "esp32-c6",
+      "vendor_hint": "Arduino",
+      "brand": "arduino",
+      "page": "https://store.arduino.cc/products/nesso-n1",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/arduino_nesso_n1.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-13"
+    }
+   },
+   "provenance": {
+    "snapshot": "data/board_universe.json",
+    "opened_on": "2026-12-13",
     "status": "new",
     "remote": {
      "branch": false,

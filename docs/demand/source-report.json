@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "date": "2026-12-13",
+ "complete": true,
+ "records": [],
+ "dead": [],
+ "counts": {
+  "urls": 1068,
+  "checked": 1068,
+  "alive": 1051,
+  "dead": 0,
+  "inconclusive": 17,
+  "listed": 0,
+  "records": 0
+ }
+}
