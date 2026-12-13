@@ -542,24 +542,6 @@
       "timestamp": "2026-12-12T23:00:59.644176+00:00",
       "url": null
     },
-    "lilygo-t-deck": {
-      "board": "lilygo-t-deck",
-      "expires": "2026-12-13T11:00:59.665774+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "source_gated"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-06T11:00:59.665774+00:00",
-      "url": "https://lilygo.cc/products/t-deck"
-    },
     "lilygo-t-display": {
       "board": "lilygo-t-display",
       "expires": "2026-12-13T19:01:00.241847+00:00",
@@ -572,37 +554,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-06T19:01:00.241847+00:00",
       "url": "https://lilygo.cc/products/t-display"
-    },
-    "lilygo-t-display-s3": {
-      "board": "lilygo-t-display-s3",
-      "expires": "2026-12-13T11:00:59.665774+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-06T11:00:59.665774+00:00",
-      "url": "https://lilygo.cc/products/t-display-s3"
-    },
-    "lilygo-t-display-s3-amoled": {
-      "board": "lilygo-t-display-s3-amoled",
-      "expires": "2026-12-13T11:00:59.665774+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "no_pattern_match"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "source_gated"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-06T11:00:59.665774+00:00",
-      "url": "https://lilygo.cc/products/t-display-s3-amoled"
     },
     "lilygo-t-dongle-s3": {
       "board": "lilygo-t-dongle-s3",
@@ -921,20 +872,6 @@
       "timestamp": "2026-12-06T20:00:59.767019+00:00",
       "url": "https://docs.m5stack.com/en/core/core2"
     },
-    "m5stack-cores3": {
-      "board": "m5stack-cores3",
-      "expires": "2026-12-13T10:00:59.812536+00:00",
-      "field_reasons": {
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "corroboration_only",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-06T10:00:59.812536+00:00",
-      "url": "https://docs.m5stack.com/en/core/CoreS3"
-    },
     "m5stack-fire": {
       "board": "m5stack-fire",
       "expires": "2026-12-14T09:00:59.789042+00:00",
@@ -955,7 +892,7 @@
     },
     "m5stick-c": {
       "board": "m5stick-c",
-      "expires": "2026-12-13T10:00:59.812536+00:00",
+      "expires": "2026-12-20T11:00:59.989891+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -968,7 +905,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-06T10:00:59.812536+00:00",
+      "timestamp": "2026-12-13T11:00:59.989891+00:00",
       "url": "https://docs.m5stack.com/en/core/m5stickc"
     },
     "m5stick-cplus": {
@@ -988,19 +925,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-07T09:00:59.789042+00:00",
       "url": "https://docs.m5stack.com/en/core/m5stickc_plus"
-    },
-    "m5stick-cplus2": {
-      "board": "m5stick-cplus2",
-      "expires": "2026-12-13T10:00:59.812536+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-06T10:00:59.812536+00:00",
-      "url": "https://docs.m5stack.com/en/core/M5StickC%20PLUS2"
     },
     "m5stick-s3": {
       "board": "m5stick-s3",
