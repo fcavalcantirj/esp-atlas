@@ -173,8 +173,17 @@ tick canary; its daily cap was deleted 2026-12-10). One the guard cannot vouch f
 upstream); when it still cannot vouch for it, Jr closes the PR with the guard's reasons, at most two a tick,
 oldest first. Every expired PR is judged until two are closed, so an unreadable or eligible oldest PR never keeps the younger ones open. The close is a timeout, never a veto: the `jr-timeout` label, then the coordinator marker with
 `reason=expired`, then the close, each step checked; `jr/pending_prs.py` holds what it proposed for 7 days, so the
-same unverifiable thing is not proposed every hour. An eligible PR is never closed (the canary merges it at its next
-run); an unreadable git or upstream, or a label or marker that fails, closes nothing. The label goes through
+same unverifiable thing is not proposed every hour. A PR whose REQUIRED check (main's branch protection) FAILED at its
+head is not eligible whatever the guard says, since the canary never merges it, and closes the same way with the red
+checks as its reasons (2026-12-13: #2768 `schema` red and #2730 `ledger-guard` red had passed the guard and were kept
+for good, holding their firmware). An eligible PR is never closed (the canary merges it at its next
+run); an unreadable git, upstream or required-check list, or a label or marker that fails, closes nothing.
+Jr's own heal PRs (`jr/heal-*`) time out too (2026-12-13: #2767 and #2773, doc-only and BLOCKed, had no timeout and
+waited for a person): `expire_heal_prs`, every tick, closes one open 48 h (`jr/kinds.py` heal `timeout_hours`) whose
+newest trusted agent-review verdict at its current head is not PASS (a BLOCK, or none), at most two a tick, with the
+same label, marker and close; a PASS at the head is left for the code canary, and comments that cannot be read close
+nothing. Its `review-fix` incident then resolves as closed (`pr_fix_progress`); the incident the heal answered
+resolves by its own condition. The label goes through
 `publish._apply_label` (`gh pr edit`, then the REST issues endpoint): on the runner `gh pr edit` always fails
 (2026-12-10, measured: gh 2.46 asks GraphQL for `read:org` fields, Jr's token is `public_repo` only), and while the
 label was `pr edit` only, no expiry ever closed a PR; ten sat 126–141 h and held the review cap. The tick line names

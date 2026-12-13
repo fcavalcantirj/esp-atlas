@@ -349,7 +349,9 @@ def _give_up_on_pr(gh, rec: dict) -> bool:
 # vetoes; Jr full-autonomy slice 1, 2026-11-29): the jr-timeout label, then the coordinator marker with
 # reason=expired, then the close. jr/pending_prs.py holds what it proposed for EXPIRED_HOLD_DAYS (a cooldown), so Jr
 # does not propose the same unverifiable thing every 72 h, and releases it after. An eligible PR is never closed
-# here: the canary merges it at its next run. An unreadable upstream, or a label or marker comment that
+# here: the canary merges it at its next run. A PR red on a REQUIRED check at its head is not eligible, whatever the
+# guard says: the canary never merges it (2026-12-13: #2768 `schema` red, #2730 `ledger-guard` red, both kept for good
+# and holding their firmware). An unreadable upstream, required-check list, or a label or marker comment that
 # cannot be posted, closes nothing. Backfill and build-target PRs are never touched: their owner is jr-data-merge.
 REPO = Path(__file__).resolve().parent.parent
 EXPIRE_HOURS, EXPIRE_PER_TICK = kinds.KINDS["tick"].timeout_hours, 2
@@ -358,6 +360,29 @@ EXPIRED = ("Jr closes this tick PR after {hours} h: the evidence check cannot vo
            "This is a timeout, not a rejection: Jr does not propose these firmware again for {days} days, then "
            "they come back by themselves when the upstream's evidence allows. A person who has verified it can "
            "reopen and merge it.")
+EXPIRED_RED = ("Jr closes this tick PR after {hours} h: a required check is red at its head, so the tick canary can "
+               "never merge it, and Jr does not wait for a person.\n\n{why}\n\n"
+               "This is a timeout, not a rejection: Jr does not propose these firmware again for {days} days, then "
+               "they come back by themselves. A person who has fixed it can reopen and merge it.")
+# Jr's own heal PRs (jr/kinds.py `heal`, 2026-12-13): one the agent review has not passed at its current head after the
+# kind's timeout is closed the same way. Measured: #2767 and #2773 changed only docs/incidents/*.md, were BLOCKed, and
+# nothing ever closed them. A PASS at the head is left for the code canary.
+HEAL_EXPIRE_HOURS = kinds.KINDS["heal"].timeout_hours
+HEAL_EXPIRED = ("Jr closes this heal PR after {hours} h: the agent review has not passed its current head ({verdict}), "
+                "so it cannot merge without a person, and Jr does not wait for one.\n\n"
+                "This is a timeout, not a rejection. A person who has verified the fix can reopen and merge it.")
+
+
+def _timeout_close(gh, n, reason: str, text: str) -> bool:
+    """Jr's close of its own PR as a TIMEOUT, never a veto (jr/pending_prs.py coordinator_timeout): the jr-timeout
+    label, then the coordinator marker with `reason` and `text`, then the close, each step checked. A step that fails
+    stops there: no label or no marker, no close (a close then would read as a person's veto). True only when the PR
+    closed."""
+    if not _label(gh, n, kinds.TIMEOUT_LABEL):
+        return False
+    if not _ok(gh("pr", "comment", str(n), "--body", f"{kinds.TIMEOUT_MARKER}\n{reason}\n{text}")):
+        return False
+    return _ok(gh("pr", "close", str(n)))
 
 
 def _fetch_branch(branch: str) -> None:
@@ -376,12 +401,36 @@ def _guard(repo, *, base, head, branch):
     return receipt_guard.check(repo, base=base, head=head, branch=branch)
 
 
-def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=None) -> dict:
-    """Close the review-routed tick PRs older than EXPIRE_HOURS that the receipt guard still cannot vouch for:
-    at most EXPIRE_PER_TICK closes a tick, oldest first. Every expired PR is judged until that many are closed: an
-    unreadable or eligible oldest one never keeps the younger ones open. {"closed", "kept" (eligible), "unreadable"}."""
+def _has_failure(pr: dict) -> bool:
+    return any(str(c.get("conclusion") or "").upper() == ci_watch.FAILURE for c in pr.get("statusCheckRollup") or [])
+
+
+def _main_required(gh, slug: str | None) -> list[str] | None:
+    """Every check main requires: branch protection's (ci_watch.required_checks) and the rulesets' (`rules/branches/
+    main`; measured 2026-12-13: ledger-guard, g2-guard and jr-pr-guard are required by a ruleset only, so #2730's red
+    ledger-guard was invisible to branch protection's list). None when either cannot be read."""
+    if not slug:
+        return None
+    classic = ci_watch.required_checks(gh, slug)
+    rules = ci_watch._json(gh, "api", f"repos/{slug}/rules/branches/main")
+    if classic is None or not isinstance(rules, list):
+        return None
+    ruled = [str(c.get("context")) for r in rules if isinstance(r, dict) and r.get("type") == "required_status_checks"
+             for c in ((r.get("parameters") or {}).get("required_status_checks") or [])
+             if isinstance(c, dict) and c.get("context")]
+    return list(dict.fromkeys(classic + ruled))
+
+
+def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=None, slug: str | None = None) -> dict:
+    """Close the review-routed tick PRs older than EXPIRE_HOURS that the canary can never merge: a REQUIRED check
+    FAILED at the head (`_main_required`: branch protection and rulesets, read once a call and only when a PR shows a
+    failure), or the receipt guard still cannot vouch for it. At most EXPIRE_PER_TICK closes a tick, oldest first.
+    Every expired PR is judged until that many are closed: an unreadable or eligible oldest one never keeps the
+    younger ones open. A PR the guard vouches for with a failure the required-check list cannot place (unreadable)
+    is neither kept nor closed. {"closed", "kept" (eligible), "unreadable"}."""
     guard, fetch = guard or _guard, fetch or _fetch_branch
     out = {"closed": [], "kept": [], "unreadable": []}
+    required, read_required = None, False
     old = sorted((p for p in prs if kinds.kind_of(str(p.get("headRefName") or "")) == "tick"
                   and kinds.REVIEW_LABEL in _labels(p) and not p.get("isDraft") and not p.get("isCrossRepository")
                   and p.get("baseRefName") == "main" and _hours_since(p.get("createdAt"), now) >= EXPIRE_HOURS),
@@ -390,28 +439,61 @@ def expire_tick_prs(gh, prs: list, now: str, dry_run: bool, guard=None, fetch=No
         if len(out["closed"]) >= EXPIRE_PER_TICK:
             break
         n, branch = p["number"], p["headRefName"]
-        try:
-            fetch(branch)
-            problems, _ = guard(REPO, base="origin/main", head=f"origin/{branch}", branch=branch)
-        except Exception:  # noqa: BLE001 — git or an upstream unreadable: never close on a guess
-            out["unreadable"].append(n)
+        failed = _has_failure(p)
+        if failed and not read_required:
+            required, read_required = _main_required(gh, slug), True
+        red = _red_required(p, required) if failed and required else []
+        if red:
+            why = "\n".join(f"- required check `{check}` failed at the head (run {run_id})"
+                            for check, run_id, _ in red[:8])
+            text = EXPIRED_RED.format(hours=EXPIRE_HOURS, why=why, days=pending_prs.EXPIRED_HOLD_DAYS)
+        else:
+            try:
+                fetch(branch)
+                problems, _ = guard(REPO, base="origin/main", head=f"origin/{branch}", branch=branch)
+            except Exception:  # noqa: BLE001 — git or an upstream unreadable: never close on a guess
+                out["unreadable"].append(n)
+                continue
+            if not problems:
+                # a failure main's required list cannot place (unreadable): neither eligible nor red, judged next tick
+                out["unreadable" if failed and required is None else "kept"].append(n)
+                continue
+            why = "\n".join(f"- {x}" for x in problems[:8])
+            text = EXPIRED.format(hours=EXPIRE_HOURS, why=why, days=pending_prs.EXPIRED_HOLD_DAYS)
+        if not dry_run and not _timeout_close(gh, n, pending_prs.EXPIRED_REASON, text):
+            out["unreadable"].append(n)       # no label or marker (no timeout), or still open: the next tick judges it again
             continue
-        if not problems:
+        out["closed"].append(n)
+    return out
+
+
+def expire_heal_prs(gh, slug: str, prs: list, now: str, dry_run: bool) -> dict:
+    """Close Jr's own heal PRs (kind `heal`: same repository, based on main, not draft) open HEAL_EXPIRE_HOURS whose
+    newest trusted agent-review verdict at their CURRENT head is not PASS (a BLOCK, or no verdict for that head), as a
+    timeout through `_timeout_close`: at most EXPIRE_PER_TICK a tick, oldest first. A PASS at the head is left for the
+    code canary. Comments that cannot be read close nothing. {"closed", "kept" (PASS at the head), "unreadable"}."""
+    out = {"closed": [], "kept": [], "unreadable": []}
+    old = sorted((p for p in prs if kinds.kind_of(str(p.get("headRefName") or "")) == "heal" and p.get("headRefOid")
+                  and not p.get("isDraft") and not p.get("isCrossRepository") and p.get("baseRefName") == "main"
+                  and _hours_since(p.get("createdAt"), now) >= HEAL_EXPIRE_HOURS),
+                 key=lambda p: (str(p.get("createdAt") or ""), p["number"]))
+    for p in old:
+        if len(out["closed"]) >= EXPIRE_PER_TICK:
+            break
+        n, head = p["number"], p["headRefOid"]
+        comments = ci_watch._json(gh, "api", f"repos/{slug}/issues/{n}/comments", "--paginate")
+        if not isinstance(comments, list):
+            out["unreadable"].append(n)       # no verdict could be read: never close on a guess
+            continue
+        v = agent_review.verdict_for_head(comments, head)
+        if v and v["verdict"] == "PASS":
             out["kept"].append(n)
             continue
-        if not dry_run:
-            why = "\n".join(f"- {x}" for x in problems[:8])
-            if not _label(gh, n, kinds.TIMEOUT_LABEL):
-                out["unreadable"].append(n)              # no label, no timeout: closing now would be a veto
-                continue
-            body = (f"{kinds.TIMEOUT_MARKER}\n{pending_prs.EXPIRED_REASON}\n"
-                    + EXPIRED.format(hours=EXPIRE_HOURS, why=why, days=pending_prs.EXPIRED_HOLD_DAYS))
-            if not _ok(gh("pr", "comment", str(n), "--body", body)):
-                out["unreadable"].append(n)              # no marker, no timeout: closing now would be a veto
-                continue
-            if not _ok(gh("pr", "close", str(n))):
-                out["unreadable"].append(n)              # labelled and marked, still open: the next tick judges it again
-                continue
+        verdict = f"{v['verdict']} at {head[:8]}" if v else f"no verdict at {head[:8]}"
+        if not dry_run and not _timeout_close(gh, n, pending_prs.EXPIRED_REASON,
+                                              HEAL_EXPIRED.format(hours=HEAL_EXPIRE_HOURS, verdict=verdict)):
+            out["unreadable"].append(n)
+            continue
         out["closed"].append(n)
     return out
 
@@ -553,8 +635,9 @@ def daily(gh, store: ci_watch.Store, prs: list, now: str) -> str | None:
     waiting = [f"#{p['number']} needs-human {_hours_since(p.get('updatedAt'), now):.0f} h" for p in mine
                if HUMAN_LABEL in _labels(p)]
     # Jr's own open PRs without that label are Jr's QUEUE, not a wait on a person: an eligible tick PR waits for
-    # the canary's next run, one the guard cannot vouch for is closed by expire_tick_prs after EXPIRE_HOURS, a
-    # heal PR waits for the agent review. Shown, never counted.
+    # the canary's next run, one the guard cannot vouch for (or red on a required check) is closed by expire_tick_prs
+    # after EXPIRE_HOURS, a heal PR waits for the agent review (expire_heal_prs closes it after HEAL_EXPIRE_HOURS
+    # without a PASS at its head). Shown, never counted.
     queue = sorted((p for p in mine if not p.get("isDraft") and HUMAN_LABEL not in _labels(p)),
                    key=lambda p: str(p.get("createdAt") or ""))
     stuck = [f"{r['id']} {r['state']}" for r in data["incidents"].values() if r["state"] in ("needs_human", "stalled")]
@@ -647,7 +730,8 @@ def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False
         rest = [p for p in prs if p.get("number") not in touched]
         if dry_run:
             retries = canary_retry(gh, slug, rest, store, now, True, autonomy_path=autonomy_path)
-            expired = expire_tick_prs(gh, rest, now, True)
+            expired = expire_tick_prs(gh, rest, now, True, slug=slug)
+            healed = expire_heal_prs(gh, slug, rest, now, True)
             snaps = refresh_snapshots(gh, slug, rest, store, now, True)
             return {"status": "ok", "would": [f"record {v.check}" for v in wanted]
                     + [f"rerun #{n} run {r}" for n, r in reds["reruns"]]
@@ -655,6 +739,7 @@ def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False
                     + [f"canary retry #{n} (merge main)" for n, _ in retries["update_branch"]]
                     + [f"canary retry #{n} (rerun {r})" for n, r in retries["rerun"]]
                     + [f"close tick PR #{n} ({EXPIRE_HOURS} h, not eligible)" for n in expired["closed"]]
+                    + [f"close heal PR #{n} ({HEAL_EXPIRE_HOURS} h, no PASS at its head)" for n in healed["closed"]]
                     + [f"merge main into demand snapshot #{n}" for n in snaps], "digest": None}
         for _, run_id in reds["reruns"]:
             gh("run", "rerun", str(run_id), "--failed")
@@ -665,7 +750,8 @@ def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False
         # after the actions red_prs already remembered: a budget that ends here must never cost them
         retries = canary_retry(gh, slug, rest, store, now, False, autonomy_path=autonomy_path)
         acted = {n for n, _ in retries["update_branch"] + retries["rerun"]}
-        expired = expire_tick_prs(gh, [p for p in rest if p.get("number") not in acted], now, False)
+        expired = expire_tick_prs(gh, [p for p in rest if p.get("number") not in acted], now, False, slug=slug)
+        healed = expire_heal_prs(gh, slug, [p for p in rest if p.get("number") not in acted], now, False)
         snaps = refresh_snapshots(gh, slug, [p for p in rest if p.get("number") not in acted], store, now, False)
         recorded, gave_up_open = [], []
         for v in wanted:
@@ -691,13 +777,21 @@ def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False
                             + f" it for {ci_watch.ABANDON_DAYS} days)")
         if expired["unreadable"]:
             warnings.append("tick PR expiry could not close " + ", ".join(f"#{n}" for n in expired["unreadable"])
-                            + " (git, the guard, the label, the marker or the close failed; the next tick tries again)")
+                            + " (git, the guard, the required checks, the label, the marker or the close failed; the next"
+                            + " tick tries again)")
+        if healed["closed"]:
+            warnings.append("heal PR expiry closed " + ", ".join(f"#{n}" for n in healed["closed"])
+                            + f" ({HEAL_EXPIRE_HOURS} h, no PASS at its head: a timeout, not a veto)")
+        if healed["unreadable"]:
+            warnings.append("heal PR expiry could not close " + ", ".join(f"#{n}" for n in healed["unreadable"])
+                            + " (the comments, the label, the marker or the close failed; the next tick tries again)")
         return {"status": "ok", "recorded": recorded, "labels_created": ensure_labels(gh, store, now),
                 "warnings": warnings,
                 "reruns": [n for n, _ in reds["reruns"]],
                 "canary_retries": [n for n, _ in retries["update_branch"] + retries["rerun"]],
                 "canary_retry_failed": retries["failed"],
                 "expired": expired["closed"], "expire_unreadable": expired["unreadable"],
+                "heal_expired": healed["closed"], "heal_expire_unreadable": healed["unreadable"],
                 "updated": [n for n, _ in reds["update_branch"]] + snaps, "resolved": progress["resolved"], "pushed": progress["pushed"],
                 "stalled": progress["stalled"], "nudges": store.nudges(), "digest": daily(gh, store, prs, now)}
     except Exception as e:      # noqa: BLE001 — the tick must keep running whatever happens here

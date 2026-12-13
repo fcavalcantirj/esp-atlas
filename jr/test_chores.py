@@ -1532,3 +1532,219 @@ def test_the_daily_line_counts_the_jobs_that_ran_as_the_runner_user(tmp_path, mo
     assert chores.jobs_line(now) == "jobs as jr: 1/14"
     monkeypatch.delenv("JR_RUNNER_RECEIPTS")
     assert chores.jobs_line(now) == "jobs as jr: ?/14"
+
+
+# --- a stuck PR closes itself (2026-12-13) --------------------------------------------------------------------------
+# Measured Dec 13: tick PRs #2768 (`schema` red: a 404 editorial homepage) and #2730 (`ledger-guard` red) passed the
+# receipt guard, so the expiry kept them "because the canary merges them"; the canary never merges a PR with a red
+# required check, so they held their firmware for good. Heal PRs #2767 and #2773 (doc-only, BLOCKed by the agent review)
+# had no timeout at all (jr/kinds.py heal: None) and waited for a person. Both now close as a timeout, never a veto.
+
+class RequiredGh(ExpGh):
+    """ExpGh that also answers main's required checks: branch protection's `required` and the rulesets' `ruleset`
+    (as measured on main 2026-12-13: ledger-guard, g2-guard and jr-pr-guard only in a ruleset). None: that read fails."""
+    def __init__(self, prs, required=("schema", "tests", "jr-tests"), ruleset=("schema", "ledger-guard", "g2-guard"), **kw):
+        super().__init__(prs, **kw)
+        self.required, self.ruleset = required, ruleset
+
+    def __call__(self, *a):
+        if a[:2] == ("api", "repos/o/r/branches/main"):
+            self.calls.append(a)
+            if self.required is None:
+                return SimpleNamespace(returncode=1, stdout="", stderr="HTTP 502")
+            return SimpleNamespace(returncode=0, stdout=json.dumps(
+                {"protection": {"required_status_checks": {"contexts": list(self.required)}}}), stderr="")
+        if a[:2] == ("api", "repos/o/r/rules/branches/main"):
+            self.calls.append(a)
+            if self.ruleset is None:
+                return SimpleNamespace(returncode=1, stdout="", stderr="HTTP 502")
+            rules = [{"type": "deletion"}, {"type": "required_status_checks", "parameters": {
+                "required_status_checks": [{"context": c} for c in self.ruleset]}}]
+            return SimpleNamespace(returncode=0, stdout=json.dumps(rules), stderr="")
+        return super().__call__(*a)
+
+
+def red_tick(n, checks, created=OLD):
+    return {**review_tick(n, created=created), "statusCheckRollup": checks}
+
+
+def expire_red(gh, verdicts, now=NOW, dry_run=False):
+    fetched = []
+
+    def guard(repo, *, base, head, branch):
+        got = verdicts.get(branch, [])
+        if isinstance(got, Exception):
+            raise got
+        return got, []
+    out = chores.expire_tick_prs(gh, gh.prs, now, dry_run, guard=guard, fetch=lambda b: fetched.append(b), slug="o/r")
+    return out, fetched
+
+
+def test_a_tick_pr_the_guard_vouches_for_but_red_on_a_required_check_closes_as_a_timeout(tmp_path):
+    import pending_prs
+    p = red_tick(2768, [check("tests"), check("schema", conclusion="FAILURE", run=77, job=78)])
+    gh = RequiredGh([p])
+    out, fetched = expire_red(gh, {})                      # the guard vouches: no problem
+    assert out == {"closed": [2768], "kept": [], "unreadable": []} and gh.closed() == [2768]
+    assert fetched == []                                   # a red required check is a fact GitHub reported: no fetch, no guard
+    order = [c[:2] for c in gh.calls if c[:2] in (("pr", "edit"), ("pr", "comment"), ("pr", "close"))]
+    assert order == [("pr", "edit"), ("pr", "comment"), ("pr", "close")]
+    text = next(c for c in gh.calls if c[:2] == ("pr", "comment"))[-1]
+    assert "`schema`" in text and "72 h" in text and "7 days" in text and "timeout" in text
+    replay = _replayed(gh, 2768)
+    assert pending_prs.coordinator_timeout(replay) and pending_prs.expired_timeout(replay)
+
+
+def test_a_check_only_a_ruleset_requires_is_required_too(tmp_path):
+    """#2730, measured 2026-12-13: `ledger-guard` red, required by a ruleset and absent from branch protection's list."""
+    p = red_tick(2730, [check("schema"), check("ledger-guard", conclusion="FAILURE", run=55, job=56)])
+    gh = RequiredGh([p])
+    out, fetched = expire_red(gh, {})
+    assert out["closed"] == [2730] and gh.closed() == [2730] and fetched == []
+    assert "`ledger-guard`" in next(c for c in gh.calls if c[:2] == ("pr", "comment"))[-1]
+
+
+@pytest.mark.parametrize("broken", ["required", "ruleset"])
+def test_either_required_list_unreadable_is_no_list(tmp_path, broken):
+    p = red_tick(2730, [check("ledger-guard", conclusion="FAILURE")])
+    gh = RequiredGh([p], **{broken: None})
+    out, _ = expire_red(gh, {})
+    assert out == {"closed": [], "kept": [], "unreadable": [2730]} and gh.closed() == []
+
+
+def test_a_red_check_that_is_not_required_or_not_a_failure_keeps_an_eligible_tick_pr(tmp_path):
+    p = red_tick(2730, [check("sources-live", conclusion="FAILURE"), check("tests", conclusion="CANCELLED"),
+                        check("schema")])
+    gh = RequiredGh([p])
+    out, fetched = expire_red(gh, {})
+    assert out == {"closed": [], "kept": [2730], "unreadable": []} and gh.closed() == [] and fetched == [p["headRefName"]]
+
+
+def test_unreadable_required_checks_never_keep_or_close_a_vouched_tick_pr_on_a_guess(tmp_path):
+    vouched = red_tick(1, [check("schema", conclusion="FAILURE")], created="2026-11-11T10:00:00Z")
+    failing = red_tick(2, [check("schema", conclusion="FAILURE")], created="2026-11-12T10:00:00Z")
+    gh = RequiredGh([vouched, failing], required=None)
+    out, _ = expire_red(gh, {failing["headRefName"]: ["E1 no receipt"]})
+    # the guard's own reasons still close #2 (a readable verdict); #1 has a failure nobody can place
+    assert out == {"closed": [2], "kept": [], "unreadable": [1]} and gh.closed() == [2]
+    assert sum(1 for c in gh.calls if c[:2] == ("api", "repos/o/r/branches/main")) == 1     # read once a tick
+
+
+def test_a_green_vouched_tick_pr_never_reads_the_required_checks(tmp_path):
+    p = red_tick(5, [check("schema"), check("tests")])
+    gh = RequiredGh([p])
+    out, _ = expire_red(gh, {})
+    assert out["kept"] == [5] and not any(c[:2] == ("api", "repos/o/r/branches/main") for c in gh.calls)
+
+
+def pass_(head=H1):
+    v = {"verdict": "PASS", "head": head, "findings": [], "checked": ["pytest"]}
+    return {"user": {"login": "espatlas-jr"}, "body": ar.render_comment(v, "subscription")}
+
+
+HEAL_OLD, HEAL_YOUNG = "2026-11-17T12:00:00Z", "2026-11-17T13:00:00Z"   # 48 h 05 min and 47 h 05 min before NOW
+
+
+def heal_pr(n, created=HEAL_OLD, head=H1, **kw):
+    return pr(n, branch=f"jr/heal-a545548f{n:04d}", head=head, labels=["needs-human"], created=created, **kw)
+
+
+def heal_expire(gh, now=NOW, dry_run=False):
+    return chores.expire_heal_prs(gh, "o/r", gh.prs, now, dry_run)
+
+
+def test_a_heal_pr_blocked_at_its_head_closes_as_a_timeout_after_48_h(tmp_path):
+    import pending_prs
+    p = heal_pr(2767)
+    gh = ExpGh([p], comments={2767: [block(H1)]})
+    out = heal_expire(gh)
+    assert out == {"closed": [2767], "kept": [], "unreadable": []} and gh.closed() == [2767]
+    order = [c[:2] for c in gh.calls if c[:2] in (("pr", "edit"), ("pr", "comment"), ("pr", "close"))]
+    assert order == [("pr", "edit"), ("pr", "comment"), ("pr", "close")]
+    assert ("pr", "edit", "2767", "--add-label", "jr-timeout") in gh.calls
+    body = next(c for c in gh.calls if c[:2] == ("pr", "comment"))[-1]
+    assert body.startswith(pending_prs.TIMEOUT_MARKER) and pending_prs.EXPIRED_REASON in body
+    assert "timeout" in body and "48 h" in body and "BLOCK" in body
+    assert pending_prs.coordinator_timeout(_replayed(gh, 2767))
+
+
+def test_a_heal_pr_with_no_verdict_or_only_an_older_heads_pass_closes_too(tmp_path):
+    none, stale = heal_pr(1, created="2026-11-16T10:00:00Z"), heal_pr(2)
+    gh = ExpGh([none, stale], comments={2: [pass_(H2)]})          # PASS for an older head, none for H1
+    assert heal_expire(gh)["closed"] == [1, 2] and gh.closed() == [1, 2]
+
+
+def test_a_pass_at_the_current_head_is_left_for_the_code_canary_and_the_newest_verdict_counts(tmp_path):
+    passed, reblocked = heal_pr(1, created="2026-11-16T10:00:00Z"), heal_pr(2)
+    gh = ExpGh([passed, reblocked], comments={1: [block(H1), pass_(H1)], 2: [pass_(H1), block(H1)]})
+    assert heal_expire(gh) == {"closed": [2], "kept": [1], "unreadable": []} and gh.closed() == [2]
+
+
+def test_a_pass_from_an_untrusted_account_is_no_pass(tmp_path):
+    forged = {**pass_(H1), "user": {"login": "someone"}}
+    gh = ExpGh([heal_pr(3)], comments={3: [forged]})
+    assert heal_expire(gh)["closed"] == [3]
+
+
+def test_only_old_ready_heal_prs_of_this_repo_on_main_are_ever_looked_at(tmp_path):
+    prs = [heal_pr(1, created=HEAL_YOUNG), heal_pr(2, draft=True), heal_pr(3, fork=True), heal_pr(4, base="feat/x"),
+           pr(5, branch="jr/tick-20261116-0700", labels=["jr-review"], created=OLD),
+           pr(6, branch="feat/x", labels=["needs-human"], created=OLD),
+           pr(7, branch="jr/research-resolver-0cc6631792bcf99e9934f54b", created=OLD)]
+    gh = ExpGh(prs, comments={n: [block(H1)] for n in range(1, 8)})
+    assert heal_expire(gh) == {"closed": [], "kept": [], "unreadable": []} and gh.calls == []
+
+
+class NoCommentsGh(ExpGh):
+    def __call__(self, *a):
+        if a[:1] == ("api",) and "/comments" in str(a[1]):
+            self.calls.append(a)
+            return SimpleNamespace(returncode=1, stdout="", stderr="HTTP 502")
+        return super().__call__(*a)
+
+
+def test_unreadable_comments_never_close_a_heal_pr(tmp_path):
+    gh = NoCommentsGh([heal_pr(2773)])
+    assert heal_expire(gh) == {"closed": [], "kept": [], "unreadable": [2773]} and gh.closed() == []
+
+
+@pytest.mark.parametrize("step", ["label_ok", "comment_ok", "close_ok"])
+def test_a_heal_expiry_step_that_fails_is_never_reported_as_closed(tmp_path, step):
+    gh = ExpGh([heal_pr(2767)], comments={2767: [block(H1)]})
+    setattr(gh, step, False)
+    out = heal_expire(gh)
+    assert out["closed"] == [] and out["unreadable"] == [2767]
+    if step != "close_ok":
+        assert gh.closed() == []                               # no label or no marker: no close (it would read as a veto)
+
+
+def test_at_most_two_heal_prs_a_tick_oldest_first_and_a_dry_run_closes_nothing(tmp_path):
+    prs = [heal_pr(30, created="2026-11-15T10:00:00Z"), heal_pr(10, created="2026-11-13T10:00:00Z"),
+           heal_pr(20, created="2026-11-14T10:00:00Z")]
+    assert heal_expire(ExpGh(prs))["closed"] == [10, 20]
+    dry = ExpGh(prs)
+    assert heal_expire(dry, dry_run=True)["closed"] == [10, 20] and dry.closed() == []
+    assert not any(c[:2] in (("pr", "edit"), ("pr", "comment")) for c in dry.calls)
+
+
+def test_both_expiries_close_through_the_one_timeout_helper(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(chores, "_timeout_close", lambda gh, n, reason, text: seen.append((n, reason)) or True)
+    import pending_prs
+    expire_red(RequiredGh([red_tick(2768, [check("schema", conclusion="FAILURE")])]), {})
+    heal_expire(ExpGh([heal_pr(2767)]))
+    assert seen == [(2768, pending_prs.EXPIRED_REASON), (2767, pending_prs.EXPIRED_REASON)]
+
+
+def test_the_chores_run_both_expiries_with_mains_required_checks_and_report_them(tmp_path, monkeypatch):
+    quiet = {"reruns": [], "verdicts": [], "fingerprints": set(), "update_branch": []}
+    monkeypatch.setattr(chores, "red_prs", lambda *a, **k: quiet)     # red_prs already reran and refreshed these
+    prs = [red_tick(2768, [check("schema", conclusion="FAILURE")]), heal_pr(2767)]
+    gh = RequiredGh(prs, comments={2767: [block(H1)]})
+    out = chores.run(gh, _store(tmp_path), NOW, slug="o/r")
+    assert out["status"] == "ok", out
+    assert out["expired"] == [2768] and out["heal_expired"] == [2767] and gh.closed() == [2768, 2767]
+    assert any("heal PR expiry closed #2767" in w for w in out["warnings"]), out["warnings"]
+    dry = chores.run(RequiredGh(prs, comments={2767: [block(H1)]}), _store(tmp_path / "d"), NOW, slug="o/r", dry_run=True)
+    assert "close tick PR #2768 (72 h, not eligible)" in dry["would"]
+    assert any(w.startswith("close heal PR #2767 (48 h") for w in dry["would"]), dry["would"]
