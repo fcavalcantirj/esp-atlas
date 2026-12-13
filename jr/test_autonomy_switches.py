@@ -35,8 +35,10 @@ def test_the_committed_switch_file_is_the_reviewed_autonomy_state():
         # re-run on the hardware as #2692/#2693 with no rail, check-lab PASS). JR_LAB=0 stays the kill.
         "lab_automerge": True,
         # 2026-12-12: the machine moves jr-trusted (scripts/trusted_tag.py), OFF until its own reviewed PR turns it on;
-        # JR_TAG_AUTOMOVE=0 is the kill
-        "trusted_tag_automove": False}
+        # JR_TAG_AUTOMOVE=0 is the kill. 2026-12-13 ON (owner: "ONCE-A -DAY something manual?????????" ... "yes, do it"):
+        # the tag holds the mover (6b1fd01e), the deploy key and the main-only environment exist, a dispatched dry run
+        # printed T1 off
+        "trusted_tag_automove": True}
     assert cw.stall_dispatch_allowed(REPO / "jr" / "autonomy.json", {}) is True
     assert cw.stall_dispatch_allowed(REPO / "jr" / "autonomy.json", {"JR_STALL_DISPATCH": "0"}) is False   # the kill
 
