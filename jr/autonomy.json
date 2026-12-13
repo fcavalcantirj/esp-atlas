@@ -9,5 +9,5 @@
   "build_target_automerge": true,
   "backfill_automerge": true,
   "lab_automerge": true,
-  "trusted_tag_automove": false
+  "trusted_tag_automove": true
 }
