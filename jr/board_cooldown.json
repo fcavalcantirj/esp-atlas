@@ -620,6 +620,24 @@
       "timestamp": "2026-12-13T05:00:59.938988+00:00",
       "url": "https://lilygo.cc/products/t-qt-pro"
     },
+    "lilygo-t5-epaper-s3-pro": {
+      "board": "lilygo-t5-epaper-s3-pro",
+      "expires": "2026-12-20T17:00:59.618828+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "source_gated"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-13T17:00:59.618828+00:00",
+      "url": "https://lilygo.cc/products/t5-e-paper-s3-pro"
+    },
     "lolin-d32": {
       "board": "lolin-d32",
       "expires": "2026-12-19T21:00:59.731485+00:00",
