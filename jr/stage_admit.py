@@ -183,6 +183,24 @@ def _guard_sources(ctx, owner_repo: str, meta: dict, raw=None) -> dict | None:
 _GH_STATUS = re.compile(r"\(HTTP (\d{3})\)\s*\Z")
 
 
+def homepage_status(url: str) -> tuple[str, str]:
+    """(ALIVE | DEAD | INCONCLUSIVE, detail) of one homepage by scripts/check_sources_live.check_url, the dataset's link
+    rule (404/410 or a host that will not resolve is DEAD; 429, 5xx and timeouts are INCONCLUSIVE), with its timeout
+    and User-Agent. No httpx on this host is no verdict."""
+    scripts = str(Path(__file__).resolve().parent.parent / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import check_sources_live  # noqa: E402  (scripts/, imported late like receipt_guard)
+    if check_sources_live.httpx is None:
+        return "INCONCLUSIVE", "httpx not installed"
+    with check_sources_live.httpx.Client(timeout=check_sources_live.TIMEOUT_SECONDS,
+                                         headers={"User-Agent": check_sources_live.USER_AGENT}) as client:
+        return check_sources_live.check_url(client, url)
+
+
+default_homepage_check = homepage_status   # the stage's default; jr/conftest.py makes it offline for every test
+
+
 def _gh_reported_404(stderr: str) -> bool:
     """gh reports a failed API call's status last, as `(HTTP nnn)` ("gh: Not Found (HTTP 404)"). Only that status
     reads as a missing source; "404" anywhere else in the message (a URL, an upstream's text) is not one."""
@@ -445,9 +463,10 @@ def _hold(ctx, decision: dict, ev: dict | None, rev: str | None, repo_id) -> Non
                                   path=ctx.ledger_path, now=ctx.now)
 
 
-def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
+def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0, homepage_check=None):
     """The Track A stage for jr/tick.py: returns a tick.StageResult. `raw` (tests) replaces
     derive.default_raw for the build-file reads a submission without a board hint triggers.
+    `homepage_check` (tests) replaces `default_homepage_check`, url -> (ALIVE | DEAD | INCONCLUSIVE, detail).
     `call_share` is the fraction of the tick's REMAINING gh calls this stage may spend scanning
     the launcher backlog (the hourly path passes A/(A+B)): the 22:00 UTC tick spent all 146
     calls on admit and boardmap got none. Submissions are exempt from the cap (they are rare
@@ -457,6 +476,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
     calls_at_start = ctx.budget.calls
     call_cap = int(ctx.budget.remaining_calls() * max(0.0, min(1.0, call_share)))
     fetch_catalog = ctx.budget.wrap(tools.fetch_launcher_catalog, "https")
+    check_home = ctx.budget.wrap(homepage_check or default_homepage_check, "https")
     try:
         catalog = fetch_catalog()
     except BudgetExceeded as e:
@@ -803,8 +823,25 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
             if issue:
                 _answer(ctx, slug, issue, _verdict_text(f"repo_unresolved: {meta['error'][:80]}", False, False))
             continue
-        if not clears_popularity_floor(meta.get("stars"), meta.get("forks"), meta.get("homepage"), downloads=None):
+        # An editorial homepage counts only while it answers (2026-12-13, tick PR #2768: the 404 GitHub `homepage` of
+        # photobooth-buzzer, 12 stars / 2 forks, cleared the floor and was stamped, and the CI link check failed the
+        # whole PR). One counted call, the dataset's own link rule: DEAD is no homepage, for the floor and for the
+        # `editorial_home` stamp below; ALIVE and INCONCLUSIVE (no answer is no evidence) keep today's behaviour.
+        live_home, dead_home = meta.get("homepage"), None
+        if is_editorial_home(live_home):
+            try:
+                home_status, home_detail = check_home(live_home)
+            except BudgetExceeded as e:
+                lines.append(f"stopped during {owner_repo}: {e}")   # read-only so far: nothing half-written
+                break
+            except Exception as e:  # noqa: BLE001 — a check that did not answer is no verdict
+                home_status, home_detail = "INCONCLUSIVE", type(e).__name__
+            if home_status == "DEAD":
+                live_home, dead_home = None, f"{meta.get('homepage')} ({home_detail})"
+        if not clears_popularity_floor(meta.get("stars"), meta.get("forks"), live_home, downloads=None):
             reason = f"below_floor: {meta.get('stars')} stars / {meta.get('forks')} forks"
+            if dead_home:
+                reason += f"; editorial homepage dead: {dead_home}"
             note(skip_reject(fid, owner_repo, reason, repo_id, issue=issue))
             if issue:
                 _answer(ctx, slug, issue, _verdict_text(reason, False, False))
@@ -976,7 +1013,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
         # and be discarded and re-discovered forever (the drift this stamp closes).
         pop_stars = meta.get("stars")
         pop_forks = meta.get("forks")
-        editorial_home = meta.get("homepage") if is_editorial_home(meta.get("homepage")) else None
+        editorial_home = live_home if is_editorial_home(live_home) else None   # a DEAD homepage was dropped above
         popularity = {"stars": int(pop_stars) if isinstance(pop_stars, int) else None,
                      "forks": int(pop_forks) if isinstance(pop_forks, int) else None}
         if editorial_home is not None:

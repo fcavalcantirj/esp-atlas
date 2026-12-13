@@ -1068,3 +1068,93 @@ def test_a_namesake_under_another_repo_id_is_never_aliased(root, monkeypatch):
     stage_admit.run(ctx, budget=3)
     rec = memory.lookup(memory.load(path), repo="other/spaceu")
     assert rec is None or rec.get("repo_id") != 4242
+
+# --- an editorial homepage counts only while it answers (2026-12-13) ------------------------------------------------
+# Tick PR #2768: admit stamped popularity.editorial_home = https://photobooth-app.org/extras/buzzer/ (the GitHub
+# `homepage` of photobooth-buzzer, 12 stars / 2 forks), a page that answers 404. The firmware cleared the floor only by
+# that page, admit checked its host and never fetched it, and the required `schema` check (scripts/new_link_check.py)
+# failed the whole tick PR. Admit now asks scripts/check_sources_live.check_url first: DEAD is no homepage, for the floor
+# and for the stamp; ALIVE and INCONCLUSIVE keep today's behaviour.
+
+BUZZER_HOME = "https://photobooth-app.org/extras/buzzer/"
+
+def _buzzer(root, monkeypatch, verdict, stars=12, forks=2, homepage=BUZZER_HOME):
+    monkeypatch.setattr(tools, "fetch_launcher_catalog",
+                        lambda: [_entry("Buzzer Tool", "https://github.com/p/buzzer")])
+    metas = {"repos/p/buzzer": _meta("p/buzzer", stars=stars, forks=forks, homepage=homepage,
+                                     description="A Cardputer tool", rid=27)}
+    asked = []
+
+    def check(url):
+        asked.append(url)
+        if isinstance(verdict, Exception):
+            raise verdict
+        return verdict
+    ctx = _ctx(root, metas=metas)
+    res = stage_admit.run(ctx, budget=3, homepage_check=check)
+    return res, asked, ctx
+
+def test_a_dead_editorial_homepage_never_clears_the_floor_and_the_reason_names_it(root, monkeypatch):
+    res, asked, _ = _buzzer(root, monkeypatch, ("DEAD", "HTTP 404"))
+    assert asked == [BUZZER_HOME]
+    assert res.admitted == 0 and res.rejects == {"below_floor": 1} and res.paths == []
+    assert not (root / "data" / "firmware" / "buzzer").exists()
+    rec = memory.load(root / "jr" / "proposed_ledger.json")["by_id"]["buzzer"]
+    assert rec["status"] == "rejected" and rec["reason"].startswith("below_floor: 12 stars / 2 forks")
+    assert BUZZER_HOME in rec["reason"] and "HTTP 404" in rec["reason"]
+
+@pytest.mark.parametrize("verdict", [("ALIVE", "HTTP 200"), ("INCONCLUSIVE", "HTTP 503"), RuntimeError("no answer")])
+def test_a_live_or_unanswered_editorial_homepage_admits_and_is_stamped_as_today(root, monkeypatch, verdict):
+    res, asked, _ = _buzzer(root, monkeypatch, verdict)
+    assert asked == [BUZZER_HOME] and res.admitted == 1 and res.rejects == {}
+    fm = _read_fm(root / "data" / "firmware" / "buzzer" / "firmware.md")
+    assert fm["popularity"] == {"stars": 12, "forks": 2, "editorial_home": BUZZER_HOME, "as_of": "2026-09-07"}
+
+def test_a_dead_homepage_is_never_stamped_on_a_firmware_the_stars_admit(root, monkeypatch):
+    res, asked, _ = _buzzer(root, monkeypatch, ("DEAD", "HTTP 404"), stars=30)
+    assert asked == [BUZZER_HOME] and res.admitted == 1
+    fm = _read_fm(root / "data" / "firmware" / "buzzer" / "firmware.md")
+    assert fm["popularity"] == {"stars": 30, "forks": 2, "as_of": "2026-09-07"}
+
+@pytest.mark.parametrize("homepage", [None, "", "https://p.github.io/buzzer", "https://github.com/p/buzzer"])
+def test_only_an_editorial_homepage_is_fetched(root, monkeypatch, homepage):
+    res, asked, _ = _buzzer(root, monkeypatch, ("DEAD", "HTTP 404"), stars=30, homepage=homepage)
+    assert asked == [] and res.admitted == 1
+
+def test_the_homepage_check_goes_through_the_ticks_budget_and_a_spent_budget_stops_the_stage(root, monkeypatch):
+    budget = Budget(clock=lambda: 0.0)
+    wrapped, real = [], budget.wrap
+    monkeypatch.setattr(budget, "wrap", lambda fn, what="gh": wrapped.append((fn, what)) or real(fn, what))
+    monkeypatch.setattr(tools, "fetch_launcher_catalog", lambda: [_entry("Buzzer Tool", "https://github.com/p/buzzer")])
+    metas = {"repos/p/buzzer": _meta("p/buzzer", stars=12, forks=2, homepage=BUZZER_HOME,
+                                     description="A Cardputer tool", rid=27)}
+
+    def check(url):
+        return "ALIVE", "HTTP 200"
+    stage_admit.run(_ctx(root, budget=budget, metas=metas), budget=3, homepage_check=check)
+    assert (check, "https") in wrapped
+    _copy_root(root, root / "spent")
+    res, _, _ = _buzzer(root / "spent", monkeypatch, stage_admit.BudgetExceeded("call budget exhausted: 150+1 > 150"))
+    assert res.admitted == 0 and res.paths == [] and "stopped during p/buzzer" in res.summary
+
+def _copy_root(src, dst):
+    """A second fresh tree beside `root` (the fixture builds one per test)."""
+    shutil.copytree(src / "data" / "boards", dst / "data" / "boards")
+    shutil.copytree(src / "data" / "modules", dst / "data" / "modules")
+    shutil.copytree(src / "data" / "firmware" / "seed-original", dst / "data" / "firmware" / "seed-original")
+    (dst / "data" / "recipes").mkdir()
+    (dst / "jr").mkdir()
+
+def test_the_default_check_is_the_dataset_link_rule(monkeypatch):
+    """stage_admit.homepage_status asks scripts/check_sources_live.check_url with its own timeout and User-Agent."""
+    import check_sources_live
+    seen = {}
+
+    def fake_check(client, url, sleep=None):
+        seen.update(url=url, ua=client.headers.get("user-agent"), timeout=client.timeout.read)
+        return "DEAD", "HTTP 404"
+    monkeypatch.setattr(check_sources_live, "check_url", fake_check)
+    assert stage_admit.homepage_status(BUZZER_HOME) == ("DEAD", "HTTP 404")
+    assert seen == {"url": BUZZER_HOME, "ua": check_sources_live.USER_AGENT, "timeout": check_sources_live.TIMEOUT_SECONDS}
+    monkeypatch.setattr(check_sources_live, "httpx", None)
+    assert stage_admit.homepage_status(BUZZER_HOME)[0] == "INCONCLUSIVE"        # no client on this host: no verdict
