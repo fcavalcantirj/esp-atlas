@@ -224,7 +224,7 @@ def test_the_state_lines_read_the_runner_state(tmp_path):
     heal = r.heal_line(tmp_path, TODAY)
     assert "4 incidents" in heal and "resolved 2" in heal and "abandoned 1" in heal and "needs-human open 1" in heal
     assert "scoreboard ok 3 of the last 7 days" in heal
-    assert "LLM runs today: coding 2/3, review 3/12" in r.llm_line(tmp_path, REPO, TODAY)
+    assert "LLM runs today: coding 2/3, research 0/3, review 3/12" in r.llm_line(tmp_path, REPO, TODAY)
 
 
 def _operator_state(d: Path, day: str = "2026-12-06") -> Path:
@@ -246,7 +246,7 @@ def test_the_lab_heal_and_llm_lines_read_the_operator_state_dir_when_the_judge_h
     text = _r().report(tmp_path, judge, TODAY, None, gh=_Gh({}, fail=True), host=lambda: {}, operator_state=operator)
     assert "lab: published 2, parked 1, inconclusive 2" in text, text
     assert "4 incidents" in text and "resolved 2" in text, text
-    assert "LLM runs today: coding 2/3, review 3/12" in text, text
+    assert "LLM runs today: coding 2/3, research 0/3, review 3/12" in text, text
 
 
 def test_the_judge_passes_the_operator_state_dir_and_falls_back_to_its_own(tmp_path, monkeypatch):

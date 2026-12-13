@@ -22,8 +22,12 @@ OpenAI is used nowhere today. The Anthropic load is every review and every codin
    {"review":  [{"provider": "openai", "model": "gpt-6.2-astra", "effort": "high"},
                 {"provider": "anthropic", "model": "claude-opus-5-5"}],
     "coding":  [{"provider": "openai", "model": "gpt-6.2-astra", "effort": "high"},
-                {"provider": "anthropic", "model": "claude-opus-5-5"}]}
+                {"provider": "anthropic", "model": "claude-opus-5-5"}],
+    "research": [{"provider": "anthropic", "model": "claude-opus-5-5"},
+                 {"provider": "openai", "model": "gpt-6.2-astra", "effort": "high"}]}
    ```
+
+   The `research` lane (Claude first) is the 2026-12-13 amendment below.
 
    - The Groq lanes are unchanged (not Anthropic, not in scope).
    - Model ids are verified against `GET /v1/models` with the project's key before they enter the file; on
@@ -186,3 +190,34 @@ What changes (every other rule stands):
 - **Rule 6, on Actions.** Every run is a fresh machine, so the proxy's day cap lasts one job there. The Actions
   lane's daily bound stays `FALLBACK_PER_DAY` labels, and the day caps apply on the runner. A corrupt cap state
   refuses every attempt, never resets.
+
+## Amendment 2026-12-13: research work runs Claude first
+
+Owner, 2026-12-13: research work runs Claude first. Measured on the runner that day: the 16:20Z launcher ran 5
+demand items and all 5 failed.
+- **The OpenAI worker cannot do research.** Its commands run in a bubblewrap sandbox with no network, by design (the
+  coding amendment above). Research work reads live vendor pages, so since Dec 7 it passed 1 of 13 runs.
+- **The Claude fallback's verdict was misread.** The Claude delegate prints its verdict as indented, multi-line JSON
+  (first line `{`), and `_last_json_line` parsed one-line JSON only, so every fallback read `no_verdict`. The
+  delegate's own records show real PASSes on Dec 6 and 7 and a REFUSED on Dec 13.
+
+What changes (every other rule stands):
+
+| Lane | Order | Used by | Cap a UTC day (`max_runs_per_day`) |
+|---|---|---|---|
+| `review` | OpenAI, then Anthropic | the agent reviewer | 12 |
+| `coding` | OpenAI, then Anthropic | the heal supervisor | 3 |
+| `research` | Anthropic (the Claude delegate), then OpenAI (the sandboxed worker) | the launcher (demand work only) | 3 |
+
+- `jr/providers.json` gains the `research` lane, and its cap equals `coding`'s. No cap is raised: caps stay the
+  owner's call. `load_policy` requires all three lanes and a cap for each.
+- `model_lanes.py delegate --lane coding|research` (default `coding`) runs that lane, and its day counts are
+  `research:<provider>`. `research` uses the same two implementations as `coding`: the Claude delegate given the
+  caller's exact arguments, and the sandboxed OpenAI worker.
+  - When the Claude delegate gives no verdict, the OpenAI worker runs on the work branch at its start again.
+  - When the Claude delegate left that branch moved, or the clone dirty, the OpenAI worker does not run: that is a
+    provider failure, and the delegate's commits are kept.
+- `jr/launcher.py` passes `--lane research`. The heal supervisor passes no lane, so it stays on `coding`.
+- `_last_json_line` also reads a multi-line object whose first line is `{` at the start of a line. The object that
+  ends last wins, so an indented object inside a verdict never does, and a cut-off object is no verdict.
+  Single-line verdicts read as before.
