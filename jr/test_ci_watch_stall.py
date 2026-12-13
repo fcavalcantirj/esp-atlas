@@ -102,6 +102,16 @@ def test_a_stalled_backfill_lane_is_no_heal_incident_and_the_other_lanes_are_unc
     assert cw.stall_watch(store, {**stall, "lanes": ["backfill"]}, Y, NOW, dry_run=True)["would"] == []
 
 
+def test_a_dry_run_with_backfill_and_another_stalled_lane_would_record_only_the_other_and_writes_nothing(tmp_path):
+    """The tick's dry run (`stall_watch(..., dry_run=True)`) on an empty store: backfill beside a stalled lane would
+    record that lane's incident only, and the store stays empty (no file written)."""
+    store = cw.Store(tmp_path / "incidents.json")
+    stall = {"lanes": ["backfill", "firmware"], "stall_ticks": 24, "yields": Y}
+    out = cw.stall_watch(store, stall, Y, NOW, stages=STAGES, rejects=REJECTS, dry_run=True)
+    assert out["would"] == ["record stall incident stall:firmware"], out
+    assert not (tmp_path / "incidents.json").exists()
+
+
 def test_the_hand_off_is_named_where_the_stall_verdicts_are_made():
     doc = cw.stall_verdicts.__doc__ or ""
     assert "RESOLVER_HANDOFF_LANES" in doc and "jr/research_work.py" in doc and "resolver" in doc
