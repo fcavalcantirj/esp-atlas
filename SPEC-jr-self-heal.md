@@ -58,6 +58,12 @@ either fixes the stage at the cause or writes the finding to `docs/incidents/<id
 outside the code. The incident resolves when the lane produces again over the yield window
 (`Store.resolve_producing`). Nothing here may fill inventory: an LLM solves code problems, never records.
 
+**A stalled backfill lane is the resolver class's work, not heal's (2026-12-13).** `stall:backfill` fired twice
+(`-4` Dec 11, `-5` Dec 13): 82 boards tried, none grounded, and each heal wrote "no code change". What would make the
+lane produce is a vendor × field extractor, the `resolver` demand class's work item (`jr/research_work.py`, from the
+gauge), so `stall_verdicts` records no incident for the lanes in `ci_watch.RESOLVER_HANDOFF_LANES` (backfill); the
+firmware and topics lanes are unchanged. A backfill stall incident already live still resolves when the lane produces.
+
 **The window ends with the tick that judges it (2026-12-11).** The yield the allocator reads covers the ticks
 BEFORE this one (it splits units before the stages run); the stall watch runs after them, so it judges the lane
 with this tick's own rows added (`jr/yield_ledger.after_tick`): a lane that produced in this tick is not silent,
