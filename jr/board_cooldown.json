@@ -271,6 +271,19 @@
       "timestamp": "2026-12-13T01:00:59.765323+00:00",
       "url": null
     },
+    "adafruit-sparkle-motion-mini": {
+      "board": "adafruit-sparkle-motion-mini",
+      "expires": "2026-12-20T02:01:00.000207+00:00",
+      "field_reasons": {
+        "images": {
+          "product_page": "no_source_page",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-13T02:01:00.000207+00:00",
+      "url": null
+    },
     "adafruit-sparkle-motion-stick": {
       "board": "adafruit-sparkle-motion-stick",
       "expires": "2026-12-14T17:00:59.697553+00:00",
