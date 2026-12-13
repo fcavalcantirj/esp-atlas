@@ -1147,18 +1147,21 @@ def _copy_root(src, dst):
     (dst / "jr").mkdir()
 
 class _FakeHttpx:
-    """A stand-in for check_sources_live's httpx: the Client it builds is recorded, nothing is sent."""
+    """check_sources_live's httpx with a recording Client: httpx's own URL (the name is encoded as httpx encodes it),
+    nothing sent. A test that uses it skips on a host without httpx (CI has it: apps/core requires it)."""
     def __init__(self):
-        self.clients = []
+        httpx = pytest.importorskip("httpx")
+        self.URL, self.InvalidURL, self.clients = httpx.URL, httpx.InvalidURL, []
 
     def Client(self, **kw):                                    # noqa: N802 — httpx's name
         self.clients.append(kw)
-        return _FakeClient(kw)
+        self.last = _FakeClient(kw)
+        return self.last
 
 
 class _FakeClient:
     def __init__(self, kw):
-        self.kw = kw
+        self.kw, self.gets = kw, []
 
     def __enter__(self):
         return self
@@ -1166,32 +1169,52 @@ class _FakeClient:
     def __exit__(self, *a):
         return False
 
+    def get(self, url, **kw):
+        self.gets.append({"url": url, **kw})
+        return SimpleNamespace(status_code=404)
+
 
 def _public(host, port, *a, **k):
     return [(2, 1, 6, "", ("140.82.112.3", port))]
 
 
 def _homepage_fakes(monkeypatch):
-    """check_sources_live with a fake httpx and a recording check_url: (sent urls, fake httpx)."""
+    """check_sources_live with a fake httpx and a check_url that asks its client once, as the real one does:
+    (sent: [(the url check_url was given, what the client was asked)], fake httpx)."""
     import check_sources_live
     sent, fake = [], _FakeHttpx()
     monkeypatch.setattr(check_sources_live, "httpx", fake)
-    monkeypatch.setattr(check_sources_live, "check_url", lambda client, url, sleep=None: sent.append(
-        (url, client.kw)) or ("DEAD", "HTTP 404"))
+
+    def check_url(client, url, sleep=None):
+        client.get(url, follow_redirects=False)
+        sent.append((url, fake.clients and _last_get(fake)))
+        return "DEAD", "HTTP 404"
+    monkeypatch.setattr(check_sources_live, "check_url", check_url)
     return sent, fake
 
 
+def _last_get(fake):
+    return fake.last.gets[-1] if getattr(fake, "last", None) else None
+
+
 def test_the_default_check_is_the_dataset_link_rule(monkeypatch):
-    """stage_admit.homepage_status asks scripts/check_sources_live.check_url with its own timeout and User-Agent,
-    once the host resolves to public addresses only. The fake httpx makes the test independent of httpx being
-    installed; no httpx is no verdict."""
+    """stage_admit.homepage_status asks scripts/check_sources_live.check_url, with its timeout and User-Agent and
+    certificate verification left on, once the host resolves to public addresses only."""
     import check_sources_live
     sent, fake = _homepage_fakes(monkeypatch)
     assert stage_admit.homepage_status(BUZZER_HOME, resolve=_public) == ("DEAD", "HTTP 404")
-    assert sent == [(BUZZER_HOME, {"timeout": check_sources_live.TIMEOUT_SECONDS,
-                                   "headers": {"User-Agent": check_sources_live.USER_AGENT}})]
+    assert [u for u, _ in sent] == [BUZZER_HOME]
+    assert fake.clients == [{"timeout": check_sources_live.TIMEOUT_SECONDS,
+                             "headers": {"User-Agent": check_sources_live.USER_AGENT}}]   # no verify=False
+
+
+def test_without_httpx_there_is_no_verdict_and_nothing_is_resolved(monkeypatch):
+    """No httpx on this host: INCONCLUSIVE before any lookup (needs no httpx to run)."""
+    import check_sources_live
     monkeypatch.setattr(check_sources_live, "httpx", None)
-    assert stage_admit.homepage_status(BUZZER_HOME, resolve=_public)[0] == "INCONCLUSIVE"   # no client: no verdict
+    seen = []
+    assert stage_admit.homepage_status(BUZZER_HOME, resolve=lambda *a, **k: seen.append(a) or [])[0] == "INCONCLUSIVE"
+    assert seen == []
 
 
 def _resolves_to(*addrs):
@@ -1267,6 +1290,7 @@ def test_a_host_that_resolves_to_public_addresses_is_requested(monkeypatch):
     resolve = _resolves_to("140.82.112.3", "2606:50c0:8000::153")
     assert stage_admit.homepage_status("http://bytebed.com:8080/x", resolve=resolve) == ("DEAD", "HTTP 404")
     assert [u for u, _ in sent] == ["http://bytebed.com:8080/x"] and resolve.seen == [("bytebed.com", 8080)]
+    assert sent[0][1]["url"] == "http://140.82.112.3:8080/x"           # the first vetted address, never the name
 
 
 def test_the_resolver_defaults_to_the_system_one(monkeypatch):
@@ -1274,3 +1298,60 @@ def test_the_resolver_defaults_to_the_system_one(monkeypatch):
     monkeypatch.setattr(socket, "getaddrinfo", _resolves_to("10.1.2.3"))
     assert stage_admit.homepage_status("https://photobooth-app.org/") == (
         "DEAD", "not a public host: photobooth-app.org resolves to 10.1.2.3") and sent == []
+
+
+# --- the request goes to the address that was vetted (2026-12-13, review of #2782) -------------------------------
+# httpx would look the name up again for the request: a second answer (DNS rebinding) could be a private address.
+# The request goes to the vetted address instead, with the original Host header and, for https, the original name
+# for TLS SNI and the certificate check (httpcore's `sni_hostname`; verification stays on).
+
+@pytest.mark.parametrize("url,addr,pinned,host,sni", [
+    ("https://bytebed.com/a?b=1", "140.82.112.3", "https://140.82.112.3/a?b=1", "bytebed.com", "bytebed.com"),
+    ("http://bytebed.com:8080/x y", "140.82.112.3", "http://140.82.112.3:8080/x%20y", "bytebed.com:8080", None),
+    ("https://bytebed.com:8443/", "2606:50c0:8000::153", "https://[2606:50c0:8000::153]:8443/", "bytebed.com:8443",
+     "bytebed.com"),
+    ("HTTPS://ByteBed.COM/A#frag", "140.82.112.3", "https://140.82.112.3/A", "bytebed.com", "bytebed.com"),
+])
+def test_the_request_goes_to_the_vetted_address_with_the_original_host_and_sni(monkeypatch, url, addr, pinned, host,
+                                                                                sni):
+    import check_sources_live
+    sent, fake = _homepage_fakes(monkeypatch)
+    assert stage_admit.homepage_status(url, resolve=_resolves_to(addr)) == ("DEAD", "HTTP 404")
+    got = sent[0][1]
+    assert got["url"] == pinned and got["follow_redirects"] is False
+    assert got["headers"] == {"Host": host, "User-Agent": check_sources_live.USER_AGENT}
+    assert got.get("extensions") == ({"sni_hostname": sni} if sni else {})
+    assert "verify" not in fake.clients[0]
+
+
+def test_a_second_answer_of_the_resolver_no_longer_matters(monkeypatch):
+    """A resolver that answers public first and private after (a rebinding name): it is asked once, and the request
+    goes to the first answer."""
+    sent, _ = _homepage_fakes(monkeypatch)
+    answers = [("140.82.112.3",), ("127.0.0.1",)]
+    asked = []
+
+    def rebinding(host, port, *a, **k):
+        asked.append(host)
+        return [(2, 1, 6, "", (ip, port)) for ip in answers[min(len(asked), 2) - 1]]
+    assert stage_admit.homepage_status("https://rebind.example/", resolve=rebinding) == ("DEAD", "HTTP 404")
+    assert asked == ["rebind.example"] and sent[0][1]["url"] == "https://140.82.112.3/"
+
+
+def test_an_idna_name_goes_to_the_resolver_as_httpx_encodes_it(monkeypatch):
+    """IDNA2008 through the idna package, as httpx does: `straße` is xn--strae-oqa, never IDNA2003's `strasse`."""
+    sent, _ = _homepage_fakes(monkeypatch)
+    resolve = _resolves_to("140.82.112.3")
+    assert stage_admit.homepage_status("https://straße.example/", resolve=resolve) == ("DEAD", "HTTP 404")
+    assert resolve.seen == [("xn--strae-oqa.example", 443)]
+    assert sent[0][1]["headers"]["Host"] == "xn--strae-oqa.example"
+    assert sent[0][1]["extensions"] == {"sni_hostname": "xn--strae-oqa.example"}
+
+
+def test_the_pinned_client_serves_only_the_url_it_was_vetted_for(monkeypatch):
+    import check_sources_live
+    _homepage_fakes(monkeypatch)
+    monkeypatch.setattr(check_sources_live, "check_url", lambda client, url, sleep=None: client.get(
+        "https://elsewhere.example/", follow_redirects=False))
+    with pytest.raises(ValueError):
+        stage_admit.homepage_status("https://bytebed.com/", resolve=_public)

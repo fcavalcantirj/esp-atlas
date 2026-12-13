@@ -22,7 +22,6 @@ import socket
 import sys
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urlsplit
 
 import re
 
@@ -192,28 +191,32 @@ NO_SUCH_HOST = frozenset(e for e in (getattr(socket, "EAI_NONAME", None), getatt
                          if e is not None)
 
 
-def _host_verdict(url: str, resolve) -> tuple[str, str] | None:
-    """None when the homepage may be requested, else (verdict, reason) with nothing sent. The URL is a repository
-    owner's text and the request leaves the runner, so (SSRF) it goes out only to an http(s) URL naming a host (not an
-    IP literal) whose every resolved address is global. A URL that is not http(s), names no host or cannot be read, a
-    host that does not exist, an IP literal or a non-global address is DEAD: no homepage, for the floor and the stamp.
-    Only a transient resolver failure is INCONCLUSIVE."""
+def _host_verdict(url: str, resolve, httpx) -> tuple[str | None, object]:
+    """(verdict, reason) when the homepage must not be requested, with nothing sent; (None, target) when it may be,
+    `target` the address to send it to (`_PinnedClient`). The URL is a repository owner's text and the request leaves
+    the runner, so (SSRF) it goes out only to an http(s) URL naming a host (not an IP literal) whose every resolved
+    address is global. The name is resolved exactly as httpx encodes it (`httpx.URL(url).raw_host`: IDNA2008 through
+    the idna package), so the name vetted is the name requested. A URL that is not http(s), names no host or cannot be
+    read, a host that does not exist, an IP literal or a non-global address is DEAD: no homepage, for the floor and the
+    stamp. Only a transient resolver failure is INCONCLUSIVE."""
     try:
-        parts = urlsplit(url)
-        host, port = parts.hostname, parts.port
-    except ValueError as e:
+        u = httpx.URL(url)
+        host, port, scheme = u.raw_host.decode("ascii"), u.port, u.scheme
+    except (httpx.InvalidURL, ValueError, UnicodeError, TypeError) as e:
         return "DEAD", f"unreadable URL: {e}"
-    if parts.scheme not in ("http", "https"):
-        return "DEAD", f"not an http(s) URL: {parts.scheme or 'no scheme'}"
+    if scheme not in ("http", "https"):
+        return "DEAD", f"not an http(s) URL: {scheme or 'no scheme'}"
     if not host:
         return "DEAD", "the URL names no host"
+    if port is not None and not 0 < port < 65536:
+        return "DEAD", f"unreadable URL: port {port}"
     try:
         ipaddress.ip_address(host)
         return "DEAD", f"not a public host: {host} is an IP literal"
     except ValueError:
         pass
     try:
-        infos = resolve(host, port or (443 if parts.scheme == "https" else 80), proto=socket.IPPROTO_TCP)
+        infos = resolve(host, port or (443 if scheme == "https" else 80), proto=socket.IPPROTO_TCP)
     except socket.gaierror as e:
         if e.errno in NO_SUCH_HOST:
             return "DEAD", f"host does not exist: {e}"
@@ -232,7 +235,28 @@ def _host_verdict(url: str, resolve) -> tuple[str, str] | None:
             public = False
         if not public:
             return "DEAD", f"not a public host: {host} resolves to {a}"
-    return None
+    ip = addrs[0]                       # every answer is global: the first is the one requested
+    authority = host if port is None else f"{host}:{port}"
+    netloc = (f"[{ip}]" if ":" in ip else ip) + ("" if port is None else f":{port}")
+    return None, {"url": f"{scheme}://{netloc}{u.raw_path.decode('ascii')}", "host": authority,
+                  "extensions": {"sni_hostname": host} if scheme == "https" else {}}
+
+
+class _PinnedClient:
+    """The client check_url gets for one vetted URL: its .get goes to the vetted address (`_host_verdict`), so the
+    name is never looked up a second time (a rebinding answer cannot change where the request goes). The Host header
+    is the original authority; for https the original host is the TLS SNI name and the name the certificate is
+    verified against (httpcore's `sni_hostname` extension; the client keeps httpx's default verification on)."""
+
+    def __init__(self, client, url: str, target: dict, user_agent: str):
+        self.client, self.url, self.target, self.user_agent = client, url, target, user_agent
+
+    def get(self, url, follow_redirects=False):
+        if url != self.url:
+            raise ValueError(f"pinned client vetted {self.url}, asked for {url}")
+        t = self.target
+        return self.client.get(t["url"], headers={"Host": t["host"], "User-Agent": self.user_agent},
+                               extensions=dict(t["extensions"]), follow_redirects=follow_redirects)
 
 
 def homepage_status(url: str, resolve=None) -> tuple[str, str]:
@@ -240,19 +264,21 @@ def homepage_status(url: str, resolve=None) -> tuple[str, str]:
     rule (404/410 is DEAD; 429, 5xx and timeouts are INCONCLUSIVE; no redirect is followed), with its timeout and
     User-Agent. Before any request `_host_verdict` checks the host (`resolve`: socket.getaddrinfo unless injected):
     a URL that is not http(s), a host that does not exist or is not public is DEAD with nothing sent, a transient
-    resolver failure INCONCLUSIVE. No httpx on this host is no verdict."""
-    blocked = _host_verdict(url, resolve or socket.getaddrinfo)
-    if blocked:
-        return blocked
+    resolver failure INCONCLUSIVE. The request then goes to the vetted address (`_PinnedClient`). No httpx on this
+    host is no verdict, and nothing is resolved."""
     scripts = str(Path(__file__).resolve().parent.parent / "scripts")
     if scripts not in sys.path:
         sys.path.insert(0, scripts)
     import check_sources_live  # noqa: E402  (scripts/, imported late like receipt_guard)
-    if check_sources_live.httpx is None:
+    httpx = check_sources_live.httpx
+    if httpx is None:
         return "INCONCLUSIVE", "httpx not installed"
-    with check_sources_live.httpx.Client(timeout=check_sources_live.TIMEOUT_SECONDS,
-                                         headers={"User-Agent": check_sources_live.USER_AGENT}) as client:
-        return check_sources_live.check_url(client, url)
+    verdict, target = _host_verdict(url, resolve or socket.getaddrinfo, httpx)
+    if verdict:
+        return verdict, target
+    with httpx.Client(timeout=check_sources_live.TIMEOUT_SECONDS,
+                      headers={"User-Agent": check_sources_live.USER_AGENT}) as client:
+        return check_sources_live.check_url(_PinnedClient(client, url, target, check_sources_live.USER_AGENT), url)
 
 
 default_homepage_check = homepage_status   # the stage's default; jr/conftest.py makes it offline for every test
