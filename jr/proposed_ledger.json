@@ -191,6 +191,16 @@
       "status": "rejected",
       "timestamp": "2026-12-11T03:01:00.129707+00:00"
     },
+    "7segment-gpio": {
+      "expires": "2027-01-12T00:00:59.863244+00:00",
+      "id": "7segment-gpio",
+      "pr_ref": null,
+      "reason": "below_floor: 5 stars / 4 forks",
+      "repo": "asergunov/7segment_gpio",
+      "repo_id": 767904387,
+      "status": "rejected",
+      "timestamp": "2026-12-13T00:00:59.863244+00:00"
+    },
     "8encoderunit-brainwavegenerator-bluetoot": {
       "expired_at": "2026-11-19T01:00:32.121052+00:00",
       "expires": "2026-11-18T22:00:59.587673+00:00",
@@ -1404,14 +1414,14 @@
       "timestamp": "2026-11-29T09:00:33.401688+00:00"
     },
     "awtrix3": {
-      "expires": "2027-01-11T09:00:59.697452+00:00",
+      "expires": "2027-01-12T00:00:59.863244+00:00",
       "id": "awtrix3",
       "pr_ref": null,
-      "reason": "below_floor: 0 stars / 0 forks",
-      "repo": "jeremyeder/awtrix3",
-      "repo_id": 1240480952,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "blueforcer/awtrix3",
+      "repo_id": 615502855,
       "status": "rejected",
-      "timestamp": "2026-12-12T09:00:59.697452+00:00"
+      "timestamp": "2026-12-13T00:00:59.863244+00:00"
     },
     "awtrix3tohub75": {
       "expires": "2027-01-11T09:00:59.697452+00:00",
@@ -1478,6 +1488,16 @@
       "repo_id": 765438156,
       "status": "merged",
       "timestamp": "2026-12-05T12:00:59.795370+00:00"
+    },
+    "badge-2024-software": {
+      "expires": "2027-01-12T00:00:59.863244+00:00",
+      "id": "badge-2024-software",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "emfcamp/badge-2024-software",
+      "repo_id": 751434638,
+      "status": "rejected",
+      "timestamp": "2026-12-13T00:00:59.863244+00:00"
     },
     "baitnswitch": {
       "expires": "2026-12-15T05:00:32.367472+00:00",
@@ -1851,6 +1871,16 @@
       "repo_id": 1325814143,
       "status": "expired",
       "timestamp": "2026-11-05T19:01:17.341039+00:00"
+    },
+    "blledcontroller": {
+      "expires": "2027-01-12T00:00:59.863244+00:00",
+      "id": "blledcontroller",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "dutchdevelop/blledcontroller",
+      "repo_id": 675729460,
+      "status": "rejected",
+      "timestamp": "2026-12-13T00:00:59.863244+00:00"
     },
     "blledcontroller-8266": {
       "expires": "2027-01-11T12:00:59.780652+00:00",
@@ -2376,6 +2406,26 @@
       "repo_id": 1277312412,
       "status": "rejected",
       "timestamp": "2026-12-11T04:00:59.755781+00:00"
+    },
+    "bwifikill-esp32": {
+      "expires": "2027-01-12T00:00:59.863244+00:00",
+      "id": "bwifikill-esp32",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "pepeangell5/bwifikill-esp32",
+      "repo_id": 1192112021,
+      "status": "rejected",
+      "timestamp": "2026-12-13T00:00:59.863244+00:00"
+    },
+    "bwifikill-esp32-v4-0": {
+      "expires": "2027-01-12T00:00:59.863244+00:00",
+      "id": "bwifikill-esp32-v4-0",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "pepeangell5/bwifikill-esp32-v4.0",
+      "repo_id": 1246371491,
+      "status": "rejected",
+      "timestamp": "2026-12-13T00:00:59.863244+00:00"
     },
     "bx09-flasher": {
       "expires": "2027-01-10T06:00:59.870547+00:00",
@@ -8747,7 +8797,7 @@
       "pr_ref": "#2701",
       "repo": "hoeken/frothfet-firmware",
       "status": "proposed",
-      "timestamp": "2026-12-12T23:00:59.644176+00:00"
+      "timestamp": "2026-12-13T00:00:59.863244+00:00"
     },
     "fstick": {
       "expires": "2026-12-14T16:00:55.104121+00:00",
@@ -42602,6 +42652,16 @@
       "status": "rejected",
       "timestamp": "2026-11-15T09:00:31.430360+00:00"
     },
+    "ropener": {
+      "expires": "2027-01-12T00:00:59.863244+00:00",
+      "id": "ropener",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "valar-systems/ropener",
+      "repo_id": 397669734,
+      "status": "rejected",
+      "timestamp": "2026-12-13T00:00:59.863244+00:00"
+    },
     "ros-optics-bench": {
       "expires": "2027-01-11T22:00:59.636374+00:00",
       "id": "ros-optics-bench",
@@ -43265,7 +43325,7 @@
       "pr_ref": "#2704",
       "repo": "b0z0dcl0wn/signalsweep",
       "status": "proposed",
-      "timestamp": "2026-12-12T23:00:59.644176+00:00"
+      "timestamp": "2026-12-13T00:00:59.863244+00:00"
     },
     "sigurdos-tdeck": {
       "evidence_url": "https://github.com/hermes-gadget/SigurdOS-tdeck",
@@ -43500,7 +43560,7 @@
       "pr_ref": "#2706",
       "repo": "jaapp/smart-grind-by-weight",
       "status": "proposed",
-      "timestamp": "2026-12-12T23:00:59.644176+00:00"
+      "timestamp": "2026-12-13T00:00:59.863244+00:00"
     },
     "smart-mifasol-humidifier": {
       "expires": "2027-01-10T21:01:00.117747+00:00",
@@ -46853,6 +46913,16 @@
       "status": "rejected",
       "timestamp": "2026-11-15T14:00:31.673907+00:00"
     },
+    "xhost-pro": {
+      "expires": "2027-01-12T00:00:59.863244+00:00",
+      "id": "xhost-pro",
+      "pr_ref": null,
+      "reason": "evidence_check: named: the source never names esp32-s2-saola-1",
+      "repo": "xperiments/xhost-pro",
+      "repo_id": 459074850,
+      "status": "rejected",
+      "timestamp": "2026-12-13T00:00:59.863244+00:00"
+    },
     "xiao-soil-moisture-esphome": {
       "expires": "2027-01-11T15:01:02.865565+00:00",
       "id": "xiao-soil-moisture-esphome",
@@ -47666,6 +47736,7 @@
     "arturockpk/stickbananaboxing": "stickbananaboxing",
     "arugulax/jinxmesh": "repo-note:arugulax/jinxmesh",
     "aschober/tallie-light-berry": "tallie-light-berry",
+    "asergunov/7segment_gpio": "7segment-gpio",
     "aserhat81/kivil": "repo-note:aserhat81/kivil",
     "asg02fever/m5-dial-rgb-light-strip-controller-": "m5-dial-rgb-light-strip-controller",
     "ashaikh23/esp32-s2-reverse-tft-feather-live-stock-dashboard": "esp32-s2-reverse-tft-feather-live-stock-",
@@ -47808,6 +47879,7 @@
     "blueacro/reefvolt-dcbuddy": "reefvolt-dcbuddy",
     "blueandi/pixelix": "repo-note:blueandi/pixelix",
     "bluedskim/cardputer_adv_firmware": "cardputer-adv-firmware",
+    "blueforcer/awtrix3": "awtrix3",
     "bluemage/cardputeradv-basicav": "cardputeradv-basicav",
     "blueokanna/hexwallet": "repo-note:blueokanna/hexwallet",
     "blurpy/esp32-pcb-bitraf": "esp32-pcb-bitraf",
@@ -48313,6 +48385,7 @@
     "dunknowcoding/roboservo": "repo-note:dunknowcoding/roboservo",
     "duramson/ritto-esp": "repo-note:duramson/ritto-esp",
     "duruofu/esp32-guide": "repo-note:duruofu/esp32-guide",
+    "dutchdevelop/blledcontroller": "blledcontroller",
     "dutchdevelop/blledcontroller_8266": "blledcontroller-8266",
     "dvucinozd/pajoniiir": "repo-note:dvucinozd/pajoniiir",
     "dwlf256/m5cardputer-simple-calculator": "m5cardputer-simple-calculator",
@@ -48379,6 +48452,7 @@
     "embedded-music/pattern256": "pattern256",
     "embeddedkink/lockbox-firmware": "lockbox-firmware",
     "emenstanougat/esp32-bluejammer": "repo-note:emenstanougat/esp32-bluejammer",
+    "emfcamp/badge-2024-software": "badge-2024-software",
     "emilespecialproducts/emilespecialproducts.github.io": "emilespecialproducts-github-io",
     "emilnier/m5cardputer-ir-tool": "m5cardputer-ir-tool",
     "emperornerd/esp32mesh": "esp32mesh",
@@ -51044,6 +51118,8 @@
     "pelgraine/meck-p4": "meck-p4",
     "pepa1555/ollama-cardputer": "ollama-cardputer",
     "pepeangell5/bwifikill-cardputer-adv": "bwifikill-cardputer-adv",
+    "pepeangell5/bwifikill-esp32": "bwifikill-esp32",
+    "pepeangell5/bwifikill-esp32-v4.0": "bwifikill-esp32-v4-0",
     "pepeangell5/cyberdeck-mini-esp32-v2": "cyberdeck-mini-esp32-v2",
     "pepeangell5/esp32-tools-modern": "esp32-tools-modern",
     "pepeangell5/esp32-tools-pro-480x320": "esp32-tools-pro-480x320",
@@ -52051,6 +52127,7 @@
     "vaandcob/webpage": "webpage",
     "vad3x/intercom-bridge": "intercom-bridge",
     "vad7/nrf24scan": "repo-note:vad7/nrf24scan",
+    "valar-systems/ropener": "ropener",
     "valburkin/backbloom": "repo-note:valburkin/backbloom",
     "vale-solutions/signalscout": "repo-note:vale-solutions/signalscout",
     "valentin-auger-laboratoire/athletix-data": "athletix-data",
@@ -52218,6 +52295,7 @@
     "xoma163/yandex2mqtt": "repo-note:xoma163/yandex2mqtt",
     "xorlent/esp32p4_ulp": "repo-note:xorlent/esp32p4_ulp",
     "xorlent/poesp32-snmp-environmental-monitor": "repo-note:xorlent/poesp32-snmp-environmental-monitor",
+    "xperiments/xhost-pro": "xhost-pro",
     "xpy-us/commercial-firmesp32": "commercial-firmesp32",
     "xuanzhi194/reppo_open": "reppo-open",
     "xunholy/promptzero": "repo-note:xunholy/promptzero",
