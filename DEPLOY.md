@@ -223,7 +223,8 @@ that import closure. `scripts/test_trusted_closure.py` keeps it equal to `HUMAN_
   read it. The tag ruleset "jr-trusted tag" restricts creating, moving and deleting `jr-trusted`; its bypass actors are
   the owner's account (the manual fallback, below) and `DeployKey`. No other workflow, Jr job or agent can move it.
   While `trusted_tag_automove` is false in `jr/autonomy.json` (it goes on only by its own reviewed PR), the mover stops
-  at T1 and only the owner moves the tag.
+  at T1 and only the owner moves the tag. It is on since 2026-12-13 (#2765); the last move by hand was 703f6376 ->
+  6b1fd01e that day, so the tag holds the mover.
 - **When:** after every `validate` and `agent-review` run on main (validate runs on every tick merge, the runner
   dispatches agent-review hourly: at least hourly; an agent-review run that a PR comment started is skipped, since
   anyone can comment on a public repo), and on `workflow_dispatch` (input `dry_run`: decide, never push).
