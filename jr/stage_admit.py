@@ -15,8 +15,10 @@ worktree. Track B widens the recipes from the build files, in the same tick (adm
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import random
+import socket
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -181,6 +183,105 @@ def _guard_sources(ctx, owner_repo: str, meta: dict, raw=None) -> dict | None:
 
 
 _GH_STATUS = re.compile(r"\(HTTP (\d{3})\)\s*\Z")
+
+
+# getaddrinfo's "this name does not exist" (EAI_NODATA only where the platform defines it): the CI link check calls such
+# a host DEAD, so admit must not stamp it. Any other resolver error is transient (EAI_AGAIN, ...): no verdict.
+NO_SUCH_HOST = frozenset(e for e in (getattr(socket, "EAI_NONAME", None), getattr(socket, "EAI_NODATA", None))
+                         if e is not None)
+
+
+def _host_verdict(url: str, resolve, httpx) -> tuple[str | None, object]:
+    """(verdict, reason) when the homepage must not be requested, with nothing sent; (None, target) when it may be,
+    `target` the address to send it to (`_PinnedClient`). The URL is a repository owner's text and the request leaves
+    the runner, so (SSRF) it goes out only to an http(s) URL naming a host (not an IP literal) whose every resolved
+    address is global. The name is resolved exactly as httpx encodes it (`httpx.URL(url).raw_host`: IDNA2008 through
+    the idna package), so the name vetted is the name requested. A URL that is not http(s), names no host or cannot be
+    read, a host that does not exist, an IP literal or a non-global address is DEAD: no homepage, for the floor and the
+    stamp. Only a transient resolver failure is INCONCLUSIVE."""
+    try:
+        u = httpx.URL(url)
+        host, port, scheme = u.raw_host.decode("ascii"), u.port, u.scheme
+    except (httpx.InvalidURL, ValueError, UnicodeError, TypeError) as e:
+        return "DEAD", f"unreadable URL: {e}"
+    if scheme not in ("http", "https"):
+        return "DEAD", f"not an http(s) URL: {scheme or 'no scheme'}"
+    if not host:
+        return "DEAD", "the URL names no host"
+    if port is not None and not 0 < port < 65536:
+        return "DEAD", f"unreadable URL: port {port}"
+    try:
+        ipaddress.ip_address(host)
+        return "DEAD", f"not a public host: {host} is an IP literal"
+    except ValueError:
+        pass
+    try:
+        infos = resolve(host, port or (443 if scheme == "https" else 80), proto=socket.IPPROTO_TCP)
+    except socket.gaierror as e:
+        if e.errno in NO_SUCH_HOST:
+            return "DEAD", f"host does not exist: {e}"
+        return "INCONCLUSIVE", f"resolver failed: {e}"
+    except UnicodeError as e:
+        return "DEAD", f"unreadable URL: host {e}"
+    except OSError as e:
+        return "INCONCLUSIVE", f"resolver failed: {e}"
+    addrs = [str(i[4][0]) for i in infos or []]
+    if not addrs:
+        return "DEAD", "host does not exist: no address"
+    for a in addrs:
+        try:
+            public = ipaddress.ip_address(a).is_global
+        except ValueError:
+            public = False
+        if not public:
+            return "DEAD", f"not a public host: {host} resolves to {a}"
+    ip = addrs[0]                       # every answer is global: the first is the one requested
+    authority = host if port is None else f"{host}:{port}"
+    netloc = (f"[{ip}]" if ":" in ip else ip) + ("" if port is None else f":{port}")
+    return None, {"url": f"{scheme}://{netloc}{u.raw_path.decode('ascii')}", "host": authority,
+                  "extensions": {"sni_hostname": host} if scheme == "https" else {}}
+
+
+class _PinnedClient:
+    """The client check_url gets for one vetted URL: its .get goes to the vetted address (`_host_verdict`), so the
+    name is never looked up a second time (a rebinding answer cannot change where the request goes). The Host header
+    is the original authority; for https the original host is the TLS SNI name and the name the certificate is
+    verified against (httpcore's `sni_hostname` extension; the client keeps httpx's default verification on)."""
+
+    def __init__(self, client, url: str, target: dict, user_agent: str):
+        self.client, self.url, self.target, self.user_agent = client, url, target, user_agent
+
+    def get(self, url, follow_redirects=False):
+        if url != self.url:
+            raise ValueError(f"pinned client vetted {self.url}, asked for {url}")
+        t = self.target
+        return self.client.get(t["url"], headers={"Host": t["host"], "User-Agent": self.user_agent},
+                               extensions=dict(t["extensions"]), follow_redirects=follow_redirects)
+
+
+def homepage_status(url: str, resolve=None) -> tuple[str, str]:
+    """(ALIVE | DEAD | INCONCLUSIVE, detail) of one homepage by scripts/check_sources_live.check_url, the dataset's link
+    rule (404/410 is DEAD; 429, 5xx and timeouts are INCONCLUSIVE; no redirect is followed), with its timeout and
+    User-Agent. Before any request `_host_verdict` checks the host (`resolve`: socket.getaddrinfo unless injected):
+    a URL that is not http(s), a host that does not exist or is not public is DEAD with nothing sent, a transient
+    resolver failure INCONCLUSIVE. The request then goes to the vetted address (`_PinnedClient`). No httpx on this
+    host is no verdict, and nothing is resolved."""
+    scripts = str(Path(__file__).resolve().parent.parent / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import check_sources_live  # noqa: E402  (scripts/, imported late like receipt_guard)
+    httpx = check_sources_live.httpx
+    if httpx is None:
+        return "INCONCLUSIVE", "httpx not installed"
+    verdict, target = _host_verdict(url, resolve or socket.getaddrinfo, httpx)
+    if verdict:
+        return verdict, target
+    with httpx.Client(timeout=check_sources_live.TIMEOUT_SECONDS,
+                      headers={"User-Agent": check_sources_live.USER_AGENT}) as client:
+        return check_sources_live.check_url(_PinnedClient(client, url, target, check_sources_live.USER_AGENT), url)
+
+
+default_homepage_check = homepage_status   # the stage's default; jr/conftest.py makes it offline for every test
 
 
 def _gh_reported_404(stderr: str) -> bool:
@@ -445,9 +546,10 @@ def _hold(ctx, decision: dict, ev: dict | None, rev: str | None, repo_id) -> Non
                                   path=ctx.ledger_path, now=ctx.now)
 
 
-def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
+def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0, homepage_check=None):
     """The Track A stage for jr/tick.py: returns a tick.StageResult. `raw` (tests) replaces
     derive.default_raw for the build-file reads a submission without a board hint triggers.
+    `homepage_check` (tests) replaces `default_homepage_check`, url -> (ALIVE | DEAD | INCONCLUSIVE, detail).
     `call_share` is the fraction of the tick's REMAINING gh calls this stage may spend scanning
     the launcher backlog (the hourly path passes A/(A+B)): the 22:00 UTC tick spent all 146
     calls on admit and boardmap got none. Submissions are exempt from the cap (they are rare
@@ -457,6 +559,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
     calls_at_start = ctx.budget.calls
     call_cap = int(ctx.budget.remaining_calls() * max(0.0, min(1.0, call_share)))
     fetch_catalog = ctx.budget.wrap(tools.fetch_launcher_catalog, "https")
+    check_home = ctx.budget.wrap(homepage_check or default_homepage_check, "https")
     try:
         catalog = fetch_catalog()
     except BudgetExceeded as e:
@@ -803,8 +906,25 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
             if issue:
                 _answer(ctx, slug, issue, _verdict_text(f"repo_unresolved: {meta['error'][:80]}", False, False))
             continue
-        if not clears_popularity_floor(meta.get("stars"), meta.get("forks"), meta.get("homepage"), downloads=None):
+        # An editorial homepage counts only while it answers (2026-12-13, tick PR #2768: the 404 GitHub `homepage` of
+        # photobooth-buzzer, 12 stars / 2 forks, cleared the floor and was stamped, and the CI link check failed the
+        # whole PR). One counted call, the dataset's own link rule: DEAD is no homepage, for the floor and for the
+        # `editorial_home` stamp below; ALIVE and INCONCLUSIVE (no answer is no evidence) keep today's behaviour.
+        live_home, dead_home = meta.get("homepage"), None
+        if is_editorial_home(live_home):
+            try:
+                home_status, home_detail = check_home(live_home)
+            except BudgetExceeded as e:
+                lines.append(f"stopped during {owner_repo}: {e}")   # read-only so far: nothing half-written
+                break
+            except Exception as e:  # noqa: BLE001 — a check that did not answer is no verdict
+                home_status, home_detail = "INCONCLUSIVE", type(e).__name__
+            if home_status == "DEAD":
+                live_home, dead_home = None, f"{meta.get('homepage')} ({home_detail})"
+        if not clears_popularity_floor(meta.get("stars"), meta.get("forks"), live_home, downloads=None):
             reason = f"below_floor: {meta.get('stars')} stars / {meta.get('forks')} forks"
+            if dead_home:
+                reason += f"; editorial homepage dead: {dead_home}"
             note(skip_reject(fid, owner_repo, reason, repo_id, issue=issue))
             if issue:
                 _answer(ctx, slug, issue, _verdict_text(reason, False, False))
@@ -976,7 +1096,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0):
         # and be discarded and re-discovered forever (the drift this stamp closes).
         pop_stars = meta.get("stars")
         pop_forks = meta.get("forks")
-        editorial_home = meta.get("homepage") if is_editorial_home(meta.get("homepage")) else None
+        editorial_home = live_home if is_editorial_home(live_home) else None   # a DEAD homepage was dropped above
         popularity = {"stars": int(pop_stars) if isinstance(pop_stars, int) else None,
                      "forks": int(pop_forks) if isinstance(pop_forks, int) else None}
         if editorial_home is not None:
