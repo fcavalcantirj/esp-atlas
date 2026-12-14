@@ -116,24 +116,6 @@
       "timestamp": "2026-12-07T06:01:00.363789+00:00",
       "url": "https://learn.adafruit.com/adafruit-matrixportal-s3"
     },
-    "adafruit-metro-esp32-s2": {
-      "board": "adafruit-metro-esp32-s2",
-      "expires": "2026-12-13T23:00:59.723228+00:00",
-      "field_reasons": {
-        "images": {
-          "product_page": "no_source_page",
-          "vendor": "doc_unreachable"
-        },
-        "usb_serial": {
-          "boards_txt": "no_pattern_match",
-          "manifest": "no_pattern_match",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-06T23:00:59.723228+00:00",
-      "url": null
-    },
     "adafruit-metro-esp32-s3": {
       "board": "adafruit-metro-esp32-s3",
       "expires": "2026-12-20T04:00:59.669373+00:00",
@@ -146,28 +128,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-13T04:00:59.669373+00:00",
       "url": "https://learn.adafruit.com/adafruit-metro-esp32-s3"
-    },
-    "adafruit-pycamera-s3": {
-      "board": "adafruit-pycamera-s3",
-      "expires": "2026-12-13T23:00:59.723228+00:00",
-      "field_reasons": {
-        "dimensions_mm": {
-          "product_page": "no_source_page",
-          "vendor": "field_absent"
-        },
-        "images": {
-          "product_page": "no_source_page",
-          "vendor": "no_pattern_match"
-        },
-        "usb_serial": {
-          "boards_txt": "no_pattern_match",
-          "manifest": "no_pattern_match",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-06T23:00:59.723228+00:00",
-      "url": "https://learn.adafruit.com/adafruit-memento-camera-board"
     },
     "adafruit-qt-py-esp32": {
       "board": "adafruit-qt-py-esp32",
@@ -188,20 +148,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-07T01:00:59.733223+00:00",
       "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-pico/factory-reset"
-    },
-    "adafruit-qt-py-esp32-c3": {
-      "board": "adafruit-qt-py-esp32-c3",
-      "expires": "2026-12-13T23:00:59.723228+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "learn_factory_reset": "doc_unreachable",
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-06T23:00:59.723228+00:00",
-      "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-c3-wifi-dev-board"
     },
     "adafruit-qualia-esp32-s3": {
       "board": "adafruit-qualia-esp32-s3",
@@ -851,6 +797,20 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-13T16:00:59.669104+00:00",
       "url": "https://docs.m5stack.com/en/core/Stamp_C3"
+    },
+    "m5stamp-s3": {
+      "board": "m5stamp-s3",
+      "expires": "2026-12-21T00:00:59.635263+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "corroboration_only",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T00:00:59.635263+00:00",
+      "url": "https://docs.m5stack.com/en/core/StampS3"
     },
     "m5stick-c": {
       "board": "m5stick-c",
