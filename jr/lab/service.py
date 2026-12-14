@@ -7,8 +7,10 @@ check out, and the parking image boots) and un-strand it when it passes; pick th
 present board that is not stranded, whose recipe has no open lab PR and is neither parked nor already published; run
 it; record (`record`); publish boots/broken and mark the item published. A refusal parks its item (a failed download
 counts like an inconclusive run) or strands its board (no backup, no parking image) and waits BACKOFF_MIN. Errors back
-off from BACKOFF_MIN to BACKOFF_MAX. State (stranded boards and why, parked and published items, inconclusive counts)
-lives in the runner's state directory, never in the repo.
+off from BACKOFF_MIN to BACKOFF_MAX. An item after which the parking image did not boot again (`operator`) is parked
+at once and strands its board with the item named: one strand per image, never PARK_AFTER runs (SPEC-coverage-
+verification.md, amendment 2026-12-14). State (stranded boards and why, parked and published items, inconclusive
+counts) lives in the runner's state directory, never in the repo.
 Started by a systemd user service (RUNNER-STEPS, untracked).
 """
 from __future__ import annotations
@@ -69,6 +71,12 @@ def record(state: dict, item: dict, res: dict, *, serial: str, now: str) -> None
         state.setdefault("parked", {})[item["recipe"]] = item["sha256"]
     elif v in ("boots", "broken"):
         inc.pop(f"{item['recipe']}@{item['sha256']}", None)
+    op = res.get("operator") or (res.get("result") or {}).get("operator")
+    if op:                                  # parking did not come back after these bytes: one strand per image
+        state.setdefault("parked", {})[item["recipe"]] = item["sha256"]
+        state.setdefault("stranded", {})[serial] = now
+        why = f"{item['recipe']} left the board without its parking image: {op}"
+        state.setdefault("stranded_why", {})[serial] = why[:200]
     state["last"] = {"recipe": item["recipe"], "verdict": v, "at": now, "reason": str(res.get("reason") or "")[:200]}
 
 
@@ -142,8 +150,8 @@ def one_pass(clone: Path, state: dict, env: dict, *, now: datetime) -> str:
     work = Path(env.get("JR_LAB_WORK") or tempfile.gettempdir()) / "jr-lab"
     for b in doc["boards"]:
         if b["serial"] in (state.get("stranded") or {}) and b["serial"] in present:
-            lab = run.Lab(b, effects=run.RealEffects(env, chip=lab_boards.chip_name(b)), out=work / "o",
-                          work=work, env=env)
+            fx = run.RealEffects(env, chip=lab_boards.chip_name(b), serial=b["serial"])
+            lab = run.Lab(b, effects=fx, out=work / "o", work=work, env=env)
             if canary_ok(lab):
                 unstrand(state, b["serial"])
     pick = next_item(queue, doc, present=present, in_flight=in_flight_recipes(), state=state, done=feeder.done_on(clone))
@@ -151,7 +159,8 @@ def one_pass(clone: Path, state: dict, env: dict, *, now: datetime) -> str:
         return "idle"
     item, b = pick
     out = Path(tempfile.mkdtemp(prefix="lab-out-", dir=work.parent if work.parent.exists() else None))
-    lab = run.Lab(b, effects=run.RealEffects(env, chip=lab_boards.chip_name(b)), out=out, work=work, env=env)
+    fx = run.RealEffects(env, chip=lab_boards.chip_name(b), serial=b["serial"])
+    lab = run.Lab(b, effects=fx, out=out, work=work, env=env)
     res = lab.run_item(item, run_id=now.strftime("%Y%m%dT%H%M%SZ"))
     record(state, item, res, serial=b["serial"], now=stamp)
     if res["verdict"] in ("boots", "broken") and res.get("result"):

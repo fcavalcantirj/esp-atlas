@@ -9,6 +9,12 @@ verify_tested(head)        for a recipe whose `tested` is new or changed, from t
                              whose partition table fits its flash (jr/esp_image.validate_merged);
                            - the log, re-fetched from its immutable URL, names this recipe, this board and this sha256;
                            - its first capture, re-judged by jr/lab/verdict.py, gives `tested.status`.
+                           A composed `tested` (`installed_with`, SPEC-coverage-verification.md amendment 2026-12-14):
+                           the board opts in (`compose_apps`) and `installed_with` is its listed parking image; the
+                           recipe carries no flash rail; both files re-fetched hash to their records; the composition
+                           re-made from them (jr/esp_image.compose) puts the app at `tested.offset` and hashes to the
+                           log's `# composed` line; the capture is re-judged with the log's USB lines
+                           (verdict.judge_with_usb).
 check_recipe(base, head)   the same, plus the lab's scope for a jr/lab-* PR (scripts/data_merge.py): only `tested`,
                            `flash` (adding `bin_url`/`offset` equal to the tested asset), appended sources[] rows for
                            those fields, and `verified_at` may change; the body never.
@@ -36,7 +42,7 @@ from lab import verdict  # noqa: E402
 
 PASS, FAIL, INCONCLUSIVE = "PASS", "FAIL", "INCONCLUSIVE"
 LAB_FIELDS = ("tested", "flash", "sources", "verified_at")
-LAB_SOURCE_FIELDS = ("tested.asset_url", "tested.log_url", "flash.bin_url")
+LAB_SOURCE_FIELDS = ("tested.asset_url", "tested.log_url", "tested.installed_with.url", "flash.bin_url")
 LOG_HOSTS = ("raw.githubusercontent.com",)
 # esp_atlas_core.flash.ALLOWED_BIN_HOSTS, copied: importing flash would pull the catalog (firmware, search, db) into
 # every gate's closure. scripts/test_check_lab.py keeps the two equal.
@@ -44,6 +50,7 @@ BIN_HOSTS = frozenset({"github.com", "objects.githubusercontent.com", "release-a
 SCHEMA = REPO / "schema" / "recipe.schema.json"
 CAPTURE_SEPARATOR = "\n# --- capture ---\n"
 STATUS_OF = {verdict.BOOTS: "boots", verdict.BROKEN_SIGNAL: "broken"}
+COMPOSED_LINE = "# composed parking {url} sha256 {sha} slot {slot:#x} size {size:#x} composed_sha256 {composed}"
 
 
 class FetchFailed(Exception):
@@ -82,8 +89,11 @@ def _shape(head: dict) -> list[str]:
     for s in head.get("sources") or []:
         if isinstance(s, dict):
             cited.setdefault(s.get("field"), set()).add(s.get("url"))
-    return [f"tested.{k}: no sources[] row citing that url" for k in ("asset_url", "log_url")
-            if t.get(k) not in cited.get(f"tested.{k}", set())]
+    missing = [f"tested.{k}: no sources[] row citing that url" for k in ("asset_url", "log_url")
+               if t.get(k) not in cited.get(f"tested.{k}", set())]
+    if "installed_with" in t and t["installed_with"]["url"] not in cited.get("tested.installed_with.url", set()):
+        missing.append("tested.installed_with.url: no sources[] row citing that url")
+    return missing
 
 
 def _parse(text: str) -> tuple[dict | None, str]:
@@ -134,6 +144,19 @@ def verify_tested(head: dict, *, boards: dict, fetch) -> dict:
         return {"id": rid, "result": FAIL,
                 "problems": [f"board {head.get('board')} with serial {t['board_serial']} is not listed in jr/lab_boards.json"]}
     flash = head.get("flash") or {}
+    iw = t.get("installed_with")
+    if iw is not None:
+        if flash.get("bin_url") or flash.get("parts"):
+            # the site's installer writes one image at one offset: it cannot install the composition, and the app alone
+            # at the slot is not what the lab tested (amendment 2026-12-14)
+            return {"id": rid, "result": FAIL, "problems": ["flash: a composed result never carries a flash path"]}
+        if entry.get("compose_apps") is not True:
+            return {"id": rid, "result": FAIL,
+                    "problems": [f"board {entry['board']} does not opt in to app images (compose_apps)"]}
+        park = entry.get("parking") or {}
+        if (iw.get("url"), iw.get("sha256")) != (park.get("url"), park.get("sha256")):
+            return {"id": rid, "result": FAIL,
+                    "problems": ["installed_with: not the parking image jr/lab_boards.json lists for this board"]}
     if t["status"] == "broken" and flash.get("bin_url"):
         # the site blocks installs on the recipe's `status` only (2026-12-10): a rail beside a broken result is an
         # install button for an image the lab watched boot-loop, whoever put the rail there
@@ -146,15 +169,36 @@ def verify_tested(head: dict, *, boards: dict, fetch) -> dict:
         return {"id": rid, "result": INCONCLUSIVE, "problems": [f"asset fetch failed: {e}"]}
     if hashlib.sha256(data).hexdigest() != t["sha256"]:
         return {"id": rid, "result": FAIL, "problems": ["asset: its sha256 is not tested.sha256"]}
+    composed_line = None
+    if iw is not None:
+        try:
+            park_data = fetch(iw["url"])
+        except FetchFailed as e:
+            return {"id": rid, "result": INCONCLUSIVE, "problems": [f"parking image fetch failed: {e}"]}
+        if hashlib.sha256(park_data).hexdigest() != iw["sha256"]:
+            return {"id": rid, "result": FAIL,
+                    "problems": ["installed_with: the parking image's sha256 is not its record"]}
     try:
-        v = esp_image.validate_merged(data, chip=entry["soc"].replace("-", ""), flash_bytes=entry["flash_mb"] * 1024 * 1024)
+        chip, size = entry["soc"].replace("-", ""), entry["flash_mb"] * 1024 * 1024
+        if iw is not None:
+            c = esp_image.compose(park_data, data, chip=chip, flash_bytes=size)
+            if c["status"] == esp_image.MERGED_TARGET and f"{c['slot']:#x}" != t["offset"]:
+                return {"id": rid, "result": FAIL, "problems": [
+                    f"offset: the parking image's slot is {c['slot']:#x}, tested.offset is {t['offset']}"]}
+            v = c
+            if c["status"] == esp_image.MERGED_TARGET:
+                composed_line = COMPOSED_LINE.format(url=iw["url"], sha=iw["sha256"], slot=c["slot"], size=c["size"],
+                                                     composed=c["sha256"])
+        else:
+            v = esp_image.validate_merged(data, chip=chip, flash_bytes=size)
     except ImportError as e:
         # the pinned parser is not installed where this runs: a setup failure, never a verdict (#2298 review). Escaping,
         # it made data_merge skip the PR as "state unreadable" on every run, so it never merged and never timed out
         return {"id": rid, "result": INCONCLUSIVE,
                 "problems": [f"image parser unavailable (install jr/requirements-image.txt): {e}"[:240]]}
     if v["status"] != esp_image.MERGED_TARGET:
-        return {"id": rid, "result": FAIL, "problems": ["asset: " + "; ".join(v["reasons"])[:240]]}
+        return {"id": rid, "result": FAIL,
+                "problems": [("composed image: " if iw is not None else "asset: ") + "; ".join(v["reasons"])[:240]]}
     try:
         log = fetch(t["log_url"]).decode("utf-8", "replace")
     except FetchFailed as e:
@@ -163,8 +207,12 @@ def verify_tested(head: dict, *, boards: dict, fetch) -> dict:
     if not any(ln.startswith(f"# recipe {rid} board {head.get('board')} ") for ln in header) \
             or f"# sha256 {t['sha256']}" not in header:
         return {"id": rid, "result": FAIL, "problems": ["log: it does not name this recipe, board and sha256"]}
-    body = "\n".join(ln for ln in log.split(CAPTURE_SEPARATOR)[0].splitlines() if not ln.startswith("# "))
-    judged = verdict.judge(body)
+    first = log.split(CAPTURE_SEPARATOR)[0].splitlines()
+    if composed_line is not None and next((ln for ln in first if ln.startswith("# composed ")), None) != composed_line:
+        return {"id": rid, "result": FAIL,
+                "problems": ["log: its `# composed` line is not the composition re-made here from both files"]}
+    body = "\n".join(ln for ln in first if not ln.startswith("# "))
+    judged = verdict.judge_with_usb(body, first) if iw is not None else verdict.judge(body)
     if STATUS_OF.get(judged["verdict"]) != t["status"]:
         return {"id": rid, "result": FAIL,
                 "problems": [f"log: its capture is judged {judged['verdict']} ({'; '.join(judged['reasons'])[:120]}), "

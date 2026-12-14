@@ -191,6 +191,54 @@ def validate_merged(data, *, chip: str, flash_bytes: int) -> dict:
                         f"{len(imaged)} app image(s): " + "; ".join(f"{n!r} at {o:#x} ({i['reasons'][0]})" for o, n, i in imaged)]}
 
 
+# --- Launcher apps (jr/lab, 2026-12-14): an app image written into the parking image's app slot --------------------
+# A release whose only image for the chip is an app (no bootloader, no table) is what Launcher-style app stores install:
+# the app alone, in the Launcher's app partition. The lab tests it as `parking[0:slot] + app`, validated whole by
+# validate_merged (SPEC-coverage-verification.md, amendment 2026-12-14).
+def app_slot(table: bytes) -> dict:
+    """{"offset", "size", "name"} of the single app partition in a partition table (the bytes at 0x8000), or
+    {"reason"} when there is no table or it does not hold exactly one app partition."""
+    table = bytes(table or b"")
+    if table[:2] != PARTITION_MAGIC:
+        return {"reason": f"no partition table (magic {table[:2].hex() or 'missing'})"}
+    apps, i = [], 0
+    while i + PARTITION_ENTRY_LEN <= min(len(table), PARTITION_TABLE_MAX) and table[i:i + 2] == PARTITION_MAGIC:
+        e = table[i:i + PARTITION_ENTRY_LEN]
+        if e[2] == PARTITION_TYPE_APP:
+            apps.append({"offset": int.from_bytes(e[4:8], "little"), "size": int.from_bytes(e[8:12], "little"),
+                         "name": e[12:28].rstrip(b"\x00").decode("ascii", "replace")})
+        i += PARTITION_ENTRY_LEN
+    if len(apps) != 1:
+        return {"reason": f"{len(apps)} app partitions in the parking table, the lab composes into exactly one"}
+    return apps[0]
+
+
+def compose(parking, app, *, chip: str, flash_bytes: int) -> dict:
+    """{"status": MERGED_TARGET | NEEDS_REVIEW, "data", "slot", "size", "sha256", "reasons"}: `parking[0:slot] + app`,
+    MERGED_TARGET only when the app fits the parking image's single app partition and the whole passes
+    validate_merged with its first app at that slot. Pure: bytes in, verdict out."""
+    def review(*reasons):
+        return {"status": NEEDS_REVIEW, "data": None, "slot": None, "size": None, "sha256": None, "reasons": list(reasons)}
+    parking, app = bytes(parking or b""), bytes(app or b"")
+    slot = app_slot(parking[PARTITION_TABLE_OFFSET:PARTITION_TABLE_OFFSET + PARTITION_TABLE_MAX])
+    if "reason" in slot:
+        return review("parking image: " + slot["reason"])
+    off, size = slot["offset"], slot["size"]
+    if len(app) > size:
+        return review(f"the app is {len(app)} bytes and does not fit the parking slot {slot['name']!r} "
+                      f"({size} bytes at {off:#x})")
+    if len(parking) < off:
+        return review(f"the parking image ends at {len(parking):#x}, before its slot at {off:#x}")
+    data = parking[:off] + app
+    v = validate_merged(data, chip=chip, flash_bytes=flash_bytes)
+    if v["status"] != MERGED_TARGET:
+        return review(*v["reasons"])
+    if v["app_offset"] != off:
+        return review(f"the composed image's first app is at {v['app_offset']:#x}, not the slot {off:#x}")
+    return {"status": MERGED_TARGET, "data": data, "slot": off, "size": size, "sha256": hashlib.sha256(data).hexdigest(),
+            "reasons": [f"app at the parking slot {slot['name']!r} ({off:#x}, {len(app)} of {size} bytes)", *v["reasons"]]}
+
+
 def _image_at(data: bytes, offset: int) -> dict | None:
     """validate() of the one ESP image starting at `offset` (its own length, walked from its header), with
     "length"; None when there is no image header there."""

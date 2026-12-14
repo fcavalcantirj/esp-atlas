@@ -4,6 +4,8 @@ Commit 1 holds the capture and result.json under docs/lab/<board>/<recipe>/ (the
 writes the recipe's `tested` whose log_url is a raw URL AT COMMIT 1 (immutable once pushed; the repository merges with
 merge commits, so it stays reachable), plus the release-bin rail when the recipe has none, plus appended sources[] rows
 for both. That is exactly what scripts/check_lab.py lets a lab PR change; data_merge re-checks it from main's code.
+A composed result (an app tested inside the parking image, SPEC-coverage-verification.md amendment 2026-12-14) writes
+`tested.installed_with` and its sources[] row, and never a rail: the site cannot install the composition.
 """
 from __future__ import annotations
 
@@ -57,6 +59,10 @@ def apply_tested(text: str, result: dict, url: str) -> str:
     asset = result["asset_url"]
     flash = fm.get("flash") or {}
     has_rail = bool(flash.get("bin_url"))
+    composed = result.get("installed_with")
+    if composed and (has_rail or flash.get("parts")):
+        raise RailConflict(f"{fm.get('id')}: a composed result never publishes a flash path, and this recipe carries one; "
+                           "a person decides")
     if has_rail and (flash["bin_url"] != asset or str(flash.get("offset", "0x0")) != result["offset"]):
         raise RailConflict(f"{fm.get('id')}: flash.bin_url is {flash['bin_url']}, not the tested asset")
     # A broken result publishes no flash path (2026-12-10): the site blocks installs on the recipe's `status` only, so a
@@ -65,7 +71,7 @@ def apply_tested(text: str, result: dict, url: str) -> str:
     # carries this rail is a named refusal: the lab never retracts a rail a person or an earlier boot put there.
     if result["status"] == "broken" and has_rail:
         raise RailConflict(f"{fm.get('id')}: tested broken on an existing rail {flash['bin_url']}; a person decides")
-    add_rail = result["status"] == "boots" and not has_rail
+    add_rail = result["status"] == "boots" and not has_rail and not composed
     if add_rail and flash.get("offset") not in (None, result["offset"]):
         raise RailConflict(f"{fm.get('id')}: flash.offset is {flash.get('offset')}, not {result['offset']}")
     old = _block(lines, "tested")
@@ -81,11 +87,15 @@ def apply_tested(text: str, result: dict, url: str) -> str:
             lines[at:at] = ["flash:", "  method: release-bin", *rail]
     tested = {"status": result["status"], "via": "lab", "as_of": result["as_of"], "version": result["version"],
               "asset_url": asset, "sha256": result["sha256"], "offset": result["offset"],
+              **({"installed_with": {"url": composed["url"], "sha256": composed["sha256"]}} if composed else {}),
               "board_serial": result["board_serial"], "log_url": url, "capture_seconds": result["capture_seconds"],
               "resets": result["resets"]}
     at = (_block(lines, "sources") or (len(lines), len(lines)))[0]
-    lines[at:at] = ["tested:", *[f"  {k}: {_q(v)}" for k, v in tested.items()]]
+    lines[at:at] = ["tested:", *[ln for k, v in tested.items() for ln in (
+        [f"  {k}:", *[f"    {kk}: {_q(vv)}" for kk, vv in v.items()]] if isinstance(v, dict) else [f"  {k}: {_q(v)}"])]]
     rows = [("tested.asset_url", asset), ("tested.log_url", url)]
+    if composed:
+        rows.append(("tested.installed_with.url", composed["url"]))
     if add_rail:
         rows.append(("flash.bin_url", asset))
     sb = _block(lines, "sources")
@@ -133,8 +143,11 @@ def publish(clone: Path, out_root: Path, result: dict, *, now: str, gh, env: dic
         _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}", env=env)
     finally:
         subprocess.run(["git", "checkout", "-q", "main"], cwd=clone, capture_output=True)
-    body = (f"The hardware lab flashed `{result['asset_url']}` (sha256 `{result['sha256']}`) at {result['offset']} on "
-            f"{result['board']} (serial {result['board_serial']}) and captured {result['capture_seconds']} s of its boot: "
+    iw = result.get("installed_with")
+    inside = (f" inside the parking image `{iw['url']}` (sha256 `{iw['sha256']}`; the composition was flashed whole at "
+              "0x0, so no flash rail is published)") if iw else ""
+    body = (f"The hardware lab flashed `{result['asset_url']}` (sha256 `{result['sha256']}`) at {result['offset']}"
+            f"{inside} on {result['board']} (serial {result['board_serial']}) and captured {result['capture_seconds']} s of its boot: "
             f"**{result['status']}** ({result['resets']} reset(s)). The capture: {log_url(log_sha, result)}\n\n"
             "scripts/check_lab.py re-fetches the asset and the log and re-judges the capture before any merge "
             "(jr-data-merge, switch `lab_automerge`, kill `JR_LAB`). No model was involved.")

@@ -392,7 +392,7 @@ def test_one_pass_marks_a_published_result_so_the_next_pass_moves_on(tmp_path, m
             ran.append(item["recipe"])
             return {"verdict": "boots", "result": {"recipe": item["recipe"]}}
     monkeypatch.setattr(run, "Lab", FakeLab)
-    monkeypatch.setattr(run, "RealEffects", lambda env, chip: None)
+    monkeypatch.setattr(run, "RealEffects", lambda env, chip, serial=None: None)
     monkeypatch.setattr(publish, "publish", lambda *a, **k: "https://github.com/o/r/pull/1")
     (tmp_path / "work").mkdir()
     st = _fresh()
