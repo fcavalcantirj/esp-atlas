@@ -67,9 +67,11 @@ judge post prints `align: N candidates, M changes (…)`. The redirect file, the
 revert rule, the `align` kind and the allocator lane are built against the first day M ≥ 1: a stage that cannot
 change a page is unverified.
 
-No lane needs an LLM. The only LLM use is `coding`: writing a resolver (code + fixture + RED test) when COMPLETE stalls,
-or a self-heal fix. Cap: the existing `jr/providers.json` `max_runs_per_day` (coding 3, review 12 a UTC day; no new file), OpenAI
-API first, then the subscription login on the Pi, then stop for the day; `JR_PROVIDER_<NAME>=0` kills a provider. A coding run is measured by PRs delivered (today: 0 in 8 days).
+No lane needs an LLM. The only LLM use is the coding delegate: writing a resolver (code + fixture + RED test) when COMPLETE
+stalls, on the `research` lane (the launcher's demand work: Claude first since 2026-12-13, since research needs the web
+and the OpenAI sandbox has none), or a self-heal fix, on `coding` (OpenAI API first, then the subscription login on the
+Pi). Cap: the existing `jr/providers.json` `max_runs_per_day` (coding 3, research 3, review 12 a UTC day; no new file),
+then stop for the day; `JR_PROVIDER_<NAME>=0` kills a provider. A coding run is measured by PRs delivered (today: 0 in 8 days).
 
 ## ⑤ SHIP — unchanged
 

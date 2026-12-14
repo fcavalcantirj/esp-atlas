@@ -296,7 +296,7 @@ The fifth source class turns those registry boards into board work, one board pe
   catalog's search demand already lands; then the term, then the key. Deterministic; the plan starts the first
   startable lead.
 - **Cap**: no daily new-item cap for this class (owner: "no cap."). At most `UNIVERSE_MAX_LIVE = 3` universe
-  receipts are live at once: machine capacity, `jr/providers.json` allows 3 OpenAI + 3 subscription coding runs a
+  receipts are live at once: machine capacity, `jr/providers.json` allows 3 Claude + 3 OpenAI research-lane runs a
   day shared with every class, and the launcher runs each eligible live receipt once a day. A pass's intake joins
   at most 3 new leads (the remote listing stays bounded). Every other class keeps `MAX_NEW_PER_DAY = 1`.
 - **Never twice**: a lead joins only when none of its entries belongs to an open universe candidate, to one closed

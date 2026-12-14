@@ -381,3 +381,15 @@ def test_the_launcher_uses_the_relays_one_helper_and_runs_no_pgrep_of_its_own():
     import relay
     src = Path(launcher.__file__).read_text()
     assert launcher.delegate_alive is relay.delegate_alive and "pgrep" not in src.split('"""', 2)[2]
+
+
+
+def test_the_launcher_runs_demand_work_on_the_research_lane(tmp_path):
+    """Research work needs the web; the OpenAI sandbox has none by design, so the launcher (demand work only) asks
+    for the research lane: Claude first (owner, 2026-12-13)."""
+    argv = launcher.delegate_argv({"JR_DELEGATE": "d", "JR_DELEGATE_PYTHON": "/dp"}, tmp_path, "jr/research-x",
+                                  "2026-12-13", "pam-63e3", "T")
+    ours = argv[:argv.index("--")]
+    assert ours[ours.index("--lane") + 1] == "research"
+    assert argv[argv.index("--") + 1:] == ["--repo", str(tmp_path), "--branch", "jr/research-x", "--background",
+                                           "--message", "jr-daily executor 2026-12-13 pam-63e3", "--task", "T"]
