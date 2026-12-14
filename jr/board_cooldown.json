@@ -413,6 +413,24 @@
       "timestamp": "2026-12-12T23:00:59.644176+00:00",
       "url": null
     },
+    "lilygo-t-deck": {
+      "board": "lilygo-t-deck",
+      "expires": "2026-12-21T02:00:59.693096+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "source_gated"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T02:00:59.693096+00:00",
+      "url": "https://lilygo.cc/products/t-deck"
+    },
     "lilygo-t-display-s3": {
       "board": "lilygo-t-display-s3",
       "expires": "2026-12-20T13:01:00.069247+00:00",
