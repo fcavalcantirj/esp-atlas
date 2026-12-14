@@ -2726,6 +2726,51 @@
    },
    "closed_on": "2026-11-10",
    "snapshot": "docs/demand/2026-11-10.json"
+  },
+  "universe-e9cf82c5b1fa9ec6c4f9d2c1": {
+   "term": "Adafruit ESP32-S2 Feather Development Board",
+   "source": "board_universe",
+   "status": "closed",
+   "first_seen": "2026-12-13",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-14",
+     "resolution": "rejected",
+     "work": "universe-e9cf82c5b1fa9ec6c4f9d2c1",
+     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:featheresp32-s2",
+     "entries": [
+      "pioarduino:featheresp32-s2"
+     ],
+     "name_hint": "Adafruit ESP32-S2 Feather Development Board",
+     "chip_hint": "esp32-s2",
+     "vendor_hint": "Adafruit",
+     "brand": "adafruit",
+     "page": "https://www.adafruit.com/product/4769",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/featheresp32-s2.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-13"
+   },
+   "outcome": {
+    "status": "rejected",
+    "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
+   },
+   "closed_on": "2026-12-14"
   }
  }
 }
