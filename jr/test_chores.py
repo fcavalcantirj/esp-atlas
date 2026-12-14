@@ -2119,3 +2119,54 @@ def test_an_empty_classic_list_that_was_read_gives_the_ruleset_pins(tmp_path):
     out, _ = expire_red(RequiredGh([p], required=(), ruleset={"ledger-guard": 15368}), {})
     assert out["closed"] == [2730]
     assert chores._main_required(RequiredGh([], required=None, ruleset={"ledger-guard": 15368}), "o/r") is None
+
+
+# --- a BLOCKed heal PR is Jr's queue, not a wait on a person (2026-12-14) ------------------------------------------
+# Measured [REAL] on the runner's heal-incidents.json: the Dec 14 row read ok False, waiting 1, stuck 0, grew +3,
+# by_person 0. The one wait was the needs-human label on heal PR #2767, BLOCKed at its head: Jr's review-fix ran twice
+# and gave up, and expire_heal_prs closes it 48 h after it was opened. No person is in that path. The label stays
+# (plan() opens review-fix on needs-human plus a BLOCK at the head); the daily line shows the PR in Jr's queue.
+HEAL_YOUNG_DAY = "2026-11-18T12:00:00Z"          # 24 h before the day-19 digest: younger than the heal expiry
+
+
+def _labelled(n, branch=None, **kw):
+    return pr(n, branch=branch or f"jr/heal-a545548f{n:04d}", labels=["needs-human"], created=HEAL_YOUNG_DAY, **kw)
+
+
+def test_a_heal_pr_blocked_at_its_head_does_not_break_the_day_and_is_in_jrs_queue(tmp_path):
+    store = _store(tmp_path)
+    gh = Gh([_labelled(2767)], comments={2767: [block(H1)]}, merged=merged_jr("espatlas-jr"))
+    line = _day(store, gh, 19)
+    assert "self-sufficient 1/7 days" in line and "nothing of Jr's waits on a person" in line, line
+    assert "Jr's own queue: 1 open" in line and "#2767 BLOCK (Jr closes it at 48 h)" in line, line
+    assert store._load()["scoreboard"][-1]["waiting"] == 0
+
+
+@pytest.mark.parametrize("comments", [[pass_(H1)], [block(H1), pass_(H1)], [block(H2)], []])
+def test_a_heal_pr_with_a_pass_no_verdict_or_a_block_of_another_head_still_breaks_the_day(tmp_path, comments):
+    """A PASS with needs-human is a human-only path (no machine merges it): a person is in the loop. No verdict at the
+    head, or a BLOCK of an older head only, is not the expiry's case either."""
+    gh = Gh([_labelled(2767)], comments={2767: comments}, merged=merged_jr("espatlas-jr"))
+    line = _day(_store(tmp_path), gh, 19)
+    assert "self-sufficient 0/7 days" in line and "#2767 needs-human" in line, line
+
+
+@pytest.mark.parametrize("branch", ["jr/tick-20261118-0700", "jr/research-pam-63e3"])
+def test_a_tick_or_research_pr_with_the_label_still_breaks_the_day_whatever_its_verdict(tmp_path, branch):
+    gh = Gh([_labelled(31, branch=branch)], comments={31: [block(H1)]}, merged=merged_jr("espatlas-jr"))
+    line = _day(_store(tmp_path), gh, 19)
+    assert "self-sufficient 0/7 days" in line and "#31 needs-human" in line, line
+
+
+def test_an_unreadable_comment_read_still_breaks_the_day(tmp_path):
+    gh = NoCommentsGh([_labelled(2767)], merged=merged_jr("espatlas-jr"))
+    line = _day(_store(tmp_path), gh, 19)
+    assert "self-sufficient 0/7 days" in line and "#2767 needs-human" in line, line
+    assert any(c[:1] == ("api",) and str(c[1]).endswith("/2767/comments") for c in gh.calls)
+
+
+@pytest.mark.parametrize("kw", [{"draft": True}, {"fork": True}, {"base": "release"}])
+def test_a_blocked_heal_pr_the_expiry_never_closes_still_breaks_the_day(tmp_path, kw):
+    """Only a heal PR expire_heal_prs would close (ready, same repository, based on main) is Jr's to finish."""
+    gh = Gh([_labelled(2767, **kw)], comments={2767: [block(H1)]}, merged=merged_jr("espatlas-jr"))
+    assert "self-sufficient 0/7 days" in _day(_store(tmp_path), gh, 19)
