@@ -181,6 +181,22 @@ def test_the_default_openai_step_runs_the_touched_python_tests_keyless_then_call
     assert out["failures"] == [{"provider": "openai", "model": "m", "kind": "timeout", "detail": ""}]
 
 
+def test_the_keyless_tests_import_the_heads_api_and_cli_never_an_installed_copy(tmp_path):
+    """#2827's review, 2026-12-14: the runner's review interpreter held a copy of esp_atlas_api installed on
+    2026-12-01 (no `tested` field), and the head's API tests failed against it with KeyError: 'tested'."""
+    w = tmp_path / "wt"
+    for pkg in ("api/src/esp_atlas_api", "cli/src/esp_atlas_cli"):
+        (w / "apps" / pkg).mkdir(parents=True)
+        (w / "apps" / pkg / "__init__.py").write_text("")
+    (w / "apps" / "api" / "tests").mkdir()
+    (w / "apps" / "api" / "tests" / "test_where.py").write_text(
+        "import os, esp_atlas_api, esp_atlas_cli\n\ndef test_the_heads_packages():\n"
+        "    for m in (esp_atlas_api, esp_atlas_cli):\n"
+        "        assert os.path.realpath(m.__file__).startswith(os.path.realpath(os.getcwd())), m.__file__\n")
+    out = ar.keyless_tests(sys.executable, w, ["apps/api/tests/test_where.py"], {"PATH": os.environ["PATH"]})
+    assert "exit 0" in out and "1 passed" in out, out
+
+
 def test_the_default_step_is_off_when_openai_is_not_first_in_the_policy(wt, tmp_path):
     step = ar.make_model_review(gh=PrGh(), slug="o/r", python=sys.executable, contract="C", env={},
                                 lanes_run=lambda *a, **k: pytest.fail("called"),

@@ -405,7 +405,9 @@ def keyless_tests(python: str, wt: Path, files: list[str], env: dict) -> str:
     if not files:
         return "(no Python test file changed at this head)"
     cenv = {k: str(env[k]) for k in ("PATH", "HOME", "LANG", "LC_ALL") if env.get(k)}
-    cenv.update({"PYTHONPATH": "apps/core/src:jr:scripts", "PYTHONDONTWRITEBYTECODE": "1"})
+    # the head's own packages first: an installed copy in the interpreter is older than the PR (2026-12-14: #2827's
+    # API tests failed with KeyError: 'tested' against an esp_atlas_api installed on 2026-12-01)
+    cenv.update({"PYTHONPATH": "apps/core/src:apps/api/src:apps/cli/src:jr:scripts", "PYTHONDONTWRITEBYTECODE": "1"})
     head = f"$ python -m pytest -q {' '.join(files)}"
     try:
         p = subprocess.run([python, "-m", "pytest", "-q", "-p", "no:cacheprovider", *files], cwd=wt, env=cenv,
