@@ -52,6 +52,7 @@ KIND_RESOLVER_LIVE = "resolver_live"       # resolver work: boards of the vendor
 KIND_CATALOG_SOURCE = "catalog_source"     # dead-source work: every cited url of the record answers ALIVE at the merge
 COVERED_GAP = "COVERED_OK"
 SOURCE_PAM = "pam_feed"
+SOURCE_GSC = "gsc_query"                   # an UNRESOLVED Search Console term (jr/demand_broker.py GSC_SOURCE)
 SOURCE_QUOTE = "quote_check"               # scripts/check_quotes.py's FAIL on a record of main (daily report)
 SOURCE_RESOLVER = "gauge_gap"              # the data gauge's vendor × field gap (daily resolver report): CODE work, never a record
 SOURCE_UNIVERSE = "board_universe"         # a registry board the catalog lacks (data/board_universe.json, jr/universe_leads.py)
@@ -706,6 +707,7 @@ def plan_work(queue: dict, receipts: list[dict], today: str, *, remote_complete:
     startable.sort(key=lambda cw: (cw[1].branch not in prefer, cw[1].source == SOURCE_PAM,
                                   cw[1].phase != PHASE_AUTHOR,  # search demand before market leads
                                   -_resolver_missing(cw[0]),    # resolver gaps: most boards missing first
+                                  -_gsc_impressions(cw[0]),     # search demand: most GSC impressions first
                                   _universe_unbranded(cw[0])))  # universe leads: a catalog brand's first
     return named(Plan(START, startable[0][1], reason="new work"))
 
@@ -717,6 +719,15 @@ def _resolver_missing(candidate: dict) -> int:
     prov = candidate.get("resolver") if candidate.get("source") == SOURCE_RESOLVER else None
     missing = prov.get("missing") if isinstance(prov, dict) else None
     return missing if isinstance(missing, int) and not isinstance(missing, bool) else 0
+
+
+def _gsc_impressions(candidate: dict) -> int:
+    """A GSC demand item's impressions (its `metrics`, GSC's own units), 0 for any other source. Without it the search
+    class started items in term order: on 2026-12-14 "esp 32 s31" (12 impressions) went before "esp32 firmware list"
+    (28), and "esp32 groovebox" waited 12 snapshots behind names earlier in the alphabet."""
+    metrics = candidate.get("metrics") if candidate.get("source") == SOURCE_GSC else None
+    value = metrics.get("impressions") if isinstance(metrics, dict) else None
+    return int(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else 0
 
 
 def _universe_unbranded(candidate: dict) -> bool:
