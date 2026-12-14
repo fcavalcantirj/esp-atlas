@@ -2730,7 +2730,7 @@
   "fix-d9f7418f5b9e0528ce1f0b4b": {
    "term": "quote fix adafruit-feather-esp32-s2-tft",
    "source": "quote_check",
-   "status": "new",
+   "status": "validated",
    "first_seen": "2026-12-13",
    "history": [],
    "linked_work": [],
@@ -2751,6 +2751,22 @@
      "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset"
     ],
     "report_date": "2026-12-13"
+   },
+   "validation": {
+    "verified_on": "2026-12-14",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "demand-work-executor fix-d9f7418f5b9e0528ce1f0b4b 2026-12-14",
+    "primary_sources": [
+     "https://www.adafruit.com/product/5300",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts"
+    ],
+    "expected_ids": [
+     "adafruit-feather-esp32-s2-tft"
+    ],
+    "notes": "The failing span was not a quote: the inch mark in 1.14\" inside a single-quoted note opened a false double-quoted span. Rewritten as 1.14-inch; the real vendor quote ('bright and colorful display with ST7789 chipset that can be viewed at any angle') PASSes against adafruit.com/product/5300.",
+    "identity_verified": true,
+    "term_key": "quote fix adafruit feather esp32 s2 tft"
    }
   }
  }
