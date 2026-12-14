@@ -3948,7 +3948,7 @@
    "branch": "jr/research-ddfa9eef714ba5a6",
    "term": "esp 32 s31",
    "phase": "research",
-   "state": "reserved",
+   "state": "rejected",
    "started_on": "2026-12-14",
    "source": "gsc_query",
    "linked_work": [],
@@ -3970,7 +3970,15 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-12-14"
+   "last_attempt_on": "2026-12-14",
+   "resolution": {
+    "status": "rejected",
+    "reason": "already catalogued as esp32-s31: the 2026-12-14 snapshot lists https://esp-atlas.com/parts/esp32-s31 as the landing page for 'esp 32 s31'; data/socs/esp32-s31/chip.md identifies the Espressif SoC and cites its product page (https://www.espressif.com/en/products/socs/esp32-s31) and datasheet (https://documentation.espressif.com/esp32-s31_datasheet_en.html), and the query names no board model.",
+    "closed_on": "2026-12-14",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
+   }
   },
   {
    "key": "resolver-906d1e69dc72ee70e4abcd8b",

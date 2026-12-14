@@ -2809,6 +2809,37 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "esp 32 s31": {
+   "term": "esp 32 s31",
+   "status": "closed",
+   "source": "gsc_query",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "window": {
+    "start": "2026-11-15",
+    "end": "2026-12-12"
+   },
+   "metrics": {
+    "impressions": 12,
+    "position": 9.5
+   },
+   "linked_work": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-14",
+     "resolution": "rejected",
+     "work": "ddfa9eef714ba5a6",
+     "reason": "already catalogued as esp32-s31: the 2026-12-14 snapshot lists https://esp-atlas.com/parts/esp32-s31 as the landing page for 'esp 32 s31'; data/socs/esp32-s31/chip.md identifies the Espressif SoC and cites its product page (https://www.espressif.com/en/products/socs/esp32-s31) and datasheet (https://documentation.espressif.com/esp32-s31_datasheet_en.html), and the query names no board model."
+    }
+   ],
+   "outcome": {
+    "status": "rejected",
+    "reason": "already catalogued as esp32-s31: the 2026-12-14 snapshot lists https://esp-atlas.com/parts/esp32-s31 as the landing page for 'esp 32 s31'; data/socs/esp32-s31/chip.md identifies the Espressif SoC and cites its product page (https://www.espressif.com/en/products/socs/esp32-s31) and datasheet (https://documentation.espressif.com/esp32-s31_datasheet_en.html), and the query names no board model."
+   },
+   "closed_on": "2026-12-14",
+   "snapshot": "docs/demand/2026-12-14.json"
   }
  }
 }
