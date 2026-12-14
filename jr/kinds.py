@@ -14,7 +14,7 @@ Slice 1 records TODAY's behaviour; it decides nothing new. Stdlib only: the trus
   resolver    jr/research-resolver-<24 hex> (code)          code_automerge, JR_CODE_AUTOMERGE            none
   research    jr/research-<key>             (routed)        demand_automerge, JR_DEMAND_AUTOMERGE        none
   demand      jr/demand-<date>              (routed)        demand_automerge, JR_DEMAND_AUTOMERGE        none
-  heal        jr/heal-<id>                  (routed)        code_automerge, JR_CODE_AUTOMERGE            none
+  heal        jr/heal-<id>                  (routed)        code_automerge, JR_CODE_AUTOMERGE            48 h
   quarantine  jr/quarantine-<stamp>         jr-quarantine   build_target_automerge, JR_TICK_AUTOMERGE    6 h
   lab         jr/lab-<stamp>                jr-data         lab_automerge, JR_LAB                        6 h
 
@@ -75,7 +75,9 @@ KINDS: dict[str, Kind] = {k.name: k for k in (
          "JR_DEMAND_AUTOMERGE", None),
     Kind("demand", re.compile(r"jr/demand-[A-Za-z0-9._-]+"), DEMAND_PREFIX, None, "demand_automerge",
          "JR_DEMAND_AUTOMERGE", None),
-    Kind("heal", re.compile(r"jr/heal-[A-Za-z0-9._-]+"), HEAL_PREFIX, None, "code_automerge", "JR_CODE_AUTOMERGE", None),
+    # a heal PR the agent review has not passed at its head is closed as a timeout after 48 h (jr/chores.py
+    # expire_heal_prs, 2026-12-13: #2767 and #2773 sat BLOCKed with nothing ever closing them)
+    Kind("heal", re.compile(r"jr/heal-[A-Za-z0-9._-]+"), HEAL_PREFIX, None, "code_automerge", "JR_CODE_AUTOMERGE", 48),
     # the hardware lab's results (docs/handovers/2026-11-30-jr-hardware-lab): tested + its rail on existing recipes and
     # the logs under docs/lab/, each re-checked by scripts/check_lab.py from main's code before a merge
     Kind("lab", re.compile(rf"jr/lab-{_STAMP}"), LAB_PREFIX, DATA_LABEL, "lab_automerge", "JR_LAB", 6),
