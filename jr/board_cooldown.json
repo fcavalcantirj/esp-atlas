@@ -285,6 +285,19 @@
       "timestamp": "2026-12-13T14:01:00.670242+00:00",
       "url": "https://wiki.dfrobot.com/dfr0975"
     },
+    "firebeetle-esp32": {
+      "board": "firebeetle-esp32",
+      "expires": "2026-12-21T07:01:01.193880+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T07:01:01.193880+00:00",
+      "url": "https://wiki.dfrobot.com/dfr0478"
+    },
     "freenove-esp32-wrover": {
       "board": "freenove-esp32-wrover",
       "expires": "2026-12-19T02:00:59.882040+00:00",
@@ -641,6 +654,37 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-12T21:00:59.731485+00:00",
       "url": "https://www.wemos.cc/en/latest/d32/d32_pro.html"
+    },
+    "lolin-s2-mini": {
+      "board": "lolin-s2-mini",
+      "expires": "2026-12-21T07:01:01.193880+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T07:01:01.193880+00:00",
+      "url": "https://www.wemos.cc/en/latest/s2/s2_mini.html"
+    },
+    "lolin-s3-mini": {
+      "board": "lolin-s3-mini",
+      "expires": "2026-12-21T07:01:01.193880+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T07:01:01.193880+00:00",
+      "url": "https://www.wemos.cc/en/latest/s3/s3_mini.html"
     },
     "m5atom-lite": {
       "board": "m5atom-lite",
