@@ -1023,6 +1023,24 @@
       "timestamp": "2026-12-14T10:01:02.595331+00:00",
       "url": "https://learn.sparkfun.com/tutorials/iot-redboard-esp32-development-board-hookup-guide"
     },
+    "sparkfun-micromod-esp32-processor": {
+      "board": "sparkfun-micromod-esp32-processor",
+      "expires": "2026-12-21T11:00:59.706061+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T11:00:59.706061+00:00",
+      "url": "https://learn.sparkfun.com/tutorials/micromod-esp32-processor-board-hookup-guide"
+    },
     "sparkfun-thing-plus-esp32-s2-wroom": {
       "board": "sparkfun-thing-plus-esp32-s2-wroom",
       "expires": "2026-12-21T01:00:59.736813+00:00",
@@ -1040,6 +1058,32 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-14T01:00:59.736813+00:00",
       "url": "https://learn.sparkfun.com/tutorials/esp32-s2-thing-plus-hookup-guide"
+    },
+    "sparkfun-thing-plus-esp32-s3": {
+      "board": "sparkfun-thing-plus-esp32-s3",
+      "expires": "2026-12-21T11:00:59.706061+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-14T11:00:59.706061+00:00",
+      "url": null
+    },
+    "um-feathers3": {
+      "board": "um-feathers3",
+      "expires": "2026-12-21T11:00:59.706061+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T11:00:59.706061+00:00",
+      "url": "https://esp32s3.com/feathers3.html"
     },
     "um-nanos3": {
       "board": "um-nanos3",
