@@ -27,21 +27,25 @@ notes:
 - 'flash_mb=8 QUOTED: guide states "8 MB of Flash memory". psram_mb=2 QUOTED: guide
   states "2 MB of PSRAM".'
 - 'Battery input pads on underside with diode protection for external packs up to
-  6V; no onboard charging. QUOTED: "Battery input pads on underside with diode
-  protection for external battery packs up to 6V input".'
+  6V; no onboard charging. QUOTED: "Battery input pads on underside with diode protection
+  for external battery packs up to 6V input".'
 - 'usb.bridge/usb_serial: this plain-ESP32 board has no native USB, so it flashes
   over a USB-serial bridge; the pinouts page documents two production variants --
   QUOTED "The CH9102F USB to serial converter can handle 50bps to 4Mbps max rate."
   and "The CP2102N USB to serial converter can handle 3 mbps max rate." Because the
   fitted chip varies by run, usb_serial is recorded as usb-uart-bridge-unspecified.'
-- 'io.gpio_exposed=11 QUOTED: pinouts page states "There are eleven GPIO pins
-  broken out to pads." (gpio_free omitted -- no vendor-printed free count and not
-  derived here).'
-- 'extras QUOTED: "Built-in RGB NeoPixel LED with power control" and "STEMMA QT
-  plug-n-play connector".'
+- 'io.gpio_exposed=11 QUOTED: pinouts page states "There are eleven GPIO pins broken
+  out to pads." (gpio_free omitted -- no vendor-printed free count and not derived
+  here).'
+- 'extras QUOTED: "Built-in RGB NeoPixel LED with power control" and "STEMMA QT plug-n-play
+  connector".'
 getting_started: https://learn.adafruit.com/adafruit-qt-py-esp32-pico
 images:
   pinout: https://cdn-learn.adafruit.com/assets/assets/000/112/309/medium800/adafruit_products_Adafruit_QT_Py_ESP32-Pico_Pinout.png?1654628457
+dimensions_mm:
+- 22.0
+- 17.9
+- 5.9
 sources:
 - field: '*'
   url: https://learn.adafruit.com/adafruit-qt-py-esp32-pico
@@ -61,6 +65,9 @@ sources:
 - field: images.pinout
   url: https://cdn-learn.adafruit.com/assets/assets/000/112/309/medium800/adafruit_products_Adafruit_QT_Py_ESP32-Pico_Pinout.png?1654628457
   verified: '2026-09-30'
+- field: dimensions_mm
+  url: https://www.adafruit.com/product/5395
+  verified: '2026-12-14'
 ---
 
 # Adafruit QT Py ESP32 Pico
