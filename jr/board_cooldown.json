@@ -857,9 +857,36 @@
       "timestamp": "2026-12-12T16:00:59.636599+00:00",
       "url": "https://docs.m5stack.com/en/core/core2_for_aws"
     },
+    "m5stack-core2": {
+      "board": "m5stack-core2",
+      "expires": "2026-12-21T09:01:05.883769+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T09:01:05.883769+00:00",
+      "url": "https://docs.m5stack.com/en/core/core2"
+    },
+    "m5stack-cores3": {
+      "board": "m5stack-cores3",
+      "expires": "2026-12-21T09:01:05.883769+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "corroboration_only",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T09:01:05.883769+00:00",
+      "url": "https://docs.m5stack.com/en/core/CoreS3"
+    },
     "m5stack-fire": {
       "board": "m5stack-fire",
-      "expires": "2026-12-14T09:00:59.789042+00:00",
+      "expires": "2026-12-21T09:01:05.883769+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -872,7 +899,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T09:00:59.789042+00:00",
+      "timestamp": "2026-12-14T09:01:05.883769+00:00",
       "url": "https://docs.m5stack.com/en/core/fire"
     },
     "m5stamp-c3": {
@@ -919,24 +946,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-13T11:00:59.989891+00:00",
       "url": "https://docs.m5stack.com/en/core/m5stickc"
-    },
-    "m5stick-cplus": {
-      "board": "m5stick-cplus",
-      "expires": "2026-12-14T09:00:59.789042+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T09:00:59.789042+00:00",
-      "url": "https://docs.m5stack.com/en/core/m5stickc_plus"
     },
     "m5stick-cplus2": {
       "board": "m5stick-cplus2",
