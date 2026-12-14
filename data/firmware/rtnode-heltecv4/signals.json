@@ -1,0 +1,482 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-12-14",
+ "notes": [],
+ "ref": "main",
+ "repo": "jrl290/RTNode-HeltecV4",
+ "resolved": {
+  "boards": [
+   "adafruit-huzzah32-esp32-feather",
+   "heltec-wifi-lora-32-v3",
+   "heltec-wifi-lora-32-v4",
+   "lilygo-t-beam",
+   "lilygo-t-deck",
+   "xiao-esp32s3"
+  ],
+  "socs": [
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "esp32-s3-devkitc-1",
+   "esp32dev",
+   "heltec_wifi_lora_32_V2",
+   "lilygo-t3-s3",
+   "nrf52840_dk_adafruit",
+   "rak4630",
+   "rtnode_heltec_v4",
+   "rtnode_heltec_v4_merged",
+   "rtnode_heltec_v4_r8",
+   "rtnode_heltec_v4_r8_merged",
+   "ttgo-lora32-v1",
+   "ttgo-lora32-v2",
+   "ttgo-lora32-v21"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "rtnode_heltec_v4.bin",
+    "release": "v1.0.56"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "rtnode_heltec_v4",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/releases/download/v1.0.56/rtnode_heltec_v4.bin"
+  },
+  {
+   "extra": {
+    "asset": "rtnode_heltec_v4_merged.bin",
+    "release": "v1.0.56"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "rtnode_heltec_v4_merged",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/releases/download/v1.0.56/rtnode_heltec_v4_merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "rtnode_heltec_v4_r8.bin",
+    "release": "v1.0.56"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "rtnode_heltec_v4_r8",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/releases/download/v1.0.56/rtnode_heltec_v4_r8.bin"
+  },
+  {
+   "extra": {
+    "asset": "rtnode_heltec_v4_r8_merged.bin",
+    "release": "v1.0.56"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "rtnode_heltec_v4_r8_merged",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/releases/download/v1.0.56/rtnode_heltec_v4_r8_merged.bin"
+  },
+  {
+   "extra": {
+    "env": "rnode-ng-20",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 55,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v2",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L55"
+  },
+  {
+   "extra": {
+    "env": "rnode-ng-21",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 69,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v21",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L69"
+  },
+  {
+   "extra": {
+    "env": "ttgo-t-beam",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 83,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-t-beam",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L83"
+  },
+  {
+   "extra": {
+    "env": "ttgo-t-beam-sx1262",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 96,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-t-beam",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L96"
+  },
+  {
+   "extra": {
+    "env": "ttgo-t-beam-supreme",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 110,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-t-beam",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L110"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t3-s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 126,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo-t3-s3",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L126"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t3-s3-sx127x",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 140,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo-t3-s3",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L140"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t3-s3-sx1280-pa",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 154,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo-t3-s3",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L154"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-deck",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 168,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L168"
+  },
+  {
+   "extra": {
+    "env": "ttgo-lora32-v1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 195,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v1",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L195"
+  },
+  {
+   "extra": {
+    "env": "ttgo-lora32-v2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 208,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v2",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L208"
+  },
+  {
+   "extra": {
+    "env": "ttgo-lora32-v2-extled",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 221,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v2",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L221"
+  },
+  {
+   "extra": {
+    "env": "ttgo-lora32-v21",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 235,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v21",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L235"
+  },
+  {
+   "extra": {
+    "env": "ttgo-lora32-v21-extled",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 248,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v21",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L248"
+  },
+  {
+   "extra": {
+    "env": "ttgo-lora32-v21-tcxo",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 262,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v21",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L262"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 276,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V2",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L276"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V2-extled",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 289,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V2",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L289"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 303,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L303"
+  },
+  {
+   "extra": {
+    "env": "rtnode_heltec_v3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 316,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L316"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V4",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 353,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L353"
+  },
+  {
+   "extra": {
+    "env": "rtnode_heltec_v4",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 367,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L367"
+  },
+  {
+   "extra": {
+    "env": "rtnode_heltec_v4_r8",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 367,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L367"
+  },
+  {
+   "extra": {
+    "env": "rtnode_heltec_v4_bench",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 367,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L367"
+  },
+  {
+   "extra": {
+    "env": "rtnode_heltec_v4_bench_advert",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 367,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L367"
+  },
+  {
+   "extra": {
+    "env": "featheresp32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 447,
+   "rank": 2,
+   "soc": null,
+   "token": "featheresp32",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L447"
+  },
+  {
+   "extra": {
+    "env": "seeed_xiao_esp32s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 460,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L460"
+  },
+  {
+   "extra": {
+    "env": "generic-esp32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 473,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L473"
+  },
+  {
+   "extra": {
+    "env": "wiscore_rak4631",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 486,
+   "rank": 2,
+   "soc": null,
+   "token": "rak4630",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L486"
+  },
+  {
+   "extra": {
+    "env": "ttgo-t-beam-local",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 505,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-t-beam",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L505"
+  },
+  {
+   "extra": {
+    "env": "ttgo-lora32-v21-local",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 524,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v21",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L524"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V4-local",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 539,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L539"
+  },
+  {
+   "extra": {
+    "env": "wiscore_rak4631-local",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 554,
+   "rank": 2,
+   "soc": null,
+   "token": "rak4630",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L554"
+  },
+  {
+   "extra": {
+    "env": "heltec_t114_local",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 576,
+   "rank": 2,
+   "soc": null,
+   "token": "nrf52840_dk_adafruit",
+   "url": "https://github.com/jrl290/RTNode-HeltecV4/blob/main/platformio.ini#L576"
+  }
+ ]
+}
