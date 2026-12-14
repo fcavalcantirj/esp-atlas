@@ -2726,6 +2726,32 @@
    },
    "closed_on": "2026-11-10",
    "snapshot": "docs/demand/2026-11-10.json"
+  },
+  "fix-d9f7418f5b9e0528ce1f0b4b": {
+   "term": "quote fix adafruit-feather-esp32-s2-tft",
+   "source": "quote_check",
+   "status": "new",
+   "first_seen": "2026-12-13",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md",
+    "id": "adafruit-feather-esp32-s2-tft",
+    "quotes": [
+     "IPS TFT, 240x135 pixels, ST7789 chipset (vendor:"
+    ],
+    "urls": [
+     "https://www.adafruit.com/product/5300",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/overview",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather",
+     "https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset"
+    ],
+    "report_date": "2026-12-13"
+   }
   }
  }
 }
