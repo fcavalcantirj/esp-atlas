@@ -49,19 +49,6 @@
       "timestamp": "2026-12-07T05:00:59.336784+00:00",
       "url": "https://www.adafruit.com/product/5323"
     },
-    "adafruit-feather-esp32-s3-reverse-tft": {
-      "board": "adafruit-feather-esp32-s3-reverse-tft",
-      "expires": "2026-12-14T00:01:00.178188+00:00",
-      "field_reasons": {
-        "dimensions_mm": {
-          "product_page": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T00:01:00.178188+00:00",
-      "url": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather"
-    },
     "adafruit-funhouse": {
       "board": "adafruit-funhouse",
       "expires": "2026-12-17T22:00:59.709117+00:00",
@@ -79,28 +66,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-10T22:00:59.709117+00:00",
       "url": "https://www.adafruit.com/product/4985"
-    },
-    "adafruit-magtag": {
-      "board": "adafruit-magtag",
-      "expires": "2026-12-14T00:01:00.178188+00:00",
-      "field_reasons": {
-        "dimensions_mm": {
-          "product_page": "no_source_page",
-          "vendor": "doc_unreachable"
-        },
-        "images": {
-          "product_page": "no_source_page",
-          "vendor": "doc_unreachable"
-        },
-        "usb_serial": {
-          "boards_txt": "no_pattern_match",
-          "manifest": "no_pattern_match",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-07T00:01:00.178188+00:00",
-      "url": null
     },
     "adafruit-matrixportal-s3": {
       "board": "adafruit-matrixportal-s3",
@@ -128,26 +93,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-13T04:00:59.669373+00:00",
       "url": "https://learn.adafruit.com/adafruit-metro-esp32-s3"
-    },
-    "adafruit-qt-py-esp32": {
-      "board": "adafruit-qt-py-esp32",
-      "expires": "2026-12-14T01:00:59.733223+00:00",
-      "field_reasons": {
-        "dimensions_mm": {
-          "vendor": "doc_unreachable"
-        },
-        "download_mode": {
-          "learn_factory_reset": "no_pattern_match",
-          "manifest": "field_absent",
-          "vendor": "doc_unreachable"
-        },
-        "images": {
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T01:00:59.733223+00:00",
-      "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-pico/factory-reset"
     },
     "adafruit-qualia-esp32-s3": {
       "board": "adafruit-qualia-esp32-s3",
@@ -892,6 +837,24 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-07T02:00:59.928022+00:00",
       "url": "https://learn.sparkfun.com/tutorials/micromod-esp32-processor-board-hookup-guide"
+    },
+    "sparkfun-thing-plus-esp32-s2-wroom": {
+      "board": "sparkfun-thing-plus-esp32-s2-wroom",
+      "expires": "2026-12-21T01:00:59.736813+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T01:00:59.736813+00:00",
+      "url": "https://learn.sparkfun.com/tutorials/esp32-s2-thing-plus-hookup-guide"
     },
     "um-nanos3": {
       "board": "um-nanos3",
