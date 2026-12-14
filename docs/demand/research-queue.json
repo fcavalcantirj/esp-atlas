@@ -2768,10 +2768,12 @@
   "universe-e45664fe17092568c4150771": {
    "term": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-13",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2821"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
