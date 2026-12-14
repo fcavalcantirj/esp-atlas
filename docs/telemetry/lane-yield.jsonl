@@ -4,3 +4,6 @@
 {"cohorts": 2, "impressions_14d": 0.0, "lane": "demand", "pages": 7, "per_page": 0.0, "source": "outcomes-2026-12-06.json", "week": "2026-W50"}
 {"cohorts": 5, "impressions_14d": 0.0, "lane": "grow", "pages": 86, "per_page": 0.0, "source": "outcomes-2026-12-06.json", "week": "2026-W50"}
 {"cohorts": 3, "impressions_14d": 0.0, "lane": "person", "pages": 28, "per_page": 0.0, "source": "outcomes-2026-12-06.json", "week": "2026-W50"}
+{"cohorts": 2, "impressions_14d": 19.0, "lane": "demand", "pages": 7, "per_page": 2.71, "source": "outcomes-2026-12-13.json", "week": "2026-W51"}
+{"cohorts": 5, "impressions_14d": 3982.1, "lane": "grow", "pages": 182, "per_page": 21.88, "source": "outcomes-2026-12-13.json", "week": "2026-W51"}
+{"cohorts": 5, "impressions_14d": 1620.0, "lane": "person", "pages": 87, "per_page": 18.62, "source": "outcomes-2026-12-13.json", "week": "2026-W51"}

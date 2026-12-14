@@ -3582,7 +3582,7 @@
    "branch": "jr/research-resolver-1997a1d71d2880b9ac97ba10",
    "term": "resolver adafruit dimensions_mm",
    "phase": "research",
-   "state": "reserved",
+   "state": "abandoned",
    "started_on": "2026-12-12",
    "source": "gauge_gap",
    "linked_work": [],
@@ -3636,6 +3636,14 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
+   },
+   "resolution": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-12)",
+    "closed_on": "2026-12-14",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
    }
   },
   {
@@ -3927,6 +3935,115 @@
    "provenance": {
     "snapshot": "data/board_universe.json",
     "opened_on": "2026-12-13",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "ddfa9eef714ba5a6",
+   "branch": "jr/research-ddfa9eef714ba5a6",
+   "term": "esp 32 s31",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-14",
+   "source": "gsc_query",
+   "linked_work": [],
+   "window": {
+    "start": "2026-11-15",
+    "end": "2026-12-12"
+   },
+   "metrics": {
+    "impressions": 12,
+    "position": 9.5
+   },
+   "provenance": {
+    "snapshot": "docs/demand/2026-12-14.json",
+    "opened_on": "2026-12-14",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "resolver-906d1e69dc72ee70e4abcd8b",
+   "branch": "jr/research-resolver-906d1e69dc72ee70e4abcd8b",
+   "term": "resolver espressif dimensions_mm",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-14",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "espressif",
+    "field": "dimensions_mm",
+    "missing": 17,
+    "records": 19,
+    "boards": [
+     "esp-wrover-kit",
+     "esp32-c3-devkitc-02",
+     "esp32-c3-devkitm-1",
+     "esp32-c5-devkitc-1",
+     "esp32-c6-devkitc-1",
+     "esp32-c6-devkitm-1",
+     "esp32-c61-devkitc-1",
+     "esp32-devkitc-v4",
+     "esp32-devkitm-1",
+     "esp32-ethernet-kit",
+     "esp32-h2-devkitm-1",
+     "esp32-lyrat",
+     "esp32-p4-function-ev-board",
+     "esp32-s2-devkitc-1",
+     "esp32-s2-saola-1",
+     "esp32-s3-devkitc-1",
+     "esp32-s3-devkitm-1"
+    ],
+    "report_date": "2026-12-14"
+   },
+   "candidate": {
+    "term": "resolver espressif dimensions_mm",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-12-14",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "espressif",
+     "field": "dimensions_mm",
+     "missing": 17,
+     "records": 19,
+     "boards": [
+      "esp-wrover-kit",
+      "esp32-c3-devkitc-02",
+      "esp32-c3-devkitm-1",
+      "esp32-c5-devkitc-1",
+      "esp32-c6-devkitc-1",
+      "esp32-c6-devkitm-1",
+      "esp32-c61-devkitc-1",
+      "esp32-devkitc-v4",
+      "esp32-devkitm-1",
+      "esp32-ethernet-kit",
+      "esp32-h2-devkitm-1",
+      "esp32-lyrat",
+      "esp32-p4-function-ev-board",
+      "esp32-s2-devkitc-1",
+      "esp32-s2-saola-1",
+      "esp32-s3-devkitc-1",
+      "esp32-s3-devkitm-1"
+     ],
+     "report_date": "2026-12-14"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-12-14",
     "status": "new",
     "remote": {
      "branch": false,

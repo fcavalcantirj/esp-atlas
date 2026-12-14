@@ -26,16 +26,16 @@ io:
     rail_ma_max: 500
 notes:
 - '4 MB flash (vendor overview: "4MB of flash")'
-- 'psram_mb OMITTED: the vendor page lists flash but does not state any PSRAM, so no
-  value is recorded (absence is neutral, not asserted as zero)'
+- 'psram_mb OMITTED: the vendor page lists flash but does not state any PSRAM, so
+  no value is recorded (absence is neutral, not asserted as zero)'
 - LiPoly charging and monitoring with the MAX17048; STEMMA QT I2C port; status NeoPixel;
   second low-quiescent LDO (vendor cites as low as 17uA deep sleep)
 - 'io.power_out QUOTED: vendor pinouts page states "These pins are the output from
   the 3.3V regulator, they can supply 500mA peak."'
 - 'usb_serial derived from usb.bridge (native) + soc usb.type serial-jtag: the ESP32-C6
   flashes over its built-in USB Serial/JTAG core, not a UART bridge. Vendor overview:
-  "It does have a ''built in'' USB Serial core that can be used for debugging, but it
-  cannot act like a mouse, keyboard, or disk drive" and "cannot run UF2"'
+  "It does have a ''built in'' USB Serial core that can be used for debugging, but
+  it cannot act like a mouse, keyboard, or disk drive" and "cannot run UF2"'
 - 'dimensions_mm OMITTED: no board dimensions stated on the vendor overview or pinouts
   pages'
 - 'io.gpio_exposed/gpio_free OMITTED: vendor pinouts page does not print an explicit
@@ -43,6 +43,7 @@ notes:
 getting_started: https://learn.adafruit.com/adafruit-esp32-c6-feather
 images:
   pinout: https://cdn-learn.adafruit.com/assets/assets/000/139/939/medium800/adafruit_products_Adafruit_Feather_ESP32-C6_PrettyPins_2.png?1758739123
+  photo: https://www.adafruit.com/images/480x360/5933-08.jpg
 sources:
 - field: '*'
   url: https://www.adafruit.com/product/5933
@@ -65,6 +66,9 @@ sources:
 - field: images.pinout
   url: https://cdn-learn.adafruit.com/assets/assets/000/139/939/medium800/adafruit_products_Adafruit_Feather_ESP32-C6_PrettyPins_2.png?1758739123
   verified: '2026-09-30'
+- field: images
+  url: https://www.adafruit.com/product/5933
+  verified: '2026-12-14'
 ---
 
 # Adafruit ESP32-C6 Feather
