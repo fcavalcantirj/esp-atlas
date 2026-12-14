@@ -8,7 +8,8 @@ verify_tested(head)        for a recipe whose `tested` is new or changed, from t
                            - the asset, re-fetched, hashes to `tested.sha256` and is a merged image for that board's chip
                              whose partition table fits its flash (jr/esp_image.validate_merged);
                            - the log, re-fetched from its immutable URL, names this recipe, this board and this sha256;
-                           - its first capture, re-judged by jr/lab/verdict.py, gives `tested.status`.
+                           - its first capture, re-judged by jr/lab/verdict.py, gives `tested.status`; for `broken`
+                             the log holds exactly a second capture, which re-judges as the broken signal too.
                            A composed `tested` (`installed_with`, SPEC-coverage-verification.md amendment 2026-12-14):
                            the board opts in (`compose_apps`) and `installed_with` is its listed parking image; the
                            recipe carries no flash rail; both files re-fetched hash to their records; the composition
@@ -207,16 +208,27 @@ def verify_tested(head: dict, *, boards: dict, fetch) -> dict:
     if not any(ln.startswith(f"# recipe {rid} board {head.get('board')} ") for ln in header) \
             or f"# sha256 {t['sha256']}" not in header:
         return {"id": rid, "result": FAIL, "problems": ["log: it does not name this recipe, board and sha256"]}
-    first = log.split(CAPTURE_SEPARATOR)[0].splitlines()
+    sections = [s.splitlines() for s in log.split(CAPTURE_SEPARATOR)]
+    first = sections[0]
     if composed_line is not None and next((ln for ln in first if ln.startswith("# composed ")), None) != composed_line:
         return {"id": rid, "result": FAIL,
                 "problems": ["log: its `# composed` line is not the composition re-made here from both files"]}
-    body = "\n".join(ln for ln in first if not ln.startswith("# "))
-    judged = verdict.judge_with_usb(body, first) if iw is not None else verdict.judge(body)
+
+    def rejudge(lines: list) -> dict:
+        body = "\n".join(ln for ln in lines if not ln.startswith("# "))
+        return verdict.judge_with_usb(body, lines) if iw is not None else verdict.judge(body)
+    judged = rejudge(first)
     if STATUS_OF.get(judged["verdict"]) != t["status"]:
         return {"id": rid, "result": FAIL,
                 "problems": [f"log: its capture is judged {judged['verdict']} ({'; '.join(judged['reasons'])[:120]}), "
                              f"not {t['status']}"]}
+    if t["status"] == "broken":
+        # `broken` needs a second flash that reproduces the failure: the runner writes exactly two captures for it
+        again = rejudge(sections[1]) if len(sections) == 2 else None
+        if again is None or again["verdict"] != verdict.BROKEN_SIGNAL:
+            seen = f"judged {again['verdict']}" if again else f"absent ({len(sections)} capture section(s))"
+            return {"id": rid, "result": FAIL,
+                    "problems": [f"log: its second capture is {seen}, so it does not reproduce the broken result"]}
     return {"id": rid, "result": PASS, "problems": []}
 
 

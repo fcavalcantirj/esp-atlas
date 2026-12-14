@@ -77,7 +77,9 @@ def test_a_broken_result_writes_tested_and_no_flash_path():
     assert "status: 'broken'" in head and "bin_url" not in head and "flash.bin_url" not in head
     assert head.count("- field: tested.") == 2 and "flash:\n  method: release-bin\n" in head       # the base's flash block untouched
     loop = (JR / "fixtures" / "lab" / "cardputer-adv-corrupted-bootloop.log").read_text()
-    log = log_text().replace("status boots resets 1", "status broken resets 24").replace(CLEAN, loop)
+    # the runner's shape for broken: the first capture, then the second flash's that reproduced it
+    log = log_text().replace("status boots resets 1", "status broken resets 24").replace(
+        CLEAN, loop + check_lab.CAPTURE_SEPARATOR + loop)
     r = check_lab.check_recipe(BASE, head, boards=BOARDS, fetch=lambda url: {ASSET: IMAGE, log_url: log.encode()}[url])
     assert r["result"] == check_lab.PASS, r
 

@@ -58,10 +58,26 @@ RAIL_ROW = f"- field: flash.bin_url\n  url: {ASSET}\n  verified: '2026-12-01'\n"
 BROKEN_NO_RAIL = HEAD.replace("status: boots", "status: broken").replace(RAIL, "").replace(RAIL_ROW, "")
 
 
+def broken_log(second=LOOP):
+    """The runner's log of a broken result: the first capture, then the second flash's (jr/lab/run.py `_write`)."""
+    return log_text("broken", capture=LOOP + check_lab.CAPTURE_SEPARATOR + second)
+
+
 def test_a_broken_record_passes_when_the_log_shows_the_loop():
     assert "bin_url" not in BROKEN_NO_RAIL.split("tested:")[0] and "flash.bin_url" not in BROKEN_NO_RAIL
-    r = check(head=BROKEN_NO_RAIL, table={ASSET: IMAGE, LOGURL: log_text("broken", capture=LOOP)})
+    r = check(head=BROKEN_NO_RAIL, table={ASSET: IMAGE, LOGURL: broken_log()})
     assert r["result"] == check_lab.PASS, r
+
+
+@pytest.mark.parametrize("log,why", [
+    (lambda: broken_log(second=CLEAN), "second capture"),          # the second flash booted: the runner says inconclusive
+    (lambda: log_text("broken", capture=LOOP), "second capture"),  # no second flash at all
+    (lambda: broken_log(second=LOOP + check_lab.CAPTURE_SEPARATOR + LOOP), "second capture"),  # not the runner's shape
+])
+def test_a_broken_record_needs_the_second_capture_to_reproduce_the_loop(log, why):
+    """SPEC-coverage-verification.md: `broken` needs a second flash that reproduces the failure (#2827's review)."""
+    r = check(head=BROKEN_NO_RAIL, table={ASSET: IMAGE, LOGURL: log()})
+    assert r["result"] == check_lab.FAIL and why in " ".join(r["problems"]), r
 
 
 def test_a_broken_record_that_carries_a_flash_path_fails_whoever_put_it_there():
@@ -69,11 +85,11 @@ def test_a_broken_record_that_carries_a_flash_path_fails_whoever_put_it_there():
     recipe's `status` only, so that is an install button for an image the lab watched boot-loop. The writer no longer
     adds the rail; this check refuses the head itself, a rail the lab added or one that was already there alike."""
     head = HEAD.replace("status: boots", "status: broken")                        # the lab's rail, matching the asset
-    r = check(head=head, table={ASSET: IMAGE, LOGURL: log_text("broken", capture=LOOP)})
+    r = check(head=head, table={ASSET: IMAGE, LOGURL: broken_log()})
     assert r["result"] == check_lab.FAIL and "broken result never carries a flash path" in r["problems"][0]
     already = BASE.replace("  method: release-bin\n", "  method: release-bin\n" + RAIL)   # a rail already on main
     head = BROKEN_NO_RAIL.replace("  method: release-bin\n", "  method: release-bin\n" + RAIL)
-    r = check(base=already, head=head, table={ASSET: IMAGE, LOGURL: log_text("broken", capture=LOOP)})
+    r = check(base=already, head=head, table={ASSET: IMAGE, LOGURL: broken_log()})
     assert r["result"] == check_lab.FAIL and "broken result never carries a flash path" in r["problems"][0]
 
 
@@ -275,6 +291,24 @@ def test_usb_lines_that_do_not_show_the_boot_fail_a_composed_boots():
     gone = TAKEOVER[:2] + [f"# usb t={t}.0 absent" for t in range(1, 31)]
     r = c_check(table={APP_URL: APP, PARK_URL: PARK, C_LOG: composed_log(usb=gone)})
     assert r["result"] == check_lab.FAIL and "log" in " ".join(r["problems"]), r
+
+
+USB_LOOP = (["# usb before 303a:1001 devnum 2", "# usb samples 30 every 1.0s for 30s"]
+            + [f"# usb t={t}.0 " + ("absent" if t % 2 else f"303a:474c devnum {3 + t}") for t in range(1, 31)])
+
+
+@pytest.mark.parametrize("second,result", [
+    (USB_LOOP, check_lab.PASS),                 # the second flash re-enumerated as often: reproduced
+    (TAKEOVER, check_lab.FAIL),                 # #2827's review: the second flash booted stably
+])
+def test_a_composed_broken_needs_the_second_captures_usb_lines_to_reproduce_the_loop(second, result):
+    head = composed_head().replace("  status: boots\n", "  status: broken\n")
+    log = composed_log(usb=USB_LOOP).replace("status boots", "status broken") + check_lab.CAPTURE_SEPARATOR \
+        + "\n".join(second) + "\n"
+    r = c_check(head=head, table={APP_URL: APP, PARK_URL: PARK, C_LOG: log})
+    assert r["result"] == result, r
+    if result == check_lab.FAIL:
+        assert "second capture" in " ".join(r["problems"]), r
 
 
 def test_the_usb_rule_is_never_read_for_a_merged_tested():
