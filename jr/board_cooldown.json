@@ -249,7 +249,7 @@
     },
     "adafruit-sparkle-motion-stick": {
       "board": "adafruit-sparkle-motion-stick",
-      "expires": "2026-12-14T17:00:59.697553+00:00",
+      "expires": "2026-12-21T17:00:59.757632+00:00",
       "field_reasons": {
         "dimensions_mm": {
           "product_page": "no_source_page",
@@ -261,7 +261,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T17:00:59.697553+00:00",
+      "timestamp": "2026-12-14T17:00:59.757632+00:00",
       "url": "https://learn.adafruit.com/adafruit-sparkle-motion-stick"
     },
     "beetle-esp32-c3": {
