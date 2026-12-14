@@ -1,74 +1,74 @@
 {
   "version": 1,
-  "generated": "2026-12-07",
+  "generated": "2026-12-14",
   "demand": {
-    "snapshot": "2026-12-06",
+    "snapshot": "2026-12-13",
     "window": {
-      "start": "2026-11-07",
-      "end": "2026-12-04"
+      "start": "2026-11-14",
+      "end": "2026-12-11"
     }
   },
   "stars_from": "runtime",
   "slots": [
     {
-      "id": "flipper-zero-esp32-adv",
-      "source": "search",
-      "value": 1496
-    },
-    {
       "id": "bruce",
       "source": "search",
-      "value": 1356
-    },
-    {
-      "id": "ruview",
-      "source": "stars",
-      "value": 106318
+      "value": 2136
     },
     {
       "id": "esp32marauder",
       "source": "search",
-      "value": 1348
+      "value": 1683
+    },
+    {
+      "id": "ruview",
+      "source": "stars",
+      "value": 107297
+    },
+    {
+      "id": "flipper-zero-esp32-adv",
+      "source": "search",
+      "value": 1404
     },
     {
       "id": "flipper-zero-meets-m5stack-cardputer",
       "source": "search",
-      "value": 1045
+      "value": 1348
     },
     {
       "id": "xiaozhi-esp32",
       "source": "stars",
-      "value": 34267
-    },
-    {
-      "id": "area512",
-      "source": "search",
-      "value": 505
+      "value": 34571
     },
     {
       "id": "cathack",
       "source": "search",
-      "value": 459
-    },
-    {
-      "id": "tasmota",
-      "source": "stars",
-      "value": 25062
-    },
-    {
-      "id": "meshcore-cardputer-adv",
-      "source": "search",
-      "value": 414
+      "value": 583
     },
     {
       "id": "nerdminer-v2",
       "source": "search",
-      "value": 397
+      "value": 548
+    },
+    {
+      "id": "tasmota",
+      "source": "stars",
+      "value": 25082
+    },
+    {
+      "id": "area512",
+      "source": "search",
+      "value": 545
+    },
+    {
+      "id": "esphome",
+      "source": "search",
+      "value": 503
     },
     {
       "id": "wled",
       "source": "stars",
-      "value": 19175
+      "value": 19221
     }
   ]
 }
