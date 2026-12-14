@@ -947,6 +947,24 @@
       "timestamp": "2026-12-13T11:00:59.989891+00:00",
       "url": "https://docs.m5stack.com/en/core/m5stickc"
     },
+    "m5stick-cplus": {
+      "board": "m5stick-cplus",
+      "expires": "2026-12-21T10:01:02.595331+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T10:01:02.595331+00:00",
+      "url": "https://docs.m5stack.com/en/core/m5stickc_plus"
+    },
     "m5stick-cplus2": {
       "board": "m5stick-cplus2",
       "expires": "2026-12-20T12:00:59.983096+00:00",
@@ -973,6 +991,37 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-12T19:01:00.156620+00:00",
       "url": "https://docs.m5stack.com/en/core/StickS3"
+    },
+    "sparkfun-esp32-thing": {
+      "board": "sparkfun-esp32-thing",
+      "expires": "2026-12-21T10:01:02.595331+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T10:01:02.595331+00:00",
+      "url": "https://learn.sparkfun.com/tutorials/esp32-thing-hookup-guide"
+    },
+    "sparkfun-iot-redboard-esp32": {
+      "board": "sparkfun-iot-redboard-esp32",
+      "expires": "2026-12-21T10:01:02.595331+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T10:01:02.595331+00:00",
+      "url": "https://learn.sparkfun.com/tutorials/iot-redboard-esp32-development-board-hookup-guide"
     },
     "sparkfun-thing-plus-esp32-s2-wroom": {
       "board": "sparkfun-thing-plus-esp32-s2-wroom",
