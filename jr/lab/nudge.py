@@ -1,11 +1,17 @@
 """The lab's one-time operator nudge (jr/lab/nudge.py). A hermes `no_agent` job on the runner runs it and delivers its
-stdout (Telegram); it prints one line per board that became stranded since the last nudge, and nothing otherwise."""
+stdout (Telegram); it prints one line per board that became stranded since the last nudge, and nothing otherwise.
+A board an item left without its parking image (service.UNRESTORED) is told the person's one step: the service writes
+the parking image back itself once the board is in download mode."""
 from __future__ import annotations
 
 import argparse
 import json
 import sys
 from pathlib import Path
+
+UNRESTORED = "left the board without its parking image"     # service.UNRESTORED (this runs as a script: no import)
+SELF_RESTORE = ("hold G0 while plugging the board in; the lab writes its parking image back within the hour; if the "
+                "board is not back then, unplug it and plug it in once more")
 
 
 def lines(state: dict, boards: dict) -> list[str]:
@@ -17,9 +23,11 @@ def lines(state: dict, boards: dict) -> list[str]:
             continue
         b = by_serial.get(serial, {"board": "?"})
         why = (state.get("stranded_why") or {}).get(serial)
+        step = (f"To bring it back: {SELF_RESTORE}." if UNRESTORED in str(why or "") else
+                "Replug it or restore what is named; the lab resumes by itself once its full-flash backup and "
+                "parking firmware check out and the parking firmware boots again.")
         out.append(f"LAB needs a hand: {b['board']} (serial {serial}) stopped at {since}" + (f": {why}" if why else "")
-                   + ". Replug it or restore what is named; the lab resumes by itself once its full-flash backup and "
-                   "parking firmware check out and the parking firmware boots again.")
+                   + ". " + step)
         nudged[serial] = since
     return out
 

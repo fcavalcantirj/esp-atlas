@@ -9,8 +9,10 @@ it; record (`record`); publish boots/broken and mark the item published. A refus
 counts like an inconclusive run) or strands its board (no backup, no parking image) and waits BACKOFF_MIN. Errors back
 off from BACKOFF_MIN to BACKOFF_MAX. An item after which the parking image did not boot again (`operator`) is parked
 at once and strands its board with the item named: one strand per image, never PARK_AFTER runs (SPEC-coverage-
-verification.md, amendment 2026-12-14). State (stranded boards and why, parked and published items, inconclusive
-counts) lives in the runner's state directory, never in the repo.
+verification.md, amendment 2026-12-14). Once a person has put that board in download mode, its canary writes the
+parking image back itself (at most once per RESTORE_EVERY per board) before judging it. State (stranded boards and
+why, the last restore try, parked and published items, inconclusive counts) lives in the runner's state directory,
+never in the repo.
 Started by a systemd user service (RUNNER-STEPS, untracked).
 """
 from __future__ import annotations
@@ -18,11 +20,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 JR = Path(__file__).resolve().parents[1]
@@ -34,6 +37,8 @@ from lab import boards as lab_boards  # noqa: E402
 IDLE_SECONDS = 900
 BACKOFF_MIN, BACKOFF_MAX = 60, 3600
 PARK_AFTER = 2
+UNRESTORED = "left the board without its parking image"     # the strand reason the canary restores (nudge.py too)
+RESTORE_EVERY = timedelta(hours=1)                           # one parking flash per board per hour: bounded wear
 DEFAULT_STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "espatlas-jr" / "lab.json"
 
 
@@ -75,7 +80,7 @@ def record(state: dict, item: dict, res: dict, *, serial: str, now: str) -> None
     if op:                                  # parking did not come back after these bytes: one strand per image
         state.setdefault("parked", {})[item["recipe"]] = item["sha256"]
         state.setdefault("stranded", {})[serial] = now
-        why = f"{item['recipe']} left the board without its parking image: {op}"
+        why = f"{item['recipe']} {UNRESTORED}: {op}"
         state.setdefault("stranded_why", {})[serial] = why[:200]
     state["last"] = {"recipe": item["recipe"], "verdict": v, "at": now, "reason": str(res.get("reason") or "")[:200]}
 
@@ -85,14 +90,33 @@ def mark_published(state: dict, item: dict) -> None:
     state.setdefault("published", {})[item["recipe"]] = item["sha256"]
 
 
-def canary_ok(lab) -> bool:
+def canary_ok(lab, state: dict | None = None, *, now: datetime | None = None) -> bool:
     """A stranded board could run an item again: its full-flash backup and parking image pass run.py's checks (a
-    board refusal strands it too), and the parking image boots (a reset and a capture, no flash)."""
-    if not lab.fx.backup_ok(lab.b["serial"], lab.b["backup_sha256"]):
+    board refusal strands it too), and the parking image boots (a reset and a capture, no flash). A board an item
+    left without its parking image (UNRESTORED) gets the parking image written back first (run.py's _restore: the
+    ladder, the flash, the capture), at most once per RESTORE_EVERY (`restore_tried`); a person has to put it in
+    download mode for that flash to reach it, and the nudge says how."""
+    serial = lab.b["serial"]
+    if not lab.fx.backup_ok(serial, lab.b["backup_sha256"]):
         return False
     park, _why = lab._image(lab.b["parking"]["url"], lab.b["parking"]["sha256"])
     if park is None:
         return False
+    st = state if state is not None else {}
+    tried = (st.get("restore_tried") or {}).get(serial)
+    if now is not None and UNRESTORED in str((st.get("stranded_why") or {}).get(serial) or "") and (
+            tried is None or now - datetime.fromisoformat(tried.replace("Z", "+00:00")) >= RESTORE_EVERY):
+        st.setdefault("restore_tried", {})[serial] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        lab.work.mkdir(parents=True, exist_ok=True)
+        tmp = Path(tempfile.mkdtemp(prefix="lab-restore-", dir=lab.work))
+        try:
+            path = tmp / "parking.bin"
+            path.write_bytes(park)
+            del park
+            ok, _why = lab._canary(*lab._restore(path))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)                  # never keep a .bin
+        return bool(ok)
     ok, _why = lab._canary(*lab._boot())
     return bool(ok)
 
@@ -152,7 +176,7 @@ def one_pass(clone: Path, state: dict, env: dict, *, now: datetime) -> str:
         if b["serial"] in (state.get("stranded") or {}) and b["serial"] in present:
             fx = run.RealEffects(env, chip=lab_boards.chip_name(b), serial=b["serial"])
             lab = run.Lab(b, effects=fx, out=work / "o", work=work, env=env)
-            if canary_ok(lab):
+            if canary_ok(lab, state, now=now):
                 unstrand(state, b["serial"])
     pick = next_item(queue, doc, present=present, in_flight=in_flight_recipes(), state=state, done=feeder.done_on(clone))
     if pick is None:

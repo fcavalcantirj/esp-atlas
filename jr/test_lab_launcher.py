@@ -549,3 +549,95 @@ def test_a_composed_result_on_a_recipe_that_already_carries_a_rail_is_refused(tm
     parts = BASE.replace("  method: release-bin\n", f"  method: release-bin\n  parts:\n  - url: {APP_URL}\n    offset: '0x0'\n")
     with pytest.raises(publish.RailConflict, match="composed"):
         publish.apply_tested(parts, result, publish.log_url("a" * 40, result))
+
+
+# --- round 2: a board an item left without its parking image restores itself after the person's step ---------------
+# After G0 plus a replug the board sits in ROM download mode with the candidate still in flash: the stranded canary
+# writes the parking image back through _restore (at most once an hour), then judges it. Other strands never flash.
+from lab import nudge  # noqa: E402
+
+DOWNLOAD_MODE = "ESP-ROM:esp32s3-20210327\nrst:0x1 (POWERON),boot:0x0 (DOWNLOAD(USB/UART0))\nwaiting for download\n"
+UNRESTORED_WHY = ("m5cardputer-adv__fw left the board without its parking image: canary after: restore: the board's "
+                  "port did not come back")
+
+
+def _stranded(why=UNRESTORED_WHY, **extra):
+    return {"stranded": {SERIAL: "2026-12-15T05:10:00Z"}, "stranded_why": {SERIAL: why}, "parked": {}, **extra}
+
+
+def _lab(tmp_path, rig):
+    return run.Lab(composing_entry(), effects=rig, out=tmp_path / "o", work=tmp_path / "w", env={})
+
+
+T0 = datetime(2026, 12, 15, 9, 0, tzinfo=timezone.utc)
+
+
+def test_the_strand_reason_record_writes_is_the_one_the_canary_restores():
+    st = {"stranded": {}, "parked": {}, "inconclusive": {}}
+    service.record(st, APP_ITEM, {"verdict": "boots", "result": {"operator": "canary after: x"}}, serial=SERIAL,
+                   now="t1")
+    assert service.UNRESTORED in st["stranded_why"][SERIAL]
+
+
+def test_a_board_left_without_its_parking_image_gets_it_written_back_and_is_unstranded(tmp_path):
+    rig = Rig(tmp_path, [CLEAN])                                     # in download mode, the port is there
+    st = _stranded()
+    assert service.canary_ok(_lab(tmp_path, rig), st, now=T0) is True
+    assert rig.flashed == [("0x0", PARK_SHA)] and st["restore_tried"] == {SERIAL: "2026-12-15T09:00:00Z"}
+    assert not list((tmp_path / "w").rglob("*.bin"))                 # never keep a .bin
+
+
+def test_no_second_flash_within_the_hour_and_the_canary_still_resets_and_captures(tmp_path):
+    rig = Rig(tmp_path, [DOWNLOAD_MODE, DOWNLOAD_MODE, CLEAN])
+    st = _stranded()
+    lb = _lab(tmp_path, rig)
+    assert service.canary_ok(lb, st, now=T0) is False               # written back, the chip still in download mode
+    assert service.canary_ok(lb, st, now=datetime(2026, 12, 15, 9, 40, tzinfo=timezone.utc)) is False
+    assert rig.flashed == [("0x0", PARK_SHA)] and rig.resets == ["esptool_hard_reset"]    # 9:40: reset and capture
+    assert service.canary_ok(lb, st, now=datetime(2026, 12, 15, 10, 1, tzinfo=timezone.utc)) is True   # an hour on
+    assert rig.flashed == [("0x0", PARK_SHA)] * 2 and st["restore_tried"] == {SERIAL: "2026-12-15T10:01:00Z"}
+
+
+@pytest.mark.parametrize("why", ["canary before: capture: 0 chars in 30 s (is the port held in reset?)",
+                                 "no full-flash backup with the listed sha256 for this board", ""])
+def test_other_strand_reasons_are_never_flashed_by_the_canary(tmp_path, why):
+    rig = Rig(tmp_path, [CLEAN])
+    assert service.canary_ok(_lab(tmp_path, rig), _stranded(why=why), now=T0) is True
+    assert rig.flashed == [] and rig.resets == ["esptool_hard_reset"]
+
+
+def test_the_restore_waits_for_the_backup_and_parking_checks(tmp_path):
+    rig = Rig(tmp_path, [CLEAN], backup=False)
+    assert service.canary_ok(_lab(tmp_path, rig), _stranded(), now=T0) is False and rig.flashed == []
+    rig = Rig(tmp_path, [CLEAN], serve={PARK_URL: b"not the parking image"})
+    assert service.canary_ok(_lab(tmp_path, rig), _stranded(), now=T0) is False and rig.flashed == []
+
+
+def test_one_pass_unstrands_the_board_once_its_parking_image_is_back(tmp_path, monkeypatch):
+    rig = Rig(tmp_path, [CLEAN])
+    entry = composing_entry()
+    monkeypatch.setattr(run, "RealEffects", lambda env, chip, serial=None: rig)
+    monkeypatch.setattr(service.lab_boards, "load", lambda p: {"boards": [entry]})
+    (tmp_path / "docs" / "lab").mkdir(parents=True)
+    (tmp_path / "docs" / "lab" / "queue.json").write_text(json.dumps({"items": []}))
+    sd = tmp_path / "serial"
+    sd.mkdir()
+    (sd / entry["port_by_id"]).write_text("")
+    monkeypatch.setattr(service.subprocess, "run", lambda *a, **k: None)
+    monkeypatch.setattr(service, "in_flight_recipes", lambda: set())
+    monkeypatch.setattr(feeder, "done_on", lambda clone: set())
+    (tmp_path / "work").mkdir()
+    st = _stranded()
+    env = {"JR_LAB_SERIAL_DIR": str(sd), "JR_LAB_WORK": str(tmp_path / "work")}
+    assert service.one_pass(tmp_path, st, env, now=T0) == "idle"
+    assert st["stranded"] == {} and rig.flashed == [("0x0", PARK_SHA)]
+
+
+def test_the_nudge_states_the_persons_step_for_that_strand():
+    listed = {"boards": [{"serial": SERIAL, "board": "m5cardputer-adv"}]}
+    (line,) = nudge.lines({**_stranded(), "nudged": {}}, listed)
+    assert ("hold G0 while plugging the board in; the lab writes its parking image back within the hour; if the board "
+            "is not back then, unplug it and plug it in once more") in line
+    (other,) = nudge.lines({**_stranded(why="canary before: x"), "nudged": {}}, listed)
+    assert "hold G0" not in other and "Replug it or restore what is named" in other
+    assert nudge.UNRESTORED == service.UNRESTORED                    # the nudge runs as a script: its own copy

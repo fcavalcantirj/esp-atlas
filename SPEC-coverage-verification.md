@@ -146,6 +146,10 @@ refused `app_only` for that reason. This section says how the lab tests them wit
     IS that value (cite-or-omit, `esp_atlas_core.validate`).
   - The log names the composition and the composed sha256.
   - `resets` is the serial capture's `rst:` count, or the USB re-enumeration count when the USB rule below decides.
+  - The API's `RecipeTested` model carries `installed_with` (optional, `None` for a merged result), so the record and
+    its response say the same thing.
+  - The site shows no lab badge for a composed result: the badge's copy is the owner's, and it names the lab's own
+    serial capture, which may not be what decided a composed `boots`.
 - **No flash rail, ever, for a composed result.** The site's installer writes one image at one offset, so it cannot
   install the composition, and the app alone at the slot is not what the lab tested. The writer adds no rail. A recipe
   that already carries `flash.bin_url` or `flash.parts` is a named refusal (`RailConflict`). `scripts/check_lab.py`
@@ -191,7 +195,15 @@ refused `app_only` for that reason. This section says how the lab tests them wit
   Before parking is restored, a board whose by-id port is gone walks its ladder first.
 - **One strand per image, never a loop.** An item after which parking could not be restored is parked at once and named
   in the strand reason. Without that, `PARK_AFTER` would run it twice.
+- **The board restores itself after the person's step.** A board stranded with that reason ("left the board without
+  its parking image") has its parking image written back by the stranded canary: the reset ladder, the flash, the
+  capture. The canary does this only after the backup and parking-image checks pass, then judges the canary as usual.
+  It flashes at most once an hour per board (`restore_tried` in the runner's state), which bounds flash wear at a
+  15-minute pass. A board stranded for any other reason keeps the reset-and-capture canary and is never flashed by it.
 - **Residue, stated plainly.** An app that disables the USB-Serial/JTAG and ignores the touch needs a person. Espressif
   says download mode then needs GPIO0 low plus a reset. The Cardputer-ADV brings out neither G0 nor EN on a header: power
-  off, hold G0, connect. The existing nudge says so: replug it, restore what is named, and the lab resumes once the
-  parking image boots again.
+  off, hold G0, connect. The nudge for that strand says: "hold G0 while plugging the board in; the lab writes its
+  parking image back within the hour; if the board is not back then, unplug it and plug it in once more". The second
+  replug is there because, per Espressif's esptool docs on `--after`, the USB-Serial/JTAG takes RTS as a core reset that
+  does not re-sample the strapping pins, so a chip put in download mode by hand may stay there after the flash
+  ([advanced options](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/advanced-options.html)).
