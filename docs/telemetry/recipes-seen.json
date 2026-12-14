@@ -3,6 +3,7 @@
  "recipes": {
   "adafruit-feather-esp32-s3-tft__nightdriverstrip": "2026-11-10",
   "adafruit-huzzah32-esp32-feather__openmqttgateway": "2026-09-10",
+  "adafruit-huzzah32-esp32-feather__rtnode-heltecv4": "2026-12-14",
   "adafruit-matrixportal-s3__wled": "2026-08-24",
   "elecrow-crowpanel-esp32-s3-579-epaper__draftling": "2026-09-07",
   "esp32-c3-devkitm-1__nerdminer-v2": "2026-09-10",
@@ -46,6 +47,8 @@
   "heltec-wifi-lora-32-v3__esphome": "2026-08-24",
   "heltec-wifi-lora-32-v3__meshtastic": "2026-08-24",
   "heltec-wifi-lora-32-v3__nightdriverstrip": "2026-11-10",
+  "heltec-wifi-lora-32-v3__rtnode-heltecv4": "2026-12-14",
+  "heltec-wifi-lora-32-v4__rtnode-heltecv4": "2026-12-14",
   "heltec-wireless-paper__meshtastic": "2026-08-24",
   "heltec-wireless-tracker__meshtastic": "2026-08-24",
   "lcdwiki-es3c28p__bruce": "2026-11-12",
@@ -72,6 +75,7 @@
   "lilygo-t-deck__pisces-moon-os": "2026-11-30",
   "lilygo-t-deck__pyxis": "2026-09-02",
   "lilygo-t-deck__reticulum-tdeck": "2026-11-14",
+  "lilygo-t-deck__rtnode-heltecv4": "2026-12-14",
   "lilygo-t-deck__sigurdos-tdeck": "2026-11-15",
   "lilygo-t-deck__sondedeck": "2026-11-12",
   "lilygo-t-deck__t-deck": "2026-11-05",
@@ -406,6 +410,7 @@
   "xiao-esp32s3__esp32-bit-pirate": "2026-09-08",
   "xiao-esp32s3__flock-you": "2026-09-08",
   "xiao-esp32s3__ghostesp": "2026-10-19",
-  "xiao-esp32s3__meshtastic": "2026-08-24"
+  "xiao-esp32s3__meshtastic": "2026-08-24",
+  "xiao-esp32s3__rtnode-heltecv4": "2026-12-14"
  }
 }
