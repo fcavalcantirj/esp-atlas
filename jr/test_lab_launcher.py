@@ -489,6 +489,28 @@ def test_touch_1200_is_aimed_at_the_port_carrying_the_boards_serial(tmp_path, to
     assert fx.reset(jtag, "touch_1200") is True
 
 
+@pytest.mark.parametrize("back_at,came_back", [(3.0, True), (11.5, True), (12.5, False)])
+def test_touch_1200_waits_for_the_rom_port_past_its_two_second_settle(tmp_path, touch_serial, monkeypatch, back_at,
+                                                                       came_back):
+    """#2827's review asked: the ROM port back 3 s after the touch (the spike: within 4 s). The touch settles 2 s, then
+    port_present polls up to PORT_WAIT_SECONDS more, so the port counts until 2 + 10 s; later, the rung failed."""
+    sd = tmp_path / "by-id"
+    sd.mkdir()
+    jtag = "usb-Espressif_USB_JTAG_serial_debug_unit_70:AF:09:DF:B4:FC-if00"
+    (sd / "usb-Atomic_Creations_GLIDE_70AF09DFB4FC-if00").write_text("")
+    clock = [0.0]
+
+    def sleep(s):
+        clock[0] += s
+        if clock[0] >= back_at and not (sd / jtag).exists():
+            (sd / "usb-Atomic_Creations_GLIDE_70AF09DFB4FC-if00").unlink()
+            (sd / jtag).write_text("")                                     # the app let go, the ROM enumerated
+    monkeypatch.setattr(run.time, "sleep", sleep)
+    monkeypatch.setattr(run.time, "monotonic", lambda: clock[0])
+    fx = run.RealEffects({"JR_LAB_SERIAL_DIR": str(sd)}, chip="esp32s3", serial="70:AF:09:DF:B4:FC")
+    assert fx.reset(jtag, "touch_1200") is came_back
+
+
 def test_the_app_capture_follows_the_serial_and_samples_its_usb_device(tmp_path, monkeypatch):
     from test_lab_effects import FakeSerial
     FakeSerial.opened = []
