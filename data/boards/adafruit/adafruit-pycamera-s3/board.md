@@ -47,6 +47,10 @@ download_mode:
     button down. Don''t let go of it yet! Press and release the Reset button. You
     should still have the BOOT/DFU button pressed while you do this. Now you can release
     the BOOT/DFU button'
+dimensions_mm:
+- 63.6
+- 63.3
+- 13.0
 sources:
 - field: '*'
   url: https://learn.adafruit.com/adafruit-memento-camera-board
@@ -60,6 +64,9 @@ sources:
 - field: download_mode
   url: https://learn.adafruit.com/adafruit-memento-camera-board/factory-reset
   verified: '2026-12-06'
+- field: dimensions_mm
+  url: https://www.adafruit.com/product/5420
+  verified: '2026-12-14'
 ---
 
 # Adafruit pyCamera S3 (MEMENTO)
