@@ -157,8 +157,10 @@ def test_a_composed_item_is_kept_while_its_slot_holds_and_dropped_when_the_board
 
 
 class _Resp:
-    def __init__(self, url, body):
-        self.url, self.body = url, body
+    """An HTTP answer to a range request: 206 with the Content-Range the server served, or a 200 with the whole file."""
+    def __init__(self, url, body, *, status=206, content_range=None):
+        self.url, self.body, self.status = url, body, status
+        self.headers = {"Content-Range": content_range} if content_range else {}
 
     def __enter__(self):
         return self
@@ -178,7 +180,7 @@ def test_the_feed_reads_the_slot_with_one_range_request_on_the_table(monkeypatch
 
     def urlopen(req, timeout):
         seen.append(req.headers["Range"])
-        return _Resp(req.full_url, PARK[0x8000:0x8C00])
+        return _Resp(req.full_url, PARK[0x8000:0x8C00], content_range=f"bytes 32768-35839/{len(PARK)}")
     monkeypatch.setattr(feeder.urllib.request, "urlopen", urlopen)
     assert feeder.slot_http(PARK_URL) == {"offset": 0x10000, "size": 0x100000, "name": "factory"}
     assert seen == [f"bytes={0x8000}-{0x8000 + 0xC00 - 1}"]
@@ -188,6 +190,22 @@ def test_the_feed_reads_the_slot_with_one_range_request_on_the_table(monkeypatch
     monkeypatch.setattr(feeder.urllib.request, "urlopen", down)
     assert feeder.slot_http(PARK_URL) is None
     assert feeder.slot_http("https://evil.example/p.bin") is None
+
+
+@pytest.mark.parametrize("resp", [
+    lambda url: _Resp(url, PARK, status=200),                                         # #2827's review: Range ignored
+    lambda url: _Resp(url, PARK[0:0xC00], content_range=f"bytes 0-3071/{len(PARK)}"),  # another range than asked
+    lambda url: _Resp(url, PARK[0x8000:0x8C00]),                                      # a 206 that names no range
+])
+def test_bytes_that_are_not_the_requested_range_are_unreadable_never_a_table(monkeypatch, resp):
+    monkeypatch.setattr(feeder.urllib.request, "urlopen", lambda req, timeout: resp(req.full_url))
+    assert feeder.slot_http(PARK_URL) is None                                         # parking_unreadable: the next feed
+    assert feeder.probe_http(PARK_URL) == ("unreadable", None)                        # retries, never "no slot" / "app"
+
+
+def test_a_200_for_a_range_from_byte_0_is_those_bytes(monkeypatch):
+    monkeypatch.setattr(feeder.urllib.request, "urlopen", lambda req, timeout: _Resp(req.full_url, PARK, status=200))
+    assert feeder._range(PARK_URL, 0, 16) == PARK[:16]
 
 
 # --- the board list -----------------------------------------------------------------------------------------------

@@ -150,12 +150,19 @@ def write(path: Path, queue: dict) -> None:
 
 # --- the real inputs (the tick passes them) ---------------------------------------------------------------------
 def _range(url: str, start: int, n: int) -> bytes | None:
-    """n bytes from `start` of an allowlisted release asset (one range request), or None."""
+    """n bytes from `start` of an allowlisted release asset (one range request), or None. The bytes count only when
+    the answer says they start there: a 206 whose Content-Range begins at `start`, or a 200 (the whole file, the
+    Range ignored) for `start` 0. A 200 for a later range would hand back the file's first bytes."""
     from esp_atlas_core.flash import is_allowed_bin_url
     req = urllib.request.Request(url, headers={"Range": f"bytes={start}-{start + n - 1}", "User-Agent": "espatlas-jr-lab"})
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
-            return resp.read(n) if is_allowed_bin_url(resp.geturl()) else None
+            if not is_allowed_bin_url(resp.geturl()):
+                return None
+            status, served = getattr(resp, "status", None), str(resp.headers.get("Content-Range") or "")
+            if (status == 206 and served.startswith(f"bytes {start}-")) or (status == 200 and start == 0):
+                return resp.read(n)
+            return None
     except OSError:
         return None
 
