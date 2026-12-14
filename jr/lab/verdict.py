@@ -121,6 +121,11 @@ def judge_usb(lines) -> dict:
         return out(f"a disconnect at {gaps[0]:.1f} s after {dev0[0]}:{dev0[1]} enumerated at {t0:.1f} s")
     if samples[-1][0] < window - every:
         return out(f"the samples end at {samples[-1][0]:.1f} s, before the {window} s window")
+    # 0 disconnects holds only where the device was watched: a hole in the sampling (the capture descheduled) may hide one
+    times = [0.0] + [t for t, _dev in samples]
+    gap, at = max((b - a, a) for a, b in zip(times, times[1:]))
+    if gap > 2 * every:
+        return out(f"a {gap:.1f} s gap in the usb samples from {at:.1f} s, more than twice the declared {every:.1f} s")
     return {"verdict": BOOTS, "reenumerations": reenum,
             "reasons": [f"the board's serial under {dev0[0]}:{dev0[1]} from {t0:.1f} s to the end of the {window} s "
                         f"window, 0 disconnects, {reenum} re-enumeration(s)"]}

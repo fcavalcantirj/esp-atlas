@@ -231,6 +231,24 @@ def test_anything_else_is_inconclusive(before, samples, why):
     assert u["verdict"] == verdict.INCONCLUSIVE and any(why in r for r in u["reasons"]), u
 
 
+@pytest.mark.parametrize("samples", [
+    [(1.0, GLIDE), (30.0, GLIDE)],                                         # #2827's review: seen at 1 s, descheduled to 30 s
+    [(1.0, None)] + [(float(t), GLIDE) for t in range(2, 11)] + [(30.0, GLIDE)],   # a 20 s hole after the boot
+    [(5.0, GLIDE)] + [(float(t), GLIDE) for t in range(6, 31)],             # the first 5 s never sampled
+])
+def test_a_boots_needs_samples_at_the_declared_cadence_across_the_window(samples):
+    u = verdict.judge_usb(verdict.usb_block(JTAG, samples, every=1.0, window=30))
+    assert u["verdict"] == verdict.INCONCLUSIVE and any("gap" in r for r in u["reasons"]), u
+
+
+def test_a_late_sample_the_writer_catches_up_on_is_still_a_boots():
+    """capture_app keeps its schedule (`nxt += every`): a sample 0.6 s late is followed by one 0.4 s after it."""
+    samples = [(float(t), None if t <= 1 else GLIDE) for t in range(1, 31)]
+    samples[9] = (10.6, GLIDE)
+    u = verdict.judge_usb(verdict.usb_block(JTAG, samples, every=1.0, window=30))
+    assert u["verdict"] == verdict.BOOTS, u
+
+
 def test_loop_resets_re_enumerations_are_a_broken_signal():
     loop = [(float(t), None if t % 2 else ("303a", "474c", 3 + t)) for t in range(1, 31)]
     u = verdict.judge_usb(block(samples=loop))
