@@ -122,18 +122,32 @@ def stall_fingerprint(lane: str) -> str:
     return hashlib.sha256(f"stall\n{lane}".encode()).hexdigest()
 
 
+# A stalled BACKFILL lane is no heal incident (2026-12-13). The lane runs out of work, not out of code that runs:
+# stall:backfill fired twice (-4 Dec 11, -5 Dec 13), 82 boards tried and none grounded, and each heal wrote "no code
+# change" (#2767, BLOCKed). What would make it produce is a vendor x field extractor, which is exactly the work item
+# of the resolver demand class (jr/research_work.py, CLASS_RESOLVER: the data gauge's vendor x field gap). That class
+# is the exhausted backfill lane's one coding hand-off: two LLM lanes on one gap spend tokens twice. A stall incident
+# already live for such a lane still resolves when the lane produces (stall_watch).
+RESOLVER_HANDOFF_LANES = frozenset({"backfill"})
+
+
 def _per_lane(value, lane: str):
     """A stall field given per lane ({lane: v}: jr/yield_ledger.stall, each lane over its own window) or once."""
     return value.get(lane) if isinstance(value, dict) else value
 
 
 def stall_verdicts(stall: dict | None, stages: list[dict] | None = None, rejects: dict | None = None) -> list[Verdict]:
-    """One incident Verdict per stalled lane named by the tick's `stall` ({lanes, stall_ticks, yields})."""
+    """One incident Verdict per stalled lane named by the tick's `stall` ({lanes, stall_ticks, yields}), except the
+    lanes in RESOLVER_HANDOFF_LANES: a stalled backfill lane's coding hand-off is the resolver demand class
+    (jr/research_work.py, a vendor x field extractor from the gauge), never a heal incident. Firmware and topics are
+    unchanged."""
     if not isinstance(stall, dict) or not stall.get("lanes"):
         return []
     names = {"backfill": ("backfill",), "firmware": ("admit", "boardmap"), "topics": ("admit_topics",)}
     out = []
     for lane in stall["lanes"]:
+        if lane in RESOLVER_HANDOFF_LANES:
+            continue
         summaries = {s.get("name"): (s.get("summary") or "")[:400] for s in (stages or [])
                      if s.get("name") in names.get(lane, (lane,))}
         counts = {s.get("name"): dict(s.get("counts") or {}) for s in (stages or []) if s.get("name") in names.get(lane, (lane,))}

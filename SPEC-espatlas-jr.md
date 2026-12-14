@@ -476,7 +476,10 @@ to write them. The rule therefore becomes:
 4. **A stalled lane dispatches the coding agent.** Zero yield over the stall window (`jr/steering.json`),
    `scored_clean == 0` over the topics window, or an identical demand snapshot seven days running is an
    incident of kind `stall` in `jr/ci_watch.py`, claimed by the same heal launcher, same caps and `ack`,
-   same `jr-heal` review route; the prompt diagnoses from the yield rows first and fixes or reports.
+   same `jr-heal` review route; the prompt diagnoses from the yield rows first and fixes or reports. A stalled
+   **backfill** lane is no incident (2026-12-13): it has used up its worklist, and the code that would make it
+   produce, a vendor × field extractor, is the `resolver` demand class's work item (`jr/research_work.py`, from the
+   gauge), the lane's one coding hand-off; firmware and topics stalls stay heal incidents.
 5. **Humans hold kill switches and audit after the fact**: `jr/autonomy.json` (`demand_automerge`,
    `tick_automerge`, `code_automerge`, `stall_dispatch`; each turned on by a reviewed PR) + the matching
    repository/runner variables as instant kills (`JR_*=0`); every tick PR body ends with an **Autonomy
