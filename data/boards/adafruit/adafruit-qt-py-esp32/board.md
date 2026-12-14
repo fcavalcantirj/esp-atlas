@@ -42,6 +42,7 @@ notes:
 getting_started: https://learn.adafruit.com/adafruit-qt-py-esp32-pico
 images:
   pinout: https://cdn-learn.adafruit.com/assets/assets/000/112/309/medium800/adafruit_products_Adafruit_QT_Py_ESP32-Pico_Pinout.png?1654628457
+  photo: https://www.adafruit.com/images/480x360/5395-00.jpg
 dimensions_mm:
 - 22.0
 - 17.9
@@ -66,6 +67,9 @@ sources:
   url: https://cdn-learn.adafruit.com/assets/assets/000/112/309/medium800/adafruit_products_Adafruit_QT_Py_ESP32-Pico_Pinout.png?1654628457
   verified: '2026-09-30'
 - field: dimensions_mm
+  url: https://www.adafruit.com/product/5395
+  verified: '2026-12-14'
+- field: images
   url: https://www.adafruit.com/product/5395
   verified: '2026-12-14'
 ---
