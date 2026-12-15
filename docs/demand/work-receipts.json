@@ -4073,11 +4073,13 @@
    "key": "fix-014e436c819fc146a82685c1",
    "branch": "jr/research-fix-014e436c819fc146a82685c1",
    "term": "quote fix adafruit-itsybitsy-esp32",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-15",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2854"
+   ],
    "quote": {
     "record": "data/boards/adafruit/adafruit-itsybitsy-esp32/board.md",
     "id": "adafruit-itsybitsy-esp32",
@@ -4125,7 +4127,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-12-15"
+   "last_attempt_on": "2026-12-15",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2854"
   },
   {
    "key": "universe-4332afdbce869345354c8791",
