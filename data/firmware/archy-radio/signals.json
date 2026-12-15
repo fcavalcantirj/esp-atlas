@@ -1,0 +1,59 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-12-15",
+ "notes": [],
+ "ref": "main",
+ "repo": "othex-labs/archy-radio",
+ "resolved": {
+  "boards": [
+   "m5cardputer"
+  ],
+  "socs": [],
+  "unresolved": [
+   "ArchyRadio",
+   "ArchyRadio-merged"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "ArchyRadio-merged.bin",
+    "release": "v1.2.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ArchyRadio-merged",
+   "url": "https://github.com/othex-labs/archy-radio/releases/download/v1.2.1/ArchyRadio-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "ArchyRadio.bin",
+    "release": "v1.2.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ArchyRadio",
+   "url": "https://github.com/othex-labs/archy-radio/releases/download/v1.2.1/ArchyRadio.bin"
+  },
+  {
+   "extra": {
+    "env": "cardputer",
+    "file": "platformio.ini",
+    "product_markers": [
+     "cardputer"
+    ]
+   },
+   "kind": "platformio",
+   "line": 5,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-stamps3",
+   "url": "https://github.com/othex-labs/archy-radio/blob/main/platformio.ini#L5"
+  }
+ ]
+}
