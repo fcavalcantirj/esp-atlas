@@ -786,11 +786,25 @@ def catalog_growth(day: str, path: Path | None = None) -> tuple[int | None, str]
     return size(rows[day]) - size(rows[before[-1]]), f"{before[-1]}→{day}"
 
 
-def daily(gh, store: ci_watch.Store, prs: list, now: str) -> str | None:
+def _expiry_finishes(gh, slug: str | None, pr: dict) -> bool:
+    """A Jr heal PR that expire_heal_prs closes by itself (ready, same repository, based on main) whose newest trusted
+    verdict at its current head is BLOCK, read as plan() and expire_heal_prs read it. Its needs-human label is what
+    plan() opens review-fix on, so it stays; the PR is Jr's to finish, not a person's. A PASS with the label (a
+    human-only path), no verdict at the head, or comments that cannot be read (no verdict) is not."""
+    head = pr.get("headRefOid")
+    if (not slug or not head or kinds.kind_of(str(pr.get("headRefName") or "")) != "heal" or pr.get("isDraft")
+            or pr.get("isCrossRepository") or pr.get("baseRefName") != "main"):
+        return False
+    v = agent_review.verdict_for_head(_comments(gh, slug, pr["number"]), head)
+    return bool(v and v["verdict"] == "BLOCK")
+
+
+def daily(gh, store: ci_watch.Store, prs: list, now: str, slug: str | None = None) -> str | None:
     """Once a UTC day from DIGEST_HOUR: the owner's audit and the self-sufficiency scoreboard in one line.
     The scoreboard measures JR, not people: a day is self-sufficient when no person had to merge one of Jr's
     own PRs (`jr/tick-*`, `jr/research-*`, `jr/heal-*`) in the last 24 h, none of Jr's own PRs carries
-    `needs-human`, no heal incident is stuck (needs_human, stalled, halted), AND the catalog grew since the day
+    `needs-human` (except a heal PR BLOCKed at its head, which expire_heal_prs closes by itself: Jr's queue,
+    2026-12-14), no heal incident is stuck (needs_human, stalled, halted), AND the catalog grew since the day
     before (`catalog_growth`: 2026-11-21, a day of 36 bookkeeping merges and nothing added is not Jr doing its
     job; unreadable growth proves nothing, so it is not self-sufficient either). People
     merging and holding their OWN PRs is ordinary work: counted and shown, never a broken day (2026-11-19:
@@ -808,13 +822,18 @@ def daily(gh, store: ci_watch.Store, prs: list, now: str) -> str | None:
                             "--json", "number,headRefName,mergedBy")
     mine = [p for p in prs if _jr_authored(p.get("headRefName"))]
     theirs = [p for p in prs if not _jr_authored(p.get("headRefName")) and not p.get("isDraft")]
-    waiting = [f"#{p['number']} needs-human {_hours_since(p.get('updatedAt'), now):.0f} h" for p in mine
-               if HUMAN_LABEL in _labels(p)]
+    labelled = [p for p in mine if HUMAN_LABEL in _labels(p)]
+    # a heal PR BLOCKed at its head: Jr's review-fix gave up and expire_heal_prs closes it at HEAL_EXPIRE_HOURS, so no
+    # person is in its path (measured 2026-12-14: #2767 was the day's only wait). Its label stays (plan() needs it).
+    finishing = {p["number"] for p in labelled if _expiry_finishes(gh, slug, p)}
+    waiting = [f"#{p['number']} needs-human {_hours_since(p.get('updatedAt'), now):.0f} h" for p in labelled
+               if p["number"] not in finishing]
     # Jr's own open PRs without that label are Jr's QUEUE, not a wait on a person: an eligible tick PR waits for
     # the canary's next run, one the guard cannot vouch for (or red on a required check) is closed by expire_tick_prs
     # after EXPIRE_HOURS, a heal PR waits for the agent review (expire_heal_prs closes it after HEAL_EXPIRE_HOURS
     # when the review BLOCKed its head). Shown, never counted.
-    queue = sorted((p for p in mine if not p.get("isDraft") and HUMAN_LABEL not in _labels(p)),
+    queue = sorted((p for p in mine if not p.get("isDraft")
+                    and (HUMAN_LABEL not in _labels(p) or p["number"] in finishing)),
                    key=lambda p: str(p.get("createdAt") or ""))
     stuck = [f"{r['id']} {r['state']}" for r in data["incidents"].values() if r["state"] in ("needs_human", "stalled")]
     if data.get("halted"):
@@ -849,7 +868,9 @@ def daily(gh, store: ci_watch.Store, prs: list, now: str) -> str | None:
     people = f"people's own: {own if own is not None else '?'} merged, {len(theirs)} open ({blocked} blocked by review)"
     jrq = ("Jr's own queue: empty" if not queue else
            f"Jr's own queue: {len(queue)} open (oldest #{queue[0]['number']}, "
-           f"{_hours_since(queue[0].get('createdAt'), now):.0f} h)")
+           f"{_hours_since(queue[0].get('createdAt'), now):.0f} h)"
+           + "".join(f", #{p['number']} BLOCK (Jr closes it at {HEAL_EXPIRE_HOURS} h)" for p in queue
+                     if p["number"] in finishing))
     verdict = (f"self-sufficient {min(streak, SELF_SUFFICIENT_DAYS)}/{SELF_SUFFICIENT_DAYS} days"
                + (" — SELF-SUFFICIENT" if streak >= SELF_SUFFICIENT_DAYS else ""))
     growth = (span if grew is None else f"catalog {grew:+d} ({span})" if grew else f"catalog did not grow ({span})")
@@ -969,6 +990,6 @@ def run(gh, store: ci_watch.Store, now: str, *, slug: str, dry_run: bool = False
                 "expired": expired["closed"], "expire_unreadable": expired["unreadable"],
                 "heal_expired": healed["closed"], "heal_expire_unreadable": healed["unreadable"],
                 "updated": [n for n, _ in reds["update_branch"]] + snaps, "resolved": progress["resolved"], "pushed": progress["pushed"],
-                "stalled": progress["stalled"], "nudges": store.nudges(), "digest": daily(gh, store, prs, now)}
+                "stalled": progress["stalled"], "nudges": store.nudges(), "digest": daily(gh, store, prs, now, slug=slug)}
     except Exception as e:      # noqa: BLE001 — the tick must keep running whatever happens here
         return {"status": "unavailable", "why": f"{type(e).__name__}: {e}"[:300]}
