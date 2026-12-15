@@ -6,12 +6,16 @@ url: https://github.com/Safecast/bGeigieZen
 category: multi
 socs:
 - esp32
+- esp32-s3
 sources:
 - field: '*'
   url: https://github.com/Safecast/bGeigieZen
   verified: '2026-12-15'
 - field: popularity
   url: https://github.com/Safecast/bGeigieZen
+  verified: '2026-12-15'
+- field: socs
+  url: https://github.com/Safecast/bGeigieZen/blob/development/platformio.ini#L48
   verified: '2026-12-15'
 maintainer: safecast
 popularity:
