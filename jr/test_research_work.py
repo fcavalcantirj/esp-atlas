@@ -367,8 +367,13 @@ def test_a_gsc_item_without_impressions_still_goes_before_a_site_search_item():
 
 def test_a_non_finite_or_unreadable_impressions_value_ranks_as_0_and_never_raises():
     for bad in (float("inf"), float("nan"), "28", True, None):
-        odd = gsc_candidate("a-odd", 0)
+        odd = gsc_candidate("z-odd", 0)
         odd["metrics"]["impressions"] = bad
+        assert rw._gsc_rank(odd) == rw._gsc_rank(gsc_candidate("a-zero", 0)) == (False, 0), bad
+        plan = rw.plan_work(queue(gsc_candidate("a-zero", 0), odd), [], DAY, remote_complete=True,
+                            source_class=rw.CLASS_SEARCH)
+        assert plan.action == rw.START and plan.work.term == "a-zero", (bad, plan)  # a tie with 0: term order
+        odd["term"] = "a-odd"
         plan = rw.plan_work(queue(odd, gsc_candidate("z-term", 5)), [], DAY, remote_complete=True,
                             source_class=rw.CLASS_SEARCH)
         assert plan.action == rw.START and plan.work.term == "z-term", (bad, plan)
