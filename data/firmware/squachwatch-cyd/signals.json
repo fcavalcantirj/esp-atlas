@@ -1,22 +1,21 @@
 {
- "calls": 28,
+ "calls": 30,
  "errors": 0,
- "fetched": "2026-11-29",
- "notes": [],
+ "fetched": "2026-12-15",
+ "notes": [
+  "call budget exhausted at 30"
+ ],
  "ref": "master",
  "repo": "skizzophrenic/SquachWatch-CYD",
  "resolved": {
-  "boards": [
-   "lilygo-t-watch-s3",
-   "m5cardputer-adv"
-  ],
+  "boards": [],
   "socs": [
    "esp32",
-   "esp32-c5",
    "esp32-p4",
    "esp32-s3"
   ],
   "unresolved": [
+   "SquachWatch-CYD (2.4\" CYD, ST7789 resistive)",
    "SquachWatch-CYD (2.8\" CYD)",
    "SquachWatch-CYD (2.8\" CYD, 80MHz)",
    "SquachWatch-CYD (2.8\" CYD, ILI9341)",
@@ -26,1311 +25,1442 @@
    "SquachWatch-CYD (3.5\" capacitive BETA)",
    "SquachWatch-CYD (AWOK 2.4\")",
    "SquachWatch-CYD (Elecrow CrowPanel Advance 7.0\")",
-   "SquachWatch-CYD (Freenove 3.2\")",
-   "SquachWatch-CYD (Freenove ESP32-S3 2.8\")",
+   "SquachWatch-CYD (Elecrow CrowPanel Advanced 10.1\" on an ESP32-P4)",
    "SquachWatch-CYD (Freenove ESP32-S3 2.8\", 40 MHz screen)",
    "SquachWatch-CYD (Freenove ESP32-S3 3.5\")",
-   "SquachWatch-CYD (LilyGo T-Deck Plus)",
-   "SquachWatch-CYD (LilyGo T-Watch S3)",
+   "SquachWatch-CYD (Hosyond 4.0\" CYD, ST7796S)",
    "SquachWatch-CYD (M5Stack Cardputer ADV BETA)",
-   "SquachWatch-CYD (M5Stack StickS3 BETA)",
-   "SquachWatch-CYD (M5Stack Tab5, 5\" on an ESP32-P4)",
-   "SquachWatch-CYD (Marauder V8, 2.8\" on an ESP32-C5)",
-   "SquachWatch-CYD (RL Phantom 2.4\")",
-   "SquachWatch-CYD (RockBase NM-CYD-C5, 2.8\" on an ESP32-C5)",
    "awok-firmware",
+   "awok-next-firmware",
+   "awok-next-updater",
    "cardputer-adv-firmware",
+   "crowpanel-p4-firmware",
    "crowpanel7-firmware",
    "cyd-fast-firmware",
    "cyd-firmware",
    "cyd-ili9341-fast-firmware",
+   "cyd-ili9341-fast-next-firmware",
+   "cyd-ili9341-fast-next-updater",
    "cyd-ili9341-firmware",
+   "cyd-ili9341-next-firmware",
+   "cyd-ili9341-next-updater",
+   "cyd-next-firmware",
+   "cyd-next-updater",
+   "cyd-std-next-firmware",
+   "cyd-std-next-updater",
+   "cyd24-st7789-firmware",
+   "cyd24-st7789-next-firmware",
+   "cyd24-st7789-next-updater",
    "cyd32c-firmware",
+   "cyd32c-next-firmware",
+   "cyd32c-next-updater",
    "cyd35-fast-firmware",
+   "cyd35-fast-next-firmware",
+   "cyd35-fast-next-updater",
    "cyd35c-fast-firmware",
+   "cyd35c-fast-next-firmware",
+   "cyd35c-fast-next-updater",
+   "cyd40-fast-firmware",
+   "cyd40-fast-next-firmware",
+   "cyd40-fast-next-updater",
+   "cyd40-firmware",
+   "cyd40-next-firmware",
+   "cyd40-next-updater",
    "esp32-otadata",
-   "esp32-s3-devkitc-1",
-   "esp32dev",
    "firmware-awok-merged",
+   "firmware-awok-next-merged",
    "firmware-cardputer-adv-merged",
    "firmware-crowpanel7-merged",
    "firmware-cyd-ili9341-merged",
+   "firmware-cyd-ili9341-next-merged",
    "firmware-cyd-merged",
+   "firmware-cyd-std-next-merged",
+   "firmware-cyd24-st7789-merged",
+   "firmware-cyd24-st7789-next-merged",
    "firmware-cyd32c-merged",
+   "firmware-cyd32c-next-merged",
+   "firmware-cyd40-merged",
+   "firmware-cyd40-next-merged",
    "firmware-freenove-s3-35-merged",
    "firmware-freenove-s3-40mhz-merged",
+   "firmware-freenove-s3-gps-40mhz-merged",
+   "firmware-freenove-s3-gps-merged",
    "firmware-freenove-s3-merged",
    "firmware-freenove32-merged",
+   "firmware-freenove32-next-merged",
+   "firmware-meowkit-merged",
    "firmware-rlphantom-r-merged",
+   "firmware-rlphantom-r-next-merged",
    "firmware-sticks3-merged",
    "firmware-tdeck-plus-merged",
    "firmware-twatch-s3-merged",
+   "firmware-wio-tracker-l2-pro-merged",
    "freenove-s3-35-firmware",
    "freenove-s3-40mhz-firmware",
    "freenove-s3-firmware",
+   "freenove-s3-gps-40mhz-firmware",
+   "freenove-s3-gps-firmware",
    "freenove32-firmware",
-   "marauder-v8",
+   "freenove32-next-firmware",
+   "freenove32-next-updater",
    "marauder-v8-firmware",
-   "nm-cyd-c5",
+   "meowkit-firmware",
    "nm-cyd-c5-firmware",
    "rlphantom-r-firmware",
+   "rlphantom-r-next-firmware",
+   "rlphantom-r-next-updater",
    "sticks3-firmware",
-   "tab5",
    "tab5-firmware",
    "tdeck-plus-firmware",
    "twatch-s3-firmware",
-   "waveshare-c5-28",
-   "ws-c5-35"
+   "wio-tracker-l2-pro-firmware",
+   "zlx-esp32-2-firmware"
   ]
  },
  "signals": [
   {
    "extra": {
     "asset": "awok-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "awok-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/awok-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/awok-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "awok-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "awok-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/awok-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "awok-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "awok-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/awok-next-updater.bin"
   },
   {
    "extra": {
     "asset": "cardputer-adv-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "cardputer-adv-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/cardputer-adv-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cardputer-adv-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "crowpanel-p4-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "crowpanel-p4-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/crowpanel-p4-firmware.bin"
   },
   {
    "extra": {
     "asset": "crowpanel7-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "crowpanel7-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/crowpanel7-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/crowpanel7-firmware.bin"
   },
   {
    "extra": {
     "asset": "cyd-fast-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "cyd-fast-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/cyd-fast-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd-fast-firmware.bin"
   },
   {
    "extra": {
     "asset": "cyd-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "cyd-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/cyd-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd-firmware.bin"
   },
   {
    "extra": {
     "asset": "cyd-ili9341-fast-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "cyd-ili9341-fast-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/cyd-ili9341-fast-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd-ili9341-fast-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd-ili9341-fast-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd-ili9341-fast-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd-ili9341-fast-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd-ili9341-fast-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd-ili9341-fast-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd-ili9341-fast-next-updater.bin"
   },
   {
    "extra": {
     "asset": "cyd-ili9341-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "cyd-ili9341-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/cyd-ili9341-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd-ili9341-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd-ili9341-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd-ili9341-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd-ili9341-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd-ili9341-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd-ili9341-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd-ili9341-next-updater.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd-next-updater.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd-std-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd-std-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd-std-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd-std-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd-std-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd-std-next-updater.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd24-st7789-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd24-st7789-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd24-st7789-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd24-st7789-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd24-st7789-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd24-st7789-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd24-st7789-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd24-st7789-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd24-st7789-next-updater.bin"
   },
   {
    "extra": {
     "asset": "cyd32c-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "cyd32c-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/cyd32c-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd32c-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd32c-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd32c-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd32c-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd32c-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd32c-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd32c-next-updater.bin"
   },
   {
    "extra": {
     "asset": "cyd35-fast-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "cyd35-fast-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/cyd35-fast-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd35-fast-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd35-fast-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd35-fast-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd35-fast-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd35-fast-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd35-fast-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd35-fast-next-updater.bin"
   },
   {
    "extra": {
     "asset": "cyd35c-fast-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "cyd35c-fast-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/cyd35c-fast-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd35c-fast-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd35c-fast-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd35c-fast-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd35c-fast-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd35c-fast-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd35c-fast-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd35c-fast-next-updater.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd40-fast-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd40-fast-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd40-fast-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd40-fast-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd40-fast-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd40-fast-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd40-fast-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd40-fast-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd40-fast-next-updater.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd40-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd40-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd40-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd40-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd40-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd40-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "cyd40-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "cyd40-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/cyd40-next-updater.bin"
   },
   {
    "extra": {
     "asset": "esp32-otadata.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "esp32-otadata",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/esp32-otadata.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/esp32-otadata.bin"
   },
   {
    "extra": {
     "asset": "firmware-awok-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-awok-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-awok-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-awok-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-awok-next-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-awok-next-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-awok-next-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-cardputer-adv-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-cardputer-adv-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-cardputer-adv-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-cardputer-adv-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-crowpanel7-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-crowpanel7-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-crowpanel7-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-crowpanel7-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-cyd-ili9341-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-cyd-ili9341-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-cyd-ili9341-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-cyd-ili9341-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-cyd-ili9341-next-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-cyd-ili9341-next-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-cyd-ili9341-next-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-cyd-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-cyd-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-cyd-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-cyd-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-cyd-std-next-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-cyd-std-next-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-cyd-std-next-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-cyd24-st7789-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-cyd24-st7789-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-cyd24-st7789-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-cyd24-st7789-next-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-cyd24-st7789-next-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-cyd24-st7789-next-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-cyd32c-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-cyd32c-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-cyd32c-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-cyd32c-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-cyd32c-next-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-cyd32c-next-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-cyd32c-next-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-cyd40-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-cyd40-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-cyd40-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-cyd40-next-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-cyd40-next-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-cyd40-next-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-freenove-s3-35-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-freenove-s3-35-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-freenove-s3-35-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-freenove-s3-35-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-freenove-s3-40mhz-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-freenove-s3-40mhz-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-freenove-s3-40mhz-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-freenove-s3-40mhz-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-freenove-s3-gps-40mhz-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-freenove-s3-gps-40mhz-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-freenove-s3-gps-40mhz-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-freenove-s3-gps-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-freenove-s3-gps-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-freenove-s3-gps-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-freenove-s3-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-freenove-s3-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-freenove-s3-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-freenove-s3-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-freenove32-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-freenove32-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-freenove32-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-freenove32-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-freenove32-next-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-freenove32-next-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-freenove32-next-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-meowkit-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-meowkit-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-meowkit-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-rlphantom-r-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-rlphantom-r-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-rlphantom-r-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-rlphantom-r-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-rlphantom-r-next-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-rlphantom-r-next-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-rlphantom-r-next-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-sticks3-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-sticks3-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-sticks3-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-sticks3-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-tdeck-plus-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-tdeck-plus-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-tdeck-plus-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-tdeck-plus-merged.bin"
   },
   {
    "extra": {
     "asset": "firmware-twatch-s3-merged.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-twatch-s3-merged",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/firmware-twatch-s3-merged.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-twatch-s3-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-wio-tracker-l2-pro-merged.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-wio-tracker-l2-pro-merged",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/firmware-wio-tracker-l2-pro-merged.bin"
   },
   {
    "extra": {
     "asset": "freenove-s3-35-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "freenove-s3-35-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/freenove-s3-35-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/freenove-s3-35-firmware.bin"
   },
   {
    "extra": {
     "asset": "freenove-s3-40mhz-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "freenove-s3-40mhz-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/freenove-s3-40mhz-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/freenove-s3-40mhz-firmware.bin"
   },
   {
    "extra": {
     "asset": "freenove-s3-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "freenove-s3-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/freenove-s3-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/freenove-s3-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "freenove-s3-gps-40mhz-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "freenove-s3-gps-40mhz-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/freenove-s3-gps-40mhz-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "freenove-s3-gps-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "freenove-s3-gps-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/freenove-s3-gps-firmware.bin"
   },
   {
    "extra": {
     "asset": "freenove32-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "freenove32-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/freenove32-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/freenove32-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "freenove32-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "freenove32-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/freenove32-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "freenove32-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "freenove32-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/freenove32-next-updater.bin"
   },
   {
    "extra": {
     "asset": "marauder-v8-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "marauder-v8-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/marauder-v8-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/marauder-v8-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "meowkit-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "meowkit-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/meowkit-firmware.bin"
   },
   {
    "extra": {
     "asset": "nm-cyd-c5-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "nm-cyd-c5-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/nm-cyd-c5-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/nm-cyd-c5-firmware.bin"
   },
   {
    "extra": {
     "asset": "rlphantom-r-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "rlphantom-r-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/rlphantom-r-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/rlphantom-r-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "rlphantom-r-next-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "rlphantom-r-next-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/rlphantom-r-next-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "rlphantom-r-next-updater.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "rlphantom-r-next-updater",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/rlphantom-r-next-updater.bin"
   },
   {
    "extra": {
     "asset": "sticks3-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "sticks3-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/sticks3-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/sticks3-firmware.bin"
   },
   {
    "extra": {
     "asset": "tab5-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "tab5-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/tab5-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/tab5-firmware.bin"
   },
   {
    "extra": {
     "asset": "tdeck-plus-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "tdeck-plus-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/tdeck-plus-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/tdeck-plus-firmware.bin"
   },
   {
    "extra": {
     "asset": "twatch-s3-firmware.bin",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "twatch-s3-firmware",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/twatch-s3-firmware.bin"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/twatch-s3-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "wio-tracker-l2-pro-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "wio-tracker-l2-pro-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/wio-tracker-l2-pro-firmware.bin"
+  },
+  {
+   "extra": {
+    "asset": "zlx-esp32-2-firmware.bin",
+    "release": "v1.54.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "zlx-esp32-2-firmware",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/zlx-esp32-2-firmware.bin"
   },
   {
    "extra": {
     "chipFamily": "ESP32",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
    "token": "SquachWatch-CYD (AWOK 2.4\")",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-awok.json"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-awok-next.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (AWOK 2.4\")",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-awok.json"
   },
   {
    "extra": {
     "chipFamily": "ESP32-S3",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32-s3",
    "token": "SquachWatch-CYD (M5Stack Cardputer ADV BETA)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-cardputer-adv.json"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cardputer-adv.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32-P4",
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-p4",
+   "token": "SquachWatch-CYD (Elecrow CrowPanel Advanced 10.1\" on an ESP32-P4)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-crowpanel-p4.json"
   },
   {
    "extra": {
     "chipFamily": "ESP32-S3",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32-s3",
    "token": "SquachWatch-CYD (Elecrow CrowPanel Advance 7.0\")",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-crowpanel7.json"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-crowpanel7.json"
   },
   {
    "extra": {
     "chipFamily": "ESP32",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
    "token": "SquachWatch-CYD (2.8\" CYD, 80MHz)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-cyd-fast.json"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd-fast.json"
   },
   {
    "extra": {
     "chipFamily": "ESP32",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
    "token": "SquachWatch-CYD (2.8\" CYD, ILI9341, 80MHz)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-cyd-ili9341-fast.json"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd-ili9341-fast-next.json"
   },
   {
    "extra": {
     "chipFamily": "ESP32",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (2.8\" CYD, ILI9341, 80MHz)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd-ili9341-fast.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
    "token": "SquachWatch-CYD (2.8\" CYD, ILI9341)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-cyd-ili9341.json"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd-ili9341-next.json"
   },
   {
    "extra": {
     "chipFamily": "ESP32",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (2.8\" CYD, ILI9341)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd-ili9341.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (2.8\" CYD, 80MHz)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd-next.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
    "token": "SquachWatch-CYD (2.8\" CYD)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-cyd.json"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd-std-next.json"
   },
   {
    "extra": {
     "chipFamily": "ESP32",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (2.8\" CYD)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (2.4\" CYD, ST7789 resistive)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd24-st7789-next.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (2.4\" CYD, ST7789 resistive)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd24-st7789.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
    "token": "SquachWatch-CYD (3.2\" capacitive, ESP32-2432S032C)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-cyd32c.json"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd32c-next.json"
   },
   {
    "extra": {
     "chipFamily": "ESP32",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (3.2\" capacitive, ESP32-2432S032C)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd32c.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
    "token": "SquachWatch-CYD (3.5\" BETA)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-cyd35-fast.json"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd35-fast-next.json"
   },
   {
    "extra": {
     "chipFamily": "ESP32",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (3.5\" BETA)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd35-fast.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
    "token": "SquachWatch-CYD (3.5\" capacitive BETA)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-cyd35c-fast.json"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd35c-fast-next.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (3.5\" capacitive BETA)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd35c-fast.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (Hosyond 4.0\" CYD, ST7796S)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd40-fast-next.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (Hosyond 4.0\" CYD, ST7796S)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd40-fast.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (Hosyond 4.0\" CYD, ST7796S)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd40-next.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32",
+    "release": "v1.54.1"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "SquachWatch-CYD (Hosyond 4.0\" CYD, ST7796S)",
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-cyd40.json"
   },
   {
    "extra": {
     "chipFamily": "ESP32-S3",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32-s3",
    "token": "SquachWatch-CYD (Freenove ESP32-S3 3.5\")",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-freenove-s3-35.json"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-freenove-s3-35.json"
   },
   {
    "extra": {
     "chipFamily": "ESP32-S3",
-    "release": "v1.51.0"
+    "release": "v1.54.1"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32-s3",
    "token": "SquachWatch-CYD (Freenove ESP32-S3 2.8\", 40 MHz screen)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-freenove-s3-40mhz.json"
-  },
-  {
-   "extra": {
-    "chipFamily": "ESP32-S3",
-    "release": "v1.51.0"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "SquachWatch-CYD (Freenove ESP32-S3 2.8\")",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-freenove-s3.json"
-  },
-  {
-   "extra": {
-    "chipFamily": "ESP32",
-    "release": "v1.51.0"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32",
-   "token": "SquachWatch-CYD (Freenove 3.2\")",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-freenove32.json"
-  },
-  {
-   "extra": {
-    "chipFamily": "ESP32-C5",
-    "release": "v1.51.0"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-c5",
-   "token": "SquachWatch-CYD (Marauder V8, 2.8\" on an ESP32-C5)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-marauder-v8.json"
-  },
-  {
-   "extra": {
-    "chipFamily": "ESP32-C5",
-    "release": "v1.51.0"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-c5",
-   "token": "SquachWatch-CYD (RockBase NM-CYD-C5, 2.8\" on an ESP32-C5)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-nm-cyd-c5.json"
-  },
-  {
-   "extra": {
-    "chipFamily": "ESP32",
-    "release": "v1.51.0"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32",
-   "token": "SquachWatch-CYD (RL Phantom 2.4\")",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-rlphantom-r.json"
-  },
-  {
-   "extra": {
-    "chipFamily": "ESP32-S3",
-    "release": "v1.51.0"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "SquachWatch-CYD (M5Stack StickS3 BETA)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-sticks3.json"
-  },
-  {
-   "extra": {
-    "chipFamily": "ESP32-P4",
-    "release": "v1.51.0"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-p4",
-   "token": "SquachWatch-CYD (M5Stack Tab5, 5\" on an ESP32-P4)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-tab5.json"
-  },
-  {
-   "extra": {
-    "chipFamily": "ESP32-S3",
-    "release": "v1.51.0"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "SquachWatch-CYD (LilyGo T-Deck Plus)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-tdeck-plus.json"
-  },
-  {
-   "extra": {
-    "chipFamily": "ESP32-S3",
-    "release": "v1.51.0"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "SquachWatch-CYD (LilyGo T-Watch S3)",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.51.0/manifest-twatch-s3.json"
-  },
-  {
-   "extra": {
-    "env": "cyd",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd-ili9341",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd-e32r28t",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd-fast",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd-ili9341-fast",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd-fast-crowd",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd-fast-flood",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd-crowd",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd-ili9341-crowd",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd-gps",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd-ili9341-gps",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd35",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd35-fast",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd35c-fast",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "rlphantom",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "rlphantom-r",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "rlphantom-r-alt",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "freenove32",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "cyd32c",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "twatch-s3",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 442,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L442"
-  },
-  {
-   "extra": {
-    "env": "sticks3",
-    "file": "platformio.ini",
-    "product_markers": [
-     "sticks3"
-    ]
-   },
-   "kind": "platformio",
-   "line": 479,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L479"
-  },
-  {
-   "extra": {
-    "env": "cardputer-adv",
-    "file": "platformio.ini",
-    "product_markers": [
-     "cardputer"
-    ]
-   },
-   "kind": "platformio",
-   "line": 508,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L508"
-  },
-  {
-   "extra": {
-    "env": "sticks3-dev",
-    "file": "platformio.ini",
-    "product_markers": [
-     "sticks3"
-    ]
-   },
-   "kind": "platformio",
-   "line": 479,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L479"
-  },
-  {
-   "extra": {
-    "env": "cardputer-adv-dev",
-    "file": "platformio.ini",
-    "product_markers": [
-     "cardputer"
-    ]
-   },
-   "kind": "platformio",
-   "line": 508,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L508"
-  },
-  {
-   "extra": {
-    "env": "twatch-s3-loratx",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 442,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L442"
-  },
-  {
-   "extra": {
-    "env": "freenove-s3",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 564,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L564"
-  },
-  {
-   "extra": {
-    "env": "freenove-s3-40mhz",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 564,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L564"
-  },
-  {
-   "extra": {
-    "env": "freenove-s3-gps",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 564,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L564"
-  },
-  {
-   "extra": {
-    "env": "freenove-s3-40",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 564,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L564"
-  },
-  {
-   "extra": {
-    "env": "tdeck-plus",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 658,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L658"
-  },
-  {
-   "extra": {
-    "env": "freenove-s3-35",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 702,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L702"
-  },
-  {
-   "extra": {
-    "env": "freenove-s3-35-gps",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 702,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L702"
-  },
-  {
-   "extra": {
-    "env": "awok",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 53,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L53"
-  },
-  {
-   "extra": {
-    "env": "crowpanel7",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 773,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L773"
-  },
-  {
-   "extra": {
-    "env": "crowpanel7-native",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 773,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L773"
-  },
-  {
-   "extra": {
-    "env": "crowpanel7-paneltest",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 773,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L773"
-  },
-  {
-   "extra": {
-    "env": "crowpanel7-probe",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 773,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L773"
-  },
-  {
-   "extra": {
-    "env": "crowpanel7-touchtrace",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 773,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L773"
-  },
-  {
-   "extra": {
-    "env": "nm-cyd-c5",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 842,
-   "rank": 2,
-   "soc": null,
-   "token": "nm-cyd-c5",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L842"
-  },
-  {
-   "extra": {
-    "env": "marauder-v8",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 882,
-   "rank": 2,
-   "soc": null,
-   "token": "marauder-v8",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L882"
-  },
-  {
-   "extra": {
-    "env": "tab5",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 926,
-   "rank": 2,
-   "soc": null,
-   "token": "tab5",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L926"
-  },
-  {
-   "extra": {
-    "env": "tab5-paneltest",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 926,
-   "rank": 2,
-   "soc": null,
-   "token": "tab5",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L926"
-  },
-  {
-   "extra": {
-    "env": "tab5-radiotest",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 926,
-   "rank": 2,
-   "soc": null,
-   "token": "tab5",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L926"
-  },
-  {
-   "extra": {
-    "env": "waveshare-c5-28",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 1001,
-   "rank": 2,
-   "soc": null,
-   "token": "waveshare-c5-28",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L1001"
-  },
-  {
-   "extra": {
-    "env": "ws-c5-35",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 1038,
-   "rank": 2,
-   "soc": null,
-   "token": "ws-c5-35",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L1038"
-  },
-  {
-   "extra": {
-    "env": "ws-c5-35-gps",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 1038,
-   "rank": 2,
-   "soc": null,
-   "token": "ws-c5-35",
-   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/blob/master/platformio.ini#L1038"
+   "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/download/v1.54.1/manifest-freenove-s3-40mhz.json"
   }
  ]
 }
