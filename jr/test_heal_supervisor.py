@@ -6,6 +6,7 @@ no-force push, and relay-check gate.
 from __future__ import annotations
 
 import fcntl
+import io
 import json
 import os
 import pwd
@@ -816,7 +817,12 @@ def test_full_pr_fix_relay_pushes_edits_description_when_changed_and_under_60k_c
     )
     assert rc1 == 0
     assert _git(origin, "rev-parse", "refs/heads/feat/prdesc") == tip1
-    assert any(c[:3] == ("pr", "edit", "101") and "--body-file" in c for c in gh1)
+    # the REST endpoint, never `gh pr edit`: the runner's gh 2.46 has pr edit read the PR's projectCards, which GitHub
+    # refuses ("Projects (classic) is being deprecated"): 6 of 6 replacements failed 2026-12-04..15
+    assert not any(c[:2] == ("pr", "edit") for c in gh1)
+    edits = [c for c in gh1 if c[:4] == ("api", "-X", "PATCH", "repos/o/r/pulls/101")]
+    assert len(edits) == 1 and edits[0][4] == "--input", gh1
+    assert json.loads(Path(edits[0][5]).read_text(encoding="utf-8")) == {"body": "Corrected description\n"}
     assert any(c[:3] == ("pr", "comment", "101") and "--body-file" in c for c in gh1)
     assert "PR description was replaced" in (run1 / "BODY.md").read_text(encoding="utf-8")
     assert "HEAL PUSH 112233445566" in posted1[0]
@@ -845,7 +851,7 @@ def test_full_pr_fix_relay_pushes_edits_description_when_changed_and_under_60k_c
     )
     assert rc2 == 0
     assert _git(origin, "rev-parse", "refs/heads/feat/prdesc") == tip2
-    assert not any(c[:2] == ("pr", "edit") for c in gh2)
+    assert not any(c[:2] == ("pr", "edit") or c[:3] == ("api", "-X", "PATCH") for c in gh2)
     assert any(c[:3] == ("pr", "comment", "101") for c in gh2)
 
 
@@ -915,3 +921,36 @@ def test_a_missing_delegate_aborts_before_any_claim(tmp_path, capsys, monkeypatc
     assert rc == 1 and spawned == []
     assert "ABORT: JR_DELEGATE or JR_DELEGATE_PYTHON is not set" in capsys.readouterr().out
     assert Path(env["JR_HEAL_STATE"]).read_text(encoding="utf-8") == before        # nothing claimed
+
+
+def test_a_refused_description_replacement_says_why(tmp_path):
+    sup = _sup()
+    origin, clone = _make_repo_pair(tmp_path)
+    main_sha = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "checkout", "-q", "-b", "feat/why")
+    (clone / "f.py").write_text("x = 1\n", encoding="utf-8")
+    _git(clone, "add", "f.py")
+    _git(clone, "commit", "-q", "-m", "pr base")
+    start = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "push", "-q", "origin", "feat/why")
+    _git(clone, "checkout", "-q", "-b", "dasbrow/why", start)
+    (clone / "f.py").write_text("x = 2\n", encoding="utf-8")
+    _git(clone, "add", "f.py")
+    _git(clone, "commit", "-q", "-m", "fix")
+    _git(clone, "checkout", "-q", "main")
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "BODY.md").write_text("Fixed.\n", encoding="utf-8")
+    (run / "PR-DESCRIPTION.orig.md").write_text("Old\n", encoding="utf-8")
+    (run / "PR-DESCRIPTION.md").write_text("New\n", encoding="utf-8")
+    out = io.StringIO()
+    rc = sup.relay_result(
+        clone=clone, run_dir=run,
+        incident={"id": "aabbccddeeff", "branch": "jr/heal-aabbccddeeff", "context": {"check": "review-fix:#7"}},
+        main_sha=main_sha, prn="7", tgt="feat/why", hbr="jr/heal-aabbccddeeff", start=start, slug="o/r",
+        verdict="PASS", dbr="dasbrow/why", reason="ok",
+        gh=lambda *a: subprocess.CompletedProcess(a, 1 if a[:1] == ("api",) else 0, "", "HTTP 403: denied\n"),
+        room_poster=lambda msg, _e: True, env={}, out=out,
+    )
+    assert rc == 0
+    assert "-- description of #7 could not be replaced: HTTP 403: denied" in out.getvalue(), out.getvalue()

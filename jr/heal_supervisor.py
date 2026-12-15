@@ -419,7 +419,12 @@ def relay_result(
             and prd.stat().st_size <= MAX_PR_DESCRIPTION_BYTES
             and (not prd_orig.is_file() or prd.read_bytes() != prd_orig.read_bytes())
         ):
-            edit_res = run_gh("pr", "edit", str(prn), "-R", slug, "--body-file", str(prd))
+            # The REST endpoint, never `gh pr edit`: the runner's gh 2.46 (Debian) has pr edit read the PR's projectCards,
+            # which GitHub now refuses ("Projects (classic) is being deprecated"): 6 of 6 replacements failed
+            # 2026-12-04..15, so a review finding on the description alone came back at every try.
+            payload = run_dir / "PR-DESCRIPTION.json"
+            payload.write_text(json.dumps({"body": prd.read_text(encoding="utf-8", errors="replace")}), encoding="utf-8")
+            edit_res = run_gh("api", "-X", "PATCH", f"repos/{slug}/pulls/{prn}", "--input", str(payload))
             if getattr(edit_res, "returncode", 1) == 0:
                 with open(body_path, "a", encoding="utf-8") as bf:
                     bf.write(
@@ -428,7 +433,8 @@ def relay_result(
                     )
                 say(f"-- description of #{prn} replaced")
             else:
-                say(f"-- description of #{prn} could not be replaced")
+                why = (str(getattr(edit_res, "stderr", "") or "").strip().splitlines() or ["no error text"])[-1][:200]
+                say(f"-- description of #{prn} could not be replaced: {why}")
         run_gh("pr", "comment", str(prn), "-R", slug, "--body-file", str(body_path))
         post(
             f"HEAL PUSH {inc_id} (executor launcher, {hhmm}) #{prn} {tgt} fast-forwarded {start} -> {tip} "
