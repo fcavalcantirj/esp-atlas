@@ -1073,6 +1073,27 @@ def test_an_unreadable_description_is_refused_and_the_comment_and_push_still_fol
     assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]
 
 
+def test_a_description_whose_type_cannot_be_read_is_refused_and_the_comment_and_push_still_follow(tmp_path, monkeypatch):
+    real_is_file = Path.is_file
+
+    def is_file(self, *a, **kw):
+        # Python 3.11-3.13 `is_file` swallows only ENOENT/ENOTDIR/EBADF/ELOOP: a symlink into a dir the relay user
+        # cannot traverse raises EACCES from it
+        if self.name == "PR-DESCRIPTION.md":
+            raise PermissionError(errno.EACCES, "Permission denied", str(self))
+        return real_is_file(self, *a, **kw)
+
+    calls, out = [], io.StringIO()
+    rc, posted = _desc_relay(tmp_path, "notype", b"New\n",
+                             lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), out,
+                             prepare=lambda run: monkeypatch.setattr(Path, "is_file", is_file))
+    assert rc == 0
+    assert not any(c[:3] == ("api", "-X", "PATCH") for c in calls), calls
+    assert ("-- description of #9 could not be replaced: PR-DESCRIPTION.md: [Errno 13] Permission denied"
+            in out.getvalue()), out.getvalue()
+    assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]
+
+
 def test_the_bytes_sent_are_the_bytes_the_size_and_change_checks_read(tmp_path, monkeypatch):
     real_open = Path.open
     first = {}

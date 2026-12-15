@@ -306,9 +306,9 @@ def _corrected_description(prd: Path, prd_orig: Path) -> tuple[bytes | None, str
         with path.open("rb") as fh:
             return fh.read(MAX_PR_DESCRIPTION_BYTES + 1)
 
-    if not prd.is_file():
-        return None, ""
-    try:
+    try:                                   # every filesystem touch: `is_file` itself raises EACCES on 3.11-3.13
+        if not prd.is_file():
+            return None, ""
         new = head(prd)
         old = head(prd_orig) if prd_orig.is_file() else None
     except OSError as e:
