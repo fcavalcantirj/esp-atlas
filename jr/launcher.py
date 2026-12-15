@@ -20,6 +20,10 @@ leftovers of a failed run never reach the next checkout.
 It never cleans or detaches while a delegate is alive (relay.delegate_alive: delegate_coder.py working in THIS
 clone): a run that starts with one alive defers, an item is skipped before its run, and after the lane returns
 the tree is left to the delegate, without the relay or the final detach.
+After its items, and on a day with none, it keeps relaying: a pass every RELAY_EVERY seconds until RELAY_QUIET passes
+in a row relay, ready and refresh nothing, at most RELAY_PASSES; never while a delegate is alive, never in a dry run.
+Every item edits the tail of the demand pair, so each merge of the day conflicts the day's other PRs and only a relay
+pass refreshes them (R8; 2026-12-15: the last pass ran at 16:35Z, the first merge landed at 16:37:56Z).
 
     JR_EXEC_CLONE=… JR_DELEGATE=… JR_DELEGATE_PYTHON=… python3 jr/launcher.py [--dry-run] [--today YYYY-MM-DD]
 """
@@ -183,6 +187,41 @@ def run_one(clone: Path, key: str, branch: str, today: str, env: dict) -> dict:
     return {"key": key, "verdict": (verdict or {}).get("verdict"), "relay": relay.stdout.strip().splitlines()[-3:]}
 
 
+RELAY_EVERY = 15 * 60        # a demand PR's checks and its canary merge take about 11 minutes (#2854, 2026-12-15)
+RELAY_PASSES = 10            # at most 2.5 hours of passes
+RELAY_QUIET = 2              # passes in a row that move nothing end the passes
+MOVED = ("relayed", "ready", "refreshed")
+
+
+def _relay_pass(clone: Path) -> dict | None:
+    """One run of main's relay in the exec clone, as run_one calls it; its summary, or None when the last line is
+    not one (the relay deferred as a whole, or failed)."""
+    p = subprocess.run([sys.executable, str(clone / "jr" / "relay.py"), "--clone", str(clone)],
+                       capture_output=True, text=True)
+    lines = p.stdout.strip().splitlines()
+    try:
+        summary = json.loads(lines[-1]).get("summary") if lines else None
+    except (ValueError, AttributeError):
+        return None
+    return summary if isinstance(summary, dict) else None
+
+
+def relay_passes(clone: Path, *, say=print, sleep=time.sleep, relay=_relay_pass) -> None:
+    """The passes after the items: a merge of the day conflicts the others in the pair, the next pass refreshes them."""
+    quiet = 0
+    for n in range(1, RELAY_PASSES + 1):
+        sleep(RELAY_EVERY)
+        if delegate_alive(clone):
+            say(f"relay pass {n}: defer, the coding delegate is alive")
+            return
+        summary = relay(clone)
+        say(f"relay pass {n}: {json.dumps(summary)}")
+        moved = sum(v for k, v in (summary or {}).items() if k in MOVED and isinstance(v, int))
+        quiet = 0 if moved else quiet + 1
+        if quiet >= RELAY_QUIET:
+            return
+
+
 def _alive(pid: int) -> bool:
     try:
         os.kill(pid, 0)
@@ -227,6 +266,8 @@ def main(argv=None) -> int:
         print(line)
     if not launch:
         print("noop: no eligible live receipt")
+        if not a.dry_run:
+            relay_passes(clone, say=lambda line: print(line, flush=True))
         return 0
     print("eligible:\n" + "\n".join(f"{k} {b}" for k, b in launch))
     if a.dry_run:
@@ -237,6 +278,7 @@ def main(argv=None) -> int:
         print(out["line"] if "line" in out else json.dumps(out))
     if not delegate_alive(clone):
         _git(clone, "checkout", "-q", "--detach", "origin/main")
+        relay_passes(clone, say=lambda line: print(line, flush=True))
     print("== supervisor done")
     return 0
 
