@@ -259,3 +259,32 @@ def test_daily_runs_with_no_pythonpath_and_no_installed_core(tmp_path):
                        capture_output=True, text=True, timeout=120)
     assert p.returncode == 0, p.stderr[-2000:]
     assert "\nalign: 1 candidate, 0 changes (/firmware/area512 ← \"term512\": no cited name carries 'term512')" in p.stdout
+
+
+def test_the_daily_reads_the_week_ago_snapshot_from_its_own_state_dir_when_git_has_no_copy(tmp_path, monkeypatch):
+    # 2026-12-05..14: the judge runs as its own user and writes judge-<date>.json in its state dir; the git copy
+    # (docs/telemetry/judge/) stayed empty, so every daily said "INSUFFICIENT 233 vs None a week ago".
+    state, repo = tmp_path / "state", tmp_path / "repo"
+    state.mkdir()
+    repo.mkdir()
+    for day, proxy in ((TODAY, 233), (TODAY - timedelta(days=7), 234)):
+        snap = js.snapshot(fake_ex(), day, "s", "p", fetch=fake_fetch, th=TH, research_queue=_queue_file(tmp_path, []))
+        snap["indexed_proxy"] = proxy
+        (state / f"judge-{day.isoformat()}.json").write_text(json.dumps(snap))
+
+    class FixedNow(js.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(TODAY.year, TODAY.month, TODAY.day, 20, 0, tzinfo=tz)
+
+    said = []
+    monkeypatch.setenv("JR_STATE_DIR", str(state))
+    monkeypatch.setattr(js, "REPO", repo)
+    monkeypatch.setattr(js, "datetime", FixedNow)
+    monkeypatch.setattr(js, "git_changes", lambda days=14, repo=None: [])
+    monkeypatch.setattr(js, "other_records", lambda repo=None: set())
+    monkeypatch.setattr(js, "review_queue_line", lambda listing=None: "")
+    monkeypatch.setattr(js, "_say", lambda text, dry_run: said.append(text))
+    assert js.main(["daily", "--dry-run"]) == 0
+    line = next(l for l in said[0].splitlines() if l.startswith("indexed proxy"))
+    assert line.endswith("OK 233 vs 234 a week ago"), line
