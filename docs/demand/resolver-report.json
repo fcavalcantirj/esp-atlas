@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "complete": true,
  "records": [
   {
@@ -170,22 +170,6 @@
    "ranks_poorly": 0
   },
   {
-   "vendor": "adafruit",
-   "field": "dimensions_mm",
-   "missing": 6,
-   "records": 26,
-   "boards": [
-    "adafruit-feather-esp32-c6",
-    "adafruit-feather-esp32-s3-no-psram",
-    "adafruit-feather-esp32-s3-reverse-tft",
-    "adafruit-metro-esp32-s3",
-    "adafruit-qt-py-esp32",
-    "adafruit-sparkle-motion-stick"
-   ],
-   "demand_impressions": 135,
-   "ranks_poorly": 1
-  },
-  {
    "vendor": "dfrobot",
    "field": "download_mode",
    "missing": 6,
@@ -216,6 +200,21 @@
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
+  },
+  {
+   "vendor": "adafruit",
+   "field": "dimensions_mm",
+   "missing": 5,
+   "records": 26,
+   "boards": [
+    "adafruit-feather-esp32-c6",
+    "adafruit-feather-esp32-s3-no-psram",
+    "adafruit-feather-esp32-s3-reverse-tft",
+    "adafruit-metro-esp32-s3",
+    "adafruit-sparkle-motion-stick"
+   ],
+   "demand_impressions": 127,
+   "ranks_poorly": 1
   },
   {
    "vendor": "heltec",
@@ -273,7 +272,7 @@
     "adafruit-qt-py-esp32",
     "adafruit-qt-py-esp32-c3"
    ],
-   "demand_impressions": 135,
+   "demand_impressions": 127,
    "ranks_poorly": 1
   },
   {
@@ -417,6 +416,6 @@
  "counts": {
   "vendors": 17,
   "gaps": 25,
-  "boards_missing_total": 160
+  "boards_missing_total": 159
  }
 }
