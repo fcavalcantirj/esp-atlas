@@ -5,6 +5,7 @@ no-force push, and relay-check gate.
 """
 from __future__ import annotations
 
+import errno
 import fcntl
 import io
 import json
@@ -956,7 +957,7 @@ def test_a_refused_description_replacement_says_why(tmp_path):
     assert "-- description of #7 could not be replaced: HTTP 403: denied" in out.getvalue(), out.getvalue()
 
 
-def _desc_relay(tmp_path, tag, desc_bytes, gh, out, *, fail_payload=False):
+def _desc_relay(tmp_path, tag, desc_bytes, gh, out, *, prepare=None):
     sup = _sup()
     origin, clone = _make_repo_pair(tmp_path)
     main_sha = _git(clone, "rev-parse", "HEAD")
@@ -976,8 +977,8 @@ def _desc_relay(tmp_path, tag, desc_bytes, gh, out, *, fail_payload=False):
     (run / "BODY.md").write_text("Fixed.\n", encoding="utf-8")
     (run / "PR-DESCRIPTION.orig.md").write_bytes(b"a\nb\n")
     (run / "PR-DESCRIPTION.md").write_bytes(desc_bytes)
-    if fail_payload:
-        (run / "PR-DESCRIPTION.json").mkdir()          # the payload path cannot be written as a file
+    if prepare:
+        prepare(run)
     posted = []
     rc = sup.relay_result(
         clone=clone, run_dir=run,
@@ -998,12 +999,39 @@ def test_the_description_is_sent_byte_for_byte_with_its_line_endings(tmp_path):
     assert json.loads(Path(edit[5]).read_text(encoding="utf-8")) == {"body": "a\r\nb\r\n"}
 
 
-def test_a_payload_that_cannot_be_written_still_comments_and_posts_the_push(tmp_path):
+def test_a_payload_that_cannot_be_written_still_comments_and_posts_the_push(tmp_path, monkeypatch):
+    def no_space(*_a, **_kw):                          # the run dir is full: no payload file can be created
+        raise OSError(errno.ENOSPC, "No space left on device")
+    monkeypatch.setattr(_sup().tempfile, "mkstemp", no_space)
     calls, out = [], io.StringIO()
     rc, posted = _desc_relay(tmp_path, "nofile", b"New\n",
-                             lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), out,
-                             fail_payload=True)
+                             lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), out)
     assert rc == 0
     assert not any(c[:3] == ("api", "-X", "PATCH") for c in calls)
     assert "-- description of #9 could not be replaced: payload" in out.getvalue(), out.getvalue()
+    assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]
+
+
+def test_a_payload_path_symlinked_to_the_comment_never_overwrites_the_comment(tmp_path):
+    calls = []
+    rc, _ = _desc_relay(tmp_path, "alias", b"New\n",
+                        lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), io.StringIO(),
+                        prepare=lambda run: (run / "PR-DESCRIPTION.json").symlink_to(run / "BODY.md"))
+    assert rc == 0
+    body = (tmp_path / "run" / "BODY.md").read_text(encoding="utf-8")
+    assert body.startswith("Fixed.\n") and '"body"' not in body, body
+    edit = next(c for c in calls if c[:3] == ("api", "-X", "PATCH"))
+    payload = Path(edit[5])
+    assert not payload.is_symlink() and payload.resolve() != (tmp_path / "run" / "BODY.md").resolve()
+    assert json.loads(payload.read_text(encoding="utf-8")) == {"body": "New\n"}
+
+
+def test_a_description_that_is_not_utf8_is_refused_never_sent_altered(tmp_path):
+    calls, out = [], io.StringIO()
+    rc, posted = _desc_relay(tmp_path, "latin1", b"caf\xe9\n",
+                             lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), out)
+    assert rc == 0
+    assert not any(c[:3] == ("api", "-X", "PATCH") for c in calls), calls
+    assert "-- description of #9 could not be replaced: PR-DESCRIPTION.md is not UTF-8" in out.getvalue(), out.getvalue()
+    assert "PR description was replaced" not in (tmp_path / "run" / "BODY.md").read_text(encoding="utf-8")
     assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]
