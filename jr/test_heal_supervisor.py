@@ -954,3 +954,56 @@ def test_a_refused_description_replacement_says_why(tmp_path):
     )
     assert rc == 0
     assert "-- description of #7 could not be replaced: HTTP 403: denied" in out.getvalue(), out.getvalue()
+
+
+def _desc_relay(tmp_path, tag, desc_bytes, gh, out, *, fail_payload=False):
+    sup = _sup()
+    origin, clone = _make_repo_pair(tmp_path)
+    main_sha = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "checkout", "-q", "-b", f"feat/{tag}")
+    (clone / "f.py").write_text("x = 1\n", encoding="utf-8")
+    _git(clone, "add", "f.py")
+    _git(clone, "commit", "-q", "-m", "pr base")
+    start = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "push", "-q", "origin", f"feat/{tag}")
+    _git(clone, "checkout", "-q", "-b", f"dasbrow/{tag}", start)
+    (clone / "f.py").write_text("x = 2\n", encoding="utf-8")
+    _git(clone, "add", "f.py")
+    _git(clone, "commit", "-q", "-m", "fix")
+    _git(clone, "checkout", "-q", "main")
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "BODY.md").write_text("Fixed.\n", encoding="utf-8")
+    (run / "PR-DESCRIPTION.orig.md").write_bytes(b"a\nb\n")
+    (run / "PR-DESCRIPTION.md").write_bytes(desc_bytes)
+    if fail_payload:
+        (run / "PR-DESCRIPTION.json").mkdir()          # the payload path cannot be written as a file
+    posted = []
+    rc = sup.relay_result(
+        clone=clone, run_dir=run,
+        incident={"id": "abcdefabcdef", "branch": "jr/heal-abcdefabcdef", "context": {"check": "review-fix:#9"}},
+        main_sha=main_sha, prn="9", tgt=f"feat/{tag}", hbr="jr/heal-abcdefabcdef", start=start, slug="o/r",
+        verdict="PASS", dbr=f"dasbrow/{tag}", reason="ok", gh=gh,
+        room_poster=lambda msg, _e: posted.append(msg) or True, env={}, out=out,
+    )
+    return rc, posted
+
+
+def test_the_description_is_sent_byte_for_byte_with_its_line_endings(tmp_path):
+    calls = []
+    rc, _ = _desc_relay(tmp_path, "crlf", b"a\r\nb\r\n",
+                        lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), io.StringIO())
+    assert rc == 0
+    edit = next(c for c in calls if c[:3] == ("api", "-X", "PATCH"))
+    assert json.loads(Path(edit[5]).read_text(encoding="utf-8")) == {"body": "a\r\nb\r\n"}
+
+
+def test_a_payload_that_cannot_be_written_still_comments_and_posts_the_push(tmp_path):
+    calls, out = [], io.StringIO()
+    rc, posted = _desc_relay(tmp_path, "nofile", b"New\n",
+                             lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), out,
+                             fail_payload=True)
+    assert rc == 0
+    assert not any(c[:3] == ("api", "-X", "PATCH") for c in calls)
+    assert "-- description of #9 could not be replaced: payload" in out.getvalue(), out.getvalue()
+    assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]

@@ -422,9 +422,16 @@ def relay_result(
             # The REST endpoint, never `gh pr edit`: the runner's gh 2.46 (Debian) has pr edit read the PR's projectCards,
             # which GitHub now refuses ("Projects (classic) is being deprecated"): 6 of 6 replacements failed
             # 2026-12-04..15, so a review finding on the description alone came back at every try.
+            # the bytes the guard compared, decoded as is (read_text would turn \r\n into \n); a payload that cannot be
+            # written is a refused replacement like any other: the comment and the HEAL PUSH post still follow
             payload = run_dir / "PR-DESCRIPTION.json"
-            payload.write_text(json.dumps({"body": prd.read_text(encoding="utf-8", errors="replace")}), encoding="utf-8")
-            edit_res = run_gh("api", "-X", "PATCH", f"repos/{slug}/pulls/{prn}", "--input", str(payload))
+            try:
+                payload.write_text(json.dumps({"body": prd.read_bytes().decode("utf-8", errors="replace")}),
+                                   encoding="utf-8")
+            except OSError as e:
+                edit_res = subprocess.CompletedProcess((), 1, "", f"payload {payload.name}: {e}")
+            else:
+                edit_res = run_gh("api", "-X", "PATCH", f"repos/{slug}/pulls/{prn}", "--input", str(payload))
             if getattr(edit_res, "returncode", 1) == 0:
                 with open(body_path, "a", encoding="utf-8") as bf:
                     bf.write(
