@@ -1,0 +1,141 @@
+{
+ "calls": 13,
+ "errors": 0,
+ "fetched": "2026-12-15",
+ "notes": [],
+ "ref": "main",
+ "repo": "engmung/Patternflow",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": [
+   "audio",
+   "audio.ino",
+   "clock",
+   "default",
+   "ino",
+   "ino.bootloader",
+   "ino.partitions",
+   "midi",
+   "performance",
+   "performance.ino"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "patternflow-audio.ino.bin",
+    "release": "v3.12.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "audio.ino",
+   "url": "https://github.com/engmung/Patternflow/releases/download/v3.12.0/patternflow-audio.ino.bin"
+  },
+  {
+   "extra": {
+    "asset": "patternflow-performance.ino.bin",
+    "release": "v3.12.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "performance.ino",
+   "url": "https://github.com/engmung/Patternflow/releases/download/v3.12.0/patternflow-performance.ino.bin"
+  },
+  {
+   "extra": {
+    "asset": "patternflow.ino.bin",
+    "release": "v3.12.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ino",
+   "url": "https://github.com/engmung/Patternflow/releases/download/v3.12.0/patternflow.ino.bin"
+  },
+  {
+   "extra": {
+    "asset": "patternflow.ino.bootloader.bin",
+    "release": "v3.12.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ino.bootloader",
+   "url": "https://github.com/engmung/Patternflow/releases/download/v3.12.0/patternflow.ino.bootloader.bin"
+  },
+  {
+   "extra": {
+    "asset": "patternflow.ino.partitions.bin",
+    "release": "v3.12.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ino.partitions",
+   "url": "https://github.com/engmung/Patternflow/releases/download/v3.12.0/patternflow.ino.partitions.bin"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/firmware-build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "default",
+   "url": "https://github.com/engmung/Patternflow/blob/main/.github/workflows/firmware-build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/firmware-build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "audio",
+   "url": "https://github.com/engmung/Patternflow/blob/main/.github/workflows/firmware-build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/firmware-build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "performance",
+   "url": "https://github.com/engmung/Patternflow/blob/main/.github/workflows/firmware-build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/firmware-build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "clock",
+   "url": "https://github.com/engmung/Patternflow/blob/main/.github/workflows/firmware-build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/firmware-build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "midi",
+   "url": "https://github.com/engmung/Patternflow/blob/main/.github/workflows/firmware-build.yml"
+  }
+ ]
+}
