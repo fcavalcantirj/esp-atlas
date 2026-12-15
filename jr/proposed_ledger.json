@@ -3609,13 +3609,14 @@
       "timestamp": "2026-11-16T01:00:31.941223+00:00"
     },
     "cardputer-game-station-emulators": {
+      "expired_at": "2026-12-15T12:00:59.742309+00:00",
       "expires": "2026-12-15T12:00:31.921339+00:00",
       "id": "cardputer-game-station-emulators",
       "pr_ref": null,
       "reason": "below_floor: 2 stars / 0 forks",
       "repo": "davervw/cardputer-game-station-emulators",
       "repo_id": 1224196060,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-15T12:00:31.921339+00:00"
     },
     "cardputer-games": {
@@ -5353,13 +5354,14 @@
       "timestamp": "2026-12-15T08:01:00.070145+00:00"
     },
     "crossmux": {
+      "expired_at": "2026-12-15T12:00:59.742309+00:00",
       "expires": "2026-12-15T12:00:31.921339+00:00",
       "id": "crossmux",
       "pr_ref": null,
       "reason": "fork_of_uncatalogued: source=crosspoint-reader/crosspoint-reader",
       "repo": "0x1abin/crossmux",
       "repo_id": 1233962879,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-15T12:00:31.921339+00:00"
     },
     "crosspoint-reader": {
@@ -12978,12 +12980,13 @@
       "timestamp": "2026-12-11T21:01:00.117747+00:00"
     },
     "launcher-1897200000000000029": {
+      "expired_at": "2026-12-15T12:00:59.742309+00:00",
       "expires": "2026-12-15T12:00:31.921339+00:00",
       "id": "launcher-1897200000000000029",
       "pr_ref": null,
       "reason": "resolved: m5stack/M5StickC-Plus-TLite-FW",
       "repo": "launcher:1897200000000000029",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-15T12:00:31.921339+00:00"
     },
     "launcher-1897200000000000035": {
@@ -21599,14 +21602,14 @@
       "timestamp": "2026-12-14T22:01:00.308389+00:00"
     },
     "lucid-dream-training-watch-m5stickc-plus": {
-      "expires": "2026-12-15T12:00:31.921339+00:00",
+      "expires": "2027-01-14T12:00:59.742309+00:00",
       "id": "lucid-dream-training-watch-m5stickc-plus",
       "pr_ref": null,
-      "reason": "below_floor: 1 stars / 0 forks",
+      "reason": "below_floor: 2 stars / 0 forks",
       "repo": "coreymillia/lucid-dream-training-watch-m5stickc-plus2",
       "repo_id": 1094836196,
       "status": "rejected",
-      "timestamp": "2026-11-15T12:00:31.921339+00:00"
+      "timestamp": "2026-12-15T12:00:59.742309+00:00"
     },
     "lukewarmcard-adv": {
       "expired_at": "2026-12-15T11:00:59.797881+00:00",
@@ -23105,14 +23108,14 @@
       "timestamp": "2026-12-15T06:01:00.281602+00:00"
     },
     "m5mars": {
-      "expires": "2026-12-15T12:00:31.921339+00:00",
+      "expires": "2027-01-14T12:00:59.742309+00:00",
       "id": "m5mars",
       "pr_ref": null,
       "reason": "below_floor: 3 stars / 0 forks",
       "repo": "mbogatyr/m5mars",
       "repo_id": 1394353142,
       "status": "rejected",
-      "timestamp": "2026-11-15T12:00:31.921339+00:00"
+      "timestamp": "2026-12-15T12:00:59.742309+00:00"
     },
     "m5module-dmx512": {
       "expires": "2026-12-16T02:00:31.729728+00:00",
@@ -23499,13 +23502,14 @@
       "timestamp": "2026-12-14T17:00:59.757632+00:00"
     },
     "m5stack-cardputer-adv-wifi-scan": {
+      "expired_at": "2026-12-15T12:00:59.742309+00:00",
       "expires": "2026-12-15T12:00:31.921339+00:00",
       "id": "m5stack-cardputer-adv-wifi-scan",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "ertj-dev/m5stack-cardputer-adv-wifi-scan",
       "repo_id": 1405881618,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-15T12:00:31.921339+00:00"
     },
     "m5stack-cardputer-sparks": {
@@ -24142,13 +24146,14 @@
       "timestamp": "2026-12-15T04:00:59.689426+00:00"
     },
     "m5stickc-plus-tlite-fw": {
+      "expired_at": "2026-12-15T12:00:59.742309+00:00",
       "expires": "2026-12-15T12:00:31.921339+00:00",
       "id": "m5stickc-plus-tlite-fw",
       "pr_ref": null,
       "reason": "already_catalogued: m5stack/m5stickc-plus-tlite-fw is already in the atlas",
       "repo": "m5stack/m5stickc-plus-tlite-fw",
       "repo_id": 581441311,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-15T12:00:31.921339+00:00"
     },
     "m5stickc-plus2-avionics-vario": {
@@ -27268,13 +27273,14 @@
       "timestamp": "2026-12-05T11:00:59.627119+00:00"
     },
     "openxtraflame": {
+      "expired_at": "2026-12-15T12:00:59.742309+00:00",
       "expires": "2026-12-15T12:00:31.921339+00:00",
       "id": "openxtraflame",
       "pr_ref": null,
       "reason": "below_floor: 3 stars / 0 forks",
       "repo": "isno-open/openxtraflame",
       "repo_id": 1291002676,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-15T12:00:31.921339+00:00"
     },
     "operating-system-cardputer": {
@@ -27870,6 +27876,15 @@
       "status": "rejected",
       "timestamp": "2026-12-15T04:00:59.689426+00:00"
     },
+    "patternflow": {
+      "evidence_url": "https://github.com/engmung/Patternflow",
+      "id": "patternflow",
+      "pr_ref": null,
+      "repo": "engmung/patternflow",
+      "repo_id": 1141041920,
+      "status": "proposed",
+      "timestamp": "2026-12-15T12:00:59.742309+00:00"
+    },
     "pbashos": {
       "expires": "2027-01-14T06:01:00.281602+00:00",
       "id": "pbashos",
@@ -28043,7 +28058,7 @@
       "pr_ref": "#2768",
       "repo": "photobooth-app/photobooth-buzzer",
       "status": "proposed",
-      "timestamp": "2026-12-15T11:00:59.797881+00:00"
+      "timestamp": "2026-12-15T12:00:59.742309+00:00"
     },
     "piano-esp32": {
       "expires": "2027-01-13T08:00:59.938755+00:00",
@@ -28980,13 +28995,14 @@
       "timestamp": "2026-09-11T16:00:54.676058+00:00"
     },
     "puter": {
+      "expired_at": "2026-12-15T12:00:59.742309+00:00",
       "expires": "2026-12-15T12:00:31.921339+00:00",
       "id": "puter",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "impapaghost/puter",
       "repo_id": 1442449345,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-15T12:00:31.921339+00:00"
     },
     "pwifi-github-io": {
@@ -29470,6 +29486,16 @@
       "repo_id": 946608724,
       "status": "rejected",
       "timestamp": "2026-12-12T14:01:07.316868+00:00"
+    },
+    "remote32": {
+      "expires": "2027-01-14T12:00:59.742309+00:00",
+      "id": "remote32",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "greentbc/remote32",
+      "repo_id": 1064801604,
+      "status": "rejected",
+      "timestamp": "2026-12-15T12:00:59.742309+00:00"
     },
     "remotebird": {
       "expires": "2027-01-10T14:00:59.466795+00:00",
@@ -37825,6 +37851,15 @@
       "repo": "manzolo/wio-terminal-modern-tls",
       "status": "rejected",
       "timestamp": "2026-11-29T21:00:33.353524+00:00"
+    },
+    "repo-note:maragotchi/tamacube": {
+      "expires": "2027-01-14T12:00:59.742309+00:00",
+      "id": "repo-note:maragotchi/tamacube",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "maragotchi/tamacube",
+      "status": "rejected",
+      "timestamp": "2026-12-15T12:00:59.742309+00:00"
     },
     "repo-note:marcellieb/musicsync": {
       "expires": "2026-12-30T10:00:33.509802+00:00",
@@ -49215,7 +49250,7 @@
       "pr_ref": "#2768",
       "repo": "daniloc/thermterm",
       "status": "proposed",
-      "timestamp": "2026-12-15T11:00:59.797881+00:00"
+      "timestamp": "2026-12-15T12:00:59.742309+00:00"
     },
     "thingspeak-arduino": {
       "expires": "2027-01-10T20:01:00.373021+00:00",
@@ -52797,6 +52832,7 @@
     "enemyofglados/sticks3_rom_controller": "sticks3-rom-controller",
     "enesbcs/espfinder-python": "repo-note:enesbcs/espfinder-python",
     "engineer2031/nm": "nm",
+    "engmung/patternflow": "patternflow",
     "engneer-hamachan/area512": "area512",
     "enjoyneering/dfplayer": "repo-note:enjoyneering/dfplayer",
     "eno0419/ai-passport-study-pet": "repo-note:eno0419/ai-passport-study-pet",
@@ -53130,6 +53166,7 @@
     "grayhatguy/rtnode-heltecv4": "rtnode-heltecv4",
     "graysonreid2011/esp-now-chat-firmware": "esp-now-chat-firmware",
     "graysonreid2011/stock-trading-simulator-cardputer-adv": "stock-trading-simulator-cardputer-adv",
+    "greentbc/remote32": "remote32",
     "gremlin1987/cardputer-ballistic-calculator": "cardputer-ballistic-calculator",
     "grey-lancaster/cyd-and-freenove-fish-tank": "cyd-and-freenove-fish-tank",
     "grey-lancaster/fishing": "repo-note:grey-lancaster/fishing",
@@ -55027,6 +55064,7 @@
     "manuelbl/ttn-esp32": "repo-note:manuelbl/ttn-esp32",
     "manujabadrajith/diy-ir-emitter": "repo-note:manujabadrajith/diy-ir-emitter",
     "manzolo/wio-terminal-modern-tls": "repo-note:manzolo/wio-terminal-modern-tls",
+    "maragotchi/tamacube": "repo-note:maragotchi/tamacube",
     "marauder 0.13.6 for m5stickcplus2": "marauder-0-13-6-for-m5stickcplus2",
     "marautech/esp-grabber-flasher": "esp-grabber-flasher",
     "marcel-licence/esp32_usb_midi": "esp32-usb-midi",
