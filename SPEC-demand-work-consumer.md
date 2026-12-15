@@ -257,7 +257,11 @@ Before it pushes, opens or readies a branch, the relay (R8) checks `git merge-tr
 the demand pair conflicts (the second item of a day, after the first merged; GitHub runs no pull_request
 workflow on a conflicted PR, 2026-12-07 #2581), main's `work_record.py refresh` transplants the branch's own
 receipt and candidate onto main's pair as a merge commit, pushed without --force; a conflict in any other path
-defers to a person.
+defers to a person. An OPEN PR already on the branch, of any class, draft or ready, is refreshed the same way, but
+only when the remote branch still equals the local tip: the launcher relays each item right after its run, so the
+second item's PR opens before the first merges, and that merge conflicts it (2026-12-14/15: #2819, #2821 and #2854
+waited with only the Vercel check, all three conflicting in `research-queue.json` alone). The push disarms any
+auto-merge queued for the old head and the demand canary judges the new one; a closed or merged PR is never touched.
 When an earlier pass of the same run already closed an item, the resolver pass only plans, as before (a run's closures stay with the first pass that closes; `jr/test_demand_run_closure.py`).
 The `resolver_live` receipt now carries `query` and `contains_merge`, which verify_resolution's shared rules read
 for every kind (without them a PASS stayed "receipt checks a different query"), and a delivered resolver or quote
