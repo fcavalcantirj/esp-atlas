@@ -133,7 +133,7 @@
   {
    "reason": "ambiguous_variants",
    "recipe": "m5cardputer-adv__meshcore-cardputer",
-   "release": "cardputer-v1.0.0"
+   "release": "meshcore-cardputer-v1.1.0"
   },
   {
    "reason": "ambiguous_board",
@@ -173,7 +173,7 @@
   {
    "reason": "asset_unreadable",
    "recipe": "m5cardputer-adv__squachwatch-cyd",
-   "release": "v1.53.0"
+   "release": "v1.54.1"
   },
   {
    "reason": "app_only",
