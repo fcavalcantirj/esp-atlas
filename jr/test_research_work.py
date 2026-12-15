@@ -356,3 +356,19 @@ def test_equal_impressions_keep_the_term_order_and_a_site_search_item_follows_th
     plan = rw.plan_work(queue(candidate("a-site-search"), gsc_candidate("z-term", 10)), [], DAY,
                         remote_complete=True, source_class=rw.CLASS_SEARCH)
     assert plan.work.term == "z-term", plan                       # a site-search item carries no GSC impressions
+
+
+def test_a_gsc_item_without_impressions_still_goes_before_a_site_search_item():
+    zero = gsc_candidate("z-term", 0)
+    plan = rw.plan_work(queue(candidate("a-site-search"), zero), [], DAY, remote_complete=True,
+                        source_class=rw.CLASS_SEARCH)
+    assert plan.work.term == "z-term", plan
+
+
+def test_a_non_finite_or_unreadable_impressions_value_ranks_as_0_and_never_raises():
+    for bad in (float("inf"), float("nan"), "28", True, None):
+        odd = gsc_candidate("a-odd", 0)
+        odd["metrics"]["impressions"] = bad
+        plan = rw.plan_work(queue(odd, gsc_candidate("z-term", 5)), [], DAY, remote_complete=True,
+                            source_class=rw.CLASS_SEARCH)
+        assert plan.action == rw.START and plan.work.term == "z-term", (bad, plan)

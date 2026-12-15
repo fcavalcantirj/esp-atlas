@@ -24,6 +24,7 @@ import copy
 import dataclasses
 import datetime as dt
 import hashlib
+import math
 import re
 from dataclasses import dataclass, field
 
@@ -707,7 +708,7 @@ def plan_work(queue: dict, receipts: list[dict], today: str, *, remote_complete:
     startable.sort(key=lambda cw: (cw[1].branch not in prefer, cw[1].source == SOURCE_PAM,
                                   cw[1].phase != PHASE_AUTHOR,  # search demand before market leads
                                   -_resolver_missing(cw[0]),    # resolver gaps: most boards missing first
-                                  -_gsc_impressions(cw[0]),     # search demand: most GSC impressions first
+                                  _gsc_rank(cw[0]),             # search demand: GSC by impressions, then site search
                                   _universe_unbranded(cw[0])))  # universe leads: a catalog brand's first
     return named(Plan(START, startable[0][1], reason="new work"))
 
@@ -721,13 +722,18 @@ def _resolver_missing(candidate: dict) -> int:
     return missing if isinstance(missing, int) and not isinstance(missing, bool) else 0
 
 
-def _gsc_impressions(candidate: dict) -> int:
-    """A GSC demand item's impressions (its `metrics`, GSC's own units), 0 for any other source. Without it the search
-    class started items in term order: on 2026-12-14 "esp 32 s31" (12 impressions) went before "esp32 firmware list"
-    (28), and "esp32 groovebox" waited 12 snapshots behind names earlier in the alphabet."""
-    metrics = candidate.get("metrics") if candidate.get("source") == SOURCE_GSC else None
+def _gsc_rank(candidate: dict) -> tuple[bool, int]:
+    """The search class's start order (SPEC-demand-work-consumer "Selection"): GSC items first, most impressions (their
+    `metrics`, GSC's own units) first; a GA4 site-search item after every GSC item; any other source (False, 0).
+    A missing, non-numeric, boolean or non-finite impressions value ranks as 0 and never raises. Without it the class
+    started items in term order: on 2026-12-14 "esp 32 s31" (12 impressions) went before "esp32 firmware list" (28),
+    and "esp32 groovebox" waited 12 snapshots behind names earlier in the alphabet."""
+    source = candidate.get("source")
+    site_search = source != SOURCE_GSC and class_of(source) == CLASS_SEARCH
+    metrics = candidate.get("metrics") if source == SOURCE_GSC else None
     value = metrics.get("impressions") if isinstance(metrics, dict) else None
-    return int(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else 0
+    ok = isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    return site_search, -int(value) if ok else 0
 
 
 def _universe_unbranded(candidate: dict) -> bool:

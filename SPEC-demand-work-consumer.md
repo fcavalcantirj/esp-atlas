@@ -43,8 +43,9 @@ inference availability monitor. Implementation is not activation.
   source-specific metrics in each work receipt. Overlapping windows are not totals.
   Order (2026-12-14): among startable search demand items the class starts the GSC
   item with the most impressions (its `metrics`, the snapshot's window), the term
-  order breaking a tie; a GA4 site-search item carries no GSC impressions and
-  follows them. It used to start the first by name: "esp 32 s31" (12 impressions)
+  order breaking a tie; a GA4 site-search item follows every GSC item, and a missing,
+  non-numeric or non-finite impressions value ranks as 0 (never an error). It used to
+  start the first by name: "esp 32 s31" (12 impressions)
   before "esp32 firmware list" (28) on 2026-12-14.
   PAM potential identity gaps join as typed `pam_feed` research work under
   `SPEC-pam-discovery.md`; they retain original minimal feed provenance without a
