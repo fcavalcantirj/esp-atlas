@@ -26,7 +26,9 @@ Per branch, binding everything to ONE commit (TIP), exactly as RELAY v5 did, plu
   R8 when TIP conflicts with origin/main ONLY in the demand pair (the second item of a day, after the first merged:
      GitHub runs no pull_request workflow on a conflicted PR, 2026-12-07 #2581), main's `work_record.py refresh`
      transplants the branch's own receipt and candidate onto main's pair as a merge commit (TIP2, never --force);
-     R2-R7 then hold for TIP2. A conflict in any other path defers to a person.
+     R2-R7 then hold for TIP2. A conflict in any other path defers to a person. An OPEN PR already on the branch
+     (any class, draft or ready) is refreshed the same way when the remote branch equals TIP (2026-12-15: #2819,
+     #2821 and #2854 opened before the day's first item merged, then conflicted in the pair and waited).
 A failure skips that key with its reason (RELAY DEFER); nothing is pushed for it.
 
     python3 jr/relay.py --clone <exec clone> [--dry-run]      # one JSON line per key, then a summary line
@@ -284,26 +286,36 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
     if existing:
         # The operator's delegate may open its own PR, as a draft (2026-12-06: #2539 waited 17 h, because the agent
         # reviewer never looks at drafts). A resolver PR is code and must be ready, as when the relay opens it (R6);
-        # board and hygiene drafts stay drafts for the demand canary's D6. Anything else existing: defer, as before.
-        drafts = [p for p in existing if isinstance(p, dict) and p.get("state") == "OPEN" and p.get("isDraft") is True]
-        if len(existing) == 1 and len(drafts) == 1:
+        # board and hygiene drafts stay drafts for the demand canary's D6.
+        # R8 holds for an OPEN PR of any class, draft or ready (2026-12-15: the launcher relays each item right after
+        # its run, so the second item's PR opens before the first merges, and that merge conflicts it in the pair;
+        # #2819, #2821 and #2854 then waited with no workflow). Only while the remote branch is TIP: never a commit
+        # the relay did not push. Anything else existing (closed, merged, several): defer, as before.
+        opened = [p for p in existing if isinstance(p, dict) and p.get("state") == "OPEN"]
+        if len(existing) == 1 and len(opened) == 1:
+            number = opened[0]["number"]
             tip = _git(clone, "rev-parse", f"refs/heads/{branch}")
-            if work_class(_receipt(clone, tip, key)) == "resolver":
-                number = drafts[0]["number"]
-                out = {"key": key, "branch": branch, "kind": "resolver", "tip": tip, "pr": number}
-                if _pair_conflict(clone, tip):          # R8: a conflicted PR runs no workflow, ready or not
-                    if dry_run:
-                        return {**out, "action": "would refresh"}
-                    tip2 = _refreshed(clone, key, tip, today, refresh)
-                    worktree = Path(tempfile.mkdtemp()) / f"relay-{key}"
-                    _git(clone, "worktree", "add", "--detach", str(worktree), tip2)
-                    try:
-                        checks(worktree, today)
-                    finally:
-                        _git(clone, "worktree", "remove", "--force", str(worktree), check=False)
-                        _git(clone, "worktree", "prune", check=False)
-                    _push(clone, branch, tip2, tip)
-                    out.update(tip=tip2, refreshed_from=tip)
+            kind = work_class(_receipt(clone, tip, key))
+            readies = kind == "resolver" and opened[0].get("isDraft") is True
+            out = {"key": key, "branch": branch, "kind": kind, "tip": tip, "pr": number}
+            if _pair_conflict(clone, tip):              # R8: a conflicted PR runs no workflow, ready or not
+                if _git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [tip]:
+                    raise Defer(f"the remote branch is not the local tip of PR #{number}")
+                if dry_run:
+                    return {**out, "action": "would refresh"}
+                tip2 = _refreshed(clone, key, tip, today, refresh)
+                worktree = Path(tempfile.mkdtemp()) / f"relay-{key}"
+                _git(clone, "worktree", "add", "--detach", str(worktree), tip2)
+                try:
+                    checks(worktree, today)
+                finally:
+                    _git(clone, "worktree", "remove", "--force", str(worktree), check=False)
+                    _git(clone, "worktree", "prune", check=False)
+                _push(clone, branch, tip2, tip)
+                out.update(tip=tip2, refreshed_from=tip)
+                if not readies:
+                    return {**out, "action": "refreshed"}
+            if readies:
                 if dry_run:
                     return {**out, "action": "would ready"}
                 gh("pr", "ready", str(number), "--repo", repo_slug)
@@ -444,7 +456,8 @@ def main(argv=None) -> int:
         results.append(r)
         print(json.dumps(r))
     print(json.dumps({"summary": {k: sum(1 for r in results if r.get("action") == k)
-                                  for k in ("relayed", "ready", "would relay", "would refresh", "defer")}}))
+                                  for k in ("relayed", "ready", "refreshed", "would relay", "would refresh",
+                                            "defer")}}))
     return 0
 
 
