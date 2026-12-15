@@ -1044,17 +1044,23 @@ def test_a_description_that_is_not_utf8_is_refused_never_sent_altered(tmp_path):
     assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]
 
 
-def test_an_unreadable_description_is_refused_and_the_comment_and_push_still_follow(tmp_path, monkeypatch):
-    real_read = Path.read_bytes
+def _unreadable(monkeypatch, name):
+    real_open = Path.open
 
-    def read_bytes(self):
-        if self.name == "PR-DESCRIPTION.md":
+    def guarded(self, *a, **kw):
+        if self.name == name:
             raise PermissionError(errno.EACCES, "Permission denied", str(self))
-        return real_read(self)
+        return real_open(self, *a, **kw)
 
+    monkeypatch.setattr(Path, "open", guarded)
+
+
+@pytest.mark.parametrize("snapshot", [False, True], ids=["no-snapshot", "with-snapshot"])
+def test_an_unreadable_description_is_refused_and_the_comment_and_push_still_follow(tmp_path, monkeypatch, snapshot):
     def prepare(run):
-        (run / "PR-DESCRIPTION.orig.md").unlink()       # no snapshot: the guard itself never reads the corrected file
-        monkeypatch.setattr(Path, "read_bytes", read_bytes)
+        if not snapshot:
+            (run / "PR-DESCRIPTION.orig.md").unlink()
+        _unreadable(monkeypatch, "PR-DESCRIPTION.md")
 
     calls, out = [], io.StringIO()
     rc, posted = _desc_relay(tmp_path, "unreadable", b"New\n",
@@ -1065,3 +1071,29 @@ def test_an_unreadable_description_is_refused_and_the_comment_and_push_still_fol
     assert ("-- description of #9 could not be replaced: PR-DESCRIPTION.md: [Errno 13] Permission denied"
             in out.getvalue()), out.getvalue()
     assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]
+
+
+def test_the_bytes_sent_are_the_bytes_the_size_and_change_checks_read(tmp_path, monkeypatch):
+    real_open = Path.open
+    first = {}
+
+    def growing(self, mode="r", *a, **kw):
+        # the first read of the corrected file sees its checked bytes; right after, it grows past the cap
+        if self.name == "PR-DESCRIPTION.md" and "name" not in first:
+            first["name"] = self.name
+            data = real_open(self, "rb").read()
+            self.write_bytes(b"x" * (_sup().MAX_PR_DESCRIPTION_BYTES + 1))
+            return io.BytesIO(data) if "b" in mode else io.StringIO(data.decode("utf-8"))
+        return real_open(self, mode, *a, **kw)
+
+    sent = []
+
+    def gh(*a):
+        if a[:3] == ("api", "-X", "PATCH"):
+            sent.append(json.loads(Path(a[5]).read_text(encoding="utf-8"))["body"])
+        return subprocess.CompletedProcess(a, 0, "", "")
+
+    rc, _ = _desc_relay(tmp_path, "grows", b"New\n", gh, io.StringIO(),
+                        prepare=lambda run: monkeypatch.setattr(Path, "open", growing))
+    assert rc == 0
+    assert sent == ["New\n"], [len(x) for x in sent]
