@@ -722,7 +722,7 @@ def _resolver_missing(candidate: dict) -> int:
     return missing if isinstance(missing, int) and not isinstance(missing, bool) else 0
 
 
-def _gsc_rank(candidate: dict) -> tuple[bool, int]:
+def _gsc_rank(candidate: dict) -> tuple[bool, int | float]:
     """The search class's start order (SPEC-demand-work-consumer "Selection"): GSC items first, most impressions (their
     `metrics`, GSC's own units) first; a GA4 site-search item after every GSC item; any other source (False, 0).
     A missing, non-numeric, boolean or non-finite impressions value ranks as 0 and never raises. Without it the class
@@ -732,8 +732,8 @@ def _gsc_rank(candidate: dict) -> tuple[bool, int]:
     site_search = source != SOURCE_GSC and class_of(source) == CLASS_SEARCH
     metrics = candidate.get("metrics") if source == SOURCE_GSC else None
     value = metrics.get("impressions") if isinstance(metrics, dict) else None
-    ok = isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
-    return site_search, -int(value) if ok else 0
+    ok = (isinstance(value, int) and not isinstance(value, bool)) or (isinstance(value, float) and math.isfinite(value))
+    return site_search, -value if ok else 0
 
 
 def _universe_unbranded(candidate: dict) -> bool:

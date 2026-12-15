@@ -372,3 +372,14 @@ def test_a_non_finite_or_unreadable_impressions_value_ranks_as_0_and_never_raise
         plan = rw.plan_work(queue(odd, gsc_candidate("z-term", 5)), [], DAY, remote_complete=True,
                             source_class=rw.CLASS_SEARCH)
         assert plan.action == rw.START and plan.work.term == "z-term", (bad, plan)
+
+
+def test_a_huge_integer_ranks_without_raising_and_fractions_keep_their_order():
+    huge = gsc_candidate("a-huge", 0)
+    huge["metrics"]["impressions"] = 10 ** 400
+    plan = rw.plan_work(queue(gsc_candidate("z-term", 5), huge), [], DAY, remote_complete=True,
+                        source_class=rw.CLASS_SEARCH)
+    assert plan.action == rw.START and plan.work.term == "a-huge", plan
+    plan = rw.plan_work(queue(gsc_candidate("a-term", 10.25), gsc_candidate("z-term", 10.75)), [], DAY,
+                        remote_complete=True, source_class=rw.CLASS_SEARCH)
+    assert plan.work.term == "z-term", plan
