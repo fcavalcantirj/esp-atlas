@@ -3993,7 +3993,7 @@
    "branch": "jr/research-resolver-906d1e69dc72ee70e4abcd8b",
    "term": "resolver espressif dimensions_mm",
    "phase": "research",
-   "state": "reserved",
+   "state": "abandoned",
    "started_on": "2026-12-14",
    "source": "gauge_gap",
    "linked_work": [],
@@ -4067,6 +4067,15 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
+   },
+   "last_attempt_on": "2026-12-15",
+   "resolution": {
+    "status": "abandoned",
+    "reason": "no espressif page states a board size in text: the 17 boards' cited user guides (e.g. https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html) give none, 4 (esp-wrover-kit, esp32-devkitm-1, esp32-ethernet-kit, esp32-lyrat) link no size drawing, and the 13 linked 'Dimensions (PDF)' drawings (e.g. https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf: 'Unit: mm 25.40 18.00 1.30 6.04 2.54 48.26 1.29 27.94'; DXF twins likewise) hold only unlabeled dimension numbers whose meaning is in the geometry, so which is the board's length and width would be inferred, not quoted (and the backfill fetch has no PDF text reader)",
+    "closed_on": "2026-12-15",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
    }
   },
   {
