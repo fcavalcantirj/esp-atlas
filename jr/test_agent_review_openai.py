@@ -197,6 +197,24 @@ def test_the_keyless_tests_import_the_heads_api_and_cli_never_an_installed_copy(
     assert "exit 0" in out and "1 passed" in out, out
 
 
+def test_the_keyless_tests_import_the_prs_own_core_api_and_cli_code_and_no_credential(monkeypatch, tmp_path):
+    """Every src dir of the PR's head is on PYTHONPATH, so its tests import the PR's own esp_atlas_api and esp_atlas_cli,
+    never a copy installed in the reviewing interpreter (2026-12-14: an installed esp_atlas_api answered #2827's API
+    test with the old model and the review read a FAIL the PR does not have)."""
+    seen = {}
+
+    def run(cmd, **kw):
+        seen.update(cmd=cmd, **kw)
+        return subprocess.CompletedProcess(cmd, 0, "1 passed\n", "")
+    monkeypatch.setattr(ar.subprocess, "run", run)
+    env = {"PATH": "/usr/bin", "HOME": str(tmp_path), "GH_TOKEN": "ghp_x", "OPENAI_API_KEY": "sk-x",
+           "ANTHROPIC_API_KEY": "sk-ant-x", "PYTHONPATH": "/elsewhere"}
+    out = ar.keyless_tests("python3", tmp_path, ["apps/api/tests/test_x.py"], env)
+    assert seen["env"] == {"PATH": "/usr/bin", "HOME": str(tmp_path), "PYTHONDONTWRITEBYTECODE": "1",
+                           "PYTHONPATH": "apps/core/src:apps/api/src:apps/cli/src:jr:scripts"}
+    assert seen["cwd"] == tmp_path and "exit 0" in out and "1 passed" in out
+
+
 def test_the_default_step_is_off_when_openai_is_not_first_in_the_policy(wt, tmp_path):
     step = ar.make_model_review(gh=PrGh(), slug="o/r", python=sys.executable, contract="C", env={},
                                 lanes_run=lambda *a, **k: pytest.fail("called"),
