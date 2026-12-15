@@ -31,6 +31,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -294,6 +295,29 @@ def _dispatch_flags_from_origin(clone: Path, cfg: Mapping[str, str], child_env: 
     )
 
 
+def _corrected_description(prd: Path, prd_orig: Path) -> tuple[bytes | None, str]:
+    """The corrected description's bytes when they replace the PR's, else None, and why a file could not be read.
+
+    One bounded read of each file: the size check (1..MAX_PR_DESCRIPTION_BYTES), the change check (not the snapshot's
+    bytes) and the payload all use these same bytes, so a file that changes between them is never sent unchecked.
+    `(None, "")`: nothing to replace (no file, empty, over the cap, unchanged). `(None, why)`: a file cannot be read.
+    """
+    def head(path: Path) -> bytes:
+        with path.open("rb") as fh:
+            return fh.read(MAX_PR_DESCRIPTION_BYTES + 1)
+
+    try:                                   # every filesystem touch: `is_file` itself raises EACCES on 3.11-3.13
+        if not prd.is_file():
+            return None, ""
+        new = head(prd)
+        old = head(prd_orig) if prd_orig.is_file() else None
+    except OSError as e:
+        return None, f"{Path(e.filename).name if e.filename else prd.name}: {e}"
+    if not new or len(new) > MAX_PR_DESCRIPTION_BYTES or new == old:
+        return None, ""
+    return new, ""
+
+
 def relay_result(
     *, clone: Path, run_dir: Path, incident: dict, main_sha: str, prn: str, tgt: str, hbr: str,
     start: str, slug: str, verdict: str, dbr: str, reason: str, gh=None, room_poster=None,
@@ -413,13 +437,32 @@ def relay_result(
     if prn:
         prd = run_dir / "PR-DESCRIPTION.md"
         prd_orig = run_dir / "PR-DESCRIPTION.orig.md"
-        if (
-            prd.is_file()
-            and prd.stat().st_size > 0
-            and prd.stat().st_size <= MAX_PR_DESCRIPTION_BYTES
-            and (not prd_orig.is_file() or prd.read_bytes() != prd_orig.read_bytes())
-        ):
-            edit_res = run_gh("pr", "edit", str(prn), "-R", slug, "--body-file", str(prd))
+        corrected, unreadable = _corrected_description(prd, prd_orig)
+        if corrected is not None or unreadable:
+            # The REST endpoint, never `gh pr edit`: the runner's gh 2.46 (Debian) has pr edit read the PR's projectCards,
+            # which GitHub now refuses ("Projects (classic) is being deprecated"): 6 of 6 replacements failed
+            # 2026-12-04..15, so a review finding on the description alone came back at every try.
+            # the bytes the guard compared, decoded strictly as is (read_text would turn \r\n into \n; errors="replace"
+            # would send U+FFFD for text the file never held); the payload is a fresh file (mkstemp: O_EXCL, never
+            # follows a symlink planted at a fixed name onto BODY.md). Bytes that are not UTF-8 or a payload that
+            # cannot be written are a refused replacement like any other: the comment and the HEAL PUSH post still follow
+            # A file that cannot be read is a refused replacement too.
+            if unreadable:
+                edit_res = subprocess.CompletedProcess((), 1, "", unreadable)
+            else:
+                try:
+                    text = corrected.decode("utf-8")
+                except UnicodeDecodeError as e:
+                    edit_res = subprocess.CompletedProcess((), 1, "", f"{prd.name} is not UTF-8: {e}")
+                else:
+                    try:
+                        fd, payload = tempfile.mkstemp(prefix="PR-DESCRIPTION.", suffix=".json", dir=run_dir)
+                        with os.fdopen(fd, "w", encoding="utf-8") as pf:
+                            pf.write(json.dumps({"body": text}))
+                    except OSError as e:
+                        edit_res = subprocess.CompletedProcess((), 1, "", f"payload PR-DESCRIPTION.*.json: {e}")
+                    else:
+                        edit_res = run_gh("api", "-X", "PATCH", f"repos/{slug}/pulls/{prn}", "--input", payload)
             if getattr(edit_res, "returncode", 1) == 0:
                 with open(body_path, "a", encoding="utf-8") as bf:
                     bf.write(
@@ -428,7 +471,8 @@ def relay_result(
                     )
                 say(f"-- description of #{prn} replaced")
             else:
-                say(f"-- description of #{prn} could not be replaced")
+                why = (str(getattr(edit_res, "stderr", "") or "").strip().splitlines() or ["no error text"])[-1][:200]
+                say(f"-- description of #{prn} could not be replaced: {why}")
         run_gh("pr", "comment", str(prn), "-R", slug, "--body-file", str(body_path))
         post(
             f"HEAL PUSH {inc_id} (executor launcher, {hhmm}) #{prn} {tgt} fast-forwarded {start} -> {tip} "

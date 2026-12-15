@@ -5,7 +5,9 @@ no-force push, and relay-check gate.
 """
 from __future__ import annotations
 
+import errno
 import fcntl
+import io
 import json
 import os
 import pwd
@@ -91,6 +93,9 @@ def _base_env(tmp_path: Path, clone: Path) -> dict[str, str]:
         "JR_HEAL_STATE_DIR": str(tmp_path / "state"),
         "JR_PYTHON": sys.executable,
         "GITHUB_REPOSITORY": "o/r",
+        # model_lanes keeps its daily cap state under XDG_STATE_HOME (else the user's HOME): a detached chain run
+        # against the box's own state spent the runner's real coding slots
+        "XDG_STATE_HOME": str(tmp_path / "xdg-state"),
     }
 
 
@@ -175,6 +180,10 @@ def test_detached_supervise_keeps_launcher_lock_held_via_pass_fds_until_exit(tmp
         time.sleep(0.05)
     assert runner_gates.is_locked(lock_path) is False
     assert rec["id"]
+    # the chain's daily cap state is this test's own: a run against the box's state took one of the runner's 3
+    # real coding slots a day per provider (2026-12-15: all 3 went to this test, and the cap then failed it)
+    lanes_state = tmp_path / "xdg-state" / "espatlas-jr" / "model-lanes.json"
+    assert json.loads(lanes_state.read_text(encoding="utf-8"))["runs"] == {"coding:anthropic": 1, "coding:openai": 1}
 
 
 # 3. Inside jr-daily window -> skip: jr-daily window, exit 0
@@ -816,7 +825,12 @@ def test_full_pr_fix_relay_pushes_edits_description_when_changed_and_under_60k_c
     )
     assert rc1 == 0
     assert _git(origin, "rev-parse", "refs/heads/feat/prdesc") == tip1
-    assert any(c[:3] == ("pr", "edit", "101") and "--body-file" in c for c in gh1)
+    # the REST endpoint, never `gh pr edit`: the runner's gh 2.46 has pr edit read the PR's projectCards, which GitHub
+    # refuses ("Projects (classic) is being deprecated"): 6 of 6 replacements failed 2026-12-04..15
+    assert not any(c[:2] == ("pr", "edit") for c in gh1)
+    edits = [c for c in gh1 if c[:4] == ("api", "-X", "PATCH", "repos/o/r/pulls/101")]
+    assert len(edits) == 1 and edits[0][4] == "--input", gh1
+    assert json.loads(Path(edits[0][5]).read_text(encoding="utf-8")) == {"body": "Corrected description\n"}
     assert any(c[:3] == ("pr", "comment", "101") and "--body-file" in c for c in gh1)
     assert "PR description was replaced" in (run1 / "BODY.md").read_text(encoding="utf-8")
     assert "HEAL PUSH 112233445566" in posted1[0]
@@ -845,7 +859,7 @@ def test_full_pr_fix_relay_pushes_edits_description_when_changed_and_under_60k_c
     )
     assert rc2 == 0
     assert _git(origin, "rev-parse", "refs/heads/feat/prdesc") == tip2
-    assert not any(c[:2] == ("pr", "edit") for c in gh2)
+    assert not any(c[:2] == ("pr", "edit") or c[:3] == ("api", "-X", "PATCH") for c in gh2)
     assert any(c[:3] == ("pr", "comment", "101") for c in gh2)
 
 
@@ -915,3 +929,192 @@ def test_a_missing_delegate_aborts_before_any_claim(tmp_path, capsys, monkeypatc
     assert rc == 1 and spawned == []
     assert "ABORT: JR_DELEGATE or JR_DELEGATE_PYTHON is not set" in capsys.readouterr().out
     assert Path(env["JR_HEAL_STATE"]).read_text(encoding="utf-8") == before        # nothing claimed
+
+
+def test_a_refused_description_replacement_says_why(tmp_path):
+    sup = _sup()
+    origin, clone = _make_repo_pair(tmp_path)
+    main_sha = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "checkout", "-q", "-b", "feat/why")
+    (clone / "f.py").write_text("x = 1\n", encoding="utf-8")
+    _git(clone, "add", "f.py")
+    _git(clone, "commit", "-q", "-m", "pr base")
+    start = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "push", "-q", "origin", "feat/why")
+    _git(clone, "checkout", "-q", "-b", "dasbrow/why", start)
+    (clone / "f.py").write_text("x = 2\n", encoding="utf-8")
+    _git(clone, "add", "f.py")
+    _git(clone, "commit", "-q", "-m", "fix")
+    _git(clone, "checkout", "-q", "main")
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "BODY.md").write_text("Fixed.\n", encoding="utf-8")
+    (run / "PR-DESCRIPTION.orig.md").write_text("Old\n", encoding="utf-8")
+    (run / "PR-DESCRIPTION.md").write_text("New\n", encoding="utf-8")
+    out = io.StringIO()
+    rc = sup.relay_result(
+        clone=clone, run_dir=run,
+        incident={"id": "aabbccddeeff", "branch": "jr/heal-aabbccddeeff", "context": {"check": "review-fix:#7"}},
+        main_sha=main_sha, prn="7", tgt="feat/why", hbr="jr/heal-aabbccddeeff", start=start, slug="o/r",
+        verdict="PASS", dbr="dasbrow/why", reason="ok",
+        gh=lambda *a: subprocess.CompletedProcess(a, 1 if a[:1] == ("api",) else 0, "", "HTTP 403: denied\n"),
+        room_poster=lambda msg, _e: True, env={}, out=out,
+    )
+    assert rc == 0
+    assert "-- description of #7 could not be replaced: HTTP 403: denied" in out.getvalue(), out.getvalue()
+
+
+def _desc_relay(tmp_path, tag, desc_bytes, gh, out, *, prepare=None):
+    sup = _sup()
+    origin, clone = _make_repo_pair(tmp_path)
+    main_sha = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "checkout", "-q", "-b", f"feat/{tag}")
+    (clone / "f.py").write_text("x = 1\n", encoding="utf-8")
+    _git(clone, "add", "f.py")
+    _git(clone, "commit", "-q", "-m", "pr base")
+    start = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "push", "-q", "origin", f"feat/{tag}")
+    _git(clone, "checkout", "-q", "-b", f"dasbrow/{tag}", start)
+    (clone / "f.py").write_text("x = 2\n", encoding="utf-8")
+    _git(clone, "add", "f.py")
+    _git(clone, "commit", "-q", "-m", "fix")
+    _git(clone, "checkout", "-q", "main")
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "BODY.md").write_text("Fixed.\n", encoding="utf-8")
+    (run / "PR-DESCRIPTION.orig.md").write_bytes(b"a\nb\n")
+    (run / "PR-DESCRIPTION.md").write_bytes(desc_bytes)
+    if prepare:
+        prepare(run)
+    posted = []
+    rc = sup.relay_result(
+        clone=clone, run_dir=run,
+        incident={"id": "abcdefabcdef", "branch": "jr/heal-abcdefabcdef", "context": {"check": "review-fix:#9"}},
+        main_sha=main_sha, prn="9", tgt=f"feat/{tag}", hbr="jr/heal-abcdefabcdef", start=start, slug="o/r",
+        verdict="PASS", dbr=f"dasbrow/{tag}", reason="ok", gh=gh,
+        room_poster=lambda msg, _e: posted.append(msg) or True, env={}, out=out,
+    )
+    return rc, posted
+
+
+def test_the_description_is_sent_byte_for_byte_with_its_line_endings(tmp_path):
+    calls = []
+    rc, _ = _desc_relay(tmp_path, "crlf", b"a\r\nb\r\n",
+                        lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), io.StringIO())
+    assert rc == 0
+    edit = next(c for c in calls if c[:3] == ("api", "-X", "PATCH"))
+    assert json.loads(Path(edit[5]).read_text(encoding="utf-8")) == {"body": "a\r\nb\r\n"}
+
+
+def test_a_payload_that_cannot_be_written_still_comments_and_posts_the_push(tmp_path, monkeypatch):
+    def no_space(*_a, **_kw):                          # the run dir is full: no payload file can be created
+        raise OSError(errno.ENOSPC, "No space left on device")
+    monkeypatch.setattr(_sup().tempfile, "mkstemp", no_space)
+    calls, out = [], io.StringIO()
+    rc, posted = _desc_relay(tmp_path, "nofile", b"New\n",
+                             lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), out)
+    assert rc == 0
+    assert not any(c[:3] == ("api", "-X", "PATCH") for c in calls)
+    assert "-- description of #9 could not be replaced: payload" in out.getvalue(), out.getvalue()
+    assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]
+
+
+def test_a_payload_path_symlinked_to_the_comment_never_overwrites_the_comment(tmp_path):
+    calls = []
+    rc, _ = _desc_relay(tmp_path, "alias", b"New\n",
+                        lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), io.StringIO(),
+                        prepare=lambda run: (run / "PR-DESCRIPTION.json").symlink_to(run / "BODY.md"))
+    assert rc == 0
+    body = (tmp_path / "run" / "BODY.md").read_text(encoding="utf-8")
+    assert body.startswith("Fixed.\n") and '"body"' not in body, body
+    edit = next(c for c in calls if c[:3] == ("api", "-X", "PATCH"))
+    payload = Path(edit[5])
+    assert not payload.is_symlink() and payload.resolve() != (tmp_path / "run" / "BODY.md").resolve()
+    assert json.loads(payload.read_text(encoding="utf-8")) == {"body": "New\n"}
+
+
+def test_a_description_that_is_not_utf8_is_refused_never_sent_altered(tmp_path):
+    calls, out = [], io.StringIO()
+    rc, posted = _desc_relay(tmp_path, "latin1", b"caf\xe9\n",
+                             lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), out)
+    assert rc == 0
+    assert not any(c[:3] == ("api", "-X", "PATCH") for c in calls), calls
+    assert "-- description of #9 could not be replaced: PR-DESCRIPTION.md is not UTF-8" in out.getvalue(), out.getvalue()
+    assert "PR description was replaced" not in (tmp_path / "run" / "BODY.md").read_text(encoding="utf-8")
+    assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]
+
+
+def _unreadable(monkeypatch, name):
+    real_open = Path.open
+
+    def guarded(self, *a, **kw):
+        if self.name == name:
+            raise PermissionError(errno.EACCES, "Permission denied", str(self))
+        return real_open(self, *a, **kw)
+
+    monkeypatch.setattr(Path, "open", guarded)
+
+
+@pytest.mark.parametrize("snapshot", [False, True], ids=["no-snapshot", "with-snapshot"])
+def test_an_unreadable_description_is_refused_and_the_comment_and_push_still_follow(tmp_path, monkeypatch, snapshot):
+    def prepare(run):
+        if not snapshot:
+            (run / "PR-DESCRIPTION.orig.md").unlink()
+        _unreadable(monkeypatch, "PR-DESCRIPTION.md")
+
+    calls, out = [], io.StringIO()
+    rc, posted = _desc_relay(tmp_path, "unreadable", b"New\n",
+                             lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), out,
+                             prepare=prepare)
+    assert rc == 0
+    assert not any(c[:3] == ("api", "-X", "PATCH") for c in calls), calls
+    assert ("-- description of #9 could not be replaced: PR-DESCRIPTION.md: [Errno 13] Permission denied"
+            in out.getvalue()), out.getvalue()
+    assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]
+
+
+def test_a_description_whose_type_cannot_be_read_is_refused_and_the_comment_and_push_still_follow(tmp_path, monkeypatch):
+    real_is_file = Path.is_file
+
+    def is_file(self, *a, **kw):
+        # Python 3.11-3.13 `is_file` swallows only ENOENT/ENOTDIR/EBADF/ELOOP: a symlink into a dir the relay user
+        # cannot traverse raises EACCES from it
+        if self.name == "PR-DESCRIPTION.md":
+            raise PermissionError(errno.EACCES, "Permission denied", str(self))
+        return real_is_file(self, *a, **kw)
+
+    calls, out = [], io.StringIO()
+    rc, posted = _desc_relay(tmp_path, "notype", b"New\n",
+                             lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), out,
+                             prepare=lambda run: monkeypatch.setattr(Path, "is_file", is_file))
+    assert rc == 0
+    assert not any(c[:3] == ("api", "-X", "PATCH") for c in calls), calls
+    assert ("-- description of #9 could not be replaced: PR-DESCRIPTION.md: [Errno 13] Permission denied"
+            in out.getvalue()), out.getvalue()
+    assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]
+
+
+def test_the_bytes_sent_are_the_bytes_the_size_and_change_checks_read(tmp_path, monkeypatch):
+    real_open = Path.open
+    first = {}
+
+    def growing(self, mode="r", *a, **kw):
+        # the first read of the corrected file sees its checked bytes; right after, it grows past the cap
+        if self.name == "PR-DESCRIPTION.md" and "name" not in first:
+            first["name"] = self.name
+            data = real_open(self, "rb").read()
+            self.write_bytes(b"x" * (_sup().MAX_PR_DESCRIPTION_BYTES + 1))
+            return io.BytesIO(data) if "b" in mode else io.StringIO(data.decode("utf-8"))
+        return real_open(self, mode, *a, **kw)
+
+    sent = []
+
+    def gh(*a):
+        if a[:3] == ("api", "-X", "PATCH"):
+            sent.append(json.loads(Path(a[5]).read_text(encoding="utf-8"))["body"])
+        return subprocess.CompletedProcess(a, 0, "", "")
+
+    rc, _ = _desc_relay(tmp_path, "grows", b"New\n", gh, io.StringIO(),
+                        prepare=lambda run: monkeypatch.setattr(Path, "open", growing))
+    assert rc == 0
+    assert sent == ["New\n"], [len(x) for x in sent]
