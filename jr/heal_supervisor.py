@@ -431,6 +431,8 @@ def relay_result(
                 text = prd.read_bytes().decode("utf-8")
             except UnicodeDecodeError as e:
                 edit_res = subprocess.CompletedProcess((), 1, "", f"{prd.name} is not UTF-8: {e}")
+            except OSError as e:                       # the guard read nothing when there is no snapshot to compare
+                edit_res = subprocess.CompletedProcess((), 1, "", f"{prd.name}: {e}")
             else:
                 try:
                     fd, payload = tempfile.mkstemp(prefix="PR-DESCRIPTION.", suffix=".json", dir=run_dir)

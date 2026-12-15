@@ -93,6 +93,9 @@ def _base_env(tmp_path: Path, clone: Path) -> dict[str, str]:
         "JR_HEAL_STATE_DIR": str(tmp_path / "state"),
         "JR_PYTHON": sys.executable,
         "GITHUB_REPOSITORY": "o/r",
+        # model_lanes keeps its daily cap state under XDG_STATE_HOME (else the user's HOME): a detached chain run
+        # against the box's own state spent the runner's real coding slots
+        "XDG_STATE_HOME": str(tmp_path / "xdg-state"),
     }
 
 
@@ -177,6 +180,10 @@ def test_detached_supervise_keeps_launcher_lock_held_via_pass_fds_until_exit(tmp
         time.sleep(0.05)
     assert runner_gates.is_locked(lock_path) is False
     assert rec["id"]
+    # the chain's daily cap state is this test's own: a run against the box's state took one of the runner's 3
+    # real coding slots a day per provider (2026-12-15: all 3 went to this test, and the cap then failed it)
+    lanes_state = tmp_path / "xdg-state" / "espatlas-jr" / "model-lanes.json"
+    assert json.loads(lanes_state.read_text(encoding="utf-8"))["runs"] == {"coding:anthropic": 1, "coding:openai": 1}
 
 
 # 3. Inside jr-daily window -> skip: jr-daily window, exit 0
@@ -1034,4 +1041,27 @@ def test_a_description_that_is_not_utf8_is_refused_never_sent_altered(tmp_path):
     assert not any(c[:3] == ("api", "-X", "PATCH") for c in calls), calls
     assert "-- description of #9 could not be replaced: PR-DESCRIPTION.md is not UTF-8" in out.getvalue(), out.getvalue()
     assert "PR description was replaced" not in (tmp_path / "run" / "BODY.md").read_text(encoding="utf-8")
+    assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]
+
+
+def test_an_unreadable_description_is_refused_and_the_comment_and_push_still_follow(tmp_path, monkeypatch):
+    real_read = Path.read_bytes
+
+    def read_bytes(self):
+        if self.name == "PR-DESCRIPTION.md":
+            raise PermissionError(errno.EACCES, "Permission denied", str(self))
+        return real_read(self)
+
+    def prepare(run):
+        (run / "PR-DESCRIPTION.orig.md").unlink()       # no snapshot: the guard itself never reads the corrected file
+        monkeypatch.setattr(Path, "read_bytes", read_bytes)
+
+    calls, out = [], io.StringIO()
+    rc, posted = _desc_relay(tmp_path, "unreadable", b"New\n",
+                             lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""), out,
+                             prepare=prepare)
+    assert rc == 0
+    assert not any(c[:3] == ("api", "-X", "PATCH") for c in calls), calls
+    assert ("-- description of #9 could not be replaced: PR-DESCRIPTION.md: [Errno 13] Permission denied"
+            in out.getvalue()), out.getvalue()
     assert any(c[:3] == ("pr", "comment", "9") for c in calls) and "HEAL PUSH abcdefabcdef" in posted[0]
