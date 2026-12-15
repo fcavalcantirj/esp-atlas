@@ -88,6 +88,14 @@ inference availability monitor. Implementation is not activation.
   clone, so a shell naming the file or a delegate in another clone does not count): the
   detached Claude fallback can outlive the lane, so a launcher run that starts with one alive defers, an item
   is skipped before its run, and after a run the tree is left to that delegate and the relay is not called.
+  After its items, and on a day with none, the launcher starts the relay passes as a detached process of its own
+  and exits: one pass every 15 minutes, until two passes in a row relay, ready and refresh nothing, and at most 10
+  passes; never while a delegate is alive, never in a dry run. Detached, like the delegate, the passes are outside the
+  daily unit's 30-minute TimeoutStartSec (`KillMode=process`) and its `jr-delegate.lock` (the child gets no inherited
+  descriptor beyond 0-2), so the lock still covers only the delegate runs. Every item edits the tail of the demand pair, so each merge of the day conflicts the others, and only the
+  next relay pass refreshes them (R8). On 2026-12-15 the last pass ran at 16:35Z, the batch's first merge landed at
+  16:37:56Z and conflicted #2854, and no relay ran again until the next launch; on a day with no eligible item, no
+  relay ran at all.
 - Candidate key: normalized term plus its current lifecycle opening date, so a
   permitted future reopening is distinguishable from a retry. Derive a stable
   opaque work ID and deterministic branch name from that key. Never derive shell
