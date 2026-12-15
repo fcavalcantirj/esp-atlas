@@ -3873,7 +3873,7 @@
    "branch": "jr/research-universe-cc27644eefcc367f73a44763",
    "term": "Arduino Nesso-N1",
    "phase": "research",
-   "state": "reserved",
+   "state": "abandoned",
    "started_on": "2026-12-13",
    "source": "board_universe",
    "linked_work": [],
@@ -3941,6 +3941,14 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
+   },
+   "resolution": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-13)",
+    "closed_on": "2026-12-15",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
    }
   },
   {
@@ -4053,6 +4061,213 @@
    "provenance": {
     "snapshot": "docs/demand/resolver-report.json",
     "opened_on": "2026-12-14",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "fix-014e436c819fc146a82685c1",
+   "branch": "jr/research-fix-014e436c819fc146a82685c1",
+   "term": "quote fix adafruit-itsybitsy-esp32",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-15",
+   "source": "quote_check",
+   "linked_work": [],
+   "quote": {
+    "record": "data/boards/adafruit/adafruit-itsybitsy-esp32/board.md",
+    "id": "adafruit-itsybitsy-esp32",
+    "quotes": [
+     "The ItsyBitsy ESP32 has 20 general purpose 'IO' pins."
+    ],
+    "urls": [
+     "https://www.adafruit.com/product/5889",
+     "https://learn.adafruit.com/adafruit-itsybitsy-esp32/pinouts",
+     "https://learn.adafruit.com/adafruit-itsybitsy-esp32",
+     "https://cdn-learn.adafruit.com/assets/assets/000/127/901/medium800/adafruit_products_Adafruit_ItsyBitsy_ESP32_PrettyPinsPDF-100.jpg?1708550028"
+    ],
+    "report_date": "2026-12-13"
+   },
+   "candidate": {
+    "term": "quote fix adafruit-itsybitsy-esp32",
+    "source": "quote_check",
+    "status": "new",
+    "first_seen": "2026-12-13",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/quote-report.json",
+    "quote": {
+     "record": "data/boards/adafruit/adafruit-itsybitsy-esp32/board.md",
+     "id": "adafruit-itsybitsy-esp32",
+     "quotes": [
+      "The ItsyBitsy ESP32 has 20 general purpose 'IO' pins."
+     ],
+     "urls": [
+      "https://www.adafruit.com/product/5889",
+      "https://learn.adafruit.com/adafruit-itsybitsy-esp32/pinouts",
+      "https://learn.adafruit.com/adafruit-itsybitsy-esp32",
+      "https://cdn-learn.adafruit.com/assets/assets/000/127/901/medium800/adafruit_products_Adafruit_ItsyBitsy_ESP32_PrettyPinsPDF-100.jpg?1708550028"
+     ],
+     "report_date": "2026-12-13"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/quote-report.json",
+    "opened_on": "2026-12-13",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "universe-4332afdbce869345354c8791",
+   "branch": "jr/research-universe-4332afdbce869345354c8791",
+   "term": "DFRobot Romeo ESP32-S3",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-15",
+   "source": "board_universe",
+   "linked_work": [],
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:dfrobot_romeo_esp32s3",
+     "entries": [
+      "pioarduino:dfrobot_romeo_esp32s3"
+     ],
+     "name_hint": "DFRobot Romeo ESP32-S3",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "DFRobot",
+     "brand": "dfrobot",
+     "page": "https://wiki.dfrobot.com/",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/dfrobot_romeo_esp32s3.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-15"
+   },
+   "candidate": {
+    "term": "DFRobot Romeo ESP32-S3",
+    "source": "board_universe",
+    "status": "new",
+    "first_seen": "2026-12-15",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "data/board_universe.json",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:dfrobot_romeo_esp32s3",
+      "entries": [
+       "pioarduino:dfrobot_romeo_esp32s3"
+      ],
+      "name_hint": "DFRobot Romeo ESP32-S3",
+      "chip_hint": "esp32-s3",
+      "vendor_hint": "DFRobot",
+      "brand": "dfrobot",
+      "page": "https://wiki.dfrobot.com/",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/dfrobot_romeo_esp32s3.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-15"
+    }
+   },
+   "provenance": {
+    "snapshot": "data/board_universe.json",
+    "opened_on": "2026-12-15",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "universe-47d63a3eb068a9f5db9d85df",
+   "branch": "jr/research-universe-47d63a3eb068a9f5db9d85df",
+   "term": "DOIT ESPduino32",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-15",
+   "source": "board_universe",
+   "linked_work": [],
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32doit-espduino",
+     "entries": [
+      "pioarduino:esp32doit-espduino"
+     ],
+     "name_hint": "DOIT ESPduino32",
+     "chip_hint": "esp32",
+     "vendor_hint": "DOIT",
+     "brand": "doit",
+     "page": "http://www.doit.am/",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32doit-espduino.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-15"
+   },
+   "candidate": {
+    "term": "DOIT ESPduino32",
+    "source": "board_universe",
+    "status": "new",
+    "first_seen": "2026-12-15",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "data/board_universe.json",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:esp32doit-espduino",
+      "entries": [
+       "pioarduino:esp32doit-espduino"
+      ],
+      "name_hint": "DOIT ESPduino32",
+      "chip_hint": "esp32",
+      "vendor_hint": "DOIT",
+      "brand": "doit",
+      "page": "http://www.doit.am/",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32doit-espduino.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-15"
+    }
+   },
+   "provenance": {
+    "snapshot": "data/board_universe.json",
+    "opened_on": "2026-12-15",
     "status": "new",
     "remote": {
      "branch": false,

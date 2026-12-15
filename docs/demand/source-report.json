@@ -1,15 +1,15 @@
 {
  "version": 1,
- "date": "2026-12-13",
- "complete": true,
+ "date": "2026-12-15",
+ "complete": false,
  "records": [],
  "dead": [],
  "counts": {
-  "urls": 1068,
-  "checked": 1068,
-  "alive": 1051,
+  "urls": 1106,
+  "checked": 831,
+  "alive": 821,
   "dead": 0,
-  "inconclusive": 17,
+  "inconclusive": 10,
   "listed": 0,
   "records": 0
  }
