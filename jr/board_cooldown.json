@@ -1,5 +1,23 @@
 {
   "by_board": {
+    "adafruit-feather-esp32-c6": {
+      "board": "adafruit-feather-esp32-c6",
+      "expires": "2026-12-21T08:00:59.938755+00:00",
+      "field_reasons": {
+        "dimensions_mm": {
+          "product_page": "field_absent",
+          "vendor": "doc_unreachable"
+        },
+        "download_mode": {
+          "learn_factory_reset": "no_pattern_match",
+          "manifest": "field_absent",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T08:00:59.938755+00:00",
+      "url": "https://www.adafruit.com/product/5933"
+    },
     "adafruit-feather-esp32-s2": {
       "board": "adafruit-feather-esp32-s2",
       "expires": "2026-12-20T20:00:59.805069+00:00",
@@ -22,9 +40,27 @@
       "timestamp": "2026-12-13T20:00:59.805069+00:00",
       "url": null
     },
+    "adafruit-feather-esp32-s2-reverse-tft": {
+      "board": "adafruit-feather-esp32-s2-reverse-tft",
+      "expires": "2026-12-21T04:00:59.713529+00:00",
+      "field_reasons": {
+        "images": {
+          "product_page": "no_pattern_match",
+          "vendor": "doc_unreachable"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T04:00:59.713529+00:00",
+      "url": "https://www.adafruit.com/product/5345"
+    },
     "adafruit-feather-esp32-s2-tft": {
       "board": "adafruit-feather-esp32-s2-tft",
-      "expires": "2026-12-14T05:00:59.336784+00:00",
+      "expires": "2026-12-21T06:01:01.092176+00:00",
       "field_reasons": {
         "usb_serial": {
           "boards_txt": "no_pattern_match",
@@ -33,12 +69,12 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-12-07T05:00:59.336784+00:00",
+      "timestamp": "2026-12-14T06:01:01.092176+00:00",
       "url": null
     },
     "adafruit-feather-esp32-s3-no-psram": {
       "board": "adafruit-feather-esp32-s3-no-psram",
-      "expires": "2026-12-14T05:00:59.336784+00:00",
+      "expires": "2026-12-21T06:01:01.092176+00:00",
       "field_reasons": {
         "dimensions_mm": {
           "product_page": "field_absent",
@@ -46,12 +82,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T05:00:59.336784+00:00",
+      "timestamp": "2026-12-14T06:01:01.092176+00:00",
       "url": "https://www.adafruit.com/product/5323"
     },
     "adafruit-feather-esp32-s3-reverse-tft": {
       "board": "adafruit-feather-esp32-s3-reverse-tft",
-      "expires": "2026-12-14T00:01:00.178188+00:00",
+      "expires": "2026-12-21T04:00:59.713529+00:00",
       "field_reasons": {
         "dimensions_mm": {
           "product_page": "field_absent",
@@ -59,7 +95,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T00:01:00.178188+00:00",
+      "timestamp": "2026-12-14T04:00:59.713529+00:00",
       "url": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather"
     },
     "adafruit-funhouse": {
@@ -82,12 +118,36 @@
     },
     "adafruit-magtag": {
       "board": "adafruit-magtag",
-      "expires": "2026-12-14T00:01:00.178188+00:00",
+      "expires": "2026-12-21T05:00:59.820783+00:00",
       "field_reasons": {
-        "dimensions_mm": {
-          "product_page": "no_source_page",
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
           "vendor": "doc_unreachable"
-        },
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-14T05:00:59.820783+00:00",
+      "url": null
+    },
+    "adafruit-matrixportal-s3": {
+      "board": "adafruit-matrixportal-s3",
+      "expires": "2026-12-21T06:01:01.092176+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T06:01:01.092176+00:00",
+      "url": "https://learn.adafruit.com/adafruit-matrixportal-s3"
+    },
+    "adafruit-metro-esp32-s2": {
+      "board": "adafruit-metro-esp32-s2",
+      "expires": "2026-12-21T05:00:59.820783+00:00",
+      "field_reasons": {
         "images": {
           "product_page": "no_source_page",
           "vendor": "doc_unreachable"
@@ -99,22 +159,8 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-12-07T00:01:00.178188+00:00",
+      "timestamp": "2026-12-14T05:00:59.820783+00:00",
       "url": null
-    },
-    "adafruit-matrixportal-s3": {
-      "board": "adafruit-matrixportal-s3",
-      "expires": "2026-12-14T06:01:00.363789+00:00",
-      "field_reasons": {
-        "usb_serial": {
-          "boards_txt": "no_pattern_match",
-          "manifest": "no_pattern_match",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T06:01:00.363789+00:00",
-      "url": "https://learn.adafruit.com/adafruit-matrixportal-s3"
     },
     "adafruit-metro-esp32-s3": {
       "board": "adafruit-metro-esp32-s3",
@@ -129,42 +175,51 @@
       "timestamp": "2026-12-13T04:00:59.669373+00:00",
       "url": "https://learn.adafruit.com/adafruit-metro-esp32-s3"
     },
+    "adafruit-pycamera-s3": {
+      "board": "adafruit-pycamera-s3",
+      "expires": "2026-12-21T08:00:59.938755+00:00",
+      "field_reasons": {
+        "images": {
+          "product_page": "no_pattern_match",
+          "vendor": "no_pattern_match"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T08:00:59.938755+00:00",
+      "url": "https://learn.adafruit.com/adafruit-memento-camera-board"
+    },
     "adafruit-qt-py-esp32": {
       "board": "adafruit-qt-py-esp32",
-      "expires": "2026-12-14T01:00:59.733223+00:00",
+      "expires": "2026-12-21T14:00:59.730685+00:00",
       "field_reasons": {
-        "dimensions_mm": {
-          "vendor": "doc_unreachable"
-        },
         "download_mode": {
           "learn_factory_reset": "no_pattern_match",
           "manifest": "field_absent",
           "vendor": "doc_unreachable"
-        },
-        "images": {
-          "vendor": "doc_unreachable"
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T01:00:59.733223+00:00",
+      "timestamp": "2026-12-14T14:00:59.730685+00:00",
       "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-pico/factory-reset"
     },
-    "adafruit-qualia-esp32-s3": {
-      "board": "adafruit-qualia-esp32-s3",
-      "expires": "2026-12-14T05:00:59.336784+00:00",
+    "adafruit-qt-py-esp32-c3": {
+      "board": "adafruit-qt-py-esp32-c3",
+      "expires": "2026-12-21T08:00:59.938755+00:00",
       "field_reasons": {
-        "dimensions_mm": {
-          "product_page": "no_source_page",
-          "vendor": "doc_unreachable"
-        },
-        "images": {
-          "product_page": "no_source_page",
-          "vendor": "doc_unreachable"
+        "download_mode": {
+          "learn_factory_reset": "doc_unreachable",
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
         }
       },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-07T05:00:59.336784+00:00",
-      "url": null
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T08:00:59.938755+00:00",
+      "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-c3-wifi-dev-board"
     },
     "adafruit-sparkle-motion": {
       "board": "adafruit-sparkle-motion",
@@ -194,7 +249,7 @@
     },
     "adafruit-sparkle-motion-stick": {
       "board": "adafruit-sparkle-motion-stick",
-      "expires": "2026-12-14T17:00:59.697553+00:00",
+      "expires": "2026-12-21T17:00:59.757632+00:00",
       "field_reasons": {
         "dimensions_mm": {
           "product_page": "no_source_page",
@@ -206,7 +261,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T17:00:59.697553+00:00",
+      "timestamp": "2026-12-14T17:00:59.757632+00:00",
       "url": "https://learn.adafruit.com/adafruit-sparkle-motion-stick"
     },
     "beetle-esp32-c3": {
@@ -226,6 +281,24 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-13T07:01:00.023124+00:00",
       "url": "https://wiki.dfrobot.com/dfr0868"
+    },
+    "beetle-esp32-c6": {
+      "board": "beetle-esp32-c6",
+      "expires": "2026-12-21T12:00:59.723216+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "no_pattern_match"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "no_manifest",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T12:00:59.723216+00:00",
+      "url": "https://wiki.dfrobot.com/dfr1117"
     },
     "elecrow-crowpanel-esp32-s3-579-epaper": {
       "board": "elecrow-crowpanel-esp32-s3-579-epaper",
@@ -296,7 +369,7 @@
     },
     "firebeetle-esp32": {
       "board": "firebeetle-esp32",
-      "expires": "2026-12-14T03:00:59.716120+00:00",
+      "expires": "2026-12-21T07:01:01.193880+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -304,7 +377,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T03:00:59.716120+00:00",
+      "timestamp": "2026-12-14T07:01:01.193880+00:00",
       "url": "https://wiki.dfrobot.com/dfr0478"
     },
     "freenove-esp32-wrover": {
@@ -358,7 +431,7 @@
     },
     "freenove-fnk0104s": {
       "board": "freenove-fnk0104s",
-      "expires": "2026-12-14T03:00:59.716120+00:00",
+      "expires": "2026-12-21T03:01:03.864521+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -371,12 +444,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T03:00:59.716120+00:00",
+      "timestamp": "2026-12-14T03:01:03.864521+00:00",
       "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
     },
     "heltec-wifi-kit-32-v3": {
       "board": "heltec-wifi-kit-32-v3",
-      "expires": "2026-12-14T02:00:59.928022+00:00",
+      "expires": "2026-12-21T03:01:03.864521+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -384,7 +457,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T02:00:59.928022+00:00",
+      "timestamp": "2026-12-14T03:01:03.864521+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wifi_kit_32/index.html"
     },
     "heltec-wifi-lora-32-v3": {
@@ -467,6 +540,37 @@
       "reason": "doc-unreachable",
       "timestamp": "2026-12-12T23:00:59.644176+00:00",
       "url": null
+    },
+    "lilygo-t-deck": {
+      "board": "lilygo-t-deck",
+      "expires": "2026-12-21T02:00:59.693096+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "source_gated"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T02:00:59.693096+00:00",
+      "url": "https://lilygo.cc/products/t-deck"
+    },
+    "lilygo-t-display": {
+      "board": "lilygo-t-display",
+      "expires": "2026-12-21T03:01:03.864521+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T03:01:03.864521+00:00",
+      "url": "https://lilygo.cc/products/t-display"
     },
     "lilygo-t-display-s3": {
       "board": "lilygo-t-display-s3",
@@ -633,9 +737,45 @@
       "timestamp": "2026-12-12T21:00:59.731485+00:00",
       "url": "https://www.wemos.cc/en/latest/d32/d32_pro.html"
     },
+    "lolin-s2-mini": {
+      "board": "lolin-s2-mini",
+      "expires": "2026-12-21T07:01:01.193880+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T07:01:01.193880+00:00",
+      "url": "https://www.wemos.cc/en/latest/s2/s2_mini.html"
+    },
+    "lolin-s3": {
+      "board": "lolin-s3",
+      "expires": "2026-12-21T12:00:59.723216+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T12:00:59.723216+00:00",
+      "url": "https://www.wemos.cc/en/latest/s3/s3.html"
+    },
     "lolin-s3-mini": {
       "board": "lolin-s3-mini",
-      "expires": "2026-12-14T02:00:59.928022+00:00",
+      "expires": "2026-12-21T07:01:01.193880+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -643,7 +783,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T02:00:59.928022+00:00",
+      "timestamp": "2026-12-14T07:01:01.193880+00:00",
       "url": "https://www.wemos.cc/en/latest/s3/s3_mini.html"
     },
     "m5atom-lite": {
@@ -767,9 +907,36 @@
       "timestamp": "2026-12-12T16:00:59.636599+00:00",
       "url": "https://docs.m5stack.com/en/core/core2_for_aws"
     },
+    "m5stack-core2": {
+      "board": "m5stack-core2",
+      "expires": "2026-12-21T09:01:05.883769+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T09:01:05.883769+00:00",
+      "url": "https://docs.m5stack.com/en/core/core2"
+    },
+    "m5stack-cores3": {
+      "board": "m5stack-cores3",
+      "expires": "2026-12-21T09:01:05.883769+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "corroboration_only",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T09:01:05.883769+00:00",
+      "url": "https://docs.m5stack.com/en/core/CoreS3"
+    },
     "m5stack-fire": {
       "board": "m5stack-fire",
-      "expires": "2026-12-14T09:00:59.789042+00:00",
+      "expires": "2026-12-21T09:01:05.883769+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -782,7 +949,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T09:00:59.789042+00:00",
+      "timestamp": "2026-12-14T09:01:05.883769+00:00",
       "url": "https://docs.m5stack.com/en/core/fire"
     },
     "m5stamp-c3": {
@@ -832,7 +999,7 @@
     },
     "m5stick-cplus": {
       "board": "m5stick-cplus",
-      "expires": "2026-12-14T09:00:59.789042+00:00",
+      "expires": "2026-12-21T10:01:02.595331+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -845,7 +1012,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T09:00:59.789042+00:00",
+      "timestamp": "2026-12-14T10:01:02.595331+00:00",
       "url": "https://docs.m5stack.com/en/core/m5stickc_plus"
     },
     "m5stick-cplus2": {
@@ -875,9 +1042,40 @@
       "timestamp": "2026-12-12T19:01:00.156620+00:00",
       "url": "https://docs.m5stack.com/en/core/StickS3"
     },
+    "sparkfun-esp32-thing": {
+      "board": "sparkfun-esp32-thing",
+      "expires": "2026-12-21T10:01:02.595331+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T10:01:02.595331+00:00",
+      "url": "https://learn.sparkfun.com/tutorials/esp32-thing-hookup-guide"
+    },
+    "sparkfun-iot-redboard-esp32": {
+      "board": "sparkfun-iot-redboard-esp32",
+      "expires": "2026-12-21T10:01:02.595331+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T10:01:02.595331+00:00",
+      "url": "https://learn.sparkfun.com/tutorials/iot-redboard-esp32-development-board-hookup-guide"
+    },
     "sparkfun-micromod-esp32-processor": {
       "board": "sparkfun-micromod-esp32-processor",
-      "expires": "2026-12-14T02:00:59.928022+00:00",
+      "expires": "2026-12-21T11:00:59.706061+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -890,8 +1088,52 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-07T02:00:59.928022+00:00",
+      "timestamp": "2026-12-14T11:00:59.706061+00:00",
       "url": "https://learn.sparkfun.com/tutorials/micromod-esp32-processor-board-hookup-guide"
+    },
+    "sparkfun-thing-plus-esp32-s2-wroom": {
+      "board": "sparkfun-thing-plus-esp32-s2-wroom",
+      "expires": "2026-12-21T01:00:59.736813+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T01:00:59.736813+00:00",
+      "url": "https://learn.sparkfun.com/tutorials/esp32-s2-thing-plus-hookup-guide"
+    },
+    "sparkfun-thing-plus-esp32-s3": {
+      "board": "sparkfun-thing-plus-esp32-s3",
+      "expires": "2026-12-21T11:00:59.706061+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-14T11:00:59.706061+00:00",
+      "url": null
+    },
+    "um-feathers3": {
+      "board": "um-feathers3",
+      "expires": "2026-12-21T11:00:59.706061+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-14T11:00:59.706061+00:00",
+      "url": "https://esp32s3.com/feathers3.html"
     },
     "um-nanos3": {
       "board": "um-nanos3",

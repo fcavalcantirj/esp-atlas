@@ -127,12 +127,14 @@ LANES = Path(__file__).resolve().parent / "model_lanes.py"
 
 
 def delegate_argv(env: dict, clone: Path, branch: str, today: str, key: str, task: str) -> list[str]:
-    """The coding delegate through jr/model_lanes.py: OpenAI first, the Claude delegate (JR_DELEGATE) with these exact
-    arguments on a provider failure (SPEC-model-providers.md, amendment 2026-11-30). JR_LANES_PYTHON is the
-    interpreter that has jr/requirements-agents.txt; without it, the delegate's own."""
+    """The coding delegate through jr/model_lanes.py on the `research` lane (the launcher runs only demand work): the
+    Claude delegate (JR_DELEGATE) first with these exact arguments, the sandboxed OpenAI worker on a provider failure.
+    Research reads live vendor pages and the OpenAI sandbox has no network by design (SPEC-model-providers.md,
+    amendment 2026-12-13). JR_LANES_PYTHON is the interpreter that has jr/requirements-agents.txt; without it, the
+    delegate's own."""
     py = env.get("JR_LANES_PYTHON") or env["JR_DELEGATE_PYTHON"]
     return [py, str(LANES), "delegate", "--fallback-python", env["JR_DELEGATE_PYTHON"],
-            "--fallback-delegate", env["JR_DELEGATE"], "--",
+            "--fallback-delegate", env["JR_DELEGATE"], "--lane", "research", "--",
             "--repo", str(clone), "--branch", branch, "--background", "--message", f"jr-daily executor {today} {key}",
             "--task", task]
 

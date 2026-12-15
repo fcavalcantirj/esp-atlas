@@ -48,7 +48,7 @@ def test_the_nine_kinds_and_their_policies_are_todays():
         ("jr-data", "build_target_automerge", "JR_TICK_AUTOMERGE", 6)
     assert (k["tick"].switch_flag, k["tick"].timeout_hours) == ("tick_automerge", 72)
     assert k["research"].switch_flag == k["demand"].switch_flag == "demand_automerge"
-    assert k["heal"].switch_flag == "code_automerge"
+    assert (k["heal"].switch_flag, k["heal"].timeout_hours) == ("code_automerge", 48)   # 2026-12-13: a heal PR times out
     assert (k["quarantine"].owner_label, k["quarantine"].switch_flag) == ("jr-quarantine", "build_target_automerge")
     assert all(x.veto == "person-only" for x in k.values())
 

@@ -62,7 +62,7 @@ SOURCE_DEAD = "source_check"               # a cited url of a record of main DEA
 # day with new search demand still starts one feed lead. plan_work(source_class=...) narrows a pass to
 # one class; without it the single shared budget of before applies (direct callers, older tests).
 # The universe class has NO daily cap (owner, 2026-12-12: "no cap."): at most UNIVERSE_MAX_LIVE of its items
-# are live at once, the coding runs a day jr/providers.json allows (3 OpenAI + 3 subscription, shared).
+# are live at once, the research runs a day jr/providers.json allows (3 Claude + 3 OpenAI, shared; the launcher's lane).
 CLASS_SEARCH, CLASS_PAM, CLASS_HYGIENE, CLASS_RESOLVER = "search", "pam", "hygiene", "resolver"
 CLASS_UNIVERSE = "universe"
 # Dead-source work (2026-12-12) is its own class, not hygiene: hygiene's slot and pass belong to the quote fixes, whose

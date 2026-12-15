@@ -15,7 +15,9 @@ import name is `agents`, because every Jr script puts jr/ first on sys.path.)
   environment, under per-call and total time caps; no network tool, no push.
 - `delegate`: the CLI contract of the runner's coding delegate (`--repo --branch --task [--background] …`), so the
   launcher and the heal supervisor switch providers by changing one argv. On a provider failure it hands the same
-  arguments to the Claude delegate.
+  arguments to the Claude delegate. `--lane research` (the launcher's demand work) asks Claude first: research reads
+  live vendor pages and the OpenAI worker's sandbox has no network by design (owner, 2026-12-13); the heal supervisor
+  stays on `coding`, OpenAI first.
 
 The key never reaches this process: requests go to `JR_OPENAI_BASE_URL` (a loopback proxy) with a dummy key.
 """
@@ -41,7 +43,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 POLICY_PATH = REPO / "jr" / "providers.json"
 PROVIDERS = ("openai", "anthropic")
-LANES = ("review", "coding")
+# research: the launcher's demand work, Claude first (it needs the web; the OpenAI sandbox has none by design), served
+# by the coding lane's implementations (owner, 2026-12-13)
+LANES = ("review", "coding", "research")
+DELEGATE_LANES = ("coding", "research")
 EFFORTS = ("low", "medium", "high")
 FAILURE_KINDS = frozenset({"not_configured", "auth", "rate_limit", "server", "client_error", "timeout", "connection",
                            "no_verdict", "too_large",
@@ -559,7 +564,8 @@ def openai_coding(entry: dict, prompt: str, workdir: str, env: dict, context: di
             "output": text[-4000:]}
 
 
-DEFAULT_PROVIDERS = {("review", "openai"): openai_review, ("coding", "openai"): openai_coding}
+DEFAULT_PROVIDERS = {("review", "openai"): openai_review, ("coding", "openai"): openai_coding,
+                     ("research", "openai"): openai_coding}
 
 
 # --- the delegate CLI (the runner's coding-delegate contract) -------------------------------------------------------
@@ -570,16 +576,33 @@ def task_context(task: str) -> dict:
 
 
 def _last_json_line(text: str) -> dict | None:
-    for line in reversed((text or "").strip().splitlines()):
-        line = line.strip()
-        if line.startswith("{"):
+    """The last JSON object in `text`: a one-line object, or a pretty-printed one whose first line is `{` at the start
+    of a line (the Claude delegate prints its verdict with indent=2; measured 2026-12-13, every such verdict had read
+    as "no_verdict"). The object that ends last wins, so an indented object inside a pretty-printed verdict never
+    does; one cut short is no verdict."""
+    text = text or ""
+    decoder, best, at = json.JSONDecoder(), None, 0
+    for line in text.splitlines(keepends=True):
+        start, at = at, at + len(line)
+        stripped = line.strip()
+        if not stripped.startswith("{"):
+            continue
+        found = []
+        try:
+            found.append((at, json.loads(stripped)))
+        except ValueError:
+            pass
+        if line.startswith("{"):                # a pretty-printed object: it must run past its first line
             try:
-                doc = json.loads(line)
+                doc, end = decoder.raw_decode(text, start)
+                if end > start + len(line.rstrip("\r\n")):
+                    found.append((end, doc))
             except ValueError:
-                continue
-            if isinstance(doc, dict):
-                return doc
-    return None
+                pass
+        for end, doc in found:
+            if isinstance(doc, dict) and (best is None or end >= best[0]):
+                best = (end, doc)
+    return best[1] if best else None
 
 
 def _alive(pid: int) -> bool:
@@ -634,6 +657,8 @@ def delegate_main(argv: list[str], *, env: dict | None = None, policy: dict | No
     # resolver run ended "no verdict (exit 3)" because the child had stripped it)
     ap.add_argument("--spawned", action="store_true")
     ap.add_argument("--state-dir", type=Path, default=DEFAULT_STATE_DIR)
+    # the providers.json lane: coding (the heal supervisor, OpenAI first) or research (the launcher, Claude first)
+    ap.add_argument("--lane", choices=DELEGATE_LANES, default="coding")
     a = ap.parse_args(ours)
     dp = argparse.ArgumentParser(add_help=False)
     for flag in ("--repo", "--branch", "--task", "--message"):
@@ -646,7 +671,7 @@ def delegate_main(argv: list[str], *, env: dict | None = None, policy: dict | No
         return 2
     if d.background:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        log = a.state_dir / "logs" / f"coding-{stamp}-{re.sub(r'[^A-Za-z0-9._-]', '_', d.branch or 'run')}.log"
+        log = a.state_dir / "logs" / f"{a.lane}-{stamp}-{re.sub(r'[^A-Za-z0-9._-]', '_', d.branch or 'run')}.log"
         child = [sys.executable, str(Path(__file__).resolve()), "delegate", *ours, "--spawned", "--",
                  *[x for x in theirs if x != "--background"]]
         pid = (spawn or _spawn)(child, log)
@@ -683,8 +708,25 @@ def delegate_main(argv: list[str], *, env: dict | None = None, policy: dict | No
             if not d.branch:
                 subprocess.run(["git", "branch", "-q", "-D", branch], cwd=repo, capture_output=True, text=True)
             return claude(entry, prompt, workdir, env_, context)
-        impl = {("coding", "anthropic"): claude_from_the_callers_head, **(providers or {})}
-        r = run("coding", d.task, str(repo), env=env, context=ctx, policy=policy, providers=impl,
+        impl = {(a.lane, "anthropic"): claude_from_the_callers_head, **(providers or {})}
+        if a.lane == "research":
+            worker = {**DEFAULT_PROVIDERS, **impl}[("research", "openai")]
+
+            def openai_on_our_branch(entry, prompt, workdir, env_, context):
+                # Claude ran first and left the clone as the caller had it: the OpenAI worker gets our branch back at
+                # its start, and is never run on a branch or a tree the Claude delegate changed (its work is kept)
+                tip = subprocess.run(["git", "rev-parse", "-q", "--verify", f"refs/heads/{branch}"], cwd=repo,
+                                     capture_output=True, text=True).stdout.strip()
+                dirty = subprocess.run(["git", "status", "--porcelain"], cwd=repo, capture_output=True,
+                                       text=True).stdout.strip()
+                if (tip and tip != start) or dirty:
+                    raise ProviderFailure("input_unreadable", f"{branch} or the clone changed under the Claude "
+                                          f"delegate (tip {tip[:8] or 'none'}, dirty {bool(dirty)}): not built on")
+                subprocess.run(["git", "checkout", "-q", *([branch] if tip else ["-b", branch, start])], cwd=repo,
+                               check=True, capture_output=True, text=True)
+                return worker(entry, prompt, workdir, env_, context)
+            impl[("research", "openai")] = openai_on_our_branch
+        r = run(a.lane, d.task, str(repo), env=env, context=ctx, policy=policy, providers=impl,
                 state_path=a.state_dir / "model-lanes.json")
         v = r["verdict"] if isinstance(r["verdict"], dict) else {
             "verdict": "FAIL", "reason": "no provider answered: " + "; ".join(f"{f['provider']} {f['kind']}"

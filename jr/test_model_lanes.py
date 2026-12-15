@@ -690,3 +690,160 @@ def test_the_claude_fallback_finds_the_clone_as_the_caller_left_it(repo, tmp_pat
     last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
     assert last["provider"] == "anthropic" and last["head"] == "" and last["ours"] == ""     # detached, no branch left
     assert _git(repo, "rev-parse", "HEAD").strip() == start and "return 1" in (repo / "m.py").read_text()
+
+
+# --- the research lane: Claude first (owner, 2026-12-13) --------------------------------------------------------------
+# Measured on the runner 2026-12-13: the OpenAI coding lane has no network by design (its bwrap sandbox), so research
+# work, which reads live vendor pages, passed 1 of 13 runs since Dec 7; and the Claude delegate's pretty-printed
+# verdict read as "no_verdict" every time (_last_json_line parsed one-line JSON only).
+POLICY_R = {**POLICY, "lanes": {**POLICY["lanes"], "research": [{"provider": "anthropic", "model": "claude-y"},
+                                                                 {"provider": "openai", "model": "gpt-x", "effort": "high"}]},
+            "max_runs_per_day": {**POLICY["max_runs_per_day"], "research": 1}}
+REFUSED_PRETTY = ('{\n  "verdict": "REFUSED",\n  "reason": "the vendor page answers 403 to this host",\n'
+                  '  "branch": "jr/research-pam-63e3"\n}\n')
+
+
+def test_a_pretty_printed_verdict_at_the_end_of_a_log_is_read():
+    log = "2026-12-13T16:21:04Z start\n{\"event\": \"tool\", \"name\": \"read\"}\nworking\n" + REFUSED_PRETTY
+    assert ml._last_json_line(log) == {"verdict": "REFUSED", "reason": "the vendor page answers 403 to this host",
+                                       "branch": "jr/research-pam-63e3"}
+    passed = json.dumps({"verdict": "PASS", "reason": "board added", "branch": "jr/research-x",
+                         "failures": [{"provider": "openai", "kind": "auth"}, {"provider": "x", "kind": "y"}]}, indent=2)
+    got = ml._last_json_line("log line\n" + passed + "\n")
+    assert got["verdict"] == "PASS" and got["branch"] == "jr/research-x"     # never an inner `{` of the failures list
+
+
+def test_one_line_verdicts_are_read_as_before():
+    assert ml._last_json_line('a\n{"verdict": "PASS"}\n{"verdict": "FAIL", "reason": "r"}\n[1, 2]\ntail\n') == {
+        "verdict": "FAIL", "reason": "r"}
+    assert ml._last_json_line('  {"verdict": "PASS"}  \n') == {"verdict": "PASS"}
+    assert ml._last_json_line("no json here\n{broken\n") is None and ml._last_json_line("") is None
+    # a pretty-printed object cut short is not a verdict: the last whole one before it is
+    assert ml._last_json_line('{"verdict": "PASS"}\n{\n  "verdict": "FAIL",\n') == {"verdict": "PASS"}
+
+
+def test_the_claude_fallback_reads_a_pretty_printed_verdict_from_its_log(repo, tmp_path):
+    done = subprocess.Popen(["true"]); done.wait()
+    log = tmp_path / "claude.log"
+    log.write_text("starting\n" + REFUSED_PRETTY)
+    fake = tmp_path / "delegate.py"
+    fake.write_text(f"import json\nprint(json.dumps({{'verdict': 'LAUNCHED', 'pid': {done.pid}, 'log': {str(log)!r}}}))\n")
+    out = ml.claude_delegate(sys.executable, str(fake), ["--background"])(
+        {}, "t", str(repo), {"PATH": os.environ["PATH"]}, {"poll": 0})
+    assert out["verdict"]["verdict"] == "REFUSED" and out["verdict"]["branch"] == "jr/research-pam-63e3"
+
+
+def test_the_committed_research_lane_is_claude_first_with_the_coding_cap():
+    pol = ml.load_policy()
+    assert [e["provider"] for e in pol["lanes"]["research"]] == ["anthropic", "openai"]
+    assert pol["lanes"]["research"][0]["model"] == "claude-opus-5-5"
+    assert pol["lanes"]["research"][1] == {"provider": "openai", "model": "gpt-6.2-astra", "effort": "high"}
+    assert pol["max_runs_per_day"]["research"] == pol["max_runs_per_day"]["coding"] == 3
+    assert [e["provider"] for e in pol["lanes"]["coding"]] == ["openai", "anthropic"]          # heal: unchanged
+
+
+@pytest.mark.parametrize("drop", ["lane", "cap"])
+def test_a_policy_without_the_research_lane_or_its_cap_is_refused(tmp_path, drop):
+    doc = json.loads(json.dumps(POLICY_R))
+    if drop == "lane":
+        del doc["lanes"]["research"]
+    else:
+        del doc["max_runs_per_day"]["research"]
+    p = tmp_path / "p.json"
+    p.write_text(json.dumps(doc))
+    with pytest.raises(ValueError):
+        ml.load_policy(p)
+
+
+def test_the_research_lane_serves_the_coding_implementations():
+    assert ml.DEFAULT_PROVIDERS[("research", "openai")] is ml.DEFAULT_PROVIDERS[("coding", "openai")] is ml.openai_coding
+
+
+def _delegate(repo, tmp_path, lane, providers, fallback=("py", "d.py"), extra=()):
+    argv = ["--fallback-python", fallback[0], "--fallback-delegate", fallback[1], "--state-dir", str(tmp_path / "s"),
+            *(["--lane", lane] if lane else []), "--", "--repo", str(repo), "--branch", "jr/research-x", "--task", "T",
+            *extra]
+    return ml.delegate_main(argv, env={"PATH": os.environ["PATH"]}, policy=POLICY_R, providers=providers)
+
+
+def _runs(tmp_path):
+    return json.loads((tmp_path / "s" / "model-lanes.json").read_text())["runs"]
+
+
+def test_a_research_run_asks_claude_first_and_counts_against_research_anthropic(repo, tmp_path, capsys):
+    openai_calls = []
+    rc = _delegate(repo, tmp_path, "research", {
+        ("research", "anthropic"): _ok({"verdict": "PASS", "reason": "claude read the vendor page"}),
+        ("research", "openai"): lambda *a: openai_calls.append(a)})
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert rc == 0 and openai_calls == [] and last["provider"] == "anthropic" and last["model"] == "claude-y"
+    assert _runs(tmp_path) == {"research:anthropic": 1}                     # no coding:* count
+
+
+def test_a_research_run_falls_back_to_openai_on_our_branch_after_the_claude_delegate_failed(repo, tmp_path, capsys):
+    """The Claude delegate gets the clone as the caller left it; when it gives no verdict, the OpenAI worker runs on
+    the branch again, at its start."""
+    start = _git(repo, "rev-parse", "HEAD").strip()
+    fake = tmp_path / "delegate.py"
+    fake.write_text("print('crashed')\n")
+    seen = []
+
+    def openai(entry, prompt, workdir, env, context):
+        seen.append((_git(workdir, "rev-parse", "--abbrev-ref", "HEAD").strip(), _git(workdir, "rev-parse", "HEAD").strip()))
+        return {"verdict": {"verdict": "PASS", "reason": "openai"}, "output": ""}
+    rc = _delegate(repo, tmp_path, "research", {("research", "openai"): openai}, fallback=(sys.executable, str(fake)))
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert rc == 0 and last["provider"] == "openai" and last["branch"] == "jr/research-x"
+    assert last["failures"][0]["provider"] == "anthropic" and last["failures"][0]["kind"] == "no_verdict"
+    assert seen == [("jr/research-x", start)]
+    assert _runs(tmp_path) == {"research:anthropic": 1, "research:openai": 1}
+
+
+def test_the_openai_fallback_never_builds_on_a_branch_the_claude_delegate_moved(repo, tmp_path, capsys):
+    """A Claude delegate that committed on the branch and then gave no verdict: its commits are kept, and the OpenAI
+    worker is not run on top of an unknown state (a provider failure, the lane ends without a verdict)."""
+    fake = tmp_path / "delegate.py"
+    fake.write_text("import subprocess, sys\nr = sys.argv[sys.argv.index('--repo') + 1]\n"
+                    "g = ['git', '-c', 'user.email=t@t', '-c', 'user.name=t']\n"
+                    "subprocess.run(g + ['checkout', '-q', 'jr/research-x'], cwd=r, check=True)\n"
+                    "open(r + '/claude.txt', 'w').write('half')\n"
+                    "subprocess.run(g + ['add', '.'], cwd=r, check=True)\n"
+                    "subprocess.run(g + ['commit', '-qm', 'claude half'], cwd=r, check=True)\n"
+                    "print('died')\n")
+    calls = []
+    rc = _delegate(repo, tmp_path, "research", {("research", "openai"): lambda *a: calls.append(a)},
+                   fallback=(sys.executable, str(fake)))
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert rc == 0 and calls == [] and last["verdict"] == "FAIL" and last["provider"] is None
+    assert [f["kind"] for f in last["failures"]] == ["no_verdict", "input_unreadable"]
+    assert "claude half" in _git(repo, "log", "-1", "--format=%s", "jr/research-x")
+
+
+def test_without_lane_the_delegate_is_the_coding_lane_openai_first(repo, tmp_path, capsys):
+    claude = []
+    rc = _delegate(repo, tmp_path, None, {("coding", "openai"): _ok({"verdict": "PASS", "reason": "ok"}),
+                                          ("coding", "anthropic"): lambda *a: claude.append(a)})
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert rc == 0 and claude == [] and last["provider"] == "openai" and _runs(tmp_path) == {"coding:openai": 1}
+
+
+def test_the_background_child_keeps_the_lane(repo, tmp_path, capsys):
+    spawned = []
+    rc = ml.delegate_main(["--fallback-python", "py", "--fallback-delegate", "d.py", "--state-dir", str(tmp_path / "s"),
+                           "--lane", "research", "--", "--repo", str(repo), "--branch", "b", "--task", "T",
+                           "--background"], env={}, policy=POLICY_R,
+                          spawn=lambda argv, log: spawned.append((argv, log)) or 4242)
+    assert rc == 0 and json.loads(capsys.readouterr().out)["verdict"] == "LAUNCHED"
+    child = spawned[0][0]
+    assert child[child.index("--lane") + 1] == "research" and child.index("--lane") < child.index("--")
+
+
+def test_a_lane_that_is_not_coding_or_research_is_refused(repo, tmp_path):
+    with pytest.raises(SystemExit):
+        _delegate(repo, tmp_path, "review", {})
+
+
+def test_the_heal_supervisor_stays_on_the_coding_lane():
+    import heal_supervisor
+    cmd = heal_supervisor.delegate_cmd({"delegate_python": "/dp", "delegate": "d", "clone": "/c"}, "inc-1", "T")
+    assert "--lane" not in cmd[:cmd.index("--")]                            # the default lane: coding, OpenAI first

@@ -137,7 +137,13 @@ BLOCK waiting for a person, stacked PRs retargeted by hand. Now:
 - **The owner's audit and the scoreboard**: once a UTC day from 12Z one Telegram line. The scoreboard
   measures **Jr, not people** (2026-11-19): a day is self-sufficient when no person merged one of Jr's own
   PRs (`jr/tick-*`, `jr/research-*`, `jr/heal-*`) in the last 24 h, none of Jr's own PRs waits (`needs-human`,
-  or open a day), and no incident is stuck (`needs_human`, stalled, a halted heal). People merging and holding
+  or open a day), and no incident is stuck (`needs_human`, stalled, a halted heal). One `needs-human` PR is not a
+  wait (2026-12-14): a heal PR whose newest trusted verdict at its current head is BLOCK, and which `expire_heal_prs`
+  closes by itself after 48 h (ready, same repository, based on main). It is in Jr's queue, shown as `#N BLOCK (Jr
+  closes it at 48 h)`, and keeps its label, which `plan()` opens review-fix on. Measured that day: the row read
+  waiting 1, stuck 0, grew +3, by_person 0, and the one wait was #2767, BLOCKed after Jr's review-fix gave up twice. A
+  heal PR with a PASS and the label (a human-only path), no verdict at its head, or comments that cannot be read
+  still waits, as does a tick or research PR with the label. People merging and holding
   their own PRs is ordinary work: the line shows it ("people's own: N merged, M open (K blocked by review)"),
   and it never breaks a day. **And the catalog grew** (2026-11-21): the day's row in
   `docs/telemetry/data-trend.jsonl` is larger than the newest row before it, counting firmware, recipes,
@@ -176,16 +182,44 @@ A review-routed tick PR merges by itself when `scripts/receipt_guard.py` vouches
 tick canary; its daily cap was deleted 2026-12-10). One the guard cannot vouch for used to sit open until a person read it (four of them,
 25 to 38 hours old, on Nov 19). `jr/chores.py expire_tick_prs`, every tick: a `jr/tick-*` PR labelled
 `jr-review`, open 72 h (`EXPIRE_HOURS`), is checked by the same guard once more (branch fetched, live
-upstream); when it still cannot vouch for it, Jr closes the PR with the guard's reasons, at most two a tick,
-oldest first. Every expired PR is judged until two are closed, so an unreadable or eligible oldest PR never keeps the younger ones open. The close is a timeout, never a veto: the `jr-timeout` label, then the coordinator marker with
+upstream); when it still cannot vouch for it, Jr closes the PR with the guard's reasons, at most two tick PRs a
+tick (their own cap; the heal expiry below has another), oldest first. Every expired PR is judged until two are closed, so an unreadable or eligible oldest PR never keeps the younger ones open. The close is a timeout, never a veto: the `jr-timeout` label, then the coordinator marker with
 `reason=expired`, then the close, each step checked; `jr/pending_prs.py` holds what it proposed for 7 days, so the
-same unverifiable thing is not proposed every hour. An eligible PR is never closed (the canary merges it at its next
-run); an unreadable git or upstream, or a label or marker that fails, closes nothing. The label goes through
+same unverifiable thing is not proposed every hour. A PR with a REQUIRED check red at its
+head (a check run whose conclusion is FAILURE, or a commit status whose state is FAILURE or ERROR; main's required list
+is branch protection's plus the rulesets', read whole, each check with the app it is pinned to: unpinned, any check by
+that name counts; pinned to the GitHub Actions app, only an Actions run (an Actions job url, a workflow), never a
+status; pinned to another app, nothing counts, since nothing proves which app made it) is not eligible whatever the guard says, since the canary never
+merges it, and closes the same way with the red checks as its reasons (2026-12-13: #2768 `schema` red and #2730 `ledger-guard` red had passed the guard and were kept
+for good, holding their firmware). An eligible PR is never closed (the canary merges it at its next
+run); an unreadable git or upstream, or a label or marker that fails, closes nothing. An unreadable required-check
+list never closes or keeps a PR the guard vouches for (it waits for the next tick); a guard problem closes the PR
+whatever that list says (an empty list that was read is a list: the rulesets' alone). Branch protection's app pins
+come from the branch summary's `checks`, else from the protection endpoint; that endpoint's 404 or 403 (no admin
+rights) leaves the summary's contexts unpinned, and any other failure is no list. Before the label the PR is read
+again (head, state, draft, base, and for a tick PR its `jr-review` label), and once more after the marker, right
+before the close, when the reason is re-checked too: the same required check still red at that head (a guard close
+stands on the guard's reasons), or for a heal PR the same BLOCK still the newest trusted verdict at it. A head that
+moved from the listed one (where the red check or the verdict was read), a PR no longer open, ready, based on main
+and labelled, or a reason that no longer holds, is kept, and when that happens after the marker the label comes off
+again (the marker stays); so does it after a `pr close` that failed on a PR still open. While the PR is open the label and marker hold and veto nothing (`pending_prs` reads
+`coordinator_timeout` on closed PRs only), but left on, a person's later close would read as Jr's timeout. GitHub's
+close cannot be made conditional on a head: a push in the second between the last read and the close is closed as
+the timeout, which a person can reopen.
+Jr's own heal PRs (`jr/heal-*`) time out too (2026-12-13: #2767 and #2773, doc-only and BLOCKed, had no timeout and
+waited for a person): `expire_heal_prs`, every tick, closes one open 48 h (`jr/kinds.py` heal `timeout_hours`) whose
+newest trusted agent-review verdict at its current head is BLOCK, at most two heal PRs a tick (a cap of their own,
+so a tick closes at most two tick PRs and two heal PRs), with the same label, marker and close, and the same two reads: a head that moved since the listing (a fix nobody judged yet), or a PR no longer
+open, ready and based on main, waits. A PASS at the head waits for the code canary; no verdict at the head (a fix pushed late and not judged yet, or
+the review lane down) waits for the review, so an unreviewed fix is never closed (with one live record per fingerprint
+no new heal would be dispatched for it); comments that cannot be read close nothing. Its `review-fix` incident then resolves as closed (`pr_fix_progress`); the incident the heal answered
+resolves by its own condition. The label goes through
 `publish._apply_label` (`gh pr edit`, then the REST issues endpoint): on the runner `gh pr edit` always fails
 (2026-12-10, measured: gh 2.46 asks GraphQL for `read:org` fields, Jr's token is `public_repo` only), and while the
 label was `pr edit` only, no expiry ever closed a PR; ten sat 126–141 h and held the review cap. The tick line names
 every PR the expiry closed and every one it could not. The daily line shows Jr's open PRs as "Jr's own queue" and does not
-count them as waiting on a person; only `needs-human` on one of Jr's PRs, or a stuck incident, does.
+count them as waiting on a person; only `needs-human` on one of Jr's PRs (except a heal PR BLOCKed at its head,
+§1d), or a stuck incident, does.
 
 ### 1g. A production that breaks after promotion rolls itself back (2026-12-04)
 
