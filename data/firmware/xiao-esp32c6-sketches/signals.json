@@ -1,0 +1,14 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-16",
+ "notes": [],
+ "ref": "main",
+ "repo": "sigmdel/xiao_esp32c6_sketches",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": []
+}
