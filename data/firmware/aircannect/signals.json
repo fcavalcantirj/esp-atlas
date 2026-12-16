@@ -1,0 +1,94 @@
+{
+ "calls": 10,
+ "errors": 0,
+ "fetched": "2026-12-16",
+ "notes": [],
+ "ref": "master",
+ "repo": "m-kozlowski/aircannect",
+ "resolved": {
+  "boards": [
+   "xiao-esp32s3"
+  ],
+  "socs": [
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "esp32-s3-devkitc1-n16r2",
+   "esp32-s3-devkitc1-n16r8"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "xiao-esp32s3-plus",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 125,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/m-kozlowski/aircannect/blob/master/platformio.ini#L125"
+  },
+  {
+   "extra": {
+    "env": "waveshare-esp32s3-geek",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 139,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc1-n16r2",
+   "url": "https://github.com/m-kozlowski/aircannect/blob/master/platformio.ini#L139"
+  },
+  {
+   "extra": {
+    "env": "waveshare-esp32s3-touch-lcd-1-54",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 183,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc1-n16r8",
+   "url": "https://github.com/m-kozlowski/aircannect/blob/master/platformio.ini#L183"
+  },
+  {
+   "extra": {
+    "env": "xiao-esp32s3-plus-sdmmc1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 125,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/m-kozlowski/aircannect/blob/master/platformio.ini#L125"
+  },
+  {
+   "extra": {
+    "env": "xiao-esp32s3-plus-sdmmc4",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 125,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/m-kozlowski/aircannect/blob/master/platformio.ini#L125"
+  },
+  {
+   "extra": {
+    "env": "xiao-esp32s3-plus-spisd",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 125,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/m-kozlowski/aircannect/blob/master/platformio.ini#L125"
+  }
+ ]
+}
