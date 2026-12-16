@@ -1,0 +1,117 @@
+{
+ "calls": 7,
+ "errors": 0,
+ "fetched": "2026-12-15",
+ "notes": [],
+ "ref": "master",
+ "repo": "G4lile0/ESP32-WiFi-Hash-Monster",
+ "resolved": {
+  "boards": [
+   "m5stack-core2",
+   "m5stack-fire"
+  ],
+  "socs": [],
+  "unresolved": [
+   "esp32:esp32:m5stack-core-esp32",
+   "esp32:esp32:m5stack-core2",
+   "esp32:esp32:m5stack-fire",
+   "esp32:esp32:odroid_esp32",
+   "m5stack-core-esp32",
+   "odroid_esp32"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "m5stack-fire",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 46,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-fire",
+   "url": "https://github.com/G4lile0/ESP32-WiFi-Hash-Monster/blob/master/platformio.ini#L46"
+  },
+  {
+   "extra": {
+    "env": "m5stack-core-esp32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 52,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core-esp32",
+   "url": "https://github.com/G4lile0/ESP32-WiFi-Hash-Monster/blob/master/platformio.ini#L52"
+  },
+  {
+   "extra": {
+    "env": "m5stack-core2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 59,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core2",
+   "url": "https://github.com/G4lile0/ESP32-WiFi-Hash-Monster/blob/master/platformio.ini#L59"
+  },
+  {
+   "extra": {
+    "env": "odroid_esp32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 66,
+   "rank": 2,
+   "soc": null,
+   "token": "odroid_esp32",
+   "url": "https://github.com/G4lile0/ESP32-WiFi-Hash-Monster/blob/master/platformio.ini#L66"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/BuildArduino.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32:esp32:m5stack-fire",
+   "url": "https://github.com/G4lile0/ESP32-WiFi-Hash-Monster/blob/master/.github/workflows/BuildArduino.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/BuildArduino.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32:esp32:m5stack-core-esp32",
+   "url": "https://github.com/G4lile0/ESP32-WiFi-Hash-Monster/blob/master/.github/workflows/BuildArduino.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/BuildArduino.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32:esp32:m5stack-core2",
+   "url": "https://github.com/G4lile0/ESP32-WiFi-Hash-Monster/blob/master/.github/workflows/BuildArduino.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/BuildArduino.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32:esp32:odroid_esp32",
+   "url": "https://github.com/G4lile0/ESP32-WiFi-Hash-Monster/blob/master/.github/workflows/BuildArduino.yml"
+  }
+ ]
+}

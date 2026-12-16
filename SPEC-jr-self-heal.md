@@ -137,7 +137,13 @@ BLOCK waiting for a person, stacked PRs retargeted by hand. Now:
 - **The owner's audit and the scoreboard**: once a UTC day from 12Z one Telegram line. The scoreboard
   measures **Jr, not people** (2026-11-19): a day is self-sufficient when no person merged one of Jr's own
   PRs (`jr/tick-*`, `jr/research-*`, `jr/heal-*`) in the last 24 h, none of Jr's own PRs waits (`needs-human`,
-  or open a day), and no incident is stuck (`needs_human`, stalled, a halted heal). People merging and holding
+  or open a day), and no incident is stuck (`needs_human`, stalled, a halted heal). One `needs-human` PR is not a
+  wait (2026-12-14): a heal PR whose newest trusted verdict at its current head is BLOCK, and which `expire_heal_prs`
+  closes by itself after 48 h (ready, same repository, based on main). It is in Jr's queue, shown as `#N BLOCK (Jr
+  closes it at 48 h)`, and keeps its label, which `plan()` opens review-fix on. Measured that day: the row read
+  waiting 1, stuck 0, grew +3, by_person 0, and the one wait was #2767, BLOCKed after Jr's review-fix gave up twice. A
+  heal PR with a PASS and the label (a human-only path), no verdict at its head, or comments that cannot be read
+  still waits, as does a tick or research PR with the label. People merging and holding
   their own PRs is ordinary work: the line shows it ("people's own: N merged, M open (K blocked by review)"),
   and it never breaks a day. **And the catalog grew** (2026-11-21): the day's row in
   `docs/telemetry/data-trend.jsonl` is larger than the newest row before it, counting firmware, recipes,
@@ -212,7 +218,8 @@ resolves by its own condition. The label goes through
 (2026-12-10, measured: gh 2.46 asks GraphQL for `read:org` fields, Jr's token is `public_repo` only), and while the
 label was `pr edit` only, no expiry ever closed a PR; ten sat 126–141 h and held the review cap. The tick line names
 every PR the expiry closed and every one it could not. The daily line shows Jr's open PRs as "Jr's own queue" and does not
-count them as waiting on a person; only `needs-human` on one of Jr's PRs, or a stuck incident, does.
+count them as waiting on a person; only `needs-human` on one of Jr's PRs (except a heal PR BLOCKed at its head,
+§1d), or a stuck incident, does.
 
 ### 1g. A production that breaks after promotion rolls itself back (2026-12-04)
 

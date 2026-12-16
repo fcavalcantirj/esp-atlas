@@ -1,0 +1,356 @@
+{
+ "calls": 8,
+ "errors": 0,
+ "fetched": "2026-12-16",
+ "notes": [],
+ "ref": "main",
+ "repo": "Genaker/LoraSA",
+ "resolved": {
+  "boards": [
+   "heltec-wifi-lora-32-v3"
+  ],
+  "socs": [],
+  "unresolved": [
+   "esp32dev",
+   "t3_s3_v1_x"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 27,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L27"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V3_2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 47,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L47"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V3_lora-TX-scanner",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 66,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L66"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V3-OSD",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 90,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L90"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V3-OSD-LORA",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 117,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L117"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V3_433",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 145,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L145"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-sx1262",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 165,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L165"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-sx1262-lora-RX-host-reciver",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 192,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L192"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-lr1121-2400",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 225,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L225"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-lr1121-900",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 255,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L255"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-lr1121-900-radio-tx",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 286,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L286"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-lr1121-900-radio-rx",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 321,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L321"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-lr1121-1220",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 355,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L355"
+  },
+  {
+   "extra": {
+    "env": "heltec-v3-900-radio-rx",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 384,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L384"
+  },
+  {
+   "extra": {
+    "env": "heltec-v3-900-radio-tx",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 410,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L410"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-sx1262-900-radio-rx",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 437,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L437"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-lr1121-900-BT",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 470,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L470"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-lr1121-900-compass",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 501,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L501"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-sx1280",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 542,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L542"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3-v1-6-sx1276",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 572,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L572"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-sx1276-full-spectrum",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 596,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L596"
+  },
+  {
+   "extra": {
+    "env": "lilygo-T3S3-v1-2-sx1276",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 625,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L625"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V3-test-signal-generator",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 654,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L654"
+  },
+  {
+   "extra": {
+    "env": "vision-master-e290",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 668,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L668"
+  },
+  {
+   "extra": {
+    "env": "vision-master-t190",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 701,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L701"
+  },
+  {
+   "extra": {
+    "env": "seek-on-mavic-sx1280",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 737,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L737"
+  },
+  {
+   "extra": {
+    "env": "seek-on-mavic-lr1121",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 772,
+   "rank": 2,
+   "soc": null,
+   "token": "t3_s3_v1_x",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L772"
+  },
+  {
+   "extra": {
+    "env": "ESP32-PICO-D4-ELRS",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 809,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/Genaker/LoraSA/blob/main/platformio.ini#L809"
+  }
+ ]
+}

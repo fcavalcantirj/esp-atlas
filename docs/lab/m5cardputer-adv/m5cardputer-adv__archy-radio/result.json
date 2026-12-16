@@ -1,0 +1,15 @@
+{
+ "as_of": "2026-12-16",
+ "asset_url": "https://github.com/othex-labs/archy-radio/releases/download/v1.2.1/ArchyRadio-merged.bin",
+ "board": "m5cardputer-adv",
+ "board_serial": "70:AF:09:DF:B4:FC",
+ "capture_seconds": 30,
+ "log": "20261216T053112Z.log",
+ "offset": "0x0",
+ "recipe": "m5cardputer-adv__archy-radio",
+ "resets": 1,
+ "run": "20261216T053112Z",
+ "sha256": "6aac5ec18308c6f05063200ac7eb8cf1f1c1ded0e067a39ffb31d55d1748df1a",
+ "status": "boots",
+ "version": "v1.2.1"
+}
