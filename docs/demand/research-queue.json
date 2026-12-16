@@ -3033,6 +3033,58 @@
     "term_key": "doit espduino32"
    }
   },
+  "universe-e45664fe17092568c4150771": {
+   "term": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2026-12-13",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2821"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:adafruit_qtpy_esp32s3_n4r2",
+     "entries": [
+      "pioarduino:adafruit_qtpy_esp32s3_n4r2"
+     ],
+     "name_hint": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "Adafruit",
+     "brand": "adafruit",
+     "page": "https://www.adafruit.com/product/5700",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/adafruit_qtpy_esp32s3_n4r2.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-13"
+   },
+   "validation": {
+    "verified_on": "2026-12-14",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_part",
+    "validated_by": "dasbrowcoder-demand-executor run universe-e45664fe17092568c4150771 2026-12-14",
+    "primary_sources": [
+     "https://www.adafruit.com/product/5700",
+     "https://learn.adafruit.com/adafruit-qt-py-esp32-s3",
+     "https://learn.adafruit.com/adafruit-qt-py-esp32-s3/pinouts",
+     "https://learn.adafruit.com/adafruit-qt-py-esp32-s3/factory-reset"
+    ],
+    "expected_ids": [
+     "adafruit-qt-py-esp32-s3-n4r2"
+    ],
+    "notes": "Product 5700 is the QT Py ESP32-S3 with 4 MB flash + 2 MB PSRAM (chip marking FH4R2, toolchain variant adafruit_qtpy_esp32s3_n4r2). The 8 MB flash / no PSRAM sibling is product 5426 (chip marking FN8C0), already catalogued as adafruit-qt-py-esp32-s3 and adafruit-qt-py-esp32-s3-no-psram; those records are not touched and the new record carries none of their 8 MB / no-PSRAM values or the nopsram FQBN.",
+    "identity_verified": true,
+    "term_key": "adafruit qt py esp32 s3 4m flash 2m psram"
+   }
+  },
   "universe-4332afdbce869345354c8791": {
    "term": "DFRobot Romeo ESP32-S3",
    "source": "board_universe",
