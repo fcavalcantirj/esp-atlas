@@ -164,10 +164,25 @@ def test_on_mains_universe_every_lead_is_an_unmatched_pioarduino_product_board_o
             seen.add(k)
     for k in ("pioarduino:esp32dev", "pioarduino:esp32-p4", "pioarduino:esp32-p4_r3", "pioarduino:esp32-solo1",
               "pioarduino:esp32s3_120_16_8-qio_opi", "pioarduino:esp32-s3-fh4r2",
-              "pioarduino:adafruit_qtpy_esp32s3_nopsram"):
+              "pioarduino:adafruit_qtpy_esp32s3_nopsram",
+              "pioarduino:featheresp32-s2"):     # aliased: builds the Adafruit Feather S2 (research rejected it Dec 13)
         assert k not in seen, k
+    # the Unexpected Maker FeatherS2 boards are other products the catalog lacks: the alias above never hides them
+    assert {"pioarduino:um_feathers2", "pioarduino:um_feathers2_neo"} <= seen
     freenove = [x for x in state["leads"] if "pioarduino:freenove_esp32_s3_wroom" in x["entries"]]
     assert len(freenove) == 1 and freenove[0]["entries"] == ["pioarduino:freenove-esp32-s3-n8r8",
                                                              "pioarduino:freenove_esp32_s3_wroom"]
     branded = [x["brand"] is not None for x in state["leads"]]
     assert branded == sorted(branded, reverse=True)                  # every catalog-brand lead comes first
+
+
+def test_the_featheresp32_s2_alias_is_what_takes_it_off_the_leads():
+    """Without its explicit alias (jr/board_aliases.json, 2026-12-16) the entry is a lead: no other rule matches a
+    definition whose page is another board (adafruit.com/product/4769, the Unexpected Maker FeatherS2)."""
+    universe = json.loads((REPO / "data" / "board_universe.json").read_text(encoding="utf-8"))
+    boards = ba.atlas_boards(REPO)
+    aliases = {k: v for k, v in ba.explicit_aliases().items() if k != "pioarduino:featheresp32-s2"}
+    leads = ul.build(universe, boards=boards, aliases=aliases, socs=ul._catalog_socs(REPO),
+                     brands=ul._catalog_brands(REPO, boards))["leads"]
+    assert any("pioarduino:featheresp32-s2" in x["entries"] for x in leads)
+    assert ba.explicit_aliases()["pioarduino:featheresp32-s2"]["atlas_id"] == "adafruit-feather-esp32-s2"
