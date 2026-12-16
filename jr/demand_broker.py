@@ -242,7 +242,9 @@ def _quote_candidate(row: dict, report: dict) -> dict | None:
             "snapshot": f"{DEMAND_RELDIR}/{QUOTE_REPORT_NAME}", "quote": quote}
 
 
-_ADDRESS = re.compile(r"\S@\S+\.\S|https?://|\bwww\.", re.I)
+# The whole term is an e-mail or web address (a query that only CONTAINS one, "fnk0104s site:www.freenove.com",
+# still names a product: review BLOCK of #2893).
+_ADDRESS = re.compile(r"(?:[^\s@]+@[^\s@]+\.[^\s@]+|(?:https?://|www\.)\S+)", re.I)
 
 
 def _compact(s: str) -> str:
@@ -256,9 +258,12 @@ def answered_search_term(item: dict) -> str | None:
     nothing were an e-mail address, firmware questions answered by that firmware's page, and chip spellings that
     landed on that very chip's page). Read from the snapshot item alone: deterministic, no catalog read."""
     term = item.get("term") if isinstance(item.get("term"), str) else ""
-    if _ADDRESS.search(term):
+    if _ADDRESS.fullmatch(term.strip()):
         return "an address, not a product name"
-    parts = [p for p in urlparse(item.get("landing_page") or "").path.split("/") if p]
+    try:
+        parts = [p for p in urlparse(item.get("landing_page") or "").path.split("/") if p]
+    except ValueError:                     # an unreadable landing page says nothing (review BLOCK of #2893)
+        parts = []
     if len(parts) == 2 and parts[0] == "firmware":
         return f"a firmware question its own page answers (/firmware/{parts[1]})"
     if len(parts) == 2 and parts[0] == "parts":

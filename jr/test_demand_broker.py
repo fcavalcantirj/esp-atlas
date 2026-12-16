@@ -330,6 +330,38 @@ def test_the_gsc_term_that_became_a_board_still_qualifies():
     assert demand_broker.answered_search_term({"term": "fnk0104s", "landing_page": None}) is None
 
 
+# Every GSC row of the 7 terms ever admitted, as the committed daily snapshots hold them (docs/demand/2026-*.json): the
+# term, its landing page, and whether it is catalog work. fnk0104s became a board (freenove-fnk0104s); the other six
+# delivered nothing. marauders esp landed on its firmware page until 2026-12-02, then on no page.
+HISTORY = {("fnk0104s", "https://esp-atlas.com/parts/esp32-s3"): True, ("fnk0104s", ""): True,
+           ("term512", "https://esp-atlas.com/firmware/area512"): False,
+           ("keeloq_mfcodes", "https://esp-atlas.com/firmware/flipper-zero-esp32-adv"): False,
+           ("keeloq_mfcodes", "https://esp-atlas.com/firmware/flipper-zero-meets-m5stack-cardputer"): False,
+           ("teamnerdminer@getalby.com", "https://esp-atlas.com/firmware/nerdminer-v2"): False,
+           ("esp c6", "https://esp-atlas.com/parts/esp32-c6"): False,
+           ("esp 32 s31", "https://esp-atlas.com/parts/esp32-s31"): False,
+           ("marauders esp", "https://esp-atlas.com/firmware/esp32marauder"): False, ("marauders esp", ""): True}
+
+
+def test_every_committed_gsc_row_of_the_admitted_terms_is_judged_as_measured():
+    seen = {}
+    for path in sorted(DEMAND.glob("2026-*.json")):
+        for item in json.loads(path.read_text(encoding="utf-8")).get("items") or []:
+            row = (item.get("term"), item.get("landing_page") or "")
+            if row[0] in {t for t, _ in HISTORY} and "gsc" in json.dumps(item.get("source")):
+                seen.setdefault(row, demand_broker.answered_search_term(item) is None)
+    assert seen == HISTORY
+
+
+@pytest.mark.parametrize("term,page,work", [
+    ("fnk0104s site:www.freenove.com", "https://esp-atlas.com/parts/esp32-s3", True),   # names a product, with a site
+    ("https://example.com/board", None, False), ("www.example.com", None, False), ("someone@example.com", None, False),
+    ("fnk0104s", "https://[bad", True),                                                 # unreadable page: no verdict
+])
+def test_only_a_term_that_is_an_address_is_refused_and_a_bad_page_never_raises(term, page, work):
+    assert (demand_broker.answered_search_term({"term": term, "landing_page": page}) is None) is work
+
+
 def test_a_committed_queue_candidate_wins_over_the_same_gsc_term():
     queue = {"version": 1, "candidates": {"fnk0104s": {**REAL_QUEUE["candidates"]["es3c28p"], "term": "fnk0104s"}}}
     view = demand_broker.intake(queue, REAL_SNAPSHOT)
