@@ -43,6 +43,8 @@ FIELD_SOURCES: dict[str, dict[str, FieldSource]] = {
         "images": FieldSource("doc_page", lolin.doc_page_candidates, lolin.extract_photo, html=True),
     },
     "m5stack": {
+        "download_mode": FieldSource("doc_page", m5stack.download_mode_page_candidates, m5stack.extract_download_mode,
+                                     html=True),
         "images": FieldSource("doc_page", m5stack.doc_page_candidates, m5stack.extract_photo, html=True),
     },
     "sparkfun": {
