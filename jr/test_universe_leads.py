@@ -167,6 +167,8 @@ def test_on_mains_universe_every_lead_is_an_unmatched_pioarduino_product_board_o
               "pioarduino:adafruit_qtpy_esp32s3_nopsram",
               "pioarduino:featheresp32-s2"):     # aliased: builds the Adafruit Feather S2 (research rejected it Dec 13)
         assert k not in seen, k
+    # the Unexpected Maker FeatherS2 boards are other products the catalog lacks: the alias above never hides them
+    assert {"pioarduino:um_feathers2", "pioarduino:um_feathers2_neo"} <= seen
     freenove = [x for x in state["leads"] if "pioarduino:freenove_esp32_s3_wroom" in x["entries"]]
     assert len(freenove) == 1 and freenove[0]["entries"] == ["pioarduino:freenove-esp32-s3-n8r8",
                                                              "pioarduino:freenove_esp32_s3_wroom"]
