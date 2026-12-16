@@ -3124,6 +3124,70 @@
     "identity_verified": true,
     "term_key": "quote fix adafruit itsybitsy esp32"
    }
+  },
+  "resolver-bd89e838b9e40c067108c5df": {
+   "term": "resolver m5stack download_mode",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-15",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2886"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "m5stack",
+    "field": "download_mode",
+    "missing": 13,
+    "records": 20,
+    "boards": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5cardputer",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-core2",
+     "m5stack-fire",
+     "m5stamp-c3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-cplus2"
+    ],
+    "report_date": "2026-12-15"
+   },
+   "validation": {
+    "verified_on": "2026-12-16",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "demand-work-executor resolver-bd89e838b9e40c067108c5df 2026-12-16",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/AtomS3",
+     "https://docs.m5stack.com/en/core/AtomS3%20Lite",
+     "https://docs.m5stack.com/en/core/Cardputer",
+     "https://docs.m5stack.com/en/core/M5NanoC6",
+     "https://docs.m5stack.com/en/core/M5StickC%20PLUS2"
+    ],
+    "expected_ids": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5cardputer",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-core2",
+     "m5stack-fire",
+     "m5stamp-c3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-cplus2"
+    ],
+    "notes": "New m5stack download_mode field source quotes the docs page's one 'Download Mode' section (tip box or h3 form) whole. Dry run against the pages served 2026-12-16: m5atoms3, m5atoms3-lite, m5cardputer, m5nanoc6 fill; the other nine pages state no download mode and stay omitted (cite-or-omit).",
+    "identity_verified": true,
+    "term_key": "resolver m5stack download mode"
+   }
   }
  }
 }
