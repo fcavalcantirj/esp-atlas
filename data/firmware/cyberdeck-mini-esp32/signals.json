@@ -1,0 +1,29 @@
+{
+ "calls": 6,
+ "errors": 0,
+ "fetched": "2026-12-16",
+ "notes": [],
+ "ref": "main",
+ "repo": "pepeangell5/CYBERDECK-MINI-ESP32",
+ "resolved": {
+  "boards": [
+   "esp32-s3-devkitc-1"
+  ],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "esp32dev",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/pepeangell5/CYBERDECK-MINI-ESP32/blob/main/platformio.ini#L3"
+  }
+ ]
+}
