@@ -1,0 +1,1044 @@
+{
+ "adafruit-feather-esp32-c6": {
+  "aka": [
+   "ADAFRUIT_FEATHER_ESP32C6"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-feather-esp32-c6",
+  "name": "Adafruit ESP32-C6 Feather",
+  "soc": "esp32-c6"
+ },
+ "adafruit-feather-esp32-s2": {
+  "aka": [],
+  "brand": "adafruit",
+  "id": "adafruit-feather-esp32-s2",
+  "name": "Adafruit ESP32-S2 Feather (4MB Flash 2MB PSRAM)",
+  "soc": "esp32-s2"
+ },
+ "adafruit-feather-esp32-s2-reverse-tft": {
+  "aka": [
+   "ADAFRUIT_FEATHER_ESP32S2_REVTFT"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-feather-esp32-s2-reverse-tft",
+  "name": "Adafruit ESP32-S2 Reverse TFT Feather (4MB Flash 2MB PSRAM)",
+  "soc": "esp32-s2"
+ },
+ "adafruit-feather-esp32-s2-tft": {
+  "aka": [
+   "ADAFRUIT_FEATHER_ESP32S2_TFT"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-feather-esp32-s2-tft",
+  "name": "Adafruit ESP32-S2 TFT Feather (4MB Flash 2MB PSRAM)",
+  "soc": "esp32-s2"
+ },
+ "adafruit-feather-esp32-s3": {
+  "aka": [],
+  "brand": "adafruit",
+  "id": "adafruit-feather-esp32-s3",
+  "name": "Adafruit ESP32-S3 Feather (4MB Flash 2MB PSRAM)",
+  "soc": "esp32-s3"
+ },
+ "adafruit-feather-esp32-s3-no-psram": {
+  "aka": [
+   "ADAFRUIT_FEATHER_ESP32S3_NOPSRAM"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-feather-esp32-s3-no-psram",
+  "name": "Adafruit ESP32-S3 Feather (8MB Flash No PSRAM)",
+  "soc": "esp32-s3"
+ },
+ "adafruit-feather-esp32-s3-reverse-tft": {
+  "aka": [
+   "ADAFRUIT_FEATHER_ESP32S3_REVTFT"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-feather-esp32-s3-reverse-tft",
+  "name": "Adafruit ESP32-S3 Reverse TFT Feather (4MB Flash 2MB PSRAM)",
+  "soc": "esp32-s3"
+ },
+ "adafruit-feather-esp32-s3-tft": {
+  "aka": [
+   "ADAFRUIT_FEATHER_ESP32S3_TFT"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-feather-esp32-s3-tft",
+  "name": "Adafruit ESP32-S3 TFT Feather (4MB Flash 2MB PSRAM)",
+  "soc": "esp32-s3"
+ },
+ "adafruit-feather-esp32-v2": {
+  "aka": [],
+  "brand": "adafruit",
+  "id": "adafruit-feather-esp32-v2",
+  "name": "Adafruit ESP32 Feather V2 (8MB Flash 2MB PSRAM)",
+  "soc": "esp32"
+ },
+ "adafruit-funhouse": {
+  "aka": [
+   "adafruit_funhouse_esp32s2"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-funhouse",
+  "name": "Adafruit FunHouse",
+  "soc": "esp32-s2"
+ },
+ "adafruit-huzzah32-esp32-feather": {
+  "aka": [
+   "featheresp32"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-huzzah32-esp32-feather",
+  "name": "Adafruit HUZZAH32 – ESP32 Feather Board",
+  "soc": "esp32"
+ },
+ "adafruit-itsybitsy-esp32": {
+  "aka": [],
+  "brand": "adafruit",
+  "id": "adafruit-itsybitsy-esp32",
+  "name": "Adafruit ItsyBitsy ESP32 - PCB Antenna (8MB Flash 2MB PSRAM)",
+  "soc": "esp32"
+ },
+ "adafruit-magtag": {
+  "aka": [
+   "adafruit_magtag29_esp32s2"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-magtag",
+  "name": "Adafruit MagTag 2.9\" Grayscale E-Ink WiFi Display",
+  "soc": "esp32-s2"
+ },
+ "adafruit-matrixportal-s3": {
+  "aka": [
+   "adafruit_matrixportal_esp32s3"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-matrixportal-s3",
+  "name": "Adafruit MatrixPortal S3",
+  "soc": "esp32-s3"
+ },
+ "adafruit-metro-esp32-s2": {
+  "aka": [
+   "adafruit_metro_esp32s2"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-metro-esp32-s2",
+  "name": "Adafruit Metro ESP32-S2",
+  "soc": "esp32-s2"
+ },
+ "adafruit-metro-esp32-s3": {
+  "aka": [
+   "METRO_ESP32S3"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-metro-esp32-s3",
+  "name": "Adafruit Metro ESP32-S3 (16MB Flash 8MB PSRAM)",
+  "soc": "esp32-s3"
+ },
+ "adafruit-pycamera-s3": {
+  "aka": [
+   "adafruit_camera_esp32s3"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-pycamera-s3",
+  "name": "Adafruit pyCamera S3 (MEMENTO)",
+  "soc": "esp32-s3"
+ },
+ "adafruit-qt-py-esp32": {
+  "aka": [
+   "adafruit_qtpy_esp32_pico"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-qt-py-esp32",
+  "name": "Adafruit QT Py ESP32 Pico",
+  "soc": "esp32"
+ },
+ "adafruit-qt-py-esp32-c3": {
+  "aka": [],
+  "brand": "adafruit",
+  "id": "adafruit-qt-py-esp32-c3",
+  "name": "Adafruit QT Py ESP32-C3 WiFi Dev Board with STEMMA QT",
+  "soc": "esp32-c3"
+ },
+ "adafruit-qt-py-esp32-s2": {
+  "aka": [],
+  "brand": "adafruit",
+  "id": "adafruit-qt-py-esp32-s2",
+  "name": "Adafruit QT Py ESP32-S2 WiFi Dev Board with STEMMA QT",
+  "soc": "esp32-s2"
+ },
+ "adafruit-qt-py-esp32-s3": {
+  "aka": [
+   "adafruit_qtpy_esp32s3_nopsram"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-qt-py-esp32-s3",
+  "name": "Adafruit QT Py ESP32-S3 WiFi Dev Board with STEMMA QT (8MB Flash No PSRAM)",
+  "soc": "esp32-s3"
+ },
+ "adafruit-qt-py-esp32-s3-n4r2": {
+  "aka": [
+   "adafruit_qtpy_esp32s3_n4r2"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-qt-py-esp32-s3-n4r2",
+  "name": "Adafruit QT Py S3 with 2MB PSRAM WiFi Dev Board with STEMMA QT (4MB Flash 2MB PSRAM)",
+  "soc": "esp32-s3"
+ },
+ "adafruit-qt-py-esp32-s3-no-psram": {
+  "aka": [],
+  "brand": "adafruit",
+  "id": "adafruit-qt-py-esp32-s3-no-psram",
+  "name": "Adafruit QT Py ESP32-S3 WiFi Dev Board with STEMMA QT (8 MB Flash No PSRAM)",
+  "soc": "esp32-s3"
+ },
+ "adafruit-qualia-esp32-s3": {
+  "aka": [
+   "adafruit_qualia_s3_rgb666"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-qualia-esp32-s3",
+  "name": "Adafruit Qualia ESP32-S3 for RGB-666 Displays",
+  "soc": "esp32-s3"
+ },
+ "adafruit-sparkle-motion": {
+  "aka": [
+   "sparklemotion"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-sparkle-motion",
+  "name": "Adafruit Sparkle Motion",
+  "soc": "esp32"
+ },
+ "adafruit-sparkle-motion-mini": {
+  "aka": [
+   "sparklemotionmini"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-sparkle-motion-mini",
+  "name": "Adafruit Sparkle Motion Mini",
+  "soc": "esp32"
+ },
+ "adafruit-sparkle-motion-stick": {
+  "aka": [
+   "sparklemotionstick"
+  ],
+  "brand": "adafruit",
+  "id": "adafruit-sparkle-motion-stick",
+  "name": "Adafruit Sparkle Motion Stick",
+  "soc": "esp32"
+ },
+ "arduino-nano-esp32": {
+  "aka": [
+   "Arduino Nano ESP32",
+   "ABX00083"
+  ],
+  "brand": "arduino",
+  "id": "arduino-nano-esp32",
+  "name": "Nano ESP32",
+  "soc": "esp32-s3"
+ },
+ "beetle-esp32-c3": {
+  "aka": [],
+  "brand": "dfrobot",
+  "id": "beetle-esp32-c3",
+  "name": "DFRobot Beetle ESP32-C3",
+  "soc": "esp32-c3"
+ },
+ "beetle-esp32-c6": {
+  "aka": [],
+  "brand": "dfrobot",
+  "id": "beetle-esp32-c6",
+  "name": "DFRobot Beetle ESP32-C6",
+  "soc": "esp32-c6"
+ },
+ "doit-espduino-32": {
+  "aka": [
+   "ESPDuino-32",
+   "DOIT ESPduino32",
+   "esp32doit-espduino"
+  ],
+  "brand": "doit",
+  "id": "doit-espduino-32",
+  "name": "DOIT ESPDUINO-32",
+  "soc": "esp32"
+ },
+ "elecrow-crowpanel-esp32-s3-579-epaper": {
+  "aka": [
+   "elecrow_crowpanel_579",
+   "CrowPanel 5.79"
+  ],
+  "brand": "elecrow",
+  "id": "elecrow-crowpanel-esp32-s3-579-epaper",
+  "name": "CrowPanel ESP32-S3 5.79\" E-Paper HMI Display",
+  "soc": "esp32-s3"
+ },
+ "esp-wrover-kit": {
+  "aka": [],
+  "brand": "espressif",
+  "id": "esp-wrover-kit",
+  "name": "ESP-WROVER-KIT",
+  "soc": "esp32"
+ },
+ "esp32-c3-devkitc-02": {
+  "aka": [],
+  "brand": "espressif",
+  "id": "esp32-c3-devkitc-02",
+  "name": "ESP32-C3-DevKitC-02",
+  "soc": "esp32-c3"
+ },
+ "esp32-c3-devkitm-1": {
+  "aka": [],
+  "brand": "espressif",
+  "id": "esp32-c3-devkitm-1",
+  "name": "ESP32-C3-DevKitM-1",
+  "soc": "esp32-c3"
+ },
+ "esp32-c5-devkitc-1": {
+  "aka": [
+   "esp32-c5-devkitc1-n16r4",
+   "esp32-c5-devkitc1-n4",
+   "esp32-c5-devkitc1-n8r4"
+  ],
+  "brand": "espressif",
+  "id": "esp32-c5-devkitc-1",
+  "name": "ESP32-C5-DevKitC-1",
+  "soc": "esp32-c5"
+ },
+ "esp32-c6-devkitc-1": {
+  "aka": [],
+  "brand": "espressif",
+  "id": "esp32-c6-devkitc-1",
+  "name": "ESP32-C6-DevKitC-1",
+  "soc": "esp32-c6"
+ },
+ "esp32-c6-devkitm-1": {
+  "aka": [],
+  "brand": "espressif",
+  "id": "esp32-c6-devkitm-1",
+  "name": "ESP32-C6-DevKitM-1",
+  "soc": "esp32-c6"
+ },
+ "esp32-c61-devkitc-1": {
+  "aka": [
+   "esp32-c61-devkitc1-n8r2"
+  ],
+  "brand": "espressif",
+  "id": "esp32-c61-devkitc-1",
+  "name": "ESP32-C61-DevKitC-1",
+  "soc": "esp32-c61"
+ },
+ "esp32-devkitc-v4": {
+  "aka": [],
+  "brand": "espressif",
+  "id": "esp32-devkitc-v4",
+  "name": "ESP32-DevKitC V4",
+  "soc": "esp32"
+ },
+ "esp32-devkitm-1": {
+  "aka": [],
+  "brand": "espressif",
+  "id": "esp32-devkitm-1",
+  "name": "ESP32-DevKitM-1",
+  "soc": "esp32"
+ },
+ "esp32-doit-devkit-v1": {
+  "aka": [
+   "ESP32 DEVKIT V1",
+   "esp32doit-devkit-v1"
+  ],
+  "brand": "doit",
+  "id": "esp32-doit-devkit-v1",
+  "name": "DOIT ESP32 DEVKIT V1",
+  "soc": "esp32"
+ },
+ "esp32-ethernet-kit": {
+  "aka": [],
+  "brand": "espressif",
+  "id": "esp32-ethernet-kit",
+  "name": "ESP32-Ethernet-Kit",
+  "soc": "esp32"
+ },
+ "esp32-h2-devkitm-1": {
+  "aka": [],
+  "brand": "espressif",
+  "id": "esp32-h2-devkitm-1",
+  "name": "ESP32-H2-DevKitM-1",
+  "soc": "esp32-h2"
+ },
+ "esp32-lyrat": {
+  "aka": [
+   "ESP32-LyraT V4.3"
+  ],
+  "brand": "espressif",
+  "id": "esp32-lyrat",
+  "name": "ESP32-LyraT",
+  "soc": "esp32"
+ },
+ "esp32-p4-function-ev-board": {
+  "aka": [
+   "esp32-p4-evboard"
+  ],
+  "brand": "espressif",
+  "id": "esp32-p4-function-ev-board",
+  "name": "ESP32-P4-Function-EV-Board",
+  "soc": "esp32-p4"
+ },
+ "esp32-pico-kit": {
+  "aka": [
+   "pico32"
+  ],
+  "brand": "espressif",
+  "id": "esp32-pico-kit",
+  "name": "ESP32-PICO-KIT",
+  "soc": "esp32"
+ },
+ "esp32-s2-devkitc-1": {
+  "aka": [],
+  "brand": "espressif",
+  "id": "esp32-s2-devkitc-1",
+  "name": "ESP32-S2-DevKitC-1",
+  "soc": "esp32-s2"
+ },
+ "esp32-s2-devkitm-1": {
+  "aka": [
+   "ESP32-S2-DevKitM-1-N4R2",
+   "ESP32-S2-DevKitM-1R"
+  ],
+  "brand": "espressif",
+  "id": "esp32-s2-devkitm-1",
+  "name": "ESP32-S2-DevKitM-1",
+  "soc": "esp32-s2"
+ },
+ "esp32-s2-saola-1": {
+  "aka": [],
+  "brand": "espressif",
+  "id": "esp32-s2-saola-1",
+  "name": "ESP32-S2-Saola-1",
+  "soc": "esp32-s2"
+ },
+ "esp32-s3-devkitc-1": {
+  "aka": [
+   "esp32-s3-devkitc-1-n32r8v",
+   "esp32-s3-devkitc1-n16r16",
+   "esp32-s3-devkitc1-n16r2",
+   "esp32-s3-devkitc1-n16r8",
+   "esp32-s3-devkitc1-n4r2",
+   "esp32-s3-devkitc1-n4r8",
+   "esp32-s3-devkitc1-n8r2",
+   "esp32-s3-devkitc1-n8r8"
+  ],
+  "brand": "espressif",
+  "id": "esp32-s3-devkitc-1",
+  "name": "ESP32-S3-DevKitC-1",
+  "soc": "esp32-s3"
+ },
+ "esp32-s3-devkitm-1": {
+  "aka": [],
+  "brand": "espressif",
+  "id": "esp32-s3-devkitm-1",
+  "name": "ESP32-S3-DevKitM-1",
+  "soc": "esp32-s3"
+ },
+ "firebeetle-2-esp32-c6": {
+  "aka": [],
+  "brand": "dfrobot",
+  "id": "firebeetle-2-esp32-c6",
+  "name": "DFRobot FireBeetle 2 ESP32-C6",
+  "soc": "esp32-c6"
+ },
+ "firebeetle-2-esp32-e": {
+  "aka": [],
+  "brand": "dfrobot",
+  "id": "firebeetle-2-esp32-e",
+  "name": "DFRobot FireBeetle 2 ESP32-E",
+  "soc": "esp32"
+ },
+ "firebeetle-2-esp32-s3": {
+  "aka": [],
+  "brand": "dfrobot",
+  "id": "firebeetle-2-esp32-s3",
+  "name": "DFRobot FireBeetle 2 ESP32-S3",
+  "soc": "esp32-s3"
+ },
+ "firebeetle-esp32": {
+  "aka": [
+   "firebeetle32"
+  ],
+  "brand": "dfrobot",
+  "id": "firebeetle-esp32",
+  "name": "DFRobot FireBeetle ESP32",
+  "soc": "esp32"
+ },
+ "freenove-esp32-wrover": {
+  "aka": [
+   "freenove_esp32_wrover"
+  ],
+  "brand": "freenove",
+  "id": "freenove-esp32-wrover",
+  "name": "ESP32-WROVER",
+  "soc": "esp32"
+ },
+ "freenove-fnk0104a": {
+  "aka": [
+   "freenove_fnk0104a"
+  ],
+  "brand": "freenove",
+  "id": "freenove-fnk0104a",
+  "name": "ESP32-S3 Display FNK0104A",
+  "soc": "esp32-s3"
+ },
+ "freenove-fnk0104b": {
+  "aka": [
+   "freenove_fnk0104b"
+  ],
+  "brand": "freenove",
+  "id": "freenove-fnk0104b",
+  "name": "ESP32-S3 Display FNK0104B",
+  "soc": "esp32-s3"
+ },
+ "freenove-fnk0104s": {
+  "aka": [
+   "freenove_fnk0104s"
+  ],
+  "brand": "freenove",
+  "id": "freenove-fnk0104s",
+  "name": "ESP32-S3 Display FNK0104S",
+  "soc": "esp32-s3"
+ },
+ "heltec-wifi-kit-32-v3": {
+  "aka": [],
+  "brand": "heltec",
+  "id": "heltec-wifi-kit-32-v3",
+  "name": "WiFi Kit 32 (V3)",
+  "soc": "esp32-s3"
+ },
+ "heltec-wifi-lora-32-v3": {
+  "aka": [],
+  "brand": "heltec",
+  "id": "heltec-wifi-lora-32-v3",
+  "name": "WiFi LoRa 32 (V3)",
+  "soc": "esp32-s3"
+ },
+ "heltec-wifi-lora-32-v4": {
+  "aka": [
+   "HTIT-WB32LAF"
+  ],
+  "brand": "heltec",
+  "id": "heltec-wifi-lora-32-v4",
+  "name": "WiFi LoRa 32 (V4)",
+  "soc": "esp32-s3"
+ },
+ "heltec-wireless-paper": {
+  "aka": [],
+  "brand": "heltec",
+  "id": "heltec-wireless-paper",
+  "name": "Wireless Paper",
+  "soc": "esp32-s3"
+ },
+ "heltec-wireless-stick-v3": {
+  "aka": [],
+  "brand": "heltec",
+  "id": "heltec-wireless-stick-v3",
+  "name": "Wireless Stick (V3)",
+  "soc": "esp32-s3"
+ },
+ "heltec-wireless-tracker": {
+  "aka": [],
+  "brand": "heltec",
+  "id": "heltec-wireless-tracker",
+  "name": "Wireless Tracker",
+  "soc": "esp32-s3"
+ },
+ "lcdwiki-es3c28p": {
+  "aka": [
+   "ES3C28P"
+  ],
+  "brand": "lcdwiki",
+  "id": "lcdwiki-es3c28p",
+  "name": "ES3C28P (2.8-inch ESP32-S3 Display)",
+  "soc": "esp32-s3"
+ },
+ "lilygo-t-beam": {
+  "aka": [
+   "ttgo-t-beam"
+  ],
+  "brand": "lilygo",
+  "id": "lilygo-t-beam",
+  "name": "T-Beam",
+  "soc": "esp32"
+ },
+ "lilygo-t-beam-supreme": {
+  "aka": [
+   "T-Beam S3 Supreme"
+  ],
+  "brand": "lilygo",
+  "id": "lilygo-t-beam-supreme",
+  "name": "T-Beam Supreme",
+  "soc": "esp32-s3"
+ },
+ "lilygo-t-deck": {
+  "aka": [],
+  "brand": "lilygo",
+  "id": "lilygo-t-deck",
+  "name": "T-Deck",
+  "soc": "esp32-s3"
+ },
+ "lilygo-t-display": {
+  "aka": [],
+  "brand": "lilygo",
+  "id": "lilygo-t-display",
+  "name": "T-Display",
+  "soc": "esp32"
+ },
+ "lilygo-t-display-s3": {
+  "aka": [],
+  "brand": "lilygo",
+  "id": "lilygo-t-display-s3",
+  "name": "T-Display-S3",
+  "soc": "esp32-s3"
+ },
+ "lilygo-t-display-s3-amoled": {
+  "aka": [],
+  "brand": "lilygo",
+  "id": "lilygo-t-display-s3-amoled",
+  "name": "T-Display S3 AMOLED",
+  "soc": "esp32-s3"
+ },
+ "lilygo-t-dongle-s3": {
+  "aka": [],
+  "brand": "lilygo",
+  "id": "lilygo-t-dongle-s3",
+  "name": "T-Dongle-S3",
+  "soc": "esp32-s3"
+ },
+ "lilygo-t-embed": {
+  "aka": [],
+  "brand": "lilygo",
+  "id": "lilygo-t-embed",
+  "name": "T-Embed",
+  "soc": "esp32-s3"
+ },
+ "lilygo-t-qt-pro": {
+  "aka": [],
+  "brand": "lilygo",
+  "id": "lilygo-t-qt-pro",
+  "name": "T-QT Pro",
+  "soc": "esp32-s3"
+ },
+ "lilygo-t-watch-s3": {
+  "aka": [],
+  "brand": "lilygo",
+  "id": "lilygo-t-watch-s3",
+  "name": "T-Watch S3",
+  "soc": "esp32-s3"
+ },
+ "lilygo-t5-epaper-s3-pro": {
+  "aka": [
+   "lilygo_t5_epd_s3_pro",
+   "T5S3-4.7-e-paper-PRO"
+  ],
+  "brand": "lilygo",
+  "id": "lilygo-t5-epaper-s3-pro",
+  "name": "T5 E-Paper S3 Pro",
+  "soc": "esp32-s3"
+ },
+ "lolin-c3-mini": {
+  "aka": [],
+  "brand": "lolin",
+  "id": "lolin-c3-mini",
+  "name": "LOLIN C3 mini",
+  "soc": "esp32-c3"
+ },
+ "lolin-d32": {
+  "aka": [
+   "d32"
+  ],
+  "brand": "lolin",
+  "id": "lolin-d32",
+  "name": "LOLIN D32",
+  "soc": "esp32"
+ },
+ "lolin-d32-pro": {
+  "aka": [
+   "d32_pro"
+  ],
+  "brand": "lolin",
+  "id": "lolin-d32-pro",
+  "name": "LOLIN D32 Pro",
+  "soc": "esp32"
+ },
+ "lolin-s2-mini": {
+  "aka": [],
+  "brand": "lolin",
+  "id": "lolin-s2-mini",
+  "name": "LOLIN S2 mini",
+  "soc": "esp32-s2"
+ },
+ "lolin-s3": {
+  "aka": [],
+  "brand": "lolin",
+  "id": "lolin-s3",
+  "name": "LOLIN S3",
+  "soc": "esp32-s3"
+ },
+ "lolin-s3-mini": {
+  "aka": [],
+  "brand": "lolin",
+  "id": "lolin-s3-mini",
+  "name": "LOLIN S3 mini",
+  "soc": "esp32-s3"
+ },
+ "m5atom-lite": {
+  "aka": [
+   "m5stack_atom"
+  ],
+  "brand": "m5stack",
+  "id": "m5atom-lite",
+  "name": "Atom-Lite",
+  "soc": "esp32"
+ },
+ "m5atoms3": {
+  "aka": [
+   "m5stack_atoms3"
+  ],
+  "brand": "m5stack",
+  "id": "m5atoms3",
+  "name": "AtomS3",
+  "soc": "esp32-s3"
+ },
+ "m5atoms3-lite": {
+  "aka": [],
+  "brand": "m5stack",
+  "id": "m5atoms3-lite",
+  "name": "AtomS3-Lite",
+  "soc": "esp32-s3"
+ },
+ "m5cardputer": {
+  "aka": [
+   "m5stack_cardputer"
+  ],
+  "brand": "m5stack",
+  "id": "m5cardputer",
+  "name": "Cardputer",
+  "soc": "esp32-s3"
+ },
+ "m5cardputer-adv": {
+  "aka": [],
+  "brand": "m5stack",
+  "id": "m5cardputer-adv",
+  "name": "Cardputer-Adv",
+  "soc": "esp32-s3"
+ },
+ "m5dial": {
+  "aka": [
+   "m5stack_dial"
+  ],
+  "brand": "m5stack",
+  "id": "m5dial",
+  "name": "Dial",
+  "soc": "esp32-s3"
+ },
+ "m5nanoc6": {
+  "aka": [
+   "m5stack_nanoc6"
+  ],
+  "brand": "m5stack",
+  "id": "m5nanoc6",
+  "name": "NanoC6",
+  "soc": "esp32-c6"
+ },
+ "m5stack-core": {
+  "aka": [
+   "M5Stack Core Basic",
+   "M5Stack Gray"
+  ],
+  "brand": "m5stack",
+  "id": "m5stack-core",
+  "name": "Core",
+  "soc": "esp32"
+ },
+ "m5stack-core-aws": {
+  "aka": [
+   "M5Stack AWS"
+  ],
+  "brand": "m5stack",
+  "id": "m5stack-core-aws",
+  "name": "Core AWS",
+  "soc": "esp32"
+ },
+ "m5stack-core2": {
+  "aka": [],
+  "brand": "m5stack",
+  "id": "m5stack-core2",
+  "name": "Core2",
+  "soc": "esp32"
+ },
+ "m5stack-cores3": {
+  "aka": [],
+  "brand": "m5stack",
+  "id": "m5stack-cores3",
+  "name": "CoreS3",
+  "soc": "esp32-s3"
+ },
+ "m5stack-cores3-se": {
+  "aka": [],
+  "brand": "m5stack",
+  "id": "m5stack-cores3-se",
+  "name": "CoreS3 SE",
+  "soc": "esp32-s3"
+ },
+ "m5stack-fire": {
+  "aka": [],
+  "brand": "m5stack",
+  "id": "m5stack-fire",
+  "name": "Fire",
+  "soc": "esp32"
+ },
+ "m5stack-papers3": {
+  "aka": [
+   "m5stack_papers3"
+  ],
+  "brand": "m5stack",
+  "id": "m5stack-papers3",
+  "name": "PaperS3",
+  "soc": "esp32-s3"
+ },
+ "m5stamp-c3": {
+  "aka": [
+   "m5stack_stamp_c3"
+  ],
+  "brand": "m5stack",
+  "id": "m5stamp-c3",
+  "name": "Stamp-C3",
+  "soc": "esp32-c3"
+ },
+ "m5stamp-s3": {
+  "aka": [
+   "m5stack_stamp_s3"
+  ],
+  "brand": "m5stack",
+  "id": "m5stamp-s3",
+  "name": "Stamp-S3",
+  "soc": "esp32-s3"
+ },
+ "m5stick-c": {
+  "aka": [
+   "M5Stick v1.1"
+  ],
+  "brand": "m5stack",
+  "id": "m5stick-c",
+  "name": "StickC",
+  "soc": "esp32"
+ },
+ "m5stick-cplus": {
+  "aka": [
+   "M5Stick v2"
+  ],
+  "brand": "m5stack",
+  "id": "m5stick-cplus",
+  "name": "StickC-Plus",
+  "soc": "esp32"
+ },
+ "m5stick-cplus2": {
+  "aka": [
+   "m5stack_stickc_plus2"
+  ],
+  "brand": "m5stack",
+  "id": "m5stick-cplus2",
+  "name": "StickC-Plus2",
+  "soc": "esp32"
+ },
+ "m5stick-s3": {
+  "aka": [],
+  "brand": "m5stack",
+  "id": "m5stick-s3",
+  "name": "M5StickS3",
+  "soc": "esp32-s3"
+ },
+ "soldered-inkplate-10": {
+  "aka": [],
+  "brand": "soldered",
+  "id": "soldered-inkplate-10",
+  "name": "Inkplate 10",
+  "soc": "esp32"
+ },
+ "soldered-inkplate-2": {
+  "aka": [],
+  "brand": "soldered",
+  "id": "soldered-inkplate-2",
+  "name": "Inkplate 2",
+  "soc": "esp32"
+ },
+ "soldered-inkplate-6": {
+  "aka": [],
+  "brand": "soldered",
+  "id": "soldered-inkplate-6",
+  "name": "Inkplate 6",
+  "soc": "esp32"
+ },
+ "soldered-inkplate-6color": {
+  "aka": [],
+  "brand": "soldered",
+  "id": "soldered-inkplate-6color",
+  "name": "Inkplate 6COLOR",
+  "soc": "esp32"
+ },
+ "sparkfun-esp32-thing": {
+  "aka": [
+   "esp32thing"
+  ],
+  "brand": "sparkfun",
+  "id": "sparkfun-esp32-thing",
+  "name": "SparkFun ESP32 Thing",
+  "soc": "esp32"
+ },
+ "sparkfun-iot-redboard-esp32": {
+  "aka": [
+   "ESP32_IOT_REDBOARD",
+   "sparkfun_esp32_iot_redboard"
+  ],
+  "brand": "sparkfun",
+  "id": "sparkfun-iot-redboard-esp32",
+  "name": "SparkFun IoT RedBoard - ESP32 Development Board",
+  "soc": "esp32"
+ },
+ "sparkfun-micromod-esp32-processor": {
+  "aka": [
+   "esp32micromod",
+   "sparkfun_esp32micromod"
+  ],
+  "brand": "sparkfun",
+  "id": "sparkfun-micromod-esp32-processor",
+  "name": "SparkFun MicroMod ESP32 Processor",
+  "soc": "esp32"
+ },
+ "sparkfun-thing-plus-esp32-s2-wroom": {
+  "aka": [
+   "ESP32S2_THING_PLUS",
+   "sparkfun_esp32s2_thing_plus"
+  ],
+  "brand": "sparkfun",
+  "id": "sparkfun-thing-plus-esp32-s2-wroom",
+  "name": "SparkFun Thing Plus - ESP32-S2 WROOM",
+  "soc": "esp32-s2"
+ },
+ "sparkfun-thing-plus-esp32-s3": {
+  "aka": [
+   "SparkFun ESP32-S3 Thing Plus",
+   "SPARKFUN_ESP32S3_THING_PLUS",
+   "sparkfun_esp32s3_thing_plus"
+  ],
+  "brand": "sparkfun",
+  "id": "sparkfun-thing-plus-esp32-s3",
+  "name": "SparkFun Thing Plus - ESP32-S3",
+  "soc": "esp32-s3"
+ },
+ "sparkfun-thing-plus-esp32-wroom": {
+  "aka": [
+   "esp32thing_plus_c",
+   "sparkfun_esp32s2_thing_plus_c"
+  ],
+  "brand": "sparkfun",
+  "id": "sparkfun-thing-plus-esp32-wroom",
+  "name": "SparkFun Thing Plus - ESP32 WROOM (USB-C)",
+  "soc": "esp32"
+ },
+ "um-feathers3": {
+  "aka": [
+   "FEATHERS3"
+  ],
+  "brand": "unexpected-maker",
+  "id": "um-feathers3",
+  "name": "Unexpected Maker FeatherS3",
+  "soc": "esp32-s3"
+ },
+ "um-nanos3": {
+  "aka": [
+   "NANOS3"
+  ],
+  "brand": "unexpected-maker",
+  "id": "um-nanos3",
+  "name": "Unexpected Maker NanoS3",
+  "soc": "esp32-s3"
+ },
+ "um-pros3": {
+  "aka": [
+   "PROS3"
+  ],
+  "brand": "unexpected-maker",
+  "id": "um-pros3",
+  "name": "Unexpected Maker ProS3",
+  "soc": "esp32-s3"
+ },
+ "um-tinys3": {
+  "aka": [
+   "TINYS3"
+  ],
+  "brand": "unexpected-maker",
+  "id": "um-tinys3",
+  "name": "Unexpected Maker TinyS3",
+  "soc": "esp32-s3"
+ },
+ "waveshare-esp32-s3-rlcd-42": {
+  "aka": [
+   "waveshare_rlcd42"
+  ],
+  "brand": "waveshare",
+  "id": "waveshare-esp32-s3-rlcd-42",
+  "name": "ESP32-S3-RLCD-4.2",
+  "soc": "esp32-s3"
+ },
+ "waveshare-esp32-s3-touch-lcd-349": {
+  "aka": [
+   "waveshare_touch_lcd_349"
+  ],
+  "brand": "waveshare",
+  "id": "waveshare-esp32-s3-touch-lcd-349",
+  "name": "ESP32-S3-Touch-LCD-3.49",
+  "soc": "esp32-s3"
+ },
+ "xiao-esp32c3": {
+  "aka": [
+   "seeed_xiao_esp32c3"
+  ],
+  "brand": "seeed",
+  "id": "xiao-esp32c3",
+  "name": "Seeed Studio XIAO ESP32C3",
+  "soc": "esp32-c3"
+ },
+ "xiao-esp32c5": {
+  "aka": [
+   "seeed_xiao_esp32c5"
+  ],
+  "brand": "seeed",
+  "id": "xiao-esp32c5",
+  "name": "Seeed Studio XIAO ESP32C5",
+  "soc": "esp32-c5"
+ },
+ "xiao-esp32c6": {
+  "aka": [
+   "seeed_xiao_esp32c6"
+  ],
+  "brand": "seeed",
+  "id": "xiao-esp32c6",
+  "name": "Seeed Studio XIAO ESP32C6",
+  "soc": "esp32-c6"
+ },
+ "xiao-esp32s3": {
+  "aka": [
+   "seeed_xiao_esp32s3"
+  ],
+  "brand": "seeed",
+  "id": "xiao-esp32s3",
+  "name": "Seeed Studio XIAO ESP32S3",
+  "soc": "esp32-s3"
+ },
+ "xiao-esp32s3-sense": {
+  "aka": [],
+  "brand": "seeed",
+  "id": "xiao-esp32s3-sense",
+  "name": "Seeed Studio XIAO ESP32S3 Sense",
+  "soc": "esp32-s3"
+ }
+}
