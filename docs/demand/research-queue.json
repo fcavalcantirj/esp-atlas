@@ -3085,6 +3085,46 @@
     "term_key": "adafruit qt py esp32 s3 4m flash 2m psram"
    }
   },
+  "fix-014e436c819fc146a82685c1": {
+   "term": "quote fix adafruit-itsybitsy-esp32",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2026-12-13",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2854"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/adafruit/adafruit-itsybitsy-esp32/board.md",
+    "id": "adafruit-itsybitsy-esp32",
+    "quotes": [
+     "The ItsyBitsy ESP32 has 20 general purpose 'IO' pins."
+    ],
+    "urls": [
+     "https://www.adafruit.com/product/5889",
+     "https://learn.adafruit.com/adafruit-itsybitsy-esp32/pinouts",
+     "https://learn.adafruit.com/adafruit-itsybitsy-esp32",
+     "https://cdn-learn.adafruit.com/assets/assets/000/127/901/medium800/adafruit_products_Adafruit_ItsyBitsy_ESP32_PrettyPinsPDF-100.jpg?1708550028"
+    ],
+    "report_date": "2026-12-13"
+   },
+   "validation": {
+    "verified_on": "2026-12-15",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "DasBrowCoder demand executor, run jr/research-fix-014e436c819fc146a82685c1 2026-12-15",
+    "primary_sources": [
+     "https://learn.adafruit.com/adafruit-itsybitsy-esp32/pinouts"
+    ],
+    "expected_ids": [
+     "adafruit-itsybitsy-esp32"
+    ],
+    "notes": "Quote fix only. The pinouts page states: The ItsyBitsy ESP32 has 20 general purpose \"IO\" pins. (IO in double quotes on the page); the record had rewritten them as single quotes, so the span matched no cited page. The inner quoted word is now elided (\"The ItsyBitsy ESP32 has 20 general purpose ... pins.\"); check_quotes.py PASS on the pinouts page. No value changed.",
+    "identity_verified": true,
+    "term_key": "quote fix adafruit itsybitsy esp32"
+   }
+  },
   "resolver-bd89e838b9e40c067108c5df": {
    "term": "resolver m5stack download_mode",
    "source": "gauge_gap",
