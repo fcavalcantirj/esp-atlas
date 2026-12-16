@@ -18,8 +18,10 @@ import demand_broker as broker
 import research_queue
 import research_work as rw
 import work_record
-from test_demand_broker import REAL_SNAPSHOT, gh_remote
+from test_demand_broker import REAL_SNAPSHOT as _REAL_SNAPSHOT, gh_remote, qualifying
 from test_demand_closure import (KEY as FNK_KEY, PR_URL as FNK_PR, QUEUE, RECEIPTS, demand_dir)
+
+REAL_SNAPSHOT = qualifying(_REAL_SNAPSHOT)   # keeloq_mfcodes stays a qualifying search item here
 from test_pam_work_intake import DAY, NEXT, ledger, prepare, reserve
 
 PAM_PR = "https://github.com/fcavalcantirj/esp-atlas/pull/1600"

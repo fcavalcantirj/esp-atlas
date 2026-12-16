@@ -47,6 +47,14 @@ inference availability monitor. Implementation is not activation.
   non-numeric or non-finite impressions value ranks as 0 (never an error). It used to
   start the first by name: "esp 32 s31" (12 impressions)
   before "esp32 firmware list" (28) on 2026-12-14.
+  A GSC term its own landing page already answers is no work (2026-12-16,
+  `demand_broker.answered_search_term`, read from the snapshot item alone): an e-mail
+  address or URL; a term that landed on a `/firmware/<id>` page (a question that
+  firmware's page answers); a term that is the name of the `/parts/<id>` page it landed
+  on ("esp c6" on /parts/esp32-c6). A term that landed on a chip page without naming
+  the chip still qualifies: "fnk0104s" landed on /parts/esp32-s3 and became a board.
+  Measured: of the 7 GSC terms ever admitted, that one delivered; the other 6, none of
+  which delivered, have these shapes.
   PAM potential identity gaps join as typed `pam_feed` research work under
   `SPEC-pam-discovery.md`; they retain original minimal feed provenance without a
   fabricated search window or metrics. Existing work is recovered before any new

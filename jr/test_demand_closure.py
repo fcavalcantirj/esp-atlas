@@ -21,7 +21,7 @@ import pytest
 import demand_broker as broker
 import research_queue
 import research_work as rw
-from test_demand_broker import REFS, SLUG
+from test_demand_broker import REFS, SLUG, qualifying
 from test_demand_run import recorder
 
 REPO = Path(__file__).resolve().parent.parent
@@ -29,7 +29,7 @@ FIXTURES = REPO / "jr" / "fixtures" / "demand"
 QUEUE_RAW = (FIXTURES / "research-queue-2026-11-06.json").read_bytes()
 RECEIPTS_RAW = (FIXTURES / "work-receipts-2026-11-06.json").read_bytes()
 PAM_RAW = (FIXTURES / "pam-leads-2026-11-06.json").read_bytes()
-SNAP = json.loads((REPO / "docs" / "demand" / "2026-11-06.json").read_text(encoding="utf-8"))
+SNAP = qualifying(json.loads((REPO / "docs" / "demand" / "2026-11-06.json").read_text(encoding="utf-8")))   # keeloq stays work here
 FNK_ITEM = next(i for i in SNAP["items"] if i["term"] == "fnk0104s")
 
 KEY = "a721c3339f3d6348"

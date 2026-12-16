@@ -39,9 +39,11 @@ from __future__ import annotations
 import copy
 import dataclasses
 import json
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 import demand_closure
 import research_queue
@@ -240,9 +242,38 @@ def _quote_candidate(row: dict, report: dict) -> dict | None:
             "snapshot": f"{DEMAND_RELDIR}/{QUOTE_REPORT_NAME}", "quote": quote}
 
 
+_ADDRESS = re.compile(r"\S@\S+\.\S|https?://|\bwww\.", re.I)
+
+
+def _compact(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (s or "").casefold())
+
+
+def answered_search_term(item: dict) -> str | None:
+    """Why an UNRESOLVED GSC term is no catalog work, or None (SPEC-demand-work-consumer "Selection"). Every GSC
+    query lands on one of our pages, and that page tells what the searcher already got (measured 2026-12-16: of the
+    7 GSC terms ever admitted, the one that became a board, "fnk0104s", landed on a chip hub; the 6 that delivered
+    nothing were an e-mail address, firmware questions answered by that firmware's page, and chip spellings that
+    landed on that very chip's page). Read from the snapshot item alone: deterministic, no catalog read."""
+    term = item.get("term") if isinstance(item.get("term"), str) else ""
+    if _ADDRESS.search(term):
+        return "an address, not a product name"
+    parts = [p for p in urlparse(item.get("landing_page") or "").path.split("/") if p]
+    if len(parts) == 2 and parts[0] == "firmware":
+        return f"a firmware question its own page answers (/firmware/{parts[1]})"
+    if len(parts) == 2 and parts[0] == "parts":
+        page, said = _compact(parts[1]), _compact(term)
+        if said and said in {page, page.replace("esp32", "esp", 1)}:
+            return f"the name of the page it landed on (/parts/{parts[1]})"
+    return None
+
+
 def _gsc_candidate(item, snap: dict) -> dict | None:
-    """A `new` candidate for an UNRESOLVED GSC demand item, in GSC's own units, or None."""
+    """A `new` candidate for an UNRESOLVED GSC demand item, in GSC's own units, or None (also when the item's own
+    landing page already answers it: answered_search_term)."""
     if not isinstance(item, dict) or item.get("gap") != GAP_UNRESOLVED or item.get("resolved"):
+        return None
+    if answered_search_term(item):
         return None
     sources = item.get("source") if isinstance(item.get("source"), list) else [item.get("source")]
     metrics = _gsc_metrics(item)

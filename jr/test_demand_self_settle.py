@@ -22,7 +22,7 @@ import quote_run
 import research_queue
 import research_work as rw
 import work_record
-from test_demand_broker import REAL_SNAPSHOT, SLUG, gh_remote, staged
+from test_demand_broker import REAL_SNAPSHOT as _REAL_SNAPSHOT, SLUG, gh_remote, qualifying, staged
 from test_demand_run import Proc, git_ok
 from test_pam_leads import NOW as PAM_NOW, Fetch
 
@@ -34,6 +34,7 @@ ROW = {"record": "data/boards/m5stack/m5dial/board.md", "id": "m5dial",
 ROW2 = {"record": "data/boards/seeed/xiao-esp32c5/board.md", "id": "xiao-esp32c5",
         "quotes": ["you can draw NmA"], "urls": ["https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/"]}
 GSC_KEY = rw.work_key("fnk0104s", "2026-11-03")       # the real snapshot's first UNRESOLVED row (first_seen)
+REAL_SNAPSHOT = qualifying(_REAL_SNAPSHOT)   # keeloq_mfcodes stays a qualifying search item here
 KEELOQ_KEY = rw.work_key("keeloq_mfcodes", "2026-11-03")
 WINDOW_OVER = f"research window over: no PR in 2 UTC days (started {D0})"
 QUEUE_PATH, RECEIPTS_PATH = "docs/demand/research-queue.json", "docs/demand/work-receipts.json"

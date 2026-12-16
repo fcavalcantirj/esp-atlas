@@ -12,6 +12,7 @@ Run: cd jr && python3 -m pytest test_demand_broker.py -v
 """
 from __future__ import annotations
 
+import copy
 import json
 import os
 from datetime import datetime, timezone
@@ -284,11 +285,49 @@ def test_the_report_line_names_the_work_decision(tmp_path):
 def test_gsc_intake_takes_only_unresolved_gsc_items_in_their_own_units():
     view = demand_broker.intake(REAL_QUEUE, REAL_SNAPSHOT)
     terms = {c["term"]: c for c in view["candidates"].values()}
-    assert set(terms) == {"es3c28p", "fnk0104s", "keeloq_mfcodes"}
+    # keeloq_mfcodes landed on the firmware page that answers it (/firmware/flipper-zero-meets-m5stack-cardputer):
+    # no catalog work (answered_search_term, 2026-12-16)
+    assert set(terms) == {"es3c28p", "fnk0104s"}
     fnk = terms["fnk0104s"]
     assert fnk["source"] == "gsc_query" and fnk["status"] == "new" and fnk["first_seen"] == "2026-11-03"
     assert fnk["metrics"] == {"impressions": 22, "clicks": 1, "position": 8.2}
     assert "searches" not in fnk and "zero_result_searches" not in fnk
+
+
+def qualifying(snap: dict, term: str = "keeloq_mfcodes") -> dict:
+    """`snap` with `term`'s landing page dropped: the lifecycle tests' stand-in for a search item that IS catalog
+    work. keeloq_mfcodes landed on the firmware page that answers it, so admission alone now refuses it (tested
+    above on the real snapshots); the closure, settle and next-start tests are about what follows admission."""
+    out = copy.deepcopy(snap)
+    for item in out["items"]:
+        if item.get("term") == term:
+            item["landing_page"] = None
+    return out
+
+
+DEC16_SNAPSHOT = json.loads((DEMAND / "2026-12-16.json").read_text(encoding="utf-8"))
+
+
+def test_a_gsc_term_its_own_landing_page_answers_is_no_work():
+    """The real 2026-12-16 snapshot: its 4 unresolved GSC terms are an e-mail address, a firmware file name that
+    landed on its firmware page, and two chip spellings that landed on that chip's page. None is catalog work."""
+    items = {i["term"]: i for i in DEC16_SNAPSHOT["items"] if i.get("gap") == "UNRESOLVED" and not i.get("resolved")}
+    assert demand_broker.answered_search_term(items["teamnerdminer@getalby.com"]) == "an address, not a product name"
+    assert demand_broker.answered_search_term(items["keeloq_mfcodes"]).startswith("a firmware question")
+    assert demand_broker.answered_search_term(items["esp c6"]) == "the name of the page it landed on (/parts/esp32-c6)"
+    assert demand_broker.answered_search_term(items["esp 32 s31"]) == "the name of the page it landed on (/parts/esp32-s31)"
+    view = demand_broker.intake({"version": 1, "candidates": {}}, DEC16_SNAPSHOT)
+    assert not [c for c in view["candidates"].values() if c.get("source") == "gsc_query"]
+
+
+def test_the_gsc_term_that_became_a_board_still_qualifies():
+    """fnk0104s (2026-11-05) landed on a chip hub, /parts/esp32-s3, without naming the chip: a board the catalog
+    lacked (freenove-fnk0104s). A chip page is a refusal only when the term is that chip's own name."""
+    item = next(i for i in REAL_SNAPSHOT["items"] if i.get("term") == "fnk0104s")
+    assert item["landing_page"] == "https://esp-atlas.com/parts/esp32-s3"
+    assert demand_broker.answered_search_term(item) is None
+    assert demand_broker.answered_search_term({"term": "esp32 s3", "landing_page": "https://esp-atlas.com/parts/esp32-s3"})
+    assert demand_broker.answered_search_term({"term": "fnk0104s", "landing_page": None}) is None
 
 
 def test_a_committed_queue_candidate_wins_over_the_same_gsc_term():
