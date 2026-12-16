@@ -8,14 +8,17 @@ verify_tested(head)        for a recipe whose `tested` is new or changed, from t
                            - the asset, re-fetched, hashes to `tested.sha256` and is a merged image for that board's chip
                              whose partition table fits its flash (jr/esp_image.validate_merged);
                            - the log, re-fetched from its immutable URL, names this recipe, this board and this sha256;
-                           - its first capture, re-judged by jr/lab/verdict.py, gives `tested.status`; for `broken`
-                             the log holds exactly a second capture, which re-judges as the broken signal too.
+                           - its first capture, re-judged by jr/lab/verdict.py, gives `tested.status` and
+                             `tested.resets`; for `broken` the log holds exactly a second capture, which re-judges as
+                             the broken signal too. A capture is re-judged verbatim, as the runner judged it: only the
+                             lab's own header lines (and a composed item's usb block) are set apart, never a console
+                             line that starts with `# `.
                            A composed `tested` (`installed_with`, SPEC-coverage-verification.md amendment 2026-12-14):
                            the board opts in (`compose_apps`) and `installed_with` is its listed parking image; the
                            recipe carries no flash rail; both files re-fetched hash to their records; the composition
                            re-made from them (jr/esp_image.compose) puts the app at `tested.offset` and hashes to the
                            log's `# composed` line; the capture is re-judged with the log's USB lines
-                           (verdict.judge_with_usb).
+                           (verdict.judge_with_usb), which count only at the lab's cadence over `capture_seconds`.
 check_recipe(base, head)   the same, plus the lab's scope for a jr/lab-* PR (scripts/data_merge.py): only `tested`,
                            `flash` (adding `bin_url`/`offset` equal to the tested asset), appended sources[] rows for
                            those fields, and `verified_at` may change; the body never.
@@ -49,7 +52,8 @@ LOG_HOSTS = ("raw.githubusercontent.com",)
 # every gate's closure. scripts/test_check_lab.py keeps the two equal.
 BIN_HOSTS = frozenset({"github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com"})
 SCHEMA = REPO / "schema" / "recipe.schema.json"
-CAPTURE_SEPARATOR = "\n# --- capture ---\n"
+CAPTURE_SEPARATOR = verdict.CAPTURE_SEPARATOR
+HEADER_LINES = 5                  # jr/lab/run.py `_write`: the lab's fixed lines before any capture
 STATUS_OF = {verdict.BOOTS: "boots", verdict.BROKEN_SIGNAL: "broken"}
 COMPOSED_LINE = "# composed parking {url} sha256 {sha} slot {slot:#x} size {size:#x} composed_sha256 {composed}"
 
@@ -208,20 +212,27 @@ def verify_tested(head: dict, *, boards: dict, fetch) -> dict:
     if not any(ln.startswith(f"# recipe {rid} board {head.get('board')} ") for ln in header) \
             or f"# sha256 {t['sha256']}" not in header:
         return {"id": rid, "result": FAIL, "problems": ["log: it does not name this recipe, board and sha256"]}
-    sections = [s.splitlines() for s in log.split(CAPTURE_SEPARATOR)]
-    first = sections[0]
-    if composed_line is not None and next((ln for ln in first if ln.startswith("# composed ")), None) != composed_line:
-        return {"id": rid, "result": FAIL,
-                "problems": ["log: its `# composed` line is not the composition re-made here from both files"]}
+    sections = [s.split("\n") for s in log.split(CAPTURE_SEPARATOR)]
+    first = sections[0][HEADER_LINES:]
+    if composed_line is not None:
+        if first[:1] != [composed_line]:
+            return {"id": rid, "result": FAIL,
+                    "problems": ["log: its `# composed` line is not the composition re-made here from both files"]}
+        first = first[1:]
 
     def rejudge(lines: list) -> dict:
-        body = "\n".join(ln for ln in lines if not ln.startswith("# "))
-        return verdict.judge_with_usb(body, lines) if iw is not None else verdict.judge(body)
+        if iw is None:
+            return verdict.judge("\n".join(lines))
+        usb, rest = verdict.split_usb(lines)
+        return verdict.judge_with_usb("\n".join(rest), usb, window=t["capture_seconds"])
     judged = rejudge(first)
     if STATUS_OF.get(judged["verdict"]) != t["status"]:
         return {"id": rid, "result": FAIL,
                 "problems": [f"log: its capture is judged {judged['verdict']} ({'; '.join(judged['reasons'])[:120]}), "
                              f"not {t['status']}"]}
+    if judged["resets"] != t["resets"]:
+        return {"id": rid, "result": FAIL,
+                "problems": [f"log: its capture re-judges to {judged['resets']} resets, tested.resets is {t['resets']}"]}
     if t["status"] == "broken":
         # `broken` needs a second flash that reproduces the failure: the runner writes exactly two captures for it
         again = rejudge(sections[1]) if len(sections) == 2 else None

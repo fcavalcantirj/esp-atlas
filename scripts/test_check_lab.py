@@ -55,7 +55,8 @@ def test_a_true_boots_record_passes():
 
 RAIL = f"  bin_url: {ASSET}\n  offset: '0x0'\n"
 RAIL_ROW = f"- field: flash.bin_url\n  url: {ASSET}\n  verified: '2026-12-01'\n"
-BROKEN_NO_RAIL = HEAD.replace("status: boots", "status: broken").replace(RAIL, "").replace(RAIL_ROW, "")
+BROKEN_NO_RAIL = HEAD.replace("status: boots", "status: broken").replace(RAIL, "").replace(RAIL_ROW, "") \
+    .replace("  resets: 1\n", "  resets: 705\n")                  # the loop log's first capture: 705 `rst:` lines
 
 
 def broken_log(second=LOOP):
@@ -220,11 +221,11 @@ TAKEOVER = (["# usb before 303a:1001 devnum 2", "# usb samples 30 every 1.0s for
             + [f"# usb t={t}.0 303a:474c devnum 3" for t in range(2, 31)])
 
 
-def composed_head(*, iw_url=PARK_URL, iw_sha=PARK_SHA, offset="0x10000", rail="", iw_row=True):
+def composed_head(*, iw_url=PARK_URL, iw_sha=PARK_SHA, offset="0x10000", rail="", iw_row=True, resets=1):
     tested = ("tested:\n  status: boots\n  via: lab\n  as_of: '2026-12-15'\n  version: 'v4.0'\n"
               f"  asset_url: {APP_URL}\n  sha256: '{APP_SHA}'\n  offset: '{offset}'\n"
               f"  installed_with:\n    url: {iw_url}\n    sha256: '{iw_sha}'\n"
-              f"  board_serial: '70:AF:09:DF:B4:FC'\n  log_url: {C_LOG}\n  capture_seconds: 30\n  resets: 1\n")
+              f"  board_serial: '70:AF:09:DF:B4:FC'\n  log_url: {C_LOG}\n  capture_seconds: 30\n  resets: {resets}\n")
     rows = (f"- field: tested.asset_url\n  url: {APP_URL}\n  verified: '2026-12-15'\n"
             f"- field: tested.log_url\n  url: {C_LOG}\n  verified: '2026-12-15'\n"
             + (f"- field: tested.installed_with.url\n  url: {iw_url}\n  verified: '2026-12-15'\n" if iw_row else ""))
@@ -302,7 +303,7 @@ USB_LOOP = (["# usb before 303a:1001 devnum 2", "# usb samples 30 every 1.0s for
     (TAKEOVER, check_lab.FAIL),                 # #2827's review: the second flash booted stably
 ])
 def test_a_composed_broken_needs_the_second_captures_usb_lines_to_reproduce_the_loop(second, result):
-    head = composed_head().replace("  status: boots\n", "  status: broken\n")
+    head = composed_head(resets=15).replace("  status: boots\n", "  status: broken\n")
     log = composed_log(usb=USB_LOOP).replace("status boots", "status broken") + check_lab.CAPTURE_SEPARATOR \
         + "\n".join(second) + "\n"
     r = c_check(head=head, table={APP_URL: APP, PARK_URL: PARK, C_LOG: log})
@@ -316,3 +317,39 @@ def test_the_usb_rule_is_never_read_for_a_merged_tested():
     forged = log_text(capture="\n".join(TAKEOVER) + "\n")
     r = check(table={ASSET: IMAGE, LOGURL: forged})
     assert r["result"] == check_lab.FAIL and "log" in " ".join(r["problems"]), r
+
+
+# --- #2827's third review: the re-check reads the capture exactly as the runner judged it ----------------------------
+@pytest.mark.parametrize("head,result", [
+    (lambda: HEAD.replace("  resets: 1\n", "  resets: 3\n"), check_lab.FAIL),          # merged: the log shows 1
+    (lambda: composed_head(resets=1).replace("  status: boots\n", "  status: broken\n"), check_lab.FAIL),
+    (lambda: composed_head(resets=15).replace("  status: boots\n", "  status: broken\n"), check_lab.PASS),
+])
+def test_the_published_reset_count_is_the_one_the_log_re_judges(head, result):
+    loop = composed_log(usb=USB_LOOP).replace("status boots", "status broken") + check_lab.CAPTURE_SEPARATOR \
+        + "\n".join(USB_LOOP) + "\n"
+    h = head()
+    if "installed_with" in h:
+        r = c_check(head=h, table={APP_URL: APP, PARK_URL: PARK, C_LOG: loop})
+    else:
+        r = check(head=h)
+    assert r["result"] == result, r
+    if result == check_lab.FAIL:
+        assert "resets" in " ".join(r["problems"]), r
+
+
+@pytest.mark.parametrize("usb", [
+    TAKEOVER[:1] + ["# usb samples 5 every 1.0s for 5s"] + [f"# usb t={t}.0 303a:474c devnum 3" for t in range(1, 6)],
+    TAKEOVER[:1] + ["# usb samples 6 every 5.0s for 30s"] + [f"# usb t={t}.0 303a:474c devnum 3" for t in range(5, 31, 5)],
+])
+def test_a_usb_block_that_does_not_cover_the_claimed_capture_at_the_labs_cadence_fails(usb):
+    r = c_check(table={APP_URL: APP, PARK_URL: PARK, C_LOG: composed_log(usb=usb)})
+    assert r["result"] == check_lab.FAIL and "log" in " ".join(r["problems"]), r
+
+
+def test_a_panic_the_firmware_prints_after_a_hash_is_never_dropped_from_the_re_judgment():
+    panic = "# Guru Meditation Error: Core  1 panic'ed (LoadProhibited). Exception was unhandled.\n"
+    r = c_check(table={APP_URL: APP, PARK_URL: PARK, C_LOG: composed_log(capture=panic)})
+    assert r["result"] == check_lab.FAIL and "panic" in " ".join(r["problems"]), r
+    r = check(table={ASSET: IMAGE, LOGURL: log_text(capture=CLEAN + panic)})
+    assert r["result"] == check_lab.FAIL and "panic" in " ".join(r["problems"]), r

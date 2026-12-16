@@ -26,7 +26,7 @@ import pytest
 import check_lab
 import esp_image
 from lab import boards, feeder, publish, run, service, verdict
-from test_lab import CLEAN, LOOP, PARK, PARK_SHA, PARK_URL, SERIAL, Rig, board_entry
+from test_lab import CLEAN, LOOP, PARK, PARK_SHA, PARK_URL, REAL_LAUNCHER, REAL_LOOP, SERIAL, Rig, board_entry
 
 JR = Path(__file__).resolve().parent
 FX = JR / "fixtures"
@@ -687,8 +687,9 @@ def test_one_pass_unstrands_the_board_once_its_parking_image_is_back(tmp_path, m
     (tmp_path / "work").mkdir()
     st = _stranded()
     env = {"JR_LAB_SERIAL_DIR": str(sd), "JR_LAB_WORK": str(tmp_path / "work")}
-    assert service.one_pass(tmp_path, st, env, now=T0) == "idle"
-    assert st["stranded"] == {} and rig.flashed == [("0x0", PARK_SHA)]
+    saved = []
+    assert service.one_pass(tmp_path, st, env, now=T0, save=lambda: saved.append(len(rig.flashed))) == "idle"
+    assert st["stranded"] == {} and rig.flashed == [("0x0", PARK_SHA)] and saved == [0]     # saved before the flash
 
 
 def test_the_nudge_states_the_persons_step_for_that_strand():
@@ -699,3 +700,99 @@ def test_the_nudge_states_the_persons_step_for_that_strand():
     (other,) = nudge.lines({**_stranded(why="canary before: x"), "nudged": {}}, listed)
     assert "hold G0" not in other and "Replug it or restore what is named" in other
     assert nudge.UNRESTORED == service.UNRESTORED                    # the nudge runs as a script: its own copy
+
+
+# --- round 3: #2827's third review -----------------------------------------------------------------------------------
+def test_re_enumerations_after_the_window_are_not_counted():
+    """A sampler descheduled past the window's end: its late sample is no evidence of the capture."""
+    four = [(float(t), None if t % 2 else ("303a", "474c", 3 + t)) for t in range(1, 9)]        # 4 in the window
+    samples = four + [(float(t), None) for t in range(9, 30)] + [(45.0, ("303a", "474c", 99))]
+    u = verdict.judge_usb(verdict.usb_block(JTAG, samples, every=1.0, window=30))
+    assert u["verdict"] != verdict.BROKEN_SIGNAL and u["reenumerations"] == 4, u
+
+
+def test_the_app_capture_takes_no_sample_after_the_window(tmp_path, monkeypatch):
+    clock = [0.0]
+    monkeypatch.setattr(run.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(run.time, "sleep", lambda s: clock.__setitem__(0, clock[0] + (1.0 if clock[0] < 29 else 16.0)))
+    monkeypatch.setitem(sys.modules, "serial", types.ModuleType("serial"))
+    fx = run.RealEffects({}, chip="esp32s3", serial=SERIAL)
+    monkeypatch.setattr(fx, "port_by_serial", lambda serial: None)
+    monkeypatch.setattr(fx, "usb", lambda serial: GLIDE)
+    _text, samples = fx.capture_app(SERIAL, 30, 115200)
+    assert samples and max(t for t, _ in samples) <= 30, samples
+
+
+@pytest.mark.parametrize("captures", [
+    # a console printing the lab's capture separator on its own line during the first of two reproduced loops
+    [CLEAN, LOOP + "\n# --- capture ---\nrst:0x3 (RTC_SW_SYS_RST)\n", CLEAN, LOOP, CLEAN],
+    [REAL_LAUNCHER, REAL_LOOP, REAL_LAUNCHER, REAL_LOOP, REAL_LAUNCHER],       # the first capture alone over LOG_CAP
+])
+def test_a_broken_log_as_written_keeps_both_captures_and_passes_mains_check_lab(tmp_path, captures):
+    from test_lab import ITEM, MERGED, URL
+    rig = Rig(tmp_path, captures)
+    res = run.Lab(board_entry(), effects=rig, out=tmp_path / "out", work=tmp_path / "work", env={}).run_item(
+        {**ITEM, "recipe": "m5cardputer-adv__unigeek"}, run_id="20261216T050000Z")
+    assert res["verdict"] == "broken", res
+    log = next((tmp_path / "out").rglob("20261216T050000Z.log")).read_text()
+    assert len(log.encode()) <= run.LOG_CAP and len(log.split(check_lab.CAPTURE_SEPARATOR)) == 2
+    url = publish.log_url("a" * 40, res["result"])
+    head = publish.apply_tested(BASE, res["result"], url)
+    listed = {"boards": [{"serial": SERIAL, "board": "m5cardputer-adv", "soc": "esp32-s3", "flash_mb": 8}]}
+    serve = {URL: MERGED, url: log.encode()}
+    r = check_lab.check_recipe(BASE, head, boards=listed, fetch=lambda u: serve[u])
+    assert r["result"] == check_lab.PASS, r
+
+
+def _http_416(content_range):
+    import urllib.error
+
+    def urlopen(req, timeout):
+        if req.headers["Range"].startswith("bytes=0-"):
+            return _Resp(req.full_url, APP[:16], content_range=f"bytes 0-15/{len(APP)}")
+        raise urllib.error.HTTPError(req.full_url, 416, "Range Not Satisfiable",
+                                     {"Content-Range": content_range} if content_range else {}, None)
+    return urlopen
+
+
+@pytest.mark.parametrize("content_range,answer", [
+    (f"bytes */{len(APP)}", ("app", 9)),            # shorter than 0x8000: it cannot carry a table there
+    (None, ("app", 9)),                             # 416 alone: no byte of the range exists
+    ("bytes */99999", ("unreadable", None)),        # a length past 0x8000 contradicts the 416
+])
+def test_an_app_shorter_than_the_table_offset_is_an_app_not_unreadable(monkeypatch, content_range, answer):
+    assert len(APP) <= 0x8000
+    monkeypatch.setattr(feeder.urllib.request, "urlopen", _http_416(content_range))
+    assert feeder.probe_http(APP_URL) == answer
+
+
+def test_every_image_that_stranded_the_board_stays_parked_across_releases():
+    st = {"stranded": {}, "parked": {}, "inconclusive": {}}
+    a, b = APP_ITEM, {**APP_ITEM, "sha256": "b" * 64}
+    for item in (a, b):
+        service.record(st, item, {"verdict": "inconclusive", "operator": "canary after: restore"}, serial=SERIAL,
+                       now="t1")
+    st["stranded"] = {}                                                       # the person recovered the board
+    assert service.next_item([a], {"boards": [composing_entry()]}, present={SERIAL}, in_flight=set(),
+                             state=st) is None                                 # the upstream rolled back to A
+
+
+def test_the_restore_reservation_is_saved_before_the_parking_flash(tmp_path):
+    rig = Rig(tmp_path, [CLEAN])
+    st, saved = _stranded(), []
+    flash = rig.flash
+    rig.flash = lambda *a: (saved.append("flash"), flash(*a))[1]
+    service.canary_ok(_lab(tmp_path, rig), st, now=T0, save=lambda: saved.append(dict(st.get("restore_tried") or {})))
+    assert saved == [{SERIAL: "2026-12-15T09:00:00Z"}, "flash"], saved
+
+
+def test_main_hands_one_pass_a_save_that_writes_the_state_file(tmp_path, monkeypatch):
+    path = tmp_path / "lab.json"
+
+    def one_pass(clone, state, env, *, now, save):
+        state["restore_tried"] = {SERIAL: "x"}
+        save()
+        assert json.loads(path.read_text())["restore_tried"] == {SERIAL: "x"}
+        return "idle"
+    monkeypatch.setattr(service, "one_pass", one_pass)
+    assert service.main(["--clone", str(tmp_path), "--state", str(path), "--once"]) == 0

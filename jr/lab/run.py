@@ -14,8 +14,10 @@ One item = (recipe, board, version, asset URL, sha256, offset). For a board list
   4. flash the parking image back and capture: the canary after;
   5. a broken signal becomes `broken` only when both canaries booted AND a second flash of the candidate shows it
      again (then parking goes back once more); otherwise `inconclusive`. A lab failure is never a verdict;
-  6. write docs/lab/<board>/<recipe>/<run>.log (capped at LOG_CAP with a marker; the only log kept for that recipe
-     and board) and result.json; delete every downloaded .bin, whatever happened.
+  6. write docs/lab/<board>/<recipe>/<run>.log (the only log kept for that recipe and board) and result.json; delete
+     every downloaded .bin, whatever happened. Each capture is judged as the log keeps it (`evidence`: redacted, a
+     console line reading as the capture separator escaped, capped at CAPTURE_CAP with a marker), so main's check_lab
+     re-judges the very text the verdict came from, and two capped captures always fit LOG_CAP.
 
 A composed item (`compose: "parking"`: an app-only release on a board whose entry has `compose_apps`; SPEC-coverage-
 verification.md, amendment 2026-12-14) is flashed as `parking[0:slot] + app` at 0x0, once esp_image.compose proves the
@@ -65,11 +67,15 @@ _REDACT = (re.compile(rf'("[A-Za-z0-9_]*{SECRET_KEY}"\s*:\s*")([^"]*)(")', re.I)
            # unquoted `Password: value` / `PSK: value`: the rest of the line (a value may hold spaces)
            re.compile(rf'(\b[A-Za-z0-9_]*{SECRET_KEY}[ \t]*:[ \t]*)([^\s][^\n]*)', re.I),
            re.compile(r'(WIFI:[^\n]*?\bP:)([^;]*)(;)'))
-TRUNCATED = b"\n[truncated by the lab at 64 KiB]\n"
+TRUNCATED = b"\n[truncated by the lab]\n"
+# Two captures and the header always fit LOG_CAP: 5 fixed lines, the `# composed` line and two usb blocks of at most
+# 120 s (boards.py's capture_seconds cap) at one ~36-byte line a second stay under 12 KiB.
+CAPTURE_CAP = 26 * 1024
+SEPARATOR_LINE = re.compile(r"(?m)^# --- capture ---$")
 FLASH_TIMEOUT = 300
 PORT_WAIT_SECONDS = 10
 CAPTURE_POLL = 0.5
-USB_SAMPLE_SECONDS = 1.0
+USB_SAMPLE_SECONDS = verdict.USB_SAMPLE_SECONDS
 FETCH_FAILED = "fetch failed: "
 
 
@@ -84,6 +90,16 @@ def redact(text: str) -> str:
     for rx in _REDACT:
         text = rx.sub(lambda m: m.group(1) + "[redacted]" + (m.group(3) if m.lastindex and m.lastindex >= 3 else ""), text)
     return text
+
+
+def evidence(text: str | None) -> str:
+    """A capture as the log keeps it and the lab judges it: redacted, a console line that reads as the capture
+    separator escaped (only the runner starts a capture section), and capped at CAPTURE_CAP bytes with a marker."""
+    text = SEPARATOR_LINE.sub(lambda m: m.group(0) + " [printed by the board]", redact(text or ""))
+    data = text.encode("utf-8", "replace")
+    if len(data) <= CAPTURE_CAP:
+        return text
+    return data[:CAPTURE_CAP - len(TRUNCATED)].decode("utf-8", "ignore") + TRUNCATED.decode()
 
 
 class Lab:
@@ -209,8 +225,9 @@ class Lab:
                 text, why_c = self._flash_and_capture(cand_p)
                 return text, [], why_c
 
-            def judged(text: str | None, usb: list) -> dict:
-                return verdict.judge_with_usb(text or "", usb) if compose else verdict.judge(text or "")
+            def judged(text: str, usb: list) -> dict:
+                window = self.b["capture_seconds"]
+                return verdict.judge_with_usb(text, usb, window=window) if compose else verdict.judge(text)
 
             ok, why = self._canary(*self._boot())
             if not ok:
@@ -221,15 +238,17 @@ class Lab:
             operator = {} if canary_after else {"operator": f"canary after: {why_after}"}
             if first is None:
                 return done("needs_operator", f"candidate: {why_first}", **operator)
+            first = evidence(first)
             v1 = judged(first, usb1)
             logs = [first]
             if v1["verdict"] == verdict.BOOTS:
                 status = "boots"
             elif v1["verdict"] == verdict.BROKEN_SIGNAL and canary_after:
                 second, usb2, _ = candidate()
+                second = evidence(second)
                 after2, why2 = self._restore(park_p)
                 v2 = judged(second, usb2)
-                logs.append("\n".join(usb2 + [second or ""]))
+                logs.append("\n".join(usb2 + [second]))
                 canary_after, why_after = self._canary(after2, why2)
                 operator = {} if canary_after else {"operator": f"canary after: {why_after}"}
                 status = "broken" if v2["verdict"] == verdict.BROKEN_SIGNAL and canary_after else "inconclusive"
@@ -253,8 +272,8 @@ class Lab:
                 f"# asset {item['asset_url']}\n# sha256 {item['sha256']}\n# run {run_id} status {status} "
                 f"resets {v['resets']} capture {self.b['capture_seconds']}s\n"
                 + "".join(f"{ln}\n" for ln in header or [])).encode()     # a composed item's lines, before any capture
-        body = head + "\n# --- capture ---\n".encode().join(redact(t).encode("utf-8", "replace") for t in logs)
-        if len(body) > LOG_CAP:
+        body = head + verdict.CAPTURE_SEPARATOR.encode().join(t.encode("utf-8", "replace") for t in logs)
+        if len(body) > LOG_CAP:                                      # never with two capped captures (CAPTURE_CAP)
             body = body[:LOG_CAP - len(TRUNCATED)] + TRUNCATED
         (d / f"{run_id}.log").write_bytes(body)
         result = {"recipe": item["recipe"], "board": self.b["board"], "board_serial": self.b["serial"],
@@ -374,7 +393,7 @@ class RealEffects:
         start, buf, samples, nxt, s = time.monotonic(), bytearray(), [], USB_SAMPLE_SECONDS, None
         while True:
             now = time.monotonic() - start
-            if now >= nxt:
+            if nxt <= now <= seconds:                                # a late wake-up past the window is no sample of it
                 samples.append((now, self.usb(serial)))
                 nxt += USB_SAMPLE_SECONDS
             if now >= seconds:

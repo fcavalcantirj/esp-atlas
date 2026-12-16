@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -152,7 +153,8 @@ def write(path: Path, queue: dict) -> None:
 def _range(url: str, start: int, n: int) -> bytes | None:
     """n bytes from `start` of an allowlisted release asset (one range request), or None. The bytes count only when
     the answer says they start there: a 206 whose Content-Range begins at `start`, or a 200 (the whole file, the
-    Range ignored) for `start` 0. A 200 for a later range would hand back the file's first bytes."""
+    Range ignored) for `start` 0. A 200 for a later range would hand back the file's first bytes. A 416 (no byte of
+    the range exists, RFC 9110 15.5.17) is b"": the file ends before `start`, unless its Content-Range says otherwise."""
     from esp_atlas_core.flash import is_allowed_bin_url
     req = urllib.request.Request(url, headers={"Range": f"bytes={start}-{start + n - 1}", "User-Agent": "espatlas-jr-lab"})
     try:
@@ -163,6 +165,12 @@ def _range(url: str, start: int, n: int) -> bytes | None:
             if (status == 206 and served.startswith(f"bytes {start}-")) or (status == 200 and start == 0):
                 return resp.read(n)
             return None
+    except urllib.error.HTTPError as e:
+        served = str((e.headers or {}).get("Content-Range") or "")
+        length = re.fullmatch(r"bytes \*/(\d+)", served)
+        if e.code == 416 and is_allowed_bin_url(e.geturl()) and (not served or (length and int(length[1]) <= start)):
+            return b""
+        return None
     except OSError:
         return None
 
@@ -179,6 +187,7 @@ def probe_http(url: str) -> tuple[str, int | None]:
         return "other", None
     if table is None or len(head) < 14:
         return "unreadable", None                                # a failed read is not "no partition table"
+    # b"" (a 416): the file ends before 0x8000, so it carries no table there
     return ("merged" if table == b"\xaa\x50" else "app"), int.from_bytes(head[12:14], "little")
 
 

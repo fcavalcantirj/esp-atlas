@@ -14,7 +14,8 @@ nothing on the lab's serial port. For it, when the capture alone is inconclusive
 lab writes into the log header decide (`judge_usb`): `boots` when the board's USB serial is back under a new
 descriptor within USB_BOOT_SECONDS of the flash and stays enumerated for the whole window with 0 disconnects;
 `broken_signal` at LOOP_RESETS re-enumerations or more; `inconclusive` otherwise. `usb_block` writes those lines and
-`judge_usb` reads the first block back, so run.py and scripts/check_lab.py judge the same lines the same way.
+`judge_usb` reads the first block back, so run.py and scripts/check_lab.py judge the same lines the same way: only a
+block at USB_SAMPLE_SECONDS over the claimed window counts, and only its samples inside that window.
 """
 from __future__ import annotations
 
@@ -56,6 +57,8 @@ def judge(text: str, *, boot_marker: str | None = None, require_marker: bool = F
 
 # --- the USB lines of a composed item (amendment 2026-12-14) ------------------------------------------------------
 USB_BOOT_SECONDS = 10
+USB_SAMPLE_SECONDS = 1.0
+CAPTURE_SEPARATOR = "\n# --- capture ---\n"
 _DEV = r"(?:([0-9a-f]{4}):([0-9a-f]{4}) devnum (\d+)|absent)"
 USB_BEFORE = re.compile(rf"^# usb before {_DEV}$")
 USB_SAMPLES = re.compile(r"^# usb samples (\d+) every (\d+(?:\.\d+)?)s for (\d+)s$")
@@ -78,8 +81,17 @@ def _parse_dev(m, at: int):
     return None if m.group(at) is None else (m.group(at), m.group(at + 1), int(m.group(at + 2)))
 
 
-def judge_usb(lines) -> dict:
-    """The USB rule over the FIRST usb block in `lines` (the log's header lines, or all of its first section)."""
+def split_usb(lines) -> tuple[list, list]:
+    """(the usb block that opens `lines`, the lines after it): a block is its two header lines and its declared count."""
+    lines = list(lines or [])
+    head = USB_SAMPLES.match(lines[1]) if len(lines) > 1 and USB_BEFORE.match(lines[0]) else None
+    n = 2 + int(head.group(1)) if head else 0
+    return lines[:n], lines[n:]
+
+
+def judge_usb(lines, *, window: int | None = None) -> dict:
+    """The USB rule over the FIRST usb block in `lines` (the log's header lines, or all of its first section). With
+    `window` (the result's capture_seconds), a block declaring another window is no evidence for it."""
     def inconclusive(why):
         return {"verdict": INCONCLUSIVE, "reenumerations": 0, "reasons": [why]}
     lines = list(lines or [])
@@ -90,13 +102,17 @@ def judge_usb(lines) -> dict:
     head = USB_SAMPLES.match(lines[at + 1]) if at + 1 < len(lines) else None
     if before_m is None or head is None:
         return inconclusive("usb lines malformed: no `usb before` / `usb samples` header")
-    n, every, window = int(head.group(1)), float(head.group(2)), int(head.group(3))
+    n, every, declared = int(head.group(1)), float(head.group(2)), int(head.group(3))
+    window = declared if window is None else window
+    if every != USB_SAMPLE_SECONDS or declared != window:
+        return inconclusive(f"usb lines declare every {every:.1f}s for {declared}s, not the lab's "
+                            f"{USB_SAMPLE_SECONDS:.1f}s for the {window}s capture")
     body = lines[at + 2:at + 2 + n]
     parsed = [USB_SAMPLE.match(ln) for ln in body]
     if len(body) != n or not all(parsed):
         return inconclusive(f"usb lines malformed: {n} samples declared, {sum(1 for m in parsed if m)} read")
     before = _parse_dev(before_m, 1)
-    samples = [(float(m.group(1)), _parse_dev(m, 2)) for m in parsed]
+    samples = [(t, dev) for t, dev in ((float(m.group(1)), _parse_dev(m, 2)) for m in parsed) if t <= window]
     reenum, prev = 0, before
     for _t, dev in samples:
         if dev is not None and (prev is None or prev[2] != dev[2]):
@@ -131,13 +147,13 @@ def judge_usb(lines) -> dict:
                         f"window, 0 disconnects, {reenum} re-enumeration(s)"]}
 
 
-def judge_with_usb(text: str, usb_lines) -> dict:
+def judge_with_usb(text: str, usb_lines, *, window: int | None = None) -> dict:
     """A composed item: the serial capture decides first (boots, broken signal, or a panic); otherwise the USB rule,
     whose re-enumeration count is then the result's `resets`."""
     v = judge(text)
     if v["verdict"] != INCONCLUSIVE or any(p in (text or "") for p in PANIC):
         return v
-    u = judge_usb(usb_lines)
+    u = judge_usb(usb_lines, window=window)
     if u["verdict"] == INCONCLUSIVE:
         return {**v, "reasons": v["reasons"] + u["reasons"]}
     return {"verdict": u["verdict"], "resets": u["reenumerations"], "reasons": u["reasons"]}
