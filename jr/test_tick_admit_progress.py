@@ -28,6 +28,15 @@ def test_the_tick_hands_the_stages_new_decisions_to_the_watcher(tmp_path):
     assert seen == [(38, 40)]
 
 
+def test_a_four_argument_watcher_still_observes_a_stage_that_reports_no_decisions(tmp_path):
+    """Review BLOCK of #2896: `decided` reaches the watcher as a keyword, and only when the stage reported a count."""
+    seen = []
+    r = run(dry_run=True, git=git_ok(tmp_path), gh=gh_ok(), stages=[admit_stage(7)],
+            admit_watcher=lambda n, where, now, dry: seen.append(n) or {"status": "ok", "nudges": ["stalled!"]})
+    assert seen == [7] and r.admit_progress["nudges"] == ["stalled!"]
+    assert not any("admit progress" in w for w in r.warnings)
+
+
 def test_a_real_tick_sends_the_stall_nudge(wt_dir):
     sent = []
     run(git=git_ok(wt_dir), gh=gh_ok(), stages=[admit_stage(7)], notifier=sent.append,

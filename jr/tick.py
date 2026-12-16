@@ -1089,8 +1089,9 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
                 r.rejects[k] = r.rejects.get(k, 0) + v
             if admit_watcher is not None and res.name == "admit" and res.backlog is not None:
                 try:      # the stall alarm (jr/admit_progress.py) never aborts the tick
-                    r.admit_progress = admit_watcher(res.backlog, res.summary, now, dry_run,
-                                                     (res.counts or {}).get("newly_decided")) or {}
+                    decided = (res.counts or {}).get("newly_decided")    # a keyword, and only when reported
+                    kw = {} if decided is None else {"decided": decided}  # (review BLOCK of #2896)
+                    r.admit_progress = admit_watcher(res.backlog, res.summary, now, dry_run, **kw) or {}
                 except Exception as e:  # noqa: BLE001
                     r.warnings.append(f"admit progress unavailable: {type(e).__name__}: {e}")
 
