@@ -1,0 +1,68 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-15",
+ "notes": [],
+ "ref": "development",
+ "repo": "Safecast/bGeigieZen",
+ "resolved": {
+  "boards": [
+   "m5stack-core2",
+   "m5stack-cores3"
+  ],
+  "socs": [],
+  "unresolved": [
+   "m5stack-core-esp32"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "m5stack-core2-unified",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 38,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core2",
+   "url": "https://github.com/Safecast/bGeigieZen/blob/development/platformio.ini#L38"
+  },
+  {
+   "extra": {
+    "env": "m5stack-cores3-unified",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 48,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/Safecast/bGeigieZen/blob/development/platformio.ini#L48"
+  },
+  {
+   "extra": {
+    "env": "m5stack-core1-unified",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 59,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core-esp32",
+   "url": "https://github.com/Safecast/bGeigieZen/blob/development/platformio.ini#L59"
+  },
+  {
+   "extra": {
+    "env": "m5stack-core1-grey-unified",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 69,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core-esp32",
+   "url": "https://github.com/Safecast/bGeigieZen/blob/development/platformio.ini#L69"
+  }
+ ]
+}

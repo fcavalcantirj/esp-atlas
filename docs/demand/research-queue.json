@@ -29,6 +29,37 @@
    "closed_on": "2026-11-05",
    "history": []
   },
+  "esp 32 s31": {
+   "term": "esp 32 s31",
+   "status": "closed",
+   "source": "gsc_query",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "window": {
+    "start": "2026-11-15",
+    "end": "2026-12-12"
+   },
+   "metrics": {
+    "impressions": 12,
+    "position": 9.5
+   },
+   "linked_work": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-14",
+     "resolution": "rejected",
+     "work": "ddfa9eef714ba5a6",
+     "reason": "already catalogued as esp32-s31: the 2026-12-14 snapshot lists https://esp-atlas.com/parts/esp32-s31 as the landing page for 'esp 32 s31'; data/socs/esp32-s31/chip.md identifies the Espressif SoC and cites its product page (https://www.espressif.com/en/products/socs/esp32-s31) and datasheet (https://documentation.espressif.com/esp32-s31_datasheet_en.html), and the query names no board model."
+    }
+   ],
+   "outcome": {
+    "status": "rejected",
+    "reason": "already catalogued as esp32-s31: the 2026-12-14 snapshot lists https://esp-atlas.com/parts/esp32-s31 as the landing page for 'esp 32 s31'; data/socs/esp32-s31/chip.md identifies the Espressif SoC and cites its product page (https://www.espressif.com/en/products/socs/esp32-s31) and datasheet (https://documentation.espressif.com/esp32-s31_datasheet_en.html), and the query names no board model."
+   },
+   "closed_on": "2026-12-14",
+   "snapshot": "docs/demand/2026-12-14.json"
+  },
   "esp c6": {
    "term": "esp c6",
    "status": "closed",
@@ -2265,6 +2296,44 @@
    },
    "closed_on": "2026-12-07"
   },
+  "resolver-1997a1d71d2880b9ac97ba10": {
+   "term": "resolver adafruit dimensions_mm",
+   "source": "gauge_gap",
+   "status": "closed",
+   "first_seen": "2026-12-11",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-14",
+     "resolution": "abandoned",
+     "work": "resolver-1997a1d71d2880b9ac97ba10",
+     "reason": "research window over: no PR in 2 UTC days (started 2026-12-12)"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "dimensions_mm",
+    "missing": 7,
+    "records": 26,
+    "boards": [
+     "adafruit-feather-esp32-c6",
+     "adafruit-feather-esp32-s3-no-psram",
+     "adafruit-feather-esp32-s3-reverse-tft",
+     "adafruit-metro-esp32-s3",
+     "adafruit-pycamera-s3",
+     "adafruit-qt-py-esp32",
+     "adafruit-sparkle-motion-stick"
+    ],
+    "report_date": "2026-12-11"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-12)"
+   },
+   "closed_on": "2026-12-14"
+  },
   "resolver-1d1127c7d0ee8233d01a8427": {
    "term": "resolver adafruit pinout",
    "source": "gauge_gap",
@@ -2727,44 +2796,6 @@
    "closed_on": "2026-11-10",
    "snapshot": "docs/demand/2026-11-10.json"
   },
-  "resolver-1997a1d71d2880b9ac97ba10": {
-   "term": "resolver adafruit dimensions_mm",
-   "source": "gauge_gap",
-   "status": "closed",
-   "first_seen": "2026-12-11",
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-12-14",
-     "resolution": "abandoned",
-     "work": "resolver-1997a1d71d2880b9ac97ba10",
-     "reason": "research window over: no PR in 2 UTC days (started 2026-12-12)"
-    }
-   ],
-   "linked_work": [],
-   "snapshot": "docs/demand/resolver-report.json",
-   "resolver": {
-    "vendor": "adafruit",
-    "field": "dimensions_mm",
-    "missing": 7,
-    "records": 26,
-    "boards": [
-     "adafruit-feather-esp32-c6",
-     "adafruit-feather-esp32-s3-no-psram",
-     "adafruit-feather-esp32-s3-reverse-tft",
-     "adafruit-metro-esp32-s3",
-     "adafruit-pycamera-s3",
-     "adafruit-qt-py-esp32",
-     "adafruit-sparkle-motion-stick"
-    ],
-    "report_date": "2026-12-11"
-   },
-   "outcome": {
-    "status": "abandoned",
-    "reason": "research window over: no PR in 2 UTC days (started 2026-12-12)"
-   },
-   "closed_on": "2026-12-14"
-  },
   "universe-e9cf82c5b1fa9ec6c4f9d2c1": {
    "term": "Adafruit ESP32-S2 Feather Development Board",
    "source": "board_universe",
@@ -2810,36 +2841,98 @@
    },
    "closed_on": "2026-12-14"
   },
-  "esp 32 s31": {
-   "term": "esp 32 s31",
+  "universe-cc27644eefcc367f73a44763": {
+   "term": "Arduino Nesso-N1",
+   "source": "board_universe",
    "status": "closed",
-   "source": "gsc_query",
-   "first_seen": "2026-12-14",
-   "last_seen": "2026-12-14",
-   "window": {
-    "start": "2026-11-15",
-    "end": "2026-12-12"
-   },
-   "metrics": {
-    "impressions": 12,
-    "position": 9.5
-   },
-   "linked_work": [],
+   "first_seen": "2026-12-13",
    "history": [
     {
      "event": "closed",
-     "date": "2026-12-14",
-     "resolution": "rejected",
-     "work": "ddfa9eef714ba5a6",
-     "reason": "already catalogued as esp32-s31: the 2026-12-14 snapshot lists https://esp-atlas.com/parts/esp32-s31 as the landing page for 'esp 32 s31'; data/socs/esp32-s31/chip.md identifies the Espressif SoC and cites its product page (https://www.espressif.com/en/products/socs/esp32-s31) and datasheet (https://documentation.espressif.com/esp32-s31_datasheet_en.html), and the query names no board model."
+     "date": "2026-12-15",
+     "resolution": "abandoned",
+     "work": "universe-cc27644eefcc367f73a44763",
+     "reason": "research window over: no PR in 2 UTC days (started 2026-12-13)"
     }
    ],
-   "outcome": {
-    "status": "rejected",
-    "reason": "already catalogued as esp32-s31: the 2026-12-14 snapshot lists https://esp-atlas.com/parts/esp32-s31 as the landing page for 'esp 32 s31'; data/socs/esp32-s31/chip.md identifies the Espressif SoC and cites its product page (https://www.espressif.com/en/products/socs/esp32-s31) and datasheet (https://documentation.espressif.com/esp32-s31_datasheet_en.html), and the query names no board model."
+   "linked_work": [],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:arduino_nesso_n1",
+     "entries": [
+      "pioarduino:arduino_nesso_n1"
+     ],
+     "name_hint": "Arduino Nesso-N1",
+     "chip_hint": "esp32-c6",
+     "vendor_hint": "Arduino",
+     "brand": "arduino",
+     "page": "https://store.arduino.cc/products/nesso-n1",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/arduino_nesso_n1.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-13"
    },
-   "closed_on": "2026-12-14",
-   "snapshot": "docs/demand/2026-12-14.json"
+   "outcome": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-13)"
+   },
+   "closed_on": "2026-12-15"
+  },
+  "resolver-906d1e69dc72ee70e4abcd8b": {
+   "term": "resolver espressif dimensions_mm",
+   "source": "gauge_gap",
+   "status": "closed",
+   "first_seen": "2026-12-14",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-15",
+     "resolution": "abandoned",
+     "work": "resolver-906d1e69dc72ee70e4abcd8b",
+     "reason": "no espressif page states a board size in text: the 17 boards' cited user guides (e.g. https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html) give none, 4 (esp-wrover-kit, esp32-devkitm-1, esp32-ethernet-kit, esp32-lyrat) link no size drawing, and the 13 linked 'Dimensions (PDF)' drawings (e.g. https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf: 'Unit: mm 25.40 18.00 1.30 6.04 2.54 48.26 1.29 27.94'; DXF twins likewise) hold only unlabeled dimension numbers whose meaning is in the geometry, so which is the board's length and width would be inferred, not quoted (and the backfill fetch has no PDF text reader)"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "espressif",
+    "field": "dimensions_mm",
+    "missing": 17,
+    "records": 19,
+    "boards": [
+     "esp-wrover-kit",
+     "esp32-c3-devkitc-02",
+     "esp32-c3-devkitm-1",
+     "esp32-c5-devkitc-1",
+     "esp32-c6-devkitc-1",
+     "esp32-c6-devkitm-1",
+     "esp32-c61-devkitc-1",
+     "esp32-devkitc-v4",
+     "esp32-devkitm-1",
+     "esp32-ethernet-kit",
+     "esp32-h2-devkitm-1",
+     "esp32-lyrat",
+     "esp32-p4-function-ev-board",
+     "esp32-s2-devkitc-1",
+     "esp32-s2-saola-1",
+     "esp32-s3-devkitc-1",
+     "esp32-s3-devkitm-1"
+    ],
+    "report_date": "2026-12-14"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "no espressif page states a board size in text: the 17 boards' cited user guides (e.g. https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html) give none, 4 (esp-wrover-kit, esp32-devkitm-1, esp32-ethernet-kit, esp32-lyrat) link no size drawing, and the 13 linked 'Dimensions (PDF)' drawings (e.g. https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf: 'Unit: mm 25.40 18.00 1.30 6.04 2.54 48.26 1.29 27.94'; DXF twins likewise) hold only unlabeled dimension numbers whose meaning is in the geometry, so which is the board's length and width would be inferred, not quoted (and the backfill fetch has no PDF text reader)"
+   },
+   "closed_on": "2026-12-15"
   }
  }
 }

@@ -425,7 +425,7 @@ def _load(path: Path) -> dict | None:
 
 
 def load_snapshot(state: Path, today: date) -> dict | None:
-    """Today's snapshot: the runner's state dir first, then the copy the tick committed."""
+    """The snapshot of `today`: the runner's state dir first, then the copy the tick committed."""
     return _load(state / f"judge-{today.isoformat()}.json") or _load(REPO / RELDIR / f"{today.isoformat()}.json")
 
 
@@ -462,7 +462,9 @@ def main(argv=None) -> int:
     if args.cmd == "weekly":
         text = weekly_text(snap, recent, th)
     else:
-        week_ago = _load(REPO / RELDIR / f"{(today - timedelta(days=7)).isoformat()}.json")
+        # the state dir first, like today's snapshot: the judge runs as its own user, so the tick's git copy of its
+        # snapshots stays empty (2026-12-05..14: every daily said "INSUFFICIENT 233 vs None a week ago")
+        week_ago = load_snapshot(state, today - timedelta(days=7))
         result = evaluate(snap, week_ago, recent, th, other_records())
         actions = act(result, today, state, args.dry_run)
         shipped = [c for c in recent if c["day"] == (today - timedelta(days=1)).isoformat()]

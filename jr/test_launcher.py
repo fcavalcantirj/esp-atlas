@@ -393,3 +393,135 @@ def test_the_launcher_runs_demand_work_on_the_research_lane(tmp_path):
     assert ours[ours.index("--lane") + 1] == "research"
     assert argv[argv.index("--") + 1:] == ["--repo", str(tmp_path), "--branch", "jr/research-x", "--background",
                                            "--message", "jr-daily executor 2026-12-13 pam-63e3", "--task", "T"]
+
+
+# After the items, the launcher keeps relaying (2026-12-15 [REAL]: the last relay pass ran at 16:35Z, the batch's
+# first merge, #2853, landed at 16:37:56Z and conflicted #2854 in the demand pair, and no relay ran again until the
+# next launch; #2819 and #2821 had waited the same way since Dec 14). Each merge conflicts the day's other PRs, and
+# only a relay pass refreshes them (R8).
+
+def _passes(summaries, alive=None):
+    seen = {"sleeps": [], "relays": 0, "lines": []}
+    answers = iter(summaries)
+
+    def relay(clone):
+        assert Path(clone).name == "c"
+        seen["relays"] += 1
+        return next(answers)
+
+    def alive_at(clone):
+        return bool(alive and alive(seen["relays"]))
+
+    return seen, relay, alive_at
+
+
+def test_after_its_items_the_launcher_relays_every_15_minutes_until_two_passes_in_a_row_move_nothing(monkeypatch):
+    moving, still = {"relayed": 0, "ready": 0, "refreshed": 2, "defer": 5}, {"relayed": 0, "ready": 0, "refreshed": 0}
+    seen, relay, alive = _passes([moving, still, {**still, "ready": 1}, still, still, moving])
+    monkeypatch.setattr(launcher, "delegate_alive", alive)
+    launcher.relay_passes(Path("c"), say=seen["lines"].append, sleep=seen["sleeps"].append, relay=relay)
+    assert seen["relays"] == 5 and seen["sleeps"] == [15 * 60] * 5
+    assert len(seen["lines"]) == 5 and seen["lines"][0].startswith("relay pass 1: ") and '"refreshed": 2' in seen["lines"][0]
+
+
+def test_the_relay_passes_end_after_ten_even_while_every_pass_moves(monkeypatch):
+    seen, relay, alive = _passes([{"refreshed": 1}] * 12)
+    monkeypatch.setattr(launcher, "delegate_alive", alive)
+    launcher.relay_passes(Path("c"), say=seen["lines"].append, sleep=seen["sleeps"].append, relay=relay)
+    assert seen["relays"] == 10 and len(seen["sleeps"]) == 10
+
+
+def test_a_delegate_alive_before_a_pass_ends_the_passes_without_relaying(monkeypatch):
+    seen, relay, alive = _passes([{"refreshed": 1}] * 3, alive=lambda relays_so_far: relays_so_far >= 1)
+    monkeypatch.setattr(launcher, "delegate_alive", alive)
+    launcher.relay_passes(Path("c"), say=seen["lines"].append, sleep=seen["sleeps"].append, relay=relay)
+    assert seen["relays"] == 1 and seen["lines"][-1] == "relay pass 2: defer, the coding delegate is alive"
+
+
+def test_an_unreadable_relay_summary_moves_nothing(monkeypatch):
+    seen, relay, alive = _passes([None, None, {"refreshed": 1}])
+    monkeypatch.setattr(launcher, "delegate_alive", alive)
+    launcher.relay_passes(Path("c"), say=seen["lines"].append, sleep=seen["sleeps"].append, relay=relay)
+    assert seen["relays"] == 2 and seen["lines"][0] == "relay pass 1: null"
+
+
+def test_a_relay_pass_is_main_s_relay_in_the_exec_clone_and_reads_its_summary_line(tmp_path):
+    clone = tmp_path / "c"
+    (clone / "jr").mkdir(parents=True)
+    (clone / "jr" / "relay.py").write_text(
+        "import json, sys\n"
+        "assert sys.argv[1:] == ['--clone', %r]\n"
+        "print(json.dumps({'key': 'k', 'action': 'refreshed'}))\n"
+        "print(json.dumps({'summary': {'relayed': 0, 'refreshed': 1}}))\n" % str(clone))
+    assert launcher._relay_pass(clone) == {"relayed": 0, "refreshed": 1}
+    (clone / "jr" / "relay.py").write_text("print('{\"action\": \"defer\", \"reason\": \"x\"}')\n")
+    assert launcher._relay_pass(clone) is None
+
+
+@pytest.mark.parametrize("items", [[], [(K1, f"jr/research-{K1}")]])
+def test_the_launcher_starts_its_relay_passes_after_its_items_and_on_a_day_with_none(repo, monkeypatch, items):
+    for k in ("JR_EXEC_CLONE", "JR_DELEGATE", "JR_DELEGATE_PYTHON"):
+        monkeypatch.setenv(k, str(repo) if k == "JR_EXEC_CLONE" else "x")
+    monkeypatch.setattr(launcher, "decide", lambda *a, **kw: (list(items), []))
+    order = []
+    monkeypatch.setattr(launcher, "run_one", lambda clone, key, *a: order.append(("run", key)) or {"key": key})
+    monkeypatch.setattr(launcher, "start_passes", lambda clone, **kw: order.append(("passes", Path(clone))) or 4242)
+    monkeypatch.setattr(launcher, "relay_passes", lambda *a, **kw: pytest.fail("the entry point itself relayed"))
+    assert launcher.main(["--today", "2026-12-15"]) == 0
+    assert order == [("run", k) for k, _ in items] + [("passes", repo)]
+
+
+def test_a_dry_run_never_relays(repo, monkeypatch):
+    monkeypatch.setenv("JR_EXEC_CLONE", str(repo))
+    monkeypatch.setattr(launcher, "decide", lambda *a, **kw: ([], []))
+    monkeypatch.setattr(launcher, "start_passes", lambda clone, **kw: pytest.fail("a dry run relayed"))
+    assert launcher.main(["--dry-run", "--today", "2026-12-15"]) == 0
+
+
+def test_the_passes_run_in_their_own_session_outside_the_entry_points_unit_and_lock(tmp_path, monkeypatch):
+    # review BLOCK of #2859: the daily unit (ops/runner/jobs.json) is a oneshot with TimeoutStartSec=30min and wraps
+    # this entry point in `flock -n -E 75 jr-delegate.lock`. The passes are a detached child, like the delegate: the
+    # entry point exits after starting them (KillMode=process lets the child run on), and the child gets fds 0-2
+    # only, so flock(1)'s inherited lock fd stays with the entry point and closes when it exits.
+    calls = []
+
+    class P:
+        pid = 4242
+
+    monkeypatch.setattr(launcher.subprocess, "Popen", lambda argv, **kw: calls.append((argv, kw)) or P())
+    assert launcher.start_passes(tmp_path / "c") == 4242
+    (argv, kw), = calls
+    assert argv == [launcher.sys.executable, str(Path(launcher.__file__).resolve()), "--relay-passes"]
+    assert kw["start_new_session"] is True and kw.get("close_fds", True) is True
+    assert kw["stdin"] is launcher.subprocess.DEVNULL and kw["env"]["JR_EXEC_CLONE"] == str(tmp_path / "c")
+
+
+def test_a_lock_fd_the_entry_point_inherited_never_reaches_the_passes(tmp_path):
+    import os
+    opened = os.open(tmp_path / "jr-delegate.lock", os.O_CREAT | os.O_RDWR)
+    held = os.dup2(opened, 77, inheritable=True)                     # as flock(1) hands its fd to the command; high,
+    os.close(opened)                                                 # so no fd the child opens itself can reuse it
+    probe = tmp_path / "probe.py"
+    out = tmp_path / "fd.txt"
+    probe.write_text("import os, sys\n"
+                     f"try:\n    os.fstat({held}); r = 'open'\nexcept OSError:\n    r = 'closed'\n"
+                     f"open({str(out)!r}, 'w').write(r)\n")
+    try:
+        p = launcher.start_passes(tmp_path / "c", script=probe)
+        for _ in range(100):
+            if out.exists() and out.read_text():
+                break
+            import time
+            time.sleep(0.05)
+    finally:
+        os.close(held)
+    assert p and out.read_text() == "closed"
+
+
+def test_relay_passes_mode_relays_and_decides_nothing(repo, monkeypatch):
+    monkeypatch.setenv("JR_EXEC_CLONE", str(repo))
+    seen = []
+    monkeypatch.setattr(launcher, "relay_passes", lambda clone, **kw: seen.append(Path(clone)))
+    monkeypatch.setattr(launcher, "decide", lambda *a, **kw: pytest.fail("the passes decided"))
+    assert launcher.main(["--relay-passes"]) == 0
+    assert seen == [repo]

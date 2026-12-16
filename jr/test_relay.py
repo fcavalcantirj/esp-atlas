@@ -399,6 +399,101 @@ def test_an_existing_draft_resolver_pr_with_a_conflicted_pair_is_refreshed_pushe
     assert [c for c in gh.calls if c[:2] == ("pr", "ready")] == [("pr", "ready", "2581", "--repo", SLUG)]
 
 
+BOARD = "data/boards/espressif/esp32-c6-devkitc-1/board.md"
+
+
+@pytest.fixture
+def opened_board(repo, monkeypatch):
+    """main holds QKEY's item and SKEY's reservation; the SKEY branch adds its board, appends its candidate and stamps
+    its receipt; the relay pushed it and opened its PR; then the day's first item merged: main moved under it."""
+    import work_record
+    monkeypatch.setattr(work_record, "_guard", lambda queue, doc, today: None)
+    _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE), _row(SKEY, "gsc_query")]))
+    _write(repo, relay.QUEUE, json.dumps({"version": 1, "candidates": {QKEY: _candidate(QKEY, status="new")}}, indent=1))
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "main: two items"); _g(repo, "push", "-q", "origin", "HEAD:main")
+    _g(repo, "fetch", "-q", "origin")
+    b = rw.branch_for(SKEY)
+    _g(repo, "checkout", "-q", "-b", b, "origin/main")
+    _write(repo, BOARD, "---\nid: esp32-c6-devkitc-1\nname: ESP32-C6-DevKitC-1\n---\n")
+    _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE),
+                                            _row(SKEY, "gsc_query", last_attempt_on="2026-11-29",
+                                                 pr_url="https://github.com/o/r/pull/9")]))
+    q = json.loads((repo / relay.QUEUE).read_text())
+    q["candidates"][SKEY] = _candidate(SKEY)
+    _write(repo, relay.QUEUE, json.dumps(q, indent=1))
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", f"work {SKEY}")
+    tip = _g(repo, "rev-parse", "HEAD")
+    _g(repo, "push", "-q", "origin", f"{tip}:refs/heads/{b}")
+    _main_moves(repo, other=RKEY)
+    return repo, tip
+
+
+@pytest.mark.parametrize("draft", [True, False])
+def test_an_open_board_pr_whose_pair_conflicts_after_it_opened_is_refreshed_and_pushed(opened_board, draft):
+    # 2026-12-15 [REAL]: the launcher relays each item right after its run. #2854 opened at 16:27Z, the day's first
+    # item #2853 merged at 16:37:56Z, and #2854 (like #2819 and #2821 from Dec 14) then conflicted in
+    # research-queue.json alone. The relay found the PR existing and deferred, and GitHub runs no workflow on a
+    # conflicted PR, so nothing ever judged it again. A draft stays a draft: D6 is the demand canary's.
+    repo, tip = opened_board
+    b = rw.branch_for(SKEY)
+    pr = {"number": 9, "isDraft": draft, "state": "OPEN"}
+    assert not _merges_clean(repo, tip)
+    dry = _relay(repo, SKEY, gh=FakeGh(existing=[pr]), dry_run=True, refresh=_in_process_refresh)
+    assert dry["action"] == "would refresh" and dry["pr"] == 9
+    assert _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == tip              # a dry run pushes nothing
+    gh, checked = FakeGh(existing=[pr]), []
+    r = relay.relay_branch(repo, SKEY, repo_slug=SLUG, today="2026-11-29", gh=gh, refresh=_in_process_refresh,
+                           checks=lambda wt, today: checked.append(_g(wt, "rev-parse", "HEAD")))
+    assert r["action"] == "refreshed" and r["pr"] == 9 and r["refreshed_from"] == tip and r["kind"] == "board"
+    remote = _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0]
+    assert remote == r["tip"] == _g(repo, "rev-parse", f"refs/heads/{b}") != tip and _merges_clean(repo, remote)
+    assert checked == [remote]                                                               # R4 holds for TIP2
+    assert _g(repo, "merge-base", "--is-ancestor", tip, remote) == ""                        # never a rewrite
+    assert not [c for c in gh.calls if c[:2] in (("pr", "ready"), ("pr", "create"))]
+    receipts = {x["key"]: x for x in json.loads(_g(repo, "show", f"{remote}:{relay.RECEIPTS}"))["receipts"]}
+    assert set(receipts) == {QKEY, SKEY, RKEY} and receipts[SKEY]["last_attempt_on"] == "2026-11-29"
+    cands = json.loads(_g(repo, "show", f"{remote}:{relay.QUEUE}"))["candidates"]
+    assert set(cands) == {QKEY, SKEY, RKEY} and cands[SKEY] == _candidate(SKEY)
+    assert _g(repo, "show", f"{remote}:{BOARD}") == _g(repo, "show", f"{tip}:{BOARD}")
+
+
+@pytest.mark.parametrize("moved", ["remote", "local"])
+def test_an_open_pr_whose_remote_branch_is_not_the_local_tip_is_never_refreshed(opened_board, moved):
+    # only what the relay itself pushed is refreshed: never a commit someone else put on the PR, never a local
+    # commit nobody relayed
+    repo, tip = opened_board
+    b = rw.branch_for(SKEY)
+    _g(repo, "checkout", "-q", "--detach", tip)
+    _write(repo, "other.txt", "x\n"); _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "a commit the relay never saw")
+    extra = _g(repo, "rev-parse", "HEAD")
+    _g(repo, "push", "-q", "origin", f"{extra}:refs/heads/{b}") if moved == "remote" else _g(repo, "branch", "-f", b, extra)
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+    before = _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0]
+    gh = FakeGh(existing=[{"number": 9, "isDraft": True, "state": "OPEN"}])
+    with pytest.raises(relay.Defer, match="the remote branch is not the local tip of PR #9"):
+        _relay(repo, SKEY, gh=gh, refresh=_in_process_refresh)
+    assert _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == before
+
+
+@pytest.mark.parametrize("state", ["CLOSED", "MERGED"])
+def test_a_closed_or_merged_board_pr_with_a_conflicted_pair_is_never_touched(opened_board, state):
+    # a person's close is a veto (jr/pending_prs.py): the relay never brings its branch back
+    repo, tip = opened_board
+    gh = FakeGh(existing=[{"number": 9, "isDraft": True, "state": state}])
+    with pytest.raises(relay.Defer, match="already exists"):
+        _relay(repo, SKEY, gh=gh, refresh=_in_process_refresh)
+    assert _g(repo, "ls-remote", "origin", f"refs/heads/{rw.branch_for(SKEY)}").split()[0] == tip
+
+
+def test_relay_main_counts_a_refresh_in_its_summary(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(relay, "delegate_alive", lambda clone, procs=None: False)
+    monkeypatch.setattr(relay, "_git", lambda *a, **k: "")
+    monkeypatch.setattr(relay, "candidates", lambda clone: ["k1"])
+    monkeypatch.setattr(relay, "relay_branch", lambda clone, key, **kw: {"key": key, "action": "refreshed", "pr": 9})
+    assert relay.main(["--clone", str(tmp_path)]) == 0
+    assert json.loads(capsys.readouterr().out.splitlines()[-1])["summary"]["refreshed"] == 1
+
+
 def test_a_conflict_outside_the_pair_defers_and_pushes_nothing(forked):
     b = rw.branch_for(RKEY)
     _g(forked, "checkout", "-q", "--detach", "origin/main")

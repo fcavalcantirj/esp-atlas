@@ -329,3 +329,62 @@ def test_launch_state_is_the_one_rule_for_the_launcher():
     assert rw.launch_state({**r, "pr_url": "https://github.com/o/r/pull/1"}, D5) == "busy"
     assert rw.launch_state({**r, "state": "abandoned"}, D2) == "busy"
     assert rw.launch_state({**r, "retry_on": D3}, D3) == "free"
+
+
+# --- search demand starts the term people search most (2026-12-14) -----------------------------------------------
+# Measured on main: the class started GSC items in term order. Nov 27 "marauders esp" (11 impressions), Dec 4 "esp c6"
+# (10), Dec 14 "esp 32 s31" (12) while "esp32 firmware list" held 28; "esp32 groovebox" waited 12 snapshots behind
+# names earlier in the alphabet. The resolver class had the same defect (fixed 2026-12-10, most boards missing first).
+
+def gsc_candidate(term, impressions):
+    c = candidate(term)
+    c.update(source="gsc_query", metrics={"impressions": impressions, "position": 9.0})
+    del c["searches"], c["zero_result_searches"]
+    return c
+
+
+def test_search_demand_starts_the_gsc_term_with_the_most_impressions_not_the_first_by_name():
+    plan = rw.plan_work(queue(gsc_candidate("esp 32 s31", 12), gsc_candidate("esp32 firmware list", 28)), [], DAY,
+                        remote_complete=True, source_class=rw.CLASS_SEARCH)
+    assert plan.action == rw.START and plan.work.term == "esp32 firmware list", plan
+
+
+def test_equal_impressions_keep_the_term_order_and_a_site_search_item_follows_the_gsc_items():
+    plan = rw.plan_work(queue(gsc_candidate("b-term", 10), gsc_candidate("a-term", 10)), [], DAY,
+                        remote_complete=True, source_class=rw.CLASS_SEARCH)
+    assert plan.work.term == "a-term", plan                       # a tie: the queue's term order, as before
+    plan = rw.plan_work(queue(candidate("a-site-search"), gsc_candidate("z-term", 10)), [], DAY,
+                        remote_complete=True, source_class=rw.CLASS_SEARCH)
+    assert plan.work.term == "z-term", plan                       # a site-search item carries no GSC impressions
+
+
+def test_a_gsc_item_without_impressions_still_goes_before_a_site_search_item():
+    zero = gsc_candidate("z-term", 0)
+    plan = rw.plan_work(queue(candidate("a-site-search"), zero), [], DAY, remote_complete=True,
+                        source_class=rw.CLASS_SEARCH)
+    assert plan.work.term == "z-term", plan
+
+
+def test_a_non_finite_or_unreadable_impressions_value_ranks_as_0_and_never_raises():
+    for bad in (float("inf"), float("nan"), "28", True, None):
+        odd = gsc_candidate("z-odd", 0)
+        odd["metrics"]["impressions"] = bad
+        assert rw._gsc_rank(odd) == rw._gsc_rank(gsc_candidate("a-zero", 0)) == (False, 0), bad
+        plan = rw.plan_work(queue(gsc_candidate("a-zero", 0), odd), [], DAY, remote_complete=True,
+                            source_class=rw.CLASS_SEARCH)
+        assert plan.action == rw.START and plan.work.term == "a-zero", (bad, plan)  # a tie with 0: term order
+        odd["term"] = "a-odd"
+        plan = rw.plan_work(queue(odd, gsc_candidate("z-term", 5)), [], DAY, remote_complete=True,
+                            source_class=rw.CLASS_SEARCH)
+        assert plan.action == rw.START and plan.work.term == "z-term", (bad, plan)
+
+
+def test_a_huge_integer_ranks_without_raising_and_fractions_keep_their_order():
+    huge = gsc_candidate("a-huge", 0)
+    huge["metrics"]["impressions"] = 10 ** 400
+    plan = rw.plan_work(queue(gsc_candidate("z-term", 5), huge), [], DAY, remote_complete=True,
+                        source_class=rw.CLASS_SEARCH)
+    assert plan.action == rw.START and plan.work.term == "a-huge", plan
+    plan = rw.plan_work(queue(gsc_candidate("a-term", 10.25), gsc_candidate("z-term", 10.75)), [], DAY,
+                        remote_complete=True, source_class=rw.CLASS_SEARCH)
+    assert plan.work.term == "z-term", plan
