@@ -84,7 +84,7 @@
 
   {"name": "daily", "step": 8, "replaces": "hermes jr-daily (13:20 runner local = 16:20 UTC)",
    "delegate": true, "detaches": true,
-   "on_calendar": "*-*-* 16:20:00 UTC", "timeout_min": 30, "persistent": true,
+   "on_calendar": "*-*-* 16:20:00 UTC", "timeout_min": 120, "persistent": true,
    "workdir": "@EXEC_CLONE@", "exec": "/usr/bin/flock -n -E 75 @SHARED@/jr-delegate.lock @PYTHON@ jr/launcher.py",
    "scan": ["jr/launcher.py"],
    "env_files": ["keys", "delegate"], "secrets": ["GH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN"],
