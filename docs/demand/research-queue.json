@@ -2889,10 +2889,12 @@
   "universe-47d63a3eb068a9f5db9d85df": {
    "term": "DOIT ESPduino32",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-15",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2885"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
