@@ -3650,11 +3650,13 @@
    "key": "fix-d9f7418f5b9e0528ce1f0b4b",
    "branch": "jr/research-fix-d9f7418f5b9e0528ce1f0b4b",
    "term": "quote fix adafruit-feather-esp32-s2-tft",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-13",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2819"
+   ],
    "quote": {
     "record": "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md",
     "id": "adafruit-feather-esp32-s2-tft",
@@ -3707,7 +3709,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-14",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2819"
   },
   {
    "key": "universe-e9cf82c5b1fa9ec6c4f9d2c1",
