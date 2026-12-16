@@ -164,7 +164,8 @@ def test_on_mains_universe_every_lead_is_an_unmatched_pioarduino_product_board_o
             seen.add(k)
     for k in ("pioarduino:esp32dev", "pioarduino:esp32-p4", "pioarduino:esp32-p4_r3", "pioarduino:esp32-solo1",
               "pioarduino:esp32s3_120_16_8-qio_opi", "pioarduino:esp32-s3-fh4r2",
-              "pioarduino:adafruit_qtpy_esp32s3_nopsram"):
+              "pioarduino:adafruit_qtpy_esp32s3_nopsram",
+              "pioarduino:featheresp32-s2"):     # aliased: builds the Adafruit Feather S2 (research rejected it Dec 13)
         assert k not in seen, k
     freenove = [x for x in state["leads"] if "pioarduino:freenove_esp32_s3_wroom" in x["entries"]]
     assert len(freenove) == 1 and freenove[0]["entries"] == ["pioarduino:freenove-esp32-s3-n8r8",

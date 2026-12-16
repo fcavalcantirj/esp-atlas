@@ -52,6 +52,10 @@
     "arduino-esp32:esp32thing_plus_c": {
       "atlas_id": "sparkfun-thing-plus-esp32-wroom",
       "why": "the atlas record is the USB-C revision ('Thing Plus - ESP32 WROOM (USB-C)', 16 MB flash, docs at SparkFun_Thing_Plus_ESP32_WROOM_C); boards.txt calls it 'SparkFun ESP32 Thing Plus C'. The micro-USB 'esp32thing_plus' is deliberately NOT aliased."
+    },
+    "pioarduino:featheresp32-s2": {
+      "atlas_id": "adafruit-feather-esp32-s2",
+      "why": "pioarduino's featheresp32-s2.json builds variant adafruit_feather_esp32s2 with Adafruit's USB ids 0x239A:0x80EB, 0x00EB and 0x80EC, the same variant and ids as adafruit_feather_esp32s2.json, whose vendor_url adafruit.com/product/5000 is the atlas record's own source. Its own vendor_url, adafruit.com/product/4769, is the Unexpected Maker FeatherS2 that Adafruit resells (page title 'FeatherS2 - ESP32-S2 Feather Development Board', read 2026-12-16), a different board the registry lists separately as um_feathers2: the build, not the link, names the board."
     }
   }
 }
