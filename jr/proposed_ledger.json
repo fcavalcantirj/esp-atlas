@@ -4047,6 +4047,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T01:00:59.677139+00:00"
     },
+    "cardputer-fm-radio-v2": {
+      "expires": "2027-01-15T10:00:59.987732+00:00",
+      "id": "cardputer-fm-radio-v2",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "sipjjeo/cardputer-fm-radio-v2",
+      "repo_id": 1498926967,
+      "status": "rejected",
+      "timestamp": "2026-12-16T10:00:59.987732+00:00"
+    },
     "cardputer-game-station-emulators": {
       "expires": "2027-01-14T14:00:59.739853+00:00",
       "id": "cardputer-game-station-emulators",
@@ -6025,6 +6035,16 @@
       "status": "rejected",
       "timestamp": "2026-11-22T05:02:59+00:00"
     },
+    "cs460-week10": {
+      "expires": "2027-01-15T10:00:59.987732+00:00",
+      "id": "cs460-week10",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 3 forks",
+      "repo": "matthewluallen/cs460-week10",
+      "repo_id": 1433221566,
+      "status": "rejected",
+      "timestamp": "2026-12-16T10:00:59.987732+00:00"
+    },
     "cscardputer": {
       "expires": "2027-01-10T10:00:59.701279+00:00",
       "id": "cscardputer",
@@ -6756,8 +6776,8 @@
       "pr_ref": null,
       "repo": "posthog/deskhog",
       "repo_id": 947985859,
-      "status": "proposed",
-      "timestamp": "2026-12-16T09:00:59.673021+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-16T10:00:59.987732+00:00"
     },
     "deskpet-firmware": {
       "id": "deskpet-firmware",
@@ -6895,6 +6915,16 @@
       "repo_id": 1127497696,
       "status": "rejected",
       "timestamp": "2026-12-11T06:00:59.870547+00:00"
+    },
+    "diegomardev-web": {
+      "expires": "2027-01-15T10:00:59.987732+00:00",
+      "id": "diegomardev-web",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "diegomardev/diegomardev-web",
+      "repo_id": 706341982,
+      "status": "rejected",
+      "timestamp": "2026-12-16T10:00:59.987732+00:00"
     },
     "digipcadv": {
       "expires": "2027-01-10T01:00:59.750325+00:00",
@@ -25610,15 +25640,14 @@
       "timestamp": "2026-11-06T11:00:54.918343+00:00"
     },
     "m5stamp-timer-power2-userdemo": {
-      "expired_at": "2026-12-16T06:01:00.129125+00:00",
-      "expires": "2026-12-16T06:00:32.710404+00:00",
+      "expires": "2027-01-15T10:00:59.987732+00:00",
       "id": "m5stamp-timer-power2-userdemo",
       "pr_ref": null,
-      "reason": "below_floor: 1 stars / 0 forks",
+      "reason": "below_floor: 3 stars / 0 forks",
       "repo": "m5stack/m5stamp-timer-power2-userdemo",
       "repo_id": 1438190360,
-      "status": "expired",
-      "timestamp": "2026-11-16T06:00:32.710404+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-16T10:00:59.987732+00:00"
     },
     "m5stampfly": {
       "expires": "2027-01-14T18:00:59.970033+00:00",
@@ -30194,15 +30223,14 @@
       "timestamp": "2026-12-14T13:01:00.163032+00:00"
     },
     "pense-bem-cardputer-adv": {
-      "expired_at": "2026-12-16T05:01:01.324868+00:00",
-      "expires": "2026-12-16T05:00:31.772256+00:00",
+      "expires": "2027-01-15T10:00:59.987732+00:00",
       "id": "pense-bem-cardputer-adv",
       "pr_ref": null,
       "reason": "below_floor: 1 stars / 0 forks",
       "repo": "fcavalcantirj/pense-bem-cardputer-adv",
       "repo_id": 1347984452,
-      "status": "expired",
-      "timestamp": "2026-11-16T05:00:31.772256+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-16T10:00:59.987732+00:00"
     },
     "periscope-os": {
       "expires": "2027-01-15T02:01:00.431271+00:00",
@@ -49815,15 +49843,14 @@
       "timestamp": "2026-12-11T02:01:00.063308+00:00"
     },
     "silicon-bubbles-cardputeradv": {
-      "expired_at": "2026-12-16T06:01:00.129125+00:00",
-      "expires": "2026-12-16T06:00:32.710404+00:00",
+      "expires": "2027-01-15T10:00:59.987732+00:00",
       "id": "silicon-bubbles-cardputeradv",
       "pr_ref": null,
       "reason": "below_floor: 3 stars / 1 forks",
       "repo": "chatelp/silicon-bubbles-cardputeradv",
       "repo_id": 1335818137,
-      "status": "expired",
-      "timestamp": "2026-11-16T06:00:32.710404+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-16T10:00:59.987732+00:00"
     },
     "simbionteos-web": {
       "expires": "2027-01-14T01:00:59.662961+00:00",
@@ -54348,6 +54375,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T00:00:59.663304+00:00"
     },
+    "wisp": {
+      "expires": "2027-01-15T10:00:59.987732+00:00",
+      "id": "wisp",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "albert-canfield/wisp",
+      "repo_id": 1404876631,
+      "status": "rejected",
+      "timestamp": "2026-12-16T10:00:59.987732+00:00"
+    },
     "wisun-arduino": {
       "expires": "2026-12-22T05:00:34.103182+00:00",
       "id": "wisun-arduino",
@@ -55368,6 +55405,7 @@
     "alaltitov/waveshare-esp32-p4-86-panel-eth-2ro": "repo-note:alaltitov/waveshare-esp32-p4-86-panel-eth-2ro",
     "alanmimms/wallclock": "repo-note:alanmimms/wallclock",
     "albal/remotehead": "remotehead",
+    "albert-canfield/wisp": "wisp",
     "alcor55/cardputer-gps-info": "cardputer-gps-info",
     "alejandrobrbr/m5sticks3-pomodoro-task": "m5sticks3-pomodoro-task",
     "aleksalcdel/tetris-for-m5stickcplus2": "tetris-for-m5stickcplus2",
@@ -56244,6 +56282,7 @@
     "dheijl/m5core2mpdcli": "m5core2mpdcli",
     "dhruvinsh/panoptes": "panoptes",
     "diegoguevara/hamqso-firmware": "hamqso-firmware",
+    "diegomardev/diegomardev-web": "diegomardev-web",
     "digital-farms/microcast": "microcast",
     "dillonborowski/gps-denied-inertial-nav": "gps-denied-inertial-nav",
     "dillonsimeone/website": "website",
@@ -58850,6 +58889,7 @@
     "matthew-5plpeanut-gb": "matthew-5plpeanut-gb",
     "matthewgream/weather": "weather",
     "matthewkukanich/can_commander": "repo-note:matthewkukanich/can_commander",
+    "matthewluallen/cs460-week10": "cs460-week10",
     "matthias-bs/bresserweathersensorlw": "bresserweathersensorlw",
     "matthias-bs/bresserweathersensorreceiver": "bresserweathersensorreceiver",
     "matthias-bs/dyp-r01cw": "repo-note:matthias-bs/dyp-r01cw",
@@ -60025,6 +60065,7 @@
     "sinricpro/esp8266-esp32-sdk": "repo-note:sinricpro/esp8266-esp32-sdk",
     "sinxne0/darksec-pager": "darksec-pager",
     "sipeed/platform-gd32v": "repo-note:sipeed/platform-gd32v",
+    "sipjjeo/cardputer-fm-radio-v2": "cardputer-fm-radio-v2",
     "sipjjeo/cardputer-sf2-player": "cardputer-sf2-player",
     "sipjjeo/midmod-stickcplus2": "midmod-stickcplus2",
     "sipjjeo/roverc-espnow-remote": "roverc-espnow-remote",
