@@ -4293,11 +4293,13 @@
    "key": "resolver-bd89e838b9e40c067108c5df",
    "branch": "jr/research-resolver-bd89e838b9e40c067108c5df",
    "term": "resolver m5stack download_mode",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-16",
    "source": "gauge_gap",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2886"
+   ],
    "resolver": {
     "vendor": "m5stack",
     "field": "download_mode",
@@ -4361,7 +4363,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-12-16"
+   "last_attempt_on": "2026-12-16",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2886"
   }
  ]
 }
