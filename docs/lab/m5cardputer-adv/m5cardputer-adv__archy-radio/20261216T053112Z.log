@@ -1,0 +1,45 @@
+# esp-atlas lab capture
+# recipe m5cardputer-adv__archy-radio board m5cardputer-adv serial 70:AF:09:DF:B4:FC
+# asset https://github.com/othex-labs/archy-radio/releases/download/v1.2.1/ArchyRadio-merged.bin
+# sha256 6aac5ec18308c6f05063200ac7eb8cf1f1c1ded0e067a39ffb31d55d1748df1a
+# run 20261216T053112Z status boots resets 1 capture 30s
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x403cd9af
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x1050
+load:0x403c8700,len:0xcf0
+load:0x403cb700,len:0x30e4
+entry 0x403c889c
+[radio] 1972 ms: start 1.2.1 reset 11 heap=296208
+[radio] 1994 ms: buffers heap=208068
+[radio] 2005 ms: speaker heap=198744
+[  2312][E][sd_diskio.cpp:224] sdCommand(): Card Failed! cmd: 0x00
+[  3138][E][sd_diskio.cpp:152] sdSelectCard(): Select Failed
+[  3143][E][sd_diskio.cpp:224] sdCommand(): Card Failed! cmd: 0x00
+[  3149][E][sd_diskio.cpp:866] sdcard_mount(): f_mount failed: (3) The physical drive cannot work
+[  3658][E][sd_diskio.cpp:152] sdSelectCard(): Select Failed
+[  4684][E][sd_diskio.cpp:866] sdcard_mount(): f_mount failed: (3) The physical drive cannot work
+[  5193][E][sd_diskio.cpp:152] sdSelectCard(): Select Failed
+[radio] 5198 ms: sd failed heap=198496
+[radio] 5214 ms: stations heap=196844
+[radio] 5269 ms: wifi on heap=137572
+[radio] setup heap=126348 largest=86004
+[radio] screen 240x135 rotation 0
+[radio] 5275 ms: saved networks heap=126348
+[radio] 5281 ms: known 0 heap=126348
+[radio] 5300 ms: scan heap=124848
+[radio] 5305 ms: scan start -1 heap=124604
+[radio] 6311 ms: scanning 1s heap=123932
+[radio] 7317 ms: scanning 2s heap=123792
+[radio] 8323 ms: scanning 3s heap=123008
+[radio] 8729 ms: scan found 16 heap=123340
+[radio] 8735 ms: running heap=124124
+[radio] loop: update ok
+[radio] loop: keys ok
+[radio] loop: first draw ok
+[radio] beat 8 s mode=4 draws=1 heap=124124 largest=79860 wifi=6 bat=100 screen=on
+[radio] beat 13 s mode=4 draws=50 heap=124124 largest=81908 wifi=6 bat=100 screen=on
+[radio] beat 18 s mode=4 draws=99 heap=124124 largest=79860 wifi=6 bat=100 screen=on
+[radio] beat 23 s mode=4 draws=148 heap=124124 largest=81908 wifi=6 bat=100 screen=on
+[radio] beat 28 s mode=4 draws=197 heap=124124 largest=79860 wifi=6 bat=100 screen=on

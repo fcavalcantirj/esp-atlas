@@ -1,0 +1,22 @@
+---
+id: heltec-wifi-lora-32-v3__lorasa
+type: recipe
+board: heltec-wifi-lora-32-v3
+firmware: lorasa
+status: unverified
+chip_family: esp32-s3
+notes: "lorasa names this board as heltec_wifi_lora_32_v3 in its platformio.ini; derived from the repo's own build files, not verified on hardware. Evidence check v4 PASS — named: the source names heltec-wifi-lora-32-v3."
+sources:
+- field: '*'
+  url: https://github.com/Genaker/LoraSA
+  verified: '2026-12-16'
+- field: board
+  url: https://github.com/genaker/lorasa/blob/main/platformio.ini#L27
+  verified: '2026-12-16'
+---
+
+# heltec-wifi-lora-32-v3 x lorasa
+
+`lorasa` declares `heltec_wifi_lora_32_v3` in its platformio.ini; that name resolves to the catalogued board `heltec-wifi-lora-32-v3` (esp32-s3). Status `unverified` until someone with the hardware confirms it.
+
+- rank 1 platformio: `heltec_wifi_lora_32_v3` — https://github.com/genaker/lorasa/blob/main/platformio.ini#L27

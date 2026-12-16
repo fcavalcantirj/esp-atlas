@@ -2425,6 +2425,54 @@
    },
    "closed_on": "2026-12-07"
   },
+  "resolver-906d1e69dc72ee70e4abcd8b": {
+   "term": "resolver espressif dimensions_mm",
+   "source": "gauge_gap",
+   "status": "closed",
+   "first_seen": "2026-12-14",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-15",
+     "resolution": "abandoned",
+     "work": "resolver-906d1e69dc72ee70e4abcd8b",
+     "reason": "no espressif page states a board size in text: the 17 boards' cited user guides (e.g. https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html) give none, 4 (esp-wrover-kit, esp32-devkitm-1, esp32-ethernet-kit, esp32-lyrat) link no size drawing, and the 13 linked 'Dimensions (PDF)' drawings (e.g. https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf: 'Unit: mm 25.40 18.00 1.30 6.04 2.54 48.26 1.29 27.94'; DXF twins likewise) hold only unlabeled dimension numbers whose meaning is in the geometry, so which is the board's length and width would be inferred, not quoted (and the backfill fetch has no PDF text reader)"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "espressif",
+    "field": "dimensions_mm",
+    "missing": 17,
+    "records": 19,
+    "boards": [
+     "esp-wrover-kit",
+     "esp32-c3-devkitc-02",
+     "esp32-c3-devkitm-1",
+     "esp32-c5-devkitc-1",
+     "esp32-c6-devkitc-1",
+     "esp32-c6-devkitm-1",
+     "esp32-c61-devkitc-1",
+     "esp32-devkitc-v4",
+     "esp32-devkitm-1",
+     "esp32-ethernet-kit",
+     "esp32-h2-devkitm-1",
+     "esp32-lyrat",
+     "esp32-p4-function-ev-board",
+     "esp32-s2-devkitc-1",
+     "esp32-s2-saola-1",
+     "esp32-s3-devkitc-1",
+     "esp32-s3-devkitm-1"
+    ],
+    "report_date": "2026-12-14"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "no espressif page states a board size in text: the 17 boards' cited user guides (e.g. https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html) give none, 4 (esp-wrover-kit, esp32-devkitm-1, esp32-ethernet-kit, esp32-lyrat) link no size drawing, and the 13 linked 'Dimensions (PDF)' drawings (e.g. https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf: 'Unit: mm 25.40 18.00 1.30 6.04 2.54 48.26 1.29 27.94'; DXF twins likewise) hold only unlabeled dimension numbers whose meaning is in the geometry, so which is the board's length and width would be inferred, not quoted (and the backfill fetch has no PDF text reader)"
+   },
+   "closed_on": "2026-12-15"
+  },
   "resolver-997b68a379143d15090ef38a": {
    "term": "resolver adafruit download_mode",
    "source": "gauge_gap",
@@ -2796,6 +2844,51 @@
    "closed_on": "2026-11-10",
    "snapshot": "docs/demand/2026-11-10.json"
   },
+  "universe-cc27644eefcc367f73a44763": {
+   "term": "Arduino Nesso-N1",
+   "source": "board_universe",
+   "status": "closed",
+   "first_seen": "2026-12-13",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-15",
+     "resolution": "abandoned",
+     "work": "universe-cc27644eefcc367f73a44763",
+     "reason": "research window over: no PR in 2 UTC days (started 2026-12-13)"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:arduino_nesso_n1",
+     "entries": [
+      "pioarduino:arduino_nesso_n1"
+     ],
+     "name_hint": "Arduino Nesso-N1",
+     "chip_hint": "esp32-c6",
+     "vendor_hint": "Arduino",
+     "brand": "arduino",
+     "page": "https://store.arduino.cc/products/nesso-n1",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/arduino_nesso_n1.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-13"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-13)"
+   },
+   "closed_on": "2026-12-15"
+  },
   "universe-e9cf82c5b1fa9ec6c4f9d2c1": {
    "term": "Adafruit ESP32-S2 Feather Development Board",
    "source": "board_universe",
@@ -2841,50 +2934,49 @@
    },
    "closed_on": "2026-12-14"
   },
-  "universe-cc27644eefcc367f73a44763": {
-   "term": "Arduino Nesso-N1",
-   "source": "board_universe",
-   "status": "closed",
+  "fix-d9f7418f5b9e0528ce1f0b4b": {
+   "term": "quote fix adafruit-feather-esp32-s2-tft",
+   "source": "quote_check",
+   "status": "linked",
    "first_seen": "2026-12-13",
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-12-15",
-     "resolution": "abandoned",
-     "work": "universe-cc27644eefcc367f73a44763",
-     "reason": "research window over: no PR in 2 UTC days (started 2026-12-13)"
-    }
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2819"
    ],
-   "linked_work": [],
-   "snapshot": "data/board_universe.json",
-   "universe": {
-    "lead": {
-     "source_key": "pioarduino:arduino_nesso_n1",
-     "entries": [
-      "pioarduino:arduino_nesso_n1"
-     ],
-     "name_hint": "Arduino Nesso-N1",
-     "chip_hint": "esp32-c6",
-     "vendor_hint": "Arduino",
-     "brand": "arduino",
-     "page": "https://store.arduino.cc/products/nesso-n1",
-     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/arduino_nesso_n1.json"
-    },
-    "generated": "2026-09-07",
-    "registry": {
-     "name": "pioarduino boards/*.json",
-     "repo": "pioarduino/platform-espressif32",
-     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
-     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
-     "fetched": "2026-09-07"
-    },
-    "listed_on": "2026-12-13"
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md",
+    "id": "adafruit-feather-esp32-s2-tft",
+    "quotes": [
+     "IPS TFT, 240x135 pixels, ST7789 chipset (vendor:"
+    ],
+    "urls": [
+     "https://www.adafruit.com/product/5300",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/overview",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather",
+     "https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset"
+    ],
+    "report_date": "2026-12-13"
    },
-   "outcome": {
-    "status": "abandoned",
-    "reason": "research window over: no PR in 2 UTC days (started 2026-12-13)"
-   },
-   "closed_on": "2026-12-15"
+   "validation": {
+    "verified_on": "2026-12-14",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "demand-work-executor fix-d9f7418f5b9e0528ce1f0b4b 2026-12-14",
+    "primary_sources": [
+     "https://www.adafruit.com/product/5300",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts"
+    ],
+    "expected_ids": [
+     "adafruit-feather-esp32-s2-tft"
+    ],
+    "notes": "The failing span was not a quote: the inch mark in 1.14\" inside a single-quoted note opened a false double-quoted span. Rewritten as 1.14-inch; the real vendor quote ('bright and colorful display with ST7789 chipset that can be viewed at any angle') PASSes against adafruit.com/product/5300.",
+    "identity_verified": true,
+    "term_key": "quote fix adafruit feather esp32 s2 tft"
+   }
   },
   "universe-47d63a3eb068a9f5db9d85df": {
    "term": "DOIT ESPduino32",
