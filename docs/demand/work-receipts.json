@@ -4284,6 +4284,79 @@
     },
     "reserved_by": "jr/demand_run.py"
    }
+  },
+  {
+   "key": "resolver-bd89e838b9e40c067108c5df",
+   "branch": "jr/research-resolver-bd89e838b9e40c067108c5df",
+   "term": "resolver m5stack download_mode",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-16",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "m5stack",
+    "field": "download_mode",
+    "missing": 13,
+    "records": 20,
+    "boards": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5cardputer",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-core2",
+     "m5stack-fire",
+     "m5stamp-c3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-cplus2"
+    ],
+    "report_date": "2026-12-15"
+   },
+   "candidate": {
+    "term": "resolver m5stack download_mode",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-12-15",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "m5stack",
+     "field": "download_mode",
+     "missing": 13,
+     "records": 20,
+     "boards": [
+      "m5atom-lite",
+      "m5atoms3",
+      "m5atoms3-lite",
+      "m5cardputer",
+      "m5nanoc6",
+      "m5stack-core",
+      "m5stack-core-aws",
+      "m5stack-core2",
+      "m5stack-fire",
+      "m5stamp-c3",
+      "m5stick-c",
+      "m5stick-cplus",
+      "m5stick-cplus2"
+     ],
+     "report_date": "2026-12-15"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-12-15",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
   }
  ]
 }
