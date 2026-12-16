@@ -1,0 +1,90 @@
+{
+ "calls": 7,
+ "errors": 0,
+ "fetched": "2026-12-16",
+ "notes": [],
+ "ref": "main",
+ "repo": "PostHog/DeskHog",
+ "resolved": {
+  "boards": [
+   "adafruit-feather-esp32-s3-reverse-tft"
+  ],
+  "socs": [],
+  "unresolved": [
+   "actions",
+   "c-cpp",
+   "javascript-typescript",
+   "none",
+   "python"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "adafruit_feather_esp32s3_reversetft",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 14,
+   "rank": 2,
+   "soc": null,
+   "token": "adafruit_feather_esp32s3_reversetft",
+   "url": "https://github.com/PostHog/DeskHog/blob/main/platformio.ini#L14"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/codeql.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "actions",
+   "url": "https://github.com/PostHog/DeskHog/blob/main/.github/workflows/codeql.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/codeql.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "none",
+   "url": "https://github.com/PostHog/DeskHog/blob/main/.github/workflows/codeql.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/codeql.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "c-cpp",
+   "url": "https://github.com/PostHog/DeskHog/blob/main/.github/workflows/codeql.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/codeql.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "javascript-typescript",
+   "url": "https://github.com/PostHog/DeskHog/blob/main/.github/workflows/codeql.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/codeql.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "python",
+   "url": "https://github.com/PostHog/DeskHog/blob/main/.github/workflows/codeql.yml"
+  }
+ ]
+}

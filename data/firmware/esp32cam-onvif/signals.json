@@ -1,0 +1,135 @@
+{
+ "calls": 7,
+ "errors": 0,
+ "fetched": "2026-12-16",
+ "notes": [],
+ "ref": "main",
+ "repo": "John-Varghese-EH/ESP32CAM-ONVIF",
+ "resolved": {
+  "boards": [
+   "esp-wrover-kit",
+   "xiao-esp32s3"
+  ],
+  "socs": [
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "custom_esp32_audio_cam",
+   "esp32-s3-devkitc-1",
+   "esp32cam",
+   "esp32dev",
+   "m5stack-core-esp32",
+   "ttgo-t1"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "esp32cam",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 34,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32cam",
+   "url": "https://github.com/John-Varghese-EH/ESP32CAM-ONVIF/blob/main/platformio.ini#L34"
+  },
+  {
+   "extra": {
+    "env": "esp_wrover_kit",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 41,
+   "rank": 2,
+   "soc": null,
+   "token": "esp-wrover-kit",
+   "url": "https://github.com/John-Varghese-EH/ESP32CAM-ONVIF/blob/main/platformio.ini#L41"
+  },
+  {
+   "extra": {
+    "env": "esp_eye",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 45,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/John-Varghese-EH/ESP32CAM-ONVIF/blob/main/platformio.ini#L45"
+  },
+  {
+   "extra": {
+    "env": "m5stack_camera",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 49,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core-esp32",
+   "url": "https://github.com/John-Varghese-EH/ESP32CAM-ONVIF/blob/main/platformio.ini#L49"
+  },
+  {
+   "extra": {
+    "env": "ttgo_t_camera",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 53,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-t1",
+   "url": "https://github.com/John-Varghese-EH/ESP32CAM-ONVIF/blob/main/platformio.ini#L53"
+  },
+  {
+   "extra": {
+    "env": "seeed_xiao_esp32s3_sense",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 61,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/John-Varghese-EH/ESP32CAM-ONVIF/blob/main/platformio.ini#L61"
+  },
+  {
+   "extra": {
+    "env": "freenove_esp32s3_cam",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 65,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/John-Varghese-EH/ESP32CAM-ONVIF/blob/main/platformio.ini#L65"
+  },
+  {
+   "extra": {
+    "env": "esp32s3_eye",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 69,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/John-Varghese-EH/ESP32CAM-ONVIF/blob/main/platformio.ini#L69"
+  },
+  {
+   "extra": {
+    "env": "custom_esp32_audio_cam",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 80,
+   "rank": 2,
+   "soc": null,
+   "token": "custom_esp32_audio_cam",
+   "url": "https://github.com/John-Varghese-EH/ESP32CAM-ONVIF/blob/main/platformio.ini#L80"
+  }
+ ]
+}

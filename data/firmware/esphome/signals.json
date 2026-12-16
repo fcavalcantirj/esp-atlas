@@ -1,7 +1,7 @@
 {
  "calls": 16,
  "errors": 0,
- "fetched": "2026-11-30",
+ "fetched": "2026-12-16",
  "notes": [
   "more than 10 workflows; kept the 10 named build/firmware/release/ci first"
  ],
@@ -89,11 +89,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 289,
+   "line": 291,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L289"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L291"
   },
   {
    "extra": {
@@ -101,11 +101,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 298,
+   "line": 300,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L298"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L300"
   },
   {
    "extra": {
@@ -113,11 +113,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 309,
+   "line": 311,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L309"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L311"
   },
   {
    "extra": {
@@ -125,11 +125,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 319,
+   "line": 321,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L319"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L321"
   },
   {
    "extra": {
@@ -137,11 +137,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 330,
+   "line": 332,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L330"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L332"
   },
   {
    "extra": {
@@ -149,11 +149,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 341,
+   "line": 343,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L341"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L343"
   },
   {
    "extra": {
@@ -161,11 +161,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 354,
+   "line": 356,
    "rank": 2,
    "soc": null,
    "token": "esp32-c3-devkitm-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L354"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L356"
   },
   {
    "extra": {
@@ -173,11 +173,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 364,
+   "line": 366,
    "rank": 2,
    "soc": null,
    "token": "esp32-c3-devkitm-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L364"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L366"
   },
   {
    "extra": {
@@ -185,11 +185,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 374,
+   "line": 376,
    "rank": 2,
    "soc": null,
    "token": "esp32-c3-devkitm-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L374"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L376"
   },
   {
    "extra": {
@@ -197,11 +197,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 385,
+   "line": 387,
    "rank": 2,
    "soc": null,
    "token": "esp32-c3-devkitm-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L385"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L387"
   },
   {
    "extra": {
@@ -209,11 +209,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 398,
+   "line": 400,
    "rank": 2,
    "soc": null,
    "token": "esp32-c6-devkitc-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L398"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L400"
   },
   {
    "extra": {
@@ -221,11 +221,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 409,
+   "line": 411,
    "rank": 2,
    "soc": null,
    "token": "esp32-c6-devkitc-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L409"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L411"
   },
   {
    "extra": {
@@ -233,11 +233,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 422,
+   "line": 424,
    "rank": 2,
    "soc": null,
    "token": "esp32-p4-evboard",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L422"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L424"
   },
   {
    "extra": {
@@ -245,11 +245,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 432,
+   "line": 434,
    "rank": 2,
    "soc": null,
    "token": "esp32-p4-evboard",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L432"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L434"
   },
   {
    "extra": {
@@ -257,11 +257,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 445,
+   "line": 447,
    "rank": 2,
    "soc": null,
    "token": "esp32-s2-kaluga-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L445"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L447"
   },
   {
    "extra": {
@@ -269,11 +269,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 455,
+   "line": 457,
    "rank": 2,
    "soc": null,
    "token": "esp32-s2-kaluga-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L455"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L457"
   },
   {
    "extra": {
@@ -281,11 +281,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 465,
+   "line": 467,
    "rank": 2,
    "soc": null,
    "token": "esp32-s2-kaluga-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L465"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L467"
   },
   {
    "extra": {
@@ -293,11 +293,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 476,
+   "line": 478,
    "rank": 2,
    "soc": null,
    "token": "esp32-s2-kaluga-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L476"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L478"
   },
   {
    "extra": {
@@ -305,11 +305,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 489,
+   "line": 491,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L489"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L491"
   },
   {
    "extra": {
@@ -317,11 +317,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 499,
+   "line": 501,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L499"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L501"
   },
   {
    "extra": {
@@ -329,11 +329,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 509,
+   "line": 511,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L509"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L511"
   },
   {
    "extra": {
@@ -341,11 +341,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 520,
+   "line": 522,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L520"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L522"
   },
   {
    "extra": {
@@ -353,11 +353,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 533,
+   "line": 535,
    "rank": 2,
    "soc": null,
    "token": "rpipico",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L533"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L535"
   },
   {
    "extra": {
@@ -365,11 +365,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 543,
+   "line": 545,
    "rank": 2,
    "soc": null,
    "token": "rpipicow",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L543"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L545"
   },
   {
    "extra": {
@@ -377,11 +377,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 555,
+   "line": 557,
    "rank": 2,
    "soc": null,
    "token": "generic-bk7231n-qfn32-tuya",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L555"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L557"
   },
   {
    "extra": {
@@ -389,11 +389,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 568,
+   "line": 570,
    "rank": 2,
    "soc": null,
    "token": "generic-ln882h",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L568"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L570"
   },
   {
    "extra": {
@@ -401,11 +401,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 579,
+   "line": 581,
    "rank": 2,
    "soc": null,
    "token": "generic-rtl8710bn-2mb-788k",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L579"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L581"
   },
   {
    "extra": {
@@ -413,11 +413,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 590,
+   "line": 592,
    "rank": 2,
    "soc": null,
    "token": "generic-rtl8720cf-2mb-992k",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L590"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L592"
   },
   {
    "extra": {
@@ -425,11 +425,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 601,
+   "line": 603,
    "rank": 2,
    "soc": null,
    "token": "generic-bk7231n-qfn32-tuya",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L601"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L603"
   },
   {
    "extra": {
@@ -437,11 +437,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 616,
+   "line": 618,
    "rank": 2,
    "soc": null,
    "token": "generic-ln882h",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L616"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L618"
   },
   {
    "extra": {
@@ -449,11 +449,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 629,
+   "line": 631,
    "rank": 2,
    "soc": null,
    "token": "generic-rtl8710bn-2mb-788k",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L629"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L631"
   },
   {
    "extra": {
@@ -461,11 +461,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 642,
+   "line": 644,
    "rank": 2,
    "soc": null,
    "token": "generic-rtl8720cf-2mb-992k",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L642"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L644"
   },
   {
    "extra": {
@@ -473,11 +473,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 687,
+   "line": 689,
    "rank": 2,
    "soc": null,
    "token": "adafruit_feather_nrf52840",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L687"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L689"
   },
   {
    "extra": {
@@ -485,11 +485,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 696,
+   "line": 698,
    "rank": 2,
    "soc": null,
    "token": "adafruit_feather_nrf52840",
-   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L696"
+   "url": "https://github.com/esphome/esphome/blob/dev/platformio.ini#L698"
   },
   {
    "extra": {

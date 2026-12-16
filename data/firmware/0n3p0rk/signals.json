@@ -1,0 +1,59 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-12-15",
+ "notes": [],
+ "ref": "vV-5",
+ "repo": "lexilexiko/0N3P0rK",
+ "resolved": {
+  "boards": [
+   "m5cardputer"
+  ],
+  "socs": [],
+  "unresolved": [
+   "Full",
+   "M5Launcher"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "0N3P0rK-v1.4.6-20261212-Full.bin",
+    "release": "v1.4.6"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "Full",
+   "url": "https://github.com/lexilexiko/0N3P0rK/releases/download/v1.4.6/0N3P0rK-v1.4.6-20261212-Full.bin"
+  },
+  {
+   "extra": {
+    "asset": "0N3P0rK-v1.4.6-20261212-M5Launcher.bin",
+    "release": "v1.4.6"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "M5Launcher",
+   "url": "https://github.com/lexilexiko/0N3P0rK/releases/download/v1.4.6/0N3P0rK-v1.4.6-20261212-M5Launcher.bin"
+  },
+  {
+   "extra": {
+    "env": "m5cardputer",
+    "file": "platformio.ini",
+    "product_markers": [
+     "cardputer"
+    ]
+   },
+   "kind": "platformio",
+   "line": 9,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-stamps3",
+   "url": "https://github.com/lexilexiko/0N3P0rK/blob/vV-5/platformio.ini#L9"
+  }
+ ]
+}

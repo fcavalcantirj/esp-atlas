@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-13",
+ "date": "2026-12-16",
  "complete": true,
  "records": [
   {
@@ -272,19 +272,6 @@
    ]
   },
   {
-   "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
-   "id": "waveshare-esp32-s3-touch-lcd-349",
-   "urls": [
-    "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49",
-    "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp"
-   ],
-   "quotes": [
-    "waveshare_touch_lcd_349"
-   ]
-  },
-  {
    "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
    "id": "esp32-c6-devkitc-1__ruview",
    "urls": [
@@ -447,14 +434,27 @@
    "quotes": [
     "*GPIO: Port Input Only"
    ]
+  },
+  {
+   "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
+   "id": "waveshare-esp32-s3-touch-lcd-349",
+   "urls": [
+    "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49",
+    "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp"
+   ],
+   "quotes": [
+    "waveshare_touch_lcd_349"
+   ]
   }
  ],
  "counts": {
   "with_quotes": 91,
   "judged": 91,
-  "fail": 23,
-  "inconclusive": 9,
-  "pages": 387,
-  "pages_read": 362
+  "fail": 22,
+  "inconclusive": 10,
+  "pages": 389,
+  "pages_read": 363
  }
 }
