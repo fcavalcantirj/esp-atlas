@@ -4130,11 +4130,13 @@
    "key": "universe-4332afdbce869345354c8791",
    "branch": "jr/research-universe-4332afdbce869345354c8791",
    "term": "DFRobot Romeo ESP32-S3",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-15",
    "source": "board_universe",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2883"
+   ],
    "universe": {
     "lead": {
      "source_key": "pioarduino:dfrobot_romeo_esp32s3",
@@ -4200,7 +4202,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-12-16"
+   "last_attempt_on": "2026-12-16",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2883"
   },
   {
    "key": "universe-47d63a3eb068a9f5db9d85df",
