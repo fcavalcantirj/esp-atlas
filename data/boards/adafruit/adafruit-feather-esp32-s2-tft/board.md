@@ -27,7 +27,7 @@ io:
     rail_ma_max: 500
 notes:
 - 4 MB flash, 2 MB PSRAM
-- 'Front-mounted color 1.14" IPS TFT, 240x135 pixels, ST7789 chipset (vendor: "bright
+- 'Front-mounted color 1.14-inch IPS TFT, 240x135 pixels, ST7789 chipset (vendor: "bright
   and colorful display with ST7789 chipset that can be viewed at any angle")'
 - LiPoly battery with built-in USB-C charging; LC709203 I2C battery monitor
 - NeoPixel with pin-controlled power; STEMMA QT connector with switchable power; Reset

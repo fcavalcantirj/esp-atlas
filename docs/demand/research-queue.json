@@ -2933,6 +2933,50 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "fix-d9f7418f5b9e0528ce1f0b4b": {
+   "term": "quote fix adafruit-feather-esp32-s2-tft",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2026-12-13",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2819"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md",
+    "id": "adafruit-feather-esp32-s2-tft",
+    "quotes": [
+     "IPS TFT, 240x135 pixels, ST7789 chipset (vendor:"
+    ],
+    "urls": [
+     "https://www.adafruit.com/product/5300",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/overview",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather",
+     "https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset"
+    ],
+    "report_date": "2026-12-13"
+   },
+   "validation": {
+    "verified_on": "2026-12-14",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "demand-work-executor fix-d9f7418f5b9e0528ce1f0b4b 2026-12-14",
+    "primary_sources": [
+     "https://www.adafruit.com/product/5300",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts"
+    ],
+    "expected_ids": [
+     "adafruit-feather-esp32-s2-tft"
+    ],
+    "notes": "The failing span was not a quote: the inch mark in 1.14\" inside a single-quoted note opened a false double-quoted span. Rewritten as 1.14-inch; the real vendor quote ('bright and colorful display with ST7789 chipset that can be viewed at any angle') PASSes against adafruit.com/product/5300.",
+    "identity_verified": true,
+    "term_key": "quote fix adafruit feather esp32 s2 tft"
+   }
   }
  }
 }
