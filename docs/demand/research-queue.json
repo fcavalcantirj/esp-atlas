@@ -2977,6 +2977,61 @@
     "identity_verified": true,
     "term_key": "quote fix adafruit feather esp32 s2 tft"
    }
+  },
+  "universe-47d63a3eb068a9f5db9d85df": {
+   "term": "DOIT ESPduino32",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2026-12-15",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2885"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32doit-espduino",
+     "entries": [
+      "pioarduino:esp32doit-espduino"
+     ],
+     "name_hint": "DOIT ESPduino32",
+     "chip_hint": "esp32",
+     "vendor_hint": "DOIT",
+     "brand": "doit",
+     "page": "http://www.doit.am/",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32doit-espduino.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-15"
+   },
+   "validation": {
+    "verified_on": "2026-12-16",
+    "forbidden_ids": [
+     "doit-espduino",
+     "esp32-doit-devkit-v1"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor (claude-code delegate) run universe-47d63a3eb068a9f5db9d85df 2026-12-16",
+    "primary_sources": [
+     "https://github.com/SmartArduino/SZDOITWiKi/wiki/ESP8266---ESPduino-32",
+     "https://github.com/SmartArduino/ESPboard/blob/master/ESPDUINO-32%E4%BA%A7%E5%93%81%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C.pdf",
+     "https://github.com/SmartArduino/ESPboard/blob/master/ESPduino-32s.pdf",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32doit-espduino.json"
+    ],
+    "expected_ids": [
+     "doit-espduino-32"
+    ],
+    "notes": "DOIT (Shenzhen Doctors of Intelligence & Technology, www.doit.am; wiki.doit.am redirects to the SmartArduino/SZDOITWiKi GitHub wiki) ESPDUINO-32: an ESP32 board compatible with Arduino shields, 66x53x13.5 mm, 5-12 V DC jack, CH340C bridge with auto download. Distinct from DOIT's ESP8266 ESPDuino (doit-espduino, not authored here) and from the DOIT ESP32 DEVKIT V1 (esp32-doit-devkit-v1, already catalogued, a different board). Flash size is not stated by any DOIT page and is omitted.",
+    "identity_verified": true,
+    "term_key": "doit espduino32"
+   }
   }
  }
 }
