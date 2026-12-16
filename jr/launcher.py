@@ -259,6 +259,10 @@ def _last_json(path) -> dict | None:
 
 
 def main(argv=None) -> int:
+    try:    # the daily log is a file: block-buffered, it held 2 lines for the first 1.5 h of a launch (2026-12-16)
+        sys.stdout.reconfigure(line_buffering=True)
+    except (AttributeError, ValueError):
+        pass
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--today", default=datetime.now(timezone.utc).date().isoformat())
