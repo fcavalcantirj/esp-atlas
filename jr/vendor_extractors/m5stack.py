@@ -6,9 +6,17 @@ og:image; each opens with the product's own gallery right under its title and SK
 `<h1 id="basic" data-id="Basic">Basic</h1> <p><span class="product-sku">SKU:K001</span></p><div
 class="carousel-container" …>`, whose first `<img … alt="Preview">` is the product shot. That image is the photo.
 A page with two titles, a gallery that is not the title's, or a first image that is not a preview states no photo.
-The page's PinMap image (a pin diagram) is never the photo. Fixtures: jr/fixtures/vendor_images/SOURCES.md."""
+The page's PinMap image (a pin diagram) is never the photo. Fixtures: jr/fixtures/vendor_images/SOURCES.md.
+
+download_mode (resolver work resolver-bd89e838b9e40c067108c5df, 2026-12-16): the same docs page states how to enter
+download mode in one section of its "Learn" part, a tip box (`<div class="tip-title">Download Mode</div> <div
+class="tip-content">…</div>`, AtomS3) or a heading (`<h3 id="download-mode" …>Download Mode</h3> <p>…</p>`, Cardputer),
+never in one sentence the shared extractor can take (its first sentence runs on from the flattened spec table). The
+section is quoted whole, as the page writes it: a precondition before the button sequence ("Set the side power switch
+… to the OFF position") is part of the instruction. Fixtures: jr/fixtures/doc_resolvers/m5stack/SOURCES.md."""
 from __future__ import annotations
 
+import html
 import re
 
 from vendor_extractors.page_image import attrs, cited_page, image_url
@@ -44,3 +52,41 @@ def extract_photo(raw: str, page_url: str) -> dict | None:
         return None
     photo = image_url(a["src"], page_url, OWN)
     return {"photo": photo} if photo else None
+
+
+# a "Download Mode" section: a tip box titled so (its content block), or a heading so named (up to the next heading)
+_DOWNLOAD_SECTION_RES = (
+    re.compile(r'<div class="tip-title">\s*Download Mode\s*</div>\s*<div class="tip-content">(?P<body>.*?)</div>',
+               re.I | re.S),
+    re.compile(r"<h([2-6])\b[^>]*>\s*Download Mode\s*</h\1>(?P<body>.*?)(?=<h[1-6]\b|<div class=\"tip\"|$)", re.I | re.S),
+)
+# an instruction, not a result: an affirmative engage action (a bare "release" presupposes a hold it never states)
+_ENGAGE_RE = re.compile(r"\b(?:press(?:ing)?|hold(?:ing)?|connect(?:ing)?|plug)\b", re.I)
+_STEPS_MAX = 600
+
+
+def download_mode_page_candidates(fm: dict) -> list[str]:
+    """The one docs.m5stack.com page the board record cites for the whole record (or its download_mode), or []."""
+    return cited_page(fm, _DOC_PAGE_RE, fields=("*", "download_mode"))
+
+
+def _section_text(body: str) -> str | None:
+    """The section's visible text, or None when it holds another block (a nested one would end the match early)."""
+    if re.search(r"<div\b", body, re.I):
+        return None
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"(?s)<[^>]+>", " ", body))).strip()
+    return text or None
+
+
+def extract_download_mode(raw: str, page_url: str) -> dict | None:
+    """{"mode": "manual", "steps": <the page's one Download Mode section, as written>}; None when the page states no
+    such section, one that is not an instruction to enter download mode, or two different ones."""
+    found = set()
+    for pattern in _DOWNLOAD_SECTION_RES:
+        for m in pattern.finditer(raw or ""):
+            text = _section_text(m.group("body"))
+            if text and len(text) <= _STEPS_MAX and "download mode" in text.lower() and _ENGAGE_RE.search(text):
+                found.add(text.rstrip("."))
+            elif text:
+                return None  # a Download Mode section that is not one complete instruction: never pick another
+    return {"mode": "manual", "steps": found.pop()} if len(found) == 1 else None
