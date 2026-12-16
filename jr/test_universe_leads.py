@@ -174,3 +174,15 @@ def test_on_mains_universe_every_lead_is_an_unmatched_pioarduino_product_board_o
                                                              "pioarduino:freenove_esp32_s3_wroom"]
     branded = [x["brand"] is not None for x in state["leads"]]
     assert branded == sorted(branded, reverse=True)                  # every catalog-brand lead comes first
+
+
+def test_the_featheresp32_s2_alias_is_what_takes_it_off_the_leads():
+    """Without its explicit alias (jr/board_aliases.json, 2026-12-16) the entry is a lead: no other rule matches a
+    definition whose page is another board (adafruit.com/product/4769, the Unexpected Maker FeatherS2)."""
+    universe = json.loads((REPO / "data" / "board_universe.json").read_text(encoding="utf-8"))
+    boards = ba.atlas_boards(REPO)
+    aliases = {k: v for k, v in ba.explicit_aliases().items() if k != "pioarduino:featheresp32-s2"}
+    leads = ul.build(universe, boards=boards, aliases=aliases, socs=ul._catalog_socs(REPO),
+                     brands=ul._catalog_brands(REPO, boards))["leads"]
+    assert any("pioarduino:featheresp32-s2" in x["entries"] for x in leads)
+    assert ba.explicit_aliases()["pioarduino:featheresp32-s2"]["atlas_id"] == "adafruit-feather-esp32-s2"
