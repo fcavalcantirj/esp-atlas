@@ -33,7 +33,7 @@ notes:
 - Battery input pads on underside with diode protection for external packs up to 6V;
   no onboard charging circuit
 - 'io.gpio_exposed=20 QUOTED: vendor page states "The ItsyBitsy ESP32 has 20 general
-  purpose ''IO'' pins."'
+  purpose ... pins."'
 - 'io.gpio_free=14 DERIVED, not quoted (SPEC-io-power.md §5.3). Pinouts page gives
   explicit GPIO numbers for all 20 header pins (bottom row: GPIO25/26/4/38/37/36/19/21/22;
   top row: GPIO13/12/14/33/32/7/5/27/15/20/8). Subtracting esp32''s soc.reserved_pins
