@@ -244,7 +244,7 @@ def _quote_candidate(row: dict, report: dict) -> dict | None:
 
 # The whole term is an e-mail or web address (a query that only CONTAINS one, "fnk0104s site:www.freenove.com",
 # still names a product: review BLOCK of #2893).
-_ADDRESS = re.compile(r"(?:[^\s@]+@[^\s@]+\.[^\s@]+|(?:https?://|www\.)\S+)", re.I)
+_ADDRESS = re.compile(r"(?:[^\s@]+@[^\s@]+\.[^\s@]+|(?:https?://|www\.)\S+|(?:[a-z0-9-]+\.)+[a-z]{2,}(?:/\S*)?)", re.I)
 
 
 def _compact(s: str) -> str:
@@ -260,8 +260,9 @@ def answered_search_term(item: dict) -> str | None:
     term = item.get("term") if isinstance(item.get("term"), str) else ""
     if _ADDRESS.fullmatch(term.strip()):
         return "an address, not a product name"
+    page = item.get("landing_page") if isinstance(item.get("landing_page"), str) else ""
     try:
-        parts = [p for p in urlparse(item.get("landing_page") or "").path.split("/") if p]
+        parts = [p for p in urlparse(page).path.split("/") if p]
     except ValueError:                     # an unreadable landing page says nothing (review BLOCK of #2893)
         parts = []
     if len(parts) == 2 and parts[0] == "firmware":

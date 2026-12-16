@@ -330,33 +330,41 @@ def test_the_gsc_term_that_became_a_board_still_qualifies():
     assert demand_broker.answered_search_term({"term": "fnk0104s", "landing_page": None}) is None
 
 
-# Every GSC row of the 7 terms ever admitted, as the committed daily snapshots hold them (docs/demand/2026-*.json): the
-# term, its landing page, and whether it is catalog work. fnk0104s became a board (freenove-fnk0104s); the other six
+# Every GSC row of the 7 terms ever admitted, in the committed daily snapshots up to 2026-12-16 (docs/demand/2026-*.json):
+# (term, landing page) -> (rows, whether it is catalog work). fnk0104s became a board (freenove-fnk0104s); the other six
 # delivered nothing. marauders esp landed on its firmware page until 2026-12-02, then on no page.
-HISTORY = {("fnk0104s", "https://esp-atlas.com/parts/esp32-s3"): True, ("fnk0104s", ""): True,
-           ("term512", "https://esp-atlas.com/firmware/area512"): False,
-           ("keeloq_mfcodes", "https://esp-atlas.com/firmware/flipper-zero-esp32-adv"): False,
-           ("keeloq_mfcodes", "https://esp-atlas.com/firmware/flipper-zero-meets-m5stack-cardputer"): False,
-           ("teamnerdminer@getalby.com", "https://esp-atlas.com/firmware/nerdminer-v2"): False,
-           ("esp c6", "https://esp-atlas.com/parts/esp32-c6"): False,
-           ("esp 32 s31", "https://esp-atlas.com/parts/esp32-s31"): False,
-           ("marauders esp", "https://esp-atlas.com/firmware/esp32marauder"): False, ("marauders esp", ""): True}
+HISTORY = {("fnk0104s", "https://esp-atlas.com/parts/esp32-s3"): (35, True), ("fnk0104s", ""): (2, True),
+           ("term512", "https://esp-atlas.com/firmware/area512"): (34, False),
+           ("keeloq_mfcodes", "https://esp-atlas.com/firmware/flipper-zero-esp32-adv"): (34, False),
+           ("keeloq_mfcodes", "https://esp-atlas.com/firmware/flipper-zero-meets-m5stack-cardputer"): (9, False),
+           ("teamnerdminer@getalby.com", "https://esp-atlas.com/firmware/nerdminer-v2"): (22, False),
+           ("esp c6", "https://esp-atlas.com/parts/esp32-c6"): (13, False),
+           ("esp 32 s31", "https://esp-atlas.com/parts/esp32-s31"): (3, False),
+           ("marauders esp", "https://esp-atlas.com/firmware/esp32marauder"): (6, False),
+           ("marauders esp", ""): (2, True)}
 
 
 def test_every_committed_gsc_row_of_the_admitted_terms_is_judged_as_measured():
-    seen = {}
+    """Each row is judged on its own: a row of a (term, page) judged differently from its siblings, or a row gone, fails."""
+    rows, verdicts = {}, {}
     for path in sorted(DEMAND.glob("2026-*.json")):
+        if path.name[:10] > "2026-12-16":
+            continue                                   # the snapshots measured when this was written
         for item in json.loads(path.read_text(encoding="utf-8")).get("items") or []:
             row = (item.get("term"), item.get("landing_page") or "")
             if row[0] in {t for t, _ in HISTORY} and "gsc" in json.dumps(item.get("source")):
-                seen.setdefault(row, demand_broker.answered_search_term(item) is None)
-    assert seen == HISTORY
+                rows[row] = rows.get(row, 0) + 1
+                verdicts.setdefault(row, set()).add(demand_broker.answered_search_term(item) is None)
+    assert {k: (rows[k], *verdicts[k]) for k in rows if len(verdicts[k]) == 1} == HISTORY
+    assert all(len(v) == 1 for v in verdicts.values()), verdicts
 
 
 @pytest.mark.parametrize("term,page,work", [
     ("fnk0104s site:www.freenove.com", "https://esp-atlas.com/parts/esp32-s3", True),   # names a product, with a site
     ("https://example.com/board", None, False), ("www.example.com", None, False), ("someone@example.com", None, False),
-    ("fnk0104s", "https://[bad", True),                                                 # unreadable page: no verdict
+    ("freenove.com/products/fnk0104s", None, False), ("freenove.com", None, False),     # an address with no scheme
+    ("esp32-s3 n16r8", None, True), ("esp32.c3", None, True), ("nodemcu v1.0", None, True),   # names, not addresses
+    ("fnk0104s", "https://[bad", True), ("fnk0104s", 42, True),                          # unreadable page: no verdict
 ])
 def test_only_a_term_that_is_an_address_is_refused_and_a_bad_page_never_raises(term, page, work):
     assert (demand_broker.answered_search_term({"term": term, "landing_page": page}) is None) is work
