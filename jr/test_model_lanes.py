@@ -735,9 +735,8 @@ def test_the_claude_fallback_reads_a_pretty_printed_verdict_from_its_log(repo, t
 
 def test_the_committed_research_lane_is_claude_first_with_the_coding_cap():
     pol = ml.load_policy()
-    assert [e["provider"] for e in pol["lanes"]["research"]] == ["anthropic", "openai"]
-    assert pol["lanes"]["research"][0]["model"] == "claude-opus-5-5"
-    assert pol["lanes"]["research"][1] == {"provider": "openai", "model": "gpt-6.2-astra", "effort": "high"}
+    # Claude only (2026-12-16): the OpenAI worker's sandbox has no network by design, so it never could research
+    assert pol["lanes"]["research"] == [{"provider": "anthropic", "model": "claude-opus-5-5"}]
     assert pol["max_runs_per_day"]["research"] == pol["max_runs_per_day"]["coding"] == 3
     assert [e["provider"] for e in pol["lanes"]["coding"]] == ["openai", "anthropic"]          # heal: unchanged
 

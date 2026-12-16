@@ -74,6 +74,12 @@ inference availability monitor. Implementation is not activation.
   is never required. The window is
   computed from `started_on`, which main always holds; attempt stamps live on the work branch and
   reach main only with a PR, so a count of attempts would never fire where the broker reads.
+- Research capacity (2026-12-16): since the window burns by the calendar, no class starts an item while
+  `RESEARCH_MAX_LIVE` work items without a PR are live and not exhausted (`jr/research_work.py`). It equals
+  the research lane's runs a day (`jr/providers.json` `max_runs_per_day.research`, 3; a test keeps them
+  equal), so every live item gets a run each day of its window. Measured: on 2026-12-14 six items were live
+  for three Claude runs, and the other three fell to the OpenAI worker, which cannot research. Waiting
+  work stays `new` in the queue and starts when a slot frees; it is checked after each class's own cap.
   `work_record.py launch-state <key>` is the one rule the launcher applies to a receipts file (main's
   or a branch's): `free`, `busy` (a PR, attempted today, or terminal) or `exhausted`.
   A retry needs no hand cleanup: a work branch whose tip is an ancestor of `origin/main` carries no

@@ -388,3 +388,34 @@ def test_a_huge_integer_ranks_without_raising_and_fractions_keep_their_order():
     plan = rw.plan_work(queue(gsc_candidate("a-term", 10.25), gsc_candidate("z-term", 10.75)), [], DAY,
                         remote_complete=True, source_class=rw.CLASS_SEARCH)
     assert plan.work.term == "z-term", plan
+
+
+# --- research capacity: no item starts while the day's research runs are all taken (2026-12-16) -----------------------
+# Measured: on Dec 14 six items were live for three Claude research runs; the other three fell to the OpenAI worker,
+# which has no network by design, and could not succeed. A work item's window burns by the calendar from its start.
+
+def _three_live_and_a_fourth():
+    rows = [candidate(f"model{i}x") for i in range(1, 5)]
+    live = [reserve(c) for c in rows[:3]]                     # started on DAY, no PR: each runs on DAY and D2
+    return rows, live
+
+
+def test_no_new_item_starts_while_the_research_runs_are_all_taken():
+    rows, live = _three_live_and_a_fourth()
+    p = rw.plan_work(queue(*rows), live, D2, remote_complete=True, skip={r["key"] for r in live})
+    assert p.action == "defer" and "research capacity" in p.reason and str(rw.RESEARCH_MAX_LIVE) in p.reason
+
+
+def test_a_live_item_with_a_pr_or_an_exhausted_one_holds_no_research_run():
+    rows, live = _three_live_and_a_fourth()
+    with_pr = [dict(live[0], pr_url="https://github.com/o/r/pull/1")] + live[1:]
+    p = rw.plan_work(queue(*rows), with_pr, D2, remote_complete=True, skip={r["key"] for r in live})
+    assert p.action == "start" and p.work.term == "model4x"
+
+
+def test_the_research_capacity_is_the_research_lane_s_daily_runs():
+    import json
+    from pathlib import Path
+    pol = json.loads((Path(__file__).resolve().parent / "providers.json").read_text(encoding="utf-8"))
+    assert rw.RESEARCH_MAX_LIVE == pol["max_runs_per_day"]["research"]
+    assert [e["provider"] for e in pol["lanes"]["research"]] == ["anthropic"]     # the only provider that can research
