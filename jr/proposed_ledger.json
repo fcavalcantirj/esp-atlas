@@ -2898,6 +2898,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T08:00:59.609747+00:00"
     },
+    "breezedudegs": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "breezedudegs",
+      "pr_ref": null,
+      "reason": "below_floor: 7 stars / 4 forks",
+      "repo": "breezedude/breezedudegs",
+      "repo_id": 1021236065,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
+    },
     "breezybox-cardputer": {
       "evidence_url": "https://github.com/chrisdiana/breezybox-cardputer",
       "id": "breezybox-cardputer",
@@ -7857,6 +7867,16 @@
       "status": "rejected",
       "timestamp": "2026-12-05T03:01:01.081098+00:00"
     },
+    "enmesh": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "enmesh",
+      "pr_ref": null,
+      "reason": "below_floor: 11 stars / 2 forks",
+      "repo": "redengin/enmesh",
+      "repo_id": 1177491744,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
+    },
     "ens160-aht21": {
       "evidence_url": "https://github.com/b0rxx/ens160-aht21",
       "id": "ens160-aht21",
@@ -11040,6 +11060,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T09:00:59.673021+00:00"
     },
+    "esphome-lora-sx126x": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "esphome-lora-sx126x",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "paulschulz/esphome-lora-sx126x",
+      "repo_id": 717282988,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
+    },
     "esphome-p1": {
       "expires": "2027-01-14T14:00:59.739853+00:00",
       "id": "esphome-p1",
@@ -11405,6 +11435,16 @@
       "repo_id": 487018565,
       "status": "rejected",
       "timestamp": "2026-12-15T18:00:59.970033+00:00"
+    },
+    "ezlorawan": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "ezlorawan",
+      "pr_ref": null,
+      "reason": "below_floor: 12 stars / 6 forks",
+      "repo": "rgot-org/ezlorawan",
+      "repo_id": 791326129,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
     },
     "f30-eth-adapter": {
       "expires": "2027-01-14T20:00:59.543409+00:00",
@@ -13209,6 +13249,16 @@
       "status": "seen",
       "timestamp": "2026-11-19T09:00:33.766355+00:00"
     },
+    "heltec-board-development-notes": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "heltec-board-development-notes",
+      "pr_ref": null,
+      "reason": "below_floor: 6 stars / 0 forks",
+      "repo": "paulschulz/heltec-board-development-notes",
+      "repo_id": 592126182,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
+    },
     "heltec-esp32": {
       "expires": "2027-01-04T05:01:10.868321+00:00",
       "id": "heltec-esp32",
@@ -13228,6 +13278,16 @@
       "repo": "ropg/heltec_esp32_lora_v3",
       "status": "rejected",
       "timestamp": "2026-12-11T01:00:59.750325+00:00"
+    },
+    "heltec-esp32-lorawan": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "heltec-esp32-lorawan",
+      "pr_ref": null,
+      "reason": "below_floor: 12 stars / 3 forks",
+      "repo": "eiannone/heltec_esp32_lorawan",
+      "repo_id": 574627130,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
     },
     "heltec-wifikit32-dht-monitor": {
       "expires": "2027-01-11T14:01:07.316868+00:00",
@@ -14351,6 +14411,16 @@
       "repo_id": 747672366,
       "status": "rejected",
       "timestamp": "2026-12-15T08:01:00.070145+00:00"
+    },
+    "iown-homecontrol": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "iown-homecontrol",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "velocet/iown-homecontrol",
+      "repo_id": 505820006,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
     },
     "ip-rotator": {
       "expires": "2027-01-11T22:00:59.636374+00:00",
@@ -23756,6 +23826,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T08:00:59.609747+00:00"
     },
+    "longfi-arduino-legacy": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "longfi-arduino-legacy",
+      "pr_ref": null,
+      "reason": "below_floor: 7 stars / 3 forks",
+      "repo": "helium/longfi-arduino-legacy",
+      "repo_id": 202444896,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
+    },
     "lora-aprs-flasher": {
       "expires": "2027-01-11T09:00:59.697452+00:00",
       "id": "lora-aprs-flasher",
@@ -23775,6 +23855,16 @@
       "repo": "richonguzman/lora_aprs_igate",
       "status": "rejected",
       "timestamp": "2026-12-11T01:00:59.750325+00:00"
+    },
+    "lora-aprs-tracker": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "lora-aprs-tracker",
+      "pr_ref": null,
+      "reason": "evidence_check: named: the source never names esp32-c3-devkitm-1",
+      "repo": "richonguzman/lora_aprs_tracker",
+      "repo_id": 646915306,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
     },
     "lora-flasher": {
       "expires": "2027-01-11T01:00:59.728739+00:00",
@@ -23871,6 +23961,15 @@
       "repo_id": 1087705049,
       "status": "rejected",
       "timestamp": "2026-12-12T11:01:00.254038+00:00"
+    },
+    "lorasa": {
+      "evidence_url": "https://github.com/Genaker/LoraSA",
+      "id": "lorasa",
+      "pr_ref": null,
+      "repo": "genaker/lorasa",
+      "repo_id": 832383077,
+      "status": "proposed",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
     },
     "loratncx-site": {
       "expires": "2027-01-15T14:01:00.364447+00:00",
@@ -28299,6 +28398,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T05:01:01.324868+00:00"
     },
+    "micropython-reticulum": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "micropython-reticulum",
+      "pr_ref": null,
+      "reason": "already_catalogued: varna9000/micropython-reticulum is already in the atlas",
+      "repo": "varna9000/micropython-reticulum",
+      "repo_id": 1164557152,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
+    },
     "micropythonlibs": {
       "expires": "2027-01-04T07:00:59.454413+00:00",
       "id": "micropythonlibs",
@@ -28937,6 +29046,16 @@
       "repo_id": 769411347,
       "status": "rejected",
       "timestamp": "2026-12-16T09:00:59.673021+00:00"
+    },
+    "multi-lora": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "multi-lora",
+      "pr_ref": null,
+      "reason": "below_floor: 8 stars / 2 forks",
+      "repo": "luciorp/multi-lora",
+      "repo_id": 365868866,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
     },
     "multiband6-esp32-atomicbeacon": {
       "expires": "2027-01-13T08:00:59.938755+00:00",
@@ -32449,7 +32568,7 @@
       "timestamp": "2026-12-11T00:00:59.863436+00:00"
     },
     "radio-lxst": {
-      "expires": "2027-02-13T22:00:59.689219+00:00",
+      "expires": "2027-02-14T16:00:59.806344+00:00",
       "history": [
         {
           "expires": "2027-02-12T20:00:59.691790+00:00",
@@ -32473,6 +32592,29 @@
           },
           "status": "rejected",
           "timestamp": "2026-12-14T20:00:59.691790+00:00"
+        },
+        {
+          "expires": "2027-02-13T22:00:59.689219+00:00",
+          "id": "radio-lxst",
+          "pr_ref": null,
+          "reason": "needs_review_target: release_bin: radio-lxst-1.0-cardputer-flash.bin needs review: merged flash image: a 3-segment image at 0x0, then a partition table at 0x8000 (bootloader + partition table + app), not an app image",
+          "repo": "fr33n0w/radio-lxst",
+          "repo_id": 1462835212,
+          "review": {
+            "evidence": {
+              "downloads": 0,
+              "editorial_home": null,
+              "forks": 0,
+              "source": "2026-12-14T20:17:26Z",
+              "stars": 30
+            },
+            "evidence_rev": "c0767473e117",
+            "outcome": "raised",
+            "pr_ref": null,
+            "raised_at": "2026-12-15T22:00:59.689219+00:00"
+          },
+          "status": "rejected",
+          "timestamp": "2026-12-15T22:00:59.689219+00:00"
         }
       ],
       "id": "radio-lxst",
@@ -32485,16 +32627,16 @@
           "downloads": 0,
           "editorial_home": null,
           "forks": 0,
-          "source": "2026-12-14T20:17:26Z",
-          "stars": 30
+          "source": "2026-12-16T14:28:56Z",
+          "stars": 31
         },
-        "evidence_rev": "c0767473e117",
+        "evidence_rev": "2dd08ff9bb65",
         "outcome": "raised",
         "pr_ref": null,
-        "raised_at": "2026-12-15T22:00:59.689219+00:00"
+        "raised_at": "2026-12-16T16:00:59.806344+00:00"
       },
       "status": "rejected",
-      "timestamp": "2026-12-15T22:00:59.689219+00:00"
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
     },
     "radio-mundial": {
       "expires": "2027-01-13T15:00:59.734925+00:00",
@@ -49955,6 +50097,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T07:00:59.652120+00:00"
     },
+    "rsgb-hab-lora-aprs-tracker": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "rsgb-hab-lora-aprs-tracker",
+      "pr_ref": null,
+      "reason": "below_floor: 7 stars / 4 forks",
+      "repo": "g1jks/rsgb-hab-lora_aprs_tracker",
+      "repo_id": 1023749867,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
+    },
     "rsvp": {
       "expires": "2027-01-15T03:00:59.786583+00:00",
       "id": "rsvp",
@@ -50683,6 +50835,16 @@
       "status": "rejected",
       "timestamp": "2026-12-14T06:01:01.092176+00:00"
     },
+    "shared-stuff": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "shared-stuff",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "robert-hh/shared-stuff",
+      "repo_id": 66394056,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
+    },
     "shark-bait-add-on-bruce-firmware-m5stack": {
       "expires": "2027-01-13T14:00:59.730685+00:00",
       "id": "shark-bait-add-on-bruce-firmware-m5stack",
@@ -51058,6 +51220,16 @@
       "repo_id": 627956007,
       "status": "rejected",
       "timestamp": "2026-12-16T00:00:59.663304+00:00"
+    },
+    "sleepylora": {
+      "expires": "2027-01-15T16:00:59.806344+00:00",
+      "id": "sleepylora",
+      "pr_ref": null,
+      "reason": "below_floor: 24 stars / 3 forks",
+      "repo": "hootie81/sleepylora",
+      "repo_id": 994216962,
+      "status": "rejected",
+      "timestamp": "2026-12-16T16:00:59.806344+00:00"
     },
     "slotcar": {
       "expires": "2027-01-04T08:00:59.383858+00:00",
@@ -57020,6 +57192,7 @@
     "braniganmatthew/marchvr": "marchvr",
     "bravelink-inc/tab5-pocket-dictionary": "tab5-pocket-dictionary",
     "breazile/mandoputer": "mandoputer",
+    "breezedude/breezedudegs": "breezedudegs",
     "brent-a/mcsim": "repo-note:brent-a/mcsim",
     "brettdottech/info-orbs-flasher": "info-orbs-flasher",
     "brian-sheldon/emu-sys": "emu-sys",
@@ -57623,6 +57796,7 @@
     "eggsactly/arduino-wardriving": "repo-note:eggsactly/arduino-wardriving",
     "egokitek/tinycorder": "repo-note:egokitek/tinycorder",
     "ehippy/magtaggithub": "magtaggithub",
+    "eiannone/heltec_esp32_lorawan": "heltec-esp32-lorawan",
     "eiichiroito/m5stickcuartudpbridge": "m5stickcuartudpbridge",
     "einglis/hat": "hat",
     "einoko/tomato32": "repo-note:einoko/tomato32",
@@ -57906,6 +58080,7 @@
     "fuzzsociety/usbstackfuzz": "usbstackfuzz",
     "fwz233-re/m5claw": "m5claw",
     "g-hostproxy/cardputerremote": "cardputerremote",
+    "g1jks/rsgb-hab-lora_aprs_tracker": "rsgb-hab-lora-aprs-tracker",
     "g3gg0/esp32_crsfsniffer": "esp32-crsfsniffer",
     "g3nosss/ar3s-ide.v2": "ar3s-ide-v2",
     "g4lile0/esp32-wifi-hash-monster": "esp32-wifi-hash-monster",
@@ -57953,6 +58128,7 @@
     "gekkekoe/esphome-ecodan-hp": "esphome-ecodan-hp",
     "gemi254/plantstatus-lilygo-ttgo-higrow": "repo-note:gemi254/plantstatus-lilygo-ttgo-higrow",
     "gemmayclee-droid/papers3weather-calendar": "papers3weather-calendar",
+    "genaker/lorasa": "lorasa",
     "genbs/reactive-leds": "reactive-leds",
     "generaldussduss/poseidon": "poseidon",
     "generaldussduss/poseidon-tembed": "poseidon-tembed",
@@ -58141,6 +58317,7 @@
     "heet434/vruksh.aiot": "vruksh-aiot",
     "heishamon/heishamon": "repo-note:heishamon/heishamon",
     "helios-pulse/heliopulse-releases": "heliopulse-releases",
+    "helium/longfi-arduino-legacy": "longfi-arduino-legacy",
     "helloruru/ruru-reader-papers3": "ruru-reader-papers3",
     "hellz0wnzj00/hellzgate": "repo-note:hellz0wnzj00/hellzgate",
     "hellz0wnzj00/hellzgate-espnow-cluster": "repo-note:hellz0wnzj00/hellzgate-espnow-cluster",
@@ -58211,6 +58388,7 @@
     "homieiot/homie-esp8266": "repo-note:homieiot/homie-esp8266",
     "hongxin/m5paper-shizi": "m5paper-shizi",
     "honoz/espauto": "repo-note:honoz/espauto",
+    "hootie81/sleepylora": "sleepylora",
     "horseyofcoursey/ember": "ember",
     "horvathgergo/esp32c6-for-fornuftig": "repo-note:horvathgergo/esp32c6-for-fornuftig",
     "horvathgergo/esp32c6-for-uppatvind": "repo-note:horvathgergo/esp32c6-for-uppatvind",
@@ -59903,6 +60081,7 @@
     "lucetre-snu/theremini": "repo-note:lucetre-snu/theremini",
     "lucidvr/lucidgloves": "repo-note:lucidvr/lucidgloves",
     "luciegantois/socotels63": "repo-note:luciegantois/socotels63",
+    "luciorp/multi-lora": "multi-lora",
     "luco-dev/ti_es_keypad_screen_package": "ti-es-keypad-screen-package",
     "ludable/pumpbug": "pumpbug",
     "luisllamasbinaburo/esp32-agentgarden": "esp32-agentgarden",
@@ -60708,6 +60887,8 @@
     "paullagier/pala-one-firmware": "pala-one-firmware",
     "paulrenzi/tripwire": "tripwire",
     "paulrenzi/tripwire-firmware": "tripwire-firmware",
+    "paulschulz/esphome-lora-sx126x": "esphome-lora-sx126x",
+    "paulschulz/heltec-board-development-notes": "heltec-board-development-notes",
     "paulschulze1337/m5stack-device-tests": "repo-note:paulschulze1337/m5stack-device-tests",
     "paulstoffregen/coremark": "coremark",
     "paulstoffregen/rsa_signature_speed": "rsa-signature-speed",
@@ -60974,6 +61155,7 @@
     "recrof/nrf_dfu_py": "repo-note:recrof/nrf_dfu_py",
     "red77290/arcadematrix": "arcadematrix",
     "redakker/blecker": "blecker",
+    "redengin/enmesh": "enmesh",
     "redredred777/cinevocab": "cinevocab",
     "reef-pi/reef-pi": "repo-note:reef-pi/reef-pi",
     "reinhardjesolowitz24/esp32-shelly-zendure-monitor": "repo-note:reinhardjesolowitz24/esp32-shelly-zendure-monitor",
@@ -61006,6 +61188,7 @@
     "reyesdiego89/waves-cobalt-saphira": "repo-note:reyesdiego89/waves-cobalt-saphira",
     "reynico/arduino-wardriving": "repo-note:reynico/arduino-wardriving",
     "reytian/pocketpedia": "pocketpedia",
+    "rgot-org/ezlorawan": "ezlorawan",
     "rguisantos/pixgate": "pixgate",
     "rhaidiz/dribble": "repo-note:rhaidiz/dribble",
     "rhlavienka/esp32h2_zigbee_dual_thermometer": "repo-note:rhlavienka/esp32h2_zigbee_dual_thermometer",
@@ -61015,6 +61198,7 @@
     "richonguzman/lora-igate-web-flasher": "lora-igate-web-flasher",
     "richonguzman/lora-tracker-web-flasher": "lora-tracker-web-flasher",
     "richonguzman/lora_aprs_igate": "lora-aprs-igate",
+    "richonguzman/lora_aprs_tracker": "lora-aprs-tracker",
     "rickykimani/wf_test": "wf-test",
     "rikerzhu/papercolor-assistant.git": "papercolor-assistant",
     "rikodev/litescope": "repo-note:rikodev/litescope",
@@ -61040,6 +61224,7 @@
     "rmk-rs/rmk": "repo-note:rmk-rs/rmk",
     "robdobsn/wordywatch": "wordywatch",
     "roberben/mixer32": "mixer32",
+    "robert-hh/shared-stuff": "shared-stuff",
     "robertklofgren/cardelbrot": "cardelbrot",
     "robertmoro/7colorepaperphotoframe": "repo-note:robertmoro/7colorepaperphotoframe",
     "robertod91/slotcar": "slotcar",
@@ -61993,6 +62178,7 @@
     "vanzt/z80-4-m5cardputer": "z80-4-m5cardputer",
     "vapmuz/mocktastic": "repo-note:vapmuz/mocktastic",
     "varien199x/cocoon": "repo-note:varien199x/cocoon",
+    "varna9000/micropython-reticulum": "micropython-reticulum",
     "varna9000/reticulum-tdeck": "reticulum-tdeck",
     "vasmarfas/universal-ambient-light": "repo-note:vasmarfas/universal-ambient-light",
     "vbart/meshcoretel-firmware": "repo-note:vbart/meshcoretel-firmware",
@@ -62003,6 +62189,7 @@
     "vegueta-1/ps3-rapidfire-esp32c3": "ps3-rapidfire-esp32c3",
     "vegueta-1/ps4-webkitty-v2-offline-jailbreak-server-esp32-s3": "ps4-webkitty-v2-offline-jailbreak-server",
     "vegzizreal/slayerv-games": "slayerv-games",
+    "velocet/iown-homecontrol": "iown-homecontrol",
     "venom57/magtag-weather": "magtag-weather",
     "veryniubia/stick-arcade": "stick-arcade",
     "vhuynen/cubecell-ab01-lorawan-helium-mailbox-notifier": "repo-note:vhuynen/cubecell-ab01-lorawan-helium-mailbox-notifier",
