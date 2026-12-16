@@ -471,6 +471,23 @@ def test_the_launcher_starts_its_relay_passes_after_its_items_and_on_a_day_with_
     assert order == [("run", k) for k, _ in items] + [("passes", repo)]
 
 
+def test_each_line_reaches_the_log_when_it_is_printed(repo, monkeypatch):
+    """2026-12-16: the daily log is a file, so stdout was block-buffered and the log held 2 lines for the first 1.5 h
+    of a launch. Every line must be in the file before the next item starts."""
+    import io
+    import sys
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="utf-8", line_buffering=False))
+    for k in ("JR_EXEC_CLONE", "JR_DELEGATE", "JR_DELEGATE_PYTHON"):
+        monkeypatch.setenv(k, str(repo) if k == "JR_EXEC_CLONE" else "x")
+    monkeypatch.setattr(launcher, "decide", lambda *a, **kw: ([("k1", "jr/research-k1")], ["eligible:", "k1 jr/research-k1"]))
+    seen = []
+    monkeypatch.setattr(launcher, "run_one", lambda clone, key, *a: seen.append(raw.getvalue().decode()) or {"key": key})
+    monkeypatch.setattr(launcher, "start_passes", lambda clone, **kw: 4242)
+    assert launcher.main(["--today", "2026-12-16"]) == 0
+    assert "k1 jr/research-k1" in seen[0]
+
+
 def test_a_dry_run_never_relays(repo, monkeypatch):
     monkeypatch.setenv("JR_EXEC_CLONE", str(repo))
     monkeypatch.setattr(launcher, "decide", lambda *a, **kw: ([], []))
