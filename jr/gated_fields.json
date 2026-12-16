@@ -5,6 +5,7 @@
     "download_mode",
     "getting_started",
     "dimensions_mm",
-    "images"
+    "images",
+    "platformio_definitions"
   ]
 }

@@ -18,7 +18,10 @@ Only fields under the gate (BACKFILL_FIELDS) may be ADDED, each with its own new
 change (an existing value, the body, an ungated field, an altered citation) fails. The PRE-change board is
 handed to Jr's own resolver (jr/board_backfill.backfill_board, write=False) from this trusted checkout, and
 every added value and its cited URL must equal what the resolver derives now from the live page; the page's
-sha256 is printed. An unreadable page is INCONCLUSIVE.
+sha256 is printed. An unreadable page is INCONCLUSIVE. `platformio_definitions` (2026-12-16) is the one gated field
+no page grounds: this checkout's linker (jr/platformio_link.derive) re-derives it on MAIN's catalog (--state-root), so
+the PR never supplies its own evidence, from the pinned registry tarballs (their sha256 printed), and its citations
+must be exactly the manifests the linker cites; unreadable tarballs are INCONCLUSIVE.
 
 Verdicts: PASS (all hold) · FAIL (any differs) · INCONCLUSIVE (a source could not be read; never a pass).
 Exit 0 only when every checked recipe PASSes; 1 on any FAIL; 3 on INCONCLUSIVE without FAIL.
@@ -103,6 +106,9 @@ def check_recipe(recipe: dict, firmware: dict, catalog: dict, http, platform_ind
 # The trusted gate reads its human-only file itself (2026-11-28): never through the producer module, which a
 # machine-merged PR may change. The producer reads the same file (jr/board_backfill.GATED_FIELDS).
 BACKFILL_FIELDS = tuple(json.loads((REPO / "jr" / "gated_fields.json").read_text(encoding="utf-8"))["fields"])
+# The one gated field no vendor page grounds (2026-12-16): the linker (jr/platformio_link.py) re-derives it from MAIN's
+# catalog (`data_dir`) and the pinned registry manifests, one citation per manifest it links.
+PIO_FIELD = "platformio_definitions"
 
 
 def _photo_claim(fb: dict, fh: dict) -> bool:
@@ -119,14 +125,18 @@ def added_fields(fb: dict, fh: dict) -> list:
 
 
 def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, today: str,
-                         rederive_main=None) -> dict | None:
+                         rederive_main=None, manifests=None) -> dict | None:
     """The backfill verdict for one board.md change, or None when it adds no gated field (not a backfill claim). The
     verdict's `fields` are the gated fields it judged.
 
     This checkout's resolver (the tag, in CI) is the authority for every field it re-derives. A gated field it OMITS (an
     extractor the tag does not hold yet) is re-derived by `rederive_main(base_text)` (main's resolver, main_rederiver)
     when one is given, and passes only on main's value AND citation (2026-12-12: "ALL MUST BE AUTONOMOUS"; a new
-    extractor's values no longer wait for a person to move the tag). Main is never asked about a field the tag covers."""
+    extractor's values no longer wait for a person to move the tag). Main is never asked about a field the tag covers.
+
+    `platformio_definitions` (PIO_FIELD) is re-derived by this checkout's linker on `data_dir`, main's catalog, so the
+    evidence is main's records, never the PR's; its citations are exactly the manifests the linker cites, in order.
+    `manifests` (tests) replaces the pinned tarballs; unreadable manifests are INCONCLUSIVE, never a PASS."""
     import hashlib
     import board_backfill
     from esp_atlas_core.frontmatter import parse_frontmatter_text
@@ -153,8 +163,35 @@ def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, 
     extra = src_h[len(src_b):]
     if src_h[:len(src_b)] != src_b:
         reasons.append("an existing citation was altered or removed")
-    if sorted(str(s.get("field")) for s in extra) != sorted(gated):
+    vendor = [f for f in gated if f != PIO_FIELD]
+    pio, pio_sources = None, {}
+    if PIO_FIELD in gated:
+        import platformio_link
+        try:
+            m = manifests
+            if m is None:
+                m, pio_sources = platformio_link.fetch_cached()
+        except platformio_link.Unreadable as e:
+            return {"verdict": FAIL if reasons else INCONCLUSIVE, "id": rid, "fields": gated,
+                    "reasons": reasons + [f"{PIO_FIELD}: registry manifests unreadable: {e}"]}
+        pio = platformio_link.derive(rid, Path(data_dir), m) or ([], [])
+    n_pio = (len(pio[1]) or sum(1 for s in extra if s.get("field") == PIO_FIELD)) if pio is not None else 0
+    if sorted(str(s.get("field")) for s in extra) != sorted(vendor + [PIO_FIELD] * n_pio):
         reasons.append(f"citations added ({[s.get('field') for s in extra]}) do not match the fields added ({gated})")
+    if pio is not None:
+        entries, urls = pio
+        if not entries:
+            reasons.append(f"{PIO_FIELD}: the re-derivation omits it (the linker links no definition to {rid} on "
+                           "main's catalog)")
+        else:
+            if fh.get(PIO_FIELD) != entries:
+                reasons.append(f"{PIO_FIELD}: recorded {fh.get(PIO_FIELD)!r} differs from the re-derived {entries!r}")
+            cited = [s.get("url") for s in extra if s.get("field") == PIO_FIELD]
+            if cited != urls:
+                reasons.append(f"{PIO_FIELD}: cited {cited} are not the linker's manifests {urls}")
+        notes += [f"source sha256 {h} {u}" for u, h in sorted(pio_sources.items())]
+    if not vendor:
+        return {"verdict": FAIL if reasons else PASS, "id": rid, "fields": gated, "reasons": reasons + notes}
     hashes = {}
 
     def fetch_rec(url):
@@ -168,12 +205,12 @@ def check_board_backfill(base_text: str, head_text: str, data_dir: Path, fetch, 
         entry = board_backfill.backfill_board(path, Path(data_dir), fetch_rec, today, write=False)
     values = entry.get("values") or {}
     unread = entry.get("status") == "skipped" and not hashes
-    main = rederive_main(base_text) if rederive_main is not None and any(f not in values for f in gated) else None
+    main = rederive_main(base_text) if rederive_main is not None and any(f not in values for f in vendor) else None
     main_values = (main.get("values") if isinstance(main, dict) and isinstance(main.get("values"), dict) else None) or {}
-    if unread and not any(f in main_values for f in gated):
+    if unread and not any(f in main_values for f in vendor):
         return {"verdict": INCONCLUSIVE, "id": rid, "fields": gated,
                 "reasons": [f"source unreadable: {entry.get('reason') or entry.get('url')}"]}
-    for f in gated:
+    for f in vendor:
         src = entry
         if f not in values and f in main_values:
             src = main

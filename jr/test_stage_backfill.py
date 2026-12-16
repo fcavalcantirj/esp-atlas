@@ -304,7 +304,9 @@ def test_the_stage_publishes_exactly_the_fields_the_trusted_gate_re_derives():
     repo = Path(__file__).resolve().parent.parent
     sys.path[:0] = [str(repo / "scripts"), str(repo / "apps" / "core" / "src")]
     import check_claims
-    assert set(stage_backfill.PUBLISHED_FIELDS) == set(check_claims.BACKFILL_FIELDS)
+    # platformio_definitions (2026-12-16): the gate re-derives it first; its writer joins this stage only once the
+    # jr-trusted tag holds that gate (SPEC-board-backfill-vendors "Amendment 2026-12-16", "The order").
+    assert set(stage_backfill.PUBLISHED_FIELDS) == set(check_claims.BACKFILL_FIELDS) - {check_claims.PIO_FIELD}
 
 
 def test_the_stage_publishes_a_photo_under_an_existing_pinout_and_the_gate_re_derives_it(tmp_path):
