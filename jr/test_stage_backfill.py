@@ -304,9 +304,8 @@ def test_the_stage_publishes_exactly_the_fields_the_trusted_gate_re_derives():
     repo = Path(__file__).resolve().parent.parent
     sys.path[:0] = [str(repo / "scripts"), str(repo / "apps" / "core" / "src")]
     import check_claims
-    # platformio_definitions (2026-12-16): the gate re-derives it first; its writer joins this stage only once the
-    # jr-trusted tag holds that gate (SPEC-board-backfill-vendors "Amendment 2026-12-16", "The order").
-    assert set(stage_backfill.PUBLISHED_FIELDS) == set(check_claims.BACKFILL_FIELDS) - {check_claims.PIO_FIELD}
+    # platformio_definitions (2026-12-16) is written by the stage's linker, not by a vendor page
+    assert set(stage_backfill.PUBLISHED_FIELDS) | {stage_backfill.LINKED_FIELD} == set(check_claims.BACKFILL_FIELDS)
 
 
 def test_the_stage_publishes_a_photo_under_an_existing_pinout_and_the_gate_re_derives_it(tmp_path):
@@ -336,3 +335,139 @@ def test_the_stage_publishes_a_photo_under_an_existing_pinout_and_the_gate_re_de
     assert fm["images"]["pinout"].endswith("Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115")
     verdict = check_claims.check_board_backfill(base, (tmp_path / rel).read_text(), repo / "data", fetch, "2026-12-05")
     assert verdict is not None and verdict["verdict"] == check_claims.PASS, verdict
+
+
+# --- the board -> PlatformIO definition links (2026-12-16, part B of SPEC-board-backfill-vendors "Amendment 2026-12-16")
+
+import hashlib  # noqa: E402
+import io  # noqa: E402
+import shutil  # noqa: E402
+import tarfile  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import platformio_link  # noqa: E402
+
+PRODUCT = "https://acme.example/products/acme-s3"
+
+
+def _tarball(manifests: dict) -> bytes:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as t:
+        for did, raw in manifests.items():
+            info = tarfile.TarInfo(f"platform-espressif32-x/boards/{did}.json")
+            info.size = len(raw)
+            t.addfile(info, io.BytesIO(raw))
+    return buf.getvalue()
+
+
+def _registry(defs: dict):
+    """A fake getter: both lineages' tarballs hold `defs` ({definition id: product url}); it counts its calls."""
+    tgz = _tarball({d: json_bytes(u) for d, u in defs.items()})
+    calls = []
+    def get(url):
+        calls.append(url)
+        return tgz
+    get.calls = calls
+    return get
+
+
+def json_bytes(url):
+    import json
+    return json.dumps({"url": url, "build": {"mcu": "esp32s3"}}).encode()
+
+
+def _acme(root, bid, urls, extra=""):
+    d = root / "data" / "boards" / "acme" / bid
+    d.mkdir(parents=True)
+    src = "".join(f"- field: '*'\n  url: {u}\n  verified: '2026-01-01'\n" for u in urls)
+    (d / "board.md").write_text(f"---\nid: {bid}\ntype: board\nbrand: acme\nname: {bid}\nsoc: esp32-s3\n{extra}"
+                                f"sources:\n{src}---\n\nBody.\n", encoding="utf-8")
+    return d / "board.md"
+
+
+def _gate(base_root, rel, head_text, get):
+    import sys
+    repo = Path(__file__).resolve().parent.parent
+    sys.path[:0] = [str(repo / "scripts"), str(repo / "apps" / "core" / "src")]
+    import check_claims
+    manifests, _ = platformio_link.fetch(get)
+    return check_claims.check_board_backfill((base_root / rel).read_text(encoding="utf-8"), head_text,
+                                             base_root / "data", lambda u: {"ok": False, "status": 404}, "2026-12-16",
+                                             manifests=manifests)
+
+
+def test_the_stage_links_a_board_with_evidence_and_the_trusted_gate_re_derives_it(tmp_path):
+    main = tmp_path / "main"
+    _acme(main, "acme-s3", [PRODUCT])
+    tick_root = tmp_path / "tick"
+    shutil.copytree(main, tick_root)
+    get = _registry({"acme_s3": PRODUCT})
+    res = stage_backfill.run(Ctx(tick_root), budget=0, link_get=get)
+    rel = "data/boards/acme/acme-s3/board.md"
+    assert res.paths == [rel] and res.counts["linked"] == 1 and "linked 1" in res.summary
+    assert len(get.calls) == len(platformio_link.LINEAGES)                    # one tarball per lineage
+    head = (tick_root / rel).read_text(encoding="utf-8")
+    assert _gate(main, rel, head, get)["verdict"] == "PASS"
+    assert _gate(main, rel, board_backfill.gated_only((main / rel).read_text(encoding="utf-8"), head), get)["verdict"] == "PASS"
+
+
+def test_links_are_planned_on_the_catalog_the_tick_found_never_on_its_own_vendor_writes(tmp_path, monkeypatch):
+    """A vendor write this tick that cites the product page is evidence main does not hold yet: the gate would omit
+    the link, so the stage must not write it."""
+    _acme(tmp_path, "acme-s3", ["https://acme.example/docs"])
+    monkeypatch.setattr(board_backfill, "VENDOR_DOC_RESOLVERS", {**board_backfill.VENDOR_DOC_RESOLVERS, "acme": lambda *a: []})
+    def fake_bb(path, data_root, fetch, today, write=True, fields=None):
+        text = path.read_text(encoding="utf-8").replace("sources:\n", f"usb_serial: native\nsources:\n", 1)
+        path.write_text(text.replace("---\n\nBody.", f"- field: usb_serial\n  url: {PRODUCT}\n  verified: '2026-12-16'\n---\n\nBody.", 1))
+        return {"board_id": path.parent.name, "status": "backfilled", "written": ["usb_serial"], "omitted": []}
+    monkeypatch.setattr(board_backfill, "backfill_board", fake_bb)
+    monkeypatch.setattr(stage_backfill, "_needs_work", lambda p: True)
+    res = stage_backfill.run(Ctx(tmp_path), budget=1, link_get=_registry({"acme_s3": PRODUCT}))
+    assert res.counts["linked"] == 0 and res.counts["filled"] == 1
+    assert "platformio_definitions" not in (tmp_path / "data/boards/acme/acme-s3/board.md").read_text(encoding="utf-8")
+
+
+def test_a_tick_links_at_most_link_per_tick_boards_and_never_one_already_linked(tmp_path):
+    n = stage_backfill.LINK_PER_TICK + 2
+    for i in range(n):
+        _acme(tmp_path, f"acme-{i}", [f"{PRODUCT}-{i}"])
+    linked = f"platformio_definitions:\n- id: acme_0\n  platform_package: x\n  manifest_digest: {'a' * 64}\n"
+    (tmp_path / "data/boards/acme/acme-0/board.md").write_text(
+        (tmp_path / "data/boards/acme/acme-0/board.md").read_text().replace("sources:", linked + "sources:", 1))
+    res = stage_backfill.run(Ctx(tmp_path), budget=0, link_get=_registry({f"acme_{i}": f"{PRODUCT}-{i}" for i in range(n)}))
+    assert res.counts["linked"] == stage_backfill.LINK_PER_TICK
+    assert "data/boards/acme/acme-0/board.md" not in res.paths
+    assert res.paths == [f"data/boards/acme/acme-{i}/board.md" for i in range(1, 1 + stage_backfill.LINK_PER_TICK)]
+
+
+def test_unreadable_manifests_link_nothing_and_say_why(tmp_path):
+    _acme(tmp_path, "acme-s3", [PRODUCT])
+    def down(url):
+        raise OSError("HTTP 503")
+    res = stage_backfill.run(Ctx(tmp_path), budget=0, link_get=down)
+    assert res.paths == [] and res.counts["linked"] == 0 and "registry manifests unreadable" in res.summary
+
+
+def test_a_dry_run_lists_each_would_be_link_and_writes_nothing(tmp_path):
+    p = _acme(tmp_path, "acme-s3", [PRODUCT])
+    before = p.read_text(encoding="utf-8")
+    ctx = Ctx(tmp_path)
+    ctx.dry_run = True
+    res = stage_backfill.run(ctx, budget=0, link_get=_registry({"acme_s3": PRODUCT}))
+    assert p.read_text(encoding="utf-8") == before and res.paths == []
+    assert [w["field"] for w in res.would_write] == ["platformio_definitions"]
+
+
+def test_without_a_registry_getter_the_stage_links_nothing(tmp_path):
+    _acme(tmp_path, "acme-s3", [PRODUCT])
+    res = stage_backfill.run(Ctx(tmp_path), budget=0)
+    assert res.paths == [] and res.counts["linked"] == 0
+
+
+def test_the_hourly_tick_hands_the_stage_the_real_registry_getter(monkeypatch):
+    import tick
+    got = {}
+    monkeypatch.setattr(stage_backfill, "run", lambda ctx, **kw: got.update(kw))
+    stage = tick.hourly_stages({"backfill": 2, "firmware": 0})[0]
+    stage(object())
+    assert got == {"budget": 2, "link_get": platformio_link._get}
