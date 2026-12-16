@@ -420,9 +420,13 @@ def test_the_demand_pass_starts_work_before_the_day_s_one_launch():
     from pathlib import Path
     jobs = {j["name"]: j.get("on_calendar") for j in json.loads(
         (Path(__file__).resolve().parent.parent / "ops" / "runner" / "jobs.json").read_text(encoding="utf-8"))["jobs"]}
-    def at(cal):                                                      # "*-*-* HH:MM:SS UTC", one fixed time a day
-        hh, mm, _ = cal.split()[1].split(":")
-        return int(hh) * 60 + int(mm)
+    import re
+    def at(cal):
+        """Minutes after 00:00 UTC of a once-a-day UTC calendar, "*-*-* HH:MM:SS UTC"; anything else fails (another
+        time zone or a repeating calendar would make the comparison meaningless: review of e042fc1c)."""
+        m = re.fullmatch(r"\*-\*-\* (\d{2}):(\d{2}):(\d{2}) UTC", cal or "")
+        assert m, f"not a fixed daily UTC time: {cal!r}"
+        return int(m.group(1)) * 60 + int(m.group(2))
     assert at(jobs["demand"]) < at(jobs["daily"])
 
 
