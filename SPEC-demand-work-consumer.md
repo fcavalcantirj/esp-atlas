@@ -77,7 +77,9 @@ inference availability monitor. Implementation is not activation.
 - Research capacity (2026-12-16): since the window burns by the calendar, no class starts an item while
   `RESEARCH_MAX_LIVE` work items without a PR are live and not exhausted (`jr/research_work.py`). It equals
   the research lane's runs a day (`jr/providers.json` `max_runs_per_day.research`, 3; a test keeps them
-  equal), so every live item gets a run each day of its window. Measured: on 2026-12-14 six items were live
+  equal). The daily demand pass (11:15Z) starts work before the day's one launch (16:20Z; `ops/runner/jobs.json`,
+  a test keeps that order), so that launch finds at most 3 items and each live item gets a run on each day of its
+  window. Measured: on 2026-12-14 six items were live
   for three Claude runs, and the other three fell to the OpenAI worker, which cannot research. Waiting
   work stays `new` in the queue and starts when a slot frees; it is checked after each class's own cap.
   `work_record.py launch-state <key>` is the one rule the launcher applies to a receipts file (main's

@@ -413,6 +413,19 @@ def test_a_live_item_with_a_pr_or_an_exhausted_one_holds_no_research_run():
     assert p.action == "start" and p.work.term == "model4x"
 
 
+def test_the_demand_pass_starts_work_before_the_day_s_one_launch():
+    """The capacity counts live items, not runs left: it holds because work starts before the day's launch spends
+    any run (review of #2897). A demand pass after the launch could start an item whose first day has no run."""
+    import json
+    from pathlib import Path
+    jobs = {j["name"]: j.get("on_calendar") for j in json.loads(
+        (Path(__file__).resolve().parent.parent / "ops" / "runner" / "jobs.json").read_text(encoding="utf-8"))["jobs"]}
+    def at(cal):                                                      # "*-*-* HH:MM:SS UTC", one fixed time a day
+        hh, mm, _ = cal.split()[1].split(":")
+        return int(hh) * 60 + int(mm)
+    assert at(jobs["demand"]) < at(jobs["daily"])
+
+
 def test_the_research_capacity_is_the_research_lane_s_daily_runs():
     import json
     from pathlib import Path

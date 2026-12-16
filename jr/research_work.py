@@ -74,9 +74,10 @@ CLASSES = {CLASS_SEARCH, CLASS_PAM, CLASS_HYGIENE, CLASS_RESOLVER, CLASS_UNIVERS
 UNIVERSE_MAX_LIVE = 3
 # Research capacity (2026-12-16): no class starts an item while this many work items without a PR are live (not
 # exhausted). It is the research lane's runs a day (jr/providers.json max_runs_per_day.research; a test keeps
-# them equal), and Claude is that lane's only provider: the OpenAI worker has no network by design. So every live
-# item gets a run each day of its window, which burns by the calendar from its start; on Dec 14 six were live
-# for three runs and the other three fell to a worker that could not succeed.
+# them equal), and Claude is that lane's only provider: the OpenAI worker has no network by design. The daily demand
+# pass (11:15Z) starts work before the day's one launch (16:20Z; ops/runner/jobs.json, a test keeps that order), so
+# that launch finds at most this many items, and each gets a run on each day of its window, which burns by the
+# calendar from its start. On Dec 14 six were live for three runs and three fell to a worker that could not succeed.
 RESEARCH_MAX_LIVE = 3
 
 
