@@ -1,7 +1,7 @@
 {
  "calls": 21,
  "errors": 0,
- "fetched": "2026-11-30",
+ "fetched": "2026-12-16",
  "notes": [],
  "ref": "main",
  "repo": "lshaf/unigeek",
@@ -18,13 +18,9 @@
   "socs": [],
   "unresolved": [
    "cyd_2432s028",
-   "cyd_2432s028_2usb",
    "cyd_2432w328c",
-   "cyd_2432w328c_2",
    "cyd_2432w328r",
    "cyd_3248s035",
-   "cyd_3248s035c",
-   "cyd_3248s035r",
    "diy_marauder",
    "diy_smoochie",
    "m5stickcplus_11",
@@ -37,231 +33,135 @@
  "signals": [
   {
    "extra": {
-    "asset": "unigeek-cyd_2432s028.bin",
-    "release": "1.9.0"
-   },
-   "kind": "asset",
-   "line": null,
-   "rank": 1,
-   "soc": null,
-   "token": "cyd_2432s028",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-cyd_2432s028.bin"
-  },
-  {
-   "extra": {
-    "asset": "unigeek-cyd_2432s028_2usb.bin",
-    "release": "1.9.0"
-   },
-   "kind": "asset",
-   "line": null,
-   "rank": 1,
-   "soc": null,
-   "token": "cyd_2432s028_2usb",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-cyd_2432s028_2usb.bin"
-  },
-  {
-   "extra": {
-    "asset": "unigeek-cyd_2432w328c.bin",
-    "release": "1.9.0"
-   },
-   "kind": "asset",
-   "line": null,
-   "rank": 1,
-   "soc": null,
-   "token": "cyd_2432w328c",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-cyd_2432w328c.bin"
-  },
-  {
-   "extra": {
-    "asset": "unigeek-cyd_2432w328c_2.bin",
-    "release": "1.9.0"
-   },
-   "kind": "asset",
-   "line": null,
-   "rank": 1,
-   "soc": null,
-   "token": "cyd_2432w328c_2",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-cyd_2432w328c_2.bin"
-  },
-  {
-   "extra": {
-    "asset": "unigeek-cyd_2432w328r.bin",
-    "release": "1.9.0"
-   },
-   "kind": "asset",
-   "line": null,
-   "rank": 1,
-   "soc": null,
-   "token": "cyd_2432w328r",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-cyd_2432w328r.bin"
-  },
-  {
-   "extra": {
-    "asset": "unigeek-cyd_3248s035c.bin",
-    "release": "1.9.0"
-   },
-   "kind": "asset",
-   "line": null,
-   "rank": 1,
-   "soc": null,
-   "token": "cyd_3248s035c",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-cyd_3248s035c.bin"
-  },
-  {
-   "extra": {
-    "asset": "unigeek-cyd_3248s035r.bin",
-    "release": "1.9.0"
-   },
-   "kind": "asset",
-   "line": null,
-   "rank": 1,
-   "soc": null,
-   "token": "cyd_3248s035r",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-cyd_3248s035r.bin"
-  },
-  {
-   "extra": {
     "asset": "unigeek-diy_smoochie.bin",
-    "release": "1.9.0"
+    "release": "1.9.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "diy_smoochie",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-diy_smoochie.bin"
-  },
-  {
-   "extra": {
-    "asset": "unigeek-m5stickcplus_11.bin",
-    "release": "1.9.0"
-   },
-   "kind": "asset",
-   "line": null,
-   "rank": 1,
-   "soc": null,
-   "token": "m5stickcplus_11",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5stickcplus_11.bin"
+   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.1/unigeek-diy_smoochie.bin"
   },
   {
    "extra": {
     "asset": "unigeek-m5stickcplus_2.bin",
-    "release": "1.9.0"
+    "release": "1.9.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "m5stickcplus_2",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5stickcplus_2.bin"
+   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.1/unigeek-m5stickcplus_2.bin"
   },
   {
    "extra": {
     "asset": "unigeek-m5sticks3.bin",
-    "release": "1.9.0"
+    "release": "1.9.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "m5sticks3",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5sticks3.bin"
+   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.1/unigeek-m5sticks3.bin"
   },
   {
    "extra": {
     "asset": "unigeek-m5_cardputer.bin",
-    "release": "1.9.0"
+    "release": "1.9.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "m5_cardputer",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5_cardputer.bin"
+   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.1/unigeek-m5_cardputer.bin"
   },
   {
    "extra": {
     "asset": "unigeek-m5_cardputer_adv.bin",
-    "release": "1.9.0"
+    "release": "1.9.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "m5_cardputer_adv",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5_cardputer_adv.bin"
+   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.1/unigeek-m5_cardputer_adv.bin"
   },
   {
    "extra": {
     "asset": "unigeek-m5_cores3.bin",
-    "release": "1.9.0"
+    "release": "1.9.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "m5_cores3",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-m5_cores3.bin"
+   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.1/unigeek-m5_cores3.bin"
   },
   {
    "extra": {
     "asset": "unigeek-t_display.bin",
-    "release": "1.9.0"
+    "release": "1.9.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "t_display",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-t_display.bin"
+   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.1/unigeek-t_display.bin"
   },
   {
    "extra": {
     "asset": "unigeek-t_display_s3.bin",
-    "release": "1.9.0"
+    "release": "1.9.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "t_display_s3",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-t_display_s3.bin"
+   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.1/unigeek-t_display_s3.bin"
   },
   {
    "extra": {
     "asset": "unigeek-t_display_s3_touch.bin",
-    "release": "1.9.0"
+    "release": "1.9.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "t_display_s3_touch",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-t_display_s3_touch.bin"
+   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.1/unigeek-t_display_s3_touch.bin"
   },
   {
    "extra": {
     "asset": "unigeek-t_embed_cc1101.bin",
-    "release": "1.9.0"
+    "release": "1.9.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "t_embed_cc1101",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-t_embed_cc1101.bin"
+   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.1/unigeek-t_embed_cc1101.bin"
   },
   {
    "extra": {
     "asset": "unigeek-t_lora_pager.bin",
-    "release": "1.9.0"
+    "release": "1.9.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "t_lora_pager",
-   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.0/unigeek-t_lora_pager.bin"
+   "url": "https://github.com/lshaf/unigeek/releases/download/1.9.1/unigeek-t_lora_pager.bin"
   },
   {
    "extra": {
@@ -544,17 +444,6 @@
    "line": null,
    "rank": 3,
    "soc": null,
-   "token": "m5stickcplus_11",
-   "url": "https://github.com/lshaf/unigeek/blob/main/.github/workflows/release.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/release.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
    "token": "m5stickcplus_2",
    "url": "https://github.com/lshaf/unigeek/blob/main/.github/workflows/release.yml"
   },
@@ -666,83 +555,6 @@
    "rank": 3,
    "soc": null,
    "token": "m5sticks3",
-   "url": "https://github.com/lshaf/unigeek/blob/main/.github/workflows/release.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/release.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "cyd_2432w328r",
-   "url": "https://github.com/lshaf/unigeek/blob/main/.github/workflows/release.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/release.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "cyd_2432s028",
-   "url": "https://github.com/lshaf/unigeek/blob/main/.github/workflows/release.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/release.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "cyd_2432s028_2usb",
-   "url": "https://github.com/lshaf/unigeek/blob/main/.github/workflows/release.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/release.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "cyd_2432w328c",
-   "url": "https://github.com/lshaf/unigeek/blob/main/.github/workflows/release.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/release.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "cyd_2432w328c_2",
-   "url": "https://github.com/lshaf/unigeek/blob/main/.github/workflows/release.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/release.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "cyd_3248s035r",
-   "url": "https://github.com/lshaf/unigeek/blob/main/.github/workflows/release.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/release.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "cyd_3248s035c",
    "url": "https://github.com/lshaf/unigeek/blob/main/.github/workflows/release.yml"
   }
  ]

@@ -1,7 +1,7 @@
 {
  "calls": 7,
  "errors": 0,
- "fetched": "2026-11-29",
+ "fetched": "2026-12-15",
  "notes": [],
  "ref": "main",
  "repo": "Devsur11/M5Gotchi",
@@ -46,7 +46,10 @@
   {
    "extra": {
     "env": "Cardputer-dev",
-    "file": "platformio.ini"
+    "file": "platformio.ini",
+    "product_markers": [
+     "cardputer"
+    ]
    },
    "kind": "platformio",
    "line": 13,
@@ -58,14 +61,17 @@
   {
    "extra": {
     "env": "Cardputer-full",
-    "file": "platformio.ini"
+    "file": "platformio.ini",
+    "product_markers": [
+     "cardputer"
+    ]
    },
    "kind": "platformio",
-   "line": 45,
+   "line": 46,
    "rank": 2,
    "soc": null,
    "token": "m5stack-stamps3",
-   "url": "https://github.com/Devsur11/M5Gotchi/blob/main/platformio.ini#L45"
+   "url": "https://github.com/Devsur11/M5Gotchi/blob/main/platformio.ini#L46"
   },
   {
    "extra": {
@@ -76,11 +82,11 @@
     ]
    },
    "kind": "platformio",
-   "line": 76,
+   "line": 78,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/Devsur11/M5Gotchi/blob/main/platformio.ini#L76"
+   "url": "https://github.com/Devsur11/M5Gotchi/blob/main/platformio.ini#L78"
   }
  ]
 }

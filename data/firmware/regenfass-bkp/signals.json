@@ -1,0 +1,128 @@
+{
+ "calls": 11,
+ "errors": 0,
+ "fetched": "2026-12-16",
+ "notes": [],
+ "ref": "main",
+ "repo": "ttnleipzig/regenfass-bkp",
+ "resolved": {
+  "boards": [
+   "heltec-wifi-lora-32-v3"
+  ],
+  "socs": [],
+  "unresolved": [
+   "az-delivery-devkit-v4",
+   "heltec_wifi_lora_32_V3_HCSR04",
+   "iot-postbox_v1",
+   "regenfass-heltec_wifi_lora_32_V3_HCSR04"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "regenfass-heltec_wifi_lora_32_V3_HCSR04.bin",
+    "release": "v0.0.2"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "regenfass-heltec_wifi_lora_32_V3_HCSR04",
+   "url": "https://github.com/ttnleipzig/regenfass-bkp/releases/download/v0.0.2/regenfass-heltec_wifi_lora_32_V3_HCSR04.bin"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V3_HCSR04",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 40,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/ttnleipzig/regenfass-bkp/blob/main/platformio.ini#L40"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V3_VL53L1X",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 83,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/ttnleipzig/regenfass-bkp/blob/main/platformio.ini#L83"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V3_DS18B20",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 101,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/ttnleipzig/regenfass-bkp/blob/main/platformio.ini#L101"
+  },
+  {
+   "extra": {
+    "env": "az-delivery-devkit-v4_VL53L1X",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 114,
+   "rank": 2,
+   "soc": null,
+   "token": "az-delivery-devkit-v4",
+   "url": "https://github.com/ttnleipzig/regenfass-bkp/blob/main/platformio.ini#L114"
+  },
+  {
+   "extra": {
+    "env": "az-delivery-devkit-v4_HCSR04",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 126,
+   "rank": 2,
+   "soc": null,
+   "token": "az-delivery-devkit-v4",
+   "url": "https://github.com/ttnleipzig/regenfass-bkp/blob/main/platformio.ini#L126"
+  },
+  {
+   "extra": {
+    "env": "IoT-PostBox_v1_VL53L1X",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 140,
+   "rank": 2,
+   "soc": null,
+   "token": "iot-postbox_v1",
+   "url": "https://github.com/ttnleipzig/regenfass-bkp/blob/main/platformio.ini#L140"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/sketch-pr.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3_HCSR04",
+   "url": "https://github.com/ttnleipzig/regenfass-bkp/blob/main/.github/workflows/sketch-pr.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/sketch-release.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3_HCSR04",
+   "url": "https://github.com/ttnleipzig/regenfass-bkp/blob/main/.github/workflows/sketch-release.yml"
+  }
+ ]
+}
