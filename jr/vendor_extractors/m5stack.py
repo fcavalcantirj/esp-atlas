@@ -54,14 +54,19 @@ def extract_photo(raw: str, page_url: str) -> dict | None:
     return {"photo": photo} if photo else None
 
 
-# a "Download Mode" section: a tip box titled so (its content block), or a heading so named (up to the next heading)
+# a "Download Mode" section: a tip box titled so (its content block), or a heading so named (up to the next heading:
+# a tip box inside it is part of it)
 _DOWNLOAD_SECTION_RES = (
     re.compile(r'<div class="tip-title">\s*Download Mode\s*</div>\s*<div class="tip-content">(?P<body>.*?)</div>',
                re.I | re.S),
-    re.compile(r"<h([2-6])\b[^>]*>\s*Download Mode\s*</h\1>(?P<body>.*?)(?=<h[1-6]\b|<div class=\"tip\"|$)", re.I | re.S),
+    re.compile(r"<h([2-6])\b[^>]*>\s*Download Mode\s*</h\1>(?P<body>.*?)(?=<h[1-6]\b|$)", re.I | re.S),
 )
 # an instruction, not a result: an affirmative engage action (a bare "release" presupposes a hold it never states)
 _ENGAGE_RE = re.compile(r"\b(?:press(?:ing)?|hold(?:ing)?|connect(?:ing)?|plug)\b", re.I)
+# not a manual entry: an automatic one, or leaving the mode
+_NOT_MANUAL_ENTRY_RE = re.compile(r"\bautomatic|\b(?:exit|exits|exiting|leave|leaves|leaving|quit)\b", re.I)
+# inline tags are text as the page shows it ("the <code>G0</code>." is "the G0."); any other tag separates words
+_INLINE_TAG_RE = re.compile(r"</?(?:a|b|code|em|i|span|strong|sub|sup|u)\b[^>]*>", re.I)
 _STEPS_MAX = 600
 
 
@@ -74,19 +79,27 @@ def _section_text(body: str) -> str | None:
     """The section's visible text, or None when it holds another block (a nested one would end the match early)."""
     if re.search(r"<div\b", body, re.I):
         return None
-    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"(?s)<[^>]+>", " ", body))).strip()
-    return text or None
+    text = re.sub(r"(?s)<[^>]+>", " ", _INLINE_TAG_RE.sub("", body))
+    return re.sub(r"\s+", " ", html.unescape(text)).strip() or None
+
+
+def _instruction(text: str | None) -> str | None:
+    """The section's text when it is one complete manual instruction to enter download mode, else None."""
+    if (not text or len(text) > _STEPS_MAX or "download mode" not in text.lower() or not _ENGAGE_RE.search(text)
+            or _NOT_MANUAL_ENTRY_RE.search(text)):
+        return None
+    return text.rstrip(".").rstrip()
 
 
 def extract_download_mode(raw: str, page_url: str) -> dict | None:
     """{"mode": "manual", "steps": <the page's one Download Mode section, as written>}; None when the page states no
-    such section, one that is not an instruction to enter download mode, or two different ones."""
+    such section, two different ones, or any one that is not a complete manual instruction to enter download mode
+    (then which one the board's is would be a guess: never pick another)."""
     found = set()
     for pattern in _DOWNLOAD_SECTION_RES:
         for m in pattern.finditer(raw or ""):
-            text = _section_text(m.group("body"))
-            if text and len(text) <= _STEPS_MAX and "download mode" in text.lower() and _ENGAGE_RE.search(text):
-                found.add(text.rstrip("."))
-            elif text:
-                return None  # a Download Mode section that is not one complete instruction: never pick another
+            steps = _instruction(_section_text(m.group("body")))
+            if steps is None:
+                return None
+            found.add(steps)
     return {"mode": "manual", "steps": found.pop()} if len(found) == 1 else None

@@ -77,9 +77,23 @@ GOOD = "Press and hold the reset button until the green LED lights up, then rele
     HEAD.format(""),                                                      # an empty section
     TIP.format(GOOD) + HEAD.format(GOOD.replace("reset", "G0")),          # two different instructions: ambiguous
     '<div class="tip-title">UiFlow Download Mode</div> <div class="tip-content">' + GOOD + "</div>",  # another mode
+    TIP.format("Connect the device via USB-C; it enters download mode automatically."),  # automatic: not manual
+    TIP.format("Press the reset button to exit download mode."),        # leaving the mode is not entering it
+    # a tip inside the heading's section is part of it: a quote that stopped before it would cut its precondition
+    '<h3 id="download-mode">Download Mode</h3> <p>' + GOOD + '</p><div class="tip"><div class="tip-title">Note'
+    '</div> <div class="tip-content">Set the power switch to OFF first.</div></div><h3 id="next">Next</h3>',
+    # a section the extractor cannot read whole (it holds a block) next to one it can: never pick the other
+    TIP.format(GOOD) + '<h3 id="download-mode">Download Mode</h3> <div><table><tr><td>V1.1</td></tr></table></div>',
 ])
 def test_anything_but_one_stated_download_mode_section_is_omitted(raw):
     assert m5stack.extract_download_mode(raw, CARDPUTER) is None
+
+
+def test_inline_tags_are_text_as_the_page_shows_it():
+    raw = TIP.format("Press and hold the <code>G0</code> button while connecting the <b>re</b>set cable. "
+                     "The device enters download mode on <code>G0</code>.")
+    assert m5stack.extract_download_mode(raw, CARDPUTER)["steps"] == (
+        "Press and hold the G0 button while connecting the reset cable. The device enters download mode on G0")
 
 
 def test_the_same_section_stated_twice_is_one_statement():
@@ -125,7 +139,11 @@ def _fetch(pages: dict):
     return fetch
 
 
-@pytest.mark.parametrize("board_id, url", [("m5cardputer", CARDPUTER), ("m5nanoc6", NANOC6)])
+@pytest.mark.parametrize("board_id, url", [
+    ("m5cardputer", CARDPUTER), ("m5nanoc6", NANOC6),
+    ("m5atoms3", "https://docs.m5stack.com/en/core/AtomS3"),             # no usb_serial: the vendor pass grounds none
+    ("m5atoms3-lite", "https://docs.m5stack.com/en/core/AtomS3%20Lite"),
+])
 def test_backfill_writes_download_mode_cited_to_the_docs_page(tmp_path, board_id, url):
     path = _board(tmp_path, board_id)
     entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({url: _raw(board_id)}), TODAY)
