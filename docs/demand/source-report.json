@@ -1,15 +1,23 @@
 {
  "version": 1,
- "date": "2026-12-15",
- "complete": false,
+ "date": "2026-12-16",
+ "complete": true,
  "records": [],
- "dead": [],
+ "dead": [
+  {
+   "url": "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp",
+   "detail": "HTTP 404",
+   "records": [
+    "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md"
+   ]
+  }
+ ],
  "counts": {
-  "urls": 1106,
-  "checked": 831,
-  "alive": 821,
-  "dead": 0,
-  "inconclusive": 10,
+  "urls": 1140,
+  "checked": 1140,
+  "alive": 1123,
+  "dead": 1,
+  "inconclusive": 16,
   "listed": 0,
   "records": 0
  }
