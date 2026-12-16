@@ -1,7 +1,13 @@
-"""scripts/link_platformio_definitions.py — boards link to PlatformIO definitions only by evidence. No network."""
+"""jr/platformio_link.py (the linker; scripts/link_platformio_definitions.py is its CLI) — boards link to PlatformIO
+definitions only by evidence. No network."""
+import hashlib
+import io
+import tarfile
+
+import pytest
 import yaml
 
-import link_platformio_definitions as lp
+import platformio_link as lp
 
 D = "a" * 64
 
@@ -114,3 +120,66 @@ def test_a_text_edit_that_would_change_anything_else_is_refused_and_writes_nothi
     except ValueError:
         pass
     assert p.read_text(encoding="utf-8") == before
+
+
+# --- the manifests, read from each lineage's release tarball (2026-12-16) ---------------------------------------------
+# Measured 2026-12-16: the v8.0.0 and 61.04.00 tarballs hold 314 and 305 board manifests, and the sha256 of each file in
+# them equals all 78 manifest_digest values the catalog records. Two requests instead of one per manifest (752).
+
+def _tar(files: dict, root="platform-espressif32-61.04.00") -> bytes:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as t:
+        for name, raw in files.items():
+            info = tarfile.TarInfo(f"{root}/{name}")
+            info.size = len(raw)
+            t.addfile(info, io.BytesIO(raw))
+    return buf.getvalue()
+
+
+def test_a_tarball_gives_every_board_manifest_by_its_own_bytes():
+    raw = b'{"url": "https://vendor.example/p", "build": {"mcu": "esp32s3"}}\n'
+    got = lp.read_tarball(_tar({"boards/acme.json": raw, "boards/nested/x.json": b"{}", "README.md": b"x",
+                                "boards/notes.txt": b"x"}))
+    assert got == {"acme": {"url": "https://vendor.example/p", "mcu": "esp32s3", "digest": hashlib.sha256(raw).hexdigest()}}
+
+
+def test_fetch_reads_one_tarball_per_lineage_at_its_pinned_tag():
+    asked = []
+    def get(url):
+        asked.append(url)
+        return _tar({"boards/acme.json": b'{"url": "u", "build": {"mcu": "esp32"}}'})
+    manifests, sources = lp.fetch(get)
+    assert asked == ["https://codeload.github.com/platformio/platform-espressif32/tar.gz/refs/tags/v8.0.0",
+                     "https://codeload.github.com/pioarduino/platform-espressif32/tar.gz/refs/tags/61.04.00"]
+    assert set(manifests["acme"]) == {"official", "pioarduino"} and set(sources) == set(asked)
+
+
+@pytest.mark.parametrize("bad", [None, b"not a tarball", "fail"])
+def test_an_unreadable_lineage_is_unreadable_never_a_partial_set(bad):
+    def get(url):
+        if "pioarduino" in url:
+            if bad == "fail":
+                raise OSError("HTTP 503")
+            return bad
+        return _tar({"boards/acme.json": b'{"url": "u", "build": {"mcu": "esp32"}}'})
+    with pytest.raises(lp.Unreadable):
+        lp.fetch(get)
+
+
+def _board(tmp_path, brand, bid, soc, urls, extra=""):
+    d = tmp_path / "boards" / brand / bid
+    d.mkdir(parents=True)
+    src = "".join(f"- field: '*'\n  url: {u}\n  verified: '2026-01-01'\n" for u in urls)
+    (d / "board.md").write_text(f"---\nid: {bid}\ntype: board\nbrand: {brand}\nname: {bid}\nsoc: {soc}\n{extra}"
+                                f"sources:\n{src}---\n\nBody.\n", encoding="utf-8")
+    return d / "board.md"
+
+
+def test_derive_links_one_board_from_the_catalog_it_is_given(tmp_path):
+    _board(tmp_path, "heltec", "heltec-wifi-kit-32-v3", "esp32-s3", ["https://heltec.org/project/wifi-kit-32-v3/"])
+    _board(tmp_path, "acme", "acme-c6", "esp32-c6", ["https://acme.example/c6"])
+    manifests = {"heltec_wifi_kit_32_V3": man("http://www.heltec.org/project/wifi-kit-32-v3")}
+    entries, urls = lp.derive("heltec-wifi-kit-32-v3", tmp_path, manifests)
+    assert entries == lp.entries_for(["heltec_wifi_kit_32_V3"], manifests)[0] and len(urls) == 2
+    assert lp.derive("acme-c6", tmp_path, manifests) is None                  # no evidence: no link
+    assert lp.derive("not-a-board", tmp_path, manifests) is None

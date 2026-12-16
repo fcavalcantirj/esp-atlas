@@ -208,3 +208,81 @@ def test_a_relative_state_root_reaches_mains_checkout_from_the_childs_temp_dir(t
     monkeypatch.chdir(tmp_path)
     e = cc.main_rederiver(Path("main"), Path("main/data"), TODAY)(BASE)
     assert e == {"values": {"x": True}, "url": "u", "status": "backfilled"}
+
+
+# --- platformio_definitions: re-derived by the linker (jr/platformio_link.py) on MAIN's catalog (2026-12-16) ----------
+# Measured 2026-12-16: the linker (R1/R2 evidence) links 57 boards, 21 of which have no definitions because nothing ran
+# it; 11 of those 21 have no firmware recipe, and a build-target fact reaches a board only through its definitions.
+import platformio_link as pl  # noqa: E402
+
+PIO_PAGE = "https://heltec.org/project/wifi-kit-32-v3/"
+PIO_ID, PIO_BID = "heltec_wifi_kit_32_V3", "heltec-wifi-kit-32-v3"
+PIO_MAN = {PIO_ID: {lin: {"url": "http://www.heltec.org/project/wifi-kit-32-v3", "mcu": "esp32s3",
+                          "digest": ("a" if lin == "official" else "b") * 64} for lin in ("official", "pioarduino")}}
+PIO_BASE = (f"---\nid: {PIO_BID}\ntype: board\nbrand: heltec\nname: WiFi Kit 32 V3\nsoc: esp32-s3\n"
+            f"sources:\n- field: '*'\n  url: {PIO_PAGE}\n  verified: '2026-09-01'\n---\n\nBody.\n")
+
+
+def _pio_main(tmp_path, base=PIO_BASE):
+    d = tmp_path / "data" / "boards" / "heltec" / PIO_BID
+    d.mkdir(parents=True)
+    (d / "board.md").write_text(base, encoding="utf-8")
+    return tmp_path / "data"
+
+
+def _pio_head(tmp_path, entries=None, urls=None, base=PIO_BASE):
+    p = tmp_path / "head.md"
+    p.write_text(base, encoding="utf-8")
+    e, u = pl.entries_for([PIO_ID], PIO_MAN)
+    pl.write_definitions(p, entries if entries is not None else e, urls if urls is not None else u, TODAY)
+    return p.read_text(encoding="utf-8")
+
+
+def pio_check(tmp_path, head, main_base=PIO_BASE, manifests=PIO_MAN, pages=None):
+    return cc.check_board_backfill(PIO_BASE, head, _pio_main(tmp_path, main_base), _fetch(pages or {}), TODAY,
+                                   manifests=manifests)
+
+
+def test_the_field_is_under_the_gate():
+    assert "platformio_definitions" in cc.BACKFILL_FIELDS
+
+
+def test_definitions_the_linker_re_derives_on_mains_catalog_pass_without_any_vendor_page(tmp_path):
+    r = pio_check(tmp_path, _pio_head(tmp_path))
+    assert r["verdict"] == cc.PASS and r["fields"] == ["platformio_definitions"], r
+
+
+def test_definitions_the_linker_does_not_re_derive_fail(tmp_path):
+    e, u = pl.entries_for([PIO_ID], PIO_MAN)
+    wrong = [dict(e[0], manifest_digest="c" * 64), e[1]]
+    cases = [("a", wrong, None, "differs"), ("b", e[:1], u[:1], "differs"), ("c", None, [u[1], u[0]], "cited"),
+             ("d", None, u + ["https://example.test/x"], "citations added")]
+    for sub, entries, urls, why in cases:
+        d = tmp_path / f"case-{sub}"
+        d.mkdir()
+        r = pio_check(d, _pio_head(d, entries=entries, urls=urls))
+        assert r["verdict"] == cc.FAIL and any(why in x for x in r["reasons"]), (sub, r)
+
+
+def test_evidence_only_the_pr_brings_never_links(tmp_path):
+    """The product page that makes R2 match is in the PR's head, not in main's record: main's catalog decides."""
+    bare = PIO_BASE.replace(PIO_PAGE, "https://example.test/other")
+    head = _pio_head(tmp_path, base=PIO_BASE)
+    r = cc.check_board_backfill(bare, head, _pio_main(tmp_path / "m", bare), _fetch({}), TODAY, manifests=PIO_MAN)
+    assert r["verdict"] == cc.FAIL and any("omits" in x for x in r["reasons"]), r
+
+
+def test_unreadable_manifests_are_inconclusive_never_pass(tmp_path, monkeypatch):
+    def down(get=None):
+        raise pl.Unreadable("codeload: HTTP 503")
+    monkeypatch.setattr(pl, "fetch_cached", down)
+    r = cc.check_board_backfill(PIO_BASE, _pio_head(tmp_path), _pio_main(tmp_path / "m"), _fetch({}), TODAY)
+    assert r["verdict"] == cc.INCONCLUSIVE and any("503" in x for x in r["reasons"]), r
+
+
+def test_definitions_beside_a_vendor_field_are_each_re_derived(tmp_path):
+    head = _pio_head(tmp_path).replace("sources:", "usb_serial: usb-uart-bridge-unspecified\nsources:", 1)
+    head = head.replace("\n---\n\nBody.", f"\n- field: usb_serial\n  url: https://example.test/none\n  verified: '{TODAY}'\n---\n\nBody.", 1)
+    r = pio_check(tmp_path, head)
+    assert sorted(r["fields"]) == ["platformio_definitions", "usb_serial"]
+    assert r["verdict"] != cc.PASS                          # the vendor field has no resolver here: never waved through
