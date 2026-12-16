@@ -148,6 +148,10 @@ every source type and both directions:
   failure (over-mapping / hallucinated edges). Correctness is two-sided.
 The oracle asserts the extractor recovers exactly the expected resolved set (and the
 expected unresolved-candidate set). This test is the thing that lets us *know*.
+The oracle reads the catalog it was verified against, frozen (`jr/fixtures/catalog/boards-<date>.json`,
+jr/conftest.py `frozen_catalog`), never the live `data/boards/` (2026-12-16): the catalog grows by itself, and
+a new board a declared firmware names (Romeo, #2883) turned these tests red on the very PR that adds it, a PR
+that may not touch tests. Refreshing the snapshot is a reviewed change that re-verifies the oracle.
 
 Plus a **catalog audit** (a Jr report / tick sub-step): per firmware, diff current
 recipes vs freshly-extracted `declared` boards → flag `under-mapped`, `stale-seed`,
