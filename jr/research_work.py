@@ -24,6 +24,7 @@ import copy
 import dataclasses
 import datetime as dt
 import hashlib
+import math
 import re
 from dataclasses import dataclass, field
 
@@ -52,6 +53,7 @@ KIND_RESOLVER_LIVE = "resolver_live"       # resolver work: boards of the vendor
 KIND_CATALOG_SOURCE = "catalog_source"     # dead-source work: every cited url of the record answers ALIVE at the merge
 COVERED_GAP = "COVERED_OK"
 SOURCE_PAM = "pam_feed"
+SOURCE_GSC = "gsc_query"                   # an UNRESOLVED Search Console term (jr/demand_broker.py GSC_SOURCE)
 SOURCE_QUOTE = "quote_check"               # scripts/check_quotes.py's FAIL on a record of main (daily report)
 SOURCE_RESOLVER = "gauge_gap"              # the data gauge's vendor × field gap (daily resolver report): CODE work, never a record
 SOURCE_UNIVERSE = "board_universe"         # a registry board the catalog lacks (data/board_universe.json, jr/universe_leads.py)
@@ -62,7 +64,7 @@ SOURCE_DEAD = "source_check"               # a cited url of a record of main DEA
 # day with new search demand still starts one feed lead. plan_work(source_class=...) narrows a pass to
 # one class; without it the single shared budget of before applies (direct callers, older tests).
 # The universe class has NO daily cap (owner, 2026-12-12: "no cap."): at most UNIVERSE_MAX_LIVE of its items
-# are live at once, the coding runs a day jr/providers.json allows (3 OpenAI + 3 subscription, shared).
+# are live at once, the research runs a day jr/providers.json allows (3 Claude + 3 OpenAI, shared; the launcher's lane).
 CLASS_SEARCH, CLASS_PAM, CLASS_HYGIENE, CLASS_RESOLVER = "search", "pam", "hygiene", "resolver"
 CLASS_UNIVERSE = "universe"
 # Dead-source work (2026-12-12) is its own class, not hygiene: hygiene's slot and pass belong to the quote fixes, whose
@@ -706,6 +708,7 @@ def plan_work(queue: dict, receipts: list[dict], today: str, *, remote_complete:
     startable.sort(key=lambda cw: (cw[1].branch not in prefer, cw[1].source == SOURCE_PAM,
                                   cw[1].phase != PHASE_AUTHOR,  # search demand before market leads
                                   -_resolver_missing(cw[0]),    # resolver gaps: most boards missing first
+                                  _gsc_rank(cw[0]),             # search demand: GSC by impressions, then site search
                                   _universe_unbranded(cw[0])))  # universe leads: a catalog brand's first
     return named(Plan(START, startable[0][1], reason="new work"))
 
@@ -717,6 +720,20 @@ def _resolver_missing(candidate: dict) -> int:
     prov = candidate.get("resolver") if candidate.get("source") == SOURCE_RESOLVER else None
     missing = prov.get("missing") if isinstance(prov, dict) else None
     return missing if isinstance(missing, int) and not isinstance(missing, bool) else 0
+
+
+def _gsc_rank(candidate: dict) -> tuple[bool, int | float]:
+    """The search class's start order (SPEC-demand-work-consumer "Selection"): GSC items first, most impressions (their
+    `metrics`, GSC's own units) first; a GA4 site-search item after every GSC item; any other source (False, 0).
+    A missing, non-numeric, boolean or non-finite impressions value ranks as 0 and never raises. Without it the class
+    started items in term order: on 2026-12-14 "esp 32 s31" (12 impressions) went before "esp32 firmware list" (28),
+    and "esp32 groovebox" waited 12 snapshots behind names earlier in the alphabet."""
+    source = candidate.get("source")
+    site_search = source != SOURCE_GSC and class_of(source) == CLASS_SEARCH
+    metrics = candidate.get("metrics") if source == SOURCE_GSC else None
+    value = metrics.get("impressions") if isinstance(metrics, dict) else None
+    ok = (isinstance(value, int) and not isinstance(value, bool)) or (isinstance(value, float) and math.isfinite(value))
+    return site_search, -value if ok else 0
 
 
 def _universe_unbranded(candidate: dict) -> bool:

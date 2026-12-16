@@ -41,6 +41,12 @@ inference availability monitor. Implementation is not activation.
   demand items. GSC impressions/clicks/position remain GSC metrics; do not invent
   GA4 submit/empty counts. Preserve the source snapshot, exact signal window and
   source-specific metrics in each work receipt. Overlapping windows are not totals.
+  Order (2026-12-14): among startable search demand items the class starts the GSC
+  item with the most impressions (its `metrics`, the snapshot's window), the term
+  order breaking a tie; a GA4 site-search item follows every GSC item, and a missing,
+  non-numeric or non-finite impressions value ranks as 0 (never an error). It used to
+  start the first by name: "esp 32 s31" (12 impressions)
+  before "esp32 firmware list" (28) on 2026-12-14.
   PAM potential identity gaps join as typed `pam_feed` research work under
   `SPEC-pam-discovery.md`; they retain original minimal feed provenance without a
   fabricated search window or metrics. Existing work is recovered before any new
@@ -82,6 +88,14 @@ inference availability monitor. Implementation is not activation.
   clone, so a shell naming the file or a delegate in another clone does not count): the
   detached Claude fallback can outlive the lane, so a launcher run that starts with one alive defers, an item
   is skipped before its run, and after a run the tree is left to that delegate and the relay is not called.
+  After its items, and on a day with none, the launcher starts the relay passes as a detached process of its own
+  and exits: one pass every 15 minutes, until two passes in a row relay, ready and refresh nothing, and at most 10
+  passes; never while a delegate is alive, never in a dry run. Detached, like the delegate, the passes are outside the
+  daily unit's 30-minute TimeoutStartSec (`KillMode=process`) and its `jr-delegate.lock` (the child gets no inherited
+  descriptor beyond 0-2), so the lock still covers only the delegate runs. Every item edits the tail of the demand pair, so each merge of the day conflicts the others, and only the
+  next relay pass refreshes them (R8). On 2026-12-15 the last pass ran at 16:35Z, the batch's first merge landed at
+  16:37:56Z and conflicted #2854, and no relay ran again until the next launch; on a day with no eligible item, no
+  relay ran at all.
 - Candidate key: normalized term plus its current lifecycle opening date, so a
   permitted future reopening is distinguishable from a retry. Derive a stable
   opaque work ID and deterministic branch name from that key. Never derive shell
@@ -251,7 +265,11 @@ Before it pushes, opens or readies a branch, the relay (R8) checks `git merge-tr
 the demand pair conflicts (the second item of a day, after the first merged; GitHub runs no pull_request
 workflow on a conflicted PR, 2026-12-07 #2581), main's `work_record.py refresh` transplants the branch's own
 receipt and candidate onto main's pair as a merge commit, pushed without --force; a conflict in any other path
-defers to a person.
+defers to a person. An OPEN PR already on the branch, of any class, draft or ready, is refreshed the same way, but
+only when the remote branch still equals the local tip: the launcher relays each item right after its run, so the
+second item's PR opens before the first merges, and that merge conflicts it (2026-12-14/15: #2819, #2821 and #2854
+waited with only the Vercel check, all three conflicting in `research-queue.json` alone). The push disarms any
+auto-merge queued for the old head and the demand canary judges the new one; a closed or merged PR is never touched.
 When an earlier pass of the same run already closed an item, the resolver pass only plans, as before (a run's closures stay with the first pass that closes; `jr/test_demand_run_closure.py`).
 The `resolver_live` receipt now carries `query` and `contains_merge`, which verify_resolution's shared rules read
 for every kind (without them a PASS stayed "receipt checks a different query"), and a delivered resolver or quote
@@ -296,7 +314,7 @@ The fifth source class turns those registry boards into board work, one board pe
   catalog's search demand already lands; then the term, then the key. Deterministic; the plan starts the first
   startable lead.
 - **Cap**: no daily new-item cap for this class (owner: "no cap."). At most `UNIVERSE_MAX_LIVE = 3` universe
-  receipts are live at once: machine capacity, `jr/providers.json` allows 3 OpenAI + 3 subscription coding runs a
+  receipts are live at once: machine capacity, `jr/providers.json` allows 3 Claude + 3 OpenAI research-lane runs a
   day shared with every class, and the launcher runs each eligible live receipt once a day. A pass's intake joins
   at most 3 new leads (the remote listing stays bounded). Every other class keeps `MAX_NEW_PER_DAY = 1`.
 - **Never twice**: a lead joins only when none of its entries belongs to an open universe candidate, to one closed

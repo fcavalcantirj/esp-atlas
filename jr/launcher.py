@@ -20,6 +20,12 @@ leftovers of a failed run never reach the next checkout.
 It never cleans or detaches while a delegate is alive (relay.delegate_alive: delegate_coder.py working in THIS
 clone): a run that starts with one alive defers, an item is skipped before its run, and after the lane returns
 the tree is left to the delegate, without the relay or the final detach.
+After its items, and on a day with none, it starts the relay passes and exits: a detached process of its own
+(`--relay-passes`, like the delegate) runs a pass every RELAY_EVERY seconds until RELAY_QUIET passes in a row relay,
+ready and refresh nothing, at most RELAY_PASSES; never while a delegate is alive, never in a dry run. Every item edits
+the tail of the demand pair, so each merge of the day conflicts the day's other PRs and only a relay pass refreshes
+them (R8; 2026-12-15: the last pass ran at 16:35Z, the first merge landed at 16:37:56Z). Detached, the passes are
+outside the daily unit's TimeoutStartSec (KillMode=process) and its jr-delegate.lock (the child gets fds 0-2 only).
 
     JR_EXEC_CLONE=… JR_DELEGATE=… JR_DELEGATE_PYTHON=… python3 jr/launcher.py [--dry-run] [--today YYYY-MM-DD]
 """
@@ -127,12 +133,14 @@ LANES = Path(__file__).resolve().parent / "model_lanes.py"
 
 
 def delegate_argv(env: dict, clone: Path, branch: str, today: str, key: str, task: str) -> list[str]:
-    """The coding delegate through jr/model_lanes.py: OpenAI first, the Claude delegate (JR_DELEGATE) with these exact
-    arguments on a provider failure (SPEC-model-providers.md, amendment 2026-11-30). JR_LANES_PYTHON is the
-    interpreter that has jr/requirements-agents.txt; without it, the delegate's own."""
+    """The coding delegate through jr/model_lanes.py on the `research` lane (the launcher runs only demand work): the
+    Claude delegate (JR_DELEGATE) first with these exact arguments, the sandboxed OpenAI worker on a provider failure.
+    Research reads live vendor pages and the OpenAI sandbox has no network by design (SPEC-model-providers.md,
+    amendment 2026-12-13). JR_LANES_PYTHON is the interpreter that has jr/requirements-agents.txt; without it, the
+    delegate's own."""
     py = env.get("JR_LANES_PYTHON") or env["JR_DELEGATE_PYTHON"]
     return [py, str(LANES), "delegate", "--fallback-python", env["JR_DELEGATE_PYTHON"],
-            "--fallback-delegate", env["JR_DELEGATE"], "--",
+            "--fallback-delegate", env["JR_DELEGATE"], "--lane", "research", "--",
             "--repo", str(clone), "--branch", branch, "--background", "--message", f"jr-daily executor {today} {key}",
             "--task", task]
 
@@ -181,6 +189,55 @@ def run_one(clone: Path, key: str, branch: str, today: str, env: dict) -> dict:
     return {"key": key, "verdict": (verdict or {}).get("verdict"), "relay": relay.stdout.strip().splitlines()[-3:]}
 
 
+RELAY_EVERY = 15 * 60        # a demand PR's checks and its canary merge take about 11 minutes (#2854, 2026-12-15)
+RELAY_PASSES = 10            # at most 2.5 hours of passes
+RELAY_QUIET = 2              # passes in a row that move nothing end the passes
+MOVED = ("relayed", "ready", "refreshed")
+
+
+def _relay_pass(clone: Path) -> dict | None:
+    """One run of main's relay in the exec clone, as run_one calls it; its summary, or None when the last line is
+    not one (the relay deferred as a whole, or failed)."""
+    p = subprocess.run([sys.executable, str(clone / "jr" / "relay.py"), "--clone", str(clone)],
+                       capture_output=True, text=True)
+    lines = p.stdout.strip().splitlines()
+    try:
+        summary = json.loads(lines[-1]).get("summary") if lines else None
+    except (ValueError, AttributeError):
+        return None
+    return summary if isinstance(summary, dict) else None
+
+
+def relay_passes(clone: Path, *, say=print, sleep=time.sleep, relay=_relay_pass) -> None:
+    """The passes after the items: a merge of the day conflicts the others in the pair, the next pass refreshes them."""
+    quiet = 0
+    for n in range(1, RELAY_PASSES + 1):
+        sleep(RELAY_EVERY)
+        if delegate_alive(clone):
+            say(f"relay pass {n}: defer, the coding delegate is alive")
+            return
+        summary = relay(clone)
+        say(f"relay pass {n}: {json.dumps(summary)}")
+        moved = sum(v for k, v in (summary or {}).items() if k in MOVED and isinstance(v, int))
+        quiet = 0 if moved else quiet + 1
+        if quiet >= RELAY_QUIET:
+            return
+
+
+def start_passes(clone: Path, *, script: Path | None = None) -> int:
+    """The relay passes as a detached child (its own session, stdin closed, the log as stdout): the entry point exits
+    after starting it, and flock(1)'s lock fd, which only the entry point inherited, is not passed on (close_fds)."""
+    sys.stdout.flush()
+    p = subprocess.Popen([sys.executable, str(script or Path(__file__).resolve()), "--relay-passes"],
+                         env={**os.environ, "JR_EXEC_CLONE": str(clone)}, stdin=subprocess.DEVNULL,
+                         start_new_session=True)
+    return p.pid
+
+
+def _passes_started(clone: Path) -> None:
+    print(f"relay passes started: pid {start_passes(clone)}", flush=True)
+
+
 def _alive(pid: int) -> bool:
     try:
         os.kill(pid, 0)
@@ -205,8 +262,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--today", default=datetime.now(timezone.utc).date().isoformat())
+    ap.add_argument("--relay-passes", action="store_true", help="the detached relay passes the launcher starts")
     a = ap.parse_args(argv)
     env = dict(os.environ)
+    if a.relay_passes:
+        relay_passes(Path(env.get("JR_EXEC_CLONE") or "."), say=lambda line: print(line, flush=True))
+        return 0
     missing = [k for k in ("JR_EXEC_CLONE", "JR_DELEGATE", "JR_DELEGATE_PYTHON") if not env.get(k)]
     if missing and not a.dry_run:
         print(f"launcher: missing {', '.join(missing)}", file=sys.stderr)
@@ -225,6 +286,8 @@ def main(argv=None) -> int:
         print(line)
     if not launch:
         print("noop: no eligible live receipt")
+        if not a.dry_run:
+            _passes_started(clone)
         return 0
     print("eligible:\n" + "\n".join(f"{k} {b}" for k, b in launch))
     if a.dry_run:
@@ -235,6 +298,7 @@ def main(argv=None) -> int:
         print(out["line"] if "line" in out else json.dumps(out))
     if not delegate_alive(clone):
         _git(clone, "checkout", "-q", "--detach", "origin/main")
+        _passes_started(clone)
     print("== supervisor done")
     return 0
 

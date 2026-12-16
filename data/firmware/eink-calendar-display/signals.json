@@ -1,0 +1,29 @@
+{
+ "calls": 6,
+ "errors": 0,
+ "fetched": "2026-12-15",
+ "notes": [],
+ "ref": "main",
+ "repo": "chpeer/eink-calendar-display",
+ "resolved": {
+  "boards": [
+   "firebeetle-2-esp32-e"
+  ],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "dfrobot_firebeetle2_esp32e",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "dfrobot_firebeetle2_esp32e",
+   "url": "https://github.com/chpeer/eink-calendar-display/blob/main/platformio.ini#L13"
+  }
+ ]
+}

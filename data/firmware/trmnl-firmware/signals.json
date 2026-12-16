@@ -1,0 +1,652 @@
+{
+ "calls": 12,
+ "errors": 0,
+ "fetched": "2026-12-15",
+ "notes": [],
+ "ref": "main",
+ "repo": "usetrmnl/trmnl-firmware",
+ "resolved": {
+  "boards": [
+   "esp32-c3-devkitc-02",
+   "esp32-c5-devkitc-1",
+   "xiao-esp32c3",
+   "xiao-esp32s3"
+  ],
+  "socs": [
+   "esp32-c3",
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "TRMNL_X",
+   "TRMNL_X:smoke",
+   "esp32-c3-devkitc-02",
+   "esp32-s3-devkitc-1",
+   "esp32c5_n16r8",
+   "esp32c5_n8r4",
+   "esp32c5_n8r8",
+   "esp32dev",
+   "esp32s3_n16r8",
+   "trmnl",
+   "trmnl:full",
+   "trmnl_4clr",
+   "trmnl_bwry",
+   "trmnl_frame",
+   "trmnl_og",
+   "trmnl_x"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "esp32-c3-devkitc-02",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 111,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L111"
+  },
+  {
+   "extra": {
+    "env": "esp32dev",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 123,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L123"
+  },
+  {
+   "extra": {
+    "env": "waveshare-esp32-driver",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 123,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L123"
+  },
+  {
+   "extra": {
+    "env": "trmnl",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 111,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L111"
+  },
+  {
+   "extra": {
+    "env": "trmnl_test",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 111,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L111"
+  },
+  {
+   "extra": {
+    "env": "trmnl_4clr",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 111,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L111"
+  },
+  {
+   "extra": {
+    "env": "xteink_x4",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 111,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L111"
+  },
+  {
+   "extra": {
+    "env": "xteink_x3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 111,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L111"
+  },
+  {
+   "extra": {
+    "env": "xteink_x4_pwr_btn",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 111,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L111"
+  },
+  {
+   "extra": {
+    "env": "local",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 111,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L111"
+  },
+  {
+   "extra": {
+    "env": "seeed_xiao_esp32c3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 289,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32c3",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L289"
+  },
+  {
+   "extra": {
+    "env": "seeed_xiao_esp32s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 301,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L301"
+  },
+  {
+   "extra": {
+    "env": "TRMNL_X_LILYGO_T5PRO",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 311,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L311"
+  },
+  {
+   "extra": {
+    "env": "TRMNL_X_PAPERS3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 351,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L351"
+  },
+  {
+   "extra": {
+    "env": "TRMNL_X_SENSORIAS3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 391,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L391"
+  },
+  {
+   "extra": {
+    "env": "TRMNL_X_SENSORIAC5",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 427,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32c5_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L427"
+  },
+  {
+   "extra": {
+    "env": "TRMNL_X",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 468,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L468"
+  },
+  {
+   "extra": {
+    "env": "TRMNL_X_E1003",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 511,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L511"
+  },
+  {
+   "extra": {
+    "env": "TRMNL_X_dev",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 557,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L557"
+  },
+  {
+   "extra": {
+    "env": "TRMNL_X_dev_no_qa",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 603,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L603"
+  },
+  {
+   "extra": {
+    "env": "TRMNL_4inch26_DIY_Kit",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 644,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L644"
+  },
+  {
+   "extra": {
+    "env": "seeed_sticky",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 657,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L657"
+  },
+  {
+   "extra": {
+    "env": "TRMNL_7inch5_OG_DIY_Kit",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 694,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L694"
+  },
+  {
+   "extra": {
+    "env": "TRMNL_7inch5_OG_DIY_Kit_3CLR",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 712,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L712"
+  },
+  {
+   "extra": {
+    "env": "TRMNL_7inch5_OG_DIY_Kit_6CLR",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 725,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L725"
+  },
+  {
+   "extra": {
+    "env": "seeed_reTerminal_E1001",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 743,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L743"
+  },
+  {
+   "extra": {
+    "env": "WAVESHARE_397",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 766,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L766"
+  },
+  {
+   "extra": {
+    "env": "seeed_reTerminal_E1002",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 791,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L791"
+  },
+  {
+   "extra": {
+    "env": "trmnl_gen2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 815,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32c5_n8r4",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L815"
+  },
+  {
+   "extra": {
+    "env": "trmnl_frame",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 862,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32c5_n8r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L862"
+  },
+  {
+   "extra": {
+    "env": "trmnl_gen2_4clr",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 907,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32c5_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L907"
+  },
+  {
+   "extra": {
+    "env": "esp32-c5-devkitc-1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 953,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c5-devkitc-1",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L953"
+  },
+  {
+   "extra": {
+    "env": "CrowPanel42",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 983,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L983"
+  },
+  {
+   "extra": {
+    "env": "m5_paper_mono",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 1003,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1003"
+  },
+  {
+   "extra": {
+    "env": "m5_paper_color",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 1028,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1028"
+  },
+  {
+   "extra": {
+    "env": "trmnl_steam",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 111,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L111"
+  },
+  {
+   "extra": {
+    "env": "seeed_reTerminal_E1004",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 1085,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1085"
+  },
+  {
+   "extra": {
+    "env": "zectrix_note4",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 1124,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1124"
+  },
+  {
+   "extra": {
+    "env": "zectrix_note4c",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 1156,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1156"
+  },
+  {
+   "extra": {
+    "env": "waveshare_photopainter",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 1187,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_n16r8",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1187"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/integration.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "trmnl",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/.github/workflows/integration.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/integration.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "trmnl:full",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/.github/workflows/integration.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/integration.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "trmnl_4clr",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/.github/workflows/integration.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/integration.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "TRMNL_X",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/.github/workflows/integration.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/integration.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "TRMNL_X:smoke",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/.github/workflows/integration.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/publish-dev-firmware.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "trmnl",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/.github/workflows/publish-dev-firmware.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/publish-dev-firmware.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "trmnl_og",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/.github/workflows/publish-dev-firmware.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/publish-dev-firmware.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "TRMNL_X",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/.github/workflows/publish-dev-firmware.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/publish-dev-firmware.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "trmnl_x",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/.github/workflows/publish-dev-firmware.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/publish-dev-firmware.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "trmnl_4clr",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/.github/workflows/publish-dev-firmware.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/publish-dev-firmware.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "trmnl_bwry",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/.github/workflows/publish-dev-firmware.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/publish-dev-firmware.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "trmnl_frame",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/.github/workflows/publish-dev-firmware.yml"
+  }
+ ]
+}

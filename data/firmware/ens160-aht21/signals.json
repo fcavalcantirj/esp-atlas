@@ -1,0 +1,29 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-16",
+ "notes": [],
+ "ref": "master",
+ "repo": "b0rxx/ens160-aht21",
+ "resolved": {
+  "boards": [
+   "beetle-esp32-c3"
+  ],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "dfrobot_beetle_esp32c3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "dfrobot_beetle_esp32c3",
+   "url": "https://github.com/b0rxx/ens160-aht21/blob/master/platformio.ini#L13"
+  }
+ ]
+}

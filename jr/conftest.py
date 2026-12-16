@@ -10,6 +10,7 @@ import demand_closure
 import derive
 import device_evidence
 import drain
+import stage_admit
 import tick
 import tools
 
@@ -47,6 +48,14 @@ def _no_live_device_evidence(monkeypatch):
     monkeypatch.setattr(drain, "default_device_evidence",
                         lambda owner_repo, ref: {"ok": True, "verdict": device_evidence.ESP_TARGET, "kind": "arduino_sketch",
                                                  "url": None, "calls": 0, "notes": [], "ambiguous": []})
+
+
+@pytest.fixture(autouse=True)
+def _no_live_homepage_check(monkeypatch):
+    """Admit fetches an editorial homepage before it counts (stage_admit.default_homepage_check, 2026-12-13). Offline
+    in every test: the check raises, which the stage reads as INCONCLUSIVE (today's behaviour); a test about the check
+    passes its own `homepage_check`."""
+    monkeypatch.setattr(stage_admit, "default_homepage_check", _offline)
 
 
 def _offline(*a, **k):
