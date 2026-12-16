@@ -39,6 +39,23 @@ def test_a_growing_backlog_is_not_progress(tmp_path):
     assert len(tick(s, 103, "2026-11-14T13:00:00+00:00")["nudges"]) == 1
 
 
+def test_a_tick_that_decided_repos_is_progress_even_when_intake_grows(tmp_path):
+    """2026-12-16: backlog 6 -> 21 -> 29 -> 38 while each tick decided about 40 new repos (discover and the
+    EWT manifests kept adding more); the alarm said "stalled". New decisions are progress, whatever intake does."""
+    s = ap.Store(tmp_path / "p.json")
+    for h, n in ((10, 6), (11, 21), (12, 29), (13, 38), (14, 38)):
+        assert ap.watch(s, n, WHERE, f"2026-12-16T{h}:00:00+00:00", decided=40)["nudges"] == []
+    assert json.loads((tmp_path / "p.json").read_text())["flat"] == 0
+
+
+def test_no_new_decision_still_nudges_after_three_ticks(tmp_path):
+    """The 2026-11-12 stall: the stage stopped before the same repo every hour and decided nothing."""
+    s = ap.Store(tmp_path / "p.json")
+    for h in (10, 11, 12):
+        assert ap.watch(s, 100, WHERE, f"2026-11-14T{h}:00:00+00:00", decided=0)["nudges"] == []
+    assert len(ap.watch(s, 100, WHERE, "2026-11-14T13:00:00+00:00", decided=0)["nudges"]) == 1
+
+
 def test_an_empty_backlog_never_nudges_and_resets(tmp_path):
     s = ap.Store(tmp_path / "p.json")
     for h in range(10, 16):

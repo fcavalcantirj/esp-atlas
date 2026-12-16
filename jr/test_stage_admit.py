@@ -125,6 +125,7 @@ def test_fork_of_catalogued_is_rejected_without_writing(root, monkeypatch):
     res = stage_admit.run(_ctx(root, metas=metas), budget=3)
     assert res.name == "admit" and res.admitted == 0 and res.paths == []
     assert res.rejects == {"fork_of_catalogued": 1}
+    assert res.counts["newly_decided"] == 1                   # a recorded rejection is a new decision
     assert "fork_of_catalogued" in res.summary
     assert {p.name for p in (root / "data" / "firmware").iterdir()} == {"seed-original"}
     led = memory.load(root / "jr" / "proposed_ledger.json")

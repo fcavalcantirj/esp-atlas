@@ -465,10 +465,11 @@ def default_ci_watcher(gh, slug: str, now: datetime, dry_run: bool) -> dict:
     return ci_watch.watch(gh, slug, ci_watch.Store(state), now.isoformat(), dry_run=dry_run)
 
 
-def default_admit_watcher(backlog: int, where: str, now: datetime, dry_run: bool) -> dict:
+def default_admit_watcher(backlog: int, where: str, now: datetime, dry_run: bool, decided: int | None = None) -> dict:
     """The admit stall alarm (jr/admit_progress.py): runner-local state, JR_ADMIT_STATE overrides."""
     state = Path(os.environ["JR_ADMIT_STATE"]) if os.environ.get("JR_ADMIT_STATE") else admit_progress.DEFAULT_STATE
-    return admit_progress.watch(admit_progress.Store(state), backlog, where, now.isoformat(), dry_run=dry_run)
+    return admit_progress.watch(admit_progress.Store(state), backlog, where, now.isoformat(), dry_run=dry_run,
+                                decided=decided)
 
 
 def _note_ci_watch(r: report.TickReport) -> None:
@@ -1088,7 +1089,8 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
                 r.rejects[k] = r.rejects.get(k, 0) + v
             if admit_watcher is not None and res.name == "admit" and res.backlog is not None:
                 try:      # the stall alarm (jr/admit_progress.py) never aborts the tick
-                    r.admit_progress = admit_watcher(res.backlog, res.summary, now, dry_run) or {}
+                    r.admit_progress = admit_watcher(res.backlog, res.summary, now, dry_run,
+                                                     (res.counts or {}).get("newly_decided")) or {}
                 except Exception as e:  # noqa: BLE001
                     r.warnings.append(f"admit progress unavailable: {type(e).__name__}: {e}")
 

@@ -8,15 +8,24 @@ import tick
 from test_tick import git_ok, gh_ok, run, wt_dir  # noqa: F401
 
 
-def admit_stage(backlog):
-    return lambda ctx: tick.StageResult("admit", summary="backlog 7 undecided; stopped before x/y", backlog=backlog)
+def admit_stage(backlog, decided=None):
+    counts = {} if decided is None else {"newly_decided": decided}
+    return lambda ctx: tick.StageResult("admit", summary="backlog 7 undecided; stopped before x/y", backlog=backlog,
+                                        counts=counts)
 
 
 def test_the_tick_hands_the_backlog_to_the_watcher(tmp_path):
     seen = []
     r = run(dry_run=True, git=git_ok(tmp_path), gh=gh_ok(), stages=[admit_stage(7)],
-            admit_watcher=lambda n, where, now, dry: seen.append((n, dry)) or {"status": "ok", "nudges": []})
+            admit_watcher=lambda n, where, now, dry, decided=None: seen.append((n, dry)) or {"status": "ok", "nudges": []})
     assert seen == [(7, True)] and not r.aborted
+
+
+def test_the_tick_hands_the_stages_new_decisions_to_the_watcher(tmp_path):
+    seen = []
+    run(dry_run=True, git=git_ok(tmp_path), gh=gh_ok(), stages=[admit_stage(38, decided=40)],
+        admit_watcher=lambda n, where, now, dry, decided=None: seen.append((n, decided)) or {"status": "ok", "nudges": []})
+    assert seen == [(38, 40)]
 
 
 def test_a_real_tick_sends_the_stall_nudge(wt_dir):
