@@ -40,10 +40,11 @@ import copy
 import dataclasses
 import json
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit
 
 import demand_closure
 import research_queue
@@ -242,13 +243,41 @@ def _quote_candidate(row: dict, report: dict) -> dict | None:
             "snapshot": f"{DEMAND_RELDIR}/{QUOTE_REPORT_NAME}", "quote": quote}
 
 
-# The whole term is an e-mail or web address (a query that only CONTAINS one, "fnk0104s site:www.freenove.com",
-# still names a product: review BLOCK of #2893).
-_ADDRESS = re.compile(r"(?:[^\s@]+@[^\s@]+\.[^\s@]+|(?:https?://|www\.)\S+|(?:[a-z0-9-]+\.)+[a-z]{2,}(?:/\S*)?)", re.I)
+# An address is PARSED, not pattern-matched (reviews of #2893): an e-mail is an RFC 5322 dot-atom local part, "@", a
+# host; a web address is what urlsplit reads as a host with no user part, with or without a scheme (http or https),
+# port, path, query or fragment. A host is dotted labels of letters, digits and inner hyphens ending in an alphabetic
+# label, as a browser's address bar reads it ("freenove.com" is a site; "esp32.c3" and "nodemcu v1.0" are not).
+_ATEXT = r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+"
+_EMAIL = re.compile(rf"{_ATEXT}(?:\.{_ATEXT})*@(?P<host>[^@\s]+)")
+_HOST = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}")
+
+
+def _is_host(host) -> bool:
+    return isinstance(host, str) and _HOST.fullmatch(host.casefold()) is not None
+
+
+def is_address(term: str) -> bool:
+    """True when the WHOLE term is one e-mail or web address; a query that only contains one ("fnk0104s
+    site:www.freenove.com", "fnk0104s,contact@freenove.com") still names a product."""
+    t = (term or "").strip()
+    if not t or any(c.isspace() for c in t):
+        return False
+    m = _EMAIL.fullmatch(t)
+    if m:
+        return _is_host(m["host"])
+    try:
+        u = urlsplit(t if "://" in t else "//" + t)
+        u.port                                         # a malformed port makes it no address
+        host, user = u.hostname, u.username
+    except ValueError:
+        return False
+    return ("://" not in t or u.scheme in ("http", "https")) and user is None and _is_host(host)
 
 
 def _compact(s: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", (s or "").casefold())
+    """Letters and digits of any script, compatibility-folded: "ESP32-S3" and "esp32s3" agree, and a word in another
+    script ("ESP32-S3 开发板", a development board) is kept, never dropped (review of #2893)."""
+    return "".join(c for c in unicodedata.normalize("NFKC", s or "").casefold() if c.isalnum())
 
 
 def answered_search_term(item: dict) -> str | None:
@@ -258,12 +287,14 @@ def answered_search_term(item: dict) -> str | None:
     nothing were an e-mail address, firmware questions answered by that firmware's page, and chip spellings that
     landed on that very chip's page). Read from the snapshot item alone: deterministic, no catalog read."""
     term = item.get("term") if isinstance(item.get("term"), str) else ""
-    if _ADDRESS.fullmatch(term.strip()):
+    if is_address(term):
         return "an address, not a product name"
     page = item.get("landing_page") if isinstance(item.get("landing_page"), str) else ""
     try:
-        parts = [p for p in urlparse(page).path.split("/") if p]
-    except ValueError:                     # an unreadable landing page says nothing (review BLOCK of #2893)
+        u = urlparse(page)
+        u.port                             # a malformed authority makes the whole page unreadable
+        parts = [p for p in u.path.split("/") if p]
+    except ValueError:                     # an unreadable landing page says nothing (reviews of #2893)
         parts = []
     if len(parts) == 2 and parts[0] == "firmware":
         return f"a firmware question its own page answers (/firmware/{parts[1]})"

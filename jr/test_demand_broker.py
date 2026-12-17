@@ -363,8 +363,15 @@ def test_every_committed_gsc_row_of_the_admitted_terms_is_judged_as_measured():
     ("fnk0104s site:www.freenove.com", "https://esp-atlas.com/parts/esp32-s3", True),   # names a product, with a site
     ("https://example.com/board", None, False), ("www.example.com", None, False), ("someone@example.com", None, False),
     ("freenove.com/products/fnk0104s", None, False), ("freenove.com", None, False),     # an address with no scheme
+    ("freenove.com?product=fnk0104s", None, False), ("freenove.com:8080/x", None, False),
+    ("https://freenove.com#fnk0104s", None, False),
+    ("fnk0104s,contact@freenove.com", None, True),                                      # contains one, is not one
+    ("ftp://freenove.com", None, True), ("user@freenove.com:pw", None, True),
     ("esp32-s3 n16r8", None, True), ("esp32.c3", None, True), ("nodemcu v1.0", None, True),   # names, not addresses
+    ("ESP32-S3 开发板", "https://esp-atlas.com/parts/esp32-s3", True),                    # a board, in Chinese
+    ("ＥＳＰ３２－Ｓ３", "https://esp-atlas.com/parts/esp32-s3", False),                  # full-width chip name
     ("fnk0104s", "https://[bad", True), ("fnk0104s", 42, True),                          # unreadable page: no verdict
+    ("fnk0104s", "https://esp-atlas.com:bad/firmware/area512", True),
 ])
 def test_only_a_term_that_is_an_address_is_refused_and_a_bad_page_never_raises(term, page, work):
     assert (demand_broker.answered_search_term({"term": term, "landing_page": page}) is None) is work
