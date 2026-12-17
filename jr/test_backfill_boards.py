@@ -1,9 +1,9 @@
 """Tests for jr/backfill_boards.py — the audit + backfill driver (SPEC-firmware-board-mapping.md
 §6-§7). Hermetic: every network effect (`manifest_api`, `readme_fetch`) is a fake built from the
 real captured fixtures board_declared's own oracle uses (jr/fixtures/board_declared/), and every
-write lands under `tmp_path`, never the real data/ tree. Board RESOLUTION still reads the real
-catalog (board_resolver.resolve_boards() is hardwired to data/boards/, same as its own oracle) —
-only the firmware/recipe TREE being audited/backfilled is a temp copy.
+write lands under `tmp_path`, never the real data/ tree. Board RESOLUTION reads the catalog the oracle
+was verified against: the frozen 2026-12-16 snapshot (jr/conftest.py `frozen_catalog`), so a board added
+later never changes the expected sets. Only the firmware/recipe TREE being audited/backfilled is a temp copy.
 """
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ import pytest
 
 import backfill_boards as bb
 import tools
+
+pytestmark = pytest.mark.usefixtures("frozen_catalog")
 
 FIX = Path(__file__).resolve().parent / "fixtures" / "board_declared"
 ESP_CLAW_TREE = json.loads((FIX / "esp-claw-tree.json").read_text())

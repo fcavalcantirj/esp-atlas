@@ -250,6 +250,31 @@ orthogonal to doc-URL resolution. (Note: `images.pinout` — the diagram *URL* �
 - **File ceiling.** If `board_backfill.py` approaches ~900 lines, split resolvers into
   `jr/board_resolvers.py`; keep extraction and orchestration separable.
 
+## Amendment 2026-12-16: `platformio_definitions` joins the backfill gate
+
+Owner, 2026-12-16 ("fix all"): the board → PlatformIO definition link is a gated field, written by a machine and
+re-derived by the trusted `claims` check like any other. Measured that day: the deterministic linker
+(`jr/platformio_link.py`, R1/R2 evidence, every ambiguity refused) links 57 boards. 21 of them have no definitions,
+because nothing ran it after 2026-11-22: 17 had their evidence since August or September, and 4 gained it from
+backfill citations after 2026-12-10. 11 of those 21 have no firmware recipe, and a build-target fact reaches a board
+only through its cited definitions.
+
+- **The gate:** `jr/gated_fields.json` lists `platformio_definitions`. `check_board_backfill` re-derives an added
+  `platformio_definitions` with `platformio_link.derive` on main's catalog, so the evidence is main's records and
+  never the PR's. The values must be equal, and the field's new citations must be exactly the manifest files the
+  linker cites, in order: one per lineage, as `write_definitions` writes them. Only an addition passes; a changed
+  field is a changed field.
+- **The source:** each lineage's release tarball at its pinned tag (official v8.0.0, pioarduino 61.04.00), one
+  request per lineage, with its sha256 printed. Measured 2026-12-16: the tarballs hold 314 and 305 board manifests,
+  and each file's sha256 equals all 78 recorded `manifest_digest` values. A tarball that cannot be read whole is
+  INCONCLUSIVE, never a partial set.
+- **[REAL] on main's catalog:** each of the 21 boards, linked by `write_definitions` and then kept by the publisher's
+  `gated_only`, PASSes the real check. The plan through the tarballs equals the plan through the per-file API: 376
+  definitions, 57 linked, 4 refused.
+- **The order:** CI runs this check from the `jr-trusted` tag, so the producer (the hourly backfill stage writing
+  the field) lands only after the tag holds this gate. Before then, a backfill PR that adds the field fails as
+  ungated and would hold every other field in it.
+
 ## Success signal (how we know it worked)
 After the m5stack slice, `data-trend.jsonl` (v2 `entity_fields`) shows `boards.getting_started`,
 `boards.images`, `boards.download_mode`, `boards.usb_serial` counts rise by the number of m5stack

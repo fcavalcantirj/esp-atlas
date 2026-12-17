@@ -66,6 +66,13 @@ def test_each_judge_job_runs_one_subcommand_judge_store_accepts_on_its_schedule(
         assert set(j["scan"]) >= {"jr/judge_store.py", "jr/judge_detect.py", "jr/notify.py", "jr/runner_gates.py"}, name
 
 
+def test_the_daily_unit_outlasts_a_launch():
+    """The launcher runs its items inside the unit: 3 items took 37 min on 2026-12-14, past the 30 min the unit
+    allowed (TimeoutStartSec kills the entry point mid-item). The unit's limit keeps a margin over a measured launch."""
+    daily = next(j for j in JOBS if j["name"] == "daily")
+    assert daily["timeout_min"] >= 90
+
+
 def test_the_relay_runs_every_day():
     relay = next(j for j in JOBS if j["name"] == "relay")
     assert relay["on_calendar"] == "*-*-* 19:00:00 UTC"

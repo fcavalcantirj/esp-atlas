@@ -10,6 +10,9 @@ import pytest
 
 import board_names
 
+# the catalog as frozen on 2026-12-16 (jr/conftest.py): a board added later never changes these cases
+pytestmark = pytest.mark.usefixtures("frozen_catalog")
+
 REPO = Path(__file__).resolve().parent.parent
 FIXTURE = json.loads((REPO / "jr" / "fixtures" / "board_names" / "no_board_evidence_2026-11-17.json").read_text())
 

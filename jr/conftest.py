@@ -1,11 +1,15 @@
 """Shared jr/ test fixtures."""
 from __future__ import annotations
 
+import json
 import shutil
+from pathlib import Path
 
 import pytest
 
 import admit_sources
+import board_alias
+import board_names
 import demand_closure
 import derive
 import device_evidence
@@ -13,6 +17,30 @@ import drain
 import stage_admit
 import tick
 import tools
+
+FROZEN_CATALOG = Path(__file__).resolve().parent / "fixtures" / "catalog" / "boards-2026-12-16.json"
+
+
+@pytest.fixture
+def frozen_catalog(monkeypatch):
+    """The catalog's boards as they stood on 2026-12-16 (main 4c440f45), for the oracles hand-verified
+    against it (SPEC-firmware-board-mapping.md §6). board_alias.atlas_boards() on this repo returns the
+    snapshot, so a board added later (a demand PR's own record) never changes what those oracles expect;
+    any other root (a test's tmp tree) still reads its own files. Refreshing the snapshot is a reviewed
+    change that re-verifies the oracles, never a side effect of a new board."""
+    frozen = json.loads(FROZEN_CATALOG.read_text(encoding="utf-8"))
+    real = board_alias.atlas_boards
+    repo = Path(board_alias.REPO).resolve()
+
+    def atlas_boards(root=None):
+        if root is None or Path(root).resolve() == repo:
+            return {k: {**v, "aka": list(v["aka"])} for k, v in frozen.items()}
+        return real(root)
+
+    monkeypatch.setattr(board_alias, "atlas_boards", atlas_boards)
+    board_names.clear_caches()
+    yield frozen
+    board_names.clear_caches()
 
 
 @pytest.fixture(autouse=True)

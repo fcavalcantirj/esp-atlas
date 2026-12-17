@@ -14,7 +14,8 @@ here touches the network. Two firmware, both P2 reference cases from the phase b
 
 Every resolved/unresolved assertion below was checked against the REAL catalog
 (`data/boards/*/*/board.md`) and the REAL fetched sources, not assumed — same discipline as
-test_board_resolver.py's own oracle.
+test_board_resolver.py's own oracle. The tests read that catalog as frozen on 2026-12-16
+(jr/conftest.py `frozen_catalog`): a board added later never changes the expected sets.
 
 Board-mapping-gap closing pass (2026-09-21): the real README's "🧪 In Beta" table (M5Stick v1.1,
 M5Stick v2, CYD2USB, CYD1USB) sits right after the matching "🧱 M5Stack Devices" one but under its
@@ -38,6 +39,8 @@ from pathlib import Path
 import pytest
 
 import board_declared as bdec
+
+pytestmark = pytest.mark.usefixtures("frozen_catalog")
 
 FIX = Path(__file__).resolve().parent / "fixtures" / "board_declared"
 ESP_CLAW_TREE = json.loads((FIX / "esp-claw-tree.json").read_text())
