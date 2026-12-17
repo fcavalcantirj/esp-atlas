@@ -305,3 +305,87 @@ def test_repo_points_the_check_at_the_pr_checkout_not_the_code_tree(tmp_path, ca
     out = capsys.readouterr().out
     assert seen == ["https://example.com/p"] and code == 0
     assert "data/boards/x/b/board.md" in out
+
+
+# --- a GitHub release page names its files only in a fragment loaded after the page (2026-12-17) -------
+
+RELEASE_URL = "https://github.com/clackups/draftling/releases/tag/v1.0.1"
+RELEASE_ASSETS_URL = "https://github.com/clackups/draftling/releases/expanded_assets/v1.0.1"
+# the 8 catalog records that quote their draftling file name: 7 FAILed in the 2026-12-17 quote report and the
+# eighth, waveshare-esp32-s3-touch-lcd-349, held its demand PR #2920 the day its dead image link was fixed
+DRAFTLING_TOKENS = ["elecrow_crowpanel_579", "freenove_fnk0104a", "freenove_fnk0104b", "freenove_fnk0104s",
+                    "lilygo_t5_epd_s3_pro", "m5stack_papers3", "waveshare_rlcd42", "waveshare_touch_lcd_349"]
+
+
+class _Resp:
+    def __init__(self, status, body, ctype="text/html; charset=utf-8"):
+        self.status_code, self.headers, self.text = status, {"content-type": ctype}, body
+        self.content = body.encode()
+
+
+class _Client:
+    """url -> (status, body); every GET is logged."""
+    def __init__(self, pages):
+        self.pages, self.log = pages, []
+
+    def get(self, url, follow_redirects=True):
+        self.log.append(url)
+        status, body = self.pages.get(url, (404, "not found"))
+        return _Resp(status, body)
+
+
+def _release_pages(assets_status=200):
+    return {RELEASE_URL: (200, (FIX / "draftling-v1.0.1-release.html").read_text()),
+            RELEASE_ASSETS_URL: (assets_status, (FIX / "draftling-v1.0.1-expanded-assets.html").read_text())}
+
+
+def test_the_release_page_alone_names_none_of_the_files_its_lazy_fragment_lists():
+    page = cq.normalize(cq.html_to_text((FIX / "draftling-v1.0.1-release.html").read_text()))
+    files = cq.normalize(cq.html_to_text((FIX / "draftling-v1.0.1-expanded-assets.html").read_text()))
+    assert RELEASE_ASSETS_URL in (FIX / "draftling-v1.0.1-release.html").read_text()
+    assert not any(cq.contains(page, t) for t in DRAFTLING_TOKENS)
+    assert all(cq.contains(files, t) for t in DRAFTLING_TOKENS)
+
+
+def test_only_a_github_release_tag_url_has_a_file_list_to_read():
+    assert cq.release_files_url(RELEASE_URL) == RELEASE_ASSETS_URL
+    assert cq.release_files_url("https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32") \
+        == "https://github.com/ruvnet/RuView/releases/expanded_assets/v0.8.8-esp32"
+    for url in ("https://github.com/clackups/draftling/releases", "https://github.com/o/r/blob/abc/README.md",
+                "https://github.com/o/r", "https://example.com/o/r/releases/tag/v1",
+                "https://github.com/o/r/releases/tag/v1/extra"):
+        assert cq.release_files_url(url) is None, url
+
+
+def test_a_github_release_page_is_read_with_its_file_list():
+    client = _Client(_release_pages())
+    page = cq.fetch_page(client, RELEASE_URL, sleep=lambda s: None)
+    assert client.log == [RELEASE_URL, RELEASE_ASSETS_URL]
+    assert page.url == RELEASE_URL and page.text is not None
+    assert all(cq.contains(page.text, t) for t in DRAFTLING_TOKENS)
+    assert cq.contains(page.text, "Release 1.0.1")          # the page's own text stays
+
+
+def test_a_release_whose_file_list_cannot_be_read_is_unreadable_so_a_missing_quote_is_never_a_fail():
+    for status in (404, 503):
+        client = _Client(_release_pages(assets_status=status))
+        page = cq.fetch_page(client, RELEASE_URL, sleep=lambda s: None)
+        assert page.text is None and f"HTTP {status}" in page.detail
+        fm = {"notes": ['aka "waveshare_touch_lcd_349" is the device token draftling uses'],
+              "sources": [{"field": "aka", "url": RELEASE_URL}]}
+        rep = cq.check_record(Path("x.md"), fm, {RELEASE_URL: page}, fetch=None)
+        assert [q.verdict for q in rep.quotes] == [cq.INCONCLUSIVE]
+
+
+def test_a_draftling_token_quoted_from_its_release_passes():
+    page = cq.fetch_page(_Client(_release_pages()), RELEASE_URL, sleep=lambda s: None)
+    fm = {"notes": ['aka "waveshare_touch_lcd_349" is the device token draftling uses for its release'],
+          "sources": [{"field": "aka", "url": RELEASE_URL}]}
+    rep = cq.check_record(Path("x.md"), fm, {RELEASE_URL: page}, fetch=None)
+    assert [(q.verdict, q.where) for q in rep.quotes] == [(cq.PASS, RELEASE_URL)]
+
+
+def test_a_page_that_is_no_release_is_fetched_once_as_before():
+    client = _Client({"https://docs.example.com/p.html": (200, "<p>ESP32 board</p>")})
+    page = cq.fetch_page(client, "https://docs.example.com/p.html", sleep=lambda s: None)
+    assert client.log == ["https://docs.example.com/p.html"] and cq.contains(page.text, "ESP32 board")
