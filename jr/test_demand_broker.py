@@ -372,6 +372,9 @@ def test_every_committed_gsc_row_of_the_admitted_terms_is_judged_as_measured():
     ("ＥＳＰ３２－Ｓ３", "https://esp-atlas.com/parts/esp32-s3", False),                  # full-width chip name
     ("fnk0104s", "https://[bad", True), ("fnk0104s", 42, True),                          # unreadable page: no verdict
     ("fnk0104s", "https://esp-atlas.com:bad/firmware/area512", True),
+    ("fnk0104s", "https://:443/firmware/area512", True),                                 # an authority with no host
+    ("freenove.com/support?email=sales@example.com&lang=en", None, False),              # an e-mail in its query
+    ("freenove.com/?next=https://example.com/board", None, False),                      # a scheme in its query
 ])
 def test_only_a_term_that_is_an_address_is_refused_and_a_bad_page_never_raises(term, page, work):
     assert (demand_broker.answered_search_term({"term": term, "landing_page": page}) is None) is work

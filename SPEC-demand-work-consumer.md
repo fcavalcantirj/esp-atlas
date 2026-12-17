@@ -50,8 +50,9 @@ inference availability monitor. Implementation is not activation.
   A GSC term its own landing page already answers is no work (2026-12-16,
   `demand_broker.answered_search_term`, read from the snapshot item alone): a term that
   IS an e-mail or web address, parsed, not pattern-matched (`demand_broker.is_address`: an RFC 5322
-  dot-atom local part, "@", a host; or what `urlsplit` reads as a host with no user part, with or without an http(s)
-  scheme, port, path, query or fragment; a host is dotted labels ending in an alphabetic label). A term that only
+  dot-atom local part, "@", a host; else what `urlsplit` reads as a host with no user part, with or without an http(s)
+  scheme at its start, port, path, query or fragment, whatever the query holds; a host is dotted labels ending in an
+  alphabetic label). A term that only
   contains one, "fnk0104s site:www.freenove.com" or "fnk0104s,contact@freenove.com", still names a product.
   A term that landed on a `/firmware/<id>` page (a question that
   firmware's page answers); a term that is the name of the `/parts/<id>` page it landed
@@ -60,8 +61,8 @@ inference availability monitor. Implementation is not activation.
   the chip still qualifies: "fnk0104s" landed on /parts/esp32-s3 and became a board.
   Measured: of the 7 GSC terms ever admitted, that one delivered; the other 6, none of
   which delivered, have these shapes (`jr/test_demand_broker.py` replays every committed
-  GSC row of the 7). An unreadable landing page (not a string, or a malformed authority or
-  port) says nothing: the term is judged by its shape alone.
+  GSC row of the 7). An unreadable landing page (not a string, a malformed port, or an
+  authority with no host) says nothing: the term is judged by its shape alone.
   PAM potential identity gaps join as typed `pam_feed` research work under
   `SPEC-pam-discovery.md`; they retain original minimal feed provenance without a
   fabricated search window or metrics. Existing work is recovered before any new

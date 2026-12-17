@@ -250,6 +250,7 @@ def _quote_candidate(row: dict, report: dict) -> dict | None:
 _ATEXT = r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+"
 _EMAIL = re.compile(rf"{_ATEXT}(?:\.{_ATEXT})*@(?P<host>[^@\s]+)")
 _HOST = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}")
+_SCHEME = re.compile(r"[a-z][a-z0-9+.-]*://", re.I)                # only where a scheme can be: at the start
 
 
 def _is_host(host) -> bool:
@@ -263,15 +264,16 @@ def is_address(term: str) -> bool:
     if not t or any(c.isspace() for c in t):
         return False
     m = _EMAIL.fullmatch(t)
-    if m:
-        return _is_host(m["host"])
+    if m and _is_host(m["host"]):
+        return True
+    scheme = _SCHEME.match(t)                          # else read it as a web address ("freenove.com/?email=a@b.c")
     try:
-        u = urlsplit(t if "://" in t else "//" + t)
+        u = urlsplit(t if scheme else "//" + t)
         u.port                                         # a malformed port makes it no address
         host, user = u.hostname, u.username
     except ValueError:
         return False
-    return ("://" not in t or u.scheme in ("http", "https")) and user is None and _is_host(host)
+    return (not scheme or u.scheme in ("http", "https")) and user is None and _is_host(host)
 
 
 def _compact(s: str) -> str:
@@ -293,7 +295,7 @@ def answered_search_term(item: dict) -> str | None:
     try:
         u = urlparse(page)
         u.port                             # a malformed authority makes the whole page unreadable
-        parts = [p for p in u.path.split("/") if p]
+        parts = [p for p in u.path.split("/") if p] if u.hostname or not (u.scheme or u.netloc) else []
     except ValueError:                     # an unreadable landing page says nothing (reviews of #2893)
         parts = []
     if len(parts) == 2 and parts[0] == "firmware":
