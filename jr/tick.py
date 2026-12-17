@@ -64,6 +64,7 @@ network or the real data/ tree.
 from __future__ import annotations
 
 import argparse
+import contextvars
 import fcntl
 import json
 import re
@@ -157,6 +158,17 @@ class StageResult:
 Stage = Callable[[TickContext], StageResult]
 REFRESH_MAX = 2   # review PRs refreshed per tick (SPEC-jr-review-routing.md §8)
 STAGES: list = []   # extra stages appended by hand; the hourly content stages come from hourly_stages()
+
+
+_ADMIT_DECIDED: contextvars.ContextVar = contextvars.ContextVar("admit_decided", default=None)
+
+
+def admit_decided() -> int | None:
+    """How many repos the admit stage newly decided this tick, for the admit watcher to read during its call (None
+    outside the call, or when the stage reported no count). The count travels beside the call, not in it: the call
+    stays the four positional arguments every watcher accepts, so no watcher, however wrapped, loses its nudge to an
+    argument it cannot take (reviews of #2896)."""
+    return _ADMIT_DECIDED.get()
 
 
 def hourly_stages(split: dict) -> list:
@@ -466,9 +478,11 @@ def default_ci_watcher(gh, slug: str, now: datetime, dry_run: bool) -> dict:
 
 
 def default_admit_watcher(backlog: int, where: str, now: datetime, dry_run: bool) -> dict:
-    """The admit stall alarm (jr/admit_progress.py): runner-local state, JR_ADMIT_STATE overrides."""
+    """The admit stall alarm (jr/admit_progress.py) with this tick's `admit_decided()`: runner-local state,
+    JR_ADMIT_STATE overrides."""
     state = Path(os.environ["JR_ADMIT_STATE"]) if os.environ.get("JR_ADMIT_STATE") else admit_progress.DEFAULT_STATE
-    return admit_progress.watch(admit_progress.Store(state), backlog, where, now.isoformat(), dry_run=dry_run)
+    return admit_progress.watch(admit_progress.Store(state), backlog, where, now.isoformat(), dry_run=dry_run,
+                                decided=admit_decided())
 
 
 def _note_ci_watch(r: report.TickReport) -> None:
@@ -1088,7 +1102,11 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
                 r.rejects[k] = r.rejects.get(k, 0) + v
             if admit_watcher is not None and res.name == "admit" and res.backlog is not None:
                 try:      # the stall alarm (jr/admit_progress.py) never aborts the tick
-                    r.admit_progress = admit_watcher(res.backlog, res.summary, now, dry_run) or {}
+                    token = _ADMIT_DECIDED.set((res.counts or {}).get("newly_decided"))
+                    try:
+                        r.admit_progress = admit_watcher(res.backlog, res.summary, now, dry_run) or {}
+                    finally:
+                        _ADMIT_DECIDED.reset(token)
                 except Exception as e:  # noqa: BLE001
                     r.warnings.append(f"admit progress unavailable: {type(e).__name__}: {e}")
 

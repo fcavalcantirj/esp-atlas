@@ -7,7 +7,8 @@ size between ticks and says so when it stops shrinking:
 
 - `STALL_AFTER` consecutive ticks without a smaller backlog (equal or larger) -> one Telegram
   nudge, then at most one per UTC day while it stays stuck;
-- the first tick with a smaller backlog, or an empty one, clears the streak;
+- the first tick with a smaller backlog, an empty one, or one that newly decided a repo clears the streak
+  (2026-12-16: intake grew 6 -> 38 while each tick decided about 40 repos, and the alarm called it a stall);
 - a dry run reads nothing and writes nothing;
 - an unreadable state file is said out loud (a nudge) and replaced, never silent;
 - `watch` never raises: the tick goes on whatever happens here.
@@ -57,8 +58,9 @@ class Store:
         tmp.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
         os.replace(tmp, self.path)
 
-    def observe(self, backlog: int, where: str, now: str) -> list[str]:
-        """Record this tick's backlog; return the nudges it earns (usually none)."""
+    def observe(self, backlog: int, where: str, now: str, decided: int | None = None) -> list[str]:
+        """Record this tick's backlog and how many repos it newly decided (None: not counted); return the nudges it
+        earns (usually none)."""
         nudges: list[str] = []
         with self._locked():
             data = None
@@ -71,7 +73,8 @@ class Store:
                     nudges.append(f"⚠ Jr admit progress state was unreadable ({str(e)[:80]}); "
                                   f"started over at backlog {backlog}.")
                     data = None
-            if data is None or backlog <= 0 or backlog < int(data.get("backlog", backlog + 1)):
+            if (data is None or backlog <= 0 or backlog < int(data.get("backlog", backlog + 1))
+                    or (decided or 0) > 0):
                 data = {"backlog": backlog, "flat": 0, "since": now, "nudged_day": "", "where": where}
             else:
                 data.update(backlog=backlog, flat=int(data.get("flat", 0)) + 1, where=where)
@@ -84,11 +87,13 @@ class Store:
         return nudges
 
 
-def watch(store: Store, backlog: int, where: str, now: str, dry_run: bool = False) -> dict:
+def watch(store: Store, backlog: int, where: str, now: str, dry_run: bool = False,
+          decided: int | None = None) -> dict:
     """The tick's entry point. Never raises."""
     if dry_run:
         return {"status": "dry_run", "backlog": backlog, "nudges": []}
     try:
-        return {"status": "ok", "backlog": backlog, "nudges": store.observe(int(backlog), where or "", now)}
+        return {"status": "ok", "backlog": backlog,
+                "nudges": store.observe(int(backlog), where or "", now, None if decided is None else int(decided))}
     except Exception as e:  # noqa: BLE001 — the alarm must never break the tick
         return {"status": "unavailable", "why": f"{type(e).__name__}: {e}"[:160], "backlog": backlog, "nudges": []}

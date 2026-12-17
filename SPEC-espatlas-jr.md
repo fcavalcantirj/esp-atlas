@@ -190,8 +190,10 @@ that's a coverage hole to close, not a silent gap.
     The stage summary starts with `backlog N undecided (top: <repo>, <downloads> downloads)`.
     **Stall alarm** (`jr/admit_progress.py`, runner-local state): when the backlog does not shrink for
     `STALL_AFTER` = 3 consecutive ticks, the tick sends one Telegram nudge, and then at most one per
-    UTC day. A shrinking or empty backlog clears it. An unreadable state file is a nudge, never
-    silence, and a dry run counts nothing.
+    UTC day. A shrinking or empty backlog clears it, and so does a tick that newly decided a repo (the
+    admit stage's `counts["newly_decided"]`: admits plus recorded rejections; 2026-12-16 the backlog grew
+    6 -> 38 from new intake while each tick decided about 40, and the alarm called it a stall). An
+    unreadable state file is a nudge, never silence, and a dry run counts nothing.
   - **Admission names boards with the catalog's own vocabulary (2026-11-17).** The scorer's board
     evidence is, in order: `jr/device_map.py` (the precise M5Stack sibling rules), the launcher
     category, a submission's resolved hint, then `jr/board_names.boards_named_in` over the repo's own

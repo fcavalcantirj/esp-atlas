@@ -610,6 +610,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0, ho
     cat_ids = _catalogued_ids(led, ctx.now)
     paths, lines, admitted, rejects, needs_human = [], [], 0, {}, False
     would_admit, decided, items, review, would_write = 0, 0, [], [], []
+    newly = [0]     # repos this tick newly decided (a keyed rejection or review decision); admits add below
 
     def would(path, field, value=None):
         """Dry-run: a write a real run would make, for the tick report."""
@@ -637,6 +638,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0, ho
             return None
         key = reason.split(":")[0]
         reject(key)
+        newly[0] += 1
         if pending_note and owner_repo != pending_note["key"][1]:
             pending_note["ttl"] = REJECT_TTLS.get(key, memory.SEEN_TTL_DAYS)   # the note follows its repo's decision
         if ctx.dry_run:
@@ -1169,4 +1171,5 @@ def run(ctx, budget: int = DEFAULT_BUDGET, raw=None, call_share: float = 1.0, ho
         summary = f"{decided} already decided, skipped"
     return tick.StageResult("admit", paths=paths, summary=summary, admitted=admitted,
                             rejects=rejects, needs_human=needs_human, items=items, review=review,
-                            would_write=would_write, backlog=backlog)
+                            would_write=would_write, backlog=backlog,
+                            counts={"newly_decided": newly[0] + admitted + would_admit})
