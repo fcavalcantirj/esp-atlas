@@ -42,6 +42,16 @@ def test_a_four_argument_watcher_still_observes_every_tick(tmp_path, decided):
 
 
 @pytest.mark.parametrize("decided", [0, 40])
+def test_a_watcher_whose_second_parameter_is_named_decided_still_observes(tmp_path, decided):
+    """Review of e6dff1ef: the name alone says nothing; the four positional slots already bind `decided` here."""
+    seen = []
+    r = run(dry_run=True, git=git_ok(tmp_path), gh=gh_ok(), stages=[admit_stage(7, decided)],
+            admit_watcher=lambda backlog, decided, now, dry: seen.append((backlog, decided)) or {"nudges": ["x"]})
+    assert seen == [(7, "backlog 7 undecided; stopped before x/y")] and r.admit_progress["nudges"] == ["x"]
+    assert not any("admit progress" in w for w in r.warnings)
+
+
+@pytest.mark.parametrize("decided", [0, 40])
 def test_a_watcher_that_takes_decided_receives_the_reported_count(tmp_path, decided):
     seen = []
     run(dry_run=True, git=git_ok(tmp_path), gh=gh_ok(), stages=[admit_stage(7, decided)],

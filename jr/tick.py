@@ -160,15 +160,15 @@ REFRESH_MAX = 2   # review PRs refreshed per tick (SPEC-jr-review-routing.md §8
 STAGES: list = []   # extra stages appended by hand; the hourly content stages come from hourly_stages()
 
 
-def _takes(fn, name: str) -> bool:
-    """True when `fn` accepts the keyword `name`: a watcher written before the keyword existed still observes every
-    tick, with or without a reported count (reviews of #2896)."""
+def _binds(fn, args: tuple, decided) -> bool:
+    """True when `fn(*args, decided=decided)` is a call Python can make (inspect's own binding rules): a watcher
+    written before the keyword existed, whatever its parameters are named, still observes every tick (reviews of
+    #2896)."""
     try:
-        params = inspect.signature(fn).parameters.values()
+        inspect.signature(fn).bind(*args, decided=decided)
     except (TypeError, ValueError):
         return False
-    return any(p.name == name and p.kind in (p.POSITIONAL_OR_KEYWORD, p.KEYWORD_ONLY) or p.kind is p.VAR_KEYWORD
-               for p in params)
+    return True
 
 
 def hourly_stages(split: dict) -> list:
@@ -1102,8 +1102,9 @@ def run_tick(*, dry_run: bool = False, git=publish.default_git, gh=publish.defau
             if admit_watcher is not None and res.name == "admit" and res.backlog is not None:
                 try:      # the stall alarm (jr/admit_progress.py) never aborts the tick
                     decided = (res.counts or {}).get("newly_decided")
-                    kw = {"decided": decided} if decided is not None and _takes(admit_watcher, "decided") else {}
-                    r.admit_progress = admit_watcher(res.backlog, res.summary, now, dry_run, **kw) or {}
+                    args = (res.backlog, res.summary, now, dry_run)
+                    kw = {"decided": decided} if decided is not None and _binds(admit_watcher, args, decided) else {}
+                    r.admit_progress = admit_watcher(*args, **kw) or {}
                 except Exception as e:  # noqa: BLE001
                     r.warnings.append(f"admit progress unavailable: {type(e).__name__}: {e}")
 
