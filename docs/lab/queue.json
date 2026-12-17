@@ -66,6 +66,19 @@
    "version": "1.0.5"
   },
   {
+   "asset_name": "M5-Cardputer-Adv_factory.bin",
+   "asset_url": "https://github.com/HenrysCat/NerdMiner-Modded/releases/download/v1.6.2/M5-Cardputer-Adv_factory.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "nerdminer-modded",
+   "offset": "0x0",
+   "queued_at": "2026-12-17T05:00:59Z",
+   "recipe": "m5cardputer-adv__nerdminer-modded",
+   "release": "v1.6.2",
+   "repo": "HenrysCat/NerdMiner-Modded",
+   "sha256": "1189ff82002389f34ac41e7509645a530b526edb1127e00ddc5e3a8b073dc42e",
+   "version": "v1.6.2"
+  },
+  {
    "asset_name": "ask-master-cardputer.bin",
    "asset_url": "https://github.com/mhrsntrk/ask-master/releases/download/v1.4.1/ask-master-cardputer.bin",
    "board": "m5cardputer-adv",
@@ -77,19 +90,6 @@
    "repo": "mhrsntrk/ask-master",
    "sha256": "fed75a2c8eb914c6f3cc3cee138e2490b2f0774de80d2892fa1d20f400ac2c22",
    "version": "v1.4.1"
-  },
-  {
-   "asset_name": "ArchyRadio-merged.bin",
-   "asset_url": "https://github.com/othex-labs/archy-radio/releases/download/v1.2.1/ArchyRadio-merged.bin",
-   "board": "m5cardputer-adv",
-   "firmware": "archy-radio",
-   "offset": "0x0",
-   "queued_at": "2026-12-16T05:01:01Z",
-   "recipe": "m5cardputer-adv__archy-radio",
-   "release": "v1.2.1",
-   "repo": "othex-labs/archy-radio",
-   "sha256": "6aac5ec18308c6f05063200ac7eb8cf1f1c1ded0e067a39ffb31d55d1748df1a",
-   "version": "v1.2.1"
   }
  ],
  "refused": [
