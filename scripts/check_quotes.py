@@ -13,7 +13,10 @@ mechanical, so Jr's own demand PRs can be judged by a machine:
      written with double quotes (`name: "ESP32-WROVER"`) is not a quote: values are read after
      yaml.safe_load, so the delimiters are gone;
   3. the pages: every `sources[].url` of the record, fetched once per run (a GitHub `blob` URL is read
-     raw; a PDF is read with pypdf when it is installed), reduced to text and normalized the same way
+     raw; a GitHub release page `releases/tag/<tag>` is read together with its file list, which GitHub
+     serves apart at `releases/expanded_assets/<tag>` and the page only loads later, and when that list
+     cannot be read the page counts as unreadable; a PDF is read with pypdf when it is installed), reduced
+     to text and normalized the same way
      as the quote: curly quotes and dashes straightened, "×" read as "x", a table "|" as a space, soft
      hyphens dropped, every whitespace removed, case folded. A quote with an elision ("...") is its
      fragments, each of which must appear, in order;
@@ -74,6 +77,7 @@ _MARKS = {PASS: "✓", FAIL: "✗", INCONCLUSIVE: "?", KNOWN: "~"}
 _CURLY = re.compile(r"\u201c([^\u201c\u201d\n]+)\u201d")
 _CODE = re.compile(r"`[^`\n]*`")
 _GITHUB_BLOB = re.compile(r"^https?://github\.com/([^/]+)/([^/]+)/blob/([^/]+)/(.+)$")
+_GITHUB_RELEASE = re.compile(r"^https?://github\.com/([^/]+)/([^/]+)/releases/tag/([^/?#]+)$")
 _TAGS = re.compile(r"<(script|style)[^>]*>.*?</\1>|<[^>]+>", re.S | re.I)
 _TRANSLATE = str.maketrans({
     "‘": "'", "’": "'", "‚": "'", "‛": "'",
@@ -174,6 +178,14 @@ def fetch_url(url: str) -> str:
     return url
 
 
+def release_files_url(url: str) -> str | None:
+    """The file list of a GitHub release page, or None for any other URL. The tag page names none of its files:
+    it loads them lazily from `releases/expanded_assets/<tag>` (measured 2026-12-17 on clackups/draftling v1.0.1:
+    the 8 board file names 8 records quote are on that list, none on the page; one held demand PR #2920)."""
+    m = _GITHUB_RELEASE.match(url)
+    return f"https://github.com/{m[1]}/{m[2]}/releases/expanded_assets/{m[3]}" if m else None
+
+
 def html_to_text(doc: str) -> str:
     return html.unescape(_TAGS.sub(" ", doc))
 
@@ -209,8 +221,19 @@ def _retry_after(response, attempt):
 
 
 def fetch_page(client, url: str, sleep=time.sleep) -> Page:
-    """GET `url` (following redirects) and reduce it to normalized text; unreadable -> text None."""
-    target = fetch_url(url)
+    """GET `url` (following redirects) and reduce it to normalized text; unreadable -> text None. A GitHub
+    release page also reads its file list; the page is readable only when both are."""
+    page = _fetch_one(client, url, fetch_url(url), sleep)
+    files = release_files_url(url)
+    if files is None or page.text is None:
+        return page
+    listed = _fetch_one(client, url, files, sleep)
+    if listed.text is None:
+        return Page(url, None, f"release file list {files}: {listed.detail}")
+    return Page(url, page.text + " " + listed.text, f"{page.detail} + release file list")
+
+
+def _fetch_one(client, url: str, target: str, sleep) -> Page:
     detail = ""
     for attempt in range(1, MAX_RETRIES + 1):
         try:
