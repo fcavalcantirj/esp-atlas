@@ -356,6 +356,16 @@
       "status": "rejected",
       "timestamp": "2026-11-19T03:00:32.057965+00:00"
     },
+    "adafruit-creations": {
+      "expires": "2027-01-16T07:00:59.673043+00:00",
+      "id": "adafruit-creations",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "adafruit/adafruit-creations",
+      "repo_id": 506745811,
+      "status": "rejected",
+      "timestamp": "2026-12-17T07:00:59.673043+00:00"
+    },
     "adafruit-esp32-c6-feather-pcb": {
       "expires": "2027-01-15T18:01:00.158235+00:00",
       "id": "adafruit-esp32-c6-feather-pcb",
@@ -445,6 +455,26 @@
       "repo_id": 917363945,
       "status": "rejected",
       "timestamp": "2026-12-16T02:01:00.431271+00:00"
+    },
+    "adafruit-sparkle-motion-pcb": {
+      "expires": "2027-01-16T07:00:59.673043+00:00",
+      "id": "adafruit-sparkle-motion-pcb",
+      "pr_ref": null,
+      "reason": "below_floor: 3 stars / 0 forks",
+      "repo": "adafruit/adafruit-sparkle-motion-pcb",
+      "repo_id": 905457089,
+      "status": "rejected",
+      "timestamp": "2026-12-17T07:00:59.673043+00:00"
+    },
+    "adafruit-sparkle-motion-stick-pcb": {
+      "expires": "2027-01-16T07:00:59.673043+00:00",
+      "id": "adafruit-sparkle-motion-stick-pcb",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "adafruit/adafruit-sparkle-motion-stick-pcb",
+      "repo_id": 983702800,
+      "status": "rejected",
+      "timestamp": "2026-12-17T07:00:59.673043+00:00"
     },
     "adanet-co2-monitor": {
       "expires": "2027-01-14T13:00:59.676055+00:00",
@@ -1967,7 +1997,7 @@
       "timestamp": "2026-12-16T18:01:00.158235+00:00"
     },
     "awesome-adafruit-sparkle-motion": {
-      "expires": "2027-02-09T15:03:36+00:00",
+      "expires": "2027-02-15T07:00:59.673043+00:00",
       "history": [
         {
           "expires": "2027-02-09T15:03:36+00:00",
@@ -1991,6 +2021,29 @@
           },
           "status": "rejected",
           "timestamp": "2026-12-11T15:03:36+00:00"
+        },
+        {
+          "expires": "2027-02-09T15:03:36+00:00",
+          "id": "awesome-adafruit-sparkle-motion",
+          "pr_ref": null,
+          "reason": "needs_review_target: idf_project: undeclared_project_dir: ESP-IDF project.cmake (common/app/CMakeLists.txt) is in a subdir of a host-side repo that its README / build file never points to",
+          "repo": "esphub-ai/awesome-adafruit-sparkle-motion",
+          "repo_id": 1477200312,
+          "review": {
+            "evidence": {
+              "downloads": 0,
+              "editorial_home": "https://esphub.ai",
+              "forks": 0,
+              "source": "2026-12-05T08:53:51Z",
+              "stars": 0
+            },
+            "evidence_rev": "c22a82a6a39d",
+            "outcome": "closed",
+            "pr_ref": "#2714",
+            "raised_at": "2026-12-11T15:03:36+00:00"
+          },
+          "status": "rejected",
+          "timestamp": "2026-12-11T15:03:36+00:00"
         }
       ],
       "id": "awesome-adafruit-sparkle-motion",
@@ -2003,16 +2056,16 @@
           "downloads": 0,
           "editorial_home": "https://esphub.ai",
           "forks": 0,
-          "source": "2026-12-05T08:53:51Z",
+          "source": "2026-12-17T04:36:51Z",
           "stars": 0
         },
-        "evidence_rev": "c22a82a6a39d",
-        "outcome": "closed",
-        "pr_ref": "#2714",
-        "raised_at": "2026-12-11T15:03:36+00:00"
+        "evidence_rev": "a96e0461020b",
+        "outcome": "raised",
+        "pr_ref": null,
+        "raised_at": "2026-12-17T07:00:59.673043+00:00"
       },
       "status": "rejected",
-      "timestamp": "2026-12-11T15:03:36+00:00"
+      "timestamp": "2026-12-17T07:00:59.673043+00:00"
     },
     "awesome-brucescript": {
       "expires": "2027-01-03T20:00:59.893271+00:00",
@@ -2750,6 +2803,16 @@
       "repo_id": 1325814143,
       "status": "expired",
       "timestamp": "2026-11-05T19:01:17.341039+00:00"
+    },
+    "blitzen": {
+      "expires": "2027-01-16T07:00:59.673043+00:00",
+      "id": "blitzen",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "curtisgalloway/blitzen",
+      "repo_id": 1274886459,
+      "status": "rejected",
+      "timestamp": "2026-12-17T07:00:59.673043+00:00"
     },
     "blled-plus": {
       "expires": "2027-01-12T02:01:00.000207+00:00",
@@ -7650,6 +7713,16 @@
       "repo_id": 1494965246,
       "status": "rejected",
       "timestamp": "2026-12-16T15:00:59.914829+00:00"
+    },
+    "dmxgadget": {
+      "expires": "2027-01-16T07:00:59.673043+00:00",
+      "id": "dmxgadget",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "carstenkoester/dmxgadget",
+      "repo_id": 816526686,
+      "status": "rejected",
+      "timestamp": "2026-12-17T07:00:59.673043+00:00"
     },
     "dnms": {
       "expires": "2027-01-12T01:00:59.765323+00:00",
@@ -31124,6 +31197,16 @@
       "status": "rejected",
       "timestamp": "2026-12-15T11:00:59.797881+00:00"
     },
+    "open-simple-ha-display": {
+      "expires": "2027-01-16T07:00:59.673043+00:00",
+      "id": "open-simple-ha-display",
+      "pr_ref": null,
+      "reason": "below_floor: 7 stars / 0 forks",
+      "repo": "cyclemat/open-simple-ha-display",
+      "repo_id": 1473736276,
+      "status": "rejected",
+      "timestamp": "2026-12-17T07:00:59.673043+00:00"
+    },
     "open-wifi-scanner": {
       "expires": "2027-01-14T22:00:59.689219+00:00",
       "id": "open-wifi-scanner",
@@ -35751,12 +35834,13 @@
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
     },
     "repo-note:batear-io/batear": {
+      "expired_at": "2026-12-17T07:00:59.673043+00:00",
       "expires": "2026-12-17T07:00:32.097367+00:00",
       "id": "repo-note:batear-io/batear",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "batear-io/batear",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T07:00:32.097367+00:00"
     },
     "repo-note:bax137/klipper-leds": {
@@ -36851,12 +36935,13 @@
       "timestamp": "2026-12-14T21:00:59.997816+00:00"
     },
     "repo-note:cryptspeak/m5uploader": {
+      "expired_at": "2026-12-17T07:00:59.673043+00:00",
       "expires": "2026-12-17T07:00:32.097367+00:00",
       "id": "repo-note:cryptspeak/m5uploader",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "cryptspeak/m5uploader",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T07:00:32.097367+00:00"
     },
     "repo-note:ctrmint/zigbee-border-gateway-env": {
@@ -38525,12 +38610,13 @@
       "timestamp": "2026-12-14T15:00:59.734925+00:00"
     },
     "repo-note:filippocappa/netstalker": {
+      "expired_at": "2026-12-17T07:00:59.673043+00:00",
       "expires": "2026-12-17T07:00:32.097367+00:00",
       "id": "repo-note:filippocappa/netstalker",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "filippocappa/netstalker",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T07:00:32.097367+00:00"
     },
     "repo-note:firefly/pixie-firmware": {
@@ -41956,12 +42042,13 @@
       "timestamp": "2026-12-16T05:01:01.324868+00:00"
     },
     "repo-note:lahirunirmalx/neoled": {
+      "expired_at": "2026-12-17T07:00:59.673043+00:00",
       "expires": "2026-12-17T07:00:32.097367+00:00",
       "id": "repo-note:lahirunirmalx/neoled",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: GitHub topics match ['esp-idf-component']",
       "repo": "lahirunirmalx/neoled",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T07:00:32.097367+00:00"
     },
     "repo-note:laluz742/node-red-contrib-nspanel-lui": {
@@ -42707,12 +42794,13 @@
       "timestamp": "2026-12-17T05:00:59.558655+00:00"
     },
     "repo-note:makepkg/securegen": {
+      "expired_at": "2026-12-17T07:00:59.673043+00:00",
       "expires": "2026-12-17T07:00:32.097367+00:00",
       "id": "repo-note:makepkg/securegen",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "makepkg/securegen",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T07:00:32.097367+00:00"
     },
     "repo-note:makersfunduck/ducky-board-esp32-s3": {
@@ -45542,12 +45630,13 @@
       "timestamp": "2026-11-18T12:00:31.958773+00:00"
     },
     "repo-note:quadule/knobby": {
+      "expired_at": "2026-12-17T07:00:59.673043+00:00",
       "expires": "2026-12-17T07:00:32.097367+00:00",
       "id": "repo-note:quadule/knobby",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "quadule/knobby",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T07:00:32.097367+00:00"
     },
     "repo-note:queatz/sparkleme": {
@@ -45777,12 +45866,13 @@
       "timestamp": "2026-11-17T19:00:32.203883+00:00"
     },
     "repo-note:retroelec/t-hmi-c64": {
+      "expired_at": "2026-12-17T07:00:59.673043+00:00",
       "expires": "2026-12-17T07:00:32.097367+00:00",
       "id": "repo-note:retroelec/t-hmi-c64",
       "pr_ref": null,
       "reason": "stopword_name: 'T-HMI-C64' names a radio, not a firmware",
       "repo": "retroelec/t-hmi-c64",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T07:00:32.097367+00:00"
     },
     "repo-note:reyesdiego89/waves-cobalt-saphira": {
@@ -49861,12 +49951,13 @@
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "repo-note:wadadawadada/blackbox_node": {
+      "expired_at": "2026-12-17T07:00:59.673043+00:00",
       "expires": "2026-12-17T07:00:32.097367+00:00",
       "id": "repo-note:wadadawadada/blackbox_node",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "wadadawadada/blackbox_node",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T07:00:32.097367+00:00"
     },
     "repo-note:wadadawadada/melody_machine": {
@@ -50287,12 +50378,13 @@
       "timestamp": "2026-12-12T07:01:06.592774+00:00"
     },
     "repo-note:xlyric/lilygo-t5-4.7-meteo-and-domoticz-": {
+      "expired_at": "2026-12-17T07:00:59.673043+00:00",
       "expires": "2026-12-17T07:00:32.097367+00:00",
       "id": "repo-note:xlyric/lilygo-t5-4.7-meteo-and-domoticz-",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "xlyric/lilygo-t5-4.7-meteo-and-domoticz-",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T07:00:32.097367+00:00"
     },
     "repo-note:xmakers-lab/enocean-wio-bg770a": {
@@ -57548,6 +57640,16 @@
       "status": "rejected",
       "timestamp": "2026-12-15T16:00:59.743621+00:00"
     },
+    "wreath-of-khan-2025": {
+      "expires": "2027-01-16T07:00:59.673043+00:00",
+      "id": "wreath-of-khan-2025",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "adafruit/wreath-of-khan-2025",
+      "repo_id": 1122954499,
+      "status": "rejected",
+      "timestamp": "2026-12-17T07:00:59.673043+00:00"
+    },
     "ws-pilldispenser": {
       "expires": "2027-01-10T17:00:59.799630+00:00",
       "id": "ws-pilldispenser",
@@ -58406,13 +58508,17 @@
     "acornelissen/identidem.design-mrf2": "identidem-design-mrf2",
     "acpayers-alt/raising-hell-cardputer": "raising-hell-cardputer",
     "adael-oliveira/bloqueador_bluetooth-wifi": "bloqueador-bluetooth-wifi",
+    "adafruit/adafruit-creations": "adafruit-creations",
     "adafruit/adafruit-esp32-c6-feather-pcb": "adafruit-esp32-c6-feather-pcb",
     "adafruit/adafruit-esp32-s2-reverse-tft-feather-pcb": "adafruit-esp32-s2-reverse-tft-feather-pc",
     "adafruit/adafruit-feather-esp32-s2-pcb": "adafruit-feather-esp32-s2-pcb",
     "adafruit/adafruit-feather-esp32-s3-pcb": "adafruit-feather-esp32-s3-pcb",
     "adafruit/adafruit-mini-sparkle-motion-pcb": "adafruit-mini-sparkle-motion-pcb",
+    "adafruit/adafruit-sparkle-motion-pcb": "adafruit-sparkle-motion-pcb",
+    "adafruit/adafruit-sparkle-motion-stick-pcb": "adafruit-sparkle-motion-stick-pcb",
     "adafruit/awesome-feather": "awesome-feather",
     "adafruit/circuitpython": "circuitpython",
+    "adafruit/wreath-of-khan-2025": "wreath-of-khan-2025",
     "adam-halimi/smartcoverdispenser": "repo-note:adam-halimi/smartcoverdispenser",
     "adamgoose/inkplate-atis": "inkplate-atis",
     "adammelancon/cardputer-iss-tracker": "repo-note:adammelancon/cardputer-iss-tracker",
@@ -58999,6 +59105,7 @@
     "carldickson/home-assistant-voice": "home-assistant-voice",
     "carlosdanieldev/copyrfid": "copyrfid",
     "carlosplanchon/enodia": "repo-note:carlosplanchon/enodia",
+    "carstenkoester/dmxgadget": "dmxgadget",
     "cartufer/egbert": "repo-note:cartufer/egbert",
     "caseywebb/mayfly": "repo-note:caseywebb/mayfly",
     "cassiofiorin/c6l-meshcore": "c6l-meshcore",
@@ -59240,6 +59347,7 @@
     "curiouspelican/orbofu": "orbofu",
     "curisama/the-badge": "repo-note:curisama/the-badge",
     "cursedprograms/kida-robot-v00": "repo-note:cursedprograms/kida-robot-v00",
+    "curtisgalloway/blitzen": "blitzen",
     "cutedottech/cute.tech": "cute-tech",
     "cvhviz/cairn": "cairn",
     "cwgstreet/cloudsmoker": "cloudsmoker",
@@ -59253,6 +59361,7 @@
     "cyberwisk/m5cardputer_audiospectrum": "m5cardputer-audiospectrum",
     "cyberwisk/m5cardputer_webradio": "m5cardputer-webradio",
     "cycl0ne/poweros_esp32": "repo-note:cycl0ne/poweros_esp32",
+    "cyclemat/open-simple-ha-display": "open-simple-ha-display",
     "cyclemat/simple-open-camper": "simple-open-camper",
     "cyclemat/simply-open-camper-victron-beta": "simply-open-camper-victron-beta",
     "cyijun/esp32mqttclient": "repo-note:cyijun/esp32mqttclient",
