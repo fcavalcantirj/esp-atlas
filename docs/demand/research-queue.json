@@ -3188,6 +3188,59 @@
     "identity_verified": true,
     "term_key": "resolver m5stack download mode"
    }
+  },
+  "universe-4332afdbce869345354c8791": {
+   "term": "DFRobot Romeo ESP32-S3",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2026-12-15",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2883"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:dfrobot_romeo_esp32s3",
+     "entries": [
+      "pioarduino:dfrobot_romeo_esp32s3"
+     ],
+     "name_hint": "DFRobot Romeo ESP32-S3",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "DFRobot",
+     "brand": "dfrobot",
+     "page": "https://wiki.dfrobot.com/",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/dfrobot_romeo_esp32s3.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-15"
+   },
+   "validation": {
+    "verified_on": "2026-12-16",
+    "forbidden_ids": [
+     "romeo-esp32-c3-mini-1",
+     "romeo-esp32-c3"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "demand-executor universe-4332afdbce869345354c8791 2026-12-16",
+    "primary_sources": [
+     "https://wiki.dfrobot.com/dfr0994",
+     "https://www.dfrobot.com/product-2743.html"
+    ],
+    "expected_ids": [
+     "romeo-esp32-s3"
+    ],
+    "notes": "DFRobot SKU DFR0994, ESP32-S3-WROOM-1U-N16R8 (16MB flash / 8MB PSRAM), four-channel 2.5A H-bridge motor driver, GDI + DVP camera + USB + MicroSD. Sibling Romeo boards stay distinct: Romeo ESP32-C3-MINI-1 (DFR1063, ESP32-C3) and the AVR Romeo/Romeo V2/Romeo BLE (not ESP32). Matches pioarduino dfrobot_romeo_esp32s3 (16MB flash, PSRAM, qio_opi).",
+    "identity_verified": true,
+    "term_key": "dfrobot romeo esp32 s3"
+   }
   }
  }
 }
