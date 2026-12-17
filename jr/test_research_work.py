@@ -425,8 +425,8 @@ def test_the_demand_pass_starts_work_before_the_day_s_one_launch():
     def at(cal):
         """Seconds after 00:00 UTC of a once-a-day UTC calendar, "*-*-* HH:MM:SS UTC", read as a valid clock time;
         anything else fails: another time zone, a repeating calendar or an invalid time would make the comparison
-        meaningless (reviews of e042fc1c and 3edb387e)."""
-        m = re.fullmatch(r"\*-\*-\* (\d{2}:\d{2}:\d{2}) UTC", cal or "")
+        meaningless (reviews of e042fc1c, 3edb387e and 60ea657b)."""
+        m = re.fullmatch(r"\*-\*-\* ([0-9]{2}:[0-9]{2}:[0-9]{2}) UTC", cal or "", re.ASCII)   # systemd's digits
         assert m, f"not a fixed daily UTC time: {cal!r}"
         t = datetime.strptime(m.group(1), "%H:%M:%S")            # ValueError on 16:20:99 or 25:00:00
         return t.hour * 3600 + t.minute * 60 + t.second
