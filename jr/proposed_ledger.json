@@ -446,6 +446,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T18:01:00.158235+00:00"
     },
+    "adafruit-marquee": {
+      "expires": "2027-01-16T10:01:04.823089+00:00",
+      "id": "adafruit-marquee",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 2 forks",
+      "repo": "adafruit/adafruit_marquee",
+      "repo_id": 1345086074,
+      "status": "rejected",
+      "timestamp": "2026-12-17T10:01:04.823089+00:00"
+    },
     "adafruit-mini-sparkle-motion-pcb": {
       "expires": "2027-01-15T02:01:00.431271+00:00",
       "id": "adafruit-mini-sparkle-motion-pcb",
@@ -475,6 +485,16 @@
       "repo_id": 983702800,
       "status": "rejected",
       "timestamp": "2026-12-17T07:00:59.673043+00:00"
+    },
+    "adafruit-weather-station": {
+      "expires": "2027-01-16T10:01:04.823089+00:00",
+      "id": "adafruit-weather-station",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 1 forks",
+      "repo": "rhea-braun/adafruit-weather-station",
+      "repo_id": 1283542811,
+      "status": "rejected",
+      "timestamp": "2026-12-17T10:01:04.823089+00:00"
     },
     "adanet-co2-monitor": {
       "expires": "2027-01-14T13:00:59.676055+00:00",
@@ -1876,6 +1896,16 @@
       "status": "rejected",
       "timestamp": "2026-12-12T15:01:02.865565+00:00"
     },
+    "austin-bikeshare-magtag-tracker": {
+      "expires": "2027-01-16T10:01:04.823089+00:00",
+      "id": "austin-bikeshare-magtag-tracker",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "dyoustra/austin-bikeshare-magtag-tracker",
+      "repo_id": 1319742501,
+      "status": "rejected",
+      "timestamp": "2026-12-17T10:01:04.823089+00:00"
+    },
     "auto-tracker-can-bus": {
       "expires": "2027-01-03T23:00:56.912411+00:00",
       "id": "auto-tracker-can-bus",
@@ -2802,6 +2832,16 @@
       "repo_id": 485171139,
       "status": "rejected",
       "timestamp": "2026-12-14T08:00:59.938755+00:00"
+    },
+    "blinka-cli": {
+      "expires": "2027-01-16T10:01:04.823089+00:00",
+      "id": "blinka-cli",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 2 forks",
+      "repo": "bcr/blinka-cli",
+      "repo_id": 314158902,
+      "status": "rejected",
+      "timestamp": "2026-12-17T10:01:04.823089+00:00"
     },
     "blipputer": {
       "expired_at": "2026-12-05T21:00:59.376778+00:00",
@@ -28444,14 +28484,24 @@
       "timestamp": "2026-12-15T07:01:00.119569+00:00"
     },
     "magtag": {
-      "expires": "2027-01-11T16:00:59.636599+00:00",
+      "expires": "2027-01-16T10:01:04.823089+00:00",
       "id": "magtag",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
-      "repo": "beebowman/magtag",
-      "repo_id": 1088355735,
+      "repo": "stevencombs/magtag",
+      "repo_id": 1363304745,
       "status": "rejected",
-      "timestamp": "2026-12-12T16:00:59.636599+00:00"
+      "timestamp": "2026-12-17T10:01:04.823089+00:00"
+    },
+    "magtag-adafruit": {
+      "expires": "2027-01-16T10:01:04.823089+00:00",
+      "id": "magtag-adafruit",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 1 forks",
+      "repo": "paulywill/magtag_adafruit",
+      "repo_id": 336878906,
+      "status": "rejected",
+      "timestamp": "2026-12-17T10:01:04.823089+00:00"
     },
     "magtag-aqara-temp-monitor": {
       "expires": "2027-01-11T16:00:59.636599+00:00",
@@ -28473,6 +28523,16 @@
       "status": "rejected",
       "timestamp": "2026-12-12T16:00:59.636599+00:00"
     },
+    "magtag-jokes": {
+      "expires": "2027-01-16T10:01:04.823089+00:00",
+      "id": "magtag-jokes",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "alpiepho/magtag-jokes",
+      "repo_id": 404360745,
+      "status": "rejected",
+      "timestamp": "2026-12-17T10:01:04.823089+00:00"
+    },
     "magtag-mqtt-remote": {
       "expires": "2027-01-11T16:00:59.636599+00:00",
       "id": "magtag-mqtt-remote",
@@ -28492,6 +28552,16 @@
       "repo_id": 356886107,
       "status": "rejected",
       "timestamp": "2026-12-15T19:01:00.732287+00:00"
+    },
+    "magtag-partial-refresh-driver": {
+      "expires": "2027-01-16T10:01:04.823089+00:00",
+      "id": "magtag-partial-refresh-driver",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "bciuca/magtag-partial-refresh-driver",
+      "repo_id": 1307336916,
+      "status": "rejected",
+      "timestamp": "2026-12-17T10:01:04.823089+00:00"
     },
     "magtag-slidehow": {
       "expires": "2027-01-14T19:01:00.732287+00:00",
@@ -28532,6 +28602,16 @@
       "repo_id": 779041396,
       "status": "rejected",
       "timestamp": "2026-12-12T16:00:59.636599+00:00"
+    },
+    "magtag-workday-clock": {
+      "expires": "2027-01-16T10:01:04.823089+00:00",
+      "id": "magtag-workday-clock",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "stevenquinn/magtag-workday-clock",
+      "repo_id": 1159784854,
+      "status": "rejected",
+      "timestamp": "2026-12-17T10:01:04.823089+00:00"
     },
     "magtagcalwx": {
       "expires": "2027-01-11T16:00:59.636599+00:00",
@@ -31179,6 +31259,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T00:00:59.663304+00:00"
     },
+    "offlinelnswitch": {
+      "expires": "2027-01-16T10:01:04.823089+00:00",
+      "id": "offlinelnswitch",
+      "pr_ref": null,
+      "reason": "already_catalogued: axelhamburch/offlinelnswitch is already in the atlas",
+      "repo": "axelhamburch/offlinelnswitch",
+      "repo_id": 674333001,
+      "status": "rejected",
+      "timestamp": "2026-12-17T10:01:04.823089+00:00"
+    },
     "oled-drivr19": {
       "expires": "2027-01-13T08:00:59.938755+00:00",
       "id": "oled-drivr19",
@@ -33401,6 +33491,16 @@
       "repo_id": 520289706,
       "status": "rejected",
       "timestamp": "2026-12-16T14:01:00.364447+00:00"
+    },
+    "prettypins": {
+      "expires": "2027-01-16T10:01:04.823089+00:00",
+      "id": "prettypins",
+      "pr_ref": null,
+      "reason": "already_catalogued: adafruit/prettypins is already in the atlas",
+      "repo": "adafruit/prettypins",
+      "repo_id": 363687746,
+      "status": "rejected",
+      "timestamp": "2026-12-17T10:01:04.823089+00:00"
     },
     "printorb": {
       "expires": "2027-01-16T03:01:00.091131+00:00",
@@ -35900,12 +36000,13 @@
       "timestamp": "2026-11-17T18:00:31.692410+00:00"
     },
     "repo-note:awehttam/binkterm-php": {
+      "expired_at": "2026-12-17T10:01:04.823089+00:00",
       "expires": "2026-12-17T10:00:32.143438+00:00",
       "id": "repo-note:awehttam/binkterm-php",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "awehttam/binkterm-php",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T10:00:32.143438+00:00"
     },
     "repo-note:ayushsharma82/elegantota": {
@@ -41110,12 +41211,13 @@
       "timestamp": "2026-11-19T13:00:31.983678+00:00"
     },
     "repo-note:jonastollenaere/sparrow-3d": {
+      "expired_at": "2026-12-17T10:01:04.823089+00:00",
       "expires": "2026-12-17T10:00:32.143438+00:00",
       "id": "repo-note:jonastollenaere/sparrow-3d",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "jonastollenaere/sparrow-3d",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T10:00:32.143438+00:00"
     },
     "repo-note:jonaszpocwiardowski/veml7700-pico-library": {
@@ -42042,12 +42144,13 @@
       "timestamp": "2026-11-27T23:00:33.239975+00:00"
     },
     "repo-note:kmx415/meshpoint": {
+      "expired_at": "2026-12-17T10:01:04.823089+00:00",
       "expires": "2026-12-17T10:00:32.143438+00:00",
       "id": "repo-note:kmx415/meshpoint",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "kmx415/meshpoint",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T10:00:32.143438+00:00"
     },
     "repo-note:kn6plv/raven": {
@@ -42921,12 +43024,13 @@
       "timestamp": "2026-12-01T19:00:34.150670+00:00"
     },
     "repo-note:m0nka/mchf": {
+      "expired_at": "2026-12-17T10:01:04.823089+00:00",
       "expires": "2026-12-17T10:00:32.143438+00:00",
       "id": "repo-note:m0nka/mchf",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "m0nka/mchf",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T10:00:32.143438+00:00"
     },
     "repo-note:m33k-t3ch/m33k-x-source": {
@@ -43521,12 +43625,13 @@
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "repo-note:meshmapper/meshmapper_flutter_app": {
+      "expired_at": "2026-12-17T10:01:04.823089+00:00",
       "expires": "2026-12-17T10:00:32.143438+00:00",
       "id": "repo-note:meshmapper/meshmapper_flutter_app",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "meshmapper/meshmapper_flutter_app",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T10:00:32.143438+00:00"
     },
     "repo-note:meshnomad/meshnomad-firmware": {
@@ -44875,12 +44980,13 @@
       "timestamp": "2026-11-18T10:00:31.757324+00:00"
     },
     "repo-note:openhop-dev/openhop_repeater": {
+      "expired_at": "2026-12-17T10:01:04.823089+00:00",
       "expires": "2026-12-17T10:00:32.143438+00:00",
       "id": "repo-note:openhop-dev/openhop_repeater",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'library'",
       "repo": "openhop-dev/openhop_repeater",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T10:00:32.143438+00:00"
     },
     "repo-note:openinvertergateway/openinvertergateway": {
@@ -45210,12 +45316,13 @@
       "timestamp": "2026-11-19T01:00:32.121052+00:00"
     },
     "repo-note:pelgraine/meck": {
+      "expired_at": "2026-12-17T10:01:04.823089+00:00",
       "expires": "2026-12-17T10:00:32.143438+00:00",
       "id": "repo-note:pelgraine/meck",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "pelgraine/meck",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T10:00:32.143438+00:00"
     },
     "repo-note:percdotdev/ps5-webkit-autoloader-esp32": {
@@ -48630,12 +48737,13 @@
       "timestamp": "2026-12-01T11:00:33.268916+00:00"
     },
     "repo-note:ssaprus/whisperos": {
+      "expired_at": "2026-12-17T10:01:04.823089+00:00",
       "expires": "2026-12-17T10:00:32.143438+00:00",
       "id": "repo-note:ssaprus/whisperos",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ssaprus/whisperos",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T10:00:32.143438+00:00"
     },
     "repo-note:sshahryiar/arduino": {
@@ -49998,12 +50106,13 @@
       "timestamp": "2026-11-27T10:00:33.186406+00:00"
     },
     "repo-note:vbart/meshcoretel-firmware": {
+      "expired_at": "2026-12-17T10:01:04.823089+00:00",
       "expires": "2026-12-17T10:00:32.143438+00:00",
       "id": "repo-note:vbart/meshcoretel-firmware",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "vbart/meshcoretel-firmware",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T10:00:32.143438+00:00"
     },
     "repo-note:vcxzvfe/codex-pet-bridge": {
@@ -50770,12 +50879,13 @@
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "repo-note:yeraze/meshmonitor": {
+      "expired_at": "2026-12-17T10:01:04.823089+00:00",
       "expires": "2026-12-17T10:00:32.143438+00:00",
       "id": "repo-note:yeraze/meshmonitor",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "yeraze/meshmonitor",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T10:00:32.143438+00:00"
     },
     "repo-note:ygelfand/echolocal": {
@@ -58776,8 +58886,10 @@
     "adafruit/adafruit-mini-sparkle-motion-pcb": "adafruit-mini-sparkle-motion-pcb",
     "adafruit/adafruit-sparkle-motion-pcb": "adafruit-sparkle-motion-pcb",
     "adafruit/adafruit-sparkle-motion-stick-pcb": "adafruit-sparkle-motion-stick-pcb",
+    "adafruit/adafruit_marquee": "adafruit-marquee",
     "adafruit/awesome-feather": "awesome-feather",
     "adafruit/circuitpython": "circuitpython",
+    "adafruit/prettypins": "prettypins",
     "adafruit/wreath-of-khan-2025": "wreath-of-khan-2025",
     "adam-halimi/smartcoverdispenser": "repo-note:adam-halimi/smartcoverdispenser",
     "adamgoose/inkplate-atis": "inkplate-atis",
@@ -58883,6 +58995,7 @@
     "alovagado/m5stickcplus2-fishing-game.git": "m5stickcplus2-fishing-game",
     "alovagado/m5stickcplus2.git": "m5stickcplus2",
     "alphafox02/s31-sdr": "repo-note:alphafox02/s31-sdr",
+    "alpiepho/magtag-jokes": "magtag-jokes",
     "alpzoloto-sudo/inkmod": "repo-note:alpzoloto-sudo/inkmod",
     "alu-cg/vlc_switch": "vlc-switch",
     "alutov/esp32-r4sgate-for-redmond": "esp32-r4sgate-for-redmond",
@@ -59123,6 +59236,7 @@
     "awehttam/binkterm-php": "repo-note:awehttam/binkterm-php",
     "awesomelionel/bus-aunty-mini": "bus-aunty-mini",
     "axagt40/vandeta": "vandeta",
+    "axelhamburch/offlinelnswitch": "offlinelnswitch",
     "axelhamburch/zapbox": "zapbox",
     "axiomantic/esphome-satellite": "esphome-satellite",
     "ayushsharma82/elegantota": "repo-note:ayushsharma82/elegantota",
@@ -59162,7 +59276,9 @@
     "bbqkees/wemos-the-clone-wars": "repo-note:bbqkees/wemos-the-clone-wars",
     "bbulkow/esp32": "esp32",
     "bbulkow/fastled-idf": "repo-note:bbulkow/fastled-idf",
+    "bciuca/magtag-partial-refresh-driver": "magtag-partial-refresh-driver",
     "bclml/mcirc": "mcirc",
+    "bcr/blinka-cli": "blinka-cli",
     "bcsabaengine/svelteesp32": "repo-note:bcsabaengine/svelteesp32",
     "bdash9/dash9computing-esp32-tft-test": "dash9computing-esp32-tft-test",
     "bdash9/esp-32_snake_game": "esp-32-snake-game",
@@ -59890,6 +60006,7 @@
     "dxdc/homebridge-blinds": "repo-note:dxdc/homebridge-blinds",
     "dxvexx/m5stick-minigame-launcher-firmware": "m5stick-minigame-launcher-firmware",
     "dylwhich/swadge-web-flasher": "swadge-web-flasher",
+    "dyoustra/austin-bikeshare-magtag-tracker": "austin-bikeshare-magtag-tracker",
     "dzarda7/esp-flasher-android": "repo-note:dzarda7/esp-flasher-android",
     "dzurikmiroslav/esp32-evse": "repo-note:dzurikmiroslav/esp32-evse",
     "e-m3din4/wigle-bt": "repo-note:e-m3din4/wigle-bt",
@@ -63095,6 +63212,7 @@
     "paulstoffregen/rsa_signature_speed": "rsa-signature-speed",
     "paulvha/scd30": "repo-note:paulvha/scd30",
     "paulwieland/ratgdo": "ratgdo",
+    "paulywill/magtag_adafruit": "magtag-adafruit",
     "pavelprosto94/christmas_tree_clock": "christmas-tree-clock",
     "pavelprosto94/space_clock": "space-clock",
     "pawneemilitia/infiltra-firmware": "infiltra-firmware",
@@ -63401,6 +63519,7 @@
     "rgot-org/ezlorawan": "ezlorawan",
     "rguisantos/pixgate": "pixgate",
     "rhaidiz/dribble": "repo-note:rhaidiz/dribble",
+    "rhea-braun/adafruit-weather-station": "adafruit-weather-station",
     "rhlavienka/esp32h2_zigbee_dual_thermometer": "repo-note:rhlavienka/esp32h2_zigbee_dual_thermometer",
     "rhuaneverton/gpsdata-m5cardputer": "gpsdata-m5cardputer",
     "rial0/sensorlab": "sensorlab",
@@ -64000,6 +64119,8 @@
     "stenmo/akvalink": "akvalink",
     "stephenbuildsstuff/spectral": "repo-note:stephenbuildsstuff/spectral",
     "steveatinfincia/circuitpython": "repo-note:steveatinfincia/circuitpython",
+    "stevencombs/magtag": "magtag",
+    "stevenquinn/magtag-workday-clock": "magtag-workday-clock",
     "stevenselcuk/nearplane": "nearplane",
     "stewmoss/cardputer-wardriver": "cardputer-wardriver",
     "stffinfcti/ghost": "ghost",
