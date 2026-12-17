@@ -39,6 +39,8 @@ from __future__ import annotations
 import copy
 import dataclasses
 import json
+import re
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -240,9 +242,58 @@ def _quote_candidate(row: dict, report: dict) -> dict | None:
             "snapshot": f"{DEMAND_RELDIR}/{QUOTE_REPORT_NAME}", "quote": quote}
 
 
+# The broker reads only the shapes it has measured (reviews of #2893: every round of a general address or URL parser
+# found a new input it misread). Landing pages: every one in the committed snapshots (949 firmware and parts rows, 34
+# distinct pages, measured 2026-12-17) is exactly https://esp-atlas.com/<section>/<slug>, as GSC reports our pages; a
+# page in any other form says nothing. Addresses: the one measured among admitted terms is an e-mail
+# ("teamnerdminer@getalby.com"), read as ASCII: a local part of letters, digits and . _ % + -, "@", dotted host labels
+# ending in a 2-63 letter label. Any other term, a web address included, is judged by its landing page alone, as before.
+SITE = "https://esp-atlas.com/"
+_SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*", re.ASCII)
+_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,63}", re.ASCII)
+
+
+def _our_page(page) -> tuple[str, str] | None:
+    """(section, slug) when the landing page is exactly https://esp-atlas.com/firmware/<slug> or /parts/<slug>."""
+    if not isinstance(page, str) or not page.startswith(SITE):
+        return None
+    parts = page[len(SITE):].split("/")
+    if len(parts) == 2 and parts[0] in ("firmware", "parts") and _SLUG.fullmatch(parts[1]):
+        return parts[0], parts[1]
+    return None
+
+
+def _compact(s: str) -> str:
+    """Letters and digits of any script, compatibility-folded: "ESP32-S3" and "esp32s3" agree, and a word in another
+    script ("ESP32-S3 开发板", a development board) is kept, never dropped (review of #2893)."""
+    return "".join(c for c in unicodedata.normalize("NFKC", s or "").casefold() if c.isalnum())
+
+
+def answered_search_term(item: dict) -> str | None:
+    """Why an UNRESOLVED GSC term is no catalog work, or None (SPEC-demand-work-consumer "Selection"). Every GSC
+    query lands on one of our pages, and that page tells what the searcher already got (measured 2026-12-16: of the
+    7 GSC terms ever admitted, the one that became a board, "fnk0104s", landed on a chip hub; the 6 that delivered
+    nothing were an e-mail address, firmware questions answered by that firmware's page, and chip spellings that
+    landed on that very chip's page). Read from the snapshot item alone: deterministic, no catalog read."""
+    term = item.get("term") if isinstance(item.get("term"), str) else ""
+    if _EMAIL.fullmatch(term):                         # the raw term, not a stripped copy
+        return "an e-mail address, not a product name"
+    page = _our_page(item.get("landing_page"))
+    if page and page[0] == "firmware":
+        return f"a firmware question its own page answers (/firmware/{page[1]})"
+    if page and page[0] == "parts":
+        slug, said = _compact(page[1]), _compact(term)
+        if said and said in {slug, slug.replace("esp32", "esp", 1)}:
+            return f"the name of the page it landed on (/parts/{page[1]})"
+    return None
+
+
 def _gsc_candidate(item, snap: dict) -> dict | None:
-    """A `new` candidate for an UNRESOLVED GSC demand item, in GSC's own units, or None."""
+    """A `new` candidate for an UNRESOLVED GSC demand item, in GSC's own units, or None (also when the item's own
+    landing page already answers it: answered_search_term)."""
     if not isinstance(item, dict) or item.get("gap") != GAP_UNRESOLVED or item.get("resolved"):
+        return None
+    if answered_search_term(item):
         return None
     sources = item.get("source") if isinstance(item.get("source"), list) else [item.get("source")]
     metrics = _gsc_metrics(item)

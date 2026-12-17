@@ -47,6 +47,19 @@ inference availability monitor. Implementation is not activation.
   non-numeric or non-finite impressions value ranks as 0 (never an error). It used to
   start the first by name: "esp 32 s31" (12 impressions)
   before "esp32 firmware list" (28) on 2026-12-14.
+  A GSC term its own landing page already answers is no work (2026-12-16,
+  `demand_broker.answered_search_term`, read from the snapshot item alone), and the broker reads only the shapes it
+  measured: a term that IS an ASCII e-mail address (a local part of letters, digits and . _ % + -, "@", dotted host
+  labels ending in a 2-63 letter label; "fnk0104s,contact@freenove.com" only contains one); a term that landed on
+  `https://esp-atlas.com/firmware/<slug>` (a question that firmware's page answers); a term that is the name of the
+  `https://esp-atlas.com/parts/<slug>` page it landed on ("esp c6" on /parts/esp32-c6; names compare by their letters
+  and digits of any script, NFKC-folded, so "ESP32-S3 开发板" names a board, not the chip). A landing page in any
+  other form says nothing, and any other term, a web address included, qualifies as before. A term that landed on a
+  chip page without naming the chip still qualifies: "fnk0104s" landed on /parts/esp32-s3 and became a board.
+  Measured: of the 7 GSC terms ever admitted, that one delivered; the other 6, none of which delivered, have these
+  shapes (`jr/test_demand_broker.py` replays every committed GSC row of the 7), and every firmware or parts landing
+  page in the committed snapshots has that one form (949 rows, 34 pages, 2026-12-17). A general address or URL
+  parser was tried and dropped: each review round of #2893 found a new input it misread.
   PAM potential identity gaps join as typed `pam_feed` research work under
   `SPEC-pam-discovery.md`; they retain original minimal feed provenance without a
   fabricated search window or metrics. Existing work is recovered before any new

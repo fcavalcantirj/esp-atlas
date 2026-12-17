@@ -12,8 +12,10 @@ Run: cd jr && python3 -m pytest test_demand_broker.py -v
 """
 from __future__ import annotations
 
+import copy
 import json
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -284,11 +286,117 @@ def test_the_report_line_names_the_work_decision(tmp_path):
 def test_gsc_intake_takes_only_unresolved_gsc_items_in_their_own_units():
     view = demand_broker.intake(REAL_QUEUE, REAL_SNAPSHOT)
     terms = {c["term"]: c for c in view["candidates"].values()}
-    assert set(terms) == {"es3c28p", "fnk0104s", "keeloq_mfcodes"}
+    # keeloq_mfcodes landed on the firmware page that answers it (/firmware/flipper-zero-meets-m5stack-cardputer):
+    # no catalog work (answered_search_term, 2026-12-16)
+    assert set(terms) == {"es3c28p", "fnk0104s"}
     fnk = terms["fnk0104s"]
     assert fnk["source"] == "gsc_query" and fnk["status"] == "new" and fnk["first_seen"] == "2026-11-03"
     assert fnk["metrics"] == {"impressions": 22, "clicks": 1, "position": 8.2}
     assert "searches" not in fnk and "zero_result_searches" not in fnk
+
+
+def qualifying(snap: dict, term: str = "keeloq_mfcodes") -> dict:
+    """`snap` with `term`'s landing page dropped: the lifecycle tests' stand-in for a search item that IS catalog
+    work. keeloq_mfcodes landed on the firmware page that answers it, so admission alone now refuses it (tested
+    above on the real snapshots); the closure, settle and next-start tests are about what follows admission."""
+    out = copy.deepcopy(snap)
+    for item in out["items"]:
+        if item.get("term") == term:
+            item["landing_page"] = None
+    return out
+
+
+DEC16_SNAPSHOT = json.loads((DEMAND / "2026-12-16.json").read_text(encoding="utf-8"))
+
+
+def test_a_gsc_term_its_own_landing_page_answers_is_no_work():
+    """The real 2026-12-16 snapshot: its 4 unresolved GSC terms are an e-mail address, a firmware file name that
+    landed on its firmware page, and two chip spellings that landed on that chip's page. None is catalog work."""
+    items = {i["term"]: i for i in DEC16_SNAPSHOT["items"] if i.get("gap") == "UNRESOLVED" and not i.get("resolved")}
+    assert demand_broker.answered_search_term(items["teamnerdminer@getalby.com"]) == "an e-mail address, not a product name"
+    assert demand_broker.answered_search_term(items["keeloq_mfcodes"]).startswith("a firmware question")
+    assert demand_broker.answered_search_term(items["esp c6"]) == "the name of the page it landed on (/parts/esp32-c6)"
+    assert demand_broker.answered_search_term(items["esp 32 s31"]) == "the name of the page it landed on (/parts/esp32-s31)"
+    view = demand_broker.intake({"version": 1, "candidates": {}}, DEC16_SNAPSHOT)
+    assert not [c for c in view["candidates"].values() if c.get("source") == "gsc_query"]
+
+
+def test_the_gsc_term_that_became_a_board_still_qualifies():
+    """fnk0104s (2026-11-05) landed on a chip hub, /parts/esp32-s3, without naming the chip: a board the catalog
+    lacked (freenove-fnk0104s). A chip page is a refusal only when the term is that chip's own name."""
+    item = next(i for i in REAL_SNAPSHOT["items"] if i.get("term") == "fnk0104s")
+    assert item["landing_page"] == "https://esp-atlas.com/parts/esp32-s3"
+    assert demand_broker.answered_search_term(item) is None
+    assert demand_broker.answered_search_term({"term": "esp32 s3", "landing_page": "https://esp-atlas.com/parts/esp32-s3"})
+    assert demand_broker.answered_search_term({"term": "fnk0104s", "landing_page": None}) is None
+
+
+# Every GSC row of the 7 terms ever admitted, in the committed daily snapshots up to 2026-12-16 (docs/demand/2026-*.json):
+# (term, landing page) -> (rows, whether it is catalog work). fnk0104s became a board (freenove-fnk0104s); the other six
+# delivered nothing. marauders esp landed on its firmware page until 2026-12-02, then on no page.
+HISTORY = {("fnk0104s", "https://esp-atlas.com/parts/esp32-s3"): (35, True), ("fnk0104s", ""): (2, True),
+           ("term512", "https://esp-atlas.com/firmware/area512"): (34, False),
+           ("keeloq_mfcodes", "https://esp-atlas.com/firmware/flipper-zero-esp32-adv"): (34, False),
+           ("keeloq_mfcodes", "https://esp-atlas.com/firmware/flipper-zero-meets-m5stack-cardputer"): (9, False),
+           ("teamnerdminer@getalby.com", "https://esp-atlas.com/firmware/nerdminer-v2"): (22, False),
+           ("esp c6", "https://esp-atlas.com/parts/esp32-c6"): (13, False),
+           ("esp 32 s31", "https://esp-atlas.com/parts/esp32-s31"): (3, False),
+           ("marauders esp", "https://esp-atlas.com/firmware/esp32marauder"): (6, False),
+           ("marauders esp", ""): (2, True)}
+
+
+def test_every_committed_gsc_row_of_the_admitted_terms_is_judged_as_measured():
+    """Each row is judged on its own: a row of a (term, page) judged differently from its siblings, or a row gone, fails."""
+    rows, verdicts = {}, {}
+    for path in sorted(DEMAND.glob("2026-*.json")):
+        if path.name[:10] > "2026-12-16":
+            continue                                   # the snapshots measured when this was written
+        for item in json.loads(path.read_text(encoding="utf-8")).get("items") or []:
+            row = (item.get("term"), item.get("landing_page") or "")
+            if row[0] in {t for t, _ in HISTORY} and "gsc" in json.dumps(item.get("source")):
+                rows[row] = rows.get(row, 0) + 1
+                verdicts.setdefault(row, set()).add(demand_broker.answered_search_term(item) is None)
+    assert {k: (rows[k], *verdicts[k]) for k in rows if len(verdicts[k]) == 1} == HISTORY
+    assert all(len(v) == 1 for v in verdicts.values()), verdicts
+
+
+@pytest.mark.parametrize("term,page,work", [
+    ("term512", "https://esp-atlas.com/firmware/area512", False),                       # our canonical pages read
+    ("esp 32 s31", "https://esp-atlas.com/parts/esp32-s31", False),
+    ("teamnerdminer@getalby.com", None, False), ("someone@example.com", None, False),   # a whole ASCII e-mail
+    ("someone@example.com\u00a0", None, True), (" someone@example.com", None, True),    # the raw term, not stripped
+    ("fnk0104s,contact@freenove.com", None, True), ("user@freenove.com:pw", None, True),  # contains one, is not one
+    ("fnk0104s site:www.freenove.com", "https://esp-atlas.com/parts/esp32-s3", True),
+    ("kontakt@bücher.de", None, True),                                                  # not the measured shape
+    ("https://example.com/board", None, True), ("freenove.com", None, True),            # judged by the page alone
+    ("esp32-s3 n16r8", None, True), ("esp32.c3", None, True), ("nodemcu v1.0", None, True),
+    ("ESP32-S3 开发板", "https://esp-atlas.com/parts/esp32-s3", True),                    # a board, in Chinese
+    ("ＥＳＰ３２－Ｓ３", "https://esp-atlas.com/parts/esp32-s3", False),                  # full-width chip name
+    ("fnk0104s", "https://[bad", True), ("fnk0104s", 42, True),                          # any other page: nothing
+    ("fnk0104s", "https://esp-atlas.com:bad/firmware/area512", True),
+    ("fnk0104s", "https://:443/firmware/area512", True), ("fnk0104s", "https:// :443/firmware/area512", True),
+    ("fnk0104s", "///firmware/area512", True), ("fnk0104s", "/firmware/area512", True),
+    ("fnk0104s", "http://esp-atlas.com/firmware/area512", True),
+    ("fnk0104s", "https://esp-atlas.com/firmware/area512/", True),
+    ("fnk0104s", "https://esp-atlas.com/firmware/area512?x=1", True),
+    ("esp32 s3", "https://esp-atlas.com/parts/esp32%2Ds3", True),
+])
+def test_only_the_measured_shapes_are_refused_and_any_other_page_says_nothing(term, page, work):
+    assert (demand_broker.answered_search_term({"term": term, "landing_page": page}) is None) is work
+
+
+def test_every_committed_landing_page_has_the_one_form_the_broker_reads():
+    """The measurement the strict reading stands on: EVERY landing page in a committed snapshot is empty or exactly
+    https://esp-atlas.com/<slug>[/<slug>] in ASCII slugs, so no spelling of a firmware or parts page escapes the reading
+    (2026-12-17: 949 firmware and parts rows, the /firmware hub, 3 /brands rows, 16 empty)."""
+    form = re.compile(r"https://esp-atlas\.com/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?", re.ASCII)
+    odd = set()
+    for path in sorted(DEMAND.glob("2026-*.json")):
+        for item in json.loads(path.read_text(encoding="utf-8")).get("items") or []:
+            page = item.get("landing_page")
+            if page not in (None, "") and not (isinstance(page, str) and form.fullmatch(page)):
+                odd.add(repr(page))
+    assert odd == set()
 
 
 def test_a_committed_queue_candidate_wins_over_the_same_gsc_term():
