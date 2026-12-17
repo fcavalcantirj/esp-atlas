@@ -1,0 +1,696 @@
+{
+ "calls": 6,
+ "errors": 0,
+ "fetched": "2026-12-17",
+ "notes": [],
+ "ref": "main",
+ "repo": "mathieucarbou/MycilaSafeBoot",
+ "resolved": {
+  "boards": [
+   "esp32-c3-devkitc-02",
+   "esp32-c6-devkitc-1",
+   "esp32-s2-saola-1",
+   "esp32-s3-devkitc-1",
+   "lolin-s2-mini"
+  ],
+  "socs": [],
+  "unresolved": [
+   "denky_d4",
+   "esp32-gateway",
+   "esp32-poe",
+   "esp32-poe-iso",
+   "esp32-solo1",
+   "esp32dev",
+   "esp32s3box",
+   "lilygo-t-eth-lite-s3",
+   "safeboot-denky_d4",
+   "safeboot-esp32-c3-devkitc-02",
+   "safeboot-esp32-c6-devkitc-1",
+   "safeboot-esp32-gateway",
+   "safeboot-esp32-poe",
+   "safeboot-esp32-poe-iso",
+   "safeboot-esp32-s2-saola-1",
+   "safeboot-esp32-s3-devkitc-1",
+   "safeboot-esp32dev",
+   "safeboot-esp32s3box",
+   "safeboot-lilygo-t-eth-lite-s3",
+   "safeboot-lolin_s2_mini",
+   "safeboot-tinypico",
+   "safeboot-waveshare_esp32s3_eth",
+   "safeboot-wemos_d1_mini32",
+   "safeboot-wemos_d1_uno32",
+   "safeboot-wipy3",
+   "safeboot-wt32-eth01",
+   "tinypico",
+   "waveshare_esp32s3_eth",
+   "wemos_d1_mini32",
+   "wemos_d1_uno32",
+   "wipy3",
+   "wt32-eth01"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "safeboot-denky_d4.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-denky_d4",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-denky_d4.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-esp32-c3-devkitc-02.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-esp32-c3-devkitc-02",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-esp32-c3-devkitc-02.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-esp32-c6-devkitc-1.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-esp32-c6-devkitc-1",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-esp32-c6-devkitc-1.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-esp32-gateway.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-esp32-gateway",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-esp32-gateway.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-esp32-poe-iso.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-esp32-poe-iso",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-esp32-poe-iso.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-esp32-poe.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-esp32-poe",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-esp32-poe.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-esp32-s2-saola-1.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-esp32-s2-saola-1",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-esp32-s2-saola-1.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-esp32-s3-devkitc-1.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-esp32-s3-devkitc-1",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-esp32-s3-devkitc-1.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-esp32dev.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-esp32dev",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-esp32dev.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-esp32s3box.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-esp32s3box",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-esp32s3box.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-lilygo-t-eth-lite-s3.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-lilygo-t-eth-lite-s3",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-lilygo-t-eth-lite-s3.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-lolin_s2_mini.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-lolin_s2_mini",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-lolin_s2_mini.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-tinypico.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-tinypico",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-tinypico.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-waveshare_esp32s3_eth.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-waveshare_esp32s3_eth",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-waveshare_esp32s3_eth.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-wemos_d1_mini32.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-wemos_d1_mini32",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-wemos_d1_mini32.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-wemos_d1_uno32.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-wemos_d1_uno32",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-wemos_d1_uno32.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-wipy3.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-wipy3",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-wipy3.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-wt32-eth01.bin",
+    "release": "v3.3.9"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-wt32-eth01",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/releases/download/v3.3.9/safeboot-wt32-eth01.bin"
+  },
+  {
+   "extra": {
+    "env": "denky_d4",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 74,
+   "rank": 2,
+   "soc": null,
+   "token": "denky_d4",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L74"
+  },
+  {
+   "extra": {
+    "env": "esp32-c3-devkitc-02",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 78,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L78"
+  },
+  {
+   "extra": {
+    "env": "esp32-c6-devkitc-1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 85,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c6-devkitc-1",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L85"
+  },
+  {
+   "extra": {
+    "env": "esp32-gateway",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 94,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-gateway",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L94"
+  },
+  {
+   "extra": {
+    "env": "esp32-poe",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 102,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-poe",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L102"
+  },
+  {
+   "extra": {
+    "env": "esp32-poe-iso",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 112,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-poe-iso",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L112"
+  },
+  {
+   "extra": {
+    "env": "esp32-s2-saola-1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 122,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s2-saola-1",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L122"
+  },
+  {
+   "extra": {
+    "env": "esp32-s3-devkitc-1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 129,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L129"
+  },
+  {
+   "extra": {
+    "env": "esp32-solo1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 136,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-solo1",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L136"
+  },
+  {
+   "extra": {
+    "env": "esp32dev",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 143,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L143"
+  },
+  {
+   "extra": {
+    "env": "esp32s3box",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 150,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3box",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L150"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-eth-lite-s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 157,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3box",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L157"
+  },
+  {
+   "extra": {
+    "env": "lolin_s2_mini",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 173,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_s2_mini",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L173"
+  },
+  {
+   "extra": {
+    "env": "tinypico",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 180,
+   "rank": 2,
+   "soc": null,
+   "token": "tinypico",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L180"
+  },
+  {
+   "extra": {
+    "env": "waveshare_esp32s3_eth",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 187,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3box",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L187"
+  },
+  {
+   "extra": {
+    "env": "wemos_d1_mini32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 213,
+   "rank": 2,
+   "soc": null,
+   "token": "wemos_d1_mini32",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L213"
+  },
+  {
+   "extra": {
+    "env": "wemos_d1_uno32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 220,
+   "rank": 2,
+   "soc": null,
+   "token": "wemos_d1_uno32",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L220"
+  },
+  {
+   "extra": {
+    "env": "wipy3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 227,
+   "rank": 2,
+   "soc": null,
+   "token": "wipy3",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L227"
+  },
+  {
+   "extra": {
+    "env": "wt32-eth01",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 231,
+   "rank": 2,
+   "soc": null,
+   "token": "wt32-eth01",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/platformio.ini#L231"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "denky_d4",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-c6-devkitc-1",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-gateway",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-poe-iso",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-poe",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-s2-saola-1",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32s3box",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "lilygo-t-eth-lite-s3",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "lolin_s2_mini",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "tinypico",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "waveshare_esp32s3_eth",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "wemos_d1_mini32",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "wemos_d1_uno32",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "wipy3",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "wt32-eth01",
+   "url": "https://github.com/mathieucarbou/MycilaSafeBoot/blob/main/.github/workflows/build.yml"
+  }
+ ]
+}

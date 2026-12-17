@@ -1,0 +1,880 @@
+{
+ "calls": 6,
+ "errors": 0,
+ "fetched": "2026-12-17",
+ "notes": [],
+ "ref": "main",
+ "repo": "mathieucarbou/MycilaJSYApp",
+ "resolved": {
+  "boards": [
+   "esp32-c3-devkitc-02",
+   "esp32-c6-devkitc-1",
+   "esp32-s2-saola-1",
+   "esp32-s3-devkitc-1"
+  ],
+  "socs": [],
+  "unresolved": [
+   "denky_d4",
+   "denky_d4.FACTORY",
+   "denky_d4.OTA",
+   "esp32-c3-devkitc-02.FACTORY",
+   "esp32-c3-devkitc-02.OTA",
+   "esp32-c6-devkitc-1.FACTORY",
+   "esp32-c6-devkitc-1.OTA",
+   "esp32-gateway",
+   "esp32-poe",
+   "esp32-poe-iso",
+   "esp32-poe-iso.FACTORY",
+   "esp32-poe-iso.OTA",
+   "esp32-poe.FACTORY",
+   "esp32-poe.OTA",
+   "esp32-s2-saola-1.FACTORY",
+   "esp32-s2-saola-1.OTA",
+   "esp32-s3-devkitc-1.FACTORY",
+   "esp32-s3-devkitc-1.OTA",
+   "esp32_gateway_rev_e",
+   "esp32_gateway_rev_e.FACTORY",
+   "esp32_gateway_rev_e.OTA",
+   "esp32_gateway_rev_f",
+   "esp32_gateway_rev_f.FACTORY",
+   "esp32_gateway_rev_f.OTA",
+   "esp32dev",
+   "esp32dev.FACTORY",
+   "esp32dev.OTA",
+   "esp32s3box",
+   "esp32s3box.FACTORY",
+   "esp32s3box.OTA",
+   "lilygo_eth_lite_s3",
+   "lilygo_eth_lite_s3.FACTORY",
+   "lilygo_eth_lite_s3.OTA",
+   "nodemcu-32s",
+   "nodemcu-32s.FACTORY",
+   "nodemcu-32s.OTA",
+   "tinypico",
+   "tinypico.FACTORY",
+   "tinypico.OTA",
+   "waveshare_esp32s3_eth",
+   "waveshare_esp32s3_eth.FACTORY",
+   "waveshare_esp32s3_eth.OTA",
+   "wipy3",
+   "wipy3.FACTORY",
+   "wipy3.OTA",
+   "wt32-eth01",
+   "wt32-eth01.FACTORY",
+   "wt32-eth01.OTA"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-denky_d4.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "denky_d4.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-denky_d4.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-denky_d4.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "denky_d4.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-denky_d4.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32-c3-devkitc-02.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32-c3-devkitc-02.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32-c3-devkitc-02.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32-c3-devkitc-02.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32-c6-devkitc-1.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-c6-devkitc-1.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32-c6-devkitc-1.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32-c6-devkitc-1.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-c6-devkitc-1.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32-c6-devkitc-1.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32-poe-iso.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-poe-iso.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32-poe-iso.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32-poe-iso.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-poe-iso.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32-poe-iso.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32-poe.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-poe.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32-poe.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32-poe.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-poe.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32-poe.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32-s2-saola-1.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-s2-saola-1.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32-s2-saola-1.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32-s2-saola-1.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-s2-saola-1.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32-s2-saola-1.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32-s3-devkitc-1.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32-s3-devkitc-1.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32-s3-devkitc-1.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32-s3-devkitc-1.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32dev.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32dev.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32dev.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32dev.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32dev.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32dev.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32s3box.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32s3box.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32s3box.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32s3box.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32s3box.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32s3box.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32_gateway_rev_e.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32_gateway_rev_e.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32_gateway_rev_e.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32_gateway_rev_e.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32_gateway_rev_e.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32_gateway_rev_e.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32_gateway_rev_f.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32_gateway_rev_f.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32_gateway_rev_f.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-esp32_gateway_rev_f.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32_gateway_rev_f.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-esp32_gateway_rev_f.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-lilygo_eth_lite_s3.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "lilygo_eth_lite_s3.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-lilygo_eth_lite_s3.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-lilygo_eth_lite_s3.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "lilygo_eth_lite_s3.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-lilygo_eth_lite_s3.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-nodemcu-32s.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "nodemcu-32s.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-nodemcu-32s.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-nodemcu-32s.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "nodemcu-32s.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-nodemcu-32s.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-tinypico.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tinypico.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-tinypico.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-tinypico.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tinypico.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-tinypico.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-waveshare_esp32s3_eth.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "waveshare_esp32s3_eth.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-waveshare_esp32s3_eth.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-waveshare_esp32s3_eth.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "waveshare_esp32s3_eth.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-waveshare_esp32s3_eth.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-wipy3.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "wipy3.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-wipy3.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-wipy3.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "wipy3.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-wipy3.OTA.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-wt32-eth01.FACTORY.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "wt32-eth01.FACTORY",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-wt32-eth01.FACTORY.bin"
+  },
+  {
+   "extra": {
+    "asset": "MycilaJSYApp-v3.1.5-wt32-eth01.OTA.bin",
+    "release": "v3.1.5"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "wt32-eth01.OTA",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/releases/download/v3.1.5/MycilaJSYApp-v3.1.5-wt32-eth01.OTA.bin"
+  },
+  {
+   "extra": {
+    "env": "dev",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 83,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L83"
+  },
+  {
+   "extra": {
+    "env": "denky_d4",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 99,
+   "rank": 2,
+   "soc": null,
+   "token": "denky_d4",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L99"
+  },
+  {
+   "extra": {
+    "env": "esp32-c3-devkitc-02",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 106,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L106"
+  },
+  {
+   "extra": {
+    "env": "esp32-c6-devkitc-1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 113,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c6-devkitc-1",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L113"
+  },
+  {
+   "extra": {
+    "env": "esp32_gateway_rev_e",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 120,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-gateway",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L120"
+  },
+  {
+   "extra": {
+    "env": "esp32_gateway_rev_f",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 130,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-gateway",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L130"
+  },
+  {
+   "extra": {
+    "env": "esp32-poe-iso",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 140,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-poe-iso",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L140"
+  },
+  {
+   "extra": {
+    "env": "esp32-poe",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 149,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-poe",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L149"
+  },
+  {
+   "extra": {
+    "env": "esp32-s2-saola-1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 158,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s2-saola-1",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L158"
+  },
+  {
+   "extra": {
+    "env": "esp32-s3-devkitc-1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 165,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L165"
+  },
+  {
+   "extra": {
+    "env": "esp32dev",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 172,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L172"
+  },
+  {
+   "extra": {
+    "env": "esp32s3box",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 179,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3box",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L179"
+  },
+  {
+   "extra": {
+    "env": "lilygo_eth_lite_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 187,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3box",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L187"
+  },
+  {
+   "extra": {
+    "env": "nodemcu-32s",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 204,
+   "rank": 2,
+   "soc": null,
+   "token": "nodemcu-32s",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L204"
+  },
+  {
+   "extra": {
+    "env": "tinypico",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 211,
+   "rank": 2,
+   "soc": null,
+   "token": "tinypico",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L211"
+  },
+  {
+   "extra": {
+    "env": "waveshare_esp32s3_eth",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 222,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3box",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L222"
+  },
+  {
+   "extra": {
+    "env": "wipy3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 248,
+   "rank": 2,
+   "soc": null,
+   "token": "wipy3",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L248"
+  },
+  {
+   "extra": {
+    "env": "wt32-eth01",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 256,
+   "rank": 2,
+   "soc": null,
+   "token": "wt32-eth01",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/platformio.ini#L256"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-s2-saola-1",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-c3-devkitc-02",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-c6-devkitc-1",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "denky_d4",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32_gateway_rev_e",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32_gateway_rev_f",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-poe-iso",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-poe",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32s3box",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "lilygo_eth_lite_s3",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "nodemcu-32s",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "tinypico",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "waveshare_esp32s3_eth",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "wipy3",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/ci.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "wt32-eth01",
+   "url": "https://github.com/mathieucarbou/MycilaJSYApp/blob/main/.github/workflows/ci.yml"
+  }
+ ]
+}

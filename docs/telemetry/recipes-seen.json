@@ -28,6 +28,8 @@
   "esp32-devkitc-v4__tasmota": "2026-08-26",
   "esp32-p4-function-ev-board__wled": "2026-11-27",
   "esp32-pico-kit__openmqttgateway": "2026-11-27",
+  "esp32-s2-saola-1__mycilajsyapp": "2026-12-17",
+  "esp32-s2-saola-1__mycilasafeboot": "2026-12-17",
   "esp32-s3-devkitc-1__aircannect": "2026-12-16",
   "esp32-s3-devkitc-1__cyberdeck-mini-esp32": "2026-12-13",
   "esp32-s3-devkitc-1__esp-claw": "2026-09-21",
