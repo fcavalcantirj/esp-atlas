@@ -276,7 +276,7 @@ def answered_search_term(item: dict) -> str | None:
     nothing were an e-mail address, firmware questions answered by that firmware's page, and chip spellings that
     landed on that very chip's page). Read from the snapshot item alone: deterministic, no catalog read."""
     term = item.get("term") if isinstance(item.get("term"), str) else ""
-    if _EMAIL.fullmatch(term.strip()):
+    if _EMAIL.fullmatch(term):                         # the raw term, not a stripped copy
         return "an e-mail address, not a product name"
     page = _our_page(item.get("landing_page"))
     if page and page[0] == "firmware":

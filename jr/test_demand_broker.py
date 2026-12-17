@@ -15,6 +15,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -363,6 +364,7 @@ def test_every_committed_gsc_row_of_the_admitted_terms_is_judged_as_measured():
     ("term512", "https://esp-atlas.com/firmware/area512", False),                       # our canonical pages read
     ("esp 32 s31", "https://esp-atlas.com/parts/esp32-s31", False),
     ("teamnerdminer@getalby.com", None, False), ("someone@example.com", None, False),   # a whole ASCII e-mail
+    ("someone@example.com\u00a0", None, True), (" someone@example.com", None, True),    # the raw term, not stripped
     ("fnk0104s,contact@freenove.com", None, True), ("user@freenove.com:pw", None, True),  # contains one, is not one
     ("fnk0104s site:www.freenove.com", "https://esp-atlas.com/parts/esp32-s3", True),
     ("kontakt@bücher.de", None, True),                                                  # not the measured shape
@@ -384,14 +386,16 @@ def test_only_the_measured_shapes_are_refused_and_any_other_page_says_nothing(te
 
 
 def test_every_committed_landing_page_has_the_one_form_the_broker_reads():
-    """The measurement the strict reading stands on: no firmware or parts landing page in a committed snapshot is in
-    another form (2026-12-17: 949 rows, 34 distinct pages)."""
+    """The measurement the strict reading stands on: EVERY landing page in a committed snapshot is empty or exactly
+    https://esp-atlas.com/<slug>[/<slug>] in ASCII slugs, so no spelling of a firmware or parts page escapes the reading
+    (2026-12-17: 949 firmware and parts rows, the /firmware hub, 3 /brands rows, 16 empty)."""
+    form = re.compile(r"https://esp-atlas\.com/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?", re.ASCII)
     odd = set()
     for path in sorted(DEMAND.glob("2026-*.json")):
         for item in json.loads(path.read_text(encoding="utf-8")).get("items") or []:
             page = item.get("landing_page")
-            if isinstance(page, str) and ("/firmware/" in page or "/parts/" in page) and not demand_broker._our_page(page):
-                odd.add(page)
+            if page not in (None, "") and not (isinstance(page, str) and form.fullmatch(page)):
+                odd.add(repr(page))
     assert odd == set()
 
 
