@@ -1149,6 +1149,16 @@
       "status": "rejected",
       "timestamp": "2026-12-12T17:00:59.654026+00:00"
     },
+    "animated-pixel-keychain": {
+      "expires": "2027-01-16T08:01:00.111928+00:00",
+      "id": "animated-pixel-keychain",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "plitip/animated-pixel-keychain",
+      "repo_id": 1405705978,
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
+    },
     "animated-train": {
       "expired_at": "2026-10-12T22:00:11.743095+00:00",
       "expires": "2026-10-12T21:00:32.629123+00:00",
@@ -9270,6 +9280,16 @@
       "status": "rejected",
       "timestamp": "2026-12-12T23:00:59.644176+00:00"
     },
+    "esp32-c6-zigbee-macropad": {
+      "expires": "2027-01-16T08:01:00.111928+00:00",
+      "id": "esp32-c6-zigbee-macropad",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "4dert/esp32-c6-zigbee-macropad",
+      "repo_id": 1165149629,
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
+    },
     "esp32-c6-zigbee2mqtt-shtc3-deepsleep": {
       "expires": "2027-01-13T22:01:00.308389+00:00",
       "id": "esp32-c6-zigbee2mqtt-shtc3-deepsleep",
@@ -11848,6 +11868,16 @@
       "status": "rejected",
       "timestamp": "2026-12-11T16:00:59.462641+00:00"
     },
+    "esping": {
+      "expires": "2027-01-16T08:01:00.111928+00:00",
+      "id": "esping",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "kaanaksoy/esping",
+      "repo_id": 1010801050,
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
+    },
     "espkvm-io": {
       "expires": "2027-01-04T11:00:59.627119+00:00",
       "id": "espkvm-io",
@@ -11946,6 +11976,16 @@
       "repo_id": 237524395,
       "status": "merged",
       "timestamp": "2026-12-14T10:01:02.595331+00:00"
+    },
+    "espuno-pi-zero-wifi-bt-zigbee-thread-60v": {
+      "expires": "2027-01-16T08:01:00.111928+00:00",
+      "id": "espuno-pi-zero-wifi-bt-zigbee-thread-60v",
+      "pr_ref": null,
+      "reason": "below_floor: 14 stars / 1 forks",
+      "repo": "ditronix/espuno-pi-zero_wifi-bt-zigbee-thread-60v",
+      "repo_id": 925580054,
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
     },
     "espwebdownloader": {
       "expires": "2027-01-04T02:00:34.977276+00:00",
@@ -12361,6 +12401,16 @@
       "repo_id": 983154990,
       "status": "rejected",
       "timestamp": "2026-12-16T06:01:00.129125+00:00"
+    },
+    "finger-reading-oracle-machine": {
+      "expires": "2027-01-16T08:01:00.111928+00:00",
+      "id": "finger-reading-oracle-machine",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "legionboss/finger-reading-oracle-machine",
+      "repo_id": 1197636485,
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
     },
     "fire-truck-siren": {
       "expires": "2027-01-11T21:00:59.731485+00:00",
@@ -14003,15 +14053,38 @@
           "repo": "ronibandini/heartrespirationmonitor",
           "status": "rejected",
           "timestamp": "2026-12-01T21:00:33.295955+00:00"
+        },
+        {
+          "expires": "2027-01-30T21:03:00+00:00",
+          "id": "heartrespirationmonitor",
+          "pr_ref": null,
+          "reason": "needs_review_target: owner review raised in #2343",
+          "repo": "ronibandini/heartrespirationmonitor",
+          "review": {
+            "evidence": null,
+            "evidence_rev": null,
+            "outcome": "open",
+            "pr_ref": "#2343",
+            "raised_at": "2026-12-01T21:03:00+00:00"
+          },
+          "status": "rejected",
+          "timestamp": "2026-12-01T21:03:00+00:00"
         }
       ],
       "id": "heartrespirationmonitor",
       "pr_ref": null,
       "reason": "needs_review_target: owner review raised in #2343",
       "repo": "ronibandini/heartrespirationmonitor",
+      "repo_id": 842180125,
       "review": {
-        "evidence": null,
-        "evidence_rev": null,
+        "evidence": {
+          "downloads": 0,
+          "editorial_home": "https://bandini.medium.com/monitor-de-ritmo-card%C3%ADaco-y-respiraci%C3%B3n-con-microondas-de-60ghz-ccdf08b9e68c",
+          "forks": 2,
+          "source": "2026-08-20T12:31:42Z",
+          "stars": 10
+        },
+        "evidence_rev": "a6e26edd13cd",
         "outcome": "open",
         "pr_ref": "#2343",
         "raised_at": "2026-12-01T21:03:00+00:00"
@@ -15417,6 +15490,16 @@
       "repo_id": 1161104706,
       "status": "rejected",
       "timestamp": "2026-12-14T18:00:59.667270+00:00"
+    },
+    "jarvis-desk-controller": {
+      "expires": "2027-01-16T08:01:00.111928+00:00",
+      "id": "jarvis-desk-controller",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 2 forks",
+      "repo": "benslaughter/jarvis-desk-controller",
+      "repo_id": 1209315169,
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
     },
     "jettyd-firmware-template": {
       "expires": "2027-01-04T00:00:56.720639+00:00",
@@ -32690,6 +32773,16 @@
       "status": "rejected",
       "timestamp": "2026-12-04T22:00:59.976323+00:00"
     },
+    "pladespiller": {
+      "expires": "2027-01-16T08:01:00.111928+00:00",
+      "id": "pladespiller",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "robertgronlund/pladespiller",
+      "repo_id": 1094536425,
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
+    },
     "plai": {
       "id": "plai",
       "pr_ref": "https://github.com/fcavalcantirj/esp-atlas/pull/78",
@@ -36592,12 +36685,13 @@
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:cheerlights/cheerlights-esp32": {
+      "expired_at": "2026-12-17T08:01:00.111928+00:00",
       "expires": "2026-12-17T08:00:31.747262+00:00",
       "id": "repo-note:cheerlights/cheerlights-esp32",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "cheerlights/cheerlights-esp32",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T08:00:31.747262+00:00"
     },
     "repo-note:chegewara/esp32-usb-v2": {
@@ -37406,12 +37500,13 @@
       "timestamp": "2026-11-30T14:00:33.724007+00:00"
     },
     "repo-note:dekiengine/deki-editor": {
+      "expired_at": "2026-12-17T08:01:00.111928+00:00",
       "expires": "2026-12-17T08:00:31.747262+00:00",
       "id": "repo-note:dekiengine/deki-editor",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "dekiengine/deki-editor",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T08:00:31.747262+00:00"
     },
     "repo-note:dekiengine/deki-elecrow-boards": {
@@ -40577,12 +40672,13 @@
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "repo-note:jaqvil/t-displ_js8_mon": {
+      "expired_at": "2026-12-17T08:01:00.111928+00:00",
       "expires": "2026-12-17T08:00:31.747262+00:00",
       "id": "repo-note:jaqvil/t-displ_js8_mon",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "jaqvil/t-displ_js8_mon",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T08:00:31.747262+00:00"
     },
     "repo-note:jason2866/esp32tool": {
@@ -41943,12 +42039,13 @@
       "timestamp": "2026-12-02T01:00:33.270942+00:00"
     },
     "repo-note:konsumer/msc-poc": {
+      "expired_at": "2026-12-17T08:01:00.111928+00:00",
       "expires": "2026-12-17T08:00:31.747262+00:00",
       "id": "repo-note:konsumer/msc-poc",
       "pr_ref": null,
       "reason": "stopword_name: 'msc-poc' names a radio, not a firmware",
       "repo": "konsumer/msc-poc",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T08:00:31.747262+00:00"
     },
     "repo-note:koosoli/esphomedesigner": {
@@ -43805,14 +43902,13 @@
       "timestamp": "2026-11-18T05:00:31.893243+00:00"
     },
     "repo-note:mrcodetastic/esp32-hub75-matrixpanel-dma": {
-      "expired_at": "2026-12-17T03:01:00.091131+00:00",
-      "expires": "2026-12-17T03:00:31.684665+00:00",
+      "expires": "2027-01-16T08:01:00.111928+00:00",
       "id": "repo-note:mrcodetastic/esp32-hub75-matrixpanel-dma",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "mrcodetastic/esp32-hub75-matrixpanel-dma",
-      "status": "expired",
-      "timestamp": "2026-11-17T03:00:31.684665+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
     },
     "repo-note:mrlemur/mqtt-music-viz": {
       "expires": "2026-12-29T10:00:33.431659+00:00",
@@ -44249,12 +44345,13 @@
       "timestamp": "2026-11-18T12:00:31.958773+00:00"
     },
     "repo-note:nochkin/esp_test": {
+      "expired_at": "2026-12-17T08:01:00.111928+00:00",
       "expires": "2026-12-17T08:00:31.747262+00:00",
       "id": "repo-note:nochkin/esp_test",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "nochkin/esp_test",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T08:00:31.747262+00:00"
     },
     "repo-note:nodemcu/nodemcu-firmware": {
@@ -46056,14 +46153,13 @@
       "timestamp": "2026-11-18T07:00:31.406931+00:00"
     },
     "repo-note:roblatour/esp32timeserver": {
-      "expired_at": "2026-12-17T03:01:00.091131+00:00",
-      "expires": "2026-12-17T03:00:31.684665+00:00",
+      "expires": "2027-01-16T08:01:00.111928+00:00",
       "id": "repo-note:roblatour/esp32timeserver",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "roblatour/esp32timeserver",
-      "status": "expired",
-      "timestamp": "2026-11-17T03:00:31.684665+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
     },
     "repo-note:roboticsbrno/servoesp32": {
       "expires": "2027-01-15T18:01:00.158235+00:00",
@@ -46345,12 +46441,13 @@
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "repo-note:russhughes/st7789_mpy": {
+      "expired_at": "2026-12-17T08:01:00.111928+00:00",
       "expires": "2026-12-17T08:00:31.747262+00:00",
       "id": "repo-note:russhughes/st7789_mpy",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: GitHub topics match ['driver']",
       "repo": "russhughes/st7789_mpy",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T08:00:31.747262+00:00"
     },
     "repo-note:russhughes/thmi_py": {
@@ -48737,6 +48834,15 @@
       "status": "rejected",
       "timestamp": "2026-11-18T11:00:31.972357+00:00"
     },
+    "repo-note:tangeai/mosaico-idea-xiaotai": {
+      "expires": "2027-01-16T08:01:00.111928+00:00",
+      "id": "repo-note:tangeai/mosaico-idea-xiaotai",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "tangeai/mosaico-idea-xiaotai",
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
+    },
     "repo-note:tannernelson16/garden_sensor": {
       "expires": "2026-12-28T21:00:41.619216+00:00",
       "id": "repo-note:tannernelson16/garden_sensor",
@@ -48928,12 +49034,13 @@
       "timestamp": "2026-11-25T13:00:33.432902+00:00"
     },
     "repo-note:thatblend/espressway32": {
+      "expired_at": "2026-12-17T08:01:00.111928+00:00",
       "expires": "2026-12-17T08:00:31.747262+00:00",
       "id": "repo-note:thatblend/espressway32",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "thatblend/espressway32",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T08:00:31.747262+00:00"
     },
     "repo-note:the-masked-bear/wifisense-pi": {
@@ -49099,12 +49206,13 @@
       "timestamp": "2026-12-11T02:01:00.063308+00:00"
     },
     "repo-note:tiffanyytu/module1_ces": {
+      "expired_at": "2026-12-17T08:01:00.111928+00:00",
       "expires": "2026-12-17T08:00:31.747262+00:00",
       "id": "repo-note:tiffanyytu/module1_ces",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "tiffanyytu/module1_ces",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T08:00:31.747262+00:00"
     },
     "repo-note:tiffanyytu/module3_ces": {
@@ -49344,14 +49452,13 @@
       "timestamp": "2026-11-19T02:00:32.224989+00:00"
     },
     "repo-note:touchgadget/usbkwa": {
-      "expired_at": "2026-12-17T04:00:59.842408+00:00",
-      "expires": "2026-12-17T04:00:31.831476+00:00",
+      "expires": "2027-01-16T08:01:00.111928+00:00",
       "id": "repo-note:touchgadget/usbkwa",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "touchgadget/usbkwa",
-      "status": "expired",
-      "timestamp": "2026-11-17T04:00:31.831476+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
     },
     "repo-note:trailcurrentoss/trailcurrentfireside": {
       "expires": "2026-12-22T03:00:33.646310+00:00",
@@ -49897,12 +50004,13 @@
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
     },
     "repo-note:vnovikov-f028/twin-void": {
+      "expired_at": "2026-12-17T08:01:00.111928+00:00",
       "expires": "2026-12-17T08:00:31.747262+00:00",
       "id": "repo-note:vnovikov-f028/twin-void",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "vnovikov-f028/twin-void",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T08:00:31.747262+00:00"
     },
     "repo-note:vogler/led-matrix": {
@@ -50331,6 +50439,15 @@
       "repo": "wudi-tech/esp32-p4-c5-webrtc-doorbell",
       "status": "rejected",
       "timestamp": "2026-12-01T02:00:34.721518+00:00"
+    },
+    "repo-note:wujiapeng-dev/esp32-s31-module-test": {
+      "expires": "2027-01-16T08:01:00.111928+00:00",
+      "id": "repo-note:wujiapeng-dev/esp32-s31-module-test",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "wujiapeng-dev/esp32-s31-module-test",
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
     },
     "repo-note:wujiapeng-dev/esp32-s31-modules": {
       "expires": "2027-01-13T07:01:01.193880+00:00",
@@ -50865,6 +50982,15 @@
       "repo": "zoerlyx/iot-based-inclined-plane-velocity-analyzer",
       "status": "rejected",
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
+    },
+    "repo-note:zpmdd/gbs-anywhere-esp32": {
+      "expires": "2027-01-16T08:01:00.111928+00:00",
+      "id": "repo-note:zpmdd/gbs-anywhere-esp32",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "zpmdd/gbs-anywhere-esp32",
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
     },
     "repo-note:zpol/wardriver": {
       "expires": "2027-01-11T00:00:59.741466+00:00",
@@ -52182,6 +52308,16 @@
       "repo_id": 1205302223,
       "status": "rejected",
       "timestamp": "2026-12-11T18:00:59.771209+00:00"
+    },
+    "senior-design": {
+      "expires": "2027-01-16T08:01:00.111928+00:00",
+      "id": "senior-design",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "khushichaturvedi-04/senior-design",
+      "repo_id": 1215613733,
+      "status": "rejected",
+      "timestamp": "2026-12-17T08:01:00.111928+00:00"
     },
     "sensair": {
       "expires": "2027-01-15T11:00:59.702543+00:00",
@@ -58429,6 +58565,7 @@
     "3dnote/macrokeypad": "macrokeypad",
     "463n7/cerberus-dev-board": "repo-note:463n7/cerberus-dev-board",
     "4delta7/simbionteos-web": "simbionteos-web",
+    "4dert/esp32-c6-zigbee-macropad": "esp32-c6-zigbee-macropad",
     "4hoenix0/frequencygencardputer": "frequencygencardputer",
     "4n6jones-commits/cardputerrokuremote": "cardputerrokuremote",
     "4ngel2769/iot.esp32-temperature-sensor": "iot-esp32-temperature-sensor",
@@ -58926,6 +59063,7 @@
     "benbaker76/pigtail": "pigtail",
     "benjaminaddison/babel-usb-cardputer": "babel-usb-cardputer",
     "benjaminaddison/launcher_orbit": "launcher-orbit",
+    "benslaughter/jarvis-desk-controller": "jarvis-desk-controller",
     "benv-b/esp32drop": "repo-note:benv-b/esp32drop",
     "benzino77/tasmocompiler": "tasmocompiler",
     "berej/berejhunt": "berejhunt",
@@ -59524,6 +59662,7 @@
     "dirtysalsa/air-quality-guardian": "air-quality-guardian",
     "disane87/printorb": "printorb",
     "diskoisland/esp32_temp_humidity_logger": "esp32-temp-humidity-logger",
+    "ditronix/espuno-pi-zero_wifi-bt-zigbee-thread-60v": "espuno-pi-zero-wifi-bt-zigbee-thread-60v",
     "divyang2936/my_projects": "my-projects",
     "diyastro/sv241-unbound": "sv241-unbound",
     "dj0abr/sx1262-arduino-esp32-driver": "repo-note:dj0abr/sx1262-arduino-esp32-driver",
@@ -60657,6 +60796,7 @@
     "k4ttitude/kinda": "repo-note:k4ttitude/kinda",
     "k7mdl2/ic-905_band_decoder_on_esp32-s3": "ic-905-band-decoder-on-esp32-s3",
     "kaanaksoy/esp32-mqtt-remote": "esp32-mqtt-remote",
+    "kaanaksoy/esping": "esping",
     "kaayoos/clawpal": "clawpal",
     "kabifff/highbridge": "repo-note:kabifff/highbridge",
     "kaboom748/esp-analogpicture": "repo-note:kaboom748/esp-analogpicture",
@@ -60767,6 +60907,7 @@
     "khoih-prog/webserver_esp32_sc_w5500": "repo-note:khoih-prog/webserver_esp32_sc_w5500",
     "khoih-prog/webserver_wt32_eth01": "repo-note:khoih-prog/webserver_wt32_eth01",
     "khuonguyenhcm-bit/cyd-u1": "cyd-u1",
+    "khushichaturvedi-04/senior-design": "senior-design",
     "ki10-bot/m5kiten": "m5kiten",
     "kiisu-io/kiisu4": "repo-note:kiisu-io/kiisu4",
     "kikuchan/pngle": "repo-note:kikuchan/pngle",
@@ -61862,6 +62003,7 @@
     "leeornahum/ble-ota-tester": "ble-ota-tester",
     "lefix2/pixfrog": "pixfrog",
     "lefolalan/compass": "compass",
+    "legionboss/finger-reading-oracle-machine": "finger-reading-oracle-machine",
     "legohead259/rosphoros": "repo-note:legohead259/rosphoros",
     "lemin2/esp-iot-solution": "esp-iot-solution",
     "lemin2/imgui-lovyangfx": "imgui-lovyangfx",
@@ -62936,6 +63078,7 @@
     "playground/liquid-prep-web-tools": "liquid-prep-web-tools",
     "playmean/fap-list": "repo-note:playmean/fap-list",
     "playmean/mtsh": "repo-note:playmean/mtsh",
+    "plitip/animated-pixel-keychain": "animated-pixel-keychain",
     "plummerssoftwarellc/nightdriverstrip": "nightdriverstrip",
     "pnwclw/prostokont-firmware": "prostokont-firmware",
     "poemusica/rpi-matrix-gif": "repo-note:poemusica/rpi-matrix-gif",
@@ -63159,6 +63302,7 @@
     "robdobsn/wordywatch": "wordywatch",
     "roberben/mixer32": "mixer32",
     "robert-hh/shared-stuff": "shared-stuff",
+    "robertgronlund/pladespiller": "pladespiller",
     "robertklofgren/cardelbrot": "cardelbrot",
     "robertmoro/7colorepaperphotoframe": "repo-note:robertmoro/7colorepaperphotoframe",
     "robertod91/slotcar": "slotcar",
@@ -63797,6 +63941,7 @@
     "taligentx/dsckeybusinterface": "repo-note:taligentx/dsckeybusinterface",
     "tamaygz/esp-rollaball-derby": "esp-rollaball-derby",
     "tandev282/webflashmochinav": "webflashmochinav",
+    "tangeai/mosaico-idea-xiaotai": "repo-note:tangeai/mosaico-idea-xiaotai",
     "tangeai/xiaotai": "xiaotai",
     "tangeai/xiaotai-esp32": "xiaotai-esp32",
     "tannernelson16/garden_sensor": "repo-note:tannernelson16/garden_sensor",
@@ -64320,6 +64465,7 @@
     "wsalmi/m5stack-nano-c6-threads-extender": "m5stack-nano-c6-threads-extender",
     "wsalmi/m5stack-nano-c6-zigbee-extender": "m5stack-nano-c6-zigbee-extender",
     "wudi-tech/esp32-p4-c5-webrtc-doorbell": "repo-note:wudi-tech/esp32-p4-c5-webrtc-doorbell",
+    "wujiapeng-dev/esp32-s31-module-test": "repo-note:wujiapeng-dev/esp32-s31-module-test",
     "wujiapeng-dev/esp32-s31-modules": "repo-note:wujiapeng-dev/esp32-s31-modules",
     "wusiu/webradio_wusiu_cardputer_adv": "webradio-wusiu-cardputer-adv",
     "wusiyu/m5cardputer-userdemo-plus": "m5cardputer-userdemo-plus",
@@ -64494,6 +64640,7 @@
     "zoerlyx/iot-based-inclined-plane-velocity-analyzer": "repo-note:zoerlyx/iot-based-inclined-plane-velocity-analyzer",
     "zolibot/uarterm": "uarterm",
     "zorikos3/i.r.s.": "i-r-s",
+    "zpmdd/gbs-anywhere-esp32": "repo-note:zpmdd/gbs-anywhere-esp32",
     "zpol/wardriver": "repo-note:zpol/wardriver",
     "zrutra/game-snake-m5cardputer": "game-snake-m5cardputer",
     "zrutra/lamp-from-m5cardputer": "lamp-from-m5cardputer",
