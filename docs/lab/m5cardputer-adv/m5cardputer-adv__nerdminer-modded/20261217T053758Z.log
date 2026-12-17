@@ -1,0 +1,40 @@
+# esp-atlas lab capture
+# recipe m5cardputer-adv__nerdminer-modded board m5cardputer-adv serial 70:AF:09:DF:B4:FC
+# asset https://github.com/HenrysCat/NerdMiner-Modded/releases/download/v1.6.2/M5-Cardputer-Adv_factory.bin
+# sha256 1189ff82002389f34ac41e7509645a530b526edb1127e00ddc5e3a8b073dc42e
+# run 20261217T053758Z status boots resets 1 capture 30s
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400450e4
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x44c
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a80
+entry 0x403c98d0
+[   388][E][sd_diskio.cpp:199] sdCommand(): Card Failed! cmd: 0x00
+[   389][E][sd_diskio.cpp:805] sdcard_mount(): f_mount failed: (3) The physical drive cannot work
+[   393][E][sd_diskio.cpp:199] sdCommand(): Card Failed! cmd: 0x00
+E (398) esp_core_dump_flash: Core dump data check failed:
+Calculated checksum='7bf12880'
+Image checksum='00000000'
+NerdMiner v2 starting......
+DEBUG: Attempting to read custom AP name from flash at 0x3F0000...
+DEBUG: Successfully read from flash
+DEBUG: Raw flash data: '�'
+DEBUG: WEBFLASHER_CONFIG marker not found - no custom config
+DEBUG: Using default AP name
+SPIFS: Mounting File System...
+E (2742) SPIFFS: mount failed, -10025
+[  3151][E][SPIFFS.cpp:89] begin(): Mounting SPIFFS failed! Error: -1
+E (2743) SPIFFS: mount failed, -10025
+[  3152][E][esp32-hal-misc.c:128] disableCore0WDT(): Failed to remove Core 0 IDLE task from WDT
+SPIFS: Mounted
+SPIFS: No config file available!
+SDCard: Interface not initialized.
+AllDone: 
+*wm:StartAP with SSID:  NerdMinerAP
+*wm:AP IP address: 192.168.4.1
+Entered Configuration Mode
+Config SSID: NerdMinerAP
+Config IP Address: 192.168.4.1
+*wm:Starting Web Portal 
