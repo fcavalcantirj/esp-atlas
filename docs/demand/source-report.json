@@ -1,8 +1,20 @@
 {
  "version": 1,
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "complete": true,
- "records": [],
+ "records": [
+  {
+   "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
+   "id": "waveshare-esp32-s3-touch-lcd-349",
+   "dead": [
+    {
+     "field": "images.pinout",
+     "url": "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp",
+     "detail": "HTTP 404"
+    }
+   ]
+  }
+ ],
  "dead": [
   {
    "url": "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp",
@@ -10,15 +22,23 @@
    "records": [
     "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md"
    ]
+  },
+  {
+   "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+   "detail": "HTTP 404",
+   "records": [
+    "data/firmware/evil-portal-m5stack/firmware.md",
+    "data/recipes/m5cardputer__evil-portal-m5stack/recipe.md"
+   ]
   }
  ],
  "counts": {
-  "urls": 1140,
-  "checked": 1140,
-  "alive": 1123,
-  "dead": 1,
-  "inconclusive": 16,
-  "listed": 0,
-  "records": 0
+  "urls": 1172,
+  "checked": 1172,
+  "alive": 1156,
+  "dead": 2,
+  "inconclusive": 14,
+  "listed": 1,
+  "records": 1
  }
 }

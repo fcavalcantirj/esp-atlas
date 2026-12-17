@@ -130,6 +130,116 @@
     }
    ]
   },
+  "fix-014e436c819fc146a82685c1": {
+   "term": "quote fix adafruit-itsybitsy-esp32",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2026-12-13",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2854"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/adafruit/adafruit-itsybitsy-esp32/board.md",
+    "id": "adafruit-itsybitsy-esp32",
+    "quotes": [
+     "The ItsyBitsy ESP32 has 20 general purpose 'IO' pins."
+    ],
+    "urls": [
+     "https://www.adafruit.com/product/5889",
+     "https://learn.adafruit.com/adafruit-itsybitsy-esp32/pinouts",
+     "https://learn.adafruit.com/adafruit-itsybitsy-esp32",
+     "https://cdn-learn.adafruit.com/assets/assets/000/127/901/medium800/adafruit_products_Adafruit_ItsyBitsy_ESP32_PrettyPinsPDF-100.jpg?1708550028"
+    ],
+    "report_date": "2026-12-13"
+   },
+   "validation": {
+    "verified_on": "2026-12-15",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "DasBrowCoder demand executor, run jr/research-fix-014e436c819fc146a82685c1 2026-12-15",
+    "primary_sources": [
+     "https://learn.adafruit.com/adafruit-itsybitsy-esp32/pinouts"
+    ],
+    "expected_ids": [
+     "adafruit-itsybitsy-esp32"
+    ],
+    "notes": "Quote fix only. The pinouts page states: The ItsyBitsy ESP32 has 20 general purpose \"IO\" pins. (IO in double quotes on the page); the record had rewritten them as single quotes, so the span matched no cited page. The inner quoted word is now elided (\"The ItsyBitsy ESP32 has 20 general purpose ... pins.\"); check_quotes.py PASS on the pinouts page. No value changed.",
+    "identity_verified": true,
+    "term_key": "quote fix adafruit itsybitsy esp32"
+   }
+  },
+  "fix-d9f7418f5b9e0528ce1f0b4b": {
+   "term": "quote fix adafruit-feather-esp32-s2-tft",
+   "source": "quote_check",
+   "status": "closed",
+   "first_seen": "2026-12-13",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-17",
+     "resolution": "delivered",
+     "work": "fix-d9f7418f5b9e0528ce1f0b4b",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2819",
+     "merge_sha": "e4888b147797f89fe950539db35a4dcf098b6bc1",
+     "snapshot": "docs/demand/2026-12-17.json"
+    }
+   ],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2819"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md",
+    "id": "adafruit-feather-esp32-s2-tft",
+    "quotes": [
+     "IPS TFT, 240x135 pixels, ST7789 chipset (vendor:"
+    ],
+    "urls": [
+     "https://www.adafruit.com/product/5300",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/overview",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather",
+     "https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset"
+    ],
+    "report_date": "2026-12-13"
+   },
+   "validation": {
+    "verified_on": "2026-12-14",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "demand-work-executor fix-d9f7418f5b9e0528ce1f0b4b 2026-12-14",
+    "primary_sources": [
+     "https://www.adafruit.com/product/5300",
+     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts"
+    ],
+    "expected_ids": [
+     "adafruit-feather-esp32-s2-tft"
+    ],
+    "notes": "The failing span was not a quote: the inch mark in 1.14\" inside a single-quoted note opened a false double-quoted span. Rewritten as 1.14-inch; the real vendor quote ('bright and colorful display with ST7789 chipset that can be viewed at any angle') PASSes against adafruit.com/product/5300.",
+    "identity_verified": true,
+    "term_key": "quote fix adafruit feather esp32 s2 tft"
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2819",
+    "merge_sha": "e4888b147797f89fe950539db35a4dcf098b6bc1",
+    "merged_at": "2026-12-16T16:55:50Z",
+    "verification_kind": "catalog_quote",
+    "query": "quote fix adafruit-feather-esp32-s2-tft",
+    "checked_at": "2026-12-17T11:15:58.419379+00:00",
+    "expected_ids": [
+     "adafruit-feather-esp32-s2-tft"
+    ],
+    "forbidden_ids": [],
+    "source": "quote_check",
+    "record": "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md",
+    "verdict": "PASS"
+   },
+   "closed_on": "2026-12-17"
+  },
   "fix-f980089da0041561e9522636": {
    "term": "quote fix adafruit-feather-esp32-c6",
    "source": "quote_check",
@@ -2641,6 +2751,70 @@
    },
    "closed_on": "2026-12-05"
   },
+  "resolver-bd89e838b9e40c067108c5df": {
+   "term": "resolver m5stack download_mode",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-15",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2886"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "m5stack",
+    "field": "download_mode",
+    "missing": 13,
+    "records": 20,
+    "boards": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5cardputer",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-core2",
+     "m5stack-fire",
+     "m5stamp-c3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-cplus2"
+    ],
+    "report_date": "2026-12-15"
+   },
+   "validation": {
+    "verified_on": "2026-12-16",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "demand-work-executor resolver-bd89e838b9e40c067108c5df 2026-12-16",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/AtomS3",
+     "https://docs.m5stack.com/en/core/AtomS3%20Lite",
+     "https://docs.m5stack.com/en/core/Cardputer",
+     "https://docs.m5stack.com/en/core/M5NanoC6",
+     "https://docs.m5stack.com/en/core/M5StickC%20PLUS2"
+    ],
+    "expected_ids": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5cardputer",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-core2",
+     "m5stack-fire",
+     "m5stamp-c3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-cplus2"
+    ],
+    "notes": "New m5stack download_mode field source quotes the docs page's one 'Download Mode' section (tip box or h3 form) whole. Dry run against the pages served 2026-12-16: m5atoms3, m5atoms3-lite, m5cardputer, m5nanoc6 fill; the other nine pages state no download mode and stay omitted (cite-or-omit).",
+    "identity_verified": true,
+    "term_key": "resolver m5stack download mode"
+   }
+  },
   "resolver-cccfbf4d131803d86b892949": {
    "term": "resolver adafruit dimensions_mm",
    "source": "gauge_gap",
@@ -2844,138 +3018,57 @@
    "closed_on": "2026-11-10",
    "snapshot": "docs/demand/2026-11-10.json"
   },
-  "universe-cc27644eefcc367f73a44763": {
-   "term": "Arduino Nesso-N1",
+  "universe-4332afdbce869345354c8791": {
+   "term": "DFRobot Romeo ESP32-S3",
    "source": "board_universe",
-   "status": "closed",
-   "first_seen": "2026-12-13",
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-12-15",
-     "resolution": "abandoned",
-     "work": "universe-cc27644eefcc367f73a44763",
-     "reason": "research window over: no PR in 2 UTC days (started 2026-12-13)"
-    }
-   ],
-   "linked_work": [],
-   "snapshot": "data/board_universe.json",
-   "universe": {
-    "lead": {
-     "source_key": "pioarduino:arduino_nesso_n1",
-     "entries": [
-      "pioarduino:arduino_nesso_n1"
-     ],
-     "name_hint": "Arduino Nesso-N1",
-     "chip_hint": "esp32-c6",
-     "vendor_hint": "Arduino",
-     "brand": "arduino",
-     "page": "https://store.arduino.cc/products/nesso-n1",
-     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/arduino_nesso_n1.json"
-    },
-    "generated": "2026-09-07",
-    "registry": {
-     "name": "pioarduino boards/*.json",
-     "repo": "pioarduino/platform-espressif32",
-     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
-     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
-     "fetched": "2026-09-07"
-    },
-    "listed_on": "2026-12-13"
-   },
-   "outcome": {
-    "status": "abandoned",
-    "reason": "research window over: no PR in 2 UTC days (started 2026-12-13)"
-   },
-   "closed_on": "2026-12-15"
-  },
-  "universe-e9cf82c5b1fa9ec6c4f9d2c1": {
-   "term": "Adafruit ESP32-S2 Feather Development Board",
-   "source": "board_universe",
-   "status": "closed",
-   "first_seen": "2026-12-13",
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-12-14",
-     "resolution": "rejected",
-     "work": "universe-e9cf82c5b1fa9ec6c4f9d2c1",
-     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
-    }
-   ],
-   "linked_work": [],
-   "snapshot": "data/board_universe.json",
-   "universe": {
-    "lead": {
-     "source_key": "pioarduino:featheresp32-s2",
-     "entries": [
-      "pioarduino:featheresp32-s2"
-     ],
-     "name_hint": "Adafruit ESP32-S2 Feather Development Board",
-     "chip_hint": "esp32-s2",
-     "vendor_hint": "Adafruit",
-     "brand": "adafruit",
-     "page": "https://www.adafruit.com/product/4769",
-     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/featheresp32-s2.json"
-    },
-    "generated": "2026-09-07",
-    "registry": {
-     "name": "pioarduino boards/*.json",
-     "repo": "pioarduino/platform-espressif32",
-     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
-     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
-     "fetched": "2026-09-07"
-    },
-    "listed_on": "2026-12-13"
-   },
-   "outcome": {
-    "status": "rejected",
-    "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
-   },
-   "closed_on": "2026-12-14"
-  },
-  "fix-d9f7418f5b9e0528ce1f0b4b": {
-   "term": "quote fix adafruit-feather-esp32-s2-tft",
-   "source": "quote_check",
    "status": "linked",
-   "first_seen": "2026-12-13",
+   "first_seen": "2026-12-15",
    "history": [],
    "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/2819"
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2883"
    ],
-   "snapshot": "docs/demand/quote-report.json",
-   "quote": {
-    "record": "data/boards/adafruit/adafruit-feather-esp32-s2-tft/board.md",
-    "id": "adafruit-feather-esp32-s2-tft",
-    "quotes": [
-     "IPS TFT, 240x135 pixels, ST7789 chipset (vendor:"
-    ],
-    "urls": [
-     "https://www.adafruit.com/product/5300",
-     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/overview",
-     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts",
-     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
-     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather",
-     "https://cdn-learn.adafruit.com/assets/assets/000/109/051/medium800/adafruit_products_Adafruit_ESP32-S2_TFT_Feather_Pinout.png?1645048115",
-     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/factory-reset"
-    ],
-    "report_date": "2026-12-13"
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:dfrobot_romeo_esp32s3",
+     "entries": [
+      "pioarduino:dfrobot_romeo_esp32s3"
+     ],
+     "name_hint": "DFRobot Romeo ESP32-S3",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "DFRobot",
+     "brand": "dfrobot",
+     "page": "https://wiki.dfrobot.com/",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/dfrobot_romeo_esp32s3.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-15"
    },
    "validation": {
-    "verified_on": "2026-12-14",
-    "forbidden_ids": [],
-    "verification_kind": "catalog_quote",
-    "validated_by": "demand-work-executor fix-d9f7418f5b9e0528ce1f0b4b 2026-12-14",
+    "verified_on": "2026-12-16",
+    "forbidden_ids": [
+     "romeo-esp32-c3-mini-1",
+     "romeo-esp32-c3"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "demand-executor universe-4332afdbce869345354c8791 2026-12-16",
     "primary_sources": [
-     "https://www.adafruit.com/product/5300",
-     "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather/pinouts"
+     "https://wiki.dfrobot.com/dfr0994",
+     "https://www.dfrobot.com/product-2743.html"
     ],
     "expected_ids": [
-     "adafruit-feather-esp32-s2-tft"
+     "romeo-esp32-s3"
     ],
-    "notes": "The failing span was not a quote: the inch mark in 1.14\" inside a single-quoted note opened a false double-quoted span. Rewritten as 1.14-inch; the real vendor quote ('bright and colorful display with ST7789 chipset that can be viewed at any angle') PASSes against adafruit.com/product/5300.",
+    "notes": "DFRobot SKU DFR0994, ESP32-S3-WROOM-1U-N16R8 (16MB flash / 8MB PSRAM), four-channel 2.5A H-bridge motor driver, GDI + DVP camera + USB + MicroSD. Sibling Romeo boards stay distinct: Romeo ESP32-C3-MINI-1 (DFR1063, ESP32-C3) and the AVR Romeo/Romeo V2/Romeo BLE (not ESP32). Matches pioarduino dfrobot_romeo_esp32s3 (16MB flash, PSRAM, qio_opi).",
     "identity_verified": true,
-    "term_key": "quote fix adafruit feather esp32 s2 tft"
+    "term_key": "dfrobot romeo esp32 s3"
    }
   },
   "universe-47d63a3eb068a9f5db9d85df": {
@@ -3033,6 +3126,51 @@
     "term_key": "doit espduino32"
    }
   },
+  "universe-cc27644eefcc367f73a44763": {
+   "term": "Arduino Nesso-N1",
+   "source": "board_universe",
+   "status": "closed",
+   "first_seen": "2026-12-13",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-15",
+     "resolution": "abandoned",
+     "work": "universe-cc27644eefcc367f73a44763",
+     "reason": "research window over: no PR in 2 UTC days (started 2026-12-13)"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:arduino_nesso_n1",
+     "entries": [
+      "pioarduino:arduino_nesso_n1"
+     ],
+     "name_hint": "Arduino Nesso-N1",
+     "chip_hint": "esp32-c6",
+     "vendor_hint": "Arduino",
+     "brand": "arduino",
+     "page": "https://store.arduino.cc/products/nesso-n1",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/arduino_nesso_n1.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-13"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "research window over: no PR in 2 UTC days (started 2026-12-13)"
+   },
+   "closed_on": "2026-12-15"
+  },
   "universe-e45664fe17092568c4150771": {
    "term": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
    "source": "board_universe",
@@ -3085,132 +3223,34 @@
     "term_key": "adafruit qt py esp32 s3 4m flash 2m psram"
    }
   },
-  "fix-014e436c819fc146a82685c1": {
-   "term": "quote fix adafruit-itsybitsy-esp32",
-   "source": "quote_check",
-   "status": "linked",
-   "first_seen": "2026-12-13",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/2854"
-   ],
-   "snapshot": "docs/demand/quote-report.json",
-   "quote": {
-    "record": "data/boards/adafruit/adafruit-itsybitsy-esp32/board.md",
-    "id": "adafruit-itsybitsy-esp32",
-    "quotes": [
-     "The ItsyBitsy ESP32 has 20 general purpose 'IO' pins."
-    ],
-    "urls": [
-     "https://www.adafruit.com/product/5889",
-     "https://learn.adafruit.com/adafruit-itsybitsy-esp32/pinouts",
-     "https://learn.adafruit.com/adafruit-itsybitsy-esp32",
-     "https://cdn-learn.adafruit.com/assets/assets/000/127/901/medium800/adafruit_products_Adafruit_ItsyBitsy_ESP32_PrettyPinsPDF-100.jpg?1708550028"
-    ],
-    "report_date": "2026-12-13"
-   },
-   "validation": {
-    "verified_on": "2026-12-15",
-    "forbidden_ids": [],
-    "verification_kind": "catalog_quote",
-    "validated_by": "DasBrowCoder demand executor, run jr/research-fix-014e436c819fc146a82685c1 2026-12-15",
-    "primary_sources": [
-     "https://learn.adafruit.com/adafruit-itsybitsy-esp32/pinouts"
-    ],
-    "expected_ids": [
-     "adafruit-itsybitsy-esp32"
-    ],
-    "notes": "Quote fix only. The pinouts page states: The ItsyBitsy ESP32 has 20 general purpose \"IO\" pins. (IO in double quotes on the page); the record had rewritten them as single quotes, so the span matched no cited page. The inner quoted word is now elided (\"The ItsyBitsy ESP32 has 20 general purpose ... pins.\"); check_quotes.py PASS on the pinouts page. No value changed.",
-    "identity_verified": true,
-    "term_key": "quote fix adafruit itsybitsy esp32"
-   }
-  },
-  "resolver-bd89e838b9e40c067108c5df": {
-   "term": "resolver m5stack download_mode",
-   "source": "gauge_gap",
-   "status": "linked",
-   "first_seen": "2026-12-15",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/2886"
-   ],
-   "snapshot": "docs/demand/resolver-report.json",
-   "resolver": {
-    "vendor": "m5stack",
-    "field": "download_mode",
-    "missing": 13,
-    "records": 20,
-    "boards": [
-     "m5atom-lite",
-     "m5atoms3",
-     "m5atoms3-lite",
-     "m5cardputer",
-     "m5nanoc6",
-     "m5stack-core",
-     "m5stack-core-aws",
-     "m5stack-core2",
-     "m5stack-fire",
-     "m5stamp-c3",
-     "m5stick-c",
-     "m5stick-cplus",
-     "m5stick-cplus2"
-    ],
-    "report_date": "2026-12-15"
-   },
-   "validation": {
-    "verified_on": "2026-12-16",
-    "forbidden_ids": [],
-    "verification_kind": "resolver_live",
-    "validated_by": "demand-work-executor resolver-bd89e838b9e40c067108c5df 2026-12-16",
-    "primary_sources": [
-     "https://docs.m5stack.com/en/core/AtomS3",
-     "https://docs.m5stack.com/en/core/AtomS3%20Lite",
-     "https://docs.m5stack.com/en/core/Cardputer",
-     "https://docs.m5stack.com/en/core/M5NanoC6",
-     "https://docs.m5stack.com/en/core/M5StickC%20PLUS2"
-    ],
-    "expected_ids": [
-     "m5atom-lite",
-     "m5atoms3",
-     "m5atoms3-lite",
-     "m5cardputer",
-     "m5nanoc6",
-     "m5stack-core",
-     "m5stack-core-aws",
-     "m5stack-core2",
-     "m5stack-fire",
-     "m5stamp-c3",
-     "m5stick-c",
-     "m5stick-cplus",
-     "m5stick-cplus2"
-    ],
-    "notes": "New m5stack download_mode field source quotes the docs page's one 'Download Mode' section (tip box or h3 form) whole. Dry run against the pages served 2026-12-16: m5atoms3, m5atoms3-lite, m5cardputer, m5nanoc6 fill; the other nine pages state no download mode and stay omitted (cite-or-omit).",
-    "identity_verified": true,
-    "term_key": "resolver m5stack download mode"
-   }
-  },
-  "universe-4332afdbce869345354c8791": {
-   "term": "DFRobot Romeo ESP32-S3",
+  "universe-e9cf82c5b1fa9ec6c4f9d2c1": {
+   "term": "Adafruit ESP32-S2 Feather Development Board",
    "source": "board_universe",
-   "status": "linked",
-   "first_seen": "2026-12-15",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/2883"
+   "status": "closed",
+   "first_seen": "2026-12-13",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-14",
+     "resolution": "rejected",
+     "work": "universe-e9cf82c5b1fa9ec6c4f9d2c1",
+     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
+    }
    ],
+   "linked_work": [],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
-     "source_key": "pioarduino:dfrobot_romeo_esp32s3",
+     "source_key": "pioarduino:featheresp32-s2",
      "entries": [
-      "pioarduino:dfrobot_romeo_esp32s3"
+      "pioarduino:featheresp32-s2"
      ],
-     "name_hint": "DFRobot Romeo ESP32-S3",
-     "chip_hint": "esp32-s3",
-     "vendor_hint": "DFRobot",
-     "brand": "dfrobot",
-     "page": "https://wiki.dfrobot.com/",
-     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/dfrobot_romeo_esp32s3.json"
+     "name_hint": "Adafruit ESP32-S2 Feather Development Board",
+     "chip_hint": "esp32-s2",
+     "vendor_hint": "Adafruit",
+     "brand": "adafruit",
+     "page": "https://www.adafruit.com/product/4769",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/featheresp32-s2.json"
     },
     "generated": "2026-09-07",
     "registry": {
@@ -3220,27 +3260,13 @@
      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
      "fetched": "2026-09-07"
     },
-    "listed_on": "2026-12-15"
+    "listed_on": "2026-12-13"
    },
-   "validation": {
-    "verified_on": "2026-12-16",
-    "forbidden_ids": [
-     "romeo-esp32-c3-mini-1",
-     "romeo-esp32-c3"
-    ],
-    "verification_kind": "catalog_part",
-    "validated_by": "demand-executor universe-4332afdbce869345354c8791 2026-12-16",
-    "primary_sources": [
-     "https://wiki.dfrobot.com/dfr0994",
-     "https://www.dfrobot.com/product-2743.html"
-    ],
-    "expected_ids": [
-     "romeo-esp32-s3"
-    ],
-    "notes": "DFRobot SKU DFR0994, ESP32-S3-WROOM-1U-N16R8 (16MB flash / 8MB PSRAM), four-channel 2.5A H-bridge motor driver, GDI + DVP camera + USB + MicroSD. Sibling Romeo boards stay distinct: Romeo ESP32-C3-MINI-1 (DFR1063, ESP32-C3) and the AVR Romeo/Romeo V2/Romeo BLE (not ESP32). Matches pioarduino dfrobot_romeo_esp32s3 (16MB flash, PSRAM, qio_opi).",
-    "identity_verified": true,
-    "term_key": "dfrobot romeo esp32 s3"
-   }
+   "outcome": {
+    "status": "rejected",
+    "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
+   },
+   "closed_on": "2026-12-14"
   }
  }
 }
