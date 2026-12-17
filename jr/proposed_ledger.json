@@ -151,6 +151,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T09:00:59.673021+00:00"
     },
+    "341-xscreensaver-esp32-24232028": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "341-xscreensaver-esp32-24232028",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "coreymillia/341-xscreensaver-esp32-24232028-",
+      "repo_id": 1116145182,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
+    },
     "341-xscreensaver-m5stickc-plus1-plus2": {
       "expires": "2026-12-18T10:00:59.701279+00:00",
       "id": "341-xscreensaver-m5stickc-plus1-plus2",
@@ -6400,6 +6410,16 @@
       "status": "rejected",
       "timestamp": "2026-12-15T22:00:59.689219+00:00"
     },
+    "cosmic-ap-cyd-wifi-scanner-picture-frame": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "cosmic-ap-cyd-wifi-scanner-picture-frame",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "coreymillia/cosmic-ap-cyd-wifi-scanner-picture-frame-sd-transfer",
+      "repo_id": 1173073249,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
+    },
     "cosmic-core-captive-art-sd-file-portal": {
       "expires": "2027-01-13T20:00:59.691790+00:00",
       "id": "cosmic-core-captive-art-sd-file-portal",
@@ -6948,6 +6968,36 @@
       "status": "rejected",
       "timestamp": "2026-12-12T19:01:00.156620+00:00"
     },
+    "cyd-esp32-cam": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "cyd-esp32-cam",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "coreymillia/cyd-esp32-cam",
+      "repo_id": 1204256296,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
+    },
+    "cyd-esp32-pi-alert-monitor": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "cyd-esp32-pi-alert-monitor",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "coreymillia/cyd-esp32-pi-alert-monitor",
+      "repo_id": 1164304059,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
+    },
+    "cyd-esp32-pi-hole-monitor": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "cyd-esp32-pi-hole-monitor",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "coreymillia/cyd-esp32-pi-hole-monitor",
+      "repo_id": 1164238568,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
+    },
     "cyd-flash": {
       "expires": "2027-01-13T09:01:05.883769+00:00",
       "id": "cyd-flash",
@@ -6978,6 +7028,16 @@
       "repo_id": 717558646,
       "status": "rejected",
       "timestamp": "2026-12-13T01:00:59.765323+00:00"
+    },
+    "cyd-live-usgs-earthquake-tracker": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "cyd-live-usgs-earthquake-tracker",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "coreymillia/cyd-live-usgs-earthquake-tracker",
+      "repo_id": 1182923140,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
     },
     "cyd-particle-life": {
       "expires": "2027-01-15T13:00:59.856103+00:00",
@@ -7098,6 +7158,16 @@
       "repo_id": 1287781717,
       "status": "rejected",
       "timestamp": "2026-12-12T09:00:59.697452+00:00"
+    },
+    "cydsentinel": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "cydsentinel",
+      "pr_ref": null,
+      "reason": "below_floor: 3 stars / 1 forks",
+      "repo": "coreymillia/cydsentinel",
+      "repo_id": 1126459735,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
     },
     "cym": {
       "expires": "2027-01-13T22:01:00.308389+00:00",
@@ -9030,6 +9100,16 @@
       "repo_id": 900054336,
       "status": "rejected",
       "timestamp": "2026-12-12T02:00:59.882040+00:00"
+    },
+    "esp32-2432s028-joke-insult-desktop-scrol": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "esp32-2432s028-joke-insult-desktop-scrol",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "coreymillia/esp32-2432s028-joke-insult-desktop-scroller",
+      "repo_id": 1116501648,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
     },
     "esp32-4": {
       "expires": "2027-01-10T03:01:00.129707+00:00",
@@ -11948,6 +12028,16 @@
       "status": "rejected",
       "timestamp": "2026-12-05T11:00:59.627119+00:00"
     },
+    "espn-cyd-esp32-live-scoreboard": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "espn-cyd-esp32-live-scoreboard",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "coreymillia/espn-cyd-esp32-live-scoreboard",
+      "repo_id": 1167368215,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
+    },
     "espos": {
       "expires": "2027-01-03T23:00:56.912411+00:00",
       "id": "espos",
@@ -12656,6 +12746,16 @@
       "repo_id": 1257248642,
       "status": "rejected",
       "timestamp": "2026-12-16T21:00:59.881172+00:00"
+    },
+    "flight-cyd-esp32-radar": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "flight-cyd-esp32-radar",
+      "pr_ref": null,
+      "reason": "below_floor: 22 stars / 3 forks",
+      "repo": "coreymillia/flight-cyd-esp32-radar",
+      "repo_id": 1169101767,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
     },
     "flightdesk": {
       "expires": "2026-12-25T14:00:39.942222+00:00",
@@ -13875,6 +13975,16 @@
       "repo": "zibous/ha-watermeter",
       "status": "rejected",
       "timestamp": "2026-11-19T11:00:35.342145+00:00"
+    },
+    "hacker-news-top-stories-cyd": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "hacker-news-top-stories-cyd",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "coreymillia/hacker-news-top-stories-cyd",
+      "repo_id": 1168204862,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
     },
     "hacking-pentesting-utils": {
       "expires": "2027-01-04T12:02:47+00:00",
@@ -28845,6 +28955,16 @@
       "status": "expired",
       "timestamp": "2026-09-19T14:00:22.488207+00:00"
     },
+    "matrix-engine-101-code-rain-effects-esp3": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "matrix-engine-101-code-rain-effects-esp3",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 1 forks",
+      "repo": "coreymillia/matrix-engine-101-code-rain-effects-esp32-2432s028",
+      "repo_id": 1129224660,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
+    },
     "matrix-rain-tab5": {
       "expires": "2027-01-14T05:00:59.756044+00:00",
       "id": "matrix-rain-tab5",
@@ -30423,6 +30543,16 @@
       "status": "seen",
       "timestamp": "2026-11-28T05:00:39.927083+00:00"
     },
+    "mvg-abfahrtsdisplay-e290": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "mvg-abfahrtsdisplay-e290",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "fluddel94/mvg_abfahrtsdisplay_e290",
+      "repo_id": 1395541789,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
+    },
     "mwpsensors": {
       "expires": "2027-01-15T18:01:00.158235+00:00",
       "id": "mwpsensors",
@@ -30872,6 +31002,16 @@
       "repo_id": 1001526877,
       "status": "rejected",
       "timestamp": "2026-12-12T22:00:59.636374+00:00"
+    },
+    "nexrad-cyd-liveradar": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "nexrad-cyd-liveradar",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "coreymillia/nexrad-cyd-liveradar",
+      "repo_id": 1181555840,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
     },
     "nexus-go": {
       "expires": "2027-01-15T21:00:59.881172+00:00",
@@ -32616,6 +32756,16 @@
       "repo_id": 1489683488,
       "status": "rejected",
       "timestamp": "2026-12-11T11:00:59.446634+00:00"
+    },
+    "phantom-mesh": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "phantom-mesh",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "lilygo-tdeck-plus/phantom-mesh",
+      "repo_id": 1488283697,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
     },
     "phantom-os": {
       "expires": "2027-01-14T04:00:59.689426+00:00",
@@ -35849,12 +35999,13 @@
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:at0m-b0mb/wraith-flipperzero": {
+      "expired_at": "2026-12-17T12:00:59.662878+00:00",
       "expires": "2026-12-17T12:00:31.695549+00:00",
       "id": "repo-note:at0m-b0mb/wraith-flipperzero",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "at0m-b0mb/wraith-flipperzero",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T12:00:31.695549+00:00"
     },
     "repo-note:atanisoft/openmrnidf": {
@@ -37096,12 +37247,13 @@
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "repo-note:codycrizzle/rfmap": {
+      "expired_at": "2026-12-17T12:00:59.662878+00:00",
       "expires": "2026-12-17T12:00:31.695549+00:00",
       "id": "repo-note:codycrizzle/rfmap",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "codycrizzle/rfmap",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T12:00:31.695549+00:00"
     },
     "repo-note:coffeetrac/ag_ntrip_esp": {
@@ -40564,12 +40716,13 @@
       "timestamp": "2026-11-17T09:00:32.446822+00:00"
     },
     "repo-note:ikegee/cyd2usb_menu": {
+      "expired_at": "2026-12-17T12:00:59.662878+00:00",
       "expires": "2026-12-17T12:00:31.695549+00:00",
       "id": "repo-note:ikegee/cyd2usb_menu",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ikegee/cyd2usb_menu",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T12:00:31.695549+00:00"
     },
     "repo-note:ilgiurgi/ledsync": {
@@ -43466,12 +43619,13 @@
       "timestamp": "2026-12-17T00:01:08.044894+00:00"
     },
     "repo-note:maxpill/jc2432w328": {
+      "expired_at": "2026-12-17T12:00:59.662878+00:00",
       "expires": "2026-12-17T12:00:31.695549+00:00",
       "id": "repo-note:maxpill/jc2432w328",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "maxpill/jc2432w328",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T12:00:31.695549+00:00"
     },
     "repo-note:maxritter/diy-thermocam": {
@@ -43955,12 +44109,13 @@
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "repo-note:mmcoms/penware": {
+      "expired_at": "2026-12-17T12:00:59.662878+00:00",
       "expires": "2026-12-17T12:00:31.695549+00:00",
       "id": "repo-note:mmcoms/penware",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "mmcoms/penware",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T12:00:31.695549+00:00"
     },
     "repo-note:mmichon/esphome": {
@@ -44027,12 +44182,13 @@
       "timestamp": "2026-12-12T02:00:59.882040+00:00"
     },
     "repo-note:mor1k/irbis-ir": {
+      "expired_at": "2026-12-17T12:00:59.662878+00:00",
       "expires": "2026-12-17T12:00:31.695549+00:00",
       "id": "repo-note:mor1k/irbis-ir",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "mor1k/irbis-ir",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T12:00:31.695549+00:00"
     },
     "repo-note:mosher23/sml-over-matter-thread": {
@@ -44497,12 +44653,13 @@
       "timestamp": "2026-11-30T11:00:33.466797+00:00"
     },
     "repo-note:ninedter/defcon-defense": {
+      "expired_at": "2026-12-17T12:00:59.662878+00:00",
       "expires": "2026-12-17T12:00:31.695549+00:00",
       "id": "repo-note:ninedter/defcon-defense",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ninedter/defcon-defense",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T12:00:31.695549+00:00"
     },
     "repo-note:njh/sonoff-ota-flash-cli": {
@@ -45538,12 +45695,13 @@
       "timestamp": "2026-11-19T02:00:32.224989+00:00"
     },
     "repo-note:pingequalab/sigroam-wardriving": {
+      "expired_at": "2026-12-17T12:00:59.662878+00:00",
       "expires": "2026-12-17T12:00:31.695549+00:00",
       "id": "repo-note:pingequalab/sigroam-wardriving",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "pingequalab/sigroam-wardriving",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T12:00:31.695549+00:00"
     },
     "repo-note:pingpongshow/ht_hc01": {
@@ -48708,12 +48866,13 @@
       "timestamp": "2026-11-28T01:00:34.210679+00:00"
     },
     "repo-note:squazaryu/tumocompanion": {
+      "expired_at": "2026-12-17T12:00:59.662878+00:00",
       "expires": "2026-12-17T12:00:31.695549+00:00",
       "id": "repo-note:squazaryu/tumocompanion",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "squazaryu/tumocompanion",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T12:00:31.695549+00:00"
     },
     "repo-note:srg74/esp-uploader": {
@@ -49234,12 +49393,13 @@
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:th3-priest/vigilance": {
+      "expired_at": "2026-12-17T12:00:59.662878+00:00",
       "expires": "2026-12-17T12:00:31.695549+00:00",
       "id": "repo-note:th3-priest/vigilance",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "th3-priest/vigilance",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T12:00:31.695549+00:00"
     },
     "repo-note:th3un1q3/flipp_pomodoro": {
@@ -57724,6 +57884,16 @@
       "status": "rejected",
       "timestamp": "2026-12-15T05:00:59.756044+00:00"
     },
+    "wiki-cyd-esp32-desktop-display": {
+      "expires": "2027-01-16T12:00:59.662878+00:00",
+      "id": "wiki-cyd-esp32-desktop-display",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "coreymillia/wiki-cyd-esp32-desktop-display",
+      "repo_id": 1168349862,
+      "status": "rejected",
+      "timestamp": "2026-12-17T12:00:59.662878+00:00"
+    },
     "wiki-jokes-quotes-m5stack-core-basic": {
       "expires": "2027-01-13T19:01:00.331277+00:00",
       "id": "wiki-jokes-quotes-m5stack-core-basic",
@@ -59628,6 +59798,7 @@
     "coreymillia/113-matrix-rain-effects-m5stack-core1-basic": "113-matrix-rain-effects-m5stack-core1-ba",
     "coreymillia/1942-tetrimino-m5stickc-plus2": "1942-tetrimino-m5stickc-plus2",
     "coreymillia/2-player-tilt-pong-m5stickc-plus-1-2": "2-player-tilt-pong-m5stickc-plus-1-2",
+    "coreymillia/341-xscreensaver-esp32-24232028-": "341-xscreensaver-esp32-24232028",
     "coreymillia/341-xscreensaver-m5stickc-plus1-plus2": "341-xscreensaver-m5stickc-plus1-plus2",
     "coreymillia/7-games-for-m5stickc-plus2": "7-games-for-m5stickc-plus2",
     "coreymillia/acidtrip-psychedelic-m5core-60-visuals": "acidtrip-psychedelic-m5core-60-visuals",
@@ -59643,10 +59814,20 @@
     "coreymillia/columns-m5stick-plus-2": "columns-m5stick-plus-2",
     "coreymillia/core-oldtimeradio-stream": "core-oldtimeradio-stream",
     "coreymillia/core2-otr-stream": "core2-otr-stream",
+    "coreymillia/cosmic-ap-cyd-wifi-scanner-picture-frame-sd-transfer": "cosmic-ap-cyd-wifi-scanner-picture-frame",
     "coreymillia/cosmic-core-captive-art-sd-file-portal": "cosmic-core-captive-art-sd-file-portal",
+    "coreymillia/cyd-esp32-cam": "cyd-esp32-cam",
+    "coreymillia/cyd-esp32-pi-alert-monitor": "cyd-esp32-pi-alert-monitor",
+    "coreymillia/cyd-esp32-pi-hole-monitor": "cyd-esp32-pi-hole-monitor",
+    "coreymillia/cyd-live-usgs-earthquake-tracker": "cyd-live-usgs-earthquake-tracker",
+    "coreymillia/cydsentinel": "cydsentinel",
     "coreymillia/dodge-tetris-m5stickc-plus2": "dodge-tetris-m5stickc-plus2",
+    "coreymillia/esp32-2432s028-joke-insult-desktop-scroller": "esp32-2432s028-joke-insult-desktop-scrol",
+    "coreymillia/espn-cyd-esp32-live-scoreboard": "espn-cyd-esp32-live-scoreboard",
     "coreymillia/evil-portal-hater-watch-m5stickc-plus2": "evil-portal-hater-watch-m5stickc-plus2",
     "coreymillia/evil-portal-parasite-atoms3": "evil-portal-parasite-atoms3",
+    "coreymillia/flight-cyd-esp32-radar": "flight-cyd-esp32-radar",
+    "coreymillia/hacker-news-top-stories-cyd": "hacker-news-top-stories-cyd",
     "coreymillia/halloween-tetris-m5stick-plus-2-with-treats-or-tricks": "halloween-tetris-m5stick-plus-2-with-tre",
     "coreymillia/hector-atoms3": "hector-atoms3",
     "coreymillia/hector-audio-m5core": "hector-audio-m5core",
@@ -59667,6 +59848,8 @@
     "coreymillia/m5stickc-plus-matrix-engine-101-code-rain": "m5stickc-plus-matrix-engine-101-code-rai",
     "coreymillia/m5stickc-social-parasite-evil-spammer-plus1-plus2": "m5stickc-social-parasite-evil-spammer-pl",
     "coreymillia/magichatebot-m5stickc-plus2": "magichatebot-m5stickc-plus2",
+    "coreymillia/matrix-engine-101-code-rain-effects-esp32-2432s028": "matrix-engine-101-code-rain-effects-esp3",
+    "coreymillia/nexrad-cyd-liveradar": "nexrad-cyd-liveradar",
     "coreymillia/orb-chaos-m5stickc-plus2-tilt": "orb-chaos-m5stickc-plus2-tilt",
     "coreymillia/portalhater-m5-core-seafood-roast-joke-bot": "portalhater-m5-core-seafood-roast-joke-b",
     "coreymillia/psychedelic-atoms3": "psychedelic-atoms3",
@@ -59685,6 +59868,7 @@
     "coreymillia/threetris-m5stickc-plus2": "threetris-m5stickc-plus2",
     "coreymillia/vectrex-m5stickc-plus2": "vectrex-m5stickc-plus2",
     "coreymillia/whisplay-groq-chatbot": "whisplay-groq-chatbot",
+    "coreymillia/wiki-cyd-esp32-desktop-display": "wiki-cyd-esp32-desktop-display",
     "coreymillia/wiki-jokes-quotes-m5stack-core-basic-": "wiki-jokes-quotes-m5stack-core-basic",
     "coreymillia/xjackcore-m5stack-jesus-hooligan-pc-crash-simulation": "xjackcore-m5stack-jesus-hooligan-pc-cras",
     "coreymillia/xjackmod-hooligan-terminal-crash-m5stick": "xjackmod-hooligan-terminal-crash-m5stick",
@@ -60271,7 +60455,7 @@
     "flock4h/neoducky": "repo-note:flock4h/neoducky",
     "florianl21/zigbee-co2-sensor": "zigbee-co2-sensor",
     "fluddel94/inktavla": "repo-note:fluddel94/inktavla",
-    "fluddel94/mvg_abfahrtsdisplay_e290": "repo-note:fluddel94/mvg_abfahrtsdisplay_e290",
+    "fluddel94/mvg_abfahrtsdisplay_e290": "mvg-abfahrtsdisplay-e290",
     "fluidfortune/pisces-moon-os": "pisces-moon-os",
     "fly2008begin/hitem": "hitem",
     "flyingsurveyor/rtkino": "rtkino",
@@ -62303,6 +62487,7 @@
     "lildev1979/lcdwizardexamples": "lcdwizardexamples",
     "lilygo-tdeck-plus/phantom-cap-cc1101": "phantom-cap-cc1101",
     "lilygo-tdeck-plus/phantom-flight-radar": "phantom-flight-radar",
+    "lilygo-tdeck-plus/phantom-mesh": "phantom-mesh",
     "lilygo-tdeck-plus/phantom-video-player-area-512-cap": "phantom-video-player-area-512-cap",
     "lilygo/ttgo-t5-epaper1.54": "ttgo-t5-epaper1-54",
     "limengdu/mr60fda2_esphome_external_components": "mr60fda2-esphome-external-components",
