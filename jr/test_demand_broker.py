@@ -312,7 +312,7 @@ def test_a_gsc_term_its_own_landing_page_answers_is_no_work():
     """The real 2026-12-16 snapshot: its 4 unresolved GSC terms are an e-mail address, a firmware file name that
     landed on its firmware page, and two chip spellings that landed on that chip's page. None is catalog work."""
     items = {i["term"]: i for i in DEC16_SNAPSHOT["items"] if i.get("gap") == "UNRESOLVED" and not i.get("resolved")}
-    assert demand_broker.answered_search_term(items["teamnerdminer@getalby.com"]) == "an address, not a product name"
+    assert demand_broker.answered_search_term(items["teamnerdminer@getalby.com"]) == "an e-mail address, not a product name"
     assert demand_broker.answered_search_term(items["keeloq_mfcodes"]).startswith("a firmware question")
     assert demand_broker.answered_search_term(items["esp c6"]) == "the name of the page it landed on (/parts/esp32-c6)"
     assert demand_broker.answered_search_term(items["esp 32 s31"]) == "the name of the page it landed on (/parts/esp32-s31)"
@@ -360,29 +360,39 @@ def test_every_committed_gsc_row_of_the_admitted_terms_is_judged_as_measured():
 
 
 @pytest.mark.parametrize("term,page,work", [
-    ("fnk0104s site:www.freenove.com", "https://esp-atlas.com/parts/esp32-s3", True),   # names a product, with a site
-    ("https://example.com/board", None, False), ("www.example.com", None, False), ("someone@example.com", None, False),
-    ("freenove.com/products/fnk0104s", None, False), ("freenove.com", None, False),     # an address with no scheme
-    ("freenove.com?product=fnk0104s", None, False), ("freenove.com:8080/x", None, False),
-    ("https://freenove.com#fnk0104s", None, False),
-    ("fnk0104s,contact@freenove.com", None, True),                                      # contains one, is not one
-    ("ftp://freenove.com", None, True), ("user@freenove.com:pw", None, True),
-    ("esp32-s3 n16r8", None, True), ("esp32.c3", None, True), ("nodemcu v1.0", None, True),   # names, not addresses
+    ("term512", "https://esp-atlas.com/firmware/area512", False),                       # our canonical pages read
+    ("esp 32 s31", "https://esp-atlas.com/parts/esp32-s31", False),
+    ("teamnerdminer@getalby.com", None, False), ("someone@example.com", None, False),   # a whole ASCII e-mail
+    ("fnk0104s,contact@freenove.com", None, True), ("user@freenove.com:pw", None, True),  # contains one, is not one
+    ("fnk0104s site:www.freenove.com", "https://esp-atlas.com/parts/esp32-s3", True),
+    ("kontakt@bücher.de", None, True),                                                  # not the measured shape
+    ("https://example.com/board", None, True), ("freenove.com", None, True),            # judged by the page alone
+    ("esp32-s3 n16r8", None, True), ("esp32.c3", None, True), ("nodemcu v1.0", None, True),
     ("ESP32-S3 开发板", "https://esp-atlas.com/parts/esp32-s3", True),                    # a board, in Chinese
     ("ＥＳＰ３２－Ｓ３", "https://esp-atlas.com/parts/esp32-s3", False),                  # full-width chip name
-    ("fnk0104s", "https://[bad", True), ("fnk0104s", 42, True),                          # unreadable page: no verdict
+    ("fnk0104s", "https://[bad", True), ("fnk0104s", 42, True),                          # any other page: nothing
     ("fnk0104s", "https://esp-atlas.com:bad/firmware/area512", True),
-    ("fnk0104s", "https://:443/firmware/area512", True),                                 # an authority with no host
-    ("freenove.com/support?email=sales@example.com&lang=en", None, False),              # an e-mail in its query
-    ("freenove.com/?next=https://example.com/board", None, False),                      # a scheme in its query
-    ("https://bücher.de/board", None, False), ("bücher.de", None, False),               # an internationalized host
-    ("kontakt@bücher.de", None, False), ("https://пример.рф", None, False),
-    ("//www.freenove.com/products/fnk0104s", None, False),                               # scheme-relative address
-    ("fnk0104s", "///firmware/area512", True), ("fnk0104s", " //:443/firmware/area512", True),  # empty authority
-    ("fnk0104s", "/firmware/area512", False),                                            # a local path still reads
+    ("fnk0104s", "https://:443/firmware/area512", True), ("fnk0104s", "https:// :443/firmware/area512", True),
+    ("fnk0104s", "///firmware/area512", True), ("fnk0104s", "/firmware/area512", True),
+    ("fnk0104s", "http://esp-atlas.com/firmware/area512", True),
+    ("fnk0104s", "https://esp-atlas.com/firmware/area512/", True),
+    ("fnk0104s", "https://esp-atlas.com/firmware/area512?x=1", True),
+    ("esp32 s3", "https://esp-atlas.com/parts/esp32%2Ds3", True),
 ])
-def test_only_a_term_that_is_an_address_is_refused_and_a_bad_page_never_raises(term, page, work):
+def test_only_the_measured_shapes_are_refused_and_any_other_page_says_nothing(term, page, work):
     assert (demand_broker.answered_search_term({"term": term, "landing_page": page}) is None) is work
+
+
+def test_every_committed_landing_page_has_the_one_form_the_broker_reads():
+    """The measurement the strict reading stands on: no firmware or parts landing page in a committed snapshot is in
+    another form (2026-12-17: 949 rows, 34 distinct pages)."""
+    odd = set()
+    for path in sorted(DEMAND.glob("2026-*.json")):
+        for item in json.loads(path.read_text(encoding="utf-8")).get("items") or []:
+            page = item.get("landing_page")
+            if isinstance(page, str) and ("/firmware/" in page or "/parts/" in page) and not demand_broker._our_page(page):
+                odd.add(page)
+    assert odd == set()
 
 
 def test_a_committed_queue_candidate_wins_over_the_same_gsc_term():

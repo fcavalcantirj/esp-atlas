@@ -44,7 +44,6 @@ import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse, urlsplit
 
 import demand_closure
 import research_queue
@@ -243,55 +242,31 @@ def _quote_candidate(row: dict, report: dict) -> dict | None:
             "snapshot": f"{DEMAND_RELDIR}/{QUOTE_REPORT_NAME}", "quote": quote}
 
 
-# An address is PARSED, not pattern-matched (reviews of #2893): an e-mail is an RFC 5322 dot-atom local part, "@", a
-# host; a web address is what urlsplit reads as a host with no user part, with or without a scheme (http or https),
-# port, path, query or fragment. A host is dotted labels of letters, digits and inner hyphens ending in an alphabetic
-# label, as a browser's address bar reads it ("freenove.com" is a site; "esp32.c3" and "nodemcu v1.0" are not); a label
-# in another script is read in its IDNA form ("bücher.de" is xn--bcher-kva.de), its letters still letters.
-_ATEXT = r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+"
-_EMAIL = re.compile(rf"{_ATEXT}(?:\.{_ATEXT})*@(?P<host>[^@\s]+)")
-_HOST = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")
-_SCHEME = re.compile(r"[a-z][a-z0-9+.-]*://", re.I)                # only where a scheme can be: at the start
+# The broker reads only the shapes it has measured (reviews of #2893: every round of a general address or URL parser
+# found a new input it misread). Landing pages: every one in the committed snapshots (949 firmware and parts rows, 34
+# distinct pages, measured 2026-12-17) is exactly https://esp-atlas.com/<section>/<slug>, as GSC reports our pages; a
+# page in any other form says nothing. Addresses: the one measured among admitted terms is an e-mail
+# ("teamnerdminer@getalby.com"), read as ASCII: a local part of letters, digits and . _ % + -, "@", dotted host labels
+# ending in a 2-63 letter label. Any other term, a web address included, is judged by its landing page alone, as before.
+SITE = "https://esp-atlas.com/"
+_SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*", re.ASCII)
+_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,63}", re.ASCII)
 
 
-def _is_host(host) -> bool:
-    try:
-        ascii_host = host.casefold().encode("idna").decode("ascii")
-        tld = ascii_host.encode("ascii").decode("idna").rsplit(".", 1)[-1]
-    except (AttributeError, UnicodeError):             # not a string, or no IDNA host (an empty or overlong label)
-        return False
-    return _HOST.fullmatch(ascii_host) is not None and len(tld) >= 2 and tld.isalpha()
-
-
-def is_address(term: str) -> bool:
-    """True when the WHOLE term is one e-mail or web address; a query that only contains one ("fnk0104s
-    site:www.freenove.com", "fnk0104s,contact@freenove.com") still names a product."""
-    t = (term or "").strip()
-    if not t or any(c.isspace() for c in t):
-        return False
-    m = _EMAIL.fullmatch(t)
-    if m and _is_host(m["host"]):
-        return True
-    scheme = _SCHEME.match(t)                          # else read it as a web address ("freenove.com/?email=a@b.c")
-    try:
-        u = urlsplit(t if scheme or t.startswith("//") else "//" + t)
-        u.port                                         # a malformed port makes it no address
-        host, user = u.hostname, u.username
-    except ValueError:
-        return False
-    return (not scheme or u.scheme in ("http", "https")) and user is None and _is_host(host)
+def _our_page(page) -> tuple[str, str] | None:
+    """(section, slug) when the landing page is exactly https://esp-atlas.com/firmware/<slug> or /parts/<slug>."""
+    if not isinstance(page, str) or not page.startswith(SITE):
+        return None
+    parts = page[len(SITE):].split("/")
+    if len(parts) == 2 and parts[0] in ("firmware", "parts") and _SLUG.fullmatch(parts[1]):
+        return parts[0], parts[1]
+    return None
 
 
 def _compact(s: str) -> str:
     """Letters and digits of any script, compatibility-folded: "ESP32-S3" and "esp32s3" agree, and a word in another
     script ("ESP32-S3 开发板", a development board) is kept, never dropped (review of #2893)."""
     return "".join(c for c in unicodedata.normalize("NFKC", s or "").casefold() if c.isalnum())
-
-
-def _has_authority(page: str) -> bool:
-    """Whether a scheme-less page names an authority, even an empty one ("///firmware/x"), read as urlsplit reads it
-    (leading C0 controls and spaces stripped, tabs and newlines removed); urlsplit itself returns "" for both."""
-    return page.lstrip("".join(map(chr, range(0x21)))).translate({ord(c): None for c in "\t\r\n"}).startswith("//")
 
 
 def answered_search_term(item: dict) -> str | None:
@@ -301,21 +276,15 @@ def answered_search_term(item: dict) -> str | None:
     nothing were an e-mail address, firmware questions answered by that firmware's page, and chip spellings that
     landed on that very chip's page). Read from the snapshot item alone: deterministic, no catalog read."""
     term = item.get("term") if isinstance(item.get("term"), str) else ""
-    if is_address(term):
-        return "an address, not a product name"
-    page = item.get("landing_page") if isinstance(item.get("landing_page"), str) else ""
-    try:
-        u = urlparse(page)
-        u.port                             # a malformed authority makes the whole page unreadable
-        parts = [p for p in u.path.split("/") if p] if u.hostname or not (u.scheme or _has_authority(page)) else []
-    except ValueError:                     # an unreadable landing page says nothing (reviews of #2893)
-        parts = []
-    if len(parts) == 2 and parts[0] == "firmware":
-        return f"a firmware question its own page answers (/firmware/{parts[1]})"
-    if len(parts) == 2 and parts[0] == "parts":
-        page, said = _compact(parts[1]), _compact(term)
-        if said and said in {page, page.replace("esp32", "esp", 1)}:
-            return f"the name of the page it landed on (/parts/{parts[1]})"
+    if _EMAIL.fullmatch(term.strip()):
+        return "an e-mail address, not a product name"
+    page = _our_page(item.get("landing_page"))
+    if page and page[0] == "firmware":
+        return f"a firmware question its own page answers (/firmware/{page[1]})"
+    if page and page[0] == "parts":
+        slug, said = _compact(page[1]), _compact(term)
+        if said and said in {slug, slug.replace("esp32", "esp", 1)}:
+            return f"the name of the page it landed on (/parts/{page[1]})"
     return None
 
 
