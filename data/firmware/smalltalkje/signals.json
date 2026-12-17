@@ -1,0 +1,29 @@
+{
+ "calls": 6,
+ "errors": 0,
+ "fetched": "2026-12-17",
+ "notes": [],
+ "ref": "master",
+ "repo": "aknabi/smalltalkje",
+ "resolved": {
+  "boards": [
+   "m5stick-c"
+  ],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "m5stick-c",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 14,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stick-c",
+   "url": "https://github.com/aknabi/smalltalkje/blob/master/platformio.ini#L14"
+  }
+ ]
+}
