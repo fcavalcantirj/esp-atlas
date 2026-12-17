@@ -36395,21 +36395,23 @@
       "timestamp": "2026-11-26T00:00:33.415656+00:00"
     },
     "repo-note:awawa-dev/hyperserialesp32": {
+      "expired_at": "2026-12-17T18:01:00.425070+00:00",
       "expires": "2026-12-17T18:00:31.692410+00:00",
       "id": "repo-note:awawa-dev/hyperserialesp32",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "awawa-dev/hyperserialesp32",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T18:00:31.692410+00:00"
     },
     "repo-note:awawa-dev/hyperspi": {
+      "expired_at": "2026-12-17T18:01:00.425070+00:00",
       "expires": "2026-12-17T18:00:31.692410+00:00",
       "id": "repo-note:awawa-dev/hyperspi",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "awawa-dev/hyperspi",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T18:00:31.692410+00:00"
     },
     "repo-note:awehttam/binkterm-php": {
@@ -36911,14 +36913,13 @@
       "timestamp": "2026-11-18T00:00:31.739025+00:00"
     },
     "repo-note:bokunimowakaru/esp": {
-      "expired_at": "2026-12-17T04:00:59.842408+00:00",
-      "expires": "2026-12-17T04:00:31.831476+00:00",
+      "expires": "2027-01-16T18:01:00.425070+00:00",
       "id": "repo-note:bokunimowakaru/esp",
       "pr_ref": null,
       "reason": "stopword_name: 'esp' names a radio, not a firmware",
       "repo": "bokunimowakaru/esp",
-      "status": "expired",
-      "timestamp": "2026-11-17T04:00:31.831476+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T18:01:00.425070+00:00"
     },
     "repo-note:bokunimowakaru/m5": {
       "expires": "2026-12-19T05:00:32.307897+00:00",
@@ -37254,12 +37255,13 @@
       "timestamp": "2026-11-19T07:00:32.950177+00:00"
     },
     "repo-note:celliesprojects/esp32_vs1053_stream": {
+      "expired_at": "2026-12-17T18:01:00.425070+00:00",
       "expires": "2026-12-17T18:00:31.692410+00:00",
       "id": "repo-note:celliesprojects/esp32_vs1053_stream",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "celliesprojects/esp32_vs1053_stream",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T18:00:31.692410+00:00"
     },
     "repo-note:celliesprojects/openstreetmap-esp32": {
@@ -37309,12 +37311,13 @@
       "timestamp": "2026-11-17T08:00:31.747262+00:00"
     },
     "repo-note:chegewara/esp32-usb-v2": {
+      "expired_at": "2026-12-17T18:01:00.425070+00:00",
       "expires": "2026-12-17T18:00:31.692410+00:00",
       "id": "repo-note:chegewara/esp32-usb-v2",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'library'",
       "repo": "chegewara/esp32-usb-v2",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T18:00:31.692410+00:00"
     },
     "repo-note:chenxuuu/sms_forwarding": {
@@ -37536,12 +37539,13 @@
       "timestamp": "2026-11-30T04:00:33.571466+00:00"
     },
     "repo-note:connornishijima/sensorybridge": {
+      "expired_at": "2026-12-17T18:01:00.425070+00:00",
       "expires": "2026-12-17T18:00:31.692410+00:00",
       "id": "repo-note:connornishijima/sensorybridge",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "connornishijima/sensorybridge",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T18:00:31.692410+00:00"
     },
     "repo-note:coppermilk/wiener_linien_esp32_monitor": {
@@ -37979,14 +37983,13 @@
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:datasith/ai_demos_esp32": {
-      "expired_at": "2026-12-17T04:00:59.842408+00:00",
-      "expires": "2026-12-17T04:00:31.831476+00:00",
+      "expires": "2027-01-16T18:01:00.425070+00:00",
       "id": "repo-note:datasith/ai_demos_esp32",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "datasith/ai_demos_esp32",
-      "status": "expired",
-      "timestamp": "2026-11-17T04:00:31.831476+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T18:01:00.425070+00:00"
     },
     "repo-note:datawhalechina/nailongbot-wiki": {
       "expires": "2027-01-14T02:00:59.845388+00:00",
@@ -38034,12 +38037,13 @@
       "timestamp": "2026-11-21T04:00:32.449949+00:00"
     },
     "repo-note:davidkreidler/openco2_sensor": {
+      "expired_at": "2026-12-17T18:01:00.425070+00:00",
       "expires": "2026-12-17T18:00:31.692410+00:00",
       "id": "repo-note:davidkreidler/openco2_sensor",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "davidkreidler/openco2_sensor",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T18:00:31.692410+00:00"
     },
     "repo-note:davidmonterocrespo24/velxio": {
@@ -38279,12 +38283,13 @@
       "timestamp": "2026-11-17T13:00:31.835731+00:00"
     },
     "repo-note:dlloydev/esp32-esp32s2-analogwrite": {
+      "expired_at": "2026-12-17T18:01:00.425070+00:00",
       "expires": "2026-12-17T18:00:31.692410+00:00",
       "id": "repo-note:dlloydev/esp32-esp32s2-analogwrite",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "dlloydev/esp32-esp32s2-analogwrite",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T18:00:31.692410+00:00"
     },
     "repo-note:dmadison/fastled_neopixel": {
@@ -39455,12 +39460,13 @@
       "timestamp": "2026-11-17T13:00:31.835731+00:00"
     },
     "repo-note:flipperdevices/blackmagic-esp32-s2": {
+      "expired_at": "2026-12-17T18:01:00.425070+00:00",
       "expires": "2026-12-17T18:00:31.692410+00:00",
       "id": "repo-note:flipperdevices/blackmagic-esp32-s2",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "flipperdevices/blackmagic-esp32-s2",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T18:00:31.692410+00:00"
     },
     "repo-note:flipperdevices/flipperzero-ufbt-action": {
@@ -45363,14 +45369,13 @@
       "timestamp": "2026-12-01T05:00:33.982121+00:00"
     },
     "repo-note:omreps/esp32dash": {
-      "expired_at": "2026-12-17T04:00:59.842408+00:00",
-      "expires": "2026-12-17T04:00:31.831476+00:00",
+      "expires": "2027-01-16T18:01:00.425070+00:00",
       "id": "repo-note:omreps/esp32dash",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "omreps/esp32dash",
-      "status": "expired",
-      "timestamp": "2026-11-17T04:00:31.831476+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T18:01:00.425070+00:00"
     },
     "repo-note:omriharel/deej": {
       "expires": "2026-12-18T15:00:31.763832+00:00",
@@ -47519,12 +47524,13 @@
       "timestamp": "2026-11-25T11:00:33.440257+00:00"
     },
     "repo-note:schnoog/joystick_esp32s2": {
+      "expired_at": "2026-12-17T18:01:00.425070+00:00",
       "expires": "2026-12-17T18:00:31.692410+00:00",
       "id": "repo-note:schnoog/joystick_esp32s2",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "schnoog/joystick_esp32s2",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T18:00:31.692410+00:00"
     },
     "repo-note:schreibfaul1/esp32-audioi2s": {
@@ -49364,14 +49370,13 @@
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
     },
     "repo-note:stryderuk/bluetoothhid": {
-      "expired_at": "2026-12-17T04:00:59.842408+00:00",
-      "expires": "2026-12-17T04:00:31.831476+00:00",
+      "expires": "2027-01-16T18:01:00.425070+00:00",
       "id": "repo-note:stryderuk/bluetoothhid",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "stryderuk/bluetoothhid",
-      "status": "expired",
-      "timestamp": "2026-11-17T04:00:31.831476+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T18:01:00.425070+00:00"
     },
     "repo-note:sub0pt1mal/interactivesetup-m5cardputer-sshclient": {
       "expires": "2027-01-13T16:00:59.732032+00:00",
@@ -50656,14 +50661,13 @@
       "timestamp": "2026-11-18T14:00:31.448865+00:00"
     },
     "repo-note:vincasmiliunas/esp32-arduino-tb6612fng": {
-      "expired_at": "2026-12-17T04:00:59.842408+00:00",
-      "expires": "2026-12-17T04:00:31.831476+00:00",
+      "expires": "2027-01-16T18:01:00.425070+00:00",
       "id": "repo-note:vincasmiliunas/esp32-arduino-tb6612fng",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "vincasmiliunas/esp32-arduino-tb6612fng",
-      "status": "expired",
-      "timestamp": "2026-11-17T04:00:31.831476+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T18:01:00.425070+00:00"
     },
     "repo-note:vinceneil666/meshaddon": {
       "expires": "2027-01-13T21:00:59.997816+00:00",
@@ -50921,14 +50925,13 @@
       "timestamp": "2026-11-17T23:00:31.883511+00:00"
     },
     "repo-note:waveshareteam/roarm_m2": {
-      "expired_at": "2026-12-17T04:00:59.842408+00:00",
-      "expires": "2026-12-17T04:00:31.831476+00:00",
+      "expires": "2027-01-16T18:01:00.425070+00:00",
       "id": "repo-note:waveshareteam/roarm_m2",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "waveshareteam/roarm_m2",
-      "status": "expired",
-      "timestamp": "2026-11-17T04:00:31.831476+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T18:01:00.425070+00:00"
     },
     "repo-note:waveshareteam/roarm_ws": {
       "expires": "2026-12-27T23:00:33.239975+00:00",
@@ -50949,14 +50952,13 @@
       "timestamp": "2026-11-27T23:00:33.239975+00:00"
     },
     "repo-note:waveshareteam/wavego_pro": {
-      "expired_at": "2026-12-17T04:00:59.842408+00:00",
-      "expires": "2026-12-17T04:00:31.831476+00:00",
+      "expires": "2027-01-16T18:01:00.425070+00:00",
       "id": "repo-note:waveshareteam/wavego_pro",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "waveshareteam/wavego_pro",
-      "status": "expired",
-      "timestamp": "2026-11-17T04:00:31.831476+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T18:01:00.425070+00:00"
     },
     "repo-note:weierruisi/intring": {
       "expires": "2026-12-29T01:00:33.476885+00:00",
