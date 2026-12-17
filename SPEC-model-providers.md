@@ -221,3 +221,19 @@ What changes (every other rule stands):
 - `_last_json_line` also reads a multi-line object whose first line is `{` at the start of a line. The object that
   ends last wins, so an indented object inside a verdict never does, and a cut-off object is no verdict.
   Single-line verdicts read as before.
+
+## Amendment 2026-12-16: research runs Claude only
+
+Owner, 2026-12-16 ("fix all"): the `research` lane lists Anthropic only. The 2026-12-13 amendment kept the sandboxed
+OpenAI worker second, but that worker has no network by design, and research reads live vendor pages: every research
+run it got failed for that reason (Arduino Nesso-N1 on 2026-12-14 and DOIT ESPduino32 on 2026-12-15 both answered "no
+network access"). Those runs came from overflow: six items live for three Claude runs on 2026-12-14. So the broker no
+longer starts more research work than the lane can run (`RESEARCH_MAX_LIVE`, SPEC-demand-work-consumer "Research
+capacity"), and a run Claude cannot take is no run at all, never a run that cannot succeed.
+
+| Lane | Order | Used by | Cap a UTC day |
+|---|---|---|---|
+| `research` | Anthropic (the Claude delegate) | the launcher (demand work only) | 3 |
+
+`review` and `coding` are unchanged (OpenAI, then Anthropic). Raising the research cap stays the owner's call, and
+`RESEARCH_MAX_LIVE` follows it.

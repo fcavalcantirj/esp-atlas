@@ -64,7 +64,7 @@ SOURCE_DEAD = "source_check"               # a cited url of a record of main DEA
 # day with new search demand still starts one feed lead. plan_work(source_class=...) narrows a pass to
 # one class; without it the single shared budget of before applies (direct callers, older tests).
 # The universe class has NO daily cap (owner, 2026-12-12: "no cap."): at most UNIVERSE_MAX_LIVE of its items
-# are live at once, the research runs a day jr/providers.json allows (3 Claude + 3 OpenAI, shared; the launcher's lane).
+# are live at once. Every class shares RESEARCH_MAX_LIVE below.
 CLASS_SEARCH, CLASS_PAM, CLASS_HYGIENE, CLASS_RESOLVER = "search", "pam", "hygiene", "resolver"
 CLASS_UNIVERSE = "universe"
 # Dead-source work (2026-12-12) is its own class, not hygiene: hygiene's slot and pass belong to the quote fixes, whose
@@ -72,6 +72,13 @@ CLASS_UNIVERSE = "universe"
 CLASS_DEAD_SOURCE = "dead_source"
 CLASSES = {CLASS_SEARCH, CLASS_PAM, CLASS_HYGIENE, CLASS_RESOLVER, CLASS_UNIVERSE, CLASS_DEAD_SOURCE}
 UNIVERSE_MAX_LIVE = 3
+# Research capacity (2026-12-16): no class starts an item while this many work items without a PR are live (not
+# exhausted). It is the research lane's runs a day (jr/providers.json max_runs_per_day.research; a test keeps
+# them equal), and Claude is that lane's only provider: the OpenAI worker has no network by design. The daily demand
+# pass (11:15Z) starts work before the day's one launch (16:20Z; ops/runner/jobs.json, a test keeps that order), so
+# that launch finds at most this many items, and each gets a run on each day of its window, which burns by the
+# calendar from its start. On Dec 14 six were live for three runs and three fell to a worker that could not succeed.
+RESEARCH_MAX_LIVE = 3
 
 
 def class_of(source) -> str:
@@ -705,6 +712,11 @@ def plan_work(queue: dict, receipts: list[dict], today: str, *, remote_complete:
         if len(started) >= MAX_NEW_PER_DAY:
             which = f" {source_class}" if source_class else ""
             return named(Plan(DEFER, reason=f"daily cap of {MAX_NEW_PER_DAY} new{which} work item(s) reached"))
+    taken = {r["key"] for r in receipts if r["state"] not in TERMINAL_STATES and "pr_url" not in r
+             and not exhausted(r, today)}
+    if len(taken) >= RESEARCH_MAX_LIVE:
+        return named(Plan(DEFER, reason=f"research capacity: {len(taken)} live work item(s) hold the "
+                                        f"{RESEARCH_MAX_LIVE} research runs a day (jr/providers.json)"))
     startable.sort(key=lambda cw: (cw[1].branch not in prefer, cw[1].source == SOURCE_PAM,
                                   cw[1].phase != PHASE_AUTHOR,  # search demand before market leads
                                   -_resolver_missing(cw[0]),    # resolver gaps: most boards missing first
