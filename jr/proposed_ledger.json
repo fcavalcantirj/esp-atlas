@@ -34935,12 +34935,13 @@
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
     },
     "repo-note:adonno/tagreader": {
+      "expired_at": "2026-12-17T11:01:00.223500+00:00",
       "expires": "2026-12-17T11:00:31.753985+00:00",
       "id": "repo-note:adonno/tagreader",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "adonno/tagreader",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
     },
     "repo-note:adw0rd/sockstank": {
@@ -34998,12 +34999,13 @@
       "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "repo-note:agittins/bermuda": {
+      "expired_at": "2026-12-17T11:01:00.223500+00:00",
       "expires": "2026-12-17T11:00:31.753985+00:00",
       "id": "repo-note:agittins/bermuda",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "agittins/bermuda",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
     },
     "repo-note:agucova/awesome-esp": {
@@ -36371,12 +36373,13 @@
       "timestamp": "2026-11-28T01:00:34.210679+00:00"
     },
     "repo-note:blackymas/nspanel_ha_blueprint": {
+      "expired_at": "2026-12-17T11:01:00.223500+00:00",
       "expires": "2026-12-17T11:00:31.753985+00:00",
       "id": "repo-note:blackymas/nspanel_ha_blueprint",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "blackymas/nspanel_ha_blueprint",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
     },
     "repo-note:blakadder/nspanel": {
@@ -38887,12 +38890,13 @@
       "timestamp": "2026-12-12T09:00:59.697452+00:00"
     },
     "repo-note:ffenix113/zigbee_home": {
+      "expired_at": "2026-12-17T11:01:00.223500+00:00",
       "expires": "2026-12-17T11:00:31.753985+00:00",
       "id": "repo-note:ffenix113/zigbee_home",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ffenix113/zigbee_home",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
     },
     "repo-note:fguiet/esp32h2-helloworld": {
@@ -39313,14 +39317,13 @@
       "timestamp": "2026-12-11T07:01:01.384913+00:00"
     },
     "repo-note:galusperes/hometiles": {
-      "expired_at": "2026-12-16T23:00:59.678430+00:00",
-      "expires": "2026-12-16T23:00:31.827862+00:00",
+      "expires": "2027-01-16T11:01:00.223500+00:00",
       "id": "repo-note:galusperes/hometiles",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "galusperes/hometiles",
-      "status": "expired",
-      "timestamp": "2026-11-16T23:00:31.827862+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T11:01:00.223500+00:00"
     },
     "repo-note:galusperes/hometiles-bridge": {
       "expires": "2026-12-26T03:00:32.957094+00:00",
@@ -40116,12 +40119,13 @@
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "repo-note:hn/bsh-home-appliances": {
+      "expired_at": "2026-12-17T11:01:00.223500+00:00",
       "expires": "2026-12-17T11:00:31.753985+00:00",
       "id": "repo-note:hn/bsh-home-appliances",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "hn/bsh-home-appliances",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
     },
     "repo-note:hn/ginlong-solis": {
@@ -40341,12 +40345,13 @@
       "timestamp": "2026-12-02T01:00:33.270942+00:00"
     },
     "repo-note:huskerminion/techo5": {
+      "expired_at": "2026-12-17T11:01:00.223500+00:00",
       "expires": "2026-12-17T11:00:31.753985+00:00",
       "id": "repo-note:huskerminion/techo5",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "huskerminion/techo5",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
     },
     "repo-note:huskerminion/techo5-dot": {
@@ -42254,12 +42259,13 @@
       "timestamp": "2026-11-17T08:00:31.747262+00:00"
     },
     "repo-note:koosoli/esphomedesigner": {
+      "expired_at": "2026-12-17T11:01:00.223500+00:00",
       "expires": "2026-12-17T11:00:31.753985+00:00",
       "id": "repo-note:koosoli/esphomedesigner",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "koosoli/esphomedesigner",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
     },
     "repo-note:kpetremann/mqtt-exporter": {
@@ -42372,14 +42378,13 @@
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:landonr/homething": {
-      "expired_at": "2026-12-17T05:00:59.558655+00:00",
-      "expires": "2026-12-17T05:00:31.748945+00:00",
+      "expires": "2027-01-16T11:01:00.223500+00:00",
       "id": "repo-note:landonr/homething",
       "pr_ref": null,
-      "reason": "no_board_evidence: no catalogued device named",
+      "reason": "ambiguous_board: names m5stick-c, m5stick-cplus",
       "repo": "landonr/homething",
-      "status": "expired",
-      "timestamp": "2026-11-17T05:00:31.748945+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T11:01:00.223500+00:00"
     },
     "repo-note:landonr/homething-c6": {
       "expires": "2027-01-13T14:00:59.730685+00:00",
@@ -47692,12 +47697,13 @@
       "timestamp": "2026-12-15T16:00:59.743621+00:00"
     },
     "repo-note:smarthomehub/smartir": {
+      "expired_at": "2026-12-17T11:01:00.223500+00:00",
       "expires": "2026-12-17T11:00:31.753985+00:00",
       "id": "repo-note:smarthomehub/smartir",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "smarthomehub/smartir",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
     },
     "repo-note:smarthomesnowy/ps4-hacking-homebrew": {
@@ -48674,12 +48680,13 @@
       "timestamp": "2026-12-15T07:01:00.119569+00:00"
     },
     "repo-note:spuder/openspool": {
+      "expired_at": "2026-12-17T11:01:00.223500+00:00",
       "expires": "2026-12-17T11:00:31.753985+00:00",
       "id": "repo-note:spuder/openspool",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "spuder/openspool",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
     },
     "repo-note:sqfmi/watchy": {
@@ -49517,12 +49524,13 @@
       "timestamp": "2026-12-17T04:00:59.842408+00:00"
     },
     "repo-note:tjhorner/upsy-desky": {
+      "expired_at": "2026-12-17T11:01:00.223500+00:00",
       "expires": "2026-12-17T11:00:31.753985+00:00",
       "id": "repo-note:tjhorner/upsy-desky",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "tjhorner/upsy-desky",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T11:00:31.753985+00:00"
     },
     "repo-note:tlack/babytalk": {
