@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-15",
+ "date": "2026-12-17",
  "complete": true,
  "records": [
   {
@@ -121,7 +121,7 @@
    "vendor": "adafruit",
    "field": "usb_serial",
    "missing": 8,
-   "records": 26,
+   "records": 27,
    "boards": [
     "adafruit-feather-esp32-s2",
     "adafruit-feather-esp32-s2-reverse-tft",
@@ -131,6 +131,23 @@
     "adafruit-matrixportal-s3",
     "adafruit-metro-esp32-s2",
     "adafruit-pycamera-s3"
+   ],
+   "demand_impressions": 0,
+   "ranks_poorly": 0
+  },
+  {
+   "vendor": "dfrobot",
+   "field": "download_mode",
+   "missing": 7,
+   "records": 7,
+   "boards": [
+    "beetle-esp32-c3",
+    "beetle-esp32-c6",
+    "firebeetle-2-esp32-c6",
+    "firebeetle-2-esp32-e",
+    "firebeetle-2-esp32-s3",
+    "firebeetle-esp32",
+    "romeo-esp32-s3"
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
@@ -170,22 +187,6 @@
    "ranks_poorly": 0
   },
   {
-   "vendor": "dfrobot",
-   "field": "download_mode",
-   "missing": 6,
-   "records": 6,
-   "boards": [
-    "beetle-esp32-c3",
-    "beetle-esp32-c6",
-    "firebeetle-2-esp32-c6",
-    "firebeetle-2-esp32-e",
-    "firebeetle-2-esp32-s3",
-    "firebeetle-esp32"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
-  },
-  {
    "vendor": "lolin",
    "field": "download_mode",
    "missing": 6,
@@ -205,7 +206,7 @@
    "vendor": "adafruit",
    "field": "dimensions_mm",
    "missing": 5,
-   "records": 26,
+   "records": 27,
    "boards": [
     "adafruit-feather-esp32-c6",
     "adafruit-feather-esp32-s3-no-psram",
@@ -213,8 +214,23 @@
     "adafruit-metro-esp32-s3",
     "adafruit-sparkle-motion-stick"
    ],
-   "demand_impressions": 127,
+   "demand_impressions": 133,
    "ranks_poorly": 1
+  },
+  {
+   "vendor": "dfrobot",
+   "field": "usb_serial",
+   "missing": 5,
+   "records": 7,
+   "boards": [
+    "beetle-esp32-c3",
+    "beetle-esp32-c6",
+    "firebeetle-2-esp32-c6",
+    "firebeetle-2-esp32-s3",
+    "romeo-esp32-s3"
+   ],
+   "demand_impressions": 0,
+   "ranks_poorly": 0
   },
   {
    "vendor": "heltec",
@@ -265,29 +281,15 @@
    "vendor": "adafruit",
    "field": "download_mode",
    "missing": 4,
-   "records": 26,
+   "records": 27,
    "boards": [
     "adafruit-feather-esp32-c6",
     "adafruit-feather-esp32-s2",
     "adafruit-qt-py-esp32",
     "adafruit-qt-py-esp32-c3"
    ],
-   "demand_impressions": 127,
+   "demand_impressions": 133,
    "ranks_poorly": 1
-  },
-  {
-   "vendor": "dfrobot",
-   "field": "usb_serial",
-   "missing": 4,
-   "records": 6,
-   "boards": [
-    "beetle-esp32-c3",
-    "beetle-esp32-c6",
-    "firebeetle-2-esp32-c6",
-    "firebeetle-2-esp32-s3"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
   },
   {
    "vendor": "freenove",
@@ -416,6 +418,6 @@
  "counts": {
   "vendors": 17,
   "gaps": 25,
-  "boards_missing_total": 159
+  "boards_missing_total": 161
  }
 }
