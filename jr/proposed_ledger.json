@@ -1422,6 +1422,16 @@
       "status": "rejected",
       "timestamp": "2026-12-11T01:00:59.750325+00:00"
     },
+    "artkeller-github-io": {
+      "expires": "2027-01-16T00:01:08.044894+00:00",
+      "id": "artkeller-github-io",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "artkeller/artkeller.github.io",
+      "repo_id": 1158045834,
+      "status": "rejected",
+      "timestamp": "2026-12-17T00:01:08.044894+00:00"
+    },
     "ascii-aquarium": {
       "expires": "2027-01-10T03:01:00.129707+00:00",
       "id": "ascii-aquarium",
@@ -35308,12 +35318,13 @@
       "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:bblanchon/arduinojson": {
+      "expired_at": "2026-12-17T00:01:08.044894+00:00",
       "expires": "2026-12-17T00:00:31.875326+00:00",
       "id": "repo-note:bblanchon/arduinojson",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "bblanchon/arduinojson",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T00:00:31.875326+00:00"
     },
     "repo-note:bbqkees/wemos-the-clone-wars": {
@@ -37540,12 +37551,13 @@
       "timestamp": "2026-12-05T11:00:59.627119+00:00"
     },
     "repo-note:emenstanougat/esp32-bluejammer": {
+      "expired_at": "2026-12-17T00:01:08.044894+00:00",
       "expires": "2026-12-17T00:00:31.875326+00:00",
       "id": "repo-note:emenstanougat/esp32-bluejammer",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "emenstanougat/esp32-bluejammer",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T00:00:31.875326+00:00"
     },
     "repo-note:emuqi/esp-mosaico-fluidbox": {
@@ -37864,12 +37876,13 @@
       "timestamp": "2026-11-19T02:00:32.224989+00:00"
     },
     "repo-note:expresslrs/expresslrs": {
+      "expired_at": "2026-12-17T00:01:08.044894+00:00",
       "expires": "2026-12-17T00:00:31.875326+00:00",
       "id": "repo-note:expresslrs/expresslrs",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "expresslrs/expresslrs",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T00:00:31.875326+00:00"
     },
     "repo-note:fabkury/p3a": {
@@ -37927,12 +37940,13 @@
       "timestamp": "2026-11-18T04:00:31.917403+00:00"
     },
     "repo-note:fastled/fastled": {
+      "expired_at": "2026-12-17T00:01:08.044894+00:00",
       "expires": "2026-12-17T00:00:31.875326+00:00",
       "id": "repo-note:fastled/fastled",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "fastled/fastled",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T00:00:31.875326+00:00"
     },
     "repo-note:faytor/moon_phase_calculator": {
@@ -42179,12 +42193,13 @@
       "timestamp": "2026-11-26T03:00:32.957094+00:00"
     },
     "repo-note:makerspet/oomwoo": {
+      "expired_at": "2026-12-17T00:01:08.044894+00:00",
       "expires": "2026-12-17T00:00:31.875326+00:00",
       "id": "repo-note:makerspet/oomwoo",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "makerspet/oomwoo",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T00:00:31.875326+00:00"
     },
     "repo-note:makuna/neopixelbus": {
@@ -42278,12 +42293,13 @@
       "timestamp": "2026-12-01T04:00:33.814241+00:00"
     },
     "repo-note:marlinfirmware/marlin": {
+      "expired_at": "2026-12-17T00:01:08.044894+00:00",
       "expires": "2026-12-17T00:00:31.875326+00:00",
       "id": "repo-note:marlinfirmware/marlin",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "marlinfirmware/marlin",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T00:00:31.875326+00:00"
     },
     "repo-note:mars3142/warnemuende-lighthouses": {
@@ -42503,14 +42519,13 @@
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
     "repo-note:maxgramser/homeassistant_espscreen": {
-      "expired_at": "2026-12-16T23:00:59.678430+00:00",
-      "expires": "2026-12-16T23:00:31.827862+00:00",
+      "expires": "2027-01-16T00:01:08.044894+00:00",
       "id": "repo-note:maxgramser/homeassistant_espscreen",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "maxgramser/homeassistant_espscreen",
-      "status": "expired",
-      "timestamp": "2026-11-16T23:00:31.827862+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T00:01:08.044894+00:00"
     },
     "repo-note:maxpill/jc2432w328": {
       "expires": "2026-12-17T12:00:31.695549+00:00",
@@ -43612,12 +43627,13 @@
       "timestamp": "2026-11-17T08:00:31.747262+00:00"
     },
     "repo-note:nodemcu/nodemcu-firmware": {
+      "expired_at": "2026-12-17T00:01:08.044894+00:00",
       "expires": "2026-12-17T00:00:31.875326+00:00",
       "id": "repo-note:nodemcu/nodemcu-firmware",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "nodemcu/nodemcu-firmware",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T00:00:31.875326+00:00"
     },
     "repo-note:nofeletru/usbasp-flash": {
@@ -44665,12 +44681,13 @@
       "timestamp": "2026-11-29T04:00:33.498795+00:00"
     },
     "repo-note:platformio/platformio-core": {
+      "expired_at": "2026-12-17T00:01:08.044894+00:00",
       "expires": "2026-12-17T00:00:31.875326+00:00",
       "id": "repo-note:platformio/platformio-core",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "platformio/platformio-core",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T00:00:31.875326+00:00"
     },
     "repo-note:platformio/platformio-docs": {
@@ -45106,12 +45123,13 @@
       "timestamp": "2026-12-02T07:00:33.194882+00:00"
     },
     "repo-note:raysan5/raylib": {
+      "expired_at": "2026-12-17T00:01:08.044894+00:00",
       "expires": "2026-12-17T00:00:31.875326+00:00",
       "id": "repo-note:raysan5/raylib",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'library'",
       "repo": "raysan5/raylib",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T00:00:31.875326+00:00"
     },
     "repo-note:rbel12b/lpf2": {
@@ -48511,12 +48529,13 @@
       "timestamp": "2026-11-29T14:00:34.255012+00:00"
     },
     "repo-note:tinygo-org/tinygo": {
+      "expired_at": "2026-12-17T00:01:08.044894+00:00",
       "expires": "2026-12-17T00:00:31.875326+00:00",
       "id": "repo-note:tinygo-org/tinygo",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "tinygo-org/tinygo",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T00:00:31.875326+00:00"
     },
     "repo-note:tjhorner/upsy-desky": {
@@ -57944,6 +57963,7 @@
     "arthubhub/meshcore-cardputer": "meshcore-cardputer",
     "arthurfdlr/br-m5": "repo-note:arthurfdlr/br-m5",
     "arthurfdlr/esp32-webapp": "esp32-webapp",
+    "artkeller/artkeller.github.io": "artkeller-github-io",
     "artkeller/esp32features": "repo-note:artkeller/esp32features",
     "artoriusrex91/spiderbot": "repo-note:artoriusrex91/spiderbot",
     "artrobin-cn/esp32-robot-brain": "esp32-robot-brain",
