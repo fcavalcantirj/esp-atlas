@@ -1238,6 +1238,14 @@
       "status": "seen",
       "timestamp": "2026-11-29T05:00:33.768184+00:00"
     },
+    "ant-card": {
+      "expires": "2027-01-16T20:00:59.733648+00:00",
+      "id": "ant-card",
+      "pr_ref": null,
+      "repo": "silvainobsolete395/ant-card",
+      "status": "seen",
+      "timestamp": "2026-12-17T20:00:59.733648+00:00"
+    },
     "antcontroller-webflasher": {
       "expires": "2027-01-15T13:00:59.856103+00:00",
       "id": "antcontroller-webflasher",
@@ -36637,12 +36645,13 @@
       "timestamp": "2026-12-17T04:00:59.842408+00:00"
     },
     "repo-note:bbqkees/wemos-the-clone-wars": {
+      "expired_at": "2026-12-17T20:00:59.733648+00:00",
       "expires": "2026-12-17T20:00:31.733970+00:00",
       "id": "repo-note:bbqkees/wemos-the-clone-wars",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "bbqkees/wemos-the-clone-wars",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
     },
     "repo-note:bbulkow/fastled-idf": {
@@ -38406,12 +38415,13 @@
       "timestamp": "2026-11-19T10:00:34.922574+00:00"
     },
     "repo-note:dmohammed/lcd_touch_lcdwiki": {
+      "expired_at": "2026-12-17T20:00:59.733648+00:00",
       "expires": "2026-12-17T20:00:31.733970+00:00",
       "id": "repo-note:dmohammed/lcd_touch_lcdwiki",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'Library'",
       "repo": "dmohammed/lcd_touch_lcdwiki",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
     },
     "repo-note:dmoibm/lorawan_bme280_thp": {
@@ -40336,12 +40346,13 @@
       "timestamp": "2026-11-30T11:00:33.466797+00:00"
     },
     "repo-note:hallard/wemos-matrix-shield-dma": {
+      "expired_at": "2026-12-17T20:00:59.733648+00:00",
       "expires": "2026-12-17T20:00:31.733970+00:00",
       "id": "repo-note:hallard/wemos-matrix-shield-dma",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "hallard/wemos-matrix-shield-dma",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
     },
     "repo-note:hallard/wemos-tic": {
@@ -41752,14 +41763,13 @@
       "timestamp": "2026-12-17T13:00:59.690474+00:00"
     },
     "repo-note:joplayxyz/bruceapp": {
-      "expired_at": "2026-12-17T06:01:00.579059+00:00",
-      "expires": "2026-12-17T06:00:32.296687+00:00",
+      "expires": "2027-01-16T20:00:59.733648+00:00",
       "id": "repo-note:joplayxyz/bruceapp",
       "pr_ref": null,
-      "reason": "no_board_evidence: no catalogued device named",
+      "reason": "ambiguous_board: names m5cardputer, m5stick-c",
       "repo": "joplayxyz/bruceapp",
-      "status": "expired",
-      "timestamp": "2026-11-17T06:00:32.296687+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T20:00:59.733648+00:00"
     },
     "repo-note:jordanzhaod/atlas-single-can-firmware": {
       "expires": "2026-12-29T23:00:33.334914+00:00",
@@ -41825,12 +41835,13 @@
       "timestamp": "2026-11-19T11:00:35.342145+00:00"
     },
     "repo-note:juanpabloaj/lolin_d32_waveshare": {
+      "expired_at": "2026-12-17T20:00:59.733648+00:00",
       "expires": "2026-12-17T20:00:31.733970+00:00",
       "id": "repo-note:juanpabloaj/lolin_d32_waveshare",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "juanpabloaj/lolin_d32_waveshare",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
     },
     "repo-note:judasgutenberg/esp8266_remotecontrol": {
@@ -46972,12 +46983,13 @@
       "timestamp": "2026-12-16T05:01:01.324868+00:00"
     },
     "repo-note:roman885-85/potuzhne-radio-es3c35p": {
+      "expired_at": "2026-12-17T20:00:59.733648+00:00",
       "expires": "2026-12-17T20:00:31.733970+00:00",
       "id": "repo-note:roman885-85/potuzhne-radio-es3c35p",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "roman885-85/potuzhne-radio-es3c35p",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
     },
     "repo-note:romlisrl/esp32h2gascounter": {
@@ -47868,12 +47880,13 @@
       "timestamp": "2026-12-01T19:00:34.150670+00:00"
     },
     "repo-note:sfeli/esp32pro_sht30_epaper": {
+      "expired_at": "2026-12-17T20:00:59.733648+00:00",
       "expires": "2026-12-17T20:00:31.733970+00:00",
       "id": "repo-note:sfeli/esp32pro_sht30_epaper",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sfeli/esp32pro_sht30_epaper",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
     },
     "repo-note:sfoulad/midad-by-foulad": {
@@ -48058,12 +48071,13 @@
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:simisimis/blinkmeter": {
+      "expired_at": "2026-12-17T20:00:59.733648+00:00",
       "expires": "2026-12-17T20:00:31.733970+00:00",
       "id": "repo-note:simisimis/blinkmeter",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "simisimis/blinkmeter",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
     },
     "repo-note:simon-nunez-aschenbrenner/bloom-mcu": {
@@ -53709,8 +53723,8 @@
       "pr_ref": null,
       "repo": "aknabi/smalltalkje",
       "repo_id": 336095832,
-      "status": "proposed",
-      "timestamp": "2026-12-17T19:01:00.676350+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-17T20:00:59.733648+00:00"
     },
     "smart-campus-reservation": {
       "expires": "2027-01-04T08:00:59.383858+00:00",
@@ -64578,7 +64592,7 @@
     "siliconlabssoftware/arduino": "repo-note:siliconlabssoftware/arduino",
     "siliconlabssoftware/platform_hardware_drivers": "repo-note:siliconlabssoftware/platform_hardware_drivers",
     "siliconlabssoftware/third_party_hw_drivers_extension": "repo-note:siliconlabssoftware/third_party_hw_drivers_extension",
-    "silvainobsolete395/ant-card": "repo-note:silvainobsolete395/ant-card",
+    "silvainobsolete395/ant-card": "ant-card",
     "silver2row/motorbridge": "repo-note:silver2row/motorbridge",
     "simeononsecurity/esp32-wifi-canary": "esp32-wifi-canary",
     "simisimis/blinkmeter": "repo-note:simisimis/blinkmeter",
