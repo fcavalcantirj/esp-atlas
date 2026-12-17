@@ -1,0 +1,154 @@
+{
+ "calls": 7,
+ "errors": 0,
+ "fetched": "2026-12-17",
+ "notes": [],
+ "ref": "master",
+ "repo": "makepkg/SecureGen",
+ "resolved": {
+  "boards": [
+   "lilygo-t-display",
+   "lilygo-t-display-s3"
+  ],
+  "socs": [
+   "esp32",
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "firmware-esp32",
+   "firmware-s3",
+   "merged-firmware-esp32",
+   "merged-firmware-s3",
+   "s3"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "firmware-esp32.bin",
+    "release": "v2.4.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-esp32",
+   "url": "https://github.com/makepkg/SecureGen/releases/download/v2.4.1/firmware-esp32.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-s3.bin",
+    "release": "v2.4.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-s3",
+   "url": "https://github.com/makepkg/SecureGen/releases/download/v2.4.1/firmware-s3.bin"
+  },
+  {
+   "extra": {
+    "asset": "merged-firmware-esp32.bin",
+    "release": "v2.4.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "merged-firmware-esp32",
+   "url": "https://github.com/makepkg/SecureGen/releases/download/v2.4.1/merged-firmware-esp32.bin"
+  },
+  {
+   "extra": {
+    "asset": "merged-firmware-s3.bin",
+    "release": "v2.4.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "merged-firmware-s3",
+   "url": "https://github.com/makepkg/SecureGen/releases/download/v2.4.1/merged-firmware-s3.bin"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-display",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 46,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo-t-display",
+   "url": "https://github.com/makepkg/SecureGen/blob/master/platformio.ini#L46"
+  },
+  {
+   "extra": {
+    "env": "lilygo-t-display-s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 80,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo-t-display-s3",
+   "url": "https://github.com/makepkg/SecureGen/blob/master/platformio.ini#L80"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release-firmware.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "lilygo-t-display",
+   "url": "https://github.com/makepkg/SecureGen/blob/master/.github/workflows/release-firmware.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release-firmware.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/makepkg/SecureGen/blob/master/.github/workflows/release-firmware.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release-firmware.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "lilygo-t-display-s3",
+   "url": "https://github.com/makepkg/SecureGen/blob/master/.github/workflows/release-firmware.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release-firmware.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/makepkg/SecureGen/blob/master/.github/workflows/release-firmware.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/release-firmware.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "s3",
+   "url": "https://github.com/makepkg/SecureGen/blob/master/.github/workflows/release-firmware.yml"
+  }
+ ]
+}

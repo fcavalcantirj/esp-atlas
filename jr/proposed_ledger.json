@@ -9121,6 +9121,14 @@
       "status": "rejected",
       "timestamp": "2026-12-11T16:00:59.462641+00:00"
     },
+    "esp-test": {
+      "expires": "2027-01-16T22:01:00.253894+00:00",
+      "id": "esp-test",
+      "pr_ref": null,
+      "repo": "nochkin/esp_test",
+      "status": "seen",
+      "timestamp": "2026-12-17T22:01:00.253894+00:00"
+    },
     "esp-thermostat-remote": {
       "expires": "2027-01-15T19:01:00.829241+00:00",
       "id": "esp-thermostat-remote",
@@ -33218,6 +33226,14 @@
       "status": "rejected",
       "timestamp": "2026-12-15T18:00:59.970033+00:00"
     },
+    "pigeongotchi": {
+      "expires": "2027-01-16T22:01:00.253894+00:00",
+      "id": "pigeongotchi",
+      "pr_ref": null,
+      "repo": "pigeons-studio/pigeongotchi",
+      "status": "seen",
+      "timestamp": "2026-12-17T22:01:00.253894+00:00"
+    },
     "pigeons-studio-website": {
       "expires": "2027-01-10T16:00:59.462641+00:00",
       "id": "pigeons-studio-website",
@@ -35819,12 +35835,13 @@
       "timestamp": "2026-12-05T11:00:59.627119+00:00"
     },
     "repo-note:amirbawab/avr-cheat-sheet": {
+      "expired_at": "2026-12-17T22:01:00.253894+00:00",
       "expires": "2026-12-17T22:00:32.010942+00:00",
       "id": "repo-note:amirbawab/avr-cheat-sheet",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "amirbawab/avr-cheat-sheet",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
     "repo-note:ammarjmahmood/rebot-phone-teleop": {
@@ -44284,12 +44301,13 @@
       "timestamp": "2026-11-29T14:00:34.255012+00:00"
     },
     "repo-note:microsoft/pxt-common-packages": {
+      "expired_at": "2026-12-17T22:01:00.253894+00:00",
       "expires": "2026-12-17T22:00:32.010942+00:00",
       "id": "repo-note:microsoft/pxt-common-packages",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "microsoft/pxt-common-packages",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
     "repo-note:mictronics/meshtastic2hass": {
@@ -47211,14 +47229,13 @@
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "repo-note:russhughes/st7789_mpy": {
-      "expired_at": "2026-12-17T08:01:00.111928+00:00",
-      "expires": "2026-12-17T08:00:31.747262+00:00",
+      "expires": "2027-01-16T22:01:00.253894+00:00",
       "id": "repo-note:russhughes/st7789_mpy",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: GitHub topics match ['driver']",
       "repo": "russhughes/st7789_mpy",
-      "status": "expired",
-      "timestamp": "2026-11-17T08:00:31.747262+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T22:01:00.253894+00:00"
     },
     "repo-note:russhughes/thmi_py": {
       "expires": "2026-12-24T07:00:33.225443+00:00",
@@ -48030,12 +48047,13 @@
       "timestamp": "2026-11-19T16:00:34.301043+00:00"
     },
     "repo-note:siliconlabssoftware/arduino": {
+      "expired_at": "2026-12-17T22:01:00.253894+00:00",
       "expires": "2026-12-17T22:00:32.010942+00:00",
       "id": "repo-note:siliconlabssoftware/arduino",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "siliconlabssoftware/arduino",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
     "repo-note:siliconlabssoftware/platform_hardware_drivers": {
@@ -48576,12 +48594,13 @@
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "repo-note:sparkfun/hx711-load-cell-amplifier": {
+      "expired_at": "2026-12-17T22:01:00.253894+00:00",
       "expires": "2026-12-17T22:00:32.010942+00:00",
       "id": "repo-note:sparkfun/hx711-load-cell-amplifier",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/hx711-load-cell-amplifier",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
     "repo-note:sparkfun/hyperdisplay_ssd1309_arduinolibrary": {
@@ -48873,12 +48892,13 @@
       "timestamp": "2026-12-05T06:01:00.015391+00:00"
     },
     "repo-note:sparkfun/sparkfun-kicad-libraries": {
+      "expired_at": "2026-12-17T22:01:00.253894+00:00",
       "expires": "2026-12-17T22:00:32.010942+00:00",
       "id": "repo-note:sparkfun/sparkfun-kicad-libraries",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/sparkfun-kicad-libraries",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
     "repo-note:sparkfun/sparkfun_adxl345_arduino_library": {
@@ -48945,12 +48965,13 @@
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/sparkfun_can-bus_arduino_library": {
+      "expired_at": "2026-12-17T22:01:00.253894+00:00",
       "expires": "2026-12-17T22:00:32.010942+00:00",
       "id": "repo-note:sparkfun/sparkfun_can-bus_arduino_library",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "sparkfun/sparkfun_can-bus_arduino_library",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
     "repo-note:sparkfun/sparkfun_ccs811_arduino_library": {
@@ -48963,12 +48984,13 @@
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/sparkfun_eagle_settings": {
+      "expired_at": "2026-12-17T22:01:00.253894+00:00",
       "expires": "2026-12-17T22:00:32.010942+00:00",
       "id": "repo-note:sparkfun/sparkfun_eagle_settings",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/sparkfun_eagle_settings",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
     "repo-note:sparkfun/sparkfun_edge": {
@@ -49044,12 +49066,13 @@
       "timestamp": "2026-12-05T06:01:00.015391+00:00"
     },
     "repo-note:sparkfun/sparkfun_mlx90640_arduino_example": {
+      "expired_at": "2026-12-17T22:01:00.253894+00:00",
       "expires": "2026-12-17T22:00:32.010942+00:00",
       "id": "repo-note:sparkfun/sparkfun_mlx90640_arduino_example",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/sparkfun_mlx90640_arduino_example",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
     "repo-note:sparkfun/sparkfun_mma8452q_arduino_library": {
@@ -49062,12 +49085,13 @@
       "timestamp": "2026-12-11T09:00:59.428201+00:00"
     },
     "repo-note:sparkfun/sparkfun_mpu-9250-dmp_arduino_library": {
+      "expired_at": "2026-12-17T22:01:00.253894+00:00",
       "expires": "2026-12-17T22:00:32.010942+00:00",
       "id": "repo-note:sparkfun/sparkfun_mpu-9250-dmp_arduino_library",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "sparkfun/sparkfun_mpu-9250-dmp_arduino_library",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-17T22:00:32.010942+00:00"
     },
     "repo-note:sparkfun/sparkfun_qwiic_scale_nau7802_arduino_library": {
@@ -49996,14 +50020,13 @@
       "timestamp": "2026-12-11T02:01:00.063308+00:00"
     },
     "repo-note:tiffanyytu/module1_ces": {
-      "expired_at": "2026-12-17T08:01:00.111928+00:00",
-      "expires": "2026-12-17T08:00:31.747262+00:00",
+      "expires": "2027-01-16T22:01:00.253894+00:00",
       "id": "repo-note:tiffanyytu/module1_ces",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "tiffanyytu/module1_ces",
-      "status": "expired",
-      "timestamp": "2026-11-17T08:00:31.747262+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T22:01:00.253894+00:00"
     },
     "repo-note:tiffanyytu/module3_ces": {
       "expires": "2026-12-18T08:00:31.492566+00:00",
@@ -50797,14 +50820,13 @@
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
     },
     "repo-note:vnovikov-f028/twin-void": {
-      "expired_at": "2026-12-17T08:01:00.111928+00:00",
-      "expires": "2026-12-17T08:00:31.747262+00:00",
+      "expires": "2027-01-16T22:01:00.253894+00:00",
       "id": "repo-note:vnovikov-f028/twin-void",
       "pr_ref": null,
-      "reason": "no_board_evidence: no catalogued device named",
+      "reason": "ambiguous_board: names lilygo-t-display, lilygo-t-display-s3",
       "repo": "vnovikov-f028/twin-void",
-      "status": "expired",
-      "timestamp": "2026-11-17T08:00:31.747262+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-17T22:01:00.253894+00:00"
     },
     "repo-note:vogler/led-matrix": {
       "expires": "2026-12-29T10:00:33.431659+00:00",
@@ -53058,8 +53080,8 @@
       "pr_ref": null,
       "repo": "makepkg/securegen",
       "repo_id": 1023083895,
-      "status": "proposed",
-      "timestamp": "2026-12-17T21:01:00.027595+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-17T22:01:00.253894+00:00"
     },
     "seed-phrase-checker": {
       "expired_at": "2026-11-07T08:00:55.079521+00:00",
@@ -55322,6 +55344,14 @@
       "repo_id": 1463359244,
       "status": "rejected",
       "timestamp": "2026-12-04T22:00:59.976323+00:00"
+    },
+    "t-displ-js8-mon": {
+      "expires": "2027-01-16T22:01:00.253894+00:00",
+      "id": "t-displ-js8-mon",
+      "pr_ref": null,
+      "repo": "jaqvil/t-displ_js8_mon",
+      "status": "seen",
+      "timestamp": "2026-12-17T22:01:00.253894+00:00"
     },
     "t-display-c5": {
       "expires": "2027-01-15T06:01:00.129125+00:00",
@@ -61585,7 +61615,7 @@
     "jangellx/espdeck": "espdeck",
     "jantielens/esp32-macropad": "esp32-macropad",
     "janwelker/bike_comm": "bike-comm",
-    "jaqvil/t-displ_js8_mon": "repo-note:jaqvil/t-displ_js8_mon",
+    "jaqvil/t-displ_js8_mon": "t-displ-js8-mon",
     "jarvis-2-0-kit/esp32c5-csi-unlock": "esp32c5-csi-unlock",
     "jasisz/grajek": "grajek",
     "jason2866/esp32tool": "repo-note:jason2866/esp32tool",
@@ -63762,7 +63792,7 @@
     "nmrr/flipperzero-geigercounter": "repo-note:nmrr/flipperzero-geigercounter",
     "nnbtg/m5flasher_1": "repo-note:nnbtg/m5flasher_1",
     "nobody-civ/cardputeradv-civ": "cardputeradv-civ",
-    "nochkin/esp_test": "repo-note:nochkin/esp_test",
+    "nochkin/esp_test": "esp-test",
     "nodemcu/nodemcu-firmware": "repo-note:nodemcu/nodemcu-firmware",
     "noest-d/esp32-emulatorjs": "esp32-emulatorjs",
     "nofeletru/usbasp-flash": "repo-note:nofeletru/usbasp-flash",
@@ -64034,6 +64064,7 @@
     "pierrebak/m5cardputer_voice-changer": "m5cardputer-voice-changer",
     "pierregode/retro-cyd": "retro-cyd",
     "pierregode/waveshareesp32c6lcd": "waveshareesp32c6lcd",
+    "pigeons-studio/pigeongotchi": "pigeongotchi",
     "pigeons-studio/pigeons-studio-website": "pigeons-studio-website",
     "pigro141/ble-hud-navigation-esp32-lilygotdisplays3": "repo-note:pigro141/ble-hud-navigation-esp32-lilygotdisplays3",
     "piis3/sonos-buttons": "sonos-buttons",

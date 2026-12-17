@@ -15,6 +15,7 @@ popularity:
   downloads_as_of: '2026-12-17'
   as_of: '2026-12-17'
 socs:
+- esp32
 - esp32-s3
 sources:
 - field: '*'
@@ -34,6 +35,12 @@ sources:
   verified: '2026-12-17'
 - field: popularity.downloads_as_of
   url: https://api.launcherhub.net/giveMeTheList
+  verified: '2026-12-17'
+- field: socs
+  url: https://github.com/makepkg/SecureGen/blob/master/platformio.ini#L46
+  verified: '2026-12-17'
+- field: socs
+  url: https://github.com/makepkg/SecureGen/blob/master/.github/workflows/release-firmware.yml
   verified: '2026-12-17'
 ---
 
