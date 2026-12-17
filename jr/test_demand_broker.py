@@ -375,6 +375,11 @@ def test_every_committed_gsc_row_of_the_admitted_terms_is_judged_as_measured():
     ("fnk0104s", "https://:443/firmware/area512", True),                                 # an authority with no host
     ("freenove.com/support?email=sales@example.com&lang=en", None, False),              # an e-mail in its query
     ("freenove.com/?next=https://example.com/board", None, False),                      # a scheme in its query
+    ("https://bücher.de/board", None, False), ("bücher.de", None, False),               # an internationalized host
+    ("kontakt@bücher.de", None, False), ("https://пример.рф", None, False),
+    ("//www.freenove.com/products/fnk0104s", None, False),                               # scheme-relative address
+    ("fnk0104s", "///firmware/area512", True), ("fnk0104s", " //:443/firmware/area512", True),  # empty authority
+    ("fnk0104s", "/firmware/area512", False),                                            # a local path still reads
 ])
 def test_only_a_term_that_is_an_address_is_refused_and_a_bad_page_never_raises(term, page, work):
     assert (demand_broker.answered_search_term({"term": term, "landing_page": page}) is None) is work

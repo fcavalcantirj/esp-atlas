@@ -246,15 +246,21 @@ def _quote_candidate(row: dict, report: dict) -> dict | None:
 # An address is PARSED, not pattern-matched (reviews of #2893): an e-mail is an RFC 5322 dot-atom local part, "@", a
 # host; a web address is what urlsplit reads as a host with no user part, with or without a scheme (http or https),
 # port, path, query or fragment. A host is dotted labels of letters, digits and inner hyphens ending in an alphabetic
-# label, as a browser's address bar reads it ("freenove.com" is a site; "esp32.c3" and "nodemcu v1.0" are not).
+# label, as a browser's address bar reads it ("freenove.com" is a site; "esp32.c3" and "nodemcu v1.0" are not); a label
+# in another script is read in its IDNA form ("bücher.de" is xn--bcher-kva.de), its letters still letters.
 _ATEXT = r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+"
 _EMAIL = re.compile(rf"{_ATEXT}(?:\.{_ATEXT})*@(?P<host>[^@\s]+)")
-_HOST = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}")
+_HOST = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")
 _SCHEME = re.compile(r"[a-z][a-z0-9+.-]*://", re.I)                # only where a scheme can be: at the start
 
 
 def _is_host(host) -> bool:
-    return isinstance(host, str) and _HOST.fullmatch(host.casefold()) is not None
+    try:
+        ascii_host = host.casefold().encode("idna").decode("ascii")
+        tld = ascii_host.encode("ascii").decode("idna").rsplit(".", 1)[-1]
+    except (AttributeError, UnicodeError):             # not a string, or no IDNA host (an empty or overlong label)
+        return False
+    return _HOST.fullmatch(ascii_host) is not None and len(tld) >= 2 and tld.isalpha()
 
 
 def is_address(term: str) -> bool:
@@ -268,7 +274,7 @@ def is_address(term: str) -> bool:
         return True
     scheme = _SCHEME.match(t)                          # else read it as a web address ("freenove.com/?email=a@b.c")
     try:
-        u = urlsplit(t if scheme else "//" + t)
+        u = urlsplit(t if scheme or t.startswith("//") else "//" + t)
         u.port                                         # a malformed port makes it no address
         host, user = u.hostname, u.username
     except ValueError:
@@ -280,6 +286,12 @@ def _compact(s: str) -> str:
     """Letters and digits of any script, compatibility-folded: "ESP32-S3" and "esp32s3" agree, and a word in another
     script ("ESP32-S3 开发板", a development board) is kept, never dropped (review of #2893)."""
     return "".join(c for c in unicodedata.normalize("NFKC", s or "").casefold() if c.isalnum())
+
+
+def _has_authority(page: str) -> bool:
+    """Whether a scheme-less page names an authority, even an empty one ("///firmware/x"), read as urlsplit reads it
+    (leading C0 controls and spaces stripped, tabs and newlines removed); urlsplit itself returns "" for both."""
+    return page.lstrip("".join(map(chr, range(0x21)))).translate({ord(c): None for c in "\t\r\n"}).startswith("//")
 
 
 def answered_search_term(item: dict) -> str | None:
@@ -295,7 +307,7 @@ def answered_search_term(item: dict) -> str | None:
     try:
         u = urlparse(page)
         u.port                             # a malformed authority makes the whole page unreadable
-        parts = [p for p in u.path.split("/") if p] if u.hostname or not (u.scheme or u.netloc) else []
+        parts = [p for p in u.path.split("/") if p] if u.hostname or not (u.scheme or _has_authority(page)) else []
     except ValueError:                     # an unreadable landing page says nothing (reviews of #2893)
         parts = []
     if len(parts) == 2 and parts[0] == "firmware":
