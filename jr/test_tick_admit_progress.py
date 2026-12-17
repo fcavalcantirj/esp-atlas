@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
+import pytest
+
 import tick
 from test_tick import git_ok, gh_ok, run, wt_dir  # noqa: F401
 
@@ -28,13 +30,23 @@ def test_the_tick_hands_the_stages_new_decisions_to_the_watcher(tmp_path):
     assert seen == [(38, 40)]
 
 
-def test_a_four_argument_watcher_still_observes_a_stage_that_reports_no_decisions(tmp_path):
-    """Review BLOCK of #2896: `decided` reaches the watcher as a keyword, and only when the stage reported a count."""
+@pytest.mark.parametrize("decided", [None, 0, 40])
+def test_a_four_argument_watcher_still_observes_every_tick(tmp_path, decided):
+    """Reviews of #2896: a watcher written before `decided` existed observes the tick whether the stage reported no
+    count, a zero, or decisions; `decided` reaches only a watcher that accepts it."""
     seen = []
-    r = run(dry_run=True, git=git_ok(tmp_path), gh=gh_ok(), stages=[admit_stage(7)],
+    r = run(dry_run=True, git=git_ok(tmp_path), gh=gh_ok(), stages=[admit_stage(7, decided)],
             admit_watcher=lambda n, where, now, dry: seen.append(n) or {"status": "ok", "nudges": ["stalled!"]})
     assert seen == [7] and r.admit_progress["nudges"] == ["stalled!"]
     assert not any("admit progress" in w for w in r.warnings)
+
+
+@pytest.mark.parametrize("decided", [0, 40])
+def test_a_watcher_that_takes_decided_receives_the_reported_count(tmp_path, decided):
+    seen = []
+    run(dry_run=True, git=git_ok(tmp_path), gh=gh_ok(), stages=[admit_stage(7, decided)],
+        admit_watcher=lambda n, where, now, dry, *, decided=None: seen.append((n, decided)) or {})
+    assert seen == [(7, decided)]
 
 
 def test_a_real_tick_sends_the_stall_nudge(wt_dir):
