@@ -133,9 +133,19 @@
   "fix-014e436c819fc146a82685c1": {
    "term": "quote fix adafruit-itsybitsy-esp32",
    "source": "quote_check",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-13",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-18",
+     "resolution": "delivered",
+     "work": "fix-014e436c819fc146a82685c1",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2854",
+     "merge_sha": "421f05192e6c6b0b0bb7841046d3338dd12b74ed",
+     "snapshot": "docs/demand/2026-12-18.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/2854"
    ],
@@ -168,7 +178,23 @@
     "notes": "Quote fix only. The pinouts page states: The ItsyBitsy ESP32 has 20 general purpose \"IO\" pins. (IO in double quotes on the page); the record had rewritten them as single quotes, so the span matched no cited page. The inner quoted word is now elided (\"The ItsyBitsy ESP32 has 20 general purpose ... pins.\"); check_quotes.py PASS on the pinouts page. No value changed.",
     "identity_verified": true,
     "term_key": "quote fix adafruit itsybitsy esp32"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2854",
+    "merge_sha": "421f05192e6c6b0b0bb7841046d3338dd12b74ed",
+    "merged_at": "2026-12-16T18:08:45Z",
+    "verification_kind": "catalog_quote",
+    "query": "quote fix adafruit-itsybitsy-esp32",
+    "checked_at": "2026-12-18T11:15:58.335624+00:00",
+    "expected_ids": [
+     "adafruit-itsybitsy-esp32"
+    ],
+    "forbidden_ids": [],
+    "source": "quote_check",
+    "record": "data/boards/adafruit/adafruit-itsybitsy-esp32/board.md",
+    "verdict": "PASS"
+   },
+   "closed_on": "2026-12-18"
   },
   "fix-d9f7418f5b9e0528ce1f0b4b": {
    "term": "quote fix adafruit-feather-esp32-s2-tft",

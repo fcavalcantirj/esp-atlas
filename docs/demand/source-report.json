@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "complete": true,
  "records": [
   {
@@ -13,14 +13,87 @@
      "detail": "HTTP 404"
     }
    ]
+  },
+  {
+   "record": "data/firmware/evil-portal-m5stack/firmware.md",
+   "id": "evil-portal-m5stack",
+   "dead": [
+    {
+     "field": "*",
+     "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+     "detail": "HTTP 404"
+    },
+    {
+     "field": "popularity",
+     "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+     "detail": "HTTP 404"
+    },
+    {
+     "field": "summary",
+     "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+     "detail": "HTTP 404"
+    },
+    {
+     "field": "popularity.forks",
+     "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+     "detail": "HTTP 404"
+    },
+    {
+     "field": "popularity.github_as_of",
+     "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+     "detail": "HTTP 404"
+    },
+    {
+     "field": "popularity.github_repo_id",
+     "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+     "detail": "HTTP 404"
+    },
+    {
+     "field": "popularity.stars",
+     "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+     "detail": "HTTP 404"
+    }
+   ]
+  },
+  {
+   "record": "data/recipes/m5cardputer__evil-portal-m5stack/recipe.md",
+   "id": "m5cardputer__evil-portal-m5stack",
+   "dead": [
+    {
+     "field": "*",
+     "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+     "detail": "HTTP 404"
+    },
+    {
+     "field": "board",
+     "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+     "detail": "HTTP 404"
+    }
+   ]
   }
  ],
  "dead": [
+  {
+   "url": "https://docs.waveshare.com/assets/images/ESP32-S3-RLCD-4.2-IntfIntro-e8c3e55b4a4e70e8df616f3c7682ae6a.webp",
+   "detail": "HTTP 404",
+   "records": [
+    "data/boards/waveshare/waveshare-esp32-s3-rlcd-42/board.md"
+   ]
+  },
   {
    "url": "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp",
    "detail": "HTTP 404",
    "records": [
     "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md"
+   ]
+  },
+  {
+   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
+   "detail": "HTTP 404",
+   "records": [
+    "data/firmware/flipper-zero-meets-m5stack-cardputer/firmware.md",
+    "data/recipes/lilygo-t-embed__flipper-zero-meets-m5stack-cardputer/recipe.md",
+    "data/recipes/m5cardputer-adv__flipper-zero-meets-m5stack-cardputer/recipe.md"
    ]
   },
   {
@@ -33,12 +106,12 @@
   }
  ],
  "counts": {
-  "urls": 1172,
-  "checked": 1172,
-  "alive": 1156,
-  "dead": 2,
-  "inconclusive": 14,
-  "listed": 1,
-  "records": 1
+  "urls": 1219,
+  "checked": 1219,
+  "alive": 1197,
+  "dead": 4,
+  "inconclusive": 18,
+  "listed": 2,
+  "records": 3
  }
 }
