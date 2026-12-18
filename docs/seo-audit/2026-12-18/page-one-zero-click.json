@@ -1,0 +1,189 @@
+[
+  {
+    "page": "/parts/esp32-c2",
+    "top_query": "esp32-c2",
+    "impressions": 253,
+    "position": 8.7,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/firmware/m5cardputer-webradio",
+    "top_query": "cardputer adv fm radio",
+    "impressions": 158,
+    "position": 8.0,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/firmware/flock-you",
+    "top_query": "open source",
+    "impressions": 76,
+    "position": 9.3,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/firmware/cyber-controller",
+    "top_query": null,
+    "impressions": 51,
+    "position": 9.4,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/parts/m5stack-papers3",
+    "top_query": null,
+    "impressions": 35,
+    "position": 9.1,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/parts/m5stamp-s3",
+    "top_query": null,
+    "impressions": 29,
+    "position": 7.8,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/firmware/draftling",
+    "top_query": null,
+    "impressions": 28,
+    "position": 9.6,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/parts/lolin-d32",
+    "top_query": null,
+    "impressions": 27,
+    "position": 6.4,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/parts/lolin-s3-mini",
+    "top_query": null,
+    "impressions": 26,
+    "position": 9.3,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/firmware/cardputer-microhydra",
+    "top_query": null,
+    "impressions": 23,
+    "position": 5.5,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/parts/adafruit-sparkle-motion",
+    "top_query": "sparkle motion adafruit",
+    "impressions": 21,
+    "position": 8.8,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/parts/beetle-esp32-c6",
+    "top_query": null,
+    "impressions": 21,
+    "position": 6.6,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/firmware/cardputergpsmap",
+    "top_query": null,
+    "impressions": 20,
+    "position": 7.2,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/parts/firebeetle-esp32",
+    "top_query": null,
+    "impressions": 20,
+    "position": 9.3,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/parts/freenove-fnk0104a",
+    "top_query": null,
+    "impressions": 19,
+    "position": 8.2,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/firmware/nucleoos",
+    "top_query": "nucleoos cardputer",
+    "impressions": 16,
+    "position": 7.3,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  {
+    "page": "/parts/firebeetle-2-esp32-s3",
+    "top_query": null,
+    "impressions": 15,
+    "position": 6.5,
+    "clicks": 0,
+    "window": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  }
+]
