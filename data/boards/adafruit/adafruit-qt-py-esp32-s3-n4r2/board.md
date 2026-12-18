@@ -2,7 +2,8 @@
 id: adafruit-qt-py-esp32-s3-n4r2
 type: board
 brand: adafruit
-name: Adafruit QT Py S3 with 2MB PSRAM WiFi Dev Board with STEMMA QT (4MB Flash 2MB PSRAM)
+name: Adafruit QT Py S3 with 2MB PSRAM WiFi Dev Board with STEMMA QT (4MB Flash 2MB
+  PSRAM)
 aka:
 - adafruit_qtpy_esp32s3_n4r2
 soc: esp32-s3
@@ -27,8 +28,8 @@ io:
     - 3.3
     rail_ma_max: 600
 notes:
-- 4 MB flash / 2 MB PSRAM (this product, 5700); the 8 MB flash / no PSRAM sibling is
-  product 5426, catalogued as adafruit-qt-py-esp32-s3
+- 4 MB flash / 2 MB PSRAM (this product, 5700); the 8 MB flash / no PSRAM sibling
+  is product 5426, catalogued as adafruit-qt-py-esp32-s3
 - 'flash_mb=4 / psram_mb=2 QUOTED: product page states "4MB Flash, 512KB SRAM, 2MB
   PSRAM"; the pinouts page tells the variants apart by the chip marking: "FH4R2, then
   it is the 4MB Flash/2MB PSRAM version".'
@@ -46,8 +47,8 @@ notes:
   regulator, they can supply 600mA peak."'
 - 'extras QUOTED: "Built-in RGB NeoPixel LED with power control" and "STEMMA QT connectors
   for the I2C bus".'
-- 'CircuitPython BLE: the guide states "there is not currently room for BLE on the 4MB
-  flash board"; BLE is usable from Arduino or ESP-IDF.'
+- 'CircuitPython BLE: the guide states "there is not currently room for BLE on the
+  4MB flash board"; BLE is usable from Arduino or ESP-IDF.'
 getting_started: https://learn.adafruit.com/adafruit-qt-py-esp32-s3
 images:
   photo: https://cdn-shop.adafruit.com/480x360/5700-06.jpg
@@ -60,6 +61,13 @@ download_mode:
     Press and hold the BOOT/DFU button down. Don''t let go of it yet! Press and release
     the Reset button. You should still have the BOOT/DFU button pressed while you
     do this. Now you can release the BOOT/DFU button'
+platformio_definitions:
+- id: adafruit_qtpy_esp32s3_n4r2
+  platform_package: platformio/espressif32@8.0.0
+  manifest_digest: f23e87523c91b596a697fcd7a8ed74246f029472b33fcaead0461e811d6ea2f9
+- id: adafruit_qtpy_esp32s3_n4r2
+  platform_package: https://github.com/pioarduino/platform-espressif32/releases/download/61.04.00/platform-espressif32.zip
+  manifest_digest: 5885b4c358f84c12b1b5d3ee487803dbd3100ae228c205fc1f9821637eb71f87
 sources:
 - field: '*'
   url: https://www.adafruit.com/product/5700
@@ -94,6 +102,12 @@ sources:
 - field: download_mode
   url: https://learn.adafruit.com/adafruit-qt-py-esp32-s3/factory-reset
   verified: '2026-12-14'
+- field: platformio_definitions
+  url: https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_qtpy_esp32s3_n4r2.json
+  verified: '2026-12-18'
+- field: platformio_definitions
+  url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_qtpy_esp32s3_n4r2.json
+  verified: '2026-12-18'
 ---
 
 # Adafruit QT Py ESP32-S3 (4MB Flash / 2MB PSRAM)
