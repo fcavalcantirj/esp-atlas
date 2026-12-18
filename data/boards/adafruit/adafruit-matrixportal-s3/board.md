@@ -37,8 +37,8 @@ notes:
   it can supply 500mA peak."'
 - 'io.gpio_exposed=9 QUOTED: vendor pinouts page lists A0 (3-pin JST analog connector)
   plus header pads A1-A4, TXO/RXI (UART), SCL/SDA (I2C/STEMMA QT) = 9 GPIO-capable
-  pads; D13 is explicitly the onboard status LED only ("not listed among the available
-  I/O connectors"), and BUTTON_UP/BUTTON_DOWN are dedicated internal button pins with
+  pads; D13 is the onboard status LED only, listed under the status LEDs ("This
+  is attached to board.LED and Arduino 13"), and BUTTON_UP/BUTTON_DOWN are dedicated internal button pins with
   no general-breakout alias in the vendor firmware repo''s pin-definition, so neither
   is counted. io.gpio_free=8 DERIVED: cross-referencing that same CircuitPython board
   pin-definition (pins.c) maps A1 to GPIO3, which is esp32-s3''s only exposed soc.reserved_pins
