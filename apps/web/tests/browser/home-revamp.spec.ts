@@ -86,8 +86,7 @@ test("the phone menu's display settings fire font_size_change and theme_change",
   await expect.poll(() => seen).toContain("[analytics] theme_change {theme: dark}");
 });
 
-// Live names the old two-line clamp cut at 360-390 px (spike, 2026-12-03); in the roll's two phone columns (IA-r1) a name
-// may take two lines but is never cut.
+// Long names in the three-column phone roll must fit at the readable text size.
 const LIVE_NAMES = ["Flipper Zero Meets Cardputers", "Area512 for Cardputer ADV", "Evil Portal for Cardputer", "ESP32 Marauder"];
 
 test("a phone wraps full firmware names at a readable size in the Bold comp's three columns", async ({ page }, info) => {
@@ -96,14 +95,17 @@ test("a phone wraps full firmware names at a readable size in the Bold comp's th
   await expect(page.locator(".home-card").first()).toBeVisible();
   const names = await page.locator(".home-card-name").evaluateAll((els, live) => els.map((el, i) => {
     el.textContent = live[i % live.length];
-    const fontSize = parseFloat(getComputedStyle(el).fontSize);
+    const style = getComputedStyle(el);
+    const fontSize = parseFloat(style.fontSize);
+    const lines = Math.round(el.getBoundingClientRect().height / parseFloat(style.lineHeight));
     return { name: el.textContent, clipped: el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1,
-      fontSize };
+      fontSize, lines };
   }), LIVE_NAMES);
   expect(names).toHaveLength(12);
   for (const n of names) {
     expect(n.clipped, n.name!).toBe(false);
     expect(n.fontSize, n.name!).toBeGreaterThanOrEqual(13.99);
+    expect(n.lines, n.name!).toBeLessThanOrEqual(3);
   }
 });
 
