@@ -3297,10 +3297,12 @@
   "fix-5ee7c163f47a5fbd24131cd1": {
    "term": "quote fix adafruit-matrixportal-s3",
    "source": "quote_check",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-18",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2952"
+   ],
    "snapshot": "docs/demand/quote-report.json",
    "quote": {
     "record": "data/boards/adafruit/adafruit-matrixportal-s3/board.md",
