@@ -46,6 +46,13 @@ dimensions_mm:
 - 57.3
 - 44.4
 - 7.1
+platformio_definitions:
+- id: adafruit_qualia_s3_rgb666
+  platform_package: platformio/espressif32@8.0.0
+  manifest_digest: 046f3dc80456ca2bc71ea88f87fedcc887d94de6d28156b61091cc3503926de7
+- id: adafruit_qualia_s3_rgb666
+  platform_package: https://github.com/pioarduino/platform-espressif32/releases/download/61.04.00/platform-espressif32.zip
+  manifest_digest: 52ebacaf29eb52b255018ac9a2610702f3e5e7a743436647d122266f3c5e2138
 sources:
 - field: '*'
   url: https://learn.adafruit.com/adafruit-qualia-esp32-s3-for-rgb666-displays
@@ -68,6 +75,12 @@ sources:
 - field: images
   url: https://www.adafruit.com/product/5800
   verified: '2026-12-10'
+- field: platformio_definitions
+  url: https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_qualia_s3_rgb666.json
+  verified: '2026-12-18'
+- field: platformio_definitions
+  url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_qualia_s3_rgb666.json
+  verified: '2026-12-18'
 ---
 
 # Adafruit Qualia ESP32-S3 for RGB-666 Displays

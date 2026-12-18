@@ -57,6 +57,13 @@ download_mode:
     Press and hold the BOOT/DFU button down. Don''t let go of it yet! Press and release
     the Reset button. You should still have the BOOT/DFU button pressed while you
     do this. Now you can release the BOOT/DFU button'
+platformio_definitions:
+- id: adafruit_matrixportal_esp32s3
+  platform_package: platformio/espressif32@8.0.0
+  manifest_digest: 4b053f8c822fb4a786a9c8c8f16674943b689978072595765be7eb88b8d686b2
+- id: adafruit_matrixportal_esp32s3
+  platform_package: https://github.com/pioarduino/platform-espressif32/releases/download/61.04.00/platform-espressif32.zip
+  manifest_digest: f3e312ca8a3dc8991cc35dffdde324af9df40023d45358fe3144cb755ebd3a4b
 sources:
 - field: '*'
   url: https://www.adafruit.com/product/5778
@@ -88,6 +95,12 @@ sources:
 - field: download_mode
   url: https://learn.adafruit.com/adafruit-matrixportal-s3/factory-reset
   verified: '2026-12-07'
+- field: platformio_definitions
+  url: https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_matrixportal_esp32s3.json
+  verified: '2026-12-18'
+- field: platformio_definitions
+  url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_matrixportal_esp32s3.json
+  verified: '2026-12-18'
 ---
 
 # Adafruit MatrixPortal S3
