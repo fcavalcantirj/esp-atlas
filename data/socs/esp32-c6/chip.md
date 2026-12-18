@@ -3,6 +3,7 @@ id: esp32-c6
 type: soc
 vendor: espressif
 name: ESP32-C6
+seo_title: "ESP32-C6 specs and datasheet — Wi-Fi 6, Thread and Zigbee"
 cpu:
   arch: risc-v
   cores: 1

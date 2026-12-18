@@ -12,6 +12,9 @@ import { typeIndexPath } from "@/lib/routes";
 export default function PartHeader({ part }: { part: PartDetail }) {
   const aka = asStringArray(part.frontmatter.aka);
   const indexPath = typeIndexPath(part.type);
+  const datasheet = part.type === "soc" && part.sources.find(source =>
+    source.field === "*" && /^https:\/\/documentation\.espressif\.com\/[\w-]+_datasheet_en\.(?:pdf|html)$/.test(source.url)
+  );
 
   return (
     <header className="part-header">
@@ -42,6 +45,11 @@ export default function PartHeader({ part }: { part: PartDetail }) {
       </div>
       {aka.length > 0 && <p className="part-aka">Also known as: {aka.join(", ")}</p>}
       <div className="part-actions">
+        {datasheet && (
+          <TrackedLink href={datasheet.url} linkType="source" extra={{ part_id: part.id, field: datasheet.field }} className="btn btn--sm btn--primary">
+            Espressif datasheet
+          </TrackedLink>
+        )}
         {part.type === "board" && (
           <a href="#verify" className="btn btn--sm btn--primary">
             Verify my board
