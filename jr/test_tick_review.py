@@ -93,7 +93,7 @@ def test_at_the_cap_the_backfilled_boards_still_reach_their_own_bf_pr(wt_dir, mo
     from test_tick import BOARD
     calls, got = [], []
     _fake_stage_modules(monkeypatch, calls)
-    monkeypatch.setattr(stage_backfill, "run", lambda ctx, budget, fetch=None: tick.StageResult(
+    monkeypatch.setattr(stage_backfill, "run", lambda ctx, budget, fetch=None, link_get=None: tick.StageResult(
         "backfill", paths=[BOARD], summary="backfilled 1", produced=1))
     prs = [_review_pr(950 + i, 5 + i) for i in range(review_routing.MAX_OPEN_REVIEW_PRS)]
     r = run(git=git_ok(wt_dir), gh=gh_with_prs(prs), stages=None,
