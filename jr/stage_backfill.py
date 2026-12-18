@@ -33,6 +33,7 @@ from __future__ import annotations
 import board_backfill
 import board_cooldown
 import board_corroboration
+import platformio_link
 
 DEFAULT_BUDGET = 4
 CALLS_PER_BOARD = 4        # the vendor user guide + its field-source page + the PlatformIO manifest + boards.txt
@@ -46,14 +47,27 @@ COOLDOWN_REASONS = ("doc-unreachable", "nothing-groundable", "needs-review")
 # here before it, it turned every backfill PR red by construction: incident 0a6272058890, PR #2146); since 2026-12-04
 # it is the cited-page photo resolver's (jr/test_vendor_images_photo.py), and a person adds it to jr/gated_fields.json.
 PUBLISHED_FIELDS = ("download_mode", "usb_serial", "getting_started", "images", "dimensions_mm")
+# The board -> PlatformIO definition links (2026-12-16, SPEC-board-backfill-vendors "Amendment 2026-12-16"): written
+# by the linker (jr/platformio_link.py), never by a vendor page, and re-derived by the same gate on main's catalog. At
+# most LINK_PER_TICK boards a tick, and only in the room the tick's vendor fields leave under FIELDS_PER_PR, the most
+# jr-data-merge takes in one backfill PR (scripts/data_merge.MAX_FIELDS_PER_PR; a test pins the two equal). A link past
+# that room waits for the next tick, so a link never stalls the PR it rides in (review BLOCK of #2901).
+LINKED_FIELD = platformio_link.FIELD
+LINK_PER_TICK = 4
+FIELDS_PER_PR = 12
 
 
-def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None):
+def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None, link_get=None):
+    """`link_get` fetches the registry's release tarballs (the hourly tick passes platformio_link._get); without it the
+    stage links nothing, so a test that only fakes vendor pages never reaches the network."""
     import tick
     today = ctx.now.strftime("%Y-%m-%d")
     fetch = ctx.budget.wrap(fetch or board_backfill.default_fetch, "https")
     data_root = ctx.root / "data"
     boards_dir = data_root / "boards"
+    # The links are PLANNED first, on the catalog as this tick found it: main's records, the evidence the trusted gate
+    # re-derives them on. A citation a vendor write below adds is not main's yet, so it never makes a link.
+    links, link_lines, link_open = _plan_links(ctx, data_root, link_get)
 
     # Feed EVERY board whose brand has a REGISTERED vendor doc resolver — not just Espressif.
     # The tick must cover all vendors board_backfill knows how to ground (Espressif, m5stack,
@@ -92,6 +106,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None):
         worklist = worklist[start:] + worklist[:start]
 
     paths, would_write, lines, filled, skipped, attempted, cooled = [], [], [], 0, 0, 0, 0
+    vendor_fields = 0
     needs_human = False
     for path in worklist:
         if attempted >= budget:
@@ -113,6 +128,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None):
             else:
                 paths.append(rel)
             filled += 1
+            vendor_fields += len(entry["written"])
             note = f"{entry['board_id']}: {'would ' if ctx.dry_run else ''}+{'+'.join(entry['written'])}"
             if entry.get("omitted"):
                 note += f" (omitted {','.join(entry['omitted'])})"
@@ -131,6 +147,28 @@ def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None):
                                     "value": reason})
             cooled += 1
 
+    linked = 0
+    room = max(0, FIELDS_PER_PR - vendor_fields)
+    held = len(links) - min(len(links), room)
+    for path, entries, urls in links[:room]:
+        rel = str(path.relative_to(ctx.root))
+        if ctx.dry_run:
+            would_write.append({"path": rel, "field": LINKED_FIELD, "value": entries})
+            linked += 1
+            continue
+        try:
+            if platformio_link.write_definitions(path, entries, urls, today):
+                linked += 1
+                if rel not in paths:
+                    paths.append(rel)
+        except ValueError as e:
+            link_lines.append(f"{path.parent.name}: link refused ({e})")
+    if link_open:
+        link_lines.insert(0, f"{'would link' if ctx.dry_run else 'linked'} {linked} of {link_open} board(s) to their "
+                             "PlatformIO definitions"
+                             + (f", held {held} for the next tick: {vendor_fields} vendor field(s) of the {FIELDS_PER_PR} "
+                                "a backfill PR may carry" if held else ""))
+
     if cooled and not ctx.dry_run:
         board_cooldown.save(cooldown, cooldown_path, now=ctx.now)
         paths.append(board_cooldown.RELPATH)
@@ -141,11 +179,33 @@ def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None):
         summary += f", {'would cool' if ctx.dry_run else 'cooled'} {cooled} for {board_cooldown.COOLDOWN_DAYS}d"
     if cooling:
         summary += f", cooling {cooling}"
-    if lines:
-        summary += " · " + "; ".join(lines)
+    if lines or link_lines:
+        summary += " · " + "; ".join(lines + link_lines)
     return tick.StageResult("backfill", paths=paths, summary=summary, needs_human=needs_human,
-                            would_write=would_write, produced=0 if ctx.dry_run else filled,
-                            counts={"filled": filled, "skipped": skipped, "cooled": cooled, "cooling": cooling})
+                            would_write=would_write, produced=0 if ctx.dry_run else filled + linked,
+                            counts={"filled": filled, "skipped": skipped, "cooled": cooled, "cooling": cooling,
+                                    "linked": linked})
+
+
+def _plan_links(ctx, data_root, get) -> tuple[list, list, int]:
+    """([(board.md path, entries, manifest urls)] for at most LINK_PER_TICK boards the linker links and that carry no
+    definitions yet, in board-id order; summary lines; how many such boards there are). One tarball per lineage."""
+    if get is None:
+        return [], [], 0
+    if ctx.budget.remaining_calls() < len(platformio_link.LINEAGES):
+        return [], [f"link: tick budget low ({ctx.budget.remaining_calls()} calls left)"], 0
+    try:
+        manifests, _sources = platformio_link.fetch(ctx.budget.wrap(get, "https"))
+    except platformio_link.Unreadable as e:
+        return [], [f"link: registry manifests unreadable ({e})"], 0
+    catalog = platformio_link.catalog_boards(data_root)
+    found, _refusals = platformio_link.plan(catalog, manifests)
+    todo = []
+    for bid, ids in sorted(found.items()):
+        fm, _ = board_backfill.parse_frontmatter(catalog[bid]["path"])
+        if LINKED_FIELD not in fm:
+            todo.append((catalog[bid]["path"], *platformio_link.entries_for(ids, manifests)))
+    return todo[:LINK_PER_TICK], [], len(todo)
 
 
 def _needs_work(path) -> bool:
