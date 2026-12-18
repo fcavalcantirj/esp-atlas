@@ -27,8 +27,8 @@ io:
     rail_ma_max: 500
 notes:
 - 4 MB flash, 2 MB PSRAM
-- 'Front-mounted color 1.14-inch IPS TFT, 240x135 pixels, ST7789 chipset (vendor: "bright
-  and colorful display with ST7789 chipset that can be viewed at any angle")'
+- 'Front-mounted color 1.14-inch IPS TFT, 240x135 pixels, ST7789 chipset (vendor:
+  "bright and colorful display with ST7789 chipset that can be viewed at any angle")'
 - LiPoly battery with built-in USB-C charging; LC709203 I2C battery monitor
 - NeoPixel with pin-controlled power; STEMMA QT connector with switchable power; Reset
   and DFU (BOOT0) buttons; On/Charge/User LEDs
@@ -56,6 +56,13 @@ dimensions_mm:
 - 52.4
 - 22.8
 - 7.2
+platformio_definitions:
+- id: adafruit_feather_esp32s2_tft
+  platform_package: platformio/espressif32@8.0.0
+  manifest_digest: 52659a0c6d1a232b0d09084626ef71d15aad39db634963284d09969f852d4fe3
+- id: adafruit_feather_esp32s2_tft
+  platform_package: https://github.com/pioarduino/platform-espressif32/releases/download/61.04.00/platform-espressif32.zip
+  manifest_digest: 3caed4903c1ed12263d06c6d3797a153f0a19025cf166124d9f2f1544cc571c5
 sources:
 - field: '*'
   url: https://www.adafruit.com/product/5300
@@ -84,6 +91,12 @@ sources:
 - field: images
   url: https://www.adafruit.com/product/5300
   verified: '2026-12-06'
+- field: platformio_definitions
+  url: https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_feather_esp32s2_tft.json
+  verified: '2026-12-18'
+- field: platformio_definitions
+  url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_feather_esp32s2_tft.json
+  verified: '2026-12-18'
 ---
 
 # Adafruit ESP32-S2 TFT Feather

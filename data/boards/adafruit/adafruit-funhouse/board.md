@@ -57,6 +57,13 @@ dimensions_mm:
 - 85.0
 - 56.0
 - 10.8
+platformio_definitions:
+- id: adafruit_funhouse_esp32s2
+  platform_package: platformio/espressif32@8.0.0
+  manifest_digest: 1ff54095bc69acd58aa8061c0a04ddef57b1a3ab1f25731930f65b90c95042da
+- id: adafruit_funhouse_esp32s2
+  platform_package: https://github.com/pioarduino/platform-espressif32/releases/download/61.04.00/platform-espressif32.zip
+  manifest_digest: 5d86bc0a3fa5a79ccc08c44efc953dc9234c37643e66a24d2a106c945f41aa27
 sources:
 - field: '*'
   url: https://learn.adafruit.com/adafruit-funhouse
@@ -76,6 +83,12 @@ sources:
 - field: dimensions_mm
   url: https://www.adafruit.com/product/4985
   verified: '2026-12-10'
+- field: platformio_definitions
+  url: https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_funhouse_esp32s2.json
+  verified: '2026-12-18'
+- field: platformio_definitions
+  url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_funhouse_esp32s2.json
+  verified: '2026-12-18'
 ---
 
 # Adafruit FunHouse
