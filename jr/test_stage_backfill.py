@@ -471,3 +471,43 @@ def test_the_hourly_tick_hands_the_stage_the_real_registry_getter(monkeypatch):
     stage = tick.hourly_stages({"backfill": 2, "firmware": 0})[0]
     stage(object())
     assert got == {"budget": 2, "link_get": platformio_link._get}
+
+
+def _vendor_writes(monkeypatch, per_board):
+    """Every acme board is on the worklist and its vendor step writes `per_board` fields (the file is left alone)."""
+    wrote = ["download_mode", "usb_serial", "getting_started", "dimensions_mm", "images"][:per_board]
+    monkeypatch.setattr(board_backfill, "VENDOR_DOC_RESOLVERS", {**board_backfill.VENDOR_DOC_RESOLVERS, "acme": lambda *a: []})
+    monkeypatch.setattr(board_backfill, "backfill_board", lambda path, data_root, fetch, today, write=True, fields=None:
+                        {"board_id": path.parent.name, "status": "backfilled", "written": list(wrote), "omitted": []})
+    monkeypatch.setattr(stage_backfill, "_needs_work", lambda p: True)
+
+
+def test_links_fill_only_the_room_the_vendor_fields_leave_under_the_merger_s_per_pr_cap(tmp_path, monkeypatch):
+    """Review BLOCK of #2901: three vendor boards x three fields = 9; four planned links would make 13, over the 12
+    jr-data-merge takes in one backfill PR, so the whole PR would stall. Three links fit; the fourth waits."""
+    n = stage_backfill.LINK_PER_TICK + 2
+    for i in range(n):
+        _acme(tmp_path, f"acme-{i}", [f"{PRODUCT}-{i}"])
+    _vendor_writes(monkeypatch, 3)
+    res = stage_backfill.run(Ctx(tmp_path), budget=3, link_get=_registry({f"acme_{i}": f"{PRODUCT}-{i}" for i in range(n)}))
+    assert res.counts["filled"] == 3
+    assert res.counts["linked"] == stage_backfill.FIELDS_PER_PR - 9 == 3
+    assert "held 1" in res.summary
+
+
+def test_a_tick_whose_vendor_fields_fill_the_cap_links_nothing(tmp_path, monkeypatch):
+    for i in range(4):
+        _acme(tmp_path, f"acme-{i}", [f"{PRODUCT}-{i}"])
+    _vendor_writes(monkeypatch, 3)
+    res = stage_backfill.run(Ctx(tmp_path), budget=4, link_get=_registry({f"acme_{i}": f"{PRODUCT}-{i}" for i in range(4)}))
+    assert res.counts["filled"] == 4 and res.counts["linked"] == 0
+    for i in range(4):
+        assert "platformio_definitions" not in (tmp_path / f"data/boards/acme/acme-{i}/board.md").read_text(encoding="utf-8")
+
+
+def test_the_stage_s_per_pr_cap_is_the_merger_s():
+    import sys
+    repo = Path(__file__).resolve().parent.parent
+    sys.path[:0] = [str(repo / "scripts"), str(repo / "apps" / "core" / "src")]
+    import data_merge
+    assert stage_backfill.FIELDS_PER_PR == data_merge.MAX_FIELDS_PER_PR

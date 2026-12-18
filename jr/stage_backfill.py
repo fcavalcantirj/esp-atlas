@@ -49,9 +49,12 @@ COOLDOWN_REASONS = ("doc-unreachable", "nothing-groundable", "needs-review")
 PUBLISHED_FIELDS = ("download_mode", "usb_serial", "getting_started", "images", "dimensions_mm")
 # The board -> PlatformIO definition links (2026-12-16, SPEC-board-backfill-vendors "Amendment 2026-12-16"): written
 # by the linker (jr/platformio_link.py), never by a vendor page, and re-derived by the same gate on main's catalog. At
-# most LINK_PER_TICK boards a tick: jr-data-merge takes at most 12 fields a backfill PR (MAX_FIELDS_PER_PR).
+# most LINK_PER_TICK boards a tick, and only in the room the tick's vendor fields leave under FIELDS_PER_PR, the most
+# jr-data-merge takes in one backfill PR (scripts/data_merge.MAX_FIELDS_PER_PR; a test pins the two equal). A link past
+# that room waits for the next tick, so a link never stalls the PR it rides in (review BLOCK of #2901).
 LINKED_FIELD = platformio_link.FIELD
 LINK_PER_TICK = 4
+FIELDS_PER_PR = 12
 
 
 def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None, link_get=None):
@@ -103,6 +106,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None, link_get=None):
         worklist = worklist[start:] + worklist[:start]
 
     paths, would_write, lines, filled, skipped, attempted, cooled = [], [], [], 0, 0, 0, 0
+    vendor_fields = 0
     needs_human = False
     for path in worklist:
         if attempted >= budget:
@@ -124,6 +128,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None, link_get=None):
             else:
                 paths.append(rel)
             filled += 1
+            vendor_fields += len(entry["written"])
             note = f"{entry['board_id']}: {'would ' if ctx.dry_run else ''}+{'+'.join(entry['written'])}"
             if entry.get("omitted"):
                 note += f" (omitted {','.join(entry['omitted'])})"
@@ -143,7 +148,9 @@ def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None, link_get=None):
             cooled += 1
 
     linked = 0
-    for path, entries, urls in links:
+    room = max(0, FIELDS_PER_PR - vendor_fields)
+    held = len(links) - min(len(links), room)
+    for path, entries, urls in links[:room]:
         rel = str(path.relative_to(ctx.root))
         if ctx.dry_run:
             would_write.append({"path": rel, "field": LINKED_FIELD, "value": entries})
@@ -158,7 +165,9 @@ def run(ctx, budget: int = DEFAULT_BUDGET, fetch=None, link_get=None):
             link_lines.append(f"{path.parent.name}: link refused ({e})")
     if link_open:
         link_lines.insert(0, f"{'would link' if ctx.dry_run else 'linked'} {linked} of {link_open} board(s) to their "
-                             "PlatformIO definitions")
+                             "PlatformIO definitions"
+                             + (f", held {held} for the next tick: {vendor_fields} vendor field(s) of the {FIELDS_PER_PR} "
+                                "a backfill PR may carry" if held else ""))
 
     if cooled and not ctx.dry_run:
         board_cooldown.save(cooldown, cooldown_path, now=ctx.now)
