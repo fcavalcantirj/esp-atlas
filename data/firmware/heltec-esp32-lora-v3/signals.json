@@ -1,0 +1,14 @@
+{
+ "calls": 6,
+ "errors": 0,
+ "fetched": "2026-12-18",
+ "notes": [],
+ "ref": "main",
+ "repo": "ropg/heltec_esp32_lora_v3",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": []
+}

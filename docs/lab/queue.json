@@ -66,19 +66,6 @@
    "version": "1.0.5"
   },
   {
-   "asset_name": "M5-Cardputer-Adv_factory.bin",
-   "asset_url": "https://github.com/HenrysCat/NerdMiner-Modded/releases/download/v1.6.2/M5-Cardputer-Adv_factory.bin",
-   "board": "m5cardputer-adv",
-   "firmware": "nerdminer-modded",
-   "offset": "0x0",
-   "queued_at": "2026-12-17T05:00:59Z",
-   "recipe": "m5cardputer-adv__nerdminer-modded",
-   "release": "v1.6.2",
-   "repo": "HenrysCat/NerdMiner-Modded",
-   "sha256": "1189ff82002389f34ac41e7509645a530b526edb1127e00ddc5e3a8b073dc42e",
-   "version": "v1.6.2"
-  },
-  {
    "asset_name": "ask-master-cardputer.bin",
    "asset_url": "https://github.com/mhrsntrk/ask-master/releases/download/v1.4.1/ask-master-cardputer.bin",
    "board": "m5cardputer-adv",
@@ -126,7 +113,7 @@
   {
    "reason": "asset_unreadable",
    "recipe": "m5cardputer-adv__flipper-zero-meets-m5stack-cardputer",
-   "release": "v.2.0beta"
+   "release": "v2.0-beta.4"
   },
   {
    "reason": "no_asset",
