@@ -1,0 +1,29 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-18",
+ "notes": [],
+ "ref": "master",
+ "repo": "botofancalin/M5Stack-MultiApp-Advanced",
+ "resolved": {
+  "boards": [
+   "esp-wrover-kit"
+  ],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "esp-wrover-kit",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "esp-wrover-kit",
+   "url": "https://github.com/botofancalin/M5Stack-MultiApp-Advanced/blob/master/platformio.ini#L13"
+  }
+ ]
+}
