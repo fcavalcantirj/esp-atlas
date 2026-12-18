@@ -4111,7 +4111,7 @@
    "branch": "jr/research-fix-014e436c819fc146a82685c1",
    "term": "quote fix adafruit-itsybitsy-esp32",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-15",
    "source": "quote_check",
    "linked_work": [
@@ -4165,7 +4165,27 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-15",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2854"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2854",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_quote postcondition observed",
+    "closed_on": "2026-12-18",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2854",
+     "merge_sha": "421f05192e6c6b0b0bb7841046d3338dd12b74ed",
+     "merged_at": "2026-12-16T18:08:45Z",
+     "verification_kind": "catalog_quote",
+     "query": "quote fix adafruit-itsybitsy-esp32",
+     "checked_at": "2026-12-18T11:15:58.335624+00:00",
+     "expected_ids": [
+      "adafruit-itsybitsy-esp32"
+     ],
+     "forbidden_ids": [],
+     "source": "quote_check",
+     "record": "data/boards/adafruit/adafruit-itsybitsy-esp32/board.md",
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "universe-4332afdbce869345354c8791",
@@ -4447,6 +4467,75 @@
    "provenance": {
     "snapshot": "docs/demand/source-report.json",
     "opened_on": "2026-12-17",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "fix-5ee7c163f47a5fbd24131cd1",
+   "branch": "jr/research-fix-5ee7c163f47a5fbd24131cd1",
+   "term": "quote fix adafruit-matrixportal-s3",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-18",
+   "source": "quote_check",
+   "linked_work": [],
+   "quote": {
+    "record": "data/boards/adafruit/adafruit-matrixportal-s3/board.md",
+    "id": "adafruit-matrixportal-s3",
+    "quotes": [
+     "not listed among the available I/O connectors"
+    ],
+    "urls": [
+     "https://www.adafruit.com/product/5778",
+     "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts",
+     "https://github.com/adafruit/circuitpython/blob/main/ports/espressif/boards/adafruit_matrixportal_s3/pins.c",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/adafruit_matrixportal_esp32s3.json",
+     "https://learn.adafruit.com/adafruit-matrixportal-s3",
+     "https://cdn-learn.adafruit.com/assets/assets/000/140/086/medium800/led_matrices_Adafruit_Matrix_Portal_S3_PrettyPins.jpg?1759351254",
+     "https://learn.adafruit.com/adafruit-matrixportal-s3/factory-reset",
+     "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_matrixportal_esp32s3.json",
+     "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_matrixportal_esp32s3.json"
+    ],
+    "report_date": "2026-12-18"
+   },
+   "candidate": {
+    "term": "quote fix adafruit-matrixportal-s3",
+    "source": "quote_check",
+    "status": "new",
+    "first_seen": "2026-12-18",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/quote-report.json",
+    "quote": {
+     "record": "data/boards/adafruit/adafruit-matrixportal-s3/board.md",
+     "id": "adafruit-matrixportal-s3",
+     "quotes": [
+      "not listed among the available I/O connectors"
+     ],
+     "urls": [
+      "https://www.adafruit.com/product/5778",
+      "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts",
+      "https://github.com/adafruit/circuitpython/blob/main/ports/espressif/boards/adafruit_matrixportal_s3/pins.c",
+      "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+      "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/adafruit_matrixportal_esp32s3.json",
+      "https://learn.adafruit.com/adafruit-matrixportal-s3",
+      "https://cdn-learn.adafruit.com/assets/assets/000/140/086/medium800/led_matrices_Adafruit_Matrix_Portal_S3_PrettyPins.jpg?1759351254",
+      "https://learn.adafruit.com/adafruit-matrixportal-s3/factory-reset",
+      "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_matrixportal_esp32s3.json",
+      "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_matrixportal_esp32s3.json"
+     ],
+     "report_date": "2026-12-18"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/quote-report.json",
+    "opened_on": "2026-12-18",
     "status": "new",
     "remote": {
      "branch": false,
