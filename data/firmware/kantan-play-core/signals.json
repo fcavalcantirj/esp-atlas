@@ -1,0 +1,201 @@
+{
+ "calls": 7,
+ "errors": 0,
+ "fetched": "2026-12-18",
+ "notes": [],
+ "ref": "main",
+ "repo": "InstaChord/KANTAN_Play_core",
+ "resolved": {
+  "boards": [
+   "m5stack-core2",
+   "m5stack-cores3"
+  ],
+  "socs": [],
+  "unresolved": [
+   "KANTAN_Play_CoreS3_OTA",
+   "KANTAN_Play_CoreS3_full"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "KANTAN_Play_CoreS3_full.bin",
+    "release": "v0.7.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "KANTAN_Play_CoreS3_full",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/releases/download/v0.7.0/KANTAN_Play_CoreS3_full.bin"
+  },
+  {
+   "extra": {
+    "asset": "KANTAN_Play_CoreS3_OTA.bin",
+    "release": "v0.7.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "KANTAN_Play_CoreS3_OTA",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/releases/download/v0.7.0/KANTAN_Play_CoreS3_OTA.bin"
+  },
+  {
+   "extra": {
+    "env": "esp32_arduino",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 98,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core2",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L98"
+  },
+  {
+   "extra": {
+    "env": "esp32s3_arduino",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 151,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L151"
+  },
+  {
+   "extra": {
+    "env": "esp32_idf",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 98,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core2",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L98"
+  },
+  {
+   "extra": {
+    "env": "release",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 98,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core2",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L98"
+  },
+  {
+   "extra": {
+    "env": "release_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 151,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L151"
+  },
+  {
+   "extra": {
+    "env": "sequencer_check_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 151,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L151"
+  },
+  {
+   "extra": {
+    "env": "sampler_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 151,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L151"
+  },
+  {
+   "extra": {
+    "env": "sampler_check_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 151,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L151"
+  },
+  {
+   "extra": {
+    "env": "sampler_s3_debug",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 151,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L151"
+  },
+  {
+   "extra": {
+    "env": "sampler_s3_latency_probe",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 151,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L151"
+  },
+  {
+   "extra": {
+    "env": "sampler_s3_latency_reference",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 151,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L151"
+  },
+  {
+   "extra": {
+    "env": "sampler_s3_amy_probe",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 151,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L151"
+  },
+  {
+   "extra": {
+    "env": "sampler_s3_amy_integration",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 151,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-cores3",
+   "url": "https://github.com/InstaChord/KANTAN_Play_core/blob/main/platformio.ini#L151"
+  }
+ ]
+}
