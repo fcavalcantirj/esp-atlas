@@ -58,6 +58,13 @@ dimensions_mm:
 - 80.0
 - 53.5
 - 12.0
+platformio_definitions:
+- id: adafruit_magtag29_esp32s2
+  platform_package: platformio/espressif32@8.0.0
+  manifest_digest: bc6c189238c8786a39feb679c87fa5e0d04c2403a35cd246f8802abcd73cb207
+- id: adafruit_magtag29_esp32s2
+  platform_package: https://github.com/pioarduino/platform-espressif32/releases/download/61.04.00/platform-espressif32.zip
+  manifest_digest: ebaec28970d9803ae0239c8f29dc9affe8e2e28a10b6dcfc30f4c9806e79b380
 sources:
 - field: '*'
   url: https://learn.adafruit.com/adafruit-magtag
@@ -80,6 +87,12 @@ sources:
 - field: images
   url: https://www.adafruit.com/product/4800
   verified: '2026-12-10'
+- field: platformio_definitions
+  url: https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_magtag29_esp32s2.json
+  verified: '2026-12-18'
+- field: platformio_definitions
+  url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_magtag29_esp32s2.json
+  verified: '2026-12-18'
 ---
 
 # Adafruit MagTag
