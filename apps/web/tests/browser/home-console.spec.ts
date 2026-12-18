@@ -102,6 +102,68 @@ test("a phone shows the console with its action in the first screen, and the rol
   expect(new Set(lefts).size).toBe(3);
 });
 
+test.describe("responsive readability", () => {
+  for (const width of [360, 390, 768, 1024]) {
+    for (const colorScheme of ["light", "dark"] as const) {
+      test(`${width}px ${colorScheme}: readable labels and contained console panes`, async ({ page }, info) => {
+        test.skip(info.project.name !== "desktop", "explicit viewport matrix");
+        await page.setViewportSize({ width, height: width < 768 ? 844 : 1024 });
+        await page.emulateMedia({ colorScheme });
+        await open(page);
+        await hydrated(page);
+        const measurements = await page.evaluate(() => {
+          const root = parseFloat(getComputedStyle(document.documentElement).fontSize);
+          const minFont = root * 14 / 15;
+          const selectors = ".home-card-name, .home-card-meta, .home-card .popularity-glance, .board-tile-name, .board-tile-count, .console-fw-text, .console-recipe-line, .console-leaders, .console-status, .console-live, .console-open-recipe";
+          const small = [...document.querySelectorAll(`.home-console :is(${selectors})`)]
+            .filter((el) => el.checkVisibility() && parseFloat(getComputedStyle(el).fontSize) < minFont - 0.01)
+            .map((el) => ({ class: el.className, px: parseFloat(getComputedStyle(el).fontSize) }));
+          const pane = document.querySelector(".flash-console")!.getBoundingClientRect();
+          const outside = [...document.querySelectorAll(".console-fw, .console-recipe, .console-board, .console-leaders, .console-fw-text")]
+            .filter((el) => {
+              const r = el.getBoundingClientRect();
+              return r.left < pane.left || r.right > pane.right || el.scrollWidth > el.clientWidth + 1;
+            }).map((el) => el.className);
+          const firmwareText = document.querySelector(".console-fw-text")!.getBoundingClientRect().width;
+          return { small, outside, firmwareText, scrollWidth: document.documentElement.scrollWidth };
+        });
+        expect.soft(measurements.small, "labels use at least the 14px small-text token").toEqual([]);
+        expect.soft(measurements.outside, "panes contain their content").toEqual([]);
+        expect.soft(measurements.firmwareText, "firmware text is not squeezed beside the logo").toBeGreaterThanOrEqual(100);
+        expect.soft(measurements.scrollWidth, "page fits the viewport").toBeLessThanOrEqual(width);
+      });
+    }
+  }
+
+  for (const width of [375, 768, 1024]) {
+    test(`${width}px: long picker names stay framed at enlarged text size`, async ({ page }, info) => {
+      test.skip(info.project.name !== "desktop", "explicit viewport matrix");
+      await page.setViewportSize({ width, height: 1024 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.addInitScript(() => localStorage.setItem("esp-atlas:font-scale", "1.125"));
+      await open(page);
+      await hydrated(page);
+      await page.locator(".console-slot select").evaluateAll((selects) => {
+        for (const select of selects as HTMLSelectElement[]) {
+          select.selectedOptions[0].textContent = "Long firmware and development board name";
+        }
+      });
+      const bounds = await page.locator(".console-head").evaluate((head) => {
+        const r = head.getBoundingClientRect();
+        const overflow = [...head.querySelectorAll("select, .console-bracket, .console-wheel")].filter((el) => {
+          const box = el.getBoundingClientRect();
+          return box.left < r.left - 1 || box.right > r.right + 1;
+        }).map((el) => el.getAttribute("class") || el.tagName);
+        const brackets = [...head.querySelectorAll(".console-bracket")].map((el) => el.getBoundingClientRect().top);
+        return { overflow, bracketRowDifferences: [brackets[1] - brackets[0], brackets[3] - brackets[2]] };
+      });
+      expect(bounds.overflow).toEqual([]);
+      expect(bounds.bracketRowDifferences).toEqual([0, 0]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+  }
+});
+
 test("a desktop reads the console left to right, firmware → recipe → board, and the roll in six columns", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "desktop layout");
   await open(page);
