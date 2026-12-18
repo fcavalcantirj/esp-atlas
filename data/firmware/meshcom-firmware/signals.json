@@ -1,0 +1,850 @@
+{
+ "calls": 30,
+ "errors": 0,
+ "fetched": "2026-12-18",
+ "notes": [
+  "call budget exhausted while expanding extra_configs",
+  "call budget exhausted at 30"
+ ],
+ "ref": "dev",
+ "repo": "icssw-org/MeshCom-Firmware",
+ "resolved": {
+  "boards": [
+   "esp32-s3-devkitc-1",
+   "heltec-wifi-lora-32-v3",
+   "heltec-wifi-lora-32-v4",
+   "heltec-wireless-paper",
+   "heltec-wireless-tracker",
+   "lilygo-t-beam",
+   "lilygo-t-deck"
+  ],
+  "socs": [
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "E22-DevKitC",
+   "E22_1262-DevKitC",
+   "E22_1262_S3-DevKitC-1-N16R8",
+   "E22_1268_S3-DevKitC-1-N16R8",
+   "E22_XML-DevKitC",
+   "T-Beam-1W",
+   "T-Deck-Pro",
+   "T-ETH-ELITE_1262",
+   "T3_S3_V13",
+   "T5-ePaper-S3",
+   "adafruit_feather_nrf52840",
+   "az-delivery-devkit-v4",
+   "bootloader-s3",
+   "bootloader-s3-4",
+   "eora-s3-400tb",
+   "esp32-loraprs-e22",
+   "esp32-loraprs-ra01",
+   "esp32-s3-devkitc-1-n16r8",
+   "esp32-s3-wroom-1-n16r8",
+   "esp32dev",
+   "esp32s3_flash_16MB",
+   "faketec_v4",
+   "heltec_t114",
+   "heltec_wifi_lora_32_V2",
+   "heltec_wireless_stick",
+   "lilygo-t3-s3",
+   "nrf52840_dk_adafruit",
+   "safeboot",
+   "safeboot-s3",
+   "t_connect_pro",
+   "t_deck_plus",
+   "t_deck_pro",
+   "t_echo",
+   "ttgo-lora32-v21",
+   "ttgo_tbeam_SX1262",
+   "ttgo_tbeam_SX1268",
+   "ttgo_tbeam_supreme",
+   "vision-master-e213",
+   "vision-master-e290",
+   "vision-master-e290-otp",
+   "wiscore_rak4631"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "bootloader-s3-4.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader-s3-4",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/bootloader-s3-4.bin"
+  },
+  {
+   "extra": {
+    "asset": "bootloader-s3.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader-s3",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/bootloader-s3.bin"
+  },
+  {
+   "extra": {
+    "asset": "E22-DevKitC.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "E22-DevKitC",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/E22-DevKitC.bin"
+  },
+  {
+   "extra": {
+    "asset": "E22_1262-DevKitC.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "E22_1262-DevKitC",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/E22_1262-DevKitC.bin"
+  },
+  {
+   "extra": {
+    "asset": "E22_1262_S3-DevKitC-1-N16R8.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "E22_1262_S3-DevKitC-1-N16R8",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/E22_1262_S3-DevKitC-1-N16R8.bin"
+  },
+  {
+   "extra": {
+    "asset": "E22_1268_S3-DevKitC-1-N16R8.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "E22_1268_S3-DevKitC-1-N16R8",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/E22_1268_S3-DevKitC-1-N16R8.bin"
+  },
+  {
+   "extra": {
+    "asset": "E22_XML-DevKitC.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "E22_XML-DevKitC",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/E22_XML-DevKitC.bin"
+  },
+  {
+   "extra": {
+    "asset": "esp32-loraprs-e22.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-loraprs-e22",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/esp32-loraprs-e22.bin"
+  },
+  {
+   "extra": {
+    "asset": "esp32-loraprs-ra01.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-loraprs-ra01",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/esp32-loraprs-ra01.bin"
+  },
+  {
+   "extra": {
+    "asset": "faketec_v4.uf2",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "faketec_v4",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/faketec_v4.uf2"
+  },
+  {
+   "extra": {
+    "asset": "heltec_t114.uf2",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "heltec_t114",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/heltec_t114.uf2"
+  },
+  {
+   "extra": {
+    "asset": "heltec_wifi_lora_32_V2.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V2",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/heltec_wifi_lora_32_V2.bin"
+  },
+  {
+   "extra": {
+    "asset": "heltec_wifi_lora_32_V3.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/heltec_wifi_lora_32_V3.bin"
+  },
+  {
+   "extra": {
+    "asset": "heltec_wifi_lora_32_V4.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V4",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/heltec_wifi_lora_32_V4.bin"
+  },
+  {
+   "extra": {
+    "asset": "heltec_wireless_stick.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "heltec_wireless_stick",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/heltec_wireless_stick.bin"
+  },
+  {
+   "extra": {
+    "asset": "heltec_wireless_tracker.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "heltec_wireless_tracker",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/heltec_wireless_tracker.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot-s3.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot-s3",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/safeboot-s3.bin"
+  },
+  {
+   "extra": {
+    "asset": "safeboot.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "safeboot",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/safeboot.bin"
+  },
+  {
+   "extra": {
+    "asset": "T-Beam-1W.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "T-Beam-1W",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/T-Beam-1W.bin"
+  },
+  {
+   "extra": {
+    "asset": "T-ETH-ELITE_1262.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "T-ETH-ELITE_1262",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/T-ETH-ELITE_1262.bin"
+  },
+  {
+   "extra": {
+    "asset": "T3_S3_V13.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "T3_S3_V13",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/T3_S3_V13.bin"
+  },
+  {
+   "extra": {
+    "asset": "ttgo-lora32-v21.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ttgo-lora32-v21",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/ttgo-lora32-v21.bin"
+  },
+  {
+   "extra": {
+    "asset": "ttgo_tbeam.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ttgo_tbeam",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/ttgo_tbeam.bin"
+  },
+  {
+   "extra": {
+    "asset": "ttgo_tbeam_supreme.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ttgo_tbeam_supreme",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/ttgo_tbeam_supreme.bin"
+  },
+  {
+   "extra": {
+    "asset": "ttgo_tbeam_SX1262.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ttgo_tbeam_SX1262",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/ttgo_tbeam_SX1262.bin"
+  },
+  {
+   "extra": {
+    "asset": "ttgo_tbeam_SX1268.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ttgo_tbeam_SX1268",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/ttgo_tbeam_SX1268.bin"
+  },
+  {
+   "extra": {
+    "asset": "t_connect_pro.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "t_connect_pro",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/t_connect_pro.bin"
+  },
+  {
+   "extra": {
+    "asset": "t_deck.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "t_deck",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/t_deck.bin"
+  },
+  {
+   "extra": {
+    "asset": "t_deck_plus.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "t_deck_plus",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/t_deck_plus.bin"
+  },
+  {
+   "extra": {
+    "asset": "t_deck_pro.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "t_deck_pro",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/t_deck_pro.bin"
+  },
+  {
+   "extra": {
+    "asset": "t_echo.uf2",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "t_echo",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/t_echo.uf2"
+  },
+  {
+   "extra": {
+    "asset": "vision-master-e213.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "vision-master-e213",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/vision-master-e213.bin"
+  },
+  {
+   "extra": {
+    "asset": "vision-master-e290-otp.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "vision-master-e290-otp",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/vision-master-e290-otp.bin"
+  },
+  {
+   "extra": {
+    "asset": "vision-master-e290.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "vision-master-e290",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/vision-master-e290.bin"
+  },
+  {
+   "extra": {
+    "asset": "wireless-paper.bin",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "wireless-paper",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/wireless-paper.bin"
+  },
+  {
+   "extra": {
+    "asset": "wiscore_rak4631.uf2",
+    "release": "v4.41a"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "wiscore_rak4631",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/releases/download/v4.41a/wiscore_rak4631.uf2"
+  },
+  {
+   "extra": {
+    "env": "esp32-safeboot",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 318,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/platformio.ini#L318"
+  },
+  {
+   "extra": {
+    "env": "esp32-S3-safeboot",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 358,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/platformio.ini#L358"
+  },
+  {
+   "extra": {
+    "env": "esp32-external-radio",
+    "file": "variants/t_deck_pro/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "T-Deck-Pro",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/t_deck_pro/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "E22-DevKitC",
+    "file": "variants/E22-DevKitC/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "az-delivery-devkit-v4",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/E22-DevKitC/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "E22_1262-DevKitC",
+    "file": "variants/E22_1262-DevKitC/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "az-delivery-devkit-v4",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/E22_1262-DevKitC/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "E22_1262_S3-DevKitC-1-N16R8",
+    "file": "variants/E22_1262_S3-DevKitC-1-N16R8/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1-n16r8",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/E22_1262_S3-DevKitC-1-N16R8/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "E22_1268_S3-DevKitC-1-N16R8",
+    "file": "variants/E22_1268_S3-DevKitC-1-N16R8/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1-n16r8",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/E22_1268_S3-DevKitC-1-N16R8/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "E22_XML-DevKitC",
+    "file": "variants/E22_XML-DevKitC/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "az-delivery-devkit-v4",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/E22_XML-DevKitC/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "EoRa-S3-400TB",
+    "file": "variants/EoRa-S3-400TB/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "eora-s3-400tb",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/EoRa-S3-400TB/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "LilyGo_T-Beam-1W",
+    "file": "variants/LilyGo_T-Beam-1W/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-wroom-1-n16r8",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/LilyGo_T-Beam-1W/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "LilyGo_T3_S3_V1_3",
+    "file": "variants/LilyGo_T3_S3_V1_3/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo-t3-s3",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/LilyGo_T3_S3_V1_3/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "LilyGo_T_Connect_Pro",
+    "file": "variants/LilyGo_T_Connect_Pro/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3_flash_16MB",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/LilyGo_T_Connect_Pro/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "T-ETH-ELITE_1262",
+    "file": "variants/T-ETH-ELITE_1262/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1-n16r8",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/T-ETH-ELITE_1262/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "esp32-loraprs-e22",
+    "file": "variants/esp32-loraprs-e22/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "az-delivery-devkit-v4",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/esp32-loraprs-e22/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "esp32-loraprs-ra01",
+    "file": "variants/esp32-loraprs-ra01/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "az-delivery-devkit-v4",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/esp32-loraprs-ra01/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "faketec_v4",
+    "file": "variants/faketec_v4/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "adafruit_feather_nrf52840",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/faketec_v4/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "heltec_t114",
+    "file": "variants/heltec_t114/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_t114",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/heltec_t114/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V2",
+    "file": "variants/heltec_wifi_lora_32_V2/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V2",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/heltec_wifi_lora_32_V2/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V3",
+    "file": "variants/heltec_wifi_lora_32_V3/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/heltec_wifi_lora_32_V3/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "heltec_wifi_lora_32_V4",
+    "file": "variants/heltec_wifi_lora_32_V4/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/heltec_wifi_lora_32_V4/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "heltec_wireless_stick",
+    "file": "variants/heltec_wireless_stick/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/heltec_wireless_stick/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "heltec_wireless_tracker",
+    "file": "variants/heltec_wireless_tracker/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/heltec_wireless_tracker/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "t5_epaper",
+    "file": "variants/t5_epaper/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "T5-ePaper-S3",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/t5_epaper/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "t_deck",
+    "file": "variants/t_deck/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "T-Deck",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/t_deck/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "t_deck_plus",
+    "file": "variants/t_deck_plus/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "T-Deck",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/t_deck_plus/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "t_deck_pro",
+    "file": "variants/t_deck_pro/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "T-Deck-Pro",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/t_deck_pro/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "t_echo",
+    "file": "variants/t_echo/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "nrf52840_dk_adafruit",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/t_echo/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "ttgo-lora32-v21",
+    "file": "variants/ttgo-lora32-v21/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v21",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/ttgo-lora32-v21/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "env": "ttgo_tbeam",
+    "file": "variants/ttgo_tbeam/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-t-beam",
+   "url": "https://github.com/icssw-org/MeshCom-Firmware/blob/dev/variants/ttgo_tbeam/platformio.ini#L3"
+  }
+ ]
+}
