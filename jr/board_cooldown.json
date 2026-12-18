@@ -100,7 +100,7 @@
     },
     "adafruit-funhouse": {
       "board": "adafruit-funhouse",
-      "expires": "2026-12-17T22:00:59.709117+00:00",
+      "expires": "2026-12-24T23:00:59.462952+00:00",
       "field_reasons": {
         "images": {
           "product_page": "no_pattern_match",
@@ -113,7 +113,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-10T22:00:59.709117+00:00",
+      "timestamp": "2026-12-17T23:00:59.462952+00:00",
       "url": "https://www.adafruit.com/product/4985"
     },
     "adafruit-magtag": {
