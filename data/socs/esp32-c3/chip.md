@@ -3,6 +3,7 @@ id: esp32-c3
 type: soc
 vendor: espressif
 name: ESP32-C3
+seo_title: "ESP32-C3 specs and datasheet — Wi-Fi 4 and Bluetooth LE"
 cpu:
   arch: risc-v
   cores: 1
