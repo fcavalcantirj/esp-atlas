@@ -1,8 +1,19 @@
 {
  "version": 1,
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "complete": true,
  "records": [
+  {
+   "record": "data/boards/waveshare/waveshare-esp32-s3-rlcd-42/board.md",
+   "id": "waveshare-esp32-s3-rlcd-42",
+   "dead": [
+    {
+     "field": "images.pinout",
+     "url": "https://docs.waveshare.com/assets/images/ESP32-S3-RLCD-4.2-IntfIntro-e8c3e55b4a4e70e8df616f3c7682ae6a.webp",
+     "detail": "HTTP 404"
+    }
+   ]
+  },
   {
    "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
    "id": "waveshare-esp32-s3-touch-lcd-349",
@@ -51,6 +62,39 @@
     {
      "field": "popularity.stars",
      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+     "detail": "HTTP 404"
+    }
+   ]
+  },
+  {
+   "record": "data/firmware/flipper-zero-meets-m5stack-cardputer/firmware.md",
+   "id": "flipper-zero-meets-m5stack-cardputer",
+   "dead": [
+    {
+     "field": "socs",
+     "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
+     "detail": "HTTP 404"
+    }
+   ]
+  },
+  {
+   "record": "data/recipes/lilygo-t-embed__flipper-zero-meets-m5stack-cardputer/recipe.md",
+   "id": "lilygo-t-embed__flipper-zero-meets-m5stack-cardputer",
+   "dead": [
+    {
+     "field": "board",
+     "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
+     "detail": "HTTP 404"
+    }
+   ]
+  },
+  {
+   "record": "data/recipes/m5cardputer-adv__flipper-zero-meets-m5stack-cardputer/recipe.md",
+   "id": "m5cardputer-adv__flipper-zero-meets-m5stack-cardputer",
+   "dead": [
+    {
+     "field": "board",
+     "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
      "detail": "HTTP 404"
     }
    ]
@@ -106,12 +150,12 @@
   }
  ],
  "counts": {
-  "urls": 1219,
-  "checked": 1219,
-  "alive": 1197,
+  "urls": 1229,
+  "checked": 1229,
+  "alive": 1206,
   "dead": 4,
-  "inconclusive": 18,
-  "listed": 2,
-  "records": 3
+  "inconclusive": 19,
+  "listed": 4,
+  "records": 7
  }
 }
