@@ -382,7 +382,7 @@
     },
     "freenove-esp32-wrover": {
       "board": "freenove-esp32-wrover",
-      "expires": "2026-12-19T02:00:59.882040+00:00",
+      "expires": "2026-12-26T03:00:59.642440+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -390,12 +390,12 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-12-12T02:00:59.882040+00:00",
+      "timestamp": "2026-12-19T03:00:59.642440+00:00",
       "url": null
     },
     "freenove-fnk0104a": {
       "board": "freenove-fnk0104a",
-      "expires": "2026-12-19T02:00:59.882040+00:00",
+      "expires": "2026-12-26T03:00:59.642440+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -408,7 +408,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T02:00:59.882040+00:00",
+      "timestamp": "2026-12-19T03:00:59.642440+00:00",
       "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
     },
     "freenove-fnk0104b": {
