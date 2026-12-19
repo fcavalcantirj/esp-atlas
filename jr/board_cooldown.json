@@ -1218,6 +1218,34 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-19T22:01:00.342983+00:00",
       "url": "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/"
+    },
+    "xiao-esp32s3": {
+      "board": "xiao-esp32s3",
+      "expires": "2026-12-26T23:00:59.612654+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-19T23:00:59.612654+00:00",
+      "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
+    },
+    "xiao-esp32s3-sense": {
+      "board": "xiao-esp32s3-sense",
+      "expires": "2026-12-26T23:00:59.612654+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-19T23:00:59.612654+00:00",
+      "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
     }
   }
 }
