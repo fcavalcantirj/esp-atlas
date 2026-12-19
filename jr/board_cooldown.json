@@ -300,6 +300,24 @@
       "timestamp": "2026-12-14T12:00:59.723216+00:00",
       "url": "https://wiki.dfrobot.com/dfr1117"
     },
+    "elecrow-crowpanel-esp32-s3-579-epaper": {
+      "board": "elecrow-crowpanel-esp32-s3-579-epaper",
+      "expires": "2026-12-26T20:01:00.918455+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "no_pattern_match"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-19T20:01:00.918455+00:00",
+      "url": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_5.79-inch_HMI_Display.html"
+    },
     "firebeetle-2-esp32-c6": {
       "board": "firebeetle-2-esp32-c6",
       "expires": "2026-12-26T02:00:59.865165+00:00",
@@ -1181,23 +1199,9 @@
       "timestamp": "2026-12-13T15:00:59.922871+00:00",
       "url": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49"
     },
-    "xiao-esp32c6": {
-      "board": "xiao-esp32c6",
-      "expires": "2026-12-19T20:00:59.743839+00:00",
-      "field_reasons": {
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "no_pattern_match",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T20:00:59.743839+00:00",
-      "url": "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/"
-    },
-    "xiao-esp32s3": {
-      "board": "xiao-esp32s3",
-      "expires": "2026-12-19T20:00:59.743839+00:00",
+    "xiao-esp32c3": {
+      "board": "xiao-esp32c3",
+      "expires": "2026-12-26T21:00:59.624176+00:00",
       "field_reasons": {
         "usb_serial": {
           "boards_txt": "no_pattern_match",
@@ -1206,22 +1210,8 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T20:00:59.743839+00:00",
-      "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
-    },
-    "xiao-esp32s3-sense": {
-      "board": "xiao-esp32s3-sense",
-      "expires": "2026-12-19T20:00:59.743839+00:00",
-      "field_reasons": {
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T20:00:59.743839+00:00",
-      "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
+      "timestamp": "2026-12-19T21:00:59.624176+00:00",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/"
     }
   }
 }
