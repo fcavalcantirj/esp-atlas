@@ -30,7 +30,8 @@ Per branch, binding everything to ONE commit (TIP), exactly as RELAY v5 did, plu
      (any class, draft or ready) is refreshed the same way when the remote branch equals TIP (2026-12-15: #2819,
      #2821 and #2854 opened before the day's first item merged, then conflicted in the pair and waited), or is TIP
      plus GitHub's update-branch merges of main and nothing else: each added commit has two parents, the first the
-     commit before it (TIP at the end of the chain), the second on origin/main, and a tree equal to the clean merge
+     commit before it (TIP at the end of the chain), the second a commit that was main's tip (on origin/main's
+     first-parent chain), and a tree equal to the clean merge
      of the two (2026-12-19: Jr's chores retry brought #2920 up to date, the next demand merge conflicted its pair,
      and with the remote no longer TIP nothing could refresh it).
 A failure skips that key with its reason (RELAY DEFER); nothing is pushed for it.
@@ -263,7 +264,9 @@ def _refreshed(clone: Path, key: str, tip: str, today: str, refresh) -> str:
 def _with_main_merges(clone: Path, branch: str, tip: str, remote: str, number) -> str:
     """R8's remote when it is TIP plus GitHub's update-branch merges of main (jr/chores.py's retry) and nothing else;
     Defer otherwise. Each added commit: two parents, the first the commit before it in the chain (TIP at its end), the
-    second on origin/main, and a tree equal to the clean merge of the two, so not one byte was written by hand."""
+    second a commit that was main's tip (on origin/main's first-parent chain: reachable is not enough, a side branch
+    main merged later is reachable too), and a tree equal to the clean merge of the two, so not one byte was written
+    by hand."""
     def refuse(why):
         return Defer(f"the remote branch is not the local tip of PR #{number} ({why})")
     if not remote:
@@ -277,14 +280,15 @@ def _with_main_merges(clone: Path, branch: str, tip: str, remote: str, number) -
     added = set(_git(clone, "rev-list", f"{tip}..{remote}", "--not", "origin/main").split())
     if not chain or added != set(chain):
         raise refuse("it holds commits that are neither the local tip nor main")
+    main_tips = set(_git(clone, "rev-list", "--first-parent", "origin/main").split())
     expected_first = None
     for commit in chain:                        # newest first
         parents = _git(clone, "rev-list", "--parents", "-n", "1", commit).split()[1:]
         if len(parents) != 2 or (expected_first and commit != expected_first):
             raise refuse(f"{commit[:8]} is not a merge of main")
         first, second = parents
-        if subprocess.run(["git", "merge-base", "--is-ancestor", second, "origin/main"], cwd=clone).returncode != 0:
-            raise refuse(f"{commit[:8]} merges a commit that is not on main")
+        if second not in main_tips:
+            raise refuse(f"{commit[:8]} merges a commit that was never main's tip")
         clean = subprocess.run(["git", "merge-tree", "--write-tree", first, second], cwd=clone,
                                capture_output=True, text=True)
         if clean.returncode != 0 or clean.stdout.split()[:1] != [_git(clone, "rev-parse", f"{commit}^{{tree}}")]:
@@ -347,9 +351,11 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
                     base = _with_main_merges(clone, branch, tip, remote, number)
                 except Defer as refused:
                     foreign = refused
-            if _pair_conflict(clone, base):             # R8: a conflicted PR runs no workflow, ready or not
-                if foreign is not None:
+            if foreign is not None:
+                # a remote the relay cannot vouch for is never refreshed; when it or the local tip conflicts, say why
+                if any(_pair_conflict(clone, ref) for ref in (tip, remote) if ref):
                     raise foreign
+            elif _pair_conflict(clone, base):           # R8: a conflicted PR runs no workflow, ready or not
                 if dry_run:
                     return {**out, "action": "would refresh"}
                 tip2 = _refreshed(clone, key, base, today, refresh)

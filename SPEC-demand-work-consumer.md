@@ -291,7 +291,7 @@ only when the remote branch still equals the local tip: the launcher relays each
 second item's PR opens before the first merges, and that merge conflicts it (2026-12-14/15: #2819, #2821 and #2854
 waited with only the Vercel check, all three conflicting in `research-queue.json` alone). The one other remote it
 refreshes is the local tip plus GitHub's update-branch merges of main and nothing else (each added commit has two
-parents, the first the commit before it, ending at the local tip, the second on origin/main, and a tree equal to the
+parents, the first the commit before it, ending at the local tip, the second a commit that was main's tip, on origin/main's first-parent chain, and a tree equal to the
 clean merge of the two): Jr's chores retry brings a demand PR behind main up to date that way, and when the next
 demand merge then conflicted its pair, the relay deferred forever and the chores retry cannot update a conflicted
 branch (2026-12-19: #2920; acceptance `jr/test_relay.py`). The push disarms any
