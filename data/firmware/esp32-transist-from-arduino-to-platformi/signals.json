@@ -1,0 +1,14 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-19",
+ "notes": [],
+ "ref": "main",
+ "repo": "AndroidCrypto/ESP32_Transist_from_Arduino_to_PlatformIO",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": []
+}
