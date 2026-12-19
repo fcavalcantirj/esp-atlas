@@ -1,7 +1,7 @@
 {
  "calls": 9,
  "errors": 0,
- "fetched": "2026-12-12",
+ "fetched": "2026-12-19",
  "notes": [],
  "ref": "main",
  "repo": "Isonimus/adversary",
@@ -13,7 +13,8 @@
    "esp32-s3"
   ],
   "unresolved": [
-   "cardputer-app",
+   "cardputer-alpha-app",
+   "cardputer-alpha-factory",
    "cardputer-factory",
    "esp32-pico-devkitm-2",
    "m5stack-stamps3",
@@ -28,38 +29,38 @@
   {
    "extra": {
     "asset": "adversary-cardputer-factory.bin",
-    "release": "v0.13.2"
+    "release": "v0.14.0-alpha"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "cardputer-factory",
-   "url": "https://github.com/Isonimus/adversary/releases/download/v0.13.2/adversary-cardputer-factory.bin"
+   "url": "https://github.com/Isonimus/adversary/releases/download/v0.14.0-alpha/adversary-cardputer-factory.bin"
   },
   {
    "extra": {
-    "asset": "adversary-cardputer-v0.13.2-app.bin",
-    "release": "v0.13.2"
+    "asset": "adversary-cardputer-v0.14.0-alpha-app.bin",
+    "release": "v0.14.0-alpha"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "cardputer-app",
-   "url": "https://github.com/Isonimus/adversary/releases/download/v0.13.2/adversary-cardputer-v0.13.2-app.bin"
+   "token": "cardputer-alpha-app",
+   "url": "https://github.com/Isonimus/adversary/releases/download/v0.14.0-alpha/adversary-cardputer-v0.14.0-alpha-app.bin"
   },
   {
    "extra": {
-    "asset": "adversary-cardputer-v0.13.2-factory.bin",
-    "release": "v0.13.2"
+    "asset": "adversary-cardputer-v0.14.0-alpha-factory.bin",
+    "release": "v0.14.0-alpha"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "cardputer-factory",
-   "url": "https://github.com/Isonimus/adversary/releases/download/v0.13.2/adversary-cardputer-v0.13.2-factory.bin"
+   "token": "cardputer-alpha-factory",
+   "url": "https://github.com/Isonimus/adversary/releases/download/v0.14.0-alpha/adversary-cardputer-v0.14.0-alpha-factory.bin"
   },
   {
    "extra": {
