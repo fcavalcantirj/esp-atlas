@@ -148,7 +148,7 @@
   {
    "reason": "no_asset",
    "recipe": "m5cardputer-adv__picoware",
-   "release": "v2.6.0"
+   "release": "v2.7.0"
   },
   {
    "reason": "app_only",
@@ -178,7 +178,7 @@
   {
    "reason": "asset_unreadable",
    "recipe": "m5cardputer-adv__squachwatch-cyd",
-   "release": "v1.54.1"
+   "release": "v1.55.1"
   },
   {
    "reason": "app_only",
