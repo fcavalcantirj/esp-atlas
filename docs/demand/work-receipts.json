@@ -4572,11 +4572,13 @@
    "key": "fix-d5b3f3ae3b2bbb85debcb368",
    "branch": "jr/research-fix-d5b3f3ae3b2bbb85debcb368",
    "term": "quote fix elecrow-crowpanel-esp32-s3-579-epaper",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-19",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2980"
+   ],
    "quote": {
     "record": "data/boards/elecrow/elecrow-crowpanel-esp32-s3-579-epaper/board.md",
     "id": "elecrow-crowpanel-esp32-s3-579-epaper",
@@ -4624,7 +4626,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-12-19"
+   "last_attempt_on": "2026-12-19",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2980"
   },
   {
    "key": "dead-a73661c37bca84ba9a329b98",

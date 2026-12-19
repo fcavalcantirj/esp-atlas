@@ -3369,10 +3369,12 @@
   "fix-d5b3f3ae3b2bbb85debcb368": {
    "term": "quote fix elecrow-crowpanel-esp32-s3-579-epaper",
    "source": "quote_check",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-19",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2980"
+   ],
    "snapshot": "docs/demand/quote-report.json",
    "quote": {
     "record": "data/boards/elecrow/elecrow-crowpanel-esp32-s3-579-epaper/board.md",
