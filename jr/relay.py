@@ -337,9 +337,19 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
             kind = work_class(_receipt(clone, tip, key))
             readies = kind == "resolver" and opened[0].get("isDraft") is True
             out = {"key": key, "branch": branch, "kind": kind, "tip": tip, "pr": number}
-            if _pair_conflict(clone, tip):              # R8: a conflicted PR runs no workflow, ready or not
-                remote = (_git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split() or [""])[0]
-                base = tip if remote == tip else _with_main_merges(clone, branch, tip, remote, number)
+            # R8 judges the PR's head as GitHub sees it: the local tip, or the remote once it proves to be the local tip
+            # plus GitHub's clean merges of main (review BLOCK of #2978: the local tip's merge base can hold an older
+            # file than the PR head's, and report a conflict the PR does not have)
+            remote = (_git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split() or [""])[0]
+            base, foreign = tip, None
+            if remote != tip:
+                try:
+                    base = _with_main_merges(clone, branch, tip, remote, number)
+                except Defer as refused:
+                    foreign = refused
+            if _pair_conflict(clone, base):             # R8: a conflicted PR runs no workflow, ready or not
+                if foreign is not None:
+                    raise foreign
                 if dry_run:
                     return {**out, "action": "would refresh"}
                 tip2 = _refreshed(clone, key, base, today, refresh)
