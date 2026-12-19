@@ -413,7 +413,7 @@
     },
     "freenove-fnk0104b": {
       "board": "freenove-fnk0104b",
-      "expires": "2026-12-19T08:00:59.876610+00:00",
+      "expires": "2026-12-26T09:00:59.920287+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -426,7 +426,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T08:00:59.876610+00:00",
+      "timestamp": "2026-12-19T09:00:59.920287+00:00",
       "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
     },
     "freenove-fnk0104s": {
@@ -462,7 +462,7 @@
     },
     "heltec-wifi-lora-32-v3": {
       "board": "heltec-wifi-lora-32-v3",
-      "expires": "2026-12-19T08:00:59.876610+00:00",
+      "expires": "2026-12-26T09:00:59.920287+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -470,7 +470,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T08:00:59.876610+00:00",
+      "timestamp": "2026-12-19T09:00:59.920287+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wifi_lora_32/index.html"
     },
     "heltec-wireless-paper": {
