@@ -5,6 +5,7 @@ name: MeshCom
 url: https://github.com/icssw-org/MeshCom-Firmware
 category: mesh
 socs:
+- esp32
 - esp32-s3
 sources:
 - field: '*'
@@ -12,6 +13,9 @@ sources:
   verified: '2026-12-18'
 - field: popularity
   url: https://github.com/icssw-org/MeshCom-Firmware
+  verified: '2026-12-18'
+- field: socs
+  url: https://github.com/icssw-org/MeshCom-Firmware/releases/tag/v4.41a
   verified: '2026-12-18'
 maintainer: icssw-org
 capabilities:
