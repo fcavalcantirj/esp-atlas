@@ -864,3 +864,34 @@ def test_r8_reads_the_pr_head_from_its_own_ref_not_the_shared_fetch_head(brought
     r = _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
     assert r["action"] == "refreshed" and r["refreshed_from"] == merged
     assert not real(repo, "for-each-ref", "refs/relay")                   # the relay's own ref does not linger
+
+
+def test_two_relays_reading_the_same_pr_head_keep_their_snapshots_apart(brought_up_to_date, monkeypatch):
+    # review BLOCK of #2978 (fifth head): a dry run of the same PR, in the same clone, lands between the live run's fetch
+    # and its read, and reads and deletes its own snapshot; the live run's snapshot must survive it.
+    repo, tip, merged = brought_up_to_date
+    real, nested, started = relay._git, [], []
+
+    def git(clone, *args, check=True):
+        out = real(clone, *args, check=check)
+        if args[:1] == ("fetch",) and any(rw.branch_for(SKEY) in a for a in args) and not started:
+            started.append(True)                                             # one nested run, never a second
+            nested.append(relay.relay_branch(repo, SKEY, repo_slug=SLUG, today="2026-11-29", dry_run=True,
+                                             gh=FakeGh(existing=[OPEN9]), checks=lambda wt, today: None,
+                                             refresh=_in_process_refresh))
+        return out
+    monkeypatch.setattr(relay, "_git", git)
+    r = _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
+    assert nested and nested[0]["action"] == "would refresh"
+    assert r["action"] == "refreshed" and r["refreshed_from"] == merged
+    assert not real(repo, "for-each-ref", "refs/relay")
+
+
+def test_reading_the_pr_head_leaves_fetch_head_as_the_last_other_fetch_wrote_it(brought_up_to_date):
+    # review BLOCK of #2978 (fifth head): another process in the clone may be about to read its own FETCH_HEAD
+    repo, tip, merged = brought_up_to_date
+    _g(repo, "fetch", "-q", "origin", "main")
+    before = (repo / ".git" / "FETCH_HEAD").read_text()
+    assert _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), dry_run=True, refresh=_in_process_refresh)["action"] == \
+        "would refresh"
+    assert (repo / ".git" / "FETCH_HEAD").read_text() == before
