@@ -2023,6 +2023,14 @@
       "status": "seen",
       "timestamp": "2026-12-14T18:00:59.667270+00:00"
     },
+    "atoms3-environment-logger": {
+      "expires": "2027-01-18T21:00:59.624176+00:00",
+      "id": "atoms3-environment-logger",
+      "pr_ref": null,
+      "repo": "coswata/atoms3-environment-logger",
+      "status": "seen",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00"
+    },
     "atoms3-hello-world": {
       "expired_at": "2026-12-09T10:00:59.836181+00:00",
       "expires": "2026-12-09T10:00:55.175045+00:00",
@@ -15114,8 +15122,8 @@
       "pr_ref": null,
       "repo": "mrarm/hakrwatch",
       "repo_id": 242574388,
-      "status": "proposed",
-      "timestamp": "2026-12-19T20:01:00.918455+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00"
     },
     "hal9000": {
       "expires": "2027-01-15T00:00:59.663304+00:00",
@@ -18152,14 +18160,13 @@
       "timestamp": "2026-11-26T00:00:33.415656+00:00"
     },
     "launcher-1897200000000000309": {
-      "expired_at": "2026-12-19T17:00:59.740265+00:00",
-      "expires": "2026-12-19T17:00:59.654026+00:00",
+      "expires": "2026-12-26T21:00:59.624176+00:00",
       "id": "launcher-1897200000000000309",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'big looting unstable machine user:morgan-wild'",
       "repo": "launcher:1897200000000000309",
-      "status": "expired",
-      "timestamp": "2026-12-12T17:00:59.654026+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00"
     },
     "launcher-1897200000000000313": {
       "expires": "2027-02-20T21:00:33.278006+00:00",
@@ -20703,14 +20710,13 @@
       "timestamp": "2026-11-27T07:00:33.350544+00:00"
     },
     "launcher-1897200000000002140": {
-      "expired_at": "2026-12-19T19:01:00.259246+00:00",
-      "expires": "2026-12-19T19:01:00.156620+00:00",
+      "expires": "2026-12-26T21:00:59.624176+00:00",
       "id": "launcher-1897200000000002140",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'circuitpython user:scttrgd'",
       "repo": "launcher:1897200000000002140",
-      "status": "expired",
-      "timestamp": "2026-12-12T19:01:00.156620+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00"
     },
     "launcher-1897200000000002163": {
       "expires": "2026-12-25T01:01:00.991512+00:00",
@@ -22584,14 +22590,13 @@
       "timestamp": "2026-12-19T20:01:00.918455+00:00"
     },
     "launcher-2105347169562533890": {
-      "expired_at": "2026-12-19T19:01:00.259246+00:00",
-      "expires": "2026-12-19T19:01:00.156620+00:00",
+      "expires": "2026-12-26T21:00:59.624176+00:00",
       "id": "launcher-2105347169562533890",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'backrooms walker user:andjiang'",
       "repo": "launcher:2105347169562533890",
-      "status": "expired",
-      "timestamp": "2026-12-12T19:01:00.156620+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00"
     },
     "launcher-2105774133775572994": {
       "expires": "2027-02-27T22:00:33.377527+00:00",
@@ -22837,14 +22842,13 @@
       "timestamp": "2026-12-19T03:00:59.642440+00:00"
     },
     "launcher-2111839568899952642": {
-      "expired_at": "2026-12-19T15:00:59.733748+00:00",
-      "expires": "2026-12-19T14:01:07.316868+00:00",
+      "expires": "2026-12-26T21:00:59.624176+00:00",
       "id": "launcher-2111839568899952642",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'nutlet user:andjiang'",
       "repo": "launcher:2111839568899952642",
-      "status": "expired",
-      "timestamp": "2026-12-12T14:01:07.316868+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00"
     },
     "launcher-2112011851346038786": {
       "expires": "2027-02-27T17:00:33.723744+00:00",
@@ -23227,14 +23231,13 @@
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
     "launcher-2122558170192625665": {
-      "expired_at": "2026-12-19T20:01:00.918455+00:00",
-      "expires": "2026-12-19T20:00:59.743839+00:00",
+      "expires": "2026-12-26T21:00:59.624176+00:00",
       "id": "launcher-2122558170192625665",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'arduventure black white touch user:gywan94'",
       "repo": "launcher:2122558170192625665",
-      "status": "expired",
-      "timestamp": "2026-12-12T20:00:59.743839+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00"
     },
     "launcher-2122586321891311618": {
       "expires": "2026-12-25T02:01:01.295405+00:00",
@@ -23503,14 +23506,13 @@
       "timestamp": "2026-12-18T10:00:59.836457+00:00"
     },
     "launcher-2125516360988274690": {
-      "expired_at": "2026-12-19T20:01:00.918455+00:00",
-      "expires": "2026-12-19T20:00:59.743839+00:00",
+      "expires": "2026-12-26T21:00:59.624176+00:00",
       "id": "launcher-2125516360988274690",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'voice pyramid satellite gc9107 user:m5stack'",
       "repo": "launcher:2125516360988274690",
-      "status": "expired",
-      "timestamp": "2026-12-12T20:00:59.743839+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00"
     },
     "launcher-2125516665847066625": {
       "expires": "2026-12-26T17:00:59.740265+00:00",
@@ -23630,14 +23632,13 @@
       "timestamp": "2026-11-29T12:00:33.345021+00:00"
     },
     "launcher-2126997826557489154": {
-      "expired_at": "2026-12-19T19:01:00.259246+00:00",
-      "expires": "2026-12-19T19:01:00.156620+00:00",
+      "expires": "2026-12-26T21:00:59.624176+00:00",
       "id": "launcher-2126997826557489154",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'mp3lite user:hebian'",
       "repo": "launcher:2126997826557489154",
-      "status": "expired",
-      "timestamp": "2026-12-12T19:01:00.156620+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00"
     },
     "launcher-2127048750697066498": {
       "expires": "2026-12-26T14:00:59.718303+00:00",
@@ -24174,14 +24175,13 @@
       "timestamp": "2026-12-19T11:00:59.921753+00:00"
     },
     "launcher-2131049451942215681": {
-      "expired_at": "2026-12-19T20:01:00.918455+00:00",
-      "expires": "2026-12-19T20:00:59.743839+00:00",
+      "expires": "2026-12-26T21:00:59.624176+00:00",
       "id": "launcher-2131049451942215681",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'neon gomoku corep4x gobang user:hebian'",
       "repo": "launcher:2131049451942215681",
-      "status": "expired",
-      "timestamp": "2026-12-12T20:00:59.743839+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00"
     },
     "launcher-2131095853036634114": {
       "expires": "2027-03-12T20:00:59.743839+00:00",
@@ -24274,14 +24274,13 @@
       "timestamp": "2026-12-12T22:00:59.636374+00:00"
     },
     "launcher-2131386021981638658": {
-      "expired_at": "2026-12-19T19:01:00.259246+00:00",
-      "expires": "2026-12-19T18:01:00.177086+00:00",
+      "expires": "2026-12-26T21:00:59.624176+00:00",
       "id": "launcher-2131386021981638658",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'neon suika corep4x synthetic user:hebian'",
       "repo": "launcher:2131386021981638658",
-      "status": "expired",
-      "timestamp": "2026-12-12T18:01:00.177086+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00"
     },
     "launcher-2131392121778917378": {
       "expires": "2027-03-11T21:01:00.117747+00:00",
@@ -24444,6 +24443,15 @@
       "repo": "launcher:2133094668567965697",
       "status": "rejected",
       "timestamp": "2026-12-16T08:00:59.609747+00:00"
+    },
+    "launcher-2133389934017769474": {
+      "expires": "2027-03-19T21:00:59.624176+00:00",
+      "id": "launcher-2133389934017769474",
+      "pr_ref": null,
+      "reason": "owner_missing: owner not on GitHub (pressxtogo); gh: Validation Failed (HTTP 422)",
+      "repo": "launcher:2133389934017769474",
+      "status": "rejected",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00"
     },
     "launcher-2133695861669359617": {
       "expires": "2027-03-18T00:01:00.023339+00:00",
@@ -62435,6 +62443,7 @@
     "coreymillis/evil-portal-parasite-bot-atoms3": "evil-portal-parasite-bot-atoms3",
     "correia-jpv/fucking-awesome-flipperzero": "repo-note:correia-jpv/fucking-awesome-flipperzero",
     "cosplay-ken/astropixelsplus-prod": "astropixelsplus-prod",
+    "coswata/atoms3-environment-logger": "atoms3-environment-logger",
     "counterpillow/sunnesiite": "sunnesiite",
     "courteron/brucebutbetterssd1306": "brucebutbetterssd1306",
     "coyotegd/esp32-h2-matter-homeassistant": "repo-note:coyotegd/esp32-h2-matter-homeassistant",
@@ -64869,6 +64878,7 @@
     "launcher:2132809383766519809": "launcher-2132809383766519809",
     "launcher:2133034522793865218": "launcher-2133034522793865218",
     "launcher:2133094668567965697": "launcher-2133094668567965697",
+    "launcher:2133389934017769474": "launcher-2133389934017769474",
     "launcher:2133695861669359617": "launcher-2133695861669359617",
     "launcher:2133723684048072705": "launcher-2133723684048072705",
     "launcher:2133770679332761601": "launcher-2133770679332761601",
