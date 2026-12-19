@@ -847,3 +847,20 @@ def test_r8_judges_the_remote_it_fetched_not_a_stale_listing(repo, monkeypatch):
     with pytest.raises(relay.Defer, match="the remote branch is not the local tip of PR #9"):
         _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
     assert listed and real(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == moved
+
+
+def test_r8_reads_the_pr_head_from_its_own_ref_not_the_shared_fetch_head(brought_up_to_date, monkeypatch):
+    # review BLOCK of #2978 (fourth head): another fetch in the same clone (here `git fetch origin main`) finishes
+    # between the relay's fetch of the PR head and its read; FETCH_HEAD then names main, not the PR head.
+    repo, tip, merged = brought_up_to_date
+    real = relay._git
+
+    def git(clone, *args, check=True):
+        out = real(clone, *args, check=check)
+        if args[:1] == ("fetch",) and any(rw.branch_for(SKEY) in a for a in args):
+            real(clone, "fetch", "-q", "origin", "main")
+        return out
+    monkeypatch.setattr(relay, "_git", git)
+    r = _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
+    assert r["action"] == "refreshed" and r["refreshed_from"] == merged
+    assert not real(repo, "for-each-ref", "refs/relay")                   # the relay's own ref does not linger

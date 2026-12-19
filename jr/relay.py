@@ -351,9 +351,11 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
             # plus GitHub's clean merges of main (review BLOCK of #2978: the local tip's merge base can hold an older
             # file than the PR head's, and report a conflict the PR does not have)
             remote = (_git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split() or [""])[0]
-            if remote and remote != tip:                # one snapshot of the PR head: the commit fetched is the one judged
-                _git(clone, "fetch", "-q", "origin", f"refs/heads/{branch}")
-                remote = _git(clone, "rev-parse", "FETCH_HEAD")
+            if remote and remote != tip:                # one snapshot of the PR head: the commit fetched is the one judged,
+                head = f"refs/relay/pr-head/{branch}"   # read from a ref of the relay's own (FETCH_HEAD is every fetch's)
+                _git(clone, "fetch", "-q", "origin", f"+refs/heads/{branch}:{head}")
+                remote = _git(clone, "rev-parse", head)
+                _git(clone, "update-ref", "-d", head, check=False)
             base, foreign = tip, None
             if remote != tip:
                 try:
