@@ -1198,6 +1198,20 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-13T15:00:59.922871+00:00",
       "url": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49"
+    },
+    "xiao-esp32c3": {
+      "board": "xiao-esp32c3",
+      "expires": "2026-12-26T21:00:59.624176+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/"
     }
   }
 }
