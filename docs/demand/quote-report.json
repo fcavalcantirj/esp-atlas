@@ -1,27 +1,8 @@
 {
  "version": 1,
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "complete": true,
  "records": [
-  {
-   "record": "data/boards/adafruit/adafruit-matrixportal-s3/board.md",
-   "id": "adafruit-matrixportal-s3",
-   "urls": [
-    "https://www.adafruit.com/product/5778",
-    "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts",
-    "https://github.com/adafruit/circuitpython/blob/main/ports/espressif/boards/adafruit_matrixportal_s3/pins.c",
-    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
-    "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/adafruit_matrixportal_esp32s3.json",
-    "https://learn.adafruit.com/adafruit-matrixportal-s3",
-    "https://cdn-learn.adafruit.com/assets/assets/000/140/086/medium800/led_matrices_Adafruit_Matrix_Portal_S3_PrettyPins.jpg?1759351254",
-    "https://learn.adafruit.com/adafruit-matrixportal-s3/factory-reset",
-    "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_matrixportal_esp32s3.json",
-    "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_matrixportal_esp32s3.json"
-   ],
-   "quotes": [
-    "not listed among the available I/O connectors"
-   ]
-  },
   {
    "record": "data/boards/elecrow/elecrow-crowpanel-esp32-s3-579-epaper/board.md",
    "id": "elecrow-crowpanel-esp32-s3-579-epaper",
@@ -369,7 +350,7 @@
  "counts": {
   "with_quotes": 94,
   "judged": 94,
-  "fail": 15,
+  "fail": 14,
   "inconclusive": 10,
   "pages": 437,
   "pages_read": 408

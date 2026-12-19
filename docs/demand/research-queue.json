@@ -196,6 +196,78 @@
    },
    "closed_on": "2026-12-18"
   },
+  "fix-5ee7c163f47a5fbd24131cd1": {
+   "term": "quote fix adafruit-matrixportal-s3",
+   "source": "quote_check",
+   "status": "closed",
+   "first_seen": "2026-12-18",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-19",
+     "resolution": "delivered",
+     "work": "fix-5ee7c163f47a5fbd24131cd1",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2952",
+     "merge_sha": "a0f3a175bc3ac2fd650a58cb133769ef70d1be9b",
+     "snapshot": "docs/demand/2026-12-19.json"
+    }
+   ],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2952"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/adafruit/adafruit-matrixportal-s3/board.md",
+    "id": "adafruit-matrixportal-s3",
+    "quotes": [
+     "not listed among the available I/O connectors"
+    ],
+    "urls": [
+     "https://www.adafruit.com/product/5778",
+     "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts",
+     "https://github.com/adafruit/circuitpython/blob/main/ports/espressif/boards/adafruit_matrixportal_s3/pins.c",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/adafruit_matrixportal_esp32s3.json",
+     "https://learn.adafruit.com/adafruit-matrixportal-s3",
+     "https://cdn-learn.adafruit.com/assets/assets/000/140/086/medium800/led_matrices_Adafruit_Matrix_Portal_S3_PrettyPins.jpg?1759351254",
+     "https://learn.adafruit.com/adafruit-matrixportal-s3/factory-reset",
+     "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_matrixportal_esp32s3.json",
+     "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_matrixportal_esp32s3.json"
+    ],
+    "report_date": "2026-12-18"
+   },
+   "validation": {
+    "verified_on": "2026-12-18",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr demand-work-executor (delegate run fix-5ee7c163f47a5fbd24131cd1, 2026-12-18)",
+    "primary_sources": [
+     "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts"
+    ],
+    "expected_ids": [
+     "adafruit-matrixportal-s3"
+    ],
+    "notes": "Hygiene fix: the quote 'not listed among the available I/O connectors' appears on no cited page; replaced with the pinouts page's own sentence about the D13 LED ('This is attached to board.LED and Arduino 13'). check_quotes: 2/2 PASS.",
+    "identity_verified": true,
+    "term_key": "quote fix adafruit matrixportal s3"
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2952",
+    "merge_sha": "a0f3a175bc3ac2fd650a58cb133769ef70d1be9b",
+    "merged_at": "2026-12-18T16:37:54Z",
+    "verification_kind": "catalog_quote",
+    "query": "quote fix adafruit-matrixportal-s3",
+    "checked_at": "2026-12-19T11:15:58.251970+00:00",
+    "expected_ids": [
+     "adafruit-matrixportal-s3"
+    ],
+    "forbidden_ids": [],
+    "source": "quote_check",
+    "record": "data/boards/adafruit/adafruit-matrixportal-s3/board.md",
+    "verdict": "PASS"
+   },
+   "closed_on": "2026-12-19"
+  },
   "fix-d9f7418f5b9e0528ce1f0b4b": {
    "term": "quote fix adafruit-feather-esp32-s2-tft",
    "source": "quote_check",
@@ -3293,52 +3365,6 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
-  },
-  "fix-5ee7c163f47a5fbd24131cd1": {
-   "term": "quote fix adafruit-matrixportal-s3",
-   "source": "quote_check",
-   "status": "linked",
-   "first_seen": "2026-12-18",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/2952"
-   ],
-   "snapshot": "docs/demand/quote-report.json",
-   "quote": {
-    "record": "data/boards/adafruit/adafruit-matrixportal-s3/board.md",
-    "id": "adafruit-matrixportal-s3",
-    "quotes": [
-     "not listed among the available I/O connectors"
-    ],
-    "urls": [
-     "https://www.adafruit.com/product/5778",
-     "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts",
-     "https://github.com/adafruit/circuitpython/blob/main/ports/espressif/boards/adafruit_matrixportal_s3/pins.c",
-     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
-     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/adafruit_matrixportal_esp32s3.json",
-     "https://learn.adafruit.com/adafruit-matrixportal-s3",
-     "https://cdn-learn.adafruit.com/assets/assets/000/140/086/medium800/led_matrices_Adafruit_Matrix_Portal_S3_PrettyPins.jpg?1759351254",
-     "https://learn.adafruit.com/adafruit-matrixportal-s3/factory-reset",
-     "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_matrixportal_esp32s3.json",
-     "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_matrixportal_esp32s3.json"
-    ],
-    "report_date": "2026-12-18"
-   },
-   "validation": {
-    "verified_on": "2026-12-18",
-    "forbidden_ids": [],
-    "verification_kind": "catalog_quote",
-    "validated_by": "jr demand-work-executor (delegate run fix-5ee7c163f47a5fbd24131cd1, 2026-12-18)",
-    "primary_sources": [
-     "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts"
-    ],
-    "expected_ids": [
-     "adafruit-matrixportal-s3"
-    ],
-    "notes": "Hygiene fix: the quote 'not listed among the available I/O connectors' appears on no cited page; replaced with the pinouts page's own sentence about the D13 LED ('This is attached to board.LED and Arduino 13'). check_quotes: 2/2 PASS.",
-    "identity_verified": true,
-    "term_key": "quote fix adafruit matrixportal s3"
-   }
   }
  }
 }
