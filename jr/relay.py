@@ -261,7 +261,16 @@ def _refreshed(clone: Path, key: str, tip: str, today: str, refresh) -> str:
     return tip2
 
 
-def _with_main_merges(clone: Path, branch: str, tip: str, remote: str, number) -> str:
+def _may_conflict(clone: Path, ref: str) -> bool:
+    """R8's question for a PR head it will not refresh: may the PR be conflicted? A conflict outside the pair, or a
+    merge-tree that cannot answer, is a yes (review BLOCK of #2978: it must not mask why the head was refused)."""
+    try:
+        return _pair_conflict(clone, ref)
+    except Defer:
+        return True
+
+
+def _with_main_merges(clone: Path, tip: str, remote: str, number) -> str:
     """R8's remote when it is TIP plus GitHub's update-branch merges of main (jr/chores.py's retry) and nothing else;
     Defer otherwise. Each added commit: two parents, the first the commit before it in the chain (TIP at its end), the
     second a commit that was main's tip (on origin/main's first-parent chain: reachable is not enough, a side branch
@@ -271,9 +280,6 @@ def _with_main_merges(clone: Path, branch: str, tip: str, remote: str, number) -
         return Defer(f"the remote branch is not the local tip of PR #{number} ({why})")
     if not remote:
         raise refuse("no remote branch")
-    _git(clone, "fetch", "-q", "origin", f"refs/heads/{branch}")
-    if _git(clone, "rev-parse", "FETCH_HEAD") != remote:
-        raise refuse("it moved while read")
     if subprocess.run(["git", "merge-base", "--is-ancestor", tip, remote], cwd=clone).returncode != 0:
         raise refuse("it does not hold the local tip")
     chain = _git(clone, "rev-list", "--first-parent", f"{tip}..{remote}").split()
@@ -345,15 +351,18 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
             # plus GitHub's clean merges of main (review BLOCK of #2978: the local tip's merge base can hold an older
             # file than the PR head's, and report a conflict the PR does not have)
             remote = (_git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split() or [""])[0]
+            if remote and remote != tip:                # one snapshot of the PR head: the commit fetched is the one judged
+                _git(clone, "fetch", "-q", "origin", f"refs/heads/{branch}")
+                remote = _git(clone, "rev-parse", "FETCH_HEAD")
             base, foreign = tip, None
             if remote != tip:
                 try:
-                    base = _with_main_merges(clone, branch, tip, remote, number)
+                    base = _with_main_merges(clone, tip, remote, number)
                 except Defer as refused:
                     foreign = refused
             if foreign is not None:
-                # a remote the relay cannot vouch for is never refreshed; when it or the local tip conflicts, say why
-                if any(_pair_conflict(clone, ref) for ref in (tip, remote) if ref):
+                # a remote the relay cannot vouch for is never refreshed; when it or the local tip may conflict, say why
+                if any(_may_conflict(clone, ref) for ref in (tip, remote) if ref):
                     raise foreign
             elif _pair_conflict(clone, base):           # R8: a conflicted PR runs no workflow, ready or not
                 if dry_run:

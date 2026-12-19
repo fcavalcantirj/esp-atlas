@@ -760,13 +760,13 @@ def test_a_side_branch_main_merged_later_is_not_a_main_tip_and_is_never_adopted(
     assert _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == foreign
 
 
-def test_an_unverified_remote_that_conflicts_defers_even_when_the_local_tip_merges_clean(repo, monkeypatch):
-    # review BLOCK of #2978 (second head): a commit someone else put on the PR conflicts in the pair; the local tip does
-    # not. The PR is conflicted all the same, so the relay says why it will not refresh it.
+def _open_with_a_clean_tip(repo, monkeypatch):
+    """An open board PR whose local tip merges clean onto main; main holds docs/shared.md for later edits."""
     import work_record
     monkeypatch.setattr(work_record, "_guard", lambda queue, doc, today: None)
     _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE), _row(SKEY, "gsc_query")]))
     _write(repo, relay.QUEUE, json.dumps({"version": 1, "candidates": {QKEY: _candidate(QKEY, status="new")}}, indent=1))
+    _write(repo, "docs/shared.md", "A\n")
     _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "main: two items"); _g(repo, "push", "-q", "origin", "HEAD:main")
     _g(repo, "fetch", "-q", "origin")
     b = rw.branch_for(SKEY)
@@ -779,23 +779,71 @@ def test_an_unverified_remote_that_conflicts_defers_even_when_the_local_tip_merg
     q["candidates"][SKEY] = _candidate(SKEY)
     _write(repo, relay.QUEUE, json.dumps(q, indent=1))
     _g(repo, "add", "-A"); _g(repo, "commit", "-qm", f"work {SKEY}")
-    tip = _g(repo, "rev-parse", "HEAD")
+    return _g(repo, "rev-parse", "HEAD"), b
 
-    def qkey_state(ref, state, msg):
-        _g(repo, "checkout", "-q", "--detach", ref)
+
+def _commit_on(repo, ref, msg, receipt_state=None, shared=None, other=None):
+    """A commit on REF that sets QKEY's receipt state, docs/shared.md or another file; returns its id."""
+    _g(repo, "checkout", "-q", "--detach", ref)
+    if receipt_state:
         doc = json.loads((repo / relay.RECEIPTS).read_text())
         for r in doc["receipts"]:
             if r["key"] == QKEY:
-                r["state"] = state
+                r["state"] = receipt_state
         _write(repo, relay.RECEIPTS, json.dumps(doc, indent=1))
-        _g(repo, "add", "-A"); _g(repo, "commit", "-qm", msg)
-        return _g(repo, "rev-parse", "HEAD")
-    foreign = qkey_state(tip, "abandoned", "a commit the relay never saw")
+    if shared:
+        _write(repo, "docs/shared.md", shared)
+    if other:
+        _write(repo, "docs/other.md", other)
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", msg)
+    return _g(repo, "rev-parse", "HEAD")
+
+
+def _main_to(repo, commit):
+    _g(repo, "push", "-q", "origin", f"{commit}:main"); _g(repo, "fetch", "-q", "origin")
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+
+
+OPEN9 = {"number": 9, "isDraft": True, "state": "OPEN"}
+
+
+@pytest.mark.parametrize("where", ["the pair", "a file outside the pair"])
+def test_an_unverified_remote_that_may_conflict_defers_with_its_reason_when_the_local_tip_merges_clean(
+        repo, monkeypatch, where):
+    # review BLOCKs of #2978 (second and third heads): a commit someone else put on the PR conflicts, in the pair or
+    # outside it; the local tip does not. The PR is conflicted all the same, so the relay says why it will not refresh.
+    tip, b = _open_with_a_clean_tip(repo, monkeypatch)
+    if where == "the pair":
+        foreign = _commit_on(repo, tip, "a commit the relay never saw", receipt_state="abandoned")
+        main = _commit_on(repo, "origin/main", "main settles QKEY", receipt_state="settled")
+    else:
+        foreign = _commit_on(repo, tip, "a commit the relay never saw", shared="B\n")
+        main = _commit_on(repo, "origin/main", "main edits the shared file", shared="C\n")
     _g(repo, "push", "-q", "origin", f"{foreign}:refs/heads/{b}")
-    _g(repo, "push", "-q", "origin", f"{qkey_state('origin/main', 'settled', 'main settles QKEY')}:main")
-    _g(repo, "fetch", "-q", "origin"); _g(repo, "checkout", "-q", "--detach", "origin/main")
+    _main_to(repo, main)
     assert _merges_clean(repo, tip) and not _merges_clean(repo, foreign)
-    with pytest.raises(relay.Defer, match="the remote branch is not the local tip of PR #9"):
-        _relay(repo, SKEY, gh=FakeGh(existing=[{"number": 9, "isDraft": True, "state": "OPEN"}]),
-               refresh=_in_process_refresh)
+    with pytest.raises(relay.Defer, match=r"the remote branch is not the local tip of PR #9 \(\w+ is not a merge of main\)"):
+        _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
     assert _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == foreign
+
+
+def test_r8_judges_the_remote_it_fetched_not_a_stale_listing(repo, monkeypatch):
+    # review BLOCK of #2978 (third head): ls-remote lists A (clean), then the branch moves to B (conflicted) before the
+    # fetch. The head judged is the one fetched, B.
+    tip, b = _open_with_a_clean_tip(repo, monkeypatch)
+    stale = _commit_on(repo, tip, "a clean commit someone pushed", other="x\n")
+    moved = _commit_on(repo, stale, "then one that conflicts", receipt_state="abandoned")
+    _g(repo, "push", "-q", "origin", f"{moved}:refs/heads/{b}")
+    _main_to(repo, _commit_on(repo, "origin/main", "main settles QKEY", receipt_state="settled"))
+    assert _merges_clean(repo, tip) and _merges_clean(repo, stale) and not _merges_clean(repo, moved)
+    real, listed = relay._git, []
+
+    def git(clone, *args, check=True):
+        if args[:1] == ("ls-remote",) and not listed:
+            listed.append(args)
+            return f"{stale}\trefs/heads/{b}"
+        return real(clone, *args, check=check)
+    monkeypatch.setattr(relay, "_git", git)
+    with pytest.raises(relay.Defer, match="the remote branch is not the local tip of PR #9"):
+        _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
+    assert listed and real(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == moved
