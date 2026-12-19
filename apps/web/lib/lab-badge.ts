@@ -19,6 +19,8 @@ export interface RecipeTested {
   log_url: string;
   capture_seconds: number;
   resets: number;
+  // A composed result: the app was tested inside this parking image (SPEC-coverage-verification.md, 2026-12-14).
+  installed_with?: { url: string; sha256: string } | null;
 }
 
 interface Cited {
@@ -39,6 +41,7 @@ export function labBadge(
 ): LabBadge | null {
   const t = recipe.tested;
   if (!t || t.status !== "boots" || t.via !== "lab" || !LOG_URL.test(t.log_url)) return null;
+  if (t.installed_with) return null; // a composed result: the label's "own serial capture" may not be what decided it
   const cited = (field: string, url: string) => recipe.sources.some((s) => s.field === field && s.url === url);
   if (!cited("tested.asset_url", t.asset_url) || !cited("tested.log_url", t.log_url)) return null;
   return {

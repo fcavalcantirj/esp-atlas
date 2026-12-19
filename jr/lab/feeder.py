@@ -10,6 +10,11 @@ For each recipe on a board listed in jr/lab_boards.json, the firmware's latest G
   3. dedupe by GitHub's own sha256 `digest`;
   4. exactly one -> a queue item (offset 0x0); otherwise a refusal with its reason: no_asset, app_only,
      no_image_for_chip, ambiguous_board, ambiguous_variants, no_digest, release_unreadable, asset_unreadable.
+On a board whose entry opts in with `compose_apps` (SPEC-coverage-verification.md, amendment 2026-12-14), a release whose
+only images for the chip are app images goes through the same steps 2-4 over those apps and becomes a composed item
+(`compose: "parking"`, `offset` = the start of the parking image's single app partition, read from its table with one
+range request per feed); parking_unreadable and no_parking_slot refuse it until the next feed. Composed items come after
+every merged item.
 A (recipe, sha256) with a lab result on main, or equal to the recipe's own `tested.sha256`, is done and not queued; a
 newer release queues the recipe again. An unchanged release reuses the previous decision (no probe). Queue order:
 the first screen's demand order when given, then GitHub stars, then the recipe id.
@@ -18,6 +23,7 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -27,15 +33,17 @@ REPO = Path(__file__).resolve().parents[2]
 CHIP_ID = {"esp32": 0x0000, "esp32-s2": 0x0002, "esp32-c3": 0x0005, "esp32-s3": 0x0009, "esp32-c2": 0x000C,
            "esp32-c6": 0x000D, "esp32-h2": 0x0010, "esp32-p4": 0x0012, "esp32-c5": 0x0017}
 _SEP = re.compile(r"[-_. ]")
-TRANSIENT = {"release_unreadable", "asset_unreadable"}                # never reused: the next feed tries again
+TRANSIENT = {"release_unreadable", "asset_unreadable",               # never reused: the next feed tries again
+             "parking_unreadable", "no_parking_slot"}
 
 
 def _norm(name: str) -> str:
     return _SEP.sub("", name.lower())
 
 
-def pick(assets: list, board: dict, probe) -> tuple[dict | None, str | None]:
-    """(the one asset to test, None) or (None, the refusal reason)."""
+def pick(assets: list, board: dict, probe, slot=None) -> tuple[dict | None, str | None]:
+    """(the one asset to test, None) or (None, the refusal reason). An app image on a board that opts in comes back with
+    `compose: "parking"` and the slot's `offset`; `slot()` reads the parking image's app slot (None: unreadable)."""
     chip = CHIP_ID.get(board["soc"])
     bins = [a for a in assets or [] if str(a.get("name", "")).lower().endswith(".bin")]
     if not bins:
@@ -44,8 +52,14 @@ def pick(assets: list, board: dict, probe) -> tuple[dict | None, str | None]:
     if any(k[0] == "unreadable" for k in kinds.values()):
         return None, "asset_unreadable"
     merged = [a for a in bins if kinds[a["name"]] == ("merged", chip)]
+    compose = False
     if not merged:
-        return None, "app_only" if any(k == ("app", chip) for k in kinds.values()) else "no_image_for_chip"
+        apps = [a for a in bins if kinds[a["name"]] == ("app", chip)]
+        if not apps:
+            return None, "no_image_for_chip"
+        if board.get("compose_apps") is not True:
+            return None, "app_only"
+        merged, compose = apps, True
     if len(merged) > 1:
         words = [_norm(w) for w in board.get("asset_words") or []]
         named = [a for a in merged if any(w and w in _norm(a["name"]) for w in words)]
@@ -60,13 +74,33 @@ def pick(assets: list, board: dict, probe) -> tuple[dict | None, str | None]:
     a = next(iter(by_digest.values()))
     if not str(a.get("digest") or "").startswith("sha256:"):
         return None, "no_digest"
+    if compose:
+        s = slot() if slot else None
+        if s is None:
+            return None, "parking_unreadable"
+        if "offset" not in s:
+            return None, "no_parking_slot"
+        return {**a, "compose": "parking", "offset": f"{s['offset']:#x}"}, None
     return a, None
 
 
 def build_queue(*, recipes: list, boards: dict, repos: dict, stars: dict, results: set, previous: dict | None,
-                releases, probe, now: datetime, order: list | None) -> dict:
+                releases, probe, now: datetime, order: list | None, slot=None) -> dict:
     stamp = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     listed = {b["board"]: b for b in boards.get("boards") or []}
+    slots: dict = {}
+
+    def slot_of(board: dict):
+        """The board's parking slot, read once per feed and only when a composed item needs it."""
+        if board["board"] not in slots:
+            url = (board.get("parking") or {}).get("url")
+            slots[board["board"]] = slot(url) if (slot and url) else None
+        return slots[board["board"]]
+
+    def still_composable(board: dict, old: dict) -> bool:
+        s = slot_of(board) if board.get("compose_apps") is True else None
+        return bool(s and "offset" in s and f"{s['offset']:#x}" == old.get("offset"))
+
     prev_items = {i["recipe"]: i for i in (previous or {}).get("items") or []}
     prev_refused = {r["recipe"]: r for r in (previous or {}).get("refused") or []}
     items, refused = [], []
@@ -81,17 +115,20 @@ def build_queue(*, recipes: list, boards: dict, repos: dict, stars: dict, result
             continue
         tag = rel["tag_name"]
         old = prev_items.get(r["id"])
-        if old and old.get("release") == tag:
+        old_why = prev_refused.get(r["id"], {}).get("reason")
+        reusable_refusal = old_why not in TRANSIENT and not (old_why == "app_only" and board.get("compose_apps") is True)
+        if old and old.get("release") == tag and (not old.get("compose") or still_composable(board, old)):
             item, why = {**old, "version": tag}, None                  # an item queued before `version` existed
-        elif prev_refused.get(r["id"], {}).get("release") == tag and prev_refused[r["id"]]["reason"] not in TRANSIENT:
-            item, why = None, prev_refused[r["id"]]["reason"]
+        elif prev_refused.get(r["id"], {}).get("release") == tag and reusable_refusal:
+            item, why = None, old_why
         else:
-            asset, why = pick(rel.get("assets") or [], board, probe)
+            asset, why = pick(rel.get("assets") or [], board, probe, slot=lambda b=board: slot_of(b))
             item = None if asset is None else {
                 "recipe": r["id"], "board": r["board"], "firmware": r["firmware"], "repo": repo, "release": tag,
                 "asset_name": asset["name"], "asset_url": asset["browser_download_url"],
-                "sha256": asset["digest"].split(":", 1)[1], "offset": "0x0", "queued_at": stamp,
-                "version": tag}                                        # jr/lab/run.py writes it into the result
+                "sha256": asset["digest"].split(":", 1)[1], "offset": asset.get("offset", "0x0"), "queued_at": stamp,
+                "version": tag,                                        # jr/lab/run.py writes it into the result
+                **({"compose": asset["compose"]} if asset.get("compose") else {})}
         if item is None:
             refused.append({"recipe": r["id"], "release": tag, "reason": why})
             continue
@@ -100,7 +137,8 @@ def build_queue(*, recipes: list, boards: dict, repos: dict, stars: dict, result
             continue
         items.append(item)
     rank = {fw: i for i, fw in enumerate(order or [])}
-    items.sort(key=lambda i: (rank.get(i["firmware"], len(rank)), -int(stars.get(i["firmware"]) or 0), i["recipe"]))
+    items.sort(key=lambda i: (bool(i.get("compose")), rank.get(i["firmware"], len(rank)),
+                              -int(stars.get(i["firmware"]) or 0), i["recipe"]))     # composed after every merged item
     refused.sort(key=lambda x: x["recipe"])
     return {"generated_at": stamp, "items": items, "refused": refused}
 
@@ -112,27 +150,56 @@ def write(path: Path, queue: dict) -> None:
 
 
 # --- the real inputs (the tick passes them) ---------------------------------------------------------------------
+def _range(url: str, start: int, n: int) -> bytes | None:
+    """n bytes from `start` of an allowlisted release asset (one range request), or None. The bytes count only when
+    the answer says they start there: a 206 whose Content-Range begins at `start`, or a 200 (the whole file, the
+    Range ignored) for `start` 0. A 200 for a later range would hand back the file's first bytes. A 416 (no byte of
+    the range exists, RFC 9110 15.5.17) is b"": the file ends before `start`, unless its Content-Range says otherwise."""
+    from esp_atlas_core.flash import is_allowed_bin_url
+    req = urllib.request.Request(url, headers={"Range": f"bytes={start}-{start + n - 1}", "User-Agent": "espatlas-jr-lab"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            if not is_allowed_bin_url(resp.geturl()):
+                return None
+            status, served = getattr(resp, "status", None), str(resp.headers.get("Content-Range") or "")
+            if (status == 206 and served.startswith(f"bytes {start}-")) or (status == 200 and start == 0):
+                return resp.read(n)
+            return None
+    except urllib.error.HTTPError as e:
+        served = str((e.headers or {}).get("Content-Range") or "")
+        length = re.fullmatch(r"bytes \*/(\d+)", served)
+        if e.code == 416 and is_allowed_bin_url(e.geturl()) and (not served or (length and int(length[1]) <= start)):
+            return b""
+        return None
+    except OSError:
+        return None
+
+
 def probe_http(url: str) -> tuple[str, int | None]:
     """('merged'|'app'|'other'|'unreadable', chip id) from two range requests on an allowlisted release asset."""
     from esp_atlas_core.flash import is_allowed_bin_url
     if not is_allowed_bin_url(url):
         return "unreadable", None
-
-    def rng(start: int, n: int) -> bytes | None:
-        req = urllib.request.Request(url, headers={"Range": f"bytes={start}-{start + n - 1}", "User-Agent": "espatlas-jr-lab"})
-        try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                return resp.read(n) if is_allowed_bin_url(resp.geturl()) else None
-        except OSError:
-            return None
-    head, table = rng(0, 16), rng(0x8000, 2)
+    head, table = _range(url, 0, 16), _range(url, 0x8000, 2)
     if not head:
         return "unreadable", None
     if head[0] != 0xE9:
         return "other", None
     if table is None or len(head) < 14:
         return "unreadable", None                                # a failed read is not "no partition table"
+    # b"" (a 416): the file ends before 0x8000, so it carries no table there
     return ("merged" if table == b"\xaa\x50" else "app"), int.from_bytes(head[12:14], "little")
+
+
+def slot_http(url: str) -> dict | None:
+    """The parking image's app slot: esp_image.app_slot of its table at 0x8000, read with one range request. None when
+    the table could not be read."""
+    import esp_image
+    from esp_atlas_core.flash import is_allowed_bin_url
+    if not is_allowed_bin_url(url):
+        return None
+    table = _range(url, esp_image.PARTITION_TABLE_OFFSET, esp_image.PARTITION_TABLE_MAX)
+    return esp_image.app_slot(table) if table else None
 
 
 FEED_HOUR = 5        # once a UTC day (and whenever the queue file is missing)
@@ -192,7 +259,7 @@ def done_on(root: Path) -> set:
                                 if isinstance(r.get("tested"), dict) and r["tested"].get("sha256")}
 
 
-def maybe_write(root: Path, now: datetime, *, dry_run: bool = False, releases=None, probe=None) -> bool:
+def maybe_write(root: Path, now: datetime, *, dry_run: bool = False, releases=None, probe=None, slot=None) -> bool:
     path = Path(root) / RELPATH
     if path.exists() and now.astimezone(timezone.utc).hour != FEED_HOUR:
         return False
@@ -201,7 +268,7 @@ def maybe_write(root: Path, now: datetime, *, dry_run: bool = False, releases=No
         return False                                             # no lab board yet: nothing to queue
     previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     q = build_queue(boards=boards, previous=previous, releases=releases or _releases_gh, probe=probe or probe_http,
-                    now=now, **_inputs(Path(root)))
+                    slot=slot or slot_http, now=now, **_inputs(Path(root)))
     before = path.read_text(encoding="utf-8") if path.exists() else None
     if dry_run:
         return True

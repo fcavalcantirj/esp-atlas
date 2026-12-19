@@ -7,8 +7,12 @@ check out, and the parking image boots) and un-strand it when it passes; pick th
 present board that is not stranded, whose recipe has no open lab PR and is neither parked nor already published; run
 it; record (`record`); publish boots/broken and mark the item published. A refusal parks its item (a failed download
 counts like an inconclusive run) or strands its board (no backup, no parking image) and waits BACKOFF_MIN. Errors back
-off from BACKOFF_MIN to BACKOFF_MAX. State (stranded boards and why, parked and published items, inconclusive counts)
-lives in the runner's state directory, never in the repo.
+off from BACKOFF_MIN to BACKOFF_MAX. An item after which the parking image did not boot again (`operator`) is parked
+at once and strands its board with the item named: one strand per image, never PARK_AFTER runs (SPEC-coverage-
+verification.md, amendment 2026-12-14). Once a person has put that board in download mode, its canary writes the
+parking image back itself (at most once per RESTORE_EVERY per board) before judging it. State (stranded boards and
+why, the last restore try, parked and published items, inconclusive counts) lives in the runner's state directory,
+never in the repo.
 Started by a systemd user service (RUNNER-STEPS, untracked).
 """
 from __future__ import annotations
@@ -16,11 +20,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 JR = Path(__file__).resolve().parents[1]
@@ -32,6 +37,8 @@ from lab import boards as lab_boards  # noqa: E402
 IDLE_SECONDS = 900
 BACKOFF_MIN, BACKOFF_MAX = 60, 3600
 PARK_AFTER = 2
+UNRESTORED = "left the board without its parking image"     # the strand reason the canary restores (nudge.py too)
+RESTORE_EVERY = timedelta(hours=1)                           # one parking flash per board per hour: bounded wear
 DEFAULT_STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "espatlas-jr" / "lab.json"
 
 
@@ -49,6 +56,8 @@ def next_item(queue: list, boards: dict, *, present: set, in_flight: set, state:
         if (item["recipe"], item["sha256"]) in done:
             continue
         if item["recipe"] in in_flight or item["sha256"] in (parked.get(item["recipe"]), published.get(item["recipe"])):
+            continue
+        if f"{item['recipe']}@{item['sha256']}" in (state.get("stranded_images") or []):
             continue
         return item, b
     return None
@@ -69,6 +78,15 @@ def record(state: dict, item: dict, res: dict, *, serial: str, now: str) -> None
         state.setdefault("parked", {})[item["recipe"]] = item["sha256"]
     elif v in ("boots", "broken"):
         inc.pop(f"{item['recipe']}@{item['sha256']}", None)
+    op = res.get("operator") or (res.get("result") or {}).get("operator")
+    if op:                                  # parking did not come back after these bytes: one strand per image
+        state.setdefault("parked", {})[item["recipe"]] = item["sha256"]
+        images = state.setdefault("stranded_images", [])     # every image that stranded it, across releases
+        if f"{item['recipe']}@{item['sha256']}" not in images:
+            images.append(f"{item['recipe']}@{item['sha256']}")
+        state.setdefault("stranded", {})[serial] = now
+        why = f"{item['recipe']} {UNRESTORED}: {op}"
+        state.setdefault("stranded_why", {})[serial] = why[:200]
     state["last"] = {"recipe": item["recipe"], "verdict": v, "at": now, "reason": str(res.get("reason") or "")[:200]}
 
 
@@ -77,14 +95,36 @@ def mark_published(state: dict, item: dict) -> None:
     state.setdefault("published", {})[item["recipe"]] = item["sha256"]
 
 
-def canary_ok(lab) -> bool:
+def canary_ok(lab, state: dict | None = None, *, now: datetime | None = None, save=None) -> bool:
     """A stranded board could run an item again: its full-flash backup and parking image pass run.py's checks (a
-    board refusal strands it too), and the parking image boots (a reset and a capture, no flash)."""
-    if not lab.fx.backup_ok(lab.b["serial"], lab.b["backup_sha256"]):
+    board refusal strands it too), and the parking image boots (a reset and a capture, no flash). A board an item
+    left without its parking image (UNRESTORED) gets the parking image written back first (run.py's _restore: the
+    ladder, the flash, the capture), at most once per RESTORE_EVERY (`restore_tried`); a person has to put it in
+    download mode for that flash to reach it, and the nudge says how. `save` writes the state to disk: the try is
+    saved before the flash, so a restart mid-flash cannot flash the board again within the hour."""
+    serial = lab.b["serial"]
+    if not lab.fx.backup_ok(serial, lab.b["backup_sha256"]):
         return False
     park, _why = lab._image(lab.b["parking"]["url"], lab.b["parking"]["sha256"])
     if park is None:
         return False
+    st = state if state is not None else {}
+    tried = (st.get("restore_tried") or {}).get(serial)
+    if now is not None and UNRESTORED in str((st.get("stranded_why") or {}).get(serial) or "") and (
+            tried is None or now - datetime.fromisoformat(tried.replace("Z", "+00:00")) >= RESTORE_EVERY):
+        st.setdefault("restore_tried", {})[serial] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        if save is not None:
+            save()
+        lab.work.mkdir(parents=True, exist_ok=True)
+        tmp = Path(tempfile.mkdtemp(prefix="lab-restore-", dir=lab.work))
+        try:
+            path = tmp / "parking.bin"
+            path.write_bytes(park)
+            del park
+            ok, _why = lab._canary(*lab._restore(path))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)                  # never keep a .bin
+        return bool(ok)
     ok, _why = lab._canary(*lab._boot())
     return bool(ok)
 
@@ -129,7 +169,7 @@ def in_flight_recipes(gh=_gh) -> set:
             and p["title"].startswith("lab: ") and len(p["title"].split()) > 1}
 
 
-def one_pass(clone: Path, state: dict, env: dict, *, now: datetime) -> str:
+def one_pass(clone: Path, state: dict, env: dict, *, now: datetime, save=None) -> str:
     from lab import feeder, publish, run
     if str(env.get("JR_LAB", "")).strip() == "0":
         return "off"
@@ -142,16 +182,17 @@ def one_pass(clone: Path, state: dict, env: dict, *, now: datetime) -> str:
     work = Path(env.get("JR_LAB_WORK") or tempfile.gettempdir()) / "jr-lab"
     for b in doc["boards"]:
         if b["serial"] in (state.get("stranded") or {}) and b["serial"] in present:
-            lab = run.Lab(b, effects=run.RealEffects(env, chip=lab_boards.chip_name(b)), out=work / "o",
-                          work=work, env=env)
-            if canary_ok(lab):
+            fx = run.RealEffects(env, chip=lab_boards.chip_name(b), serial=b["serial"])
+            lab = run.Lab(b, effects=fx, out=work / "o", work=work, env=env)
+            if canary_ok(lab, state, now=now, save=save):
                 unstrand(state, b["serial"])
     pick = next_item(queue, doc, present=present, in_flight=in_flight_recipes(), state=state, done=feeder.done_on(clone))
     if pick is None:
         return "idle"
     item, b = pick
     out = Path(tempfile.mkdtemp(prefix="lab-out-", dir=work.parent if work.parent.exists() else None))
-    lab = run.Lab(b, effects=run.RealEffects(env, chip=lab_boards.chip_name(b)), out=out, work=work, env=env)
+    fx = run.RealEffects(env, chip=lab_boards.chip_name(b), serial=b["serial"])
+    lab = run.Lab(b, effects=fx, out=out, work=work, env=env)
     res = lab.run_item(item, run_id=now.strftime("%Y%m%dT%H%M%SZ"))
     record(state, item, res, serial=b["serial"], now=stamp)
     if res["verdict"] in ("boots", "broken") and res.get("result"):
@@ -176,7 +217,8 @@ def main(argv=None) -> int:
     while True:
         state = _load(a.state)
         try:
-            outcome = one_pass(a.clone, state, dict(os.environ), now=datetime.now(timezone.utc))
+            outcome = one_pass(a.clone, state, dict(os.environ), now=datetime.now(timezone.utc),
+                               save=lambda: _save(a.state, state))
             backoff = BACKOFF_MIN
         except Exception as e:  # noqa: BLE001 — the loop never dies; it backs off and says why
             print(json.dumps({"error": f"{type(e).__name__}: {e}"[:300], "backoff": backoff}), flush=True)
