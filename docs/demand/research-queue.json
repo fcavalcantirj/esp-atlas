@@ -3365,6 +3365,70 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "dead-a73661c37bca84ba9a329b98": {
+   "term": "dead source evil-portal-m5stack",
+   "source": "source_check",
+   "status": "closed",
+   "first_seen": "2026-12-19",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-19",
+     "resolution": "abandoned",
+     "work": "dead-a73661c37bca84ba9a329b98",
+     "reason": "no live replacement and no honest removal: https://github.com/marivaaldo/evil-portal-m5stack answers 404, https://api.github.com/repositories/731870880 (the record's github_repo_id) answers 404 (deleted or private, not renamed or transferred), and https://api.github.com/users/marivaaldo/repos lists no evil-portal repo; that url is the record's only citation for every field (url, summary, popularity, *), and firmware.schema.json requires sources minItems 1, so no field can be omitted while keeping a valid record"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/source-report.json",
+   "dead_source": {
+    "record": "data/firmware/evil-portal-m5stack/firmware.md",
+    "id": "evil-portal-m5stack",
+    "dead": [
+     {
+      "field": "*",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     },
+     {
+      "field": "popularity",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     },
+     {
+      "field": "summary",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     },
+     {
+      "field": "popularity.forks",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     },
+     {
+      "field": "popularity.github_as_of",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     },
+     {
+      "field": "popularity.github_repo_id",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     },
+     {
+      "field": "popularity.stars",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     }
+    ],
+    "report_date": "2026-12-19"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "no live replacement and no honest removal: https://github.com/marivaaldo/evil-portal-m5stack answers 404, https://api.github.com/repositories/731870880 (the record's github_repo_id) answers 404 (deleted or private, not renamed or transferred), and https://api.github.com/users/marivaaldo/repos lists no evil-portal repo; that url is the record's only citation for every field (url, summary, popularity, *), and firmware.schema.json requires sources minItems 1, so no field can be omitted while keeping a valid record"
+   },
+   "closed_on": "2026-12-19"
   }
  }
 }
