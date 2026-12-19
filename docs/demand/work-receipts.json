@@ -4630,7 +4630,7 @@
    "branch": "jr/research-dead-a73661c37bca84ba9a329b98",
    "term": "dead source evil-portal-m5stack",
    "phase": "research",
-   "state": "reserved",
+   "state": "abandoned",
    "started_on": "2026-12-19",
    "source": "source_check",
    "linked_work": [],
@@ -4736,6 +4736,15 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
+   },
+   "last_attempt_on": "2026-12-19",
+   "resolution": {
+    "status": "abandoned",
+    "reason": "no live replacement and no honest removal: https://github.com/marivaaldo/evil-portal-m5stack answers 404, https://api.github.com/repositories/731870880 (the record's github_repo_id) answers 404 (deleted or private, not renamed or transferred), and https://api.github.com/users/marivaaldo/repos lists no evil-portal repo; that url is the record's only citation for every field (url, summary, popularity, *), and firmware.schema.json requires sources minItems 1, so no field can be omitted while keeping a valid record",
+    "closed_on": "2026-12-19",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
    }
   }
  ]
