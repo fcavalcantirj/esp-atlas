@@ -12119,6 +12119,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T15:00:59.914829+00:00"
     },
+    "esp32-start-project": {
+      "expires": "2027-01-19T16:00:59.590603+00:00",
+      "id": "esp32-start-project",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "grodansparadis/esp32_start_project",
+      "repo_id": 534301806,
+      "status": "rejected",
+      "timestamp": "2026-12-20T16:00:59.590603+00:00"
+    },
     "esp32-stb-image": {
       "expires": "2027-01-13T12:00:59.723216+00:00",
       "id": "esp32-stb-image",
@@ -38766,14 +38776,13 @@
       "timestamp": "2026-11-29T09:00:33.401688+00:00"
     },
     "repo-note:azoninc/doorman": {
-      "expired_at": "2026-12-19T11:00:59.921753+00:00",
-      "expires": "2026-12-19T11:00:35.342145+00:00",
+      "expires": "2027-01-19T16:00:59.590603+00:00",
       "id": "repo-note:azoninc/doorman",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "azoninc/doorman",
-      "status": "expired",
-      "timestamp": "2026-11-19T11:00:35.342145+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T16:00:59.590603+00:00"
     },
     "repo-note:aztlek/miniq2wd_irremotecontrol": {
       "expires": "2027-01-18T06:01:06.469088+00:00",
@@ -40136,14 +40145,13 @@
       "timestamp": "2026-12-16T12:00:59.661357+00:00"
     },
     "repo-note:dalaofei1154/rotating-flower": {
-      "expired_at": "2026-12-18T01:01:00.991512+00:00",
-      "expires": "2026-12-18T01:00:32.420498+00:00",
+      "expires": "2027-01-19T16:00:59.590603+00:00",
       "id": "repo-note:dalaofei1154/rotating-flower",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "dalaofei1154/rotating-flower",
-      "status": "expired",
-      "timestamp": "2026-11-18T01:00:32.420498+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T16:00:59.590603+00:00"
     },
     "repo-note:dandrews7396/buggybot": {
       "expires": "2027-01-18T06:01:06.469088+00:00",
@@ -61193,6 +61201,16 @@
       "status": "rejected",
       "timestamp": "2026-12-11T07:01:01.384913+00:00"
     },
+    "whitlock-seance": {
+      "expires": "2027-01-19T16:00:59.590603+00:00",
+      "id": "whitlock-seance",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "adyanshsahai/whitlock-seance",
+      "repo_id": 1423249175,
+      "status": "rejected",
+      "timestamp": "2026-12-20T16:00:59.590603+00:00"
+    },
     "whybit-web": {
       "expires": "2027-01-13T22:01:00.308389+00:00",
       "id": "whybit-web",
@@ -62656,6 +62674,7 @@
     "advascript/geminiputer": "geminiputer",
     "adw0rd/sockstank": "repo-note:adw0rd/sockstank",
     "adyan5786/emotion-lamp": "emotion-lamp",
+    "adyanshsahai/whitlock-seance": "whitlock-seance",
     "aedile/diablito": "repo-note:aedile/diablito",
     "aefeinstein/aefeinstein.github.io": "aefeinstein-github-io",
     "aeonsolutions/aeonsolutions.github.io": "aeonsolutions-github-io",
@@ -64340,6 +64359,7 @@
     "griffithsb/m5stack-webcam": "m5stack-webcam",
     "grimmnorth/departure-board": "repo-note:grimmnorth/departure-board",
     "grimworld/heltecos": "heltecos",
+    "grodansparadis/esp32_start_project": "esp32-start-project",
     "grostl/esp32-mac-collector": "repo-note:grostl/esp32-mac-collector",
     "grpcer/tokpet": "repo-note:grpcer/tokpet",
     "grugnoymeme/flipperducky-badusb-payload-generator": "repo-note:grugnoymeme/flipperducky-badusb-payload-generator",
