@@ -16353,6 +16353,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T15:00:59.914829+00:00"
     },
+    "homemaster-dev": {
+      "expires": "2027-01-19T22:01:00.054231+00:00",
+      "id": "homemaster-dev",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "isystemsautomation/homemaster-dev",
+      "repo_id": 885337168,
+      "status": "rejected",
+      "timestamp": "2026-12-20T22:01:00.054231+00:00"
+    },
     "homeplate": {
       "expires": "2027-01-17T21:00:59.307582+00:00",
       "id": "homeplate",
@@ -64926,6 +64936,7 @@
     "isonimus/esp-32-toki-pona-dict": "esp-32-toki-pona-dict",
     "isonimus/esp32-dragon-radar": "esp32-dragon-radar",
     "isonimus/wifi-sapper": "wifi-sapper",
+    "isystemsautomation/homemaster-dev": "homemaster-dev",
     "itohio/fishfeeder": "fishfeeder",
     "itrankolov/esphome-ecodan-hp-mine": "esphome-ecodan-hp-mine",
     "itsmmdoha/ducklogger": "repo-note:itsmmdoha/ducklogger",
