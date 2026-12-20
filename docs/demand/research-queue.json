@@ -3429,6 +3429,108 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "dead-3a0ab8db424f74af5480287b": {
+   "term": "dead source flipper-zero-meets-m5stack-cardputer",
+   "source": "source_check",
+   "status": "linked",
+   "first_seen": "2026-12-19",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3013"
+   ],
+   "snapshot": "docs/demand/source-report.json",
+   "dead_source": {
+    "record": "data/firmware/flipper-zero-meets-m5stack-cardputer/firmware.md",
+    "id": "flipper-zero-meets-m5stack-cardputer",
+    "dead": [
+     {
+      "field": "socs",
+      "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
+      "detail": "HTTP 404"
+     }
+    ],
+    "report_date": "2026-12-19"
+   },
+   "validation": {
+    "verified_on": "2026-12-20",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_source",
+    "validated_by": "jr-demand-executor dead-3a0ab8db424f74af5480287b 2026-12-20",
+    "primary_sources": [
+     "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer",
+     "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/sdkconfig.defaults",
+     "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/sdkconfig.defaults.esp32s3",
+     "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/commit/98363556"
+    ],
+    "expected_ids": [
+     "flipper-zero-meets-m5stack-cardputer"
+    ],
+    "notes": "Dead url .github/workflows/build.yml was removed upstream in commit 98363556 (release v2.0-beta.4). Its build matrix backed socs [esp32-c6 (waveshare_c6_1.9), esp32-s3]. The repo's live sdkconfig.defaults line 1-2 '# Target: ESP32-C6 (RISC-V, for Waveshare ESP32-C6-LCD-1.9)' / CONFIG_IDF_TARGET=\"esp32c6\" and sdkconfig.defaults.esp32s3 line 1 '# Target-specific overrides for ESP32-S3 boards' state the same two targets; socs value unchanged, only its citations replaced.",
+    "identity_verified": true,
+    "term_key": "dead source flipper zero meets m5stack cardputer"
+   }
+  },
+  "resolver-4159ba53d429e79a2ec02bf0": {
+   "term": "resolver m5stack usb_serial",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-20",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3010"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "m5stack",
+    "field": "usb_serial",
+    "missing": 12,
+    "records": 20,
+    "boards": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3",
+     "m5stack-fire",
+     "m5stamp-s3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "report_date": "2026-12-20"
+   },
+   "validation": {
+    "verified_on": "2026-12-20",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "DasBrowCoder demand-work executor, run resolver-4159ba53d429e79a2ec02bf0 2026-12-20",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/ATOM%20Lite",
+     "https://docs.m5stack.com/en/core/m5stickc",
+     "https://docs.m5stack.com/en/core/m5stickc_plus",
+     "https://docs.m5stack.com/en/core/basic"
+    ],
+    "expected_ids": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3",
+     "m5stack-fire",
+     "m5stamp-s3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "notes": "m5stack x usb_serial: the docs page's one 'USB Driver' section names the driver to install; its one driver family is the bridge (FTDI -> other, CH9102 -> ch9102, ...). Dry run 2026-12-20 against the live pages: m5atom-lite, m5stick-c, m5stick-cplus ground 'other' (FTDI VCP driver), cited to their docs pages, toolchain uncorroborated (no conflict). Omitted by design: m5stack-core / m5stack-fire / m5stack-core-aws (two driver-chip versions CP2104 and CH9102), m5nanoc6 / m5stack-cores3 (state only CDC support, not Serial/JTAG), m5atoms3 / m5atoms3-lite / m5stamp-s3 / m5stick-s3 (no USB Driver section).",
+    "identity_verified": true,
+    "term_key": "resolver m5stack usb serial"
+   }
   }
  }
 }

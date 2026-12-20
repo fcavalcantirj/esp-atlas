@@ -1,0 +1,32 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-12-20",
+ "notes": [],
+ "ref": "main",
+ "repo": "altarismsx/AURA_MSX",
+ "resolved": {
+  "boards": [
+   "m5cardputer"
+  ],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "m5stack-cardputer",
+    "file": "platformio.ini",
+    "product_markers": [
+     "cardputer"
+    ]
+   },
+   "kind": "platformio",
+   "line": 10,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/altarismsx/AURA_MSX/blob/main/platformio.ini#L10"
+  }
+ ]
+}
