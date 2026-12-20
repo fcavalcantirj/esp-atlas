@@ -913,3 +913,39 @@ def test_a_clean_merge_of_a_main_commit_that_was_never_its_tip_is_adopted(repo, 
     remote = _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0]
     assert _merges_clean(repo, remote)
     assert set(_g(repo, "diff", "--name-only", f"origin/main...{remote}").split()) <= {BOARD, relay.QUEUE, relay.RECEIPTS}
+
+
+def _tree_with(repo, base, path: bytes, text: bytes) -> str:
+    """BASE's tree with PATH set to TEXT, written without a working tree (macOS refuses a name that is not UTF-8)."""
+    import os
+    env = {**os.environ, "GIT_INDEX_FILE": str(repo / ".git" / "relay-test-index")}
+    subprocess.run(["git", "read-tree", base], cwd=repo, env=env, check=True)
+    blob = subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=repo, input=text, capture_output=True,
+                          check=True).stdout.strip()
+    subprocess.run([b"git", b"update-index", b"--add", b"--cacheinfo", b"100644," + blob + b"," + path], cwd=repo,
+                   env=env, check=True)
+    tree = subprocess.run(["git", "write-tree"], cwd=repo, env=env, capture_output=True, check=True).stdout.strip()
+    os.remove(env["GIT_INDEX_FILE"])
+    return tree.decode()
+
+
+def _commit_tree(repo, tree, *parents):
+    return _g(repo, "commit-tree", tree, *[a for p in parents for a in ("-p", p)], "-m", "plumbing")
+
+
+def test_a_hand_resolved_merge_on_a_path_that_is_not_utf8_defers_and_never_crashes(repo, monkeypatch):
+    # review BLOCK of #2978 (seventh head): TIP and a main commit both add a path whose name holds byte 0xff, and the PR
+    # head resolves that conflict by hand. Replaying the merge prints the raw path; decoding it as text raised
+    # UnicodeDecodeError, and a crash stops the whole relay run, not this key only.
+    tip0, b = _open_with_a_clean_tip(repo, monkeypatch)
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+    path = b"docs/\xff.md"
+    tip = _commit_tree(repo, _tree_with(repo, tip0, path, b"tip\n"), tip0)
+    _g(repo, "update-ref", f"refs/heads/{b}", tip)
+    main = _commit_tree(repo, _tree_with(repo, "origin/main", path, b"main\n"), _g(repo, "rev-parse", "origin/main"))
+    _g(repo, "push", "-q", "origin", f"{main}:main"); _g(repo, "fetch", "-q", "origin")     # never checked out
+    resolved = _commit_tree(repo, _tree_with(repo, tip, path, b"resolved by hand\n"), tip, main)
+    _g(repo, "push", "-q", "origin", f"{resolved}:refs/heads/{b}")
+    with pytest.raises(relay.Defer, match="the remote branch is not the local tip of PR #9"):
+        _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
+    assert _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == resolved

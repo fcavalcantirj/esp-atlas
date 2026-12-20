@@ -298,9 +298,11 @@ def _with_main_merges(clone: Path, tip: str, remote: str, number) -> str:
         first, second = parents
         if second not in main_tips:
             raise refuse(f"{commit[:8]} merges a commit off main's first-parent chain")
-        clean = subprocess.run(["git", "merge-tree", "--write-tree", first, second], cwd=clone,
-                               capture_output=True, text=True)
-        if clean.returncode != 0 or clean.stdout.split()[:1] != [_git(clone, "rev-parse", f"{commit}^{{tree}}")]:
+        # bytes, not text: a conflict message names its paths raw, and a path need not be UTF-8 (review BLOCK of
+        # #2978, seventh head); only the tree id of a clean merge is read, and it is ASCII
+        clean = subprocess.run(["git", "merge-tree", "--write-tree", first, second], cwd=clone, capture_output=True)
+        if clean.returncode != 0 or \
+                clean.stdout.split()[:1] != [_git(clone, "rev-parse", f"{commit}^{{tree}}").encode()]:
             raise refuse(f"{commit[:8]} is not exactly the clean merge of its parents")
         expected_first = first
     if expected_first != tip:
