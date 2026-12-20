@@ -559,24 +559,6 @@
       "timestamp": "2026-12-13T21:01:00.010547+00:00",
       "url": "https://lilygo.cc/products/t-display-s3-amoled"
     },
-    "lilygo-t-embed": {
-      "board": "lilygo-t-embed",
-      "expires": "2026-12-20T09:00:59.710773+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "source_gated"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-13T09:00:59.710773+00:00",
-      "url": "https://lilygo.cc/products/t-embed"
-    },
     "lilygo-t-watch-s3": {
       "board": "lilygo-t-watch-s3",
       "expires": "2026-12-20T18:00:59.862481+00:00",
@@ -1037,7 +1019,7 @@
     },
     "um-tinys3": {
       "board": "um-tinys3",
-      "expires": "2026-12-20T10:00:59.650221+00:00",
+      "expires": "2026-12-27T10:00:59.754586+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -1045,7 +1027,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-13T10:00:59.650221+00:00",
+      "timestamp": "2026-12-20T10:00:59.754586+00:00",
       "url": "https://esp32s3.com/tinys3.html"
     },
     "waveshare-esp32-s3-rlcd-42": {
