@@ -28,7 +28,13 @@ Per branch, binding everything to ONE commit (TIP), exactly as RELAY v5 did, plu
      transplants the branch's own receipt and candidate onto main's pair as a merge commit (TIP2, never --force);
      R2-R7 then hold for TIP2. A conflict in any other path defers to a person. An OPEN PR already on the branch
      (any class, draft or ready) is refreshed the same way when the remote branch equals TIP (2026-12-15: #2819,
-     #2821 and #2854 opened before the day's first item merged, then conflicted in the pair and waited).
+     #2821 and #2854 opened before the day's first item merged, then conflicted in the pair and waited), or is TIP
+     plus clean merges of main and nothing else, the shape GitHub's update-branch writes: each added commit has two
+     parents, the first the commit before it (TIP at the end of the chain), the second on origin/main's first-parent
+     chain, and a tree equal to the clean merge of the two. That proves what R8 needs, that every byte it starts
+     from is TIP's or main's; it does not prove GitHub wrote the merge (git keeps no record of which commits were
+     main's tip), and need not (2026-12-19: Jr's chores retry brought #2920 up to date, the next demand merge
+     conflicted its pair, and with the remote no longer TIP nothing could refresh it).
 A failure skips that key with its reason (RELAY DEFER); nothing is pushed for it.
 
     python3 jr/relay.py --clone <exec clone> [--dry-run]      # one JSON line per key, then a summary line
@@ -41,6 +47,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -256,6 +263,53 @@ def _refreshed(clone: Path, key: str, tip: str, today: str, refresh) -> str:
     return tip2
 
 
+def _may_conflict(clone: Path, ref: str) -> bool:
+    """R8's question for a PR head it will not refresh: may the PR be conflicted? A conflict outside the pair, or a
+    merge-tree that cannot answer, is a yes (review BLOCK of #2978: it must not mask why the head was refused)."""
+    try:
+        return _pair_conflict(clone, ref)
+    except Defer:
+        return True
+
+
+def _with_main_merges(clone: Path, tip: str, remote: str, number) -> str:
+    """R8's remote when it is TIP plus clean merges of main and nothing else (the shape GitHub's update-branch, run by
+    jr/chores.py's retry, writes); Defer otherwise. Each added commit: two parents, the first the commit before it in
+    the chain (TIP at its end), the second on origin/main's first-parent chain (being reachable from main is not used:
+    a side branch main merged later is reachable too), and a tree equal to the clean merge of the two.
+    Proven: every byte of the remote is TIP's or main's, none written by hand. Not proven, and not needed: that GitHub
+    wrote the merge; git keeps no record of which commits were main's tip."""
+    def refuse(why):
+        return Defer(f"the remote branch is not the local tip of PR #{number} ({why})")
+    if not remote:
+        raise refuse("no remote branch")
+    if subprocess.run(["git", "merge-base", "--is-ancestor", tip, remote], cwd=clone).returncode != 0:
+        raise refuse("it does not hold the local tip")
+    chain = _git(clone, "rev-list", "--first-parent", f"{tip}..{remote}").split()
+    added = set(_git(clone, "rev-list", f"{tip}..{remote}", "--not", "origin/main").split())
+    if not chain or added != set(chain):
+        raise refuse("it holds commits that are neither the local tip nor main")
+    main_tips = set(_git(clone, "rev-list", "--first-parent", "origin/main").split())
+    expected_first = None
+    for commit in chain:                        # newest first
+        parents = _git(clone, "rev-list", "--parents", "-n", "1", commit).split()[1:]
+        if len(parents) != 2 or (expected_first and commit != expected_first):
+            raise refuse(f"{commit[:8]} is not a merge of main")
+        first, second = parents
+        if second not in main_tips:
+            raise refuse(f"{commit[:8]} merges a commit off main's first-parent chain")
+        # bytes, not text: a conflict message names its paths raw, and a path need not be UTF-8 (review BLOCK of
+        # #2978, seventh head); only the tree id of a clean merge is read, and it is ASCII
+        clean = subprocess.run(["git", "merge-tree", "--write-tree", first, second], cwd=clone, capture_output=True)
+        if clean.returncode != 0 or \
+                clean.stdout.split()[:1] != [_git(clone, "rev-parse", f"{commit}^{{tree}}").encode()]:
+            raise refuse(f"{commit[:8]} is not exactly the clean merge of its parents")
+        expected_first = first
+    if expected_first != tip:
+        raise refuse("its merge chain does not start at the local tip")
+    return remote
+
+
 def _push(clone: Path, branch: str, new: str, old: str | None) -> None:
     """R5's push of NEW (never --force), ls-remote must equal it, and the local branch follows. When the clone has the
     branch checked out (the delegate leaves HEAD there), ref, index and worktree move together (`merge --ff-only`):
@@ -298,12 +352,33 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
             kind = work_class(_receipt(clone, tip, key))
             readies = kind == "resolver" and opened[0].get("isDraft") is True
             out = {"key": key, "branch": branch, "kind": kind, "tip": tip, "pr": number}
-            if _pair_conflict(clone, tip):              # R8: a conflicted PR runs no workflow, ready or not
-                if _git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [tip]:
-                    raise Defer(f"the remote branch is not the local tip of PR #{number}")
+            # R8 judges the PR's head as GitHub sees it: the local tip, or the remote once it proves to be the local tip
+            # plus GitHub's clean merges of main (review BLOCK of #2978: the local tip's merge base can hold an older
+            # file than the PR head's, and report a conflict the PR does not have)
+            remote = (_git(clone, "ls-remote", "origin", f"refs/heads/{branch}").split() or [""])[0]
+            if remote and remote != tip:                # one snapshot of the PR head: the commit fetched is the one judged,
+                # read from a ref of this invocation's own, and FETCH_HEAD left alone: every other fetch in the clone
+                # writes and reads that one (review BLOCKs of #2978, fourth and fifth heads)
+                head = f"refs/relay/pr-head/{uuid.uuid4().hex}"
+                try:
+                    _git(clone, "fetch", "-q", "--no-write-fetch-head", "origin", f"+refs/heads/{branch}:{head}")
+                    remote = _git(clone, "rev-parse", head)
+                finally:
+                    _git(clone, "update-ref", "-d", head, check=False)
+            base, foreign = tip, None
+            if remote != tip:
+                try:
+                    base = _with_main_merges(clone, tip, remote, number)
+                except Defer as refused:
+                    foreign = refused
+            if foreign is not None:
+                # a remote the relay cannot vouch for is never refreshed; when it or the local tip may conflict, say why
+                if any(_may_conflict(clone, ref) for ref in (tip, remote) if ref):
+                    raise foreign
+            elif _pair_conflict(clone, base):           # R8: a conflicted PR runs no workflow, ready or not
                 if dry_run:
                     return {**out, "action": "would refresh"}
-                tip2 = _refreshed(clone, key, tip, today, refresh)
+                tip2 = _refreshed(clone, key, base, today, refresh)
                 worktree = Path(tempfile.mkdtemp()) / f"relay-{key}"
                 _git(clone, "worktree", "add", "--detach", str(worktree), tip2)
                 try:
@@ -312,7 +387,7 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
                     _git(clone, "worktree", "remove", "--force", str(worktree), check=False)
                     _git(clone, "worktree", "prune", check=False)
                 _push(clone, branch, tip2, tip)
-                out.update(tip=tip2, refreshed_from=tip)
+                out.update(tip=tip2, refreshed_from=base)
                 if not readies:
                     return {**out, "action": "refreshed"}
             if readies:

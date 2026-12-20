@@ -1,0 +1,249 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-20",
+ "notes": [],
+ "ref": "main",
+ "repo": "tutoduino/meshcaching",
+ "resolved": {
+  "boards": [
+   "heltec-wifi-lora-32-v3",
+   "lilygo-t-beam-supreme",
+   "lilygo-t-deck"
+  ],
+  "socs": [],
+  "unresolved": [
+   "heltec_t096",
+   "heltec_v3-merged",
+   "heltec_v4",
+   "heltec_v4_2-merged",
+   "heltec_v4_3-merged",
+   "heltec_v4_r8",
+   "heltec_v4_r8-merged",
+   "lilygo_t_echo",
+   "seeed-wio-tracker-l1",
+   "tbeam_supreme-merged",
+   "tdeck-merged",
+   "techo",
+   "wio_tracker_l1"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "meshcaching-heltec_t096-v1.5.0.uf2",
+    "release": "v1.5.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "heltec_t096",
+   "url": "https://github.com/tutoduino/meshcaching/releases/download/v1.5.0/meshcaching-heltec_t096-v1.5.0.uf2"
+  },
+  {
+   "extra": {
+    "asset": "meshcaching-heltec_v3-v1.5.0-merged.bin",
+    "release": "v1.5.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "heltec_v3-merged",
+   "url": "https://github.com/tutoduino/meshcaching/releases/download/v1.5.0/meshcaching-heltec_v3-v1.5.0-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "meshcaching-heltec_v4_2-v1.5.0-merged.bin",
+    "release": "v1.5.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "heltec_v4_2-merged",
+   "url": "https://github.com/tutoduino/meshcaching/releases/download/v1.5.0/meshcaching-heltec_v4_2-v1.5.0-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "meshcaching-heltec_v4_3-v1.5.0-merged.bin",
+    "release": "v1.5.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "heltec_v4_3-merged",
+   "url": "https://github.com/tutoduino/meshcaching/releases/download/v1.5.0/meshcaching-heltec_v4_3-v1.5.0-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "meshcaching-heltec_v4_r8-v1.5.0-merged.bin",
+    "release": "v1.5.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "heltec_v4_r8-merged",
+   "url": "https://github.com/tutoduino/meshcaching/releases/download/v1.5.0/meshcaching-heltec_v4_r8-v1.5.0-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "meshcaching-tbeam_supreme-v1.5.0-merged.bin",
+    "release": "v1.5.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tbeam_supreme-merged",
+   "url": "https://github.com/tutoduino/meshcaching/releases/download/v1.5.0/meshcaching-tbeam_supreme-v1.5.0-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "meshcaching-tdeck-v1.5.0-merged.bin",
+    "release": "v1.5.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tdeck-merged",
+   "url": "https://github.com/tutoduino/meshcaching/releases/download/v1.5.0/meshcaching-tdeck-v1.5.0-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "meshcaching-techo-v1.5.0.uf2",
+    "release": "v1.5.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "techo",
+   "url": "https://github.com/tutoduino/meshcaching/releases/download/v1.5.0/meshcaching-techo-v1.5.0.uf2"
+  },
+  {
+   "extra": {
+    "asset": "meshcaching-wio_tracker_l1-v1.5.0.uf2",
+    "release": "v1.5.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "wio_tracker_l1",
+   "url": "https://github.com/tutoduino/meshcaching/releases/download/v1.5.0/meshcaching-wio_tracker_l1-v1.5.0.uf2"
+  },
+  {
+   "extra": {
+    "env": "wio_tracker_l1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 35,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed-wio-tracker-l1",
+   "url": "https://github.com/tutoduino/meshcaching/blob/main/platformio.ini#L35"
+  },
+  {
+   "extra": {
+    "env": "heltec_t096",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 44,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_t096",
+   "url": "https://github.com/tutoduino/meshcaching/blob/main/platformio.ini#L44"
+  },
+  {
+   "extra": {
+    "env": "techo",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 59,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo_t_echo",
+   "url": "https://github.com/tutoduino/meshcaching/blob/main/platformio.ini#L59"
+  },
+  {
+   "extra": {
+    "env": "heltec_v3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 76,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_lora_32_V3",
+   "url": "https://github.com/tutoduino/meshcaching/blob/main/platformio.ini#L76"
+  },
+  {
+   "extra": {
+    "env": "heltec_v4_2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 84,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_v4",
+   "url": "https://github.com/tutoduino/meshcaching/blob/main/platformio.ini#L84"
+  },
+  {
+   "extra": {
+    "env": "heltec_v4_3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 97,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_v4",
+   "url": "https://github.com/tutoduino/meshcaching/blob/main/platformio.ini#L97"
+  },
+  {
+   "extra": {
+    "env": "heltec_v4_r8",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 105,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_v4_r8",
+   "url": "https://github.com/tutoduino/meshcaching/blob/main/platformio.ini#L105"
+  },
+  {
+   "extra": {
+    "env": "tbeam_supreme",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 115,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo_tbeam_supreme",
+   "url": "https://github.com/tutoduino/meshcaching/blob/main/platformio.ini#L115"
+  },
+  {
+   "extra": {
+    "env": "tdeck",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 124,
+   "rank": 2,
+   "soc": null,
+   "token": "t-deck",
+   "url": "https://github.com/tutoduino/meshcaching/blob/main/platformio.ini#L124"
+  }
+ ]
+}
