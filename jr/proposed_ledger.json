@@ -13415,6 +13415,16 @@
       "status": "rejected",
       "timestamp": "2026-12-20T14:00:59.652891+00:00"
     },
+    "espindmd": {
+      "expires": "2027-01-19T20:00:59.738773+00:00",
+      "id": "espindmd",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "niklasbhv/espindmd",
+      "repo_id": 996228861,
+      "status": "rejected",
+      "timestamp": "2026-12-20T20:00:59.738773+00:00"
+    },
     "esping": {
       "expires": "2027-01-16T08:01:00.111928+00:00",
       "id": "esping",
@@ -32413,6 +32423,16 @@
       "status": "rejected",
       "timestamp": "2026-12-15T04:00:59.689426+00:00"
     },
+    "module-3-4-lesson-34-esp32-pwm-buzzer": {
+      "expires": "2027-01-19T20:00:59.738773+00:00",
+      "id": "module-3-4-lesson-34-esp32-pwm-buzzer",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "olxtsyganchuk/module-3.4-lesson-34-esp32-pwm-buzzer",
+      "repo_id": 1504605851,
+      "status": "rejected",
+      "timestamp": "2026-12-20T20:00:59.738773+00:00"
+    },
     "module-6-1-lesson-60-rtos-leds": {
       "expires": "2027-01-10T08:00:59.607232+00:00",
       "id": "module-6-1-lesson-60-rtos-leds",
@@ -47801,6 +47821,15 @@
       "repo": "nu31hackerspace/prismo",
       "status": "rejected",
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
+    },
+    "repo-note:nuclei-software/nuclei-sdk": {
+      "expires": "2027-01-19T20:00:59.738773+00:00",
+      "id": "repo-note:nuclei-software/nuclei-sdk",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "nuclei-software/nuclei-sdk",
+      "status": "rejected",
+      "timestamp": "2026-12-20T20:00:59.738773+00:00"
     },
     "repo-note:nunawa/stick-lightmeter": {
       "expires": "2026-12-22T05:00:34.103182+00:00",
@@ -67162,6 +67191,7 @@
     "nikito7/easyhan": "repo-note:nikito7/easyhan",
     "nikito7/han-dev": "repo-note:nikito7/han-dev",
     "nikk-0712/aquamilk-detect": "aquamilk-detect",
+    "niklasbhv/espindmd": "espindmd",
     "niklasjester/camperui": "camperui",
     "nikoniko78/paperweathermain": "paperweathermain",
     "nikpesu/weatherstation": "weatherstation",
@@ -67243,6 +67273,7 @@
     "ntalekt/homeassistant": "repo-note:ntalekt/homeassistant",
     "nthnn/planet096": "repo-note:nthnn/planet096",
     "nu31hackerspace/prismo": "repo-note:nu31hackerspace/prismo",
+    "nuclei-software/nuclei-sdk": "repo-note:nuclei-software/nuclei-sdk",
     "nullbeing/magpie-buddy": "magpie-buddy",
     "nullbeing/raincity-m5stack-cores3": "raincity-m5stack-cores3",
     "nullbeing/tab5sa": "tab5sa",
@@ -67289,6 +67320,7 @@
     "olxtsyganchuk/esp32-led-modes": "esp32-led-modes",
     "olxtsyganchuk/esp32-relay-response-time": "esp32-relay-response-time",
     "olxtsyganchuk/esp32-superloop-leds": "esp32-superloop-leds",
+    "olxtsyganchuk/module-3.4-lesson-34-esp32-pwm-buzzer": "module-3-4-lesson-34-esp32-pwm-buzzer",
     "olxtsyganchuk/module-6.1-lesson-60-rtos-leds": "module-6-1-lesson-60-rtos-leds",
     "omeranha/espkeyboard": "repo-note:omeranha/espkeyboard",
     "omiya-bonsai/m5core2-vbt20-timer": "repo-note:omiya-bonsai/m5core2-vbt20-timer",
