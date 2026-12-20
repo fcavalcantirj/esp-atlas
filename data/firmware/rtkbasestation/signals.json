@@ -1,0 +1,43 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-20",
+ "notes": [],
+ "ref": "main",
+ "repo": "jangleboom/RTKBaseStation",
+ "resolved": {
+  "boards": [
+   "adafruit-huzzah32-esp32-feather"
+  ],
+  "socs": [],
+  "unresolved": [
+   "esp32thing_plus"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "esp32thing_plus",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 21,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32thing_plus",
+   "url": "https://github.com/jangleboom/RTKBaseStation/blob/main/platformio.ini#L21"
+  },
+  {
+   "extra": {
+    "env": "featheresp32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 43,
+   "rank": 2,
+   "soc": null,
+   "token": "featheresp32",
+   "url": "https://github.com/jangleboom/RTKBaseStation/blob/main/platformio.ini#L43"
+  }
+ ]
+}
