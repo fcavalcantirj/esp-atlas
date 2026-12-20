@@ -39412,14 +39412,13 @@
       "timestamp": "2026-12-17T18:01:00.425070+00:00"
     },
     "repo-note:bokunimowakaru/m5": {
-      "expired_at": "2026-12-19T05:00:59.722644+00:00",
-      "expires": "2026-12-19T05:00:32.307897+00:00",
+      "expires": "2027-01-19T21:00:59.658195+00:00",
       "id": "repo-note:bokunimowakaru/m5",
       "pr_ref": null,
       "reason": "stopword_name: 'm5' names a radio, not a firmware",
       "repo": "bokunimowakaru/m5",
-      "status": "expired",
-      "timestamp": "2026-11-19T05:00:32.307897+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T21:00:59.658195+00:00"
     },
     "repo-note:bokunimowakaru/m5s": {
       "expires": "2026-12-27T05:00:34.450928+00:00",
@@ -48174,6 +48173,15 @@
       "repo": "osrbot/mfi-qspi-forge",
       "status": "rejected",
       "timestamp": "2026-11-29T21:00:33.353524+00:00"
+    },
+    "repo-note:osrdesign/raoul": {
+      "expires": "2027-01-19T21:00:59.658195+00:00",
+      "id": "repo-note:osrdesign/raoul",
+      "pr_ref": null,
+      "reason": "chip_family_mismatch: repo names ['esp32-s3'], but board 'm5stack-core2' is esp32",
+      "repo": "osrdesign/raoul",
+      "status": "rejected",
+      "timestamp": "2026-12-20T21:00:59.658195+00:00"
     },
     "repo-note:outandback/meshtripwire": {
       "expires": "2026-12-25T10:00:33.219895+00:00",
@@ -67369,6 +67377,7 @@
     "osptek/devboard-esp32p4c5_module": "repo-note:osptek/devboard-esp32p4c5_module",
     "osptek/esp32-p4c5-core-board": "repo-note:osptek/esp32-p4c5-core-board",
     "osrbot/mfi-qspi-forge": "repo-note:osrbot/mfi-qspi-forge",
+    "osrdesign/raoul": "repo-note:osrdesign/raoul",
     "othex-labs/archy-radio": "archy-radio",
     "ottes42/esp32-gps-cartracker": "esp32-gps-cartracker",
     "oudsemam/now_playing_in_theaters": "now-playing-in-theaters",
