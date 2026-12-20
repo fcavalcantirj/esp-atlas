@@ -302,7 +302,7 @@
     },
     "elecrow-crowpanel-esp32-s3-579-epaper": {
       "board": "elecrow-crowpanel-esp32-s3-579-epaper",
-      "expires": "2026-12-19T18:01:00.177086+00:00",
+      "expires": "2026-12-26T20:01:00.918455+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -315,7 +315,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T18:01:00.177086+00:00",
+      "timestamp": "2026-12-19T20:01:00.918455+00:00",
       "url": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_5.79-inch_HMI_Display.html"
     },
     "firebeetle-2-esp32-c6": {
@@ -501,7 +501,7 @@
     },
     "heltec-wireless-tracker": {
       "board": "heltec-wireless-tracker",
-      "expires": "2026-12-19T23:00:59.644176+00:00",
+      "expires": "2026-12-27T00:01:04.424137+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -509,25 +509,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T23:00:59.644176+00:00",
+      "timestamp": "2026-12-20T00:01:04.424137+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wireless_tracker/index.html"
-    },
-    "lilygo-t-beam": {
-      "board": "lilygo-t-beam",
-      "expires": "2026-12-19T23:00:59.644176+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T23:00:59.644176+00:00",
-      "url": "https://lilygo.cc/products/t-beam"
     },
     "lilygo-t-beam-supreme": {
       "board": "lilygo-t-beam-supreme",
-      "expires": "2026-12-19T23:00:59.644176+00:00",
+      "expires": "2026-12-27T00:01:04.424137+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -538,7 +525,7 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-12-12T23:00:59.644176+00:00",
+      "timestamp": "2026-12-20T00:01:04.424137+00:00",
       "url": null
     },
     "lilygo-t-deck": {
@@ -711,32 +698,6 @@
       "timestamp": "2026-12-13T19:01:00.143804+00:00",
       "url": "https://www.wemos.cc/en/latest/c3/c3_mini.html"
     },
-    "lolin-d32": {
-      "board": "lolin-d32",
-      "expires": "2026-12-19T21:00:59.731485+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T21:00:59.731485+00:00",
-      "url": "https://www.wemos.cc/en/latest/d32/d32.html"
-    },
-    "lolin-d32-pro": {
-      "board": "lolin-d32-pro",
-      "expires": "2026-12-19T21:00:59.731485+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T21:00:59.731485+00:00",
-      "url": "https://www.wemos.cc/en/latest/d32/d32_pro.html"
-    },
     "lolin-s2-mini": {
       "board": "lolin-s2-mini",
       "expires": "2026-12-21T07:01:01.193880+00:00",
@@ -785,60 +746,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-14T07:01:01.193880+00:00",
       "url": "https://www.wemos.cc/en/latest/s3/s3_mini.html"
-    },
-    "m5atom-lite": {
-      "board": "m5atom-lite",
-      "expires": "2026-12-20T00:00:59.863244+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-13T00:00:59.863244+00:00",
-      "url": "https://docs.m5stack.com/en/core/ATOM%20Lite"
-    },
-    "m5atoms3": {
-      "board": "m5atoms3",
-      "expires": "2026-12-20T00:00:59.863244+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        },
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "corroboration_only",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-13T00:00:59.863244+00:00",
-      "url": "https://docs.m5stack.com/en/core/AtomS3"
-    },
-    "m5atoms3-lite": {
-      "board": "m5atoms3-lite",
-      "expires": "2026-12-20T00:00:59.863244+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "no_pattern_match"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-13T00:00:59.863244+00:00",
-      "url": "https://docs.m5stack.com/en/core/AtomS3%20Lite"
     },
     "m5stack-core": {
       "board": "m5stack-core",
@@ -1001,7 +908,7 @@
     },
     "m5stick-s3": {
       "board": "m5stick-s3",
-      "expires": "2026-12-19T19:01:00.156620+00:00",
+      "expires": "2026-12-26T19:01:00.259246+00:00",
       "field_reasons": {
         "usb_serial": {
           "boards_txt": "no_board_key",
@@ -1010,7 +917,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T19:01:00.156620+00:00",
+      "timestamp": "2026-12-19T19:01:00.259246+00:00",
       "url": "https://docs.m5stack.com/en/core/StickS3"
     },
     "romeo-esp32-s3": {
@@ -1201,7 +1108,7 @@
     },
     "xiao-esp32c3": {
       "board": "xiao-esp32c3",
-      "expires": "2026-12-19T18:01:00.177086+00:00",
+      "expires": "2026-12-26T21:00:59.624176+00:00",
       "field_reasons": {
         "usb_serial": {
           "boards_txt": "no_pattern_match",
@@ -1210,12 +1117,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T18:01:00.177086+00:00",
+      "timestamp": "2026-12-19T21:00:59.624176+00:00",
       "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/"
     },
     "xiao-esp32c5": {
       "board": "xiao-esp32c5",
-      "expires": "2026-12-19T18:01:00.177086+00:00",
+      "expires": "2026-12-26T22:01:00.342983+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -1228,12 +1135,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T18:01:00.177086+00:00",
+      "timestamp": "2026-12-19T22:01:00.342983+00:00",
       "url": "https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/"
     },
     "xiao-esp32c6": {
       "board": "xiao-esp32c6",
-      "expires": "2026-12-19T20:00:59.743839+00:00",
+      "expires": "2026-12-26T22:01:00.342983+00:00",
       "field_reasons": {
         "usb_serial": {
           "boards_txt": "field_absent",
@@ -1242,12 +1149,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T20:00:59.743839+00:00",
+      "timestamp": "2026-12-19T22:01:00.342983+00:00",
       "url": "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/"
     },
     "xiao-esp32s3": {
       "board": "xiao-esp32s3",
-      "expires": "2026-12-19T20:00:59.743839+00:00",
+      "expires": "2026-12-26T23:00:59.612654+00:00",
       "field_reasons": {
         "usb_serial": {
           "boards_txt": "no_pattern_match",
@@ -1256,12 +1163,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T20:00:59.743839+00:00",
+      "timestamp": "2026-12-19T23:00:59.612654+00:00",
       "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
     },
     "xiao-esp32s3-sense": {
       "board": "xiao-esp32s3-sense",
-      "expires": "2026-12-19T20:00:59.743839+00:00",
+      "expires": "2026-12-26T23:00:59.612654+00:00",
       "field_reasons": {
         "usb_serial": {
           "boards_txt": "no_board_key",
@@ -1270,7 +1177,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-12T20:00:59.743839+00:00",
+      "timestamp": "2026-12-19T23:00:59.612654+00:00",
       "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
     }
   }
