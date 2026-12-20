@@ -29,11 +29,12 @@ Per branch, binding everything to ONE commit (TIP), exactly as RELAY v5 did, plu
      R2-R7 then hold for TIP2. A conflict in any other path defers to a person. An OPEN PR already on the branch
      (any class, draft or ready) is refreshed the same way when the remote branch equals TIP (2026-12-15: #2819,
      #2821 and #2854 opened before the day's first item merged, then conflicted in the pair and waited), or is TIP
-     plus GitHub's update-branch merges of main and nothing else: each added commit has two parents, the first the
-     commit before it (TIP at the end of the chain), the second a commit that was main's tip (on origin/main's
-     first-parent chain), and a tree equal to the clean merge
-     of the two (2026-12-19: Jr's chores retry brought #2920 up to date, the next demand merge conflicted its pair,
-     and with the remote no longer TIP nothing could refresh it).
+     plus clean merges of main and nothing else, the shape GitHub's update-branch writes: each added commit has two
+     parents, the first the commit before it (TIP at the end of the chain), the second on origin/main's first-parent
+     chain, and a tree equal to the clean merge of the two. That proves what R8 needs, that every byte it starts
+     from is TIP's or main's; it does not prove GitHub wrote the merge (git keeps no record of which commits were
+     main's tip), and need not (2026-12-19: Jr's chores retry brought #2920 up to date, the next demand merge
+     conflicted its pair, and with the remote no longer TIP nothing could refresh it).
 A failure skips that key with its reason (RELAY DEFER); nothing is pushed for it.
 
     python3 jr/relay.py --clone <exec clone> [--dry-run]      # one JSON line per key, then a summary line
@@ -272,11 +273,12 @@ def _may_conflict(clone: Path, ref: str) -> bool:
 
 
 def _with_main_merges(clone: Path, tip: str, remote: str, number) -> str:
-    """R8's remote when it is TIP plus GitHub's update-branch merges of main (jr/chores.py's retry) and nothing else;
-    Defer otherwise. Each added commit: two parents, the first the commit before it in the chain (TIP at its end), the
-    second a commit that was main's tip (on origin/main's first-parent chain: reachable is not enough, a side branch
-    main merged later is reachable too), and a tree equal to the clean merge of the two, so not one byte was written
-    by hand."""
+    """R8's remote when it is TIP plus clean merges of main and nothing else (the shape GitHub's update-branch, run by
+    jr/chores.py's retry, writes); Defer otherwise. Each added commit: two parents, the first the commit before it in
+    the chain (TIP at its end), the second on origin/main's first-parent chain (being reachable from main is not used:
+    a side branch main merged later is reachable too), and a tree equal to the clean merge of the two.
+    Proven: every byte of the remote is TIP's or main's, none written by hand. Not proven, and not needed: that GitHub
+    wrote the merge; git keeps no record of which commits were main's tip."""
     def refuse(why):
         return Defer(f"the remote branch is not the local tip of PR #{number} ({why})")
     if not remote:
@@ -295,7 +297,7 @@ def _with_main_merges(clone: Path, tip: str, remote: str, number) -> str:
             raise refuse(f"{commit[:8]} is not a merge of main")
         first, second = parents
         if second not in main_tips:
-            raise refuse(f"{commit[:8]} merges a commit that was never main's tip")
+            raise refuse(f"{commit[:8]} merges a commit off main's first-parent chain")
         clean = subprocess.run(["git", "merge-tree", "--write-tree", first, second], cwd=clone,
                                capture_output=True, text=True)
         if clean.returncode != 0 or clean.stdout.split()[:1] != [_git(clone, "rev-parse", f"{commit}^{{tree}}")]:

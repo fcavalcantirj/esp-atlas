@@ -895,3 +895,21 @@ def test_reading_the_pr_head_leaves_fetch_head_as_the_last_other_fetch_wrote_it(
     assert _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), dry_run=True, refresh=_in_process_refresh)["action"] == \
         "would refresh"
     assert (repo / ".git" / "FETCH_HEAD").read_text() == before
+
+
+def test_a_clean_merge_of_a_main_commit_that_was_never_its_tip_is_adopted(repo, monkeypatch):
+    # review BLOCK of #2978 (sixth head): main moves A -> S1 -> S2 in one push, so S1 was never its tip, and the PR holds
+    # a clean merge of S1. Git cannot tell that from a merge GitHub wrote, and need not: every byte is the tip's or
+    # main's. R8 refreshes it, on purpose.
+    tip, b = _open_with_a_clean_tip(repo, monkeypatch)
+    s1 = _commit_on(repo, "origin/main", "main: an unrelated file", other="x\n")
+    merged = _github_merge(repo, tip, s1, b)
+    _g(repo, "push", "-q", "origin", f"{merged}:refs/heads/{b}")
+    _g(repo, "update-ref", "refs/remotes/origin/main", s1)                  # S2 is committed on S1 and pushed with it
+    _main_moves(repo, other=RKEY)
+    assert _g(repo, "rev-parse", "origin/main^") == s1 and not _merges_clean(repo, merged)
+    r = _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
+    assert r["action"] == "refreshed" and r["refreshed_from"] == merged
+    remote = _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0]
+    assert _merges_clean(repo, remote)
+    assert set(_g(repo, "diff", "--name-only", f"origin/main...{remote}").split()) <= {BOARD, relay.QUEUE, relay.RECEIPTS}

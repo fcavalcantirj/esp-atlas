@@ -290,9 +290,10 @@ defers to a person. An OPEN PR already on the branch, of any class, draft or rea
 only when the remote branch still equals the local tip: the launcher relays each item right after its run, so the
 second item's PR opens before the first merges, and that merge conflicts it (2026-12-14/15: #2819, #2821 and #2854
 waited with only the Vercel check, all three conflicting in `research-queue.json` alone). The one other remote it
-refreshes is the local tip plus GitHub's update-branch merges of main and nothing else (each added commit has two
-parents, the first the commit before it, ending at the local tip, the second a commit that was main's tip, on origin/main's first-parent chain, and a tree equal to the
-clean merge of the two): Jr's chores retry brings a demand PR behind main up to date that way, and when the next
+refreshes is the local tip plus clean merges of main and nothing else, the shape GitHub's update-branch writes (each
+added commit has two parents, the first the commit before it, ending at the local tip, the second on origin/main's
+first-parent chain, and a tree equal to the clean merge of the two). That proves every byte the refresh starts from is
+the local tip's or main's; it does not prove GitHub wrote the merge, and need not. Jr's chores retry brings a demand PR behind main up to date that way, and when the next
 demand merge then conflicted its pair, the relay deferred forever and the chores retry cannot update a conflicted
 branch (2026-12-19: #2920; acceptance `jr/test_relay.py`). The push disarms any
 auto-merge queued for the old head and the demand canary judges the new one; a closed or merged PR is never touched.
