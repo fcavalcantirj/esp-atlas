@@ -238,24 +238,6 @@
       "timestamp": "2026-12-14T17:00:59.757632+00:00",
       "url": "https://learn.adafruit.com/adafruit-sparkle-motion-stick"
     },
-    "beetle-esp32-c3": {
-      "board": "beetle-esp32-c3",
-      "expires": "2026-12-20T07:01:00.023124+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        },
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "no_pattern_match",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-13T07:01:00.023124+00:00",
-      "url": "https://wiki.dfrobot.com/dfr0868"
-    },
     "beetle-esp32-c6": {
       "board": "beetle-esp32-c6",
       "expires": "2026-12-21T12:00:59.723216+00:00",
@@ -680,6 +662,19 @@
       "timestamp": "2026-12-20T01:00:59.706526+00:00",
       "url": "https://www.wemos.cc/en/latest/d32/d32.html"
     },
+    "lolin-d32-pro": {
+      "board": "lolin-d32-pro",
+      "expires": "2026-12-27T07:01:00.168213+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-20T07:01:00.168213+00:00",
+      "url": "https://www.wemos.cc/en/latest/d32/d32_pro.html"
+    },
     "lolin-s2-mini": {
       "board": "lolin-s2-mini",
       "expires": "2026-12-21T07:01:01.193880+00:00",
@@ -1070,24 +1065,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-13T10:00:59.650221+00:00",
       "url": "https://esp32s3.com/tinys3.html"
-    },
-    "waveshare-esp32-s3-rlcd-42": {
-      "board": "waveshare-esp32-s3-rlcd-42",
-      "expires": "2026-12-20T06:01:00.438248+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "source_gated"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-13T06:01:00.438248+00:00",
-      "url": "https://docs.waveshare.com/ESP32-S3-RLCD-4.2"
     },
     "waveshare-esp32-s3-touch-lcd-349": {
       "board": "waveshare-esp32-s3-touch-lcd-349",
