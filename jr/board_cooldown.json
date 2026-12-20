@@ -563,24 +563,6 @@
       "timestamp": "2026-12-20T16:00:59.590603+00:00",
       "url": "https://lilygo.cc/products/t-display-s3"
     },
-    "lilygo-t-display-s3-amoled": {
-      "board": "lilygo-t-display-s3-amoled",
-      "expires": "2026-12-20T21:01:00.010547+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "no_pattern_match"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "source_gated"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-13T21:01:00.010547+00:00",
-      "url": "https://lilygo.cc/products/t-display-s3-amoled"
-    },
     "lilygo-t-dongle-s3": {
       "board": "lilygo-t-dongle-s3",
       "expires": "2026-12-27T11:00:59.672142+00:00",
@@ -1054,7 +1036,7 @@
     },
     "um-nanos3": {
       "board": "um-nanos3",
-      "expires": "2026-12-20T23:00:59.693849+00:00",
+      "expires": "2026-12-27T23:00:59.738325+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -1062,12 +1044,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-13T23:00:59.693849+00:00",
+      "timestamp": "2026-12-20T23:00:59.738325+00:00",
       "url": "https://esp32s3.com/nanos3.html"
     },
     "um-pros3": {
       "board": "um-pros3",
-      "expires": "2026-12-20T22:00:59.787970+00:00",
+      "expires": "2026-12-27T23:00:59.738325+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
@@ -1075,7 +1057,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-13T22:00:59.787970+00:00",
+      "timestamp": "2026-12-20T23:00:59.738325+00:00",
       "url": "https://esp32s3.com/pros3.html"
     },
     "um-tinys3": {
