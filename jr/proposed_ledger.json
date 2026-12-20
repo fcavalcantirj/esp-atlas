@@ -10872,13 +10872,12 @@
       "timestamp": "2026-12-15T02:00:59.845388+00:00"
     },
     "esp32-hellowifi": {
-      "expired_at": "2026-12-19T09:00:59.920287+00:00",
-      "expires": "2026-12-19T09:00:33.766355+00:00",
+      "expires": "2027-01-19T00:01:04.424137+00:00",
       "id": "esp32-hellowifi",
       "pr_ref": null,
       "repo": "m1k0s/esp32-hellowifi",
-      "status": "expired",
-      "timestamp": "2026-11-19T09:00:33.766355+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-20T00:01:04.424137+00:00"
     },
     "esp32-heltec-wireless-stick-v3-i2c-spi-i": {
       "expires": "2027-01-20T09:02:35+00:00",
@@ -31223,6 +31222,14 @@
       "status": "merged",
       "timestamp": "2026-11-19T03:00:32.057965+00:00"
     },
+    "microhamclock": {
+      "expires": "2027-01-19T00:01:04.424137+00:00",
+      "id": "microhamclock",
+      "pr_ref": null,
+      "repo": "holyszewski/microhamclock",
+      "status": "seen",
+      "timestamp": "2026-12-20T00:01:04.424137+00:00"
+    },
     "micromod-esp32-processor": {
       "expires": "2027-01-13T13:01:00.163032+00:00",
       "id": "micromod-esp32-processor",
@@ -39924,14 +39931,13 @@
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
     },
     "repo-note:dmoibm/lorawan_bme280_thp": {
-      "expired_at": "2026-12-19T09:00:59.920287+00:00",
-      "expires": "2026-12-19T09:00:33.766355+00:00",
+      "expires": "2027-01-19T00:01:04.424137+00:00",
       "id": "repo-note:dmoibm/lorawan_bme280_thp",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "dmoibm/lorawan_bme280_thp",
-      "status": "expired",
-      "timestamp": "2026-11-19T09:00:33.766355+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T00:01:04.424137+00:00"
     },
     "repo-note:doitintl/dci-cli": {
       "expires": "2026-12-31T22:00:32.993650+00:00",
@@ -41316,14 +41322,13 @@
       "timestamp": "2026-12-17T05:00:59.558655+00:00"
     },
     "repo-note:funpythonec/upylora": {
-      "expired_at": "2026-12-19T09:00:59.920287+00:00",
-      "expires": "2026-12-19T09:00:33.766355+00:00",
+      "expires": "2027-01-19T00:01:04.424137+00:00",
       "id": "repo-note:funpythonec/upylora",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "funpythonec/upylora",
-      "status": "expired",
-      "timestamp": "2026-11-19T09:00:33.766355+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T00:01:04.424137+00:00"
     },
     "repo-note:gabrielprat/jellyfin-ambilight": {
       "expires": "2026-12-28T10:00:33.393246+00:00",
@@ -42977,14 +42982,13 @@
       "timestamp": "2026-12-01T22:00:32.993650+00:00"
     },
     "repo-note:javierre/nodemcu": {
-      "expired_at": "2026-12-19T09:00:59.920287+00:00",
-      "expires": "2026-12-19T09:00:33.766355+00:00",
+      "expires": "2027-01-19T00:01:04.424137+00:00",
       "id": "repo-note:javierre/nodemcu",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "javierre/nodemcu",
-      "status": "expired",
-      "timestamp": "2026-11-19T09:00:33.766355+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T00:01:04.424137+00:00"
     },
     "repo-note:jaychugstein/beacon-buddies": {
       "expires": "2027-01-18T17:00:59.740265+00:00",
@@ -44851,14 +44855,13 @@
       "timestamp": "2026-12-01T03:00:34.101821+00:00"
     },
     "repo-note:lorawahnsinn/lorakastl": {
-      "expired_at": "2026-12-19T09:00:59.920287+00:00",
-      "expires": "2026-12-19T09:00:33.766355+00:00",
+      "expires": "2027-01-19T00:01:04.424137+00:00",
       "id": "repo-note:lorawahnsinn/lorakastl",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "lorawahnsinn/lorakastl",
-      "status": "expired",
-      "timestamp": "2026-11-19T09:00:33.766355+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T00:01:04.424137+00:00"
     },
     "repo-note:lorenzwolf/crab-puck": {
       "expired_at": "2026-12-18T08:00:59.877265+00:00",
@@ -46921,14 +46924,13 @@
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
     "repo-note:nuto/loratemperaturesensor": {
-      "expired_at": "2026-12-19T09:00:59.920287+00:00",
-      "expires": "2026-12-19T09:00:33.766355+00:00",
+      "expires": "2027-01-19T00:01:04.424137+00:00",
       "id": "repo-note:nuto/loratemperaturesensor",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "nuto/loratemperaturesensor",
-      "status": "expired",
-      "timestamp": "2026-11-19T09:00:33.766355+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T00:01:04.424137+00:00"
     },
     "repo-note:nvmedeiros/module3sjnm": {
       "expires": "2027-01-17T23:00:59.637658+00:00",
@@ -47996,14 +47998,13 @@
       "timestamp": "2026-11-30T19:00:35.656954+00:00"
     },
     "repo-note:projectsape/ape-firmware-center": {
-      "expired_at": "2026-12-19T09:00:59.920287+00:00",
-      "expires": "2026-12-19T09:00:33.766355+00:00",
+      "expires": "2027-01-19T00:01:04.424137+00:00",
       "id": "repo-note:projectsape/ape-firmware-center",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "projectsape/ape-firmware-center",
-      "status": "expired",
-      "timestamp": "2026-11-19T09:00:33.766355+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T00:01:04.424137+00:00"
     },
     "repo-note:pschatzmann/arduino-audio-tools": {
       "expires": "2026-12-27T15:00:34.482789+00:00",
@@ -52423,14 +52424,13 @@
       "timestamp": "2026-12-18T23:00:59.637658+00:00"
     },
     "repo-note:vhuynen/cubecell-ab01-lorawan-helium-rain-gauge": {
-      "expired_at": "2026-12-18T09:01:00.054486+00:00",
-      "expires": "2026-12-18T09:00:32.863482+00:00",
+      "expires": "2027-01-19T00:01:04.424137+00:00",
       "id": "repo-note:vhuynen/cubecell-ab01-lorawan-helium-rain-gauge",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "vhuynen/cubecell-ab01-lorawan-helium-rain-gauge",
-      "status": "expired",
-      "timestamp": "2026-11-18T09:00:32.863482+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T00:01:04.424137+00:00"
     },
     "repo-note:vicky250290/esp32-arduino-core3-examples": {
       "expires": "2026-12-22T04:00:33.436471+00:00",
@@ -59987,6 +59987,14 @@
       "status": "rejected",
       "timestamp": "2026-12-14T19:01:00.331277+00:00"
     },
+    "weatherstation2meshtastic": {
+      "expires": "2027-01-19T00:01:04.424137+00:00",
+      "id": "weatherstation2meshtastic",
+      "pr_ref": null,
+      "repo": "iz0kew/weatherstation2meshtastic",
+      "status": "seen",
+      "timestamp": "2026-12-20T00:01:04.424137+00:00"
+    },
     "web-browser-cardputer-adv": {
       "expired_at": "2026-11-05T19:01:17.341039+00:00",
       "expires": "2026-11-05T17:47:57.745208+00:00",
@@ -63474,7 +63482,7 @@
     "hogster/bps": "repo-note:hogster/bps",
     "hogu-dev/diy-wol-panel-esp32": "repo-note:hogu-dev/diy-wol-panel-esp32",
     "hogworxslabs/heron_squawk": "repo-note:hogworxslabs/heron_squawk",
-    "holyszewski/microhamclock": "repo-note:holyszewski/microhamclock",
+    "holyszewski/microhamclock": "microhamclock",
     "home-controls/stick-bridge": "repo-note:home-controls/stick-bridge",
     "homeaccessorykid/lcm4esp32": "repo-note:homeaccessorykid/lcm4esp32",
     "homertrix/meshtastic-tdisplay-p4": "meshtastic-tdisplay-p4",
@@ -63651,7 +63659,7 @@
     "ixy05/homespan-d5evo-gate": "repo-note:ixy05/homespan-d5evo-gate",
     "ixy05/homespan-garage": "repo-note:ixy05/homespan-garage",
     "iyotee/esp32xcam-rtsp": "esp32xcam-rtsp",
-    "iz0kew/weatherstation2meshtastic": "repo-note:iz0kew/weatherstation2meshtastic",
+    "iz0kew/weatherstation2meshtastic": "weatherstation2meshtastic",
     "j15marti/stackchan-gpt": "stackchan-gpt",
     "jaapp/smart-grind-by-weight": "smart-grind-by-weight",
     "jabrena/juno": "juno",
