@@ -4077,13 +4077,12 @@
       "timestamp": "2026-12-05T03:01:01.081098+00:00"
     },
     "bus-feed": {
-      "expired_at": "2026-12-19T16:00:59.800180+00:00",
-      "expires": "2026-12-19T16:00:34.301043+00:00",
+      "expires": "2027-01-19T07:01:00.168213+00:00",
       "id": "bus-feed",
       "pr_ref": null,
       "repo": "lucahinrichs/bus-feed",
-      "status": "expired",
-      "timestamp": "2026-11-19T16:00:34.301043+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-20T07:01:00.168213+00:00"
     },
     "bus-pirate-cardputer-adv-deepseek": {
       "expired_at": "2026-11-07T17:01:02.416158+00:00",
@@ -7265,13 +7264,12 @@
       "timestamp": "2026-11-19T16:00:34.301043+00:00"
     },
     "crowpanel-5-79-scd41": {
-      "expired_at": "2026-12-19T16:00:59.800180+00:00",
-      "expires": "2026-12-19T16:00:34.301043+00:00",
+      "expires": "2027-01-19T07:01:00.168213+00:00",
       "id": "crowpanel-5-79-scd41",
       "pr_ref": null,
       "repo": "cubic9com/crowpanel-5.79_scd41",
-      "status": "expired",
-      "timestamp": "2026-11-19T16:00:34.301043+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-20T07:01:00.168213+00:00"
     },
     "crowpanel-ai-assistant": {
       "expires": "2027-01-19T01:00:59.706526+00:00",
@@ -7294,13 +7292,12 @@
       "timestamp": "2026-12-15T22:00:59.689219+00:00"
     },
     "crowpanel7-kids-games": {
-      "expired_at": "2026-12-19T16:00:59.800180+00:00",
-      "expires": "2026-12-19T16:00:34.301043+00:00",
+      "expires": "2027-01-19T07:01:00.168213+00:00",
       "id": "crowpanel7-kids-games",
       "pr_ref": null,
       "repo": "mein9/crowpanel7-kids-games",
-      "status": "expired",
-      "timestamp": "2026-11-19T16:00:34.301043+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-20T07:01:00.168213+00:00"
     },
     "crptvfplayer-carputer-videoplayer": {
       "expired_at": "2026-11-05T19:01:17.341039+00:00",
@@ -41900,14 +41897,13 @@
       "timestamp": "2026-12-12T12:00:59.780652+00:00"
     },
     "repo-note:gofjhmakit/kitchengadget8000": {
-      "expired_at": "2026-12-19T16:00:59.800180+00:00",
-      "expires": "2026-12-19T16:00:34.301043+00:00",
+      "expires": "2027-01-19T07:01:00.168213+00:00",
       "id": "repo-note:gofjhmakit/kitchengadget8000",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "gofjhmakit/kitchengadget8000",
-      "status": "expired",
-      "timestamp": "2026-11-19T16:00:34.301043+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T07:01:00.168213+00:00"
     },
     "repo-note:golioth/golioth-zephyr-sdk": {
       "expires": "2027-02-26T19:00:38.217334+00:00",
@@ -44371,24 +44367,22 @@
       "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
     "repo-note:kiwibryn/fieldgateway.lora.duinoclientco2": {
-      "expired_at": "2026-12-19T16:00:59.800180+00:00",
-      "expires": "2026-12-19T16:00:34.301043+00:00",
+      "expires": "2027-01-19T07:01:00.168213+00:00",
       "id": "repo-note:kiwibryn/fieldgateway.lora.duinoclientco2",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "kiwibryn/fieldgateway.lora.duinoclientco2",
-      "status": "expired",
-      "timestamp": "2026-11-19T16:00:34.301043+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T07:01:00.168213+00:00"
     },
     "repo-note:kiwibryn/fieldgateway.lora.duinoclientuv": {
-      "expired_at": "2026-12-19T16:00:59.800180+00:00",
-      "expires": "2026-12-19T16:00:34.301043+00:00",
+      "expires": "2027-01-19T07:01:00.168213+00:00",
       "id": "repo-note:kiwibryn/fieldgateway.lora.duinoclientuv",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "kiwibryn/fieldgateway.lora.duinoclientuv",
-      "status": "expired",
-      "timestamp": "2026-11-19T16:00:34.301043+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T07:01:00.168213+00:00"
     },
     "repo-note:kiwibryn/fieldgateway.lora.netduinoclient": {
       "expires": "2027-01-18T07:00:59.795892+00:00",
@@ -45087,14 +45081,13 @@
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "repo-note:loiseaucreatif/datacrow": {
-      "expired_at": "2026-12-19T16:00:59.800180+00:00",
-      "expires": "2026-12-19T16:00:34.301043+00:00",
+      "expires": "2027-01-19T07:01:00.168213+00:00",
       "id": "repo-note:loiseaucreatif/datacrow",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "loiseaucreatif/datacrow",
-      "status": "expired",
-      "timestamp": "2026-11-19T16:00:34.301043+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T07:01:00.168213+00:00"
     },
     "repo-note:lokutor-ai/oido": {
       "expires": "2027-01-04T08:00:59.383858+00:00",
@@ -48312,6 +48305,15 @@
       "status": "rejected",
       "timestamp": "2026-12-05T10:00:59.614013+00:00"
     },
+    "repo-note:punitaka/release_301.pitower-gen-2-nvme-raid1-": {
+      "expires": "2027-01-19T07:01:00.168213+00:00",
+      "id": "repo-note:punitaka/release_301.pitower-gen-2-nvme-raid1-",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "punitaka/release_301.pitower-gen-2-nvme-raid1-",
+      "status": "rejected",
+      "timestamp": "2026-12-20T07:01:00.168213+00:00"
+    },
     "repo-note:qeteshpony/doorbell2thread": {
       "expires": "2027-01-10T13:00:59.839258+00:00",
       "id": "repo-note:qeteshpony/doorbell2thread",
@@ -49921,14 +49923,13 @@
       "timestamp": "2026-12-12T16:00:59.636599+00:00"
     },
     "repo-note:silent-brad/gol_esp32_nim": {
-      "expired_at": "2026-12-19T16:00:59.800180+00:00",
-      "expires": "2026-12-19T16:00:34.301043+00:00",
+      "expires": "2027-01-19T07:01:00.168213+00:00",
       "id": "repo-note:silent-brad/gol_esp32_nim",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "silent-brad/gol_esp32_nim",
-      "status": "expired",
-      "timestamp": "2026-11-19T16:00:34.301043+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T07:01:00.168213+00:00"
     },
     "repo-note:siliconlabssoftware/arduino": {
       "expires": "2027-01-17T13:00:59.658020+00:00",
@@ -54021,6 +54022,16 @@
       "repo_id": 1208838238,
       "status": "rejected",
       "timestamp": "2026-12-14T20:00:59.691790+00:00"
+    },
+    "rfid-tag-n-track": {
+      "expires": "2027-01-19T07:01:00.168213+00:00",
+      "id": "rfid-tag-n-track",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "nsputnik/rfid-tag-n-track",
+      "repo_id": 1494697977,
+      "status": "rejected",
+      "timestamp": "2026-12-20T07:01:00.168213+00:00"
     },
     "rfindex": {
       "expires": "2027-01-13T10:01:02.595331+00:00",
@@ -66302,6 +66313,7 @@
     "ns96/m5corevumix": "repo-note:ns96/m5corevumix",
     "nsagot/epaperlibrary": "repo-note:nsagot/epaperlibrary",
     "nsm-barii/bluehound": "repo-note:nsm-barii/bluehound",
+    "nsputnik/rfid-tag-n-track": "rfid-tag-n-track",
     "ntalekt/homeassistant": "repo-note:ntalekt/homeassistant",
     "nthnn/planet096": "repo-note:nthnn/planet096",
     "nu31hackerspace/prismo": "repo-note:nu31hackerspace/prismo",
@@ -66650,6 +66662,7 @@
     "pubnub/pubnub-mqtt-gate-esp32-iot": "repo-note:pubnub/pubnub-mqtt-gate-esp32-iot",
     "pulpyyyy/zigcreate-ota": "repo-note:pulpyyyy/zigcreate-ota",
     "pulpyyyy/zigvindriktning-ota": "repo-note:pulpyyyy/zigvindriktning-ota",
+    "punitaka/release_301.pitower-gen-2-nvme-raid1-": "repo-note:punitaka/release_301.pitower-gen-2-nvme-raid1-",
     "pupuchan1/pupucharm": "pupucharm",
     "purplxhazee/purplx-": "purplx",
     "putunanda/wican-id": "wican-id",
