@@ -4758,6 +4758,12 @@
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
     "cardputer-adv-g850": {
+      "aliases": [
+        {
+          "id": "cardputer-adv-g850",
+          "repo": "sipjjeo/cardputer-g850"
+        }
+      ],
       "expires": "2027-01-17T08:00:59.877265+00:00",
       "id": "cardputer-adv-g850",
       "pr_ref": null,
@@ -14256,6 +14262,16 @@
       "repo_id": 1457287926,
       "status": "rejected",
       "timestamp": "2026-12-16T03:00:59.786583+00:00"
+    },
+    "fritillo": {
+      "expires": "2027-01-19T08:00:59.683047+00:00",
+      "id": "fritillo",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "doncuppjr/fritillo",
+      "repo_id": 1503987028,
+      "status": "rejected",
+      "timestamp": "2026-12-20T08:00:59.683047+00:00"
     },
     "fritzgate": {
       "expires": "2027-01-15T13:00:59.856103+00:00",
@@ -24027,6 +24043,33 @@
       "status": "rejected",
       "timestamp": "2026-12-19T07:00:59.795892+00:00"
     },
+    "launcher-2127686981952253954": {
+      "expires": "2027-03-20T08:00:59.683047+00:00",
+      "id": "launcher-2127686981952253954",
+      "pr_ref": null,
+      "reason": "owner_missing: owner not on GitHub (jcomsakurai); gh: Validation Failed (HTTP 422)",
+      "repo": "launcher:2127686981952253954",
+      "status": "rejected",
+      "timestamp": "2026-12-20T08:00:59.683047+00:00"
+    },
+    "launcher-2127687772742135809": {
+      "expires": "2027-03-20T08:00:59.683047+00:00",
+      "id": "launcher-2127687772742135809",
+      "pr_ref": null,
+      "reason": "owner_missing: owner not on GitHub (jcomsakurai); gh: Validation Failed (HTTP 422)",
+      "repo": "launcher:2127687772742135809",
+      "status": "rejected",
+      "timestamp": "2026-12-20T08:00:59.683047+00:00"
+    },
+    "launcher-2127688525288353793": {
+      "expires": "2027-03-20T08:00:59.683047+00:00",
+      "id": "launcher-2127688525288353793",
+      "pr_ref": null,
+      "reason": "owner_missing: owner not on GitHub (jcomsakurai); gh: Validation Failed (HTTP 422)",
+      "repo": "launcher:2127688525288353793",
+      "status": "rejected",
+      "timestamp": "2026-12-20T08:00:59.683047+00:00"
+    },
     "launcher-2127781899685113858": {
       "expires": "2026-12-26T23:00:59.612654+00:00",
       "id": "launcher-2127781899685113858",
@@ -24719,6 +24762,15 @@
       "repo": "launcher:2134253490711203841",
       "status": "rejected",
       "timestamp": "2026-12-19T13:00:59.949240+00:00"
+    },
+    "launcher-2134551573097517057": {
+      "expires": "2026-12-27T08:00:59.683047+00:00",
+      "id": "launcher-2134551573097517057",
+      "pr_ref": null,
+      "reason": "no_source_repo: no searchable name tokens or owner",
+      "repo": "launcher:2134551573097517057",
+      "status": "rejected",
+      "timestamp": "2026-12-20T08:00:59.683047+00:00"
     },
     "launcher-214c554f9da22d70e6837d4db79fc793": {
       "expired_at": "2026-11-12T05:00:55.352053+00:00",
@@ -63092,6 +63144,7 @@
     "domi04151309/homeapp": "repo-note:domi04151309/homeapp",
     "dominicklee/3d-print-bed-leveler": "3d-print-bed-leveler",
     "dominikgofer/meteo-station-moleweather": "meteo-station-moleweather",
+    "doncuppjr/fritillo": "fritillo",
     "dongchao980612/iot-qtpro": "iot-qtpro",
     "donghyun-chae/bongo-cat": "bongo-cat",
     "donnersm/edisonradio": "edisonradio",
@@ -65200,6 +65253,9 @@
     "launcher:2127667441155485697": "launcher-2127667441155485697",
     "launcher:2127667677500321793": "launcher-2127667677500321793",
     "launcher:2127667893305651202": "launcher-2127667893305651202",
+    "launcher:2127686981952253954": "launcher-2127686981952253954",
+    "launcher:2127687772742135809": "launcher-2127687772742135809",
+    "launcher:2127688525288353793": "launcher-2127688525288353793",
     "launcher:2127781899685113858": "launcher-2127781899685113858",
     "launcher:2128148114211385345": "launcher-2128148114211385345",
     "launcher:2128155178312708098": "launcher-2128155178312708098",
@@ -65277,6 +65333,7 @@
     "launcher:2134181590173650946": "launcher-2134181590173650946",
     "launcher:2134228818061856769": "launcher-2134228818061856769",
     "launcher:2134253490711203841": "launcher-2134253490711203841",
+    "launcher:2134551573097517057": "launcher-2134551573097517057",
     "launcher:214c554f9da22d70e6837d4db79fc793": "launcher-214c554f9da22d70e6837d4db79fc793",
     "launcher:215b511e97a94512db05452db92ba0bf": "launcher-215b511e97a94512db05452db92ba0bf",
     "launcher:2548946a6457aaec0fdb7586e1eec770": "launcher-2548946a6457aaec0fdb7586e1eec770",
@@ -67163,6 +67220,7 @@
     "sipeed/platform-gd32v": "repo-note:sipeed/platform-gd32v",
     "sipjjeo/cardputer-adv-g850": "cardputer-adv-g850",
     "sipjjeo/cardputer-fm-radio-v2": "cardputer-fm-radio-v2",
+    "sipjjeo/cardputer-g850": "cardputer-adv-g850",
     "sipjjeo/cardputer-sf2-player": "cardputer-sf2-player",
     "sipjjeo/midmod-stickcplus2": "midmod-stickcplus2",
     "sipjjeo/roverc-espnow-remote": "roverc-espnow-remote",
