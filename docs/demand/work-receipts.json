@@ -4751,11 +4751,13 @@
    "key": "resolver-4159ba53d429e79a2ec02bf0",
    "branch": "jr/research-resolver-4159ba53d429e79a2ec02bf0",
    "term": "resolver m5stack usb_serial",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-20",
    "source": "gauge_gap",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3010"
+   ],
    "resolver": {
     "vendor": "m5stack",
     "field": "usb_serial",
@@ -4816,7 +4818,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-20",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3010"
   },
   {
    "key": "dead-3a0ab8db424f74af5480287b",

@@ -3470,6 +3470,67 @@
     "identity_verified": true,
     "term_key": "dead source flipper zero meets m5stack cardputer"
    }
+  },
+  "resolver-4159ba53d429e79a2ec02bf0": {
+   "term": "resolver m5stack usb_serial",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-20",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3010"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "m5stack",
+    "field": "usb_serial",
+    "missing": 12,
+    "records": 20,
+    "boards": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3",
+     "m5stack-fire",
+     "m5stamp-s3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "report_date": "2026-12-20"
+   },
+   "validation": {
+    "verified_on": "2026-12-20",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "DasBrowCoder demand-work executor, run resolver-4159ba53d429e79a2ec02bf0 2026-12-20",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/ATOM%20Lite",
+     "https://docs.m5stack.com/en/core/m5stickc",
+     "https://docs.m5stack.com/en/core/m5stickc_plus",
+     "https://docs.m5stack.com/en/core/basic"
+    ],
+    "expected_ids": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3",
+     "m5stack-fire",
+     "m5stamp-s3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "notes": "m5stack x usb_serial: the docs page's one 'USB Driver' section names the driver to install; its one driver family is the bridge (FTDI -> other, CH9102 -> ch9102, ...). Dry run 2026-12-20 against the live pages: m5atom-lite, m5stick-c, m5stick-cplus ground 'other' (FTDI VCP driver), cited to their docs pages, toolchain uncorroborated (no conflict). Omitted by design: m5stack-core / m5stack-fire / m5stack-core-aws (two driver-chip versions CP2104 and CH9102), m5nanoc6 / m5stack-cores3 (state only CDC support, not Serial/JTAG), m5atoms3 / m5atoms3-lite / m5stamp-s3 / m5stick-s3 (no USB Driver section).",
+    "identity_verified": true,
+    "term_key": "resolver m5stack usb serial"
+   }
   }
  }
 }
