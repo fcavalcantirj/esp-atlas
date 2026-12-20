@@ -455,7 +455,7 @@ from board_manifest import (  # noqa: E402
 # The PlatformIO manifest (G3a) and the Arduino-ESP32 boards.txt (G3b), both at pinned commits, are
 # CORROBORATION ONLY (owner mandate G3): consulted and cited, never written.
 import board_corroboration  # noqa: E402
-from vendor_extractors import FIELD_SOURCES  # noqa: E402
+from vendor_extractors import FIELD_SOURCES, VENDOR_DOC_EXTRACTORS  # noqa: E402
 from board_image_extractors import (  # noqa: E402,F401
     IMAGE_EXTRACTORS,
     extract_images,
@@ -477,6 +477,9 @@ def _extract_for(text: str, url: str, missing: list[str], raw: str | None = None
             out["download_mode"] = dm
     if "usb_serial" in missing:
         us = extract_usb_serial(text)
+        vendor = VENDOR_DOC_EXTRACTORS.get(brand, {}).get("usb_serial")
+        if us is None and vendor is not None:
+            us = vendor(raw or "")
         if us is not None:
             out["usb_serial"] = us
     if "getting_started" in missing:
