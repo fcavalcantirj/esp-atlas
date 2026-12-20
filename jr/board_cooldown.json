@@ -238,6 +238,24 @@
       "timestamp": "2026-12-14T17:00:59.757632+00:00",
       "url": "https://learn.adafruit.com/adafruit-sparkle-motion-stick"
     },
+    "beetle-esp32-c3": {
+      "board": "beetle-esp32-c3",
+      "expires": "2026-12-27T11:00:59.672142+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "no_pattern_match",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-20T11:00:59.672142+00:00",
+      "url": "https://wiki.dfrobot.com/dfr0868"
+    },
     "beetle-esp32-c6": {
       "board": "beetle-esp32-c6",
       "expires": "2026-12-21T12:00:59.723216+00:00",
@@ -558,6 +576,24 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-13T21:01:00.010547+00:00",
       "url": "https://lilygo.cc/products/t-display-s3-amoled"
+    },
+    "lilygo-t-dongle-s3": {
+      "board": "lilygo-t-dongle-s3",
+      "expires": "2026-12-27T11:00:59.672142+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-20T11:00:59.672142+00:00",
+      "url": "https://lilygo.cc/products/t-dongle-s3"
     },
     "lilygo-t-watch-s3": {
       "board": "lilygo-t-watch-s3",
