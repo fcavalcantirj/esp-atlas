@@ -2263,6 +2263,15 @@
       "status": "rejected",
       "timestamp": "2026-12-11T08:00:59.607232+00:00"
     },
+    "aura-msx": {
+      "evidence_url": "https://github.com/altarismsx/AURA_MSX",
+      "id": "aura-msx",
+      "pr_ref": null,
+      "repo": "altarismsx/aura_msx",
+      "repo_id": 1504538103,
+      "status": "proposed",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
+    },
     "aura-pro": {
       "expires": "2027-01-13T09:01:05.883769+00:00",
       "id": "aura-pro",
@@ -9987,6 +9996,16 @@
       "status": "rejected",
       "timestamp": "2026-12-12T17:00:59.654026+00:00"
     },
+    "esp-va-sdk": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "esp-va-sdk",
+      "pr_ref": null,
+      "reason": "already_catalogued: espressif/esp-va-sdk is already in the atlas",
+      "repo": "espressif/esp-va-sdk",
+      "repo_id": 128602992,
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
+    },
     "esp-web-flasher": {
       "expires": "2027-01-11T22:00:59.636374+00:00",
       "id": "esp-web-flasher",
@@ -10313,6 +10332,16 @@
       "repo_id": 480078614,
       "status": "rejected",
       "timestamp": "2026-12-16T04:00:59.930858+00:00"
+    },
+    "esp32-blecollector": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "esp32-blecollector",
+      "pr_ref": null,
+      "reason": "already_catalogued: tobozo/esp32-blecollector is already in the atlas",
+      "repo": "tobozo/esp32-blecollector",
+      "repo_id": 154091767,
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
     },
     "esp32-bluetooth-classic-sniffer": {
       "expires": "2027-01-15T05:01:01.324868+00:00",
@@ -10793,6 +10822,16 @@
       "repo_id": 410577976,
       "status": "rejected",
       "timestamp": "2026-12-15T23:00:59.675821+00:00"
+    },
+    "esp32-doom": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "esp32-doom",
+      "pr_ref": null,
+      "reason": "already_catalogued: espressif/esp32-doom is already in the atlas",
+      "repo": "espressif/esp32-doom",
+      "repo_id": 96098516,
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
     },
     "esp32-dotmonitor": {
       "expires": "2027-01-11T17:00:59.654026+00:00",
@@ -12638,6 +12677,16 @@
       "status": "merged",
       "timestamp": "2026-12-16T06:01:00.129125+00:00"
     },
+    "esp32cam-rtsp": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "esp32cam-rtsp",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "rzeldent/esp32cam-rtsp",
+      "repo_id": 510936336,
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
+    },
     "esp32emu": {
       "expires": "2027-01-13T15:00:59.734925+00:00",
       "id": "esp32emu",
@@ -13720,6 +13769,16 @@
       "status": "rejected",
       "timestamp": "2026-12-20T11:00:59.672142+00:00"
     },
+    "expandable-6-channel-esp32-energy-meter": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "expandable-6-channel-esp32-energy-meter",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "circuitsetup/expandable-6-channel-esp32-energy-meter",
+      "repo_id": 214842098,
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
+    },
     "expert-projects": {
       "expires": "2027-01-14T18:00:59.970033+00:00",
       "id": "expert-projects",
@@ -14317,6 +14376,16 @@
       "repo_id": 1288804579,
       "status": "merged",
       "timestamp": "2026-09-19T19:01:00.809202+00:00"
+    },
+    "flipperhttp": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "flipperhttp",
+      "pr_ref": null,
+      "reason": "already_catalogued: jblanked/flipperhttp is already in the atlas",
+      "repo": "jblanked/flipperhttp",
+      "repo_id": 879966879,
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
     },
     "flipperzero-mayhem": {
       "expires": "2027-01-17T01:01:00.991512+00:00",
@@ -27255,6 +27324,16 @@
       "status": "rejected",
       "timestamp": "2026-12-14T22:01:00.308389+00:00"
     },
+    "lowjs": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "lowjs",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "neonious/lowjs",
+      "repo_id": 147882834,
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
+    },
     "ls-buttplug": {
       "expires": "2027-01-14T13:00:59.676055+00:00",
       "id": "ls-buttplug",
@@ -31188,6 +31267,16 @@
       "status": "rejected",
       "timestamp": "2026-12-18T23:00:59.637658+00:00"
     },
+    "mcume": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "mcume",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "jean-marcharvengt/mcume",
+      "repo_id": 203546040,
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
+    },
     "mdxpc": {
       "expires": "2027-01-13T22:01:00.308389+00:00",
       "id": "mdxpc",
@@ -33863,6 +33952,16 @@
       "status": "rejected",
       "timestamp": "2026-12-17T07:00:59.673043+00:00"
     },
+    "open-vehicle-monitoring-system-3": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "open-vehicle-monitoring-system-3",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "openvehicles/open-vehicle-monitoring-system-3",
+      "repo_id": 92652571,
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
+    },
     "open-wifi-scanner": {
       "expires": "2027-01-14T22:00:59.689219+00:00",
       "id": "open-wifi-scanner",
@@ -34336,6 +34435,16 @@
       "repo_id": 1117639437,
       "status": "rejected",
       "timestamp": "2026-12-12T01:00:59.728739+00:00"
+    },
+    "ota-update-stm32-using-esp32": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "ota-update-stm32-using-esp32",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "esp32-musings/ota_update_stm32_using_esp32",
+      "repo_id": 239970339,
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
     },
     "otpauth-m5stickc": {
       "expired_at": "2026-10-10T06:00:12.207938+00:00",
@@ -41648,14 +41757,13 @@
       "timestamp": "2026-12-11T06:00:59.870547+00:00"
     },
     "repo-note:felixkunzjr/esppinoutwebsite": {
-      "expired_at": "2026-12-19T01:00:59.650418+00:00",
-      "expires": "2026-12-19T01:00:32.121052+00:00",
+      "expires": "2027-01-19T17:01:00.353030+00:00",
       "id": "repo-note:felixkunzjr/esppinoutwebsite",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "felixkunzjr/esppinoutwebsite",
-      "status": "expired",
-      "timestamp": "2026-11-19T01:00:32.121052+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
     },
     "repo-note:fengzeest-cpu/cardradio": {
       "expires": "2026-12-25T09:00:33.578012+00:00",
@@ -46676,6 +46784,15 @@
       "repo": "mikeroyal/risc-v-guide",
       "status": "rejected",
       "timestamp": "2026-11-28T04:00:32.974252+00:00"
+    },
+    "repo-note:mikrojs/mikro": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "repo-note:mikrojs/mikro",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "mikrojs/mikro",
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
     },
     "repo-note:mimpyth/freenove-automated-testbench": {
       "expires": "2027-01-10T06:00:59.870547+00:00",
@@ -55085,6 +55202,16 @@
       "status": "rejected",
       "timestamp": "2026-12-14T18:00:59.667270+00:00"
     },
+    "rust-esp32-example": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "rust-esp32-example",
+      "pr_ref": null,
+      "reason": "already_catalogued: espressif/rust-esp32-example is already in the atlas",
+      "repo": "espressif/rust-esp32-example",
+      "repo_id": 375061686,
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
+    },
     "rust-lilygo-tqt": {
       "expires": "2027-01-15T06:01:00.129125+00:00",
       "id": "rust-lilygo-tqt",
@@ -59773,6 +59900,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T07:00:59.652120+00:00"
     },
+    "ttgo-twatch-library": {
+      "expires": "2027-01-19T17:01:00.353030+00:00",
+      "id": "ttgo-twatch-library",
+      "pr_ref": null,
+      "reason": "already_catalogued: xinyuan-lilygo/ttgo_twatch_library is already in the atlas",
+      "repo": "xinyuan-lilygo/ttgo_twatch_library",
+      "repo_id": 202286916,
+      "status": "rejected",
+      "timestamp": "2026-12-20T17:01:00.353030+00:00"
+    },
     "ttn-node": {
       "expires": "2027-01-16T09:01:00.179467+00:00",
       "id": "ttn-node",
@@ -62766,6 +62903,7 @@
     "alpharesearch/keyboardandmousecontrol": "keyboardandmousecontrol",
     "alpiepho/magtag-jokes": "magtag-jokes",
     "alpzoloto-sudo/inkmod": "repo-note:alpzoloto-sudo/inkmod",
+    "altarismsx/aura_msx": "aura-msx",
     "altusbaard/rallynav": "rallynav",
     "alu-cg/vlc_switch": "vlc-switch",
     "alutov/esp32-r4sgate-for-redmond": "esp32-r4sgate-for-redmond",
@@ -63376,6 +63514,7 @@
     "ciniml/m5stack_matter_examples": "m5stack-matter-examples",
     "ciniml/openai-realtime-embedded-sdk": "openai-realtime-embedded-sdk",
     "ciniml/serial_wifi_logger": "serial-wifi-logger",
+    "circuitsetup/expandable-6-channel-esp32-energy-meter": "expandable-6-channel-esp32-energy-meter",
     "cis-c0/rfsentinel": "rfsentinel",
     "clackups/draftling": "draftling",
     "clarkehackworth/dailydesktopdisplaycalendar_inkplate": "dailydesktopdisplaycalendar-inkplate",
@@ -63992,6 +64131,7 @@
     "esp-rs/std-training": "repo-note:esp-rs/std-training",
     "esp32-bit-pirate": "esp32-bit-pirate",
     "esp32-bot/balax": "balax",
+    "esp32-musings/ota_update_stm32_using_esp32": "ota-update-stm32-using-esp32",
     "esp32-project-tinggg/loa-ting-releases": "loa-ting-releases",
     "esp32beans/esp32usbmidi": "repo-note:esp32beans/esp32usbmidi",
     "esp32de/boot-linux-esp32s3-playground": "boot-linux-esp32s3-playground",
@@ -64015,8 +64155,11 @@
     "espressif/esp-claw": "esp-claw",
     "espressif/esp-hosted-mcu": "esp-hosted-mcu",
     "espressif/esp-jumpstart": "esp-jumpstart",
+    "espressif/esp-va-sdk": "esp-va-sdk",
     "espressif/esp-zigbee-sdk": "esp-zigbee-sdk",
+    "espressif/esp32-doom": "esp32-doom",
     "espressif/kicad-libraries": "kicad-libraries",
+    "espressif/rust-esp32-example": "rust-esp32-example",
     "esrhunter/ghostrf": "ghostrf",
     "estea8968/osep_web_serial": "osep-web-serial",
     "estebanfuentealba/game-boy-dmg-hdmi-tvout": "game-boy-dmg-hdmi-tvout",
@@ -64768,6 +64911,7 @@
     "jayden-sudo/ble-page-turner": "ble-page-turner",
     "jayden-sudo/cardputer-keyboard-mouse": "cardputer-keyboard-mouse",
     "jaylikesbunda/ghost_esp": "repo-note:jaylikesbunda/ghost_esp",
+    "jblanked/flipperhttp": "flipperhttp",
     "jblanked/picoware": "picoware",
     "jbrimbelibap/tinyio": "tinyio",
     "jbsco/esp-aqua-co2": "esp-aqua-co2",
@@ -64777,6 +64921,7 @@
     "jcldf/uart-buddy": "uart-buddy",
     "jcmerg/juma-pa100d-esp32": "juma-pa100d-esp32",
     "jdexyz/simpleairqualitysensor": "simpleairqualitysensor",
+    "jean-marcharvengt/mcume": "mcume",
     "jeanne0r/flightdesk": "flightdesk",
     "jedi-raphi/solartriac": "solartriac",
     "jeff-danowski/climate-watch": "climate-watch",
@@ -66708,6 +66853,7 @@
     "mikevan/layertime": "layertime",
     "mikkmihkel/tempem-ha-ble": "tempem-ha-ble",
     "mikolajlubiak/pixelpin": "pixelpin",
+    "mikrojs/mikro": "repo-note:mikrojs/mikro",
     "mikurum/mikuru_tamagotchi_esp32": "mikuru-tamagotchi-esp32",
     "miles0sage/zigblade": "zigblade",
     "milesrichmond/mini-clock": "mini-clock",
@@ -66928,6 +67074,7 @@
     "nemethhh/xiao-nrf-openthread": "repo-note:nemethhh/xiao-nrf-openthread",
     "neodoggy/bettermochi": "bettermochi",
     "neoforge2/streamdeck-esp": "repo-note:neoforge2/streamdeck-esp",
+    "neonious/lowjs": "lowjs",
     "neoxharsh/esp32-gui-flasher": "repo-note:neoxharsh/esp32-gui-flasher",
     "nerdiyde/sunchronizer": "sunchronizer",
     "nerdlang/nerd": "repo-note:nerdlang/nerd",
@@ -67128,6 +67275,7 @@
     "openshock/firmware": "repo-note:openshock/firmware",
     "openshwprojects/openbk7231t_app": "repo-note:openshwprojects/openbk7231t_app",
     "opensurface/sonosesp": "repo-note:opensurface/sonosesp",
+    "openvehicles/open-vehicle-monitoring-system-3": "open-vehicle-monitoring-system-3",
     "oposum01/wlanscout": "repo-note:oposum01/wlanscout",
     "oprema/waveshare-e-ink": "repo-note:oprema/waveshare-e-ink",
     "orescek/m5stackprojects": "repo-note:orescek/m5stackprojects",
@@ -67684,7 +67832,7 @@
     "ryuzaki-mrl/espeon.git": "espeon",
     "rzeldent/esp32-smartdisplay": "repo-note:rzeldent/esp32-smartdisplay",
     "rzeldent/esp32cam-ready": "repo-note:rzeldent/esp32cam-ready",
-    "rzeldent/esp32cam-rtsp": "repo-note:rzeldent/esp32cam-rtsp",
+    "rzeldent/esp32cam-rtsp": "esp32cam-rtsp",
     "s-iwaki-d/esp32drop": "repo-note:s-iwaki-d/esp32drop",
     "s0liton/meshzero": "meshzero",
     "s0lness/awesome-esp32": "awesome-esp32",
@@ -68436,6 +68584,7 @@
     "tobiwern/trashreminder_v2": "trashreminder-v2",
     "tobiwern/trashreminder_v3": "trashreminder-v3",
     "tobleminer/blinkekatze-firmware": "repo-note:tobleminer/blinkekatze-firmware",
+    "tobozo/esp32-blecollector": "esp32-blecollector",
     "tobozo/esp32-hector": "esp32-hector",
     "tobozo/m5core2-soundbouncer": "m5core2-soundbouncer",
     "tobozo/m5stack-nyancat": "m5stack-nyancat",
@@ -68831,6 +68980,7 @@
     "xinyuan-lilygo/t-display-c5": "t-display-c5",
     "xinyuan-lilygo/t-embed": "t-embed",
     "xinyuan-lilygo/t-qt": "t-qt",
+    "xinyuan-lilygo/ttgo_twatch_library": "ttgo-twatch-library",
     "xiv3r/smart_water_pump-control": "smart-water-pump-control",
     "xleitx/miniproject_safe": "miniproject-safe",
     "xlyric/lilygo-t5-4.7-meteo-and-domoticz-": "repo-note:xlyric/lilygo-t5-4.7-meteo-and-domoticz-",
