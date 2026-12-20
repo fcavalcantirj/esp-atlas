@@ -636,6 +636,16 @@
       "status": "rejected",
       "timestamp": "2026-12-20T05:00:59.740107+00:00"
     },
+    "adafruit-qt-py-esp32-s2-pcb": {
+      "expires": "2027-01-19T06:01:00.261912+00:00",
+      "id": "adafruit-qt-py-esp32-s2-pcb",
+      "pr_ref": null,
+      "reason": "below_floor: 11 stars / 1 forks",
+      "repo": "adafruit/adafruit-qt-py-esp32-s2-pcb",
+      "repo_id": 440627048,
+      "status": "rejected",
+      "timestamp": "2026-12-20T06:01:00.261912+00:00"
+    },
     "adafruit-qt-py-s3": {
       "expires": "2027-01-17T21:00:59.307582+00:00",
       "id": "adafruit-qt-py-s3",
@@ -37262,14 +37272,13 @@
       "timestamp": "2026-12-18T09:01:00.054486+00:00"
     },
     "repo-note:ailyproject/aily-blockly": {
-      "expired_at": "2026-12-18T16:01:04.873692+00:00",
-      "expires": "2026-12-18T15:00:31.763832+00:00",
+      "expires": "2027-01-19T06:01:00.261912+00:00",
       "id": "repo-note:ailyproject/aily-blockly",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ailyproject/aily-blockly",
-      "status": "expired",
-      "timestamp": "2026-11-18T15:00:31.763832+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T06:01:00.261912+00:00"
     },
     "repo-note:ailyproject/aily-builder": {
       "expires": "2026-12-26T00:00:33.415656+00:00",
@@ -46780,14 +46789,13 @@
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
     "repo-note:nerdlang/nerd": {
-      "expired_at": "2026-12-18T16:01:04.873692+00:00",
-      "expires": "2026-12-18T15:00:31.763832+00:00",
+      "expires": "2027-01-19T06:01:00.261912+00:00",
       "id": "repo-note:nerdlang/nerd",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "nerdlang/nerd",
-      "status": "expired",
-      "timestamp": "2026-11-18T15:00:31.763832+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T06:01:00.261912+00:00"
     },
     "repo-note:nester420/pagerwatch": {
       "expires": "2027-01-11T00:00:59.741466+00:00",
@@ -47081,14 +47089,13 @@
       "timestamp": "2026-11-29T10:00:33.431659+00:00"
     },
     "repo-note:nrf24/rf24": {
-      "expired_at": "2026-12-19T15:00:59.733748+00:00",
-      "expires": "2026-12-19T15:00:33.556715+00:00",
+      "expires": "2027-01-19T06:01:00.261912+00:00",
       "id": "repo-note:nrf24/rf24",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "nrf24/rf24",
-      "status": "expired",
-      "timestamp": "2026-11-19T15:00:33.556715+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T06:01:00.261912+00:00"
     },
     "repo-note:ns96/m5corevumix": {
       "expires": "2027-01-04T13:00:59.783335+00:00",
@@ -49549,14 +49556,13 @@
       "timestamp": "2026-12-19T05:00:59.722644+00:00"
     },
     "repo-note:scottlawsonbc/audio-reactive-led-strip": {
-      "expired_at": "2026-12-19T15:00:59.733748+00:00",
-      "expires": "2026-12-19T15:00:33.556715+00:00",
+      "expires": "2027-01-19T06:01:00.261912+00:00",
       "id": "repo-note:scottlawsonbc/audio-reactive-led-strip",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "scottlawsonbc/audio-reactive-led-strip",
-      "status": "expired",
-      "timestamp": "2026-11-19T15:00:33.556715+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T06:01:00.261912+00:00"
     },
     "repo-note:screetsec/brutal": {
       "expires": "2026-12-30T15:00:36.278843+00:00",
@@ -50343,14 +50349,13 @@
       "timestamp": "2026-12-18T05:00:59.743702+00:00"
     },
     "repo-note:spacehuhntech/wifiduck": {
-      "expired_at": "2026-12-19T15:00:59.733748+00:00",
-      "expires": "2026-12-19T15:00:33.556715+00:00",
+      "expires": "2027-01-19T06:01:00.261912+00:00",
       "id": "repo-note:spacehuhntech/wifiduck",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "spacehuhntech/wifiduck",
-      "status": "expired",
-      "timestamp": "2026-11-19T15:00:33.556715+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T06:01:00.261912+00:00"
     },
     "repo-note:sparkfun/arduino_apollo3": {
       "expires": "2026-12-25T22:00:33.430398+00:00",
@@ -53607,14 +53612,13 @@
       "timestamp": "2026-12-05T10:00:59.614013+00:00"
     },
     "repo-note:zer0-bit/gaggiuino": {
-      "expired_at": "2026-12-19T15:00:59.733748+00:00",
-      "expires": "2026-12-19T15:00:33.556715+00:00",
+      "expires": "2027-01-19T06:01:00.261912+00:00",
       "id": "repo-note:zer0-bit/gaggiuino",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "zer0-bit/gaggiuino",
-      "status": "expired",
-      "timestamp": "2026-11-19T15:00:33.556715+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T06:01:00.261912+00:00"
     },
     "repo-note:zerog2k/stc_diyclock": {
       "expires": "2027-03-15T17:00:59.992471+00:00",
@@ -61950,6 +61954,7 @@
     "adafruit/adafruit-mini-sparkle-motion-pcb": "adafruit-mini-sparkle-motion-pcb",
     "adafruit/adafruit-qt-py-esp32-c3-pcb": "adafruit-qt-py-esp32-c3-pcb",
     "adafruit/adafruit-qt-py-esp32-pico-pcb": "adafruit-qt-py-esp32-pico-pcb",
+    "adafruit/adafruit-qt-py-esp32-s2-pcb": "adafruit-qt-py-esp32-s2-pcb",
     "adafruit/adafruit-sparkle-motion-pcb": "adafruit-sparkle-motion-pcb",
     "adafruit/adafruit-sparkle-motion-stick-pcb": "adafruit-sparkle-motion-stick-pcb",
     "adafruit/adafruit_circuitpython_esp32s2tft": "adafruit-circuitpython-esp32s2tft",
