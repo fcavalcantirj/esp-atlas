@@ -1,5 +1,5 @@
 {
- "count": 7,
+ "count": 8,
  "items": [
   {
    "term": "teamnerdminer@getalby.com",
@@ -31,7 +31,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/nerdminer-v2",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   {
    "term": "esp32 firmware",
@@ -70,7 +70,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   {
    "term": "esp32 firmware list",
@@ -109,7 +109,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware",
    "first_seen": "2026-12-06",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   {
    "term": "esp c6",
@@ -141,7 +141,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/parts/esp32-c6",
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   {
    "term": "brucedevices/firmware",
@@ -161,19 +161,19 @@
     "pages": 7,
     "source": "outcomes-2026-12-13.json"
    },
-   "impressions": 12,
+   "impressions": 11,
    "clicks": null,
    "ctr": 0.0,
-   "position": 12.1,
+   "position": 12.7,
    "events": null,
    "zero_result": null,
-   "weight": 14.52,
+   "weight": 13.97,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/bruce",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   {
    "term": "esp 32 s31",
@@ -205,7 +205,46 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/parts/esp32-s31",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
+  },
+  {
+   "term": "m5 stick s3",
+   "raw_terms": [
+    "m5 stick s3"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W51",
+    "per_page": 2.71,
+    "pages": 7,
+    "source": "outcomes-2026-12-13.json"
+   },
+   "impressions": 13,
+   "clicks": 2,
+   "ctr": 0.1538,
+   "position": 10.4,
+   "events": null,
+   "zero_result": null,
+   "weight": 11.44,
+   "trends_interest": null,
+   "resolved": {
+    "board": "m5stick-s3",
+    "board_model": null,
+    "chip": "esp32-s3",
+    "firmware_token": null,
+    "capability": [],
+    "part": null
+   },
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/parts/m5stick-s3",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20"
   },
   {
    "term": "keeloq_mfcodes",
@@ -237,7 +276,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/flipper-zero-meets-m5stack-cardputer",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   }
  ]
 }

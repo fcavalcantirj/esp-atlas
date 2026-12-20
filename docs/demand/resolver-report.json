@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-17",
+ "date": "2026-12-20",
  "complete": true,
  "records": [
   {
@@ -72,7 +72,7 @@
     "m5stick-cplus",
     "m5stick-s3"
    ],
-   "demand_impressions": 0,
+   "demand_impressions": 13,
    "ranks_poorly": 0
   },
   {
@@ -136,6 +136,23 @@
    "ranks_poorly": 0
   },
   {
+   "vendor": "m5stack",
+   "field": "dimensions_mm",
+   "missing": 7,
+   "records": 20,
+   "boards": [
+    "m5stack-core",
+    "m5stack-core-aws",
+    "m5stack-cores3-se",
+    "m5stack-fire",
+    "m5stick-c",
+    "m5stick-cplus",
+    "m5stick-s3"
+   ],
+   "demand_impressions": 13,
+   "ranks_poorly": 0
+  },
+  {
    "vendor": "dfrobot",
    "field": "download_mode",
    "missing": 7,
@@ -170,23 +187,6 @@
    "ranks_poorly": 0
   },
   {
-   "vendor": "m5stack",
-   "field": "dimensions_mm",
-   "missing": 7,
-   "records": 20,
-   "boards": [
-    "m5stack-core",
-    "m5stack-core-aws",
-    "m5stack-cores3-se",
-    "m5stack-fire",
-    "m5stick-c",
-    "m5stick-cplus",
-    "m5stick-s3"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
-  },
-  {
    "vendor": "lolin",
    "field": "download_mode",
    "missing": 6,
@@ -214,7 +214,7 @@
     "adafruit-metro-esp32-s3",
     "adafruit-sparkle-motion-stick"
    ],
-   "demand_impressions": 133,
+   "demand_impressions": 138,
    "ranks_poorly": 1
   },
   {
@@ -288,7 +288,7 @@
     "adafruit-qt-py-esp32",
     "adafruit-qt-py-esp32-c3"
    ],
-   "demand_impressions": 133,
+   "demand_impressions": 138,
    "ranks_poorly": 1
   },
   {
