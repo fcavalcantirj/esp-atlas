@@ -14232,6 +14232,16 @@
       "status": "rejected",
       "timestamp": "2026-12-17T12:00:59.662878+00:00"
     },
+    "flight-logger": {
+      "expires": "2027-01-19T23:00:59.738325+00:00",
+      "id": "flight-logger",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "lightspdturtle/flight-logger",
+      "repo_id": 1498662997,
+      "status": "rejected",
+      "timestamp": "2026-12-20T23:00:59.738325+00:00"
+    },
     "flightdesk": {
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "flightdesk",
@@ -52010,6 +52020,24 @@
       "status": "rejected",
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
+    "repo-note:steitec/t-64": {
+      "expires": "2027-01-19T23:00:59.738325+00:00",
+      "id": "repo-note:steitec/t-64",
+      "pr_ref": null,
+      "reason": "stopword_name: 't-64' names a radio, not a firmware",
+      "repo": "steitec/t-64",
+      "status": "rejected",
+      "timestamp": "2026-12-20T23:00:59.738325+00:00"
+    },
+    "repo-note:steitec/t-ssh": {
+      "expires": "2027-01-19T23:00:59.738325+00:00",
+      "id": "repo-note:steitec/t-ssh",
+      "pr_ref": null,
+      "reason": "stopword_name: 't-ssh' names a radio, not a firmware",
+      "repo": "steitec/t-ssh",
+      "status": "rejected",
+      "timestamp": "2026-12-20T23:00:59.738325+00:00"
+    },
     "repo-note:stelr-atse/stelr-ev": {
       "expires": "2027-01-14T04:00:59.689426+00:00",
       "id": "repo-note:stelr-atse/stelr-ev",
@@ -58371,6 +58399,14 @@
       "repo_id": 502285308,
       "status": "rejected",
       "timestamp": "2026-12-16T17:01:00.047135+00:00"
+    },
+    "t-router": {
+      "expires": "2027-01-19T23:00:59.738325+00:00",
+      "id": "t-router",
+      "pr_ref": null,
+      "repo": "steitec/t-router",
+      "status": "seen",
+      "timestamp": "2026-12-20T23:00:59.738325+00:00"
     },
     "t48-for-tab5": {
       "expires": "2027-01-10T01:00:59.750325+00:00",
@@ -66463,6 +66499,7 @@
     "lidal/redtooth": "redtooth",
     "liebman/esp-hub75": "repo-note:liebman/esp-hub75",
     "light-idea/wifi-clock": "wifi-clock",
+    "lightspdturtle/flight-logger": "flight-logger",
     "likeablob/cydintosh": "repo-note:likeablob/cydintosh",
     "likeablob/denki-kurage": "denki-kurage",
     "likewu/esp32-usbkwa": "esp32-usbkwa",
@@ -68416,7 +68453,10 @@
     "stefjow/localproof": "localproof",
     "stego-lab/espflash": "repo-note:stego-lab/espflash",
     "steindevices/esp32-lyrat-dsp": "esp32-lyrat-dsp",
+    "steitec/t-64": "repo-note:steitec/t-64",
     "steitec/t-linux": "t-linux",
+    "steitec/t-router": "t-router",
+    "steitec/t-ssh": "repo-note:steitec/t-ssh",
     "stelr-atse/stelr-ev": "repo-note:stelr-atse/stelr-ev",
     "stenmo/akvalink": "akvalink",
     "stephenbuildsstuff/spectral": "repo-note:stephenbuildsstuff/spectral",
