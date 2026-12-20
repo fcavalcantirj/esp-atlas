@@ -3282,6 +3282,16 @@
       "status": "seen",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
     },
+    "ble-ota": {
+      "expires": "2027-01-19T14:00:59.652891+00:00",
+      "id": "ble-ota",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "aziz0916/ble-ota",
+      "repo_id": 712760554,
+      "status": "rejected",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00"
+    },
     "ble-ota-tester": {
       "expires": "2027-01-14T22:00:59.689219+00:00",
       "id": "ble-ota-tester",
@@ -3462,6 +3472,16 @@
       "repo_id": 919665861,
       "status": "rejected",
       "timestamp": "2026-12-12T17:00:59.654026+00:00"
+    },
+    "bluepad32": {
+      "expires": "2027-01-19T14:00:59.652891+00:00",
+      "id": "bluepad32",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "nicolaebizi/bluepad32",
+      "repo_id": 1356608758,
+      "status": "rejected",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00"
     },
     "bluetoolkit": {
       "expires": "2027-01-15T05:01:01.324868+00:00",
@@ -10007,6 +10027,26 @@
       "status": "rejected",
       "timestamp": "2026-12-14T06:01:01.092176+00:00"
     },
+    "esp-zigbee-ncp": {
+      "expires": "2027-01-19T14:00:59.652891+00:00",
+      "id": "esp-zigbee-ncp",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "tsunglung/esp-zigbee-ncp",
+      "repo_id": 811312792,
+      "status": "rejected",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00"
+    },
+    "esp-zigbee-sdk": {
+      "expires": "2027-01-19T14:00:59.652891+00:00",
+      "id": "esp-zigbee-sdk",
+      "pr_ref": null,
+      "reason": "already_catalogued: espressif/esp-zigbee-sdk is already in the atlas",
+      "repo": "espressif/esp-zigbee-sdk",
+      "repo_id": 525545289,
+      "status": "rejected",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00"
+    },
     "esp1312": {
       "expires": "2027-01-10T18:00:59.771209+00:00",
       "id": "esp1312",
@@ -11072,6 +11112,16 @@
       "status": "rejected",
       "timestamp": "2026-12-18T00:01:00.023339+00:00"
     },
+    "esp32-h2-zigbee-device": {
+      "expires": "2027-01-19T14:00:59.652891+00:00",
+      "id": "esp32-h2-zigbee-device",
+      "pr_ref": null,
+      "reason": "below_floor: 14 stars / 3 forks",
+      "repo": "vdomos/esp32-h2-zigbee-device",
+      "repo_id": 708003632,
+      "status": "rejected",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00"
+    },
     "esp32-heart-rate-and-spo2-monitor": {
       "expires": "2027-01-19T11:00:59.672142+00:00",
       "id": "esp32-heart-rate-and-spo2-monitor",
@@ -11621,6 +11671,16 @@
       "repo_id": 1433689168,
       "status": "rejected",
       "timestamp": "2026-12-18T11:00:59.885267+00:00"
+    },
+    "esp32-pinout-ui": {
+      "expires": "2027-01-19T14:00:59.652891+00:00",
+      "id": "esp32-pinout-ui",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "nimish-nirmal/esp32-pinout-ui",
+      "repo_id": 1318164423,
+      "status": "rejected",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00"
     },
     "esp32-portapack": {
       "expires": "2027-01-13T16:00:59.732032+00:00",
@@ -13245,6 +13305,16 @@
       "repo_id": 976014525,
       "status": "rejected",
       "timestamp": "2026-12-11T16:00:59.462641+00:00"
+    },
+    "esphome-zigbee-projects": {
+      "expires": "2027-01-19T14:00:59.652891+00:00",
+      "id": "esphome-zigbee-projects",
+      "pr_ref": null,
+      "reason": "below_floor: 6 stars / 2 forks",
+      "repo": "wryandginger/esphome_zigbee_projects",
+      "repo_id": 1035688948,
+      "status": "rejected",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00"
     },
     "esping": {
       "expires": "2027-01-16T08:01:00.111928+00:00",
@@ -61959,6 +62029,16 @@
       "status": "expired",
       "timestamp": "2026-09-12T03:00:29.761890+00:00"
     },
+    "z2m-esp32": {
+      "expires": "2027-01-19T14:00:59.652891+00:00",
+      "id": "z2m-esp32",
+      "pr_ref": null,
+      "reason": "below_floor: 8 stars / 0 forks",
+      "repo": "paneee/z2m_esp32",
+      "repo_id": 905383899,
+      "status": "rejected",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00"
+    },
     "z80-4-m5cardputer": {
       "expired_at": "2026-10-13T14:00:59.649573+00:00",
       "expires": "2026-10-13T14:00:40.612705+00:00",
@@ -62128,6 +62208,16 @@
       "status": "rejected",
       "timestamp": "2026-12-13T01:00:59.765323+00:00"
     },
+    "zigbee-esphome": {
+      "expires": "2027-01-19T14:00:59.652891+00:00",
+      "id": "zigbee-esphome",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "luar123/zigbee_esphome",
+      "repo_id": 809477563,
+      "status": "rejected",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00"
+    },
     "zigbee-garage-door-controller": {
       "expires": "2027-01-15T18:01:00.158235+00:00",
       "id": "zigbee-garage-door-controller",
@@ -62137,6 +62227,16 @@
       "repo_id": 1138704867,
       "status": "rejected",
       "timestamp": "2026-12-16T18:01:00.158235+00:00"
+    },
+    "zigbee-led-esp32-controller": {
+      "expires": "2027-01-19T14:00:59.652891+00:00",
+      "id": "zigbee-led-esp32-controller",
+      "pr_ref": null,
+      "reason": "below_floor: 4 stars / 0 forks",
+      "repo": "shaunpccom/zigbee-led-esp32-controller",
+      "repo_id": 1152991746,
+      "status": "rejected",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00"
     },
     "zigbee-rs": {
       "expires": "2027-01-04T11:00:59.627119+00:00",
@@ -62185,6 +62285,16 @@
       "repo_id": 1080366914,
       "status": "rejected",
       "timestamp": "2026-12-14T22:01:00.308389+00:00"
+    },
+    "zigblade": {
+      "expires": "2027-01-19T14:00:59.652891+00:00",
+      "id": "zigblade",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "miles0sage/zigblade",
+      "repo_id": 1191519188,
+      "status": "rejected",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00"
     },
     "zillastick-s3": {
       "expires": "2027-01-14T02:00:59.845388+00:00",
@@ -62797,6 +62907,7 @@
     "ayushsharma82/elegantota": "repo-note:ayushsharma82/elegantota",
     "ayushsharma82/esp-dash": "repo-note:ayushsharma82/esp-dash",
     "ayutaz/sanotts-jp": "repo-note:ayutaz/sanotts-jp",
+    "aziz0916/ble-ota": "ble-ota",
     "azlan-works/icarus": "repo-note:azlan-works/icarus",
     "azoninc/doorman": "repo-note:azoninc/doorman",
     "azrod/esp32-sfsp": "esp32-sfsp",
@@ -63781,6 +63892,7 @@
     "espressif/esp-bsp": "esp-bsp",
     "espressif/esp-claw": "esp-claw",
     "espressif/esp-hosted-mcu": "esp-hosted-mcu",
+    "espressif/esp-zigbee-sdk": "esp-zigbee-sdk",
     "espressif/kicad-libraries": "kicad-libraries",
     "esrhunter/ghostrf": "ghostrf",
     "estea8968/osep_web_serial": "osep-web-serial",
@@ -66069,6 +66181,7 @@
     "ltdev-llc/esp32-stb-image": "esp32-stb-image",
     "ltdev-llc/inky-renderer": "inky-renderer",
     "luar123/esphome_zb_sensor": "esphome-zb-sensor",
+    "luar123/zigbee_esphome": "zigbee-esphome",
     "lubeda/esphomatrix": "repo-note:lubeda/esphomatrix",
     "lubeda/esphomatrixv2": "repo-note:lubeda/esphomatrixv2",
     "lucabartmann/waterdetection-firmware": "waterdetection-firmware",
@@ -66467,6 +66580,7 @@
     "mikkmihkel/tempem-ha-ble": "tempem-ha-ble",
     "mikolajlubiak/pixelpin": "pixelpin",
     "mikurum/mikuru_tamagotchi_esp32": "mikuru-tamagotchi-esp32",
+    "miles0sage/zigblade": "zigblade",
     "milesrichmond/mini-clock": "mini-clock",
     "milewski/sensors-esp": "sensors-esp",
     "mimpyth/freenove-automated-testbench": "repo-note:mimpyth/freenove-automated-testbench",
@@ -66713,6 +66827,7 @@
     "nickrehm/drehmflight": "repo-note:nickrehm/drehmflight",
     "nickz1969/espdisplay": "espdisplay",
     "niclasvestlund-yt/vibepulse": "repo-note:niclasvestlund-yt/vibepulse",
+    "nicolaebizi/bluepad32": "bluepad32",
     "nicolasasauer/auto-tracker-can-bus": "auto-tracker-can-bus",
     "nicolaschicunque/stackchan": "stackchan",
     "niels-emmer/cyd4agents": "cyd4agents",
@@ -66729,6 +66844,7 @@
     "nikshepdkotian/intelligent-system-for-smart-parking-and-automatic-billing": "intelligent-system-for-smart-parking-and",
     "nilutpolkashyap/esp32_microros_joystick": "esp32-microros-joystick",
     "nimbleterminal/tinybubbles": "tinybubbles",
+    "nimish-nirmal/esp32-pinout-ui": "esp32-pinout-ui",
     "ninedter/defcon-defense": "repo-note:ninedter/defcon-defense",
     "nishad2m8/cardputer-games": "cardputer-games",
     "nishad2m8/geminiputer": "geminiputer",
@@ -66921,6 +67037,7 @@
     "paintbase/home-assistant-voice": "home-assistant-voice",
     "paixonite/loverboy": "repo-note:paixonite/loverboy",
     "palaniraja/sudoku-m5papers3": "sudoku-m5papers3",
+    "paneee/z2m_esp32": "z2m-esp32",
     "pangduckwai/pidisplay": "repo-note:pangduckwai/pidisplay",
     "panktipatel1711/heartbeat-monitor-alert-embedded-system": "repo-note:panktipatel1711/heartbeat-monitor-alert-embedded-system",
     "panpanweijie/cardputer-adv-pocket-market.git": "cardputer-adv-pocket-market",
@@ -67597,6 +67714,7 @@
     "shapoco/shapo-gfx": "shapo-gfx",
     "shapr/flowlight": "flowlight",
     "shaunjanssens/esp32-flight-tracker": "esp32-flight-tracker",
+    "shaunpccom/zigbee-led-esp32-controller": "zigbee-led-esp32-controller",
     "sheepxux/taskhub-for-sticks3": "taskhub-for-sticks3",
     "shengyu-u71/xiaotian-esp32-ai": "xiaotian-esp32-ai",
     "shi78ge/roll_a_ball": "roll-a-ball",
@@ -68267,6 +68385,7 @@
     "tsssu27/m5stack-cardcomputer-mu": "m5stack-cardcomputer-mu",
     "tsukurugakari/cyber-watch": "cyber-watch",
     "tsunglung/esp-zigbee-lib": "esp-zigbee-lib",
+    "tsunglung/esp-zigbee-ncp": "esp-zigbee-ncp",
     "tswen/esp-gateway": "esp-gateway",
     "tt-toe/p4x-linux": "p4x-linux",
     "tt-toe/p4x-nes": "p4x-nes",
@@ -68383,6 +68502,7 @@
     "vbart/meshcoretel-firmware": "repo-note:vbart/meshcoretel-firmware",
     "vc1235-ui/vibe-cardputer": "vibe-cardputer",
     "vcxzvfe/codex-pet-bridge": "repo-note:vcxzvfe/codex-pet-bridge",
+    "vdomos/esp32-h2-zigbee-device": "esp32-h2-zigbee-device",
     "vdx-research/helios-engineering-model": "repo-note:vdx-research/helios-engineering-model",
     "vectorgrp/xcplite": "repo-note:vectorgrp/xcplite",
     "vegueta-1/ps3-rapidfire-esp32c3": "ps3-rapidfire-esp32c3",
@@ -68550,6 +68670,7 @@
     "woutervandewiele/robox2024": "robox2024",
     "wprod/inkplate-ui-v2": "inkplate-ui-v2",
     "wrmichael/rigdeck": "rigdeck",
+    "wryandginger/esphome_zigbee_projects": "esphome-zigbee-projects",
     "wrzepka/esp32-weather-station": "esp32-weather-station",
     "wsalmi/honeypot": "honeypot",
     "wsalmi/launcher_salmi_fork": "launcher-salmi-fork",

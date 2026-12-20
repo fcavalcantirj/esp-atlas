@@ -546,19 +546,6 @@
       "timestamp": "2026-12-14T03:01:03.864521+00:00",
       "url": "https://lilygo.cc/products/t-display"
     },
-    "lilygo-t-display-s3": {
-      "board": "lilygo-t-display-s3",
-      "expires": "2026-12-20T13:01:00.069247+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-13T13:01:00.069247+00:00",
-      "url": "https://lilygo.cc/products/t-display-s3"
-    },
     "lilygo-t-display-s3-amoled": {
       "board": "lilygo-t-display-s3-amoled",
       "expires": "2026-12-20T21:01:00.010547+00:00",
@@ -871,6 +858,25 @@
       "timestamp": "2026-12-14T00:00:59.635263+00:00",
       "url": "https://docs.m5stack.com/en/core/StampS3"
     },
+    "m5stick-c": {
+      "board": "m5stick-c",
+      "expires": "2026-12-27T14:00:59.652891+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "doc_page": "field_absent",
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00",
+      "url": "https://docs.m5stack.com/en/core/m5stickc"
+    },
     "m5stick-cplus": {
       "board": "m5stick-cplus",
       "expires": "2026-12-21T10:01:02.595331+00:00",
@@ -891,15 +897,16 @@
     },
     "m5stick-cplus2": {
       "board": "m5stick-cplus2",
-      "expires": "2026-12-20T12:00:59.983096+00:00",
+      "expires": "2026-12-27T14:00:59.652891+00:00",
       "field_reasons": {
         "download_mode": {
+          "doc_page": "field_absent",
           "manifest": "field_absent",
           "vendor": "field_absent"
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-13T12:00:59.983096+00:00",
+      "timestamp": "2026-12-20T14:00:59.652891+00:00",
       "url": "https://docs.m5stack.com/en/core/M5StickC%20PLUS2"
     },
     "m5stick-s3": {
