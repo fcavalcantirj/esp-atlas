@@ -39237,6 +39237,15 @@
       "status": "rejected",
       "timestamp": "2026-12-18T08:00:59.877265+00:00"
     },
+    "repo-note:chenenke/esp32s31zero": {
+      "expires": "2027-01-19T10:00:59.754586+00:00",
+      "id": "repo-note:chenenke/esp32s31zero",
+      "pr_ref": null,
+      "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
+      "repo": "chenenke/esp32s31zero",
+      "status": "rejected",
+      "timestamp": "2026-12-20T10:00:59.754586+00:00"
+    },
     "repo-note:chenxuuu/sms_forwarding": {
       "expires": "2026-12-28T01:00:34.210679+00:00",
       "id": "repo-note:chenxuuu/sms_forwarding",
@@ -40593,6 +40602,24 @@
       "repo": "ecoapm/wifisurveyor",
       "status": "rejected",
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
+    },
+    "repo-note:ecoframes-inclusia/inclusia-hub-firmware": {
+      "expires": "2027-01-19T10:00:59.754586+00:00",
+      "id": "repo-note:ecoframes-inclusia/inclusia-hub-firmware",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ecoframes-inclusia/inclusia-hub-firmware",
+      "status": "rejected",
+      "timestamp": "2026-12-20T10:00:59.754586+00:00"
+    },
+    "repo-note:ecoframes-inclusia/inclusia-hub-hardware": {
+      "expires": "2027-01-19T10:00:59.754586+00:00",
+      "id": "repo-note:ecoframes-inclusia/inclusia-hub-hardware",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ecoframes-inclusia/inclusia-hub-hardware",
+      "status": "rejected",
+      "timestamp": "2026-12-20T10:00:59.754586+00:00"
     },
     "repo-note:ed-marsh/meshtoys": {
       "expires": "2027-01-10T20:01:00.373021+00:00",
@@ -56009,6 +56036,16 @@
       "status": "rejected",
       "timestamp": "2026-12-12T11:01:00.254038+00:00"
     },
+    "smartrobotcar": {
+      "expires": "2027-01-19T10:00:59.754586+00:00",
+      "id": "smartrobotcar",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "vrees/smartrobotcar",
+      "repo_id": 695418512,
+      "status": "rejected",
+      "timestamp": "2026-12-20T10:00:59.754586+00:00"
+    },
     "smartspeaker-a4": {
       "expires": "2027-01-16T04:00:59.842408+00:00",
       "id": "smartspeaker-a4",
@@ -57076,6 +57113,12 @@
       "timestamp": "2026-12-11T11:00:59.446634+00:00"
     },
     "sticks3-freedoom": {
+      "aliases": [
+        {
+          "id": "sticks3-freedoom",
+          "repo": "zabubit/sticks3-freedoom"
+        }
+      ],
       "expires": "2027-01-18T20:01:00.918455+00:00",
       "id": "sticks3-freedoom",
       "pr_ref": null,
@@ -62702,6 +62745,7 @@
     "chelsea-zh/starclip": "starclip",
     "chemobook/kamerton": "kamerton",
     "chendbdb/autonavi_hardware": "autonavi-hardware",
+    "chenenke/esp32s31zero": "repo-note:chenenke/esp32s31zero",
     "chenxuuu/sms_forwarding": "repo-note:chenxuuu/sms_forwarding",
     "chenzhongxian/ext-dfrobothchosensor": "repo-note:chenzhongxian/ext-dfrobothchosensor",
     "chicagolandmesh/chicagolandmesh.org": "repo-note:chicagolandmesh/chicagolandmesh.org",
@@ -63237,6 +63281,8 @@
     "echo-lalia/microhydra": "cardputer-microhydra",
     "echolord1/buttplug-project": "buttplug-project",
     "ecoapm/wifisurveyor": "repo-note:ecoapm/wifisurveyor",
+    "ecoframes-inclusia/inclusia-hub-firmware": "repo-note:ecoframes-inclusia/inclusia-hub-firmware",
+    "ecoframes-inclusia/inclusia-hub-hardware": "repo-note:ecoframes-inclusia/inclusia-hub-hardware",
     "ed-marsh/meshtoys": "repo-note:ed-marsh/meshtoys",
     "eddieoz/btcmesh": "repo-note:eddieoz/btcmesh",
     "edgeimpulse/expert-projects": "expert-projects",
@@ -68007,6 +68053,7 @@
     "vostoklabs/bongo_cat_monitor": "bongo-cat-monitor",
     "vosydung/esp32-demoblink": "esp32-demoblink",
     "vpatoka/esp32seismo": "repo-note:vpatoka/esp32seismo",
+    "vrees/smartrobotcar": "smartrobotcar",
     "vs4vijay/iot-playground": "iot-playground",
     "vshymanskyy/tinygsm": "repo-note:vshymanskyy/tinygsm",
     "vtalpaert/autobar3": "autobar3",
@@ -68235,6 +68282,7 @@
     "z4y-d3n/s7comm-auditor-tool": "s7comm-auditor-tool",
     "z4ziggy/m5stickcoscilloscope": "m5stickcoscilloscope",
     "zabaglione/koebiyori": "koebiyori",
+    "zabubit/sticks3-freedoom": "sticks3-freedoom",
     "zachay-nau/circuitpython4xiaoesp32c6": "circuitpython4xiaoesp32c6",
     "zack1017/mp3-tft-fether": "mp3-tft-fether",
     "zak-45/scanalyzer-chataigne-module": "repo-note:zak-45/scanalyzer-chataigne-module",
