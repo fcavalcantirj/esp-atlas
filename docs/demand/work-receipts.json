@@ -4822,11 +4822,13 @@
    "key": "dead-3a0ab8db424f74af5480287b",
    "branch": "jr/research-dead-3a0ab8db424f74af5480287b",
    "term": "dead source flipper-zero-meets-m5stack-cardputer",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-20",
    "source": "source_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3013"
+   ],
    "dead_source": {
     "record": "data/firmware/flipper-zero-meets-m5stack-cardputer/firmware.md",
     "id": "flipper-zero-meets-m5stack-cardputer",
@@ -4869,7 +4871,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-20",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3013"
   }
  ]
 }
