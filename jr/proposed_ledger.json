@@ -36657,6 +36657,16 @@
       "status": "rejected",
       "timestamp": "2026-12-19T00:00:59.669064+00:00"
     },
+    "rdio": {
+      "expires": "2027-01-19T09:00:59.639168+00:00",
+      "id": "rdio",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "loopmasta/rdio",
+      "repo_id": 1448335811,
+      "status": "rejected",
+      "timestamp": "2026-12-20T09:00:59.639168+00:00"
+    },
     "rdk-x5-autonomous-vehicle": {
       "expires": "2027-01-11T21:00:59.731485+00:00",
       "id": "rdk-x5-autonomous-vehicle",
@@ -36894,14 +36904,13 @@
       "timestamp": "2026-12-19T18:00:59.853643+00:00"
     },
     "repo-note:0015/esp32-s2-s3-projects": {
-      "expired_at": "2026-12-19T18:00:59.853643+00:00",
-      "expires": "2026-12-19T18:00:33.048349+00:00",
+      "expires": "2027-01-19T09:00:59.639168+00:00",
       "id": "repo-note:0015/esp32-s2-s3-projects",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "0015/esp32-s2-s3-projects",
-      "status": "expired",
-      "timestamp": "2026-11-19T18:00:33.048349+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T09:00:59.639168+00:00"
     },
     "repo-note:0015/esp32berry": {
       "expires": "2027-02-15T08:00:31.747262+00:00",
@@ -40008,14 +40017,13 @@
       "timestamp": "2026-12-15T04:00:59.689426+00:00"
     },
     "repo-note:deckerego/ampule": {
-      "expired_at": "2026-12-19T18:00:59.853643+00:00",
-      "expires": "2026-12-19T18:00:33.048349+00:00",
+      "expires": "2027-01-19T09:00:59.639168+00:00",
       "id": "repo-note:deckerego/ampule",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "deckerego/ampule",
-      "status": "expired",
-      "timestamp": "2026-11-19T18:00:33.048349+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T09:00:59.639168+00:00"
     },
     "repo-note:deckerego/macropad_4chord_midi": {
       "expires": "2026-12-30T14:00:33.724007+00:00",
@@ -41014,14 +41022,13 @@
       "timestamp": "2026-11-17T14:00:31.883198+00:00"
     },
     "repo-note:esp32beans/esp32usbmidi": {
-      "expired_at": "2026-12-19T18:00:59.853643+00:00",
-      "expires": "2026-12-19T18:00:33.048349+00:00",
+      "expires": "2027-01-19T09:00:59.639168+00:00",
       "id": "repo-note:esp32beans/esp32usbmidi",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "esp32beans/esp32usbmidi",
-      "status": "expired",
-      "timestamp": "2026-11-19T18:00:33.048349+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T09:00:59.639168+00:00"
     },
     "repo-note:espargos/t-dongle-c5-transmitter": {
       "expires": "2027-01-18T17:00:59.740265+00:00",
@@ -52810,14 +52817,13 @@
       "timestamp": "2026-12-19T07:00:59.795892+00:00"
     },
     "repo-note:vonkonow/leetai": {
-      "expired_at": "2026-12-19T18:00:59.853643+00:00",
-      "expires": "2026-12-19T18:00:33.048349+00:00",
+      "expires": "2027-01-19T09:00:59.639168+00:00",
       "id": "repo-note:vonkonow/leetai",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "vonkonow/leetai",
-      "status": "expired",
-      "timestamp": "2026-11-19T18:00:33.048349+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T09:00:59.639168+00:00"
     },
     "repo-note:vpatoka/esp32seismo": {
       "expires": "2027-01-14T15:00:59.439353+00:00",
@@ -65615,6 +65621,7 @@
     "lolzik-2/cardputer-adv-fw": "cardputer-adv-fw",
     "lolzik-2/medusa": "medusa",
     "loony2392/divera-247-motion-sensor": "divera-247-motion-sensor",
+    "loopmasta/rdio": "rdio",
     "loopstick/esp32_v2_tutorial": "esp32-v2-tutorial",
     "loramesher/loramesher": "repo-note:loramesher/loramesher",
     "lorawahnsinn/lorakastl": "repo-note:lorawahnsinn/lorakastl",
