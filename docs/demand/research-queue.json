@@ -3429,6 +3429,45 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "dead-3a0ab8db424f74af5480287b": {
+   "term": "dead source flipper-zero-meets-m5stack-cardputer",
+   "source": "source_check",
+   "status": "validated",
+   "first_seen": "2026-12-19",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "docs/demand/source-report.json",
+   "dead_source": {
+    "record": "data/firmware/flipper-zero-meets-m5stack-cardputer/firmware.md",
+    "id": "flipper-zero-meets-m5stack-cardputer",
+    "dead": [
+     {
+      "field": "socs",
+      "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
+      "detail": "HTTP 404"
+     }
+    ],
+    "report_date": "2026-12-19"
+   },
+   "validation": {
+    "verified_on": "2026-12-20",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_source",
+    "validated_by": "jr-demand-executor dead-3a0ab8db424f74af5480287b 2026-12-20",
+    "primary_sources": [
+     "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer",
+     "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/sdkconfig.defaults",
+     "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/sdkconfig.defaults.esp32s3",
+     "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/commit/98363556"
+    ],
+    "expected_ids": [
+     "flipper-zero-meets-m5stack-cardputer"
+    ],
+    "notes": "Dead url .github/workflows/build.yml was removed upstream in commit 98363556 (release v2.0-beta.4). Its build matrix backed socs [esp32-c6 (waveshare_c6_1.9), esp32-s3]. The repo's live sdkconfig.defaults line 1-2 '# Target: ESP32-C6 (RISC-V, for Waveshare ESP32-C6-LCD-1.9)' / CONFIG_IDF_TARGET=\"esp32c6\" and sdkconfig.defaults.esp32s3 line 1 '# Target-specific overrides for ESP32-S3 boards' state the same two targets; socs value unchanged, only its citations replaced.",
+    "identity_verified": true,
+    "term_key": "dead source flipper zero meets m5stack cardputer"
+   }
   }
  }
 }
