@@ -3433,10 +3433,12 @@
   "dead-3a0ab8db424f74af5480287b": {
    "term": "dead source flipper-zero-meets-m5stack-cardputer",
    "source": "source_check",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-19",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3013"
+   ],
    "snapshot": "docs/demand/source-report.json",
    "dead_source": {
     "record": "data/firmware/flipper-zero-meets-m5stack-cardputer/firmware.md",
