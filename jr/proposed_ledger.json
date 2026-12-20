@@ -33922,6 +33922,16 @@
       "status": "rejected",
       "timestamp": "2026-12-14T09:01:05.883769+00:00"
     },
+    "padspanha": {
+      "expires": "2027-01-19T02:00:59.806064+00:00",
+      "id": "padspanha",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "gbroeckling/padspanha",
+      "repo_id": 1150153711,
+      "status": "rejected",
+      "timestamp": "2026-12-20T02:00:59.806064+00:00"
+    },
     "pala-one-firmware": {
       "expires": "2027-01-10T09:00:59.428201+00:00",
       "id": "pala-one-firmware",
@@ -37125,14 +37135,13 @@
       "timestamp": "2026-11-26T03:00:32.957094+00:00"
     },
     "repo-note:alaltitov/guition-esp32-s3-4848s040": {
-      "expired_at": "2026-12-18T11:00:59.885267+00:00",
-      "expires": "2026-12-18T11:00:31.972357+00:00",
+      "expires": "2027-01-19T02:00:59.806064+00:00",
       "id": "repo-note:alaltitov/guition-esp32-s3-4848s040",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "alaltitov/guition-esp32-s3-4848s040",
-      "status": "expired",
-      "timestamp": "2026-11-18T11:00:31.972357+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T02:00:59.806064+00:00"
     },
     "repo-note:alaltitov/waveshare-esp32-p4-86-panel-eth-2ro": {
       "expires": "2027-01-16T17:00:59.326923+00:00",
@@ -39715,14 +39724,13 @@
       "timestamp": "2026-11-26T00:00:33.415656+00:00"
     },
     "repo-note:dckiller51/bodymiscale": {
-      "expired_at": "2026-12-18T11:00:59.885267+00:00",
-      "expires": "2026-12-18T11:00:31.972357+00:00",
+      "expires": "2027-01-19T02:00:59.806064+00:00",
       "id": "repo-note:dckiller51/bodymiscale",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "dckiller51/bodymiscale",
-      "status": "expired",
-      "timestamp": "2026-11-18T11:00:31.972357+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T02:00:59.806064+00:00"
     },
     "repo-note:ddpruitt/dfr0287-projects": {
       "expires": "2027-01-14T04:00:59.689426+00:00",
@@ -40142,14 +40150,13 @@
       "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "repo-note:dudanov/iot-uni-dongle": {
-      "expired_at": "2026-12-18T11:00:59.885267+00:00",
-      "expires": "2026-12-18T11:00:31.972357+00:00",
+      "expires": "2027-01-19T02:00:59.806064+00:00",
       "id": "repo-note:dudanov/iot-uni-dongle",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "dudanov/iot-uni-dongle",
-      "status": "expired",
-      "timestamp": "2026-11-18T11:00:31.972357+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T02:00:59.806064+00:00"
     },
     "repo-note:duino-coin/duino-coin": {
       "expires": "2026-12-30T15:00:36.278843+00:00",
@@ -40342,14 +40349,13 @@
       "timestamp": "2026-12-12T02:00:59.882040+00:00"
     },
     "repo-note:edwardtfn/nspanel-easy": {
-      "expired_at": "2026-12-18T11:00:59.885267+00:00",
-      "expires": "2026-12-18T11:00:31.972357+00:00",
+      "expires": "2027-01-19T02:00:59.806064+00:00",
       "id": "repo-note:edwardtfn/nspanel-easy",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "edwardtfn/nspanel-easy",
-      "status": "expired",
-      "timestamp": "2026-11-18T11:00:31.972357+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T02:00:59.806064+00:00"
     },
     "repo-note:efaj/open-commander-dial": {
       "expires": "2027-01-15T08:00:59.609747+00:00",
@@ -40633,14 +40639,13 @@
       "timestamp": "2026-12-19T18:00:59.853643+00:00"
     },
     "repo-note:erriez/esphomepcpowercontrolhomeassistant": {
-      "expired_at": "2026-12-18T11:00:59.885267+00:00",
-      "expires": "2026-12-18T11:00:31.972357+00:00",
+      "expires": "2027-01-19T02:00:59.806064+00:00",
       "id": "repo-note:erriez/esphomepcpowercontrolhomeassistant",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "erriez/esphomepcpowercontrolhomeassistant",
-      "status": "expired",
-      "timestamp": "2026-11-18T11:00:31.972357+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T02:00:59.806064+00:00"
     },
     "repo-note:erwantest123/nyan": {
       "expires": "2027-01-13T16:00:59.732032+00:00",
@@ -42452,14 +42457,13 @@
       "timestamp": "2026-12-19T01:00:59.650418+00:00"
     },
     "repo-note:huskerminion/techo5-dot": {
-      "expired_at": "2026-12-19T11:00:59.921753+00:00",
-      "expires": "2026-12-19T11:00:35.342145+00:00",
+      "expires": "2027-01-19T02:00:59.806064+00:00",
       "id": "repo-note:huskerminion/techo5-dot",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "huskerminion/techo5-dot",
-      "status": "expired",
-      "timestamp": "2026-11-19T11:00:35.342145+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T02:00:59.806064+00:00"
     },
     "repo-note:hwzlovedz/esp32-s31-kst-servo": {
       "expires": "2027-01-10T05:00:59.770112+00:00",
@@ -44280,14 +44284,13 @@
       "timestamp": "2026-12-20T01:00:59.706526+00:00"
     },
     "repo-note:knoop7/ava-pro": {
-      "expired_at": "2026-12-18T11:00:59.885267+00:00",
-      "expires": "2026-12-18T11:00:31.972357+00:00",
+      "expires": "2027-01-19T02:00:59.806064+00:00",
       "id": "repo-note:knoop7/ava-pro",
       "pr_ref": null,
       "reason": "stopword_name: 'Ava-Pro' names a radio, not a firmware",
       "repo": "knoop7/ava-pro",
-      "status": "expired",
-      "timestamp": "2026-11-18T11:00:31.972357+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T02:00:59.806064+00:00"
     },
     "repo-note:kodediy/kode-app-template": {
       "expires": "2026-12-22T03:00:33.646310+00:00",
@@ -45011,14 +45014,13 @@
       "timestamp": "2026-11-19T11:00:35.342145+00:00"
     },
     "repo-note:lubeda/esphomatrixv2": {
-      "expired_at": "2026-12-18T11:00:59.885267+00:00",
-      "expires": "2026-12-18T11:00:31.972357+00:00",
+      "expires": "2027-01-19T02:00:59.806064+00:00",
       "id": "repo-note:lubeda/esphomatrixv2",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "lubeda/esphomatrixv2",
-      "status": "expired",
-      "timestamp": "2026-11-18T11:00:31.972357+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T02:00:59.806064+00:00"
     },
     "repo-note:lucetre-snu/theremini": {
       "expires": "2027-02-17T04:00:31.893783+00:00",
@@ -51307,14 +51309,13 @@
       "timestamp": "2026-12-18T18:00:59.766560+00:00"
     },
     "repo-note:taligentx/dsckeybusinterface": {
-      "expired_at": "2026-12-18T11:00:59.885267+00:00",
-      "expires": "2026-12-18T11:00:31.972357+00:00",
+      "expires": "2027-01-19T02:00:59.806064+00:00",
       "id": "repo-note:taligentx/dsckeybusinterface",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "taligentx/dsckeybusinterface",
-      "status": "expired",
-      "timestamp": "2026-11-18T11:00:31.972357+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-20T02:00:59.806064+00:00"
     },
     "repo-note:tangeai/mosaico-idea-xiaotai": {
       "expires": "2027-01-16T08:01:00.111928+00:00",
@@ -54300,8 +54301,8 @@
       "pr_ref": null,
       "repo": "jangleboom/rtkbasestation",
       "repo_id": 547999258,
-      "status": "proposed",
-      "timestamp": "2026-12-20T01:00:59.706526+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-20T02:00:59.806064+00:00"
     },
     "rtkino": {
       "expires": "2027-01-04T14:01:00.127773+00:00",
@@ -63250,7 +63251,7 @@
     "gato001k1/esp32marauder-for-m5stickc-non-plus_and_plus2": "esp32marauder-for-m5stickc-non-plus-and-",
     "gato001k1/io433": "io433",
     "gato001k1/lorachat_m5_stickc-_-2": "lorachat-m5-stickc-2",
-    "gbroeckling/padspanha": "repo-note:gbroeckling/padspanha",
+    "gbroeckling/padspanha": "padspanha",
     "gc-lab-gonzalo/percu-synth": "percu-synth",
     "gcormier/esphome-humitemp": "esphome-humitemp",
     "gdantas04/cardputer-connect-4": "cardputer-connect-4",
