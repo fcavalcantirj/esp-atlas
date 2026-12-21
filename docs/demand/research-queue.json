@@ -3682,6 +3682,58 @@
     "identity_verified": true,
     "term_key": "dead source waveshare esp32 s3 touch lcd 349"
    }
+  },
+  "universe-d1443e3696a5cefe6f472931": {
+   "term": "ESP32S3 CAM LCD",
+   "source": "board_universe",
+   "status": "validated",
+   "first_seen": "2026-12-21",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32s3camlcd",
+     "entries": [
+      "pioarduino:esp32s3camlcd"
+     ],
+     "name_hint": "ESP32S3 CAM LCD",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://www.espressif.com/en/news/Maple_Eye_ESP32-S3",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3camlcd.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-21"
+   },
+   "validation": {
+    "verified_on": "2026-12-21",
+    "forbidden_ids": [
+     "esp32-s3-eye"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor (claude-code delegate) run universe-d1443e3696a5cefe6f472931 2026-12-21",
+    "primary_sources": [
+     "https://www.espressif.com/en/news/Maple_Eye_ESP32-S3",
+     "https://github.com/AnalogLamb/Maple-Eye-ESP32S3-Alef/blob/766fad4d0af4840bf7eae62bb6ac852c310753bc/Schematic/SCH__Maple_Eye_ESP32S3_Alef.pdf",
+     "https://github.com/AnalogLamb/Maple-Eye-ESP32S3-Alef/blob/766fad4d0af4840bf7eae62bb6ac852c310753bc/BOM/Maple_Eye_ESP32S3_Alef.csv",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3camlcd.json"
+    ],
+    "expected_ids": [
+     "analoglamb-maple-eye-esp32-s3"
+    ],
+    "notes": "The pioarduino 'ESP32S3 CAM LCD' (esp32s3camlcd) definition names Espressif as vendor but its url is Espressif's news article about AnalogLamb's Maple Eye ESP32-S3; the maker is AnalogLamb (schematic title 'Maple Eye ESP32-S3 Alef', AnalogLamb GitHub repo). The page says it is 'Compatible with Espressif ESP32-S3-EYE', which is Espressif's own distinct board (esp32-s3-eye) and must not be authored here. This board carries two 3.3 cm TFT LCDs (front and back, selected by a switch) per the Espressif page.",
+    "identity_verified": true,
+    "term_key": "esp32s3 cam lcd"
+   }
   }
  }
 }
