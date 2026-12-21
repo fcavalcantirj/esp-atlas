@@ -6,7 +6,7 @@ firmware: ruview
 status: unverified
 chip_family: esp32-c6
 firmware_version: v0.8.8-esp32
-notes: "The firmware's C6 support is first-party and well cited: `sdkconfig.defaults.esp32c6` sets `CONFIG_IDF_TARGET=\"esp32c6\"` with `CONFIG_ESPTOOLPY_FLASHSIZE=\"4MB\"`, the `v0.8.8-esp32` release ships `esp32-csi-node-v0.8.8-c6-4mb-flash-bundle.zip` (\"Fresh ESP32-C6 installation using the supported 4 MB layout\"), and the README calls the C6 its research target. What is NOT cited upstream is this exact board. RuView's root README hardware table lists its \"ESP32-C6 research node\" against a generic \"ESP32-C6-DevKit ($6-10)\", and its transport test notes say only \"Two ESP32-C6 boards\" — no model number anywhere. That generic name is ambiguous between the two C6 devkits this atlas catalogues, `esp32-c6-devkitc-1` and `esp32-c6-devkitm-1`; the DevKitC-1 is the fuller reference board and the likelier reading, but picking it is our inference, which is why the recipe stays `unverified`. Note also that this board record carries 8 MB of flash while RuView ships only a 4 MB C6 layout; the 4 MB bundle boots on an 8 MB part, it simply does not use the extra flash. No `flash` block is declared: the bundle is a four-file install (bootloader 0x0, partition-table 0x8000, otadata 0xf000, app 0x20000) and the bare `.bin` asset is the application image alone."
+notes: "The firmware's C6 support is first-party and well cited: `sdkconfig.defaults.esp32c6` sets `CONFIG_IDF_TARGET=\"esp32c6\"` with `CONFIG_ESPTOOLPY_FLASHSIZE=\"4MB\"`, the `v0.8.8-esp32` release ships `esp32-csi-node-v0.8.8-c6-4mb-flash-bundle.zip` (\"ESP32-C6 using the supported 4 MB partition layout\"), and the README calls the C6 its research target. What is NOT cited upstream is this exact board. RuView's root README hardware table lists its C6 research node against a generic ESP32-C6 DevKit priced at $6-10, and its transport test notes say only \"Two ESP32-C6 boards\" — no model number anywhere. That generic name is ambiguous between the two C6 devkits this atlas catalogues, `esp32-c6-devkitc-1` and `esp32-c6-devkitm-1`; the DevKitC-1 is the fuller reference board and the likelier reading, but picking it is our inference, which is why the recipe stays `unverified`. Note also that this board record carries 8 MB of flash while RuView ships only a 4 MB C6 layout; the 4 MB bundle boots on an 8 MB part, it simply does not use the extra flash. No `flash` block is declared: the bundle is a four-file install (bootloader 0x0, partition-table 0x8000, otadata 0xf000, app 0x20000) and the bare `.bin` asset is the application image alone."
 sources:
 - field: '*'
   url: https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.esp32c6
@@ -23,12 +23,12 @@ sources:
 
 RuView builds for the ESP32-C6 — `sdkconfig.defaults.esp32c6` sets
 `CONFIG_IDF_TARGET="esp32c6"`, and the `v0.8.8-esp32` release ships
-`esp32-csi-node-v0.8.8-c6-4mb-flash-bundle.zip`, described upstream as a "Fresh
-ESP32-C6 installation using the supported 4 MB layout". The README calls the C6
+`esp32-csi-node-v0.8.8-c6-4mb-flash-bundle.zip`, described upstream as "ESP32-C6
+using the supported 4 MB partition layout". The README calls the C6
 the project's research target, for Wi-Fi 6 / 802.15.4 / TWT work.
 
 **Which C6 board is our inference, not RuView's claim.** RuView's hardware table
-lists its C6 research node against a generic "ESP32-C6-DevKit ($6–10)", and its
+lists its C6 research node against a generic ESP32-C6 DevKit priced at $6–10, and its
 test notes say only "Two ESP32-C6 boards" — no model number. This atlas
 catalogues two boards that answer to that name, `esp32-c6-devkitc-1` and
 `esp32-c6-devkitm-1`. The DevKitC-1 is the fuller reference board and the likelier

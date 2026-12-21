@@ -4990,11 +4990,13 @@
    "key": "fix-91806e91b87a70639f026cb6",
    "branch": "jr/research-fix-91806e91b87a70639f026cb6",
    "term": "quote fix esp32-c6-devkitc-1__ruview",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-21",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3040"
+   ],
    "quote": {
     "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
     "id": "esp32-c6-devkitc-1__ruview",
@@ -5043,7 +5045,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-21",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3040"
   },
   {
    "key": "resolver-a40bfd32be39c7b1342bade7",
