@@ -816,6 +816,37 @@
       "timestamp": "2026-12-17T01:01:00.343838+00:00",
       "url": null
     },
+    "sparkfun-iot-redboard-esp32": {
+      "board": "sparkfun-iot-redboard-esp32",
+      "expires": "2026-12-28T16:00:59.914631+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-21T16:00:59.914631+00:00",
+      "url": "https://learn.sparkfun.com/tutorials/iot-redboard-esp32-development-board-hookup-guide"
+    },
+    "sparkfun-micromod-esp32-processor": {
+      "board": "sparkfun-micromod-esp32-processor",
+      "expires": "2026-12-28T16:00:59.914631+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-21T16:00:59.914631+00:00",
+      "url": "https://learn.sparkfun.com/tutorials/micromod-esp32-processor-board-hookup-guide"
+    },
     "sparkfun-thing-plus-esp32-s2-wroom": {
       "board": "sparkfun-thing-plus-esp32-s2-wroom",
       "expires": "2026-12-28T07:00:59.733670+00:00",
