@@ -8,7 +8,7 @@ Fixtures: jr/fixtures/vendor_images/SOURCES.md.
 
 The store page states no board size in text (only in pictures, resolver-a40bfd32be39c7b1342bade7, 2026-12-21); the
 product's page on LILYGO's documentation site (`wiki.lilygo.cc/products/<series>/<slug>/`) does, as the "Dimensions"
-row of its specification table: "Dimensions 100 × 68 × 11 mm". Some wiki pages carry only a "Dimensions" heading over a
+row of its specification table (`<td>Dimensions</td><td>100 × 68 × 11 mm</td>`). Some wiki pages carry only a "Dimensions" heading over a
 drawing: omitted. Fixtures: jr/fixtures/doc_resolvers/lilygo/SOURCES.md."""
 from __future__ import annotations
 
@@ -49,8 +49,12 @@ WIKI_PATHS: dict[str, str] = {
 }
 _NUM = r"(\d+(?:\.\d+)?)"
 _BY = r"\s*[×xX*]\s*"
-# the spec row "Dimensions" then its cell; the unit closes the size (a drawing's "Dimension Diagram" heading is no row)
-_DIMENSIONS_RE = re.compile(rf"\bDimensions\s+{_NUM}{_BY}{_NUM}(?:{_BY}{_NUM})?\s*mm\b")
+# the spec table's two-cell row: the "Dimensions" label cell, then one cell holding the size alone (a note in
+# parentheses may follow it), then the row ends. A qualified label ("Battery Dimensions") is another part's size, and a
+# third cell is a comparison row (one size per variant): neither is this board's size.
+_DIMENSIONS_ROW_RE = re.compile(
+    rf"<tr>\s*<td[^>]*>\s*Dimensions\s*</td>\s*<td[^>]*>\s*{_NUM}{_BY}{_NUM}(?:{_BY}{_NUM})?\s*mm"
+    r"(?:\s*\([^()<]*\))?\s*</td>\s*</tr>")
 
 
 def wiki_page_candidates(fm: dict) -> list[str]:
@@ -59,8 +63,8 @@ def wiki_page_candidates(fm: dict) -> list[str]:
     return [f"{WIKI_BASE}/{path}/"] if path else []
 
 
-def extract_dimensions_mm(text: str) -> list[float] | None:
-    """[length, width(, height)] in mm as the page's "Dimensions" row states them; None when the page states none in
-    millimetres (inches are never converted) or states two different sizes."""
-    found = {tuple(float(n) for n in m.groups() if n is not None) for m in _DIMENSIONS_RE.finditer(text or "")}
+def extract_dimensions_mm(raw: str, page_url: str) -> list[float] | None:
+    """[length, width(, height)] in mm as the page's "Dimensions" spec row states them; None when the page states none
+    in millimetres (inches are never converted) or states two different sizes."""
+    found = {tuple(float(n) for n in m.groups() if n is not None) for m in _DIMENSIONS_ROW_RE.finditer(raw or "")}
     return list(found.pop()) if len(found) == 1 else None

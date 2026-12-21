@@ -24,8 +24,14 @@ T_DECK_WIKI = "https://wiki.lilygo.cc/products/t-deck-series/t-deck/"
 TODAY = "2026-12-21"
 
 
-def _page(board_id: str) -> str:
-    return board_backfill._visible_text((FIX / f"{board_id}.html").read_text())
+def _extract(board_id: str) -> list[float] | None:
+    url = f"{lilygo.WIKI_BASE}/{lilygo.WIKI_PATHS[board_id]}/"
+    return lilygo.extract_dimensions_mm((FIX / f"{board_id}.html").read_text(), url)
+
+
+def _row(label: str, *cells: str) -> str:
+    tds = "".join(f'<td style="text-align:center;">{c}</td>' for c in (label, *cells))
+    return f"<table><tbody><tr>{tds}</tr></tbody></table>"
 
 
 @pytest.mark.parametrize("board_id, dims", [
@@ -36,28 +42,40 @@ def _page(board_id: str) -> str:
     ("lilygo-t5-epaper-s3-pro", [129.0, 69.0, 11.0]),    # "Dimensions 129 × 69 × 11 mm"
 ])
 def test_the_wiki_dimensions_row_is_read_as_the_page_states_it(board_id, dims):
-    assert lilygo.extract_dimensions_mm(_page(board_id)) == dims
+    assert _extract(board_id) == dims
 
 
-@pytest.mark.parametrize("board_id", ["lilygo-t-display-s3", "lilygo-t-beam"])
+@pytest.mark.parametrize("board_id", ["lilygo-t-display-s3", "lilygo-t-beam", "lilygo-t-display",
+                                      "lilygo-t-display-s3-amoled", "lilygo-t-dongle-s3"])
 def test_a_wiki_page_with_only_a_dimension_drawing_grounds_nothing(board_id):
-    assert lilygo.extract_dimensions_mm(_page(board_id)) is None
+    assert _extract(board_id) is None
 
 
-@pytest.mark.parametrize("text", [
+@pytest.mark.parametrize("raw", [
     "",
-    "Dimensions 2.8 × 1.3 inch",                                         # not millimetres: never converted
-    "Dimensions 100 × 68 × 11 mm Dimensions 95.4 × 36.4 mm",             # two sizes on one page: ambiguous
-    "Active Area 19.8*44.22mm",                                          # a display's area, not the board's size
-    "Dimension Diagram 100 × 68 mm",                                     # a drawing's heading, not the spec row
-    "Dimensions 100 mm",                                                 # one side is not a size
+    _row("Dimensions", "2.8 × 1.3 inch"),                                # not millimetres: never converted
+    _row("Dimensions", "100 × 68 × 11 mm") + _row("Dimensions", "95.4 × 36.4 mm"),  # two sizes: ambiguous
+    _row("Active Area", "19.8*44.22mm"),                                 # a display's area, not the board's size
+    _row("Battery Dimensions", "50 × 30 × 6 mm"),                        # another part's size, not the board's
+    _row("Package Dimensions", "120 × 80 × 20 mm"),
+    _row("Dimensions", "100 × 68 × 11 mm", "105 × 70 × 12 mm"),          # a comparison row: which one is this board?
+    _row("Dimensions", "100 mm"),                                        # one side is not a size
+    _row("Dimensions", "100 × 68 mm, 120 × 80 mm with case"),            # more than the one size in the cell
+    "<p>Dimensions 100 × 68 × 11 mm</p>",                                # prose, not the spec table's row
+    "<h2>Dimension Diagram</h2><p>100 × 68 mm</p>",                      # a drawing's heading
 ])
-def test_anything_but_one_stated_board_size_is_omitted(text):
-    assert lilygo.extract_dimensions_mm(text) is None
+def test_anything_but_one_stated_board_size_is_omitted(raw):
+    assert lilygo.extract_dimensions_mm(raw, T_DECK_WIKI) is None
 
 
 def test_the_same_size_stated_twice_is_one_size():
-    assert lilygo.extract_dimensions_mm("Dimensions 51.5 × 42 × 20 mm. Dimensions 51.5 x 42 x 20 mm") == [51.5, 42, 20]
+    raw = _row("Dimensions", "51.5 × 42 × 20 mm") + _row("Dimensions", "51.5 x 42 x 20 mm")
+    assert lilygo.extract_dimensions_mm(raw, T_DECK_WIKI) == [51.5, 42, 20]
+
+
+def test_a_note_after_the_size_is_part_of_the_cell():
+    assert lilygo.extract_dimensions_mm(_row("Dimensions", "51.5 × 42 × 20 mm (without strap)"), T_DECK_WIKI) == \
+        [51.5, 42, 20]
 
 
 def test_the_wiki_page_is_the_one_of_the_boards_own_product():

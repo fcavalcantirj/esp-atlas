@@ -19,6 +19,9 @@ specification table (rendered `<td>Dimensions</td><td>100 × 68 × 11 mm</td>`).
 | `lilygo-t5-epaper-s3-pro.html` | https://wiki.lilygo.cc/products/t5-series/t5-e-paper-s3-pro/ | yes: `Dimensions` `129 × 69 × 11 mm` |
 | `lilygo-t-display-s3.html` | https://wiki.lilygo.cc/products/t-display-series/t-display-s3/ | no (a "Dimension Diagram" drawing) |
 | `lilygo-t-beam.html` | https://wiki.lilygo.cc/products/t-beam-series/t-beam/ | no (a "Dimensions" drawing) |
+| `lilygo-t-display.html` | https://wiki.lilygo.cc/products/t-display-series/t-display/ | no (a "Dimensions" drawing) |
+| `lilygo-t-display-s3-amoled.html` | https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled/ | no (a "Dimensions" drawing) |
+| `lilygo-t-dongle-s3.html` | https://wiki.lilygo.cc/products/t-dongle-series/t-dongle-s3/ | no (a "Dimensions" drawing) |
 
 `lilygo-t-deck.board.md` is the catalog record `data/boards/lilygo/lilygo-t-deck/board.md` frozen as on main at
 8f84e789 (pre-backfill), the input of the stage → trusted claims gate test.
