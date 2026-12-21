@@ -32,7 +32,7 @@ notes:
   binaries
 getting_started: https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49
 images:
-  pinout: https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp
+  pinout: https://www.waveshare.com/w/upload/b/b3/ESP32-S3-Touch-LCD-3.49-Hw-list.png
 sources:
 - field: '*'
   url: https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49
@@ -44,8 +44,8 @@ sources:
   url: https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49
   verified: '2026-09-13'
 - field: images.pinout
-  url: https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp
-  verified: '2026-09-30'
+  url: https://www.waveshare.com/w/upload/b/b3/ESP32-S3-Touch-LCD-3.49-Hw-list.png
+  verified: '2026-12-17'
 ---
 
 # Waveshare ESP32-S3-Touch-LCD-3.49
