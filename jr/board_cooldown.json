@@ -22,6 +22,20 @@
       "timestamp": "2026-12-21T09:01:00.812297+00:00",
       "url": null
     },
+    "adafruit-feather-esp32-s2-tft": {
+      "board": "adafruit-feather-esp32-s2-tft",
+      "expires": "2026-12-28T10:00:59.681258+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-21T10:00:59.681258+00:00",
+      "url": null
+    },
     "adafruit-feather-esp32-s3-no-psram": {
       "board": "adafruit-feather-esp32-s3-no-psram",
       "expires": "2026-12-28T09:01:00.812297+00:00",
@@ -34,6 +48,19 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-21T09:01:00.812297+00:00",
       "url": "https://www.adafruit.com/product/5323"
+    },
+    "adafruit-feather-esp32-s3-reverse-tft": {
+      "board": "adafruit-feather-esp32-s3-reverse-tft",
+      "expires": "2026-12-28T10:00:59.681258+00:00",
+      "field_reasons": {
+        "dimensions_mm": {
+          "product_page": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-21T10:00:59.681258+00:00",
+      "url": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather"
     },
     "adafruit-funhouse": {
       "board": "adafruit-funhouse",
@@ -613,51 +640,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-19T17:00:59.740265+00:00",
       "url": "https://docs.m5stack.com/en/core/core2_for_aws"
-    },
-    "m5stack-core2": {
-      "board": "m5stack-core2",
-      "expires": "2026-12-21T09:01:05.883769+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-14T09:01:05.883769+00:00",
-      "url": "https://docs.m5stack.com/en/core/core2"
-    },
-    "m5stack-cores3": {
-      "board": "m5stack-cores3",
-      "expires": "2026-12-21T09:01:05.883769+00:00",
-      "field_reasons": {
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "corroboration_only",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-14T09:01:05.883769+00:00",
-      "url": "https://docs.m5stack.com/en/core/CoreS3"
-    },
-    "m5stack-fire": {
-      "board": "m5stack-fire",
-      "expires": "2026-12-21T09:01:05.883769+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-14T09:01:05.883769+00:00",
-      "url": "https://docs.m5stack.com/en/core/fire"
     },
     "m5stamp-c3": {
       "board": "m5stamp-c3",
