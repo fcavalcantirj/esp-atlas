@@ -1,0 +1,333 @@
+{
+ "calls": 6,
+ "errors": 0,
+ "fetched": "2026-12-18",
+ "notes": [],
+ "ref": "main",
+ "repo": "hypery11/flipper-tesla-fsd",
+ "resolved": {
+  "boards": [
+   "m5atom-lite"
+  ],
+  "socs": [],
+  "unresolved": [
+   "esp32-lilygo",
+   "esp32-mcp2515",
+   "lilygo-t2can",
+   "lilygo-t2can-fd",
+   "m5stack-atom-matrix",
+   "m5stack-atom-swap-pins",
+   "tesla-fsd-esp32-lilygo",
+   "tesla-fsd-esp32-lilygo-merged",
+   "tesla-fsd-esp32-mcp2515",
+   "tesla-fsd-esp32-mcp2515-merged",
+   "tesla-fsd-lilygo-t2can",
+   "tesla-fsd-lilygo-t2can-merged",
+   "tesla-fsd-m5stack-atom",
+   "tesla-fsd-m5stack-atom-matrix",
+   "tesla-fsd-m5stack-atom-matrix-merged",
+   "tesla-fsd-m5stack-atom-merged",
+   "tesla-fsd-m5stack-atom-swap-pins",
+   "tesla-fsd-m5stack-atom-swap-pins-merged",
+   "tesla-fsd-ttgo-tdisplay",
+   "tesla-fsd-ttgo-tdisplay-merged",
+   "tesla-fsd-waveshare-s3-can",
+   "tesla-fsd-waveshare-s3-can-merged",
+   "ttgo-tdisplay",
+   "waveshare-s3-can"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "tesla-fsd-esp32-lilygo-merged.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-esp32-lilygo-merged",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-esp32-lilygo-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-esp32-lilygo.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-esp32-lilygo",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-esp32-lilygo.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-esp32-mcp2515-merged.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-esp32-mcp2515-merged",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-esp32-mcp2515-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-esp32-mcp2515.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-esp32-mcp2515",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-esp32-mcp2515.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-lilygo-t2can-merged.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-lilygo-t2can-merged",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-lilygo-t2can-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-lilygo-t2can.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-lilygo-t2can",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-lilygo-t2can.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-m5stack-atom-matrix-merged.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-m5stack-atom-matrix-merged",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-m5stack-atom-matrix-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-m5stack-atom-matrix.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-m5stack-atom-matrix",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-m5stack-atom-matrix.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-m5stack-atom-merged.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-m5stack-atom-merged",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-m5stack-atom-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-m5stack-atom-swap-pins-merged.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-m5stack-atom-swap-pins-merged",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-m5stack-atom-swap-pins-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-m5stack-atom-swap-pins.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-m5stack-atom-swap-pins",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-m5stack-atom-swap-pins.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-m5stack-atom.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-m5stack-atom",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-m5stack-atom.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-ttgo-tdisplay-merged.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-ttgo-tdisplay-merged",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-ttgo-tdisplay-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-ttgo-tdisplay.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-ttgo-tdisplay",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-ttgo-tdisplay.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-waveshare-s3-can-merged.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-waveshare-s3-can-merged",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-waveshare-s3-can-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "tesla-fsd-waveshare-s3-can.bin",
+    "release": "v2.16.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "tesla-fsd-waveshare-s3-can",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/download/v2.16.0/tesla-fsd-waveshare-s3-can.bin"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "m5stack-atom",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "m5stack-atom-matrix",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "m5stack-atom-swap-pins",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-mcp2515",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32-lilygo",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "lilygo-t2can",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "lilygo-t2can-fd",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "ttgo-tdisplay",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "waveshare-s3-can",
+   "url": "https://github.com/hypery11/flipper-tesla-fsd/blob/main/.github/workflows/build.yml"
+  }
+ ]
+}

@@ -47,6 +47,13 @@ dimensions_mm:
 - 22.0
 - 17.9
 - 5.9
+platformio_definitions:
+- id: adafruit_qtpy_esp32
+  platform_package: platformio/espressif32@8.0.0
+  manifest_digest: bafdbe6208f0ac85e927722cface59f2cb85f4576598492edf0c9e820698b910
+- id: adafruit_qtpy_esp32
+  platform_package: https://github.com/pioarduino/platform-espressif32/releases/download/61.04.00/platform-espressif32.zip
+  manifest_digest: e9e11c69c95d39a90ca0a07df09f11b5a9cbcad1f0dfa2d6d949c3a0d76d57e2
 sources:
 - field: '*'
   url: https://learn.adafruit.com/adafruit-qt-py-esp32-pico
@@ -72,6 +79,12 @@ sources:
 - field: images
   url: https://www.adafruit.com/product/5395
   verified: '2026-12-14'
+- field: platformio_definitions
+  url: https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_qtpy_esp32.json
+  verified: '2026-12-18'
+- field: platformio_definitions
+  url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_qtpy_esp32.json
+  verified: '2026-12-18'
 ---
 
 # Adafruit QT Py ESP32 Pico

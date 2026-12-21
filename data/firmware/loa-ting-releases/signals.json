@@ -1,0 +1,185 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-12-18",
+ "notes": [],
+ "ref": "main",
+ "repo": "esp32-project-tinggg/loa-ting-releases",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": [
+   "bootloader-es3c35p",
+   "bootloader-es3c40p",
+   "bootloader-hud",
+   "bootloader-hud-es3c35p",
+   "bootloader-hud-es3c40p",
+   "generated_assets",
+   "loa-ting-es3c28p-2.8in",
+   "loa-ting-es3c35p-3.5in",
+   "loa-ting-es3c40p-4.0in",
+   "loa-ting-hud-es3c28p-2.8in",
+   "loa-ting-hud-es3c35p-3.5in",
+   "loa-ting-hud-es3c40p-4.0in",
+   "ota_data_initial"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "bootloader-es3c35p.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader-es3c35p",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/bootloader-es3c35p.bin"
+  },
+  {
+   "extra": {
+    "asset": "bootloader-es3c40p.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader-es3c40p",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/bootloader-es3c40p.bin"
+  },
+  {
+   "extra": {
+    "asset": "bootloader-hud-es3c35p.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader-hud-es3c35p",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/bootloader-hud-es3c35p.bin"
+  },
+  {
+   "extra": {
+    "asset": "bootloader-hud-es3c40p.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader-hud-es3c40p",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/bootloader-hud-es3c40p.bin"
+  },
+  {
+   "extra": {
+    "asset": "bootloader-hud.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bootloader-hud",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/bootloader-hud.bin"
+  },
+  {
+   "extra": {
+    "asset": "generated_assets.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "generated_assets",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/generated_assets.bin"
+  },
+  {
+   "extra": {
+    "asset": "loa-ting-es3c28p-2.8in-2.2.0.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "loa-ting-es3c28p-2.8in",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/loa-ting-es3c28p-2.8in-2.2.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "loa-ting-es3c35p-3.5in-2.2.0.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "loa-ting-es3c35p-3.5in",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/loa-ting-es3c35p-3.5in-2.2.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "loa-ting-es3c40p-4.0in-2.2.0.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "loa-ting-es3c40p-4.0in",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/loa-ting-es3c40p-4.0in-2.2.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "loa-ting-hud-es3c28p-2.8in-2.2.0.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "loa-ting-hud-es3c28p-2.8in",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/loa-ting-hud-es3c28p-2.8in-2.2.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "loa-ting-hud-es3c35p-3.5in-2.2.0.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "loa-ting-hud-es3c35p-3.5in",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/loa-ting-hud-es3c35p-3.5in-2.2.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "loa-ting-hud-es3c40p-4.0in-2.2.0.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "loa-ting-hud-es3c40p-4.0in",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/loa-ting-hud-es3c40p-4.0in-2.2.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "ota_data_initial.bin",
+    "release": "v2.2.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ota_data_initial",
+   "url": "https://github.com/esp32-project-tinggg/loa-ting-releases/releases/download/v2.2.0/ota_data_initial.bin"
+  }
+ ]
+}

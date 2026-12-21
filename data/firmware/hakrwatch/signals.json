@@ -1,0 +1,29 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-12-19",
+ "notes": [],
+ "ref": "master",
+ "repo": "MrARM/hakrwatch",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": [
+   "hakrwatch"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "hakrwatch.bin",
+    "release": "1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "hakrwatch",
+   "url": "https://github.com/MrARM/hakrwatch/releases/download/1/hakrwatch.bin"
+  }
+ ]
+}

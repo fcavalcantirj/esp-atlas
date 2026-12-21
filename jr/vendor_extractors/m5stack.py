@@ -13,7 +13,13 @@ download mode in one section of its "Learn" part, a tip box (`<div class="tip-ti
 class="tip-content">…</div>`, AtomS3) or a heading (`<h3 id="download-mode" …>Download Mode</h3> <p>…</p>`, Cardputer),
 never in one sentence the shared extractor can take (its first sentence runs on from the flattened spec table). The
 section is quoted whole, as the page writes it: a precondition before the button sequence ("Set the side power switch
-… to the OFF position") is part of the instruction. Fixtures: jr/fixtures/doc_resolvers/m5stack/SOURCES.md."""
+… to the OFF position") is part of the instruction. Fixtures: jr/fixtures/doc_resolvers/m5stack/SOURCES.md.
+
+usb_serial (resolver work resolver-4159ba53d429e79a2ec02bf0, 2026-12-20): the same docs page names the board's USB bridge
+in its "USB Driver" section (`<h3 id="usb-driver" …>USB Driver</h3>`), by the driver to install: "manually installing the
+FTDI VCP driver" (Atom-Lite, StickC, StickC-Plus), "CP34X drivers (for CH9102)" (StickC-Plus2). The one driver family the
+section names is the bridge; a section naming two ("Two driver-chip versions … CP2104 … CH9102": Basic, Fire), a family
+the schema enum has no value for (CP2104, CH552), or a page naming another bridge anywhere else states no one bridge."""
 from __future__ import annotations
 
 import html
@@ -103,3 +109,38 @@ def extract_download_mode(raw: str, page_url: str) -> dict | None:
                 return None
             found.add(steps)
     return {"mode": "manual", "steps": found.pop()} if len(found) == 1 else None
+
+
+# the "USB Driver" section: its heading up to the next heading
+_USB_DRIVER_SECTION_RE = re.compile(r"<h([2-6])\b[^>]*>\s*USB Driver\s*</h\1>(?P<body>.*?)(?=<h[1-6]\b|$)", re.I | re.S)
+# a USB bridge as a page names it (a part number or the FTDI driver) -> its family; a touch IC "FT6336U" is no bridge
+_BRIDGE_RE = re.compile(r"\b(?:(?P<ftdi>ftdi|ft23[0-2]\w*)|(?P<ch9102>ch9102\w*)|(?P<ch340>ch340\w*)|(?P<ch343>ch343\w*)"
+                        r"|(?P<cp2102n>cp2102n\w*)|(?P<cp2102>cp2102)|(?P<cp210x>cp210[13-9x]\w*)|(?P<ch552>ch552\w*))",
+                        re.I)
+# a family -> its usb_serial enum value (FTDI has none of its own: "other", as the shared extractor writes it); CP2104
+# and CH552 are not in the enum, so a page naming them grounds nothing
+_BRIDGE_VALUES = {"ftdi": "other", "ch9102": "ch9102", "ch340": "ch340", "ch343": "ch343", "cp2102n": "cp2102n",
+                  "cp2102": "cp2102"}
+
+
+def _visible(raw: str) -> str:
+    """The page's text as a reader sees it: no scripts, styles or site chrome (header, nav, footer)."""
+    raw = re.sub(r"(?is)<(script|style|header|nav|footer)\b[^>]*>.*?</\1>", " ", raw or "")
+    return html.unescape(re.sub(r"(?s)<[^>]+>", " ", raw))
+
+
+def _bridges(text: str) -> set:
+    return {m.lastgroup for m in _BRIDGE_RE.finditer(text)}
+
+
+def extract_usb_serial(raw: str) -> str | None:
+    """The usb_serial enum value of the one bridge family the page's one "USB Driver" section names; None when the page
+    has no such section or two, the section names no family or two, the family has no enum value, or the page names
+    another bridge outside the section (then which one is the board's would be a guess)."""
+    sections = list(_USB_DRIVER_SECTION_RE.finditer(raw or ""))
+    if len(sections) != 1:
+        return None
+    named = _bridges(_visible(sections[0].group("body")))
+    if len(named) != 1 or _bridges(_visible(raw)) != named:
+        return None
+    return _BRIDGE_VALUES.get(named.pop())

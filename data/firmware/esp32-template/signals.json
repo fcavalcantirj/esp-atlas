@@ -1,0 +1,1027 @@
+{
+ "calls": 9,
+ "errors": 0,
+ "fetched": "2026-12-21",
+ "notes": [],
+ "ref": "main",
+ "repo": "mcuw/ESP32-template",
+ "resolved": {
+  "boards": [
+   "esp32-s3-devkitc-1",
+   "lilygo-t-beam",
+   "lilygo-t-deck",
+   "lilygo-t-display-s3",
+   "lilygo-t-watch-s3",
+   "lolin-d32-pro"
+  ],
+  "socs": [
+   "esp32-p4",
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "LilyGo-T-CameraPlus-ESP32-S3",
+   "LilyGo-T-Display-S3-long",
+   "LilyGo-T-RGB",
+   "esp32-c6-n16",
+   "esp32-c6-n4",
+   "esp32-p4-evboard",
+   "esp32-p4_r3",
+   "esp32-s3-devkitc-1",
+   "esp32-s31-coreboard-1",
+   "esp32dev",
+   "esp32s3box",
+   "firmware_esp32_c6_n16",
+   "firmware_esp32_c6_n16_v0.18.0.factory",
+   "firmware_esp32_c6_n4",
+   "firmware_esp32_c6_n4_v0.18.0.factory",
+   "firmware_esp32_p4",
+   "firmware_esp32_p4_evboard",
+   "firmware_esp32_p4_evboard_v0.18.0.factory",
+   "firmware_esp32_p4_m3_dev",
+   "firmware_esp32_p4_m3_dev_native_usb",
+   "firmware_esp32_p4_m3_dev_native_usb_v0.18.0.factory",
+   "firmware_esp32_p4_m3_dev_v0.18.0.factory",
+   "firmware_esp32_p4_r3",
+   "firmware_esp32_p4_r3_v0.18.0.factory",
+   "firmware_esp32_p4_v0.18.0.factory",
+   "firmware_esp32_s31_coreboard_1",
+   "firmware_esp32_s31_coreboard_1_v0.18.0.factory",
+   "firmware_esp32_s3_crowpanel_2_1",
+   "firmware_esp32_s3_crowpanel_2_1_v0.18.0.factory",
+   "firmware_esp32_s3_devkitc_1",
+   "firmware_esp32_s3_devkitc_1_v0.18.0.factory",
+   "firmware_esp32_s3_geek",
+   "firmware_esp32_s3_geek_v0.18.0.factory",
+   "firmware_esp32dev",
+   "firmware_esp32s3box",
+   "firmware_esp32s3box_v0.18.0.factory",
+   "firmware_lilygo_t3_s3",
+   "firmware_lilygo_t3_s3_v0.18.0.factory",
+   "firmware_lilygo_t_cameraplus_s3",
+   "firmware_lilygo_t_cameraplus_s3_v0.18.0.factory",
+   "firmware_lilygo_t_deck",
+   "firmware_lilygo_t_deck_v0.18.0.factory",
+   "firmware_lilygo_t_display_s2",
+   "firmware_lilygo_t_display_s2_v0.18.0.factory",
+   "firmware_lilygo_t_display_s3",
+   "firmware_lilygo_t_display_s3_long",
+   "firmware_lilygo_t_display_s3_long_v0.18.0.factory",
+   "firmware_lilygo_t_display_s3_v0.18.0.factory",
+   "firmware_lilygo_t_rgb",
+   "firmware_lilygo_t_rgb_v0.18.0.factory",
+   "firmware_lilygo_t_watch_s3",
+   "firmware_lilygo_t_watch_s3_v0.18.0.factory",
+   "firmware_lolin32",
+   "firmware_lolin_d32_pro",
+   "firmware_ttgo_lora32_v1_6_1",
+   "firmware_ttgo_lora32_v1_6_1_v0.18.0.factory",
+   "firmware_ttgo_t_beam_v0_7",
+   "firmware_ttgo_t_beam_v0_7_v0.18.0.factory",
+   "firmware_ttgo_t_beam_v1_1",
+   "firmware_ttgo_t_beam_v1_1_v0.18.0.factory",
+   "firmware_wt32_sc01_plus",
+   "firmware_wt32_sc01_plus_v0.18.0.factory",
+   "lilygo-t3-s3",
+   "lolin32",
+   "ttgo-lora32-v1"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "firmware_esp32dev_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32dev",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32dev_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32s3box_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32s3box",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32s3box_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32s3box_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32s3box_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32s3box_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_c6_n16_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_c6_n16",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_c6_n16_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_c6_n16_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_c6_n16_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_c6_n16_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_c6_n4_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_c6_n4",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_c6_n4_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_c6_n4_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_c6_n4_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_c6_n4_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_p4_evboard_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_p4_evboard",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_p4_evboard_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_p4_evboard_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_p4_evboard_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_p4_evboard_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_p4_m3_dev_native_usb_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_p4_m3_dev_native_usb",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_p4_m3_dev_native_usb_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_p4_m3_dev_native_usb_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_p4_m3_dev_native_usb_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_p4_m3_dev_native_usb_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_p4_m3_dev_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_p4_m3_dev",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_p4_m3_dev_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_p4_m3_dev_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_p4_m3_dev_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_p4_m3_dev_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_p4_r3_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_p4_r3",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_p4_r3_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_p4_r3_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_p4_r3_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_p4_r3_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_p4_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_p4",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_p4_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_p4_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_p4_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_p4_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_s31_coreboard_1_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_s31_coreboard_1",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_s31_coreboard_1_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_s31_coreboard_1_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_s31_coreboard_1_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_s31_coreboard_1_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_s3_crowpanel_2_1_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_s3_crowpanel_2_1",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_s3_crowpanel_2_1_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_s3_crowpanel_2_1_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_s3_crowpanel_2_1_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_s3_crowpanel_2_1_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_s3_devkitc_1_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_s3_devkitc_1",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_s3_devkitc_1_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_s3_devkitc_1_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_s3_devkitc_1_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_s3_devkitc_1_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_s3_geek_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_s3_geek",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_s3_geek_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_esp32_s3_geek_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_esp32_s3_geek_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_esp32_s3_geek_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t3_s3_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t3_s3",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t3_s3_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t3_s3_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t3_s3_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t3_s3_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_cameraplus_s3_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_cameraplus_s3",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_cameraplus_s3_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_cameraplus_s3_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_cameraplus_s3_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_cameraplus_s3_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_deck_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_deck",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_deck_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_deck_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_deck_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_deck_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_display_s2_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_display_s2",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_display_s2_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_display_s2_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_display_s2_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_display_s2_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_display_s3_long_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_display_s3_long",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_display_s3_long_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_display_s3_long_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_display_s3_long_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_display_s3_long_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_display_s3_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_display_s3",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_display_s3_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_display_s3_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_display_s3_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_display_s3_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_rgb_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_rgb",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_rgb_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_rgb_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_rgb_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_rgb_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_watch_s3_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_watch_s3",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_watch_s3_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lilygo_t_watch_s3_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lilygo_t_watch_s3_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lilygo_t_watch_s3_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lolin32_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lolin32",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lolin32_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_lolin_d32_pro_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_lolin_d32_pro",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_lolin_d32_pro_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_ttgo_lora32_v1_6_1_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_ttgo_lora32_v1_6_1",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_ttgo_lora32_v1_6_1_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_ttgo_lora32_v1_6_1_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_ttgo_lora32_v1_6_1_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_ttgo_lora32_v1_6_1_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_ttgo_t_beam_v0_7_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_ttgo_t_beam_v0_7",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_ttgo_t_beam_v0_7_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_ttgo_t_beam_v0_7_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_ttgo_t_beam_v0_7_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_ttgo_t_beam_v0_7_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_ttgo_t_beam_v1_1_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_ttgo_t_beam_v1_1",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_ttgo_t_beam_v1_1_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_ttgo_t_beam_v1_1_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_ttgo_t_beam_v1_1_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_ttgo_t_beam_v1_1_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_wt32_sc01_plus_v0.18.0.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_wt32_sc01_plus",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_wt32_sc01_plus_v0.18.0.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_wt32_sc01_plus_v0.18.0.factory.bin",
+    "release": "v0.18.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_wt32_sc01_plus_v0.18.0.factory",
+   "url": "https://github.com/mcuw/ESP32-template/releases/download/v0.18.0/firmware_wt32_sc01_plus_v0.18.0.factory.bin"
+  },
+  {
+   "extra": {
+    "env": "esp32dev",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 64,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L64"
+  },
+  {
+   "extra": {
+    "env": "lolin32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 71,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin32",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L71"
+  },
+  {
+   "extra": {
+    "env": "lolin_d32_pro",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 80,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_d32_pro",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L80"
+  },
+  {
+   "extra": {
+    "env": "ttgo_t_beam_v0_7",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 90,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-t-beam",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L90"
+  },
+  {
+   "extra": {
+    "env": "ttgo_t_beam_v1_1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 105,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L105"
+  },
+  {
+   "extra": {
+    "env": "ttgo_lora32_v1_6_1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 122,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v1",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L122"
+  },
+  {
+   "extra": {
+    "env": "esp32_c6_n16",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 141,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c6-n16",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L141"
+  },
+  {
+   "extra": {
+    "env": "esp32_c6_n4",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 146,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c6-n4",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L146"
+  },
+  {
+   "extra": {
+    "env": "lilygo_t_display_s2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 156,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L156"
+  },
+  {
+   "extra": {
+    "env": "esp32s3box",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 165,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3box",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L165"
+  },
+  {
+   "extra": {
+    "env": "esp32_s3_devkitc_1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 173,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L173"
+  },
+  {
+   "extra": {
+    "env": "lilygo_t_display_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 186,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo-t-display-s3",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L186"
+  },
+  {
+   "extra": {
+    "env": "lilygo_t_display_s3_long",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 196,
+   "rank": 2,
+   "soc": null,
+   "token": "LilyGo-T-Display-S3-long",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L196"
+  },
+  {
+   "extra": {
+    "env": "wt32_sc01_plus",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 173,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L173"
+  },
+  {
+   "extra": {
+    "env": "lilygo_t_watch_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 214,
+   "rank": 2,
+   "soc": null,
+   "token": "LilyGo-T-Watch-S3",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L214"
+  },
+  {
+   "extra": {
+    "env": "lilygo_t_cameraplus_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 222,
+   "rank": 2,
+   "soc": null,
+   "token": "LilyGo-T-CameraPlus-ESP32-S3",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L222"
+  },
+  {
+   "extra": {
+    "env": "lilygo_t_rgb",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 230,
+   "rank": 2,
+   "soc": null,
+   "token": "LilyGo-T-RGB",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L230"
+  },
+  {
+   "extra": {
+    "env": "lilygo_t_deck",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 240,
+   "rank": 2,
+   "soc": null,
+   "token": "LilyGo-T-Deck",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L240"
+  },
+  {
+   "extra": {
+    "env": "esp32_s3_geek",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 248,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L248"
+  },
+  {
+   "extra": {
+    "env": "lilygo_t3_s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 257,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo-t3-s3",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L257"
+  },
+  {
+   "extra": {
+    "env": "esp32_s3_crowpanel_2_1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 268,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L268"
+  },
+  {
+   "extra": {
+    "env": "esp32_s31_coreboard_1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 282,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s31-coreboard-1",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L282"
+  },
+  {
+   "extra": {
+    "env": "esp32_p4",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 294,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-p4",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L294"
+  },
+  {
+   "extra": {
+    "env": "esp32_p4_r3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 300,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-p4_r3",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L300"
+  },
+  {
+   "extra": {
+    "env": "esp32_p4_evboard",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 308,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-p4-evboard",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L308"
+  },
+  {
+   "extra": {
+    "env": "esp32_p4_m3_dev",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 316,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-p4",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L316"
+  },
+  {
+   "extra": {
+    "env": "esp32_p4_m3_dev_native_usb",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 316,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-p4",
+   "url": "https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L316"
+  }
+ ]
+}

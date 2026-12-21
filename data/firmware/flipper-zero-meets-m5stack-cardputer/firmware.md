@@ -15,8 +15,11 @@ sources:
   url: https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer
   verified: '2026-09-19'
 - field: socs
-  url: https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml
-  verified: '2026-09-19'
+  url: https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/sdkconfig.defaults
+  verified: '2026-12-20'
+- field: socs
+  url: https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/sdkconfig.defaults.esp32s3
+  verified: '2026-12-20'
 - field: summary
   url: https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer
   verified: '2026-09-20'

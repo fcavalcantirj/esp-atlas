@@ -3,6 +3,111 @@
  "max_new_per_day": 5,
  "reopen_after_days": 30,
  "candidates": {
+  "dead-3a0ab8db424f74af5480287b": {
+   "term": "dead source flipper-zero-meets-m5stack-cardputer",
+   "source": "source_check",
+   "status": "linked",
+   "first_seen": "2026-12-19",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3013"
+   ],
+   "snapshot": "docs/demand/source-report.json",
+   "dead_source": {
+    "record": "data/firmware/flipper-zero-meets-m5stack-cardputer/firmware.md",
+    "id": "flipper-zero-meets-m5stack-cardputer",
+    "dead": [
+     {
+      "field": "socs",
+      "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
+      "detail": "HTTP 404"
+     }
+    ],
+    "report_date": "2026-12-19"
+   },
+   "validation": {
+    "verified_on": "2026-12-20",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_source",
+    "validated_by": "jr-demand-executor dead-3a0ab8db424f74af5480287b 2026-12-20",
+    "primary_sources": [
+     "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer",
+     "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/sdkconfig.defaults",
+     "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/sdkconfig.defaults.esp32s3",
+     "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/commit/98363556"
+    ],
+    "expected_ids": [
+     "flipper-zero-meets-m5stack-cardputer"
+    ],
+    "notes": "Dead url .github/workflows/build.yml was removed upstream in commit 98363556 (release v2.0-beta.4). Its build matrix backed socs [esp32-c6 (waveshare_c6_1.9), esp32-s3]. The repo's live sdkconfig.defaults line 1-2 '# Target: ESP32-C6 (RISC-V, for Waveshare ESP32-C6-LCD-1.9)' / CONFIG_IDF_TARGET=\"esp32c6\" and sdkconfig.defaults.esp32s3 line 1 '# Target-specific overrides for ESP32-S3 boards' state the same two targets; socs value unchanged, only its citations replaced.",
+    "identity_verified": true,
+    "term_key": "dead source flipper zero meets m5stack cardputer"
+   }
+  },
+  "dead-a73661c37bca84ba9a329b98": {
+   "term": "dead source evil-portal-m5stack",
+   "source": "source_check",
+   "status": "closed",
+   "first_seen": "2026-12-19",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-19",
+     "resolution": "abandoned",
+     "work": "dead-a73661c37bca84ba9a329b98",
+     "reason": "no live replacement and no honest removal: https://github.com/marivaaldo/evil-portal-m5stack answers 404, https://api.github.com/repositories/731870880 (the record's github_repo_id) answers 404 (deleted or private, not renamed or transferred), and https://api.github.com/users/marivaaldo/repos lists no evil-portal repo; that url is the record's only citation for every field (url, summary, popularity, *), and firmware.schema.json requires sources minItems 1, so no field can be omitted while keeping a valid record"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/source-report.json",
+   "dead_source": {
+    "record": "data/firmware/evil-portal-m5stack/firmware.md",
+    "id": "evil-portal-m5stack",
+    "dead": [
+     {
+      "field": "*",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     },
+     {
+      "field": "popularity",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     },
+     {
+      "field": "summary",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     },
+     {
+      "field": "popularity.forks",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     },
+     {
+      "field": "popularity.github_as_of",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     },
+     {
+      "field": "popularity.github_repo_id",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     },
+     {
+      "field": "popularity.stars",
+      "url": "https://github.com/marivaaldo/evil-portal-m5stack",
+      "detail": "HTTP 404"
+     }
+    ],
+    "report_date": "2026-12-19"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "no live replacement and no honest removal: https://github.com/marivaaldo/evil-portal-m5stack answers 404, https://api.github.com/repositories/731870880 (the record's github_repo_id) answers 404 (deleted or private, not renamed or transferred), and https://api.github.com/users/marivaaldo/repos lists no evil-portal repo; that url is the record's only citation for every field (url, summary, popularity, *), and firmware.schema.json requires sources minItems 1, so no field can be omitted while keeping a valid record"
+   },
+   "closed_on": "2026-12-19"
+  },
   "es3c28p": {
    "term": "es3c28p",
    "first_seen": "2026-11-05",
@@ -133,9 +238,19 @@
   "fix-014e436c819fc146a82685c1": {
    "term": "quote fix adafruit-itsybitsy-esp32",
    "source": "quote_check",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-13",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-18",
+     "resolution": "delivered",
+     "work": "fix-014e436c819fc146a82685c1",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2854",
+     "merge_sha": "421f05192e6c6b0b0bb7841046d3338dd12b74ed",
+     "snapshot": "docs/demand/2026-12-18.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/2854"
    ],
@@ -168,7 +283,95 @@
     "notes": "Quote fix only. The pinouts page states: The ItsyBitsy ESP32 has 20 general purpose \"IO\" pins. (IO in double quotes on the page); the record had rewritten them as single quotes, so the span matched no cited page. The inner quoted word is now elided (\"The ItsyBitsy ESP32 has 20 general purpose ... pins.\"); check_quotes.py PASS on the pinouts page. No value changed.",
     "identity_verified": true,
     "term_key": "quote fix adafruit itsybitsy esp32"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2854",
+    "merge_sha": "421f05192e6c6b0b0bb7841046d3338dd12b74ed",
+    "merged_at": "2026-12-16T18:08:45Z",
+    "verification_kind": "catalog_quote",
+    "query": "quote fix adafruit-itsybitsy-esp32",
+    "checked_at": "2026-12-18T11:15:58.335624+00:00",
+    "expected_ids": [
+     "adafruit-itsybitsy-esp32"
+    ],
+    "forbidden_ids": [],
+    "source": "quote_check",
+    "record": "data/boards/adafruit/adafruit-itsybitsy-esp32/board.md",
+    "verdict": "PASS"
+   },
+   "closed_on": "2026-12-18"
+  },
+  "fix-5ee7c163f47a5fbd24131cd1": {
+   "term": "quote fix adafruit-matrixportal-s3",
+   "source": "quote_check",
+   "status": "closed",
+   "first_seen": "2026-12-18",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-19",
+     "resolution": "delivered",
+     "work": "fix-5ee7c163f47a5fbd24131cd1",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2952",
+     "merge_sha": "a0f3a175bc3ac2fd650a58cb133769ef70d1be9b",
+     "snapshot": "docs/demand/2026-12-19.json"
+    }
+   ],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2952"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/adafruit/adafruit-matrixportal-s3/board.md",
+    "id": "adafruit-matrixportal-s3",
+    "quotes": [
+     "not listed among the available I/O connectors"
+    ],
+    "urls": [
+     "https://www.adafruit.com/product/5778",
+     "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts",
+     "https://github.com/adafruit/circuitpython/blob/main/ports/espressif/boards/adafruit_matrixportal_s3/pins.c",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/adafruit_matrixportal_esp32s3.json",
+     "https://learn.adafruit.com/adafruit-matrixportal-s3",
+     "https://cdn-learn.adafruit.com/assets/assets/000/140/086/medium800/led_matrices_Adafruit_Matrix_Portal_S3_PrettyPins.jpg?1759351254",
+     "https://learn.adafruit.com/adafruit-matrixportal-s3/factory-reset",
+     "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/adafruit_matrixportal_esp32s3.json",
+     "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/adafruit_matrixportal_esp32s3.json"
+    ],
+    "report_date": "2026-12-18"
+   },
+   "validation": {
+    "verified_on": "2026-12-18",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr demand-work-executor (delegate run fix-5ee7c163f47a5fbd24131cd1, 2026-12-18)",
+    "primary_sources": [
+     "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts"
+    ],
+    "expected_ids": [
+     "adafruit-matrixportal-s3"
+    ],
+    "notes": "Hygiene fix: the quote 'not listed among the available I/O connectors' appears on no cited page; replaced with the pinouts page's own sentence about the D13 LED ('This is attached to board.LED and Arduino 13'). check_quotes: 2/2 PASS.",
+    "identity_verified": true,
+    "term_key": "quote fix adafruit matrixportal s3"
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2952",
+    "merge_sha": "a0f3a175bc3ac2fd650a58cb133769ef70d1be9b",
+    "merged_at": "2026-12-18T16:37:54Z",
+    "verification_kind": "catalog_quote",
+    "query": "quote fix adafruit-matrixportal-s3",
+    "checked_at": "2026-12-19T11:15:58.251970+00:00",
+    "expected_ids": [
+     "adafruit-matrixportal-s3"
+    ],
+    "forbidden_ids": [],
+    "source": "quote_check",
+    "record": "data/boards/adafruit/adafruit-matrixportal-s3/board.md",
+    "verdict": "PASS"
+   },
+   "closed_on": "2026-12-19"
   },
   "fix-d9f7418f5b9e0528ce1f0b4b": {
    "term": "quote fix adafruit-feather-esp32-s2-tft",
@@ -2535,6 +2738,67 @@
    },
    "closed_on": "2026-12-07"
   },
+  "resolver-4159ba53d429e79a2ec02bf0": {
+   "term": "resolver m5stack usb_serial",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-20",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3010"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "m5stack",
+    "field": "usb_serial",
+    "missing": 12,
+    "records": 20,
+    "boards": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3",
+     "m5stack-fire",
+     "m5stamp-s3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "report_date": "2026-12-20"
+   },
+   "validation": {
+    "verified_on": "2026-12-20",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "DasBrowCoder demand-work executor, run resolver-4159ba53d429e79a2ec02bf0 2026-12-20",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/ATOM%20Lite",
+     "https://docs.m5stack.com/en/core/m5stickc",
+     "https://docs.m5stack.com/en/core/m5stickc_plus",
+     "https://docs.m5stack.com/en/core/basic"
+    ],
+    "expected_ids": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3",
+     "m5stack-fire",
+     "m5stamp-s3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "notes": "m5stack x usb_serial: the docs page's one 'USB Driver' section names the driver to install; its one driver family is the bridge (FTDI -> other, CH9102 -> ch9102, ...). Dry run 2026-12-20 against the live pages: m5atom-lite, m5stick-c, m5stick-cplus ground 'other' (FTDI VCP driver), cited to their docs pages, toolchain uncorroborated (no conflict). Omitted by design: m5stack-core / m5stack-fire / m5stack-core-aws (two driver-chip versions CP2104 and CH9102), m5nanoc6 / m5stack-cores3 (state only CDC support, not Serial/JTAG), m5atoms3 / m5atoms3-lite / m5stamp-s3 / m5stick-s3 (no USB Driver section).",
+    "identity_verified": true,
+    "term_key": "resolver m5stack usb serial"
+   }
+  },
   "resolver-906d1e69dc72ee70e4abcd8b": {
    "term": "resolver espressif dimensions_mm",
    "source": "gauge_gap",
@@ -3021,9 +3285,19 @@
   "universe-4332afdbce869345354c8791": {
    "term": "DFRobot Romeo ESP32-S3",
    "source": "board_universe",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-15",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-21",
+     "resolution": "delivered",
+     "work": "universe-4332afdbce869345354c8791",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2883",
+     "merge_sha": "c33673389b2411d1946d56c03bc7161564d928ac",
+     "deployment": "cc579888b69ce608355be03455e3e7f6206d5fb2"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/2883"
    ],
@@ -3069,7 +3343,54 @@
     "notes": "DFRobot SKU DFR0994, ESP32-S3-WROOM-1U-N16R8 (16MB flash / 8MB PSRAM), four-channel 2.5A H-bridge motor driver, GDI + DVP camera + USB + MicroSD. Sibling Romeo boards stay distinct: Romeo ESP32-C3-MINI-1 (DFR1063, ESP32-C3) and the AVR Romeo/Romeo V2/Romeo BLE (not ESP32). Matches pioarduino dfrobot_romeo_esp32s3 (16MB flash, PSRAM, qio_opi).",
     "identity_verified": true,
     "term_key": "dfrobot romeo esp32 s3"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2883",
+    "merge_sha": "c33673389b2411d1946d56c03bc7161564d928ac",
+    "merged_at": "2026-12-17T00:15:12Z",
+    "verification_kind": "catalog_part",
+    "query": "DFRobot Romeo ESP32-S3",
+    "checked_at": "2026-12-21T11:15:58.535578+00:00",
+    "expected_ids": [
+     "romeo-esp32-s3"
+    ],
+    "forbidden_ids": [
+     "romeo-esp32-c3-mini-1",
+     "romeo-esp32-c3"
+    ],
+    "source": "board_universe",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:dfrobot_romeo_esp32s3",
+      "entries": [
+       "pioarduino:dfrobot_romeo_esp32s3"
+      ],
+      "name_hint": "DFRobot Romeo ESP32-S3",
+      "chip_hint": "esp32-s3",
+      "vendor_hint": "DFRobot",
+      "brand": "dfrobot",
+      "page": "https://wiki.dfrobot.com/",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/dfrobot_romeo_esp32s3.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-15"
+    },
+    "http": 200,
+    "deployment": "cc579888b69ce608355be03455e3e7f6206d5fb2",
+    "ids": [
+     "romeo-esp32-s3"
+    ],
+    "missing": [],
+    "forbidden_hits": []
+   },
+   "closed_on": "2026-12-21"
   },
   "universe-47d63a3eb068a9f5db9d85df": {
    "term": "DOIT ESPduino32",
@@ -3174,9 +3495,19 @@
   "universe-e45664fe17092568c4150771": {
    "term": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
    "source": "board_universe",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-13",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-21",
+     "resolution": "delivered",
+     "work": "universe-e45664fe17092568c4150771",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2821",
+     "merge_sha": "dd37e7dc3589ce067697e1965b6196d227ab6abe",
+     "deployment": "cc579888b69ce608355be03455e3e7f6206d5fb2"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/2821"
    ],
@@ -3221,7 +3552,51 @@
     "notes": "Product 5700 is the QT Py ESP32-S3 with 4 MB flash + 2 MB PSRAM (chip marking FH4R2, toolchain variant adafruit_qtpy_esp32s3_n4r2). The 8 MB flash / no PSRAM sibling is product 5426 (chip marking FN8C0), already catalogued as adafruit-qt-py-esp32-s3 and adafruit-qt-py-esp32-s3-no-psram; those records are not touched and the new record carries none of their 8 MB / no-PSRAM values or the nopsram FQBN.",
     "identity_verified": true,
     "term_key": "adafruit qt py esp32 s3 4m flash 2m psram"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2821",
+    "merge_sha": "dd37e7dc3589ce067697e1965b6196d227ab6abe",
+    "merged_at": "2026-12-16T17:57:35Z",
+    "verification_kind": "catalog_part",
+    "query": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
+    "checked_at": "2026-12-21T11:15:58.535578+00:00",
+    "expected_ids": [
+     "adafruit-qt-py-esp32-s3-n4r2"
+    ],
+    "forbidden_ids": [],
+    "source": "board_universe",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:adafruit_qtpy_esp32s3_n4r2",
+      "entries": [
+       "pioarduino:adafruit_qtpy_esp32s3_n4r2"
+      ],
+      "name_hint": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
+      "chip_hint": "esp32-s3",
+      "vendor_hint": "Adafruit",
+      "brand": "adafruit",
+      "page": "https://www.adafruit.com/product/5700",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/adafruit_qtpy_esp32s3_n4r2.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-13"
+    },
+    "http": 200,
+    "deployment": "cc579888b69ce608355be03455e3e7f6206d5fb2",
+    "ids": [
+     "adafruit-qt-py-esp32-s3-n4r2"
+    ],
+    "missing": [],
+    "forbidden_hits": []
+   },
+   "closed_on": "2026-12-21"
   },
   "universe-e9cf82c5b1fa9ec6c4f9d2c1": {
    "term": "Adafruit ESP32-S2 Feather Development Board",

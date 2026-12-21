@@ -3,6 +3,7 @@ id: esp32-c2
 type: soc
 vendor: espressif
 name: ESP32-C2
+seo_title: "ESP32-C2 (ESP8684) specs and datasheet"
 aka:
 - ESP8684
 cpu:

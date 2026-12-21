@@ -3,6 +3,7 @@ id: esp32-s3
 type: soc
 vendor: espressif
 name: ESP32-S3
+seo_title: "ESP32-S3 specs and datasheet — dual-core CPU and USB OTG"
 cpu:
   arch: xtensa-lx7
   cores: 2

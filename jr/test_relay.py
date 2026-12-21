@@ -605,3 +605,347 @@ def test_a_detached_clone_moves_only_the_branch_ref_as_before(forked):
     r = _relay(forked, RKEY, link=_linking, refresh=_in_process_refresh)
     assert _g(forked, "rev-parse", f"refs/heads/{b}") == r["tip2"]
     assert _g(forked, "rev-parse", "HEAD") == head and _g(forked, "status", "--porcelain") == ""
+
+
+# R8 and GitHub's update-branch (2026-12-19 [REAL]: #2920). Jr's chores retry (jr/chores.py) merged main into the open
+# PR on GitHub's side; the day's demand snapshot then conflicted it in the pair; R8 deferred because the remote was no
+# longer the local tip, and the chores retry cannot update a conflicted branch, so no workflow ever ran again.
+
+@pytest.fixture
+def brought_up_to_date(repo, monkeypatch):
+    """opened_board, except that before main touched the pair again, GitHub merged main into the PR (update-branch):
+    the remote branch is TIP plus one clean merge commit of main; the local branch is still TIP."""
+    import work_record
+    monkeypatch.setattr(work_record, "_guard", lambda queue, doc, today: None)
+    _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE), _row(SKEY, "gsc_query")]))
+    _write(repo, relay.QUEUE, json.dumps({"version": 1, "candidates": {QKEY: _candidate(QKEY, status="new")}}, indent=1))
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "main: two items"); _g(repo, "push", "-q", "origin", "HEAD:main")
+    _g(repo, "fetch", "-q", "origin")
+    b = rw.branch_for(SKEY)
+    _g(repo, "checkout", "-q", "-b", b, "origin/main")
+    _write(repo, BOARD, "---\nid: esp32-c6-devkitc-1\nname: ESP32-C6-DevKitC-1\n---\n")
+    _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE),
+                                            _row(SKEY, "gsc_query", last_attempt_on="2026-11-29",
+                                                 pr_url="https://github.com/o/r/pull/9")]))
+    q = json.loads((repo / relay.QUEUE).read_text())
+    q["candidates"][SKEY] = _candidate(SKEY)
+    _write(repo, relay.QUEUE, json.dumps(q, indent=1))
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", f"work {SKEY}")
+    tip = _g(repo, "rev-parse", "HEAD")
+    _g(repo, "push", "-q", "origin", f"{tip}:refs/heads/{b}")
+    _g(repo, "checkout", "-q", "--detach", "origin/main")                 # main moves outside the pair
+    _write(repo, "docs/elsewhere.md", "a tick wrote this\n"); _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "main: a tick")
+    _g(repo, "push", "-q", "origin", "HEAD:main"); _g(repo, "fetch", "-q", "origin")
+    merged = _github_merge(repo, tip, "origin/main", b)
+    _g(repo, "push", "-q", "origin", f"{merged}:refs/heads/{b}")
+    _main_moves(repo, other=RKEY)                                         # then the pair conflicts
+    return repo, tip, merged
+
+
+def _github_merge(repo, tip, main_ref, b, extra=None):
+    """The commit GitHub's update-branch writes: first parent TIP, second parent main; `extra` adds a file to it."""
+    _g(repo, "checkout", "-q", "--detach", tip)
+    _g(repo, "merge", "-q", "--no-ff", "--no-commit", main_ref)
+    if extra:
+        _write(repo, extra, "not main's\n"); _g(repo, "add", "-A")
+    _g(repo, "commit", "-qm", f"Merge branch 'main' into {b}")
+    merged = _g(repo, "rev-parse", "HEAD")
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+    return merged
+
+
+def test_an_open_pr_that_github_brought_up_to_date_is_refreshed_from_that_merge(brought_up_to_date):
+    repo, tip, merged = brought_up_to_date
+    b = rw.branch_for(SKEY)
+    pr = {"number": 9, "isDraft": True, "state": "OPEN"}
+    assert not _merges_clean(repo, merged)
+    dry = _relay(repo, SKEY, gh=FakeGh(existing=[pr]), dry_run=True, refresh=_in_process_refresh)
+    assert dry["action"] == "would refresh" and dry["pr"] == 9
+    assert _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == merged           # a dry run pushes nothing
+    assert _g(repo, "rev-parse", f"refs/heads/{b}") == tip                                    # nor moves the branch
+    checked = []
+    r = relay.relay_branch(repo, SKEY, repo_slug=SLUG, today="2026-11-29", gh=FakeGh(existing=[pr]),
+                           refresh=_in_process_refresh, checks=lambda wt, today: checked.append(_g(wt, "rev-parse", "HEAD")))
+    assert r["action"] == "refreshed" and r["refreshed_from"] == merged
+    remote = _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0]
+    assert remote == r["tip"] == _g(repo, "rev-parse", f"refs/heads/{b}") and _merges_clean(repo, remote)
+    assert checked == [remote]
+    assert _g(repo, "merge-base", "--is-ancestor", merged, remote) == ""                     # never a rewrite
+    assert _g(repo, "show", f"{remote}:docs/elsewhere.md") == "a tick wrote this"
+    assert set(json.loads(_g(repo, "show", f"{remote}:{relay.QUEUE}"))["candidates"]) == {QKEY, SKEY, RKEY}
+
+
+@pytest.mark.parametrize("how", ["a merge that adds a file", "a merge of a branch that is not main"])
+def test_a_remote_merge_that_is_not_exactly_main_merged_in_is_never_adopted(brought_up_to_date, how):
+    repo, tip, merged = brought_up_to_date
+    b = rw.branch_for(SKEY)
+    if how == "a merge that adds a file":
+        foreign = _github_merge(repo, tip, f"{merged}^2", b, extra="docs/smuggled.md")
+    else:
+        _g(repo, "checkout", "-q", "--detach", f"{merged}^2")
+        _write(repo, "docs/side.md", "off main\n"); _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "a side branch")
+        side = _g(repo, "rev-parse", "HEAD")
+        _g(repo, "checkout", "-q", "--detach", "origin/main")
+        foreign = _github_merge(repo, tip, side, b)
+    _g(repo, "push", "-q", "-f", "origin", f"{foreign}:refs/heads/{b}")
+    gh = FakeGh(existing=[{"number": 9, "isDraft": True, "state": "OPEN"}])
+    with pytest.raises(relay.Defer, match="the remote branch is not the local tip of PR #9"):
+        _relay(repo, SKEY, gh=gh, refresh=_in_process_refresh)
+    assert _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == foreign
+    assert _g(repo, "rev-parse", f"refs/heads/{b}") == tip
+
+
+def test_the_conflict_r8_judges_is_the_pr_head_s_once_github_s_merge_is_adopted(repo, monkeypatch):
+    """Review BLOCK of #2978: the branch and main both change a file A -> B, GitHub's update-branch merges clean, then
+    main changes it B -> C and touches the pair. The PR head (the merge) conflicts only in the pair; the local tip,
+    whose merge base still holds A, would also conflict in that file. R8 must judge the PR head."""
+    import work_record
+    monkeypatch.setattr(work_record, "_guard", lambda queue, doc, today: None)
+    shared = "data/boards/espressif/esp32-c6-devkitc-1/notes.md"
+    _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE), _row(SKEY, "gsc_query")]))
+    _write(repo, relay.QUEUE, json.dumps({"version": 1, "candidates": {QKEY: _candidate(QKEY, status="new")}}, indent=1))
+    _write(repo, shared, "A\n")
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "main: two items"); _g(repo, "push", "-q", "origin", "HEAD:main")
+    _g(repo, "fetch", "-q", "origin")
+    b = rw.branch_for(SKEY)
+    _g(repo, "checkout", "-q", "-b", b, "origin/main")
+    _write(repo, BOARD, "---\nid: esp32-c6-devkitc-1\nname: ESP32-C6-DevKitC-1\n---\n")
+    _write(repo, shared, "B\n")
+    _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE),
+                                            _row(SKEY, "gsc_query", last_attempt_on="2026-11-29",
+                                                 pr_url="https://github.com/o/r/pull/9")]))
+    q = json.loads((repo / relay.QUEUE).read_text())
+    q["candidates"][SKEY] = _candidate(SKEY)
+    _write(repo, relay.QUEUE, json.dumps(q, indent=1))
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", f"work {SKEY}")
+    tip = _g(repo, "rev-parse", "HEAD")
+    _g(repo, "push", "-q", "origin", f"{tip}:refs/heads/{b}")
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+    _write(repo, shared, "B\n"); _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "main: the same change")
+    _g(repo, "push", "-q", "origin", "HEAD:main"); _g(repo, "fetch", "-q", "origin")
+    merged = _github_merge(repo, tip, "origin/main", b)
+    _g(repo, "push", "-q", "origin", f"{merged}:refs/heads/{b}")
+    _write(repo, shared, "C\n"); _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "main: B -> C")
+    _g(repo, "push", "-q", "origin", "HEAD:main"); _g(repo, "fetch", "-q", "origin")
+    _main_moves(repo, other=RKEY)
+    with pytest.raises(relay.Defer, match="conflict outside the bookkeeping pair"):
+        relay._pair_conflict(repo, tip)                                     # the local tip would say a board conflict
+    assert relay._pair_conflict(repo, merged) is True                       # the PR head conflicts in the pair alone
+    r = _relay(repo, SKEY, gh=FakeGh(existing=[{"number": 9, "isDraft": True, "state": "OPEN"}]),
+               refresh=_in_process_refresh)
+    assert r["action"] == "refreshed" and r["refreshed_from"] == merged
+    remote = _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0]
+    assert _merges_clean(repo, remote) and _g(repo, "show", f"{remote}:{shared}") == "C"
+
+
+def test_a_side_branch_main_merged_later_is_not_a_main_tip_and_is_never_adopted(brought_up_to_date):
+    # review BLOCK of #2978 (second head): side commit S is merged into the PR, then main merges S as its second parent.
+    # S is reachable from main but was never main's tip, so update-branch could not have written that merge.
+    repo, tip, merged = brought_up_to_date
+    b = rw.branch_for(SKEY)
+    _g(repo, "checkout", "-q", "--detach", f"{merged}^2")                  # the main GitHub merged, plus one commit
+    _write(repo, "docs/side.md", "a side commit\n"); _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "side")
+    side = _g(repo, "rev-parse", "HEAD")
+    foreign = _github_merge(repo, tip, side, b)
+    _g(repo, "push", "-q", "-f", "origin", f"{foreign}:refs/heads/{b}")
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+    _g(repo, "merge", "-q", "--no-ff", "-m", "main merges the side commit", side)
+    _g(repo, "push", "-q", "origin", "HEAD:main"); _g(repo, "fetch", "-q", "origin")
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+    assert _g(repo, "merge-base", "--is-ancestor", side, "origin/main") == ""
+    assert not _merges_clean(repo, foreign)
+    with pytest.raises(relay.Defer, match="the remote branch is not the local tip of PR #9"):
+        _relay(repo, SKEY, gh=FakeGh(existing=[{"number": 9, "isDraft": True, "state": "OPEN"}]),
+               refresh=_in_process_refresh)
+    assert _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == foreign
+
+
+def _open_with_a_clean_tip(repo, monkeypatch):
+    """An open board PR whose local tip merges clean onto main; main holds docs/shared.md for later edits."""
+    import work_record
+    monkeypatch.setattr(work_record, "_guard", lambda queue, doc, today: None)
+    _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE), _row(SKEY, "gsc_query")]))
+    _write(repo, relay.QUEUE, json.dumps({"version": 1, "candidates": {QKEY: _candidate(QKEY, status="new")}}, indent=1))
+    _write(repo, "docs/shared.md", "A\n")
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", "main: two items"); _g(repo, "push", "-q", "origin", "HEAD:main")
+    _g(repo, "fetch", "-q", "origin")
+    b = rw.branch_for(SKEY)
+    _g(repo, "checkout", "-q", "-b", b, "origin/main")
+    _write(repo, BOARD, "---\nid: esp32-c6-devkitc-1\nname: ESP32-C6-DevKitC-1\n---\n")
+    _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE),
+                                            _row(SKEY, "gsc_query", last_attempt_on="2026-11-29",
+                                                 pr_url="https://github.com/o/r/pull/9")]))
+    q = json.loads((repo / relay.QUEUE).read_text())
+    q["candidates"][SKEY] = _candidate(SKEY)
+    _write(repo, relay.QUEUE, json.dumps(q, indent=1))
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", f"work {SKEY}")
+    return _g(repo, "rev-parse", "HEAD"), b
+
+
+def _commit_on(repo, ref, msg, receipt_state=None, shared=None, other=None):
+    """A commit on REF that sets QKEY's receipt state, docs/shared.md or another file; returns its id."""
+    _g(repo, "checkout", "-q", "--detach", ref)
+    if receipt_state:
+        doc = json.loads((repo / relay.RECEIPTS).read_text())
+        for r in doc["receipts"]:
+            if r["key"] == QKEY:
+                r["state"] = receipt_state
+        _write(repo, relay.RECEIPTS, json.dumps(doc, indent=1))
+    if shared:
+        _write(repo, "docs/shared.md", shared)
+    if other:
+        _write(repo, "docs/other.md", other)
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", msg)
+    return _g(repo, "rev-parse", "HEAD")
+
+
+def _main_to(repo, commit):
+    _g(repo, "push", "-q", "origin", f"{commit}:main"); _g(repo, "fetch", "-q", "origin")
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+
+
+OPEN9 = {"number": 9, "isDraft": True, "state": "OPEN"}
+
+
+@pytest.mark.parametrize("where", ["the pair", "a file outside the pair"])
+def test_an_unverified_remote_that_may_conflict_defers_with_its_reason_when_the_local_tip_merges_clean(
+        repo, monkeypatch, where):
+    # review BLOCKs of #2978 (second and third heads): a commit someone else put on the PR conflicts, in the pair or
+    # outside it; the local tip does not. The PR is conflicted all the same, so the relay says why it will not refresh.
+    tip, b = _open_with_a_clean_tip(repo, monkeypatch)
+    if where == "the pair":
+        foreign = _commit_on(repo, tip, "a commit the relay never saw", receipt_state="abandoned")
+        main = _commit_on(repo, "origin/main", "main settles QKEY", receipt_state="settled")
+    else:
+        foreign = _commit_on(repo, tip, "a commit the relay never saw", shared="B\n")
+        main = _commit_on(repo, "origin/main", "main edits the shared file", shared="C\n")
+    _g(repo, "push", "-q", "origin", f"{foreign}:refs/heads/{b}")
+    _main_to(repo, main)
+    assert _merges_clean(repo, tip) and not _merges_clean(repo, foreign)
+    with pytest.raises(relay.Defer, match=r"the remote branch is not the local tip of PR #9 \(\w+ is not a merge of main\)"):
+        _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
+    assert _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == foreign
+
+
+def test_r8_judges_the_remote_it_fetched_not_a_stale_listing(repo, monkeypatch):
+    # review BLOCK of #2978 (third head): ls-remote lists A (clean), then the branch moves to B (conflicted) before the
+    # fetch. The head judged is the one fetched, B.
+    tip, b = _open_with_a_clean_tip(repo, monkeypatch)
+    stale = _commit_on(repo, tip, "a clean commit someone pushed", other="x\n")
+    moved = _commit_on(repo, stale, "then one that conflicts", receipt_state="abandoned")
+    _g(repo, "push", "-q", "origin", f"{moved}:refs/heads/{b}")
+    _main_to(repo, _commit_on(repo, "origin/main", "main settles QKEY", receipt_state="settled"))
+    assert _merges_clean(repo, tip) and _merges_clean(repo, stale) and not _merges_clean(repo, moved)
+    real, listed = relay._git, []
+
+    def git(clone, *args, check=True):
+        if args[:1] == ("ls-remote",) and not listed:
+            listed.append(args)
+            return f"{stale}\trefs/heads/{b}"
+        return real(clone, *args, check=check)
+    monkeypatch.setattr(relay, "_git", git)
+    with pytest.raises(relay.Defer, match="the remote branch is not the local tip of PR #9"):
+        _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
+    assert listed and real(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == moved
+
+
+def test_r8_reads_the_pr_head_from_its_own_ref_not_the_shared_fetch_head(brought_up_to_date, monkeypatch):
+    # review BLOCK of #2978 (fourth head): another fetch in the same clone (here `git fetch origin main`) finishes
+    # between the relay's fetch of the PR head and its read; FETCH_HEAD then names main, not the PR head.
+    repo, tip, merged = brought_up_to_date
+    real = relay._git
+
+    def git(clone, *args, check=True):
+        out = real(clone, *args, check=check)
+        if args[:1] == ("fetch",) and any(rw.branch_for(SKEY) in a for a in args):
+            real(clone, "fetch", "-q", "origin", "main")
+        return out
+    monkeypatch.setattr(relay, "_git", git)
+    r = _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
+    assert r["action"] == "refreshed" and r["refreshed_from"] == merged
+    assert not real(repo, "for-each-ref", "refs/relay")                   # the relay's own ref does not linger
+
+
+def test_two_relays_reading_the_same_pr_head_keep_their_snapshots_apart(brought_up_to_date, monkeypatch):
+    # review BLOCK of #2978 (fifth head): a dry run of the same PR, in the same clone, lands between the live run's fetch
+    # and its read, and reads and deletes its own snapshot; the live run's snapshot must survive it.
+    repo, tip, merged = brought_up_to_date
+    real, nested, started = relay._git, [], []
+
+    def git(clone, *args, check=True):
+        out = real(clone, *args, check=check)
+        if args[:1] == ("fetch",) and any(rw.branch_for(SKEY) in a for a in args) and not started:
+            started.append(True)                                             # one nested run, never a second
+            nested.append(relay.relay_branch(repo, SKEY, repo_slug=SLUG, today="2026-11-29", dry_run=True,
+                                             gh=FakeGh(existing=[OPEN9]), checks=lambda wt, today: None,
+                                             refresh=_in_process_refresh))
+        return out
+    monkeypatch.setattr(relay, "_git", git)
+    r = _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
+    assert nested and nested[0]["action"] == "would refresh"
+    assert r["action"] == "refreshed" and r["refreshed_from"] == merged
+    assert not real(repo, "for-each-ref", "refs/relay")
+
+
+def test_reading_the_pr_head_leaves_fetch_head_as_the_last_other_fetch_wrote_it(brought_up_to_date):
+    # review BLOCK of #2978 (fifth head): another process in the clone may be about to read its own FETCH_HEAD
+    repo, tip, merged = brought_up_to_date
+    _g(repo, "fetch", "-q", "origin", "main")
+    before = (repo / ".git" / "FETCH_HEAD").read_text()
+    assert _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), dry_run=True, refresh=_in_process_refresh)["action"] == \
+        "would refresh"
+    assert (repo / ".git" / "FETCH_HEAD").read_text() == before
+
+
+def test_a_clean_merge_of_a_main_commit_that_was_never_its_tip_is_adopted(repo, monkeypatch):
+    # review BLOCK of #2978 (sixth head): main moves A -> S1 -> S2 in one push, so S1 was never its tip, and the PR holds
+    # a clean merge of S1. Git cannot tell that from a merge GitHub wrote, and need not: every byte is the tip's or
+    # main's. R8 refreshes it, on purpose.
+    tip, b = _open_with_a_clean_tip(repo, monkeypatch)
+    s1 = _commit_on(repo, "origin/main", "main: an unrelated file", other="x\n")
+    merged = _github_merge(repo, tip, s1, b)
+    _g(repo, "push", "-q", "origin", f"{merged}:refs/heads/{b}")
+    _g(repo, "update-ref", "refs/remotes/origin/main", s1)                  # S2 is committed on S1 and pushed with it
+    _main_moves(repo, other=RKEY)
+    assert _g(repo, "rev-parse", "origin/main^") == s1 and not _merges_clean(repo, merged)
+    r = _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
+    assert r["action"] == "refreshed" and r["refreshed_from"] == merged
+    remote = _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0]
+    assert _merges_clean(repo, remote)
+    assert set(_g(repo, "diff", "--name-only", f"origin/main...{remote}").split()) <= {BOARD, relay.QUEUE, relay.RECEIPTS}
+
+
+def _tree_with(repo, base, path: bytes, text: bytes) -> str:
+    """BASE's tree with PATH set to TEXT, written without a working tree (macOS refuses a name that is not UTF-8)."""
+    import os
+    env = {**os.environ, "GIT_INDEX_FILE": str(repo / ".git" / "relay-test-index")}
+    subprocess.run(["git", "read-tree", base], cwd=repo, env=env, check=True)
+    blob = subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=repo, input=text, capture_output=True,
+                          check=True).stdout.strip()
+    subprocess.run([b"git", b"update-index", b"--add", b"--cacheinfo", b"100644," + blob + b"," + path], cwd=repo,
+                   env=env, check=True)
+    tree = subprocess.run(["git", "write-tree"], cwd=repo, env=env, capture_output=True, check=True).stdout.strip()
+    os.remove(env["GIT_INDEX_FILE"])
+    return tree.decode()
+
+
+def _commit_tree(repo, tree, *parents):
+    return _g(repo, "commit-tree", tree, *[a for p in parents for a in ("-p", p)], "-m", "plumbing")
+
+
+def test_a_hand_resolved_merge_on_a_path_that_is_not_utf8_defers_and_never_crashes(repo, monkeypatch):
+    # review BLOCK of #2978 (seventh head): TIP and a main commit both add a path whose name holds byte 0xff, and the PR
+    # head resolves that conflict by hand. Replaying the merge prints the raw path; decoding it as text raised
+    # UnicodeDecodeError, and a crash stops the whole relay run, not this key only.
+    tip0, b = _open_with_a_clean_tip(repo, monkeypatch)
+    _g(repo, "checkout", "-q", "--detach", "origin/main")
+    path = b"docs/\xff.md"
+    tip = _commit_tree(repo, _tree_with(repo, tip0, path, b"tip\n"), tip0)
+    _g(repo, "update-ref", f"refs/heads/{b}", tip)
+    main = _commit_tree(repo, _tree_with(repo, "origin/main", path, b"main\n"), _g(repo, "rev-parse", "origin/main"))
+    _g(repo, "push", "-q", "origin", f"{main}:main"); _g(repo, "fetch", "-q", "origin")     # never checked out
+    resolved = _commit_tree(repo, _tree_with(repo, tip, path, b"resolved by hand\n"), tip, main)
+    _g(repo, "push", "-q", "origin", f"{resolved}:refs/heads/{b}")
+    with pytest.raises(relay.Defer, match="the remote branch is not the local tip of PR #9"):
+        _relay(repo, SKEY, gh=FakeGh(existing=[OPEN9]), refresh=_in_process_refresh)
+    assert _g(repo, "ls-remote", "origin", f"refs/heads/{b}").split()[0] == resolved
