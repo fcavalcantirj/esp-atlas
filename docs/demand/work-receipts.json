@@ -5118,11 +5118,13 @@
    "key": "universe-d1443e3696a5cefe6f472931",
    "branch": "jr/research-universe-d1443e3696a5cefe6f472931",
    "term": "ESP32S3 CAM LCD",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-21",
    "source": "board_universe",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3042"
+   ],
    "universe": {
     "lead": {
      "source_key": "pioarduino:esp32s3camlcd",
@@ -5187,7 +5189,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-21",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3042"
   }
  ]
 }
