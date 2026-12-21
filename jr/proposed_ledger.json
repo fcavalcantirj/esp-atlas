@@ -44260,6 +44260,15 @@
       "status": "rejected",
       "timestamp": "2026-12-14T17:00:59.757632+00:00"
     },
+    "repo-note:jbrazio/gdfu-bootloader": {
+      "expires": "2027-01-20T18:00:59.783223+00:00",
+      "id": "repo-note:jbrazio/gdfu-bootloader",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "jbrazio/gdfu-bootloader",
+      "status": "rejected",
+      "timestamp": "2026-12-21T18:00:59.783223+00:00"
+    },
     "repo-note:jeija/esp32free80211": {
       "expires": "2026-12-21T19:01:00.686047+00:00",
       "id": "repo-note:jeija/esp32free80211",
@@ -65440,6 +65449,7 @@
     "jaylikesbunda/ghost_esp": "repo-note:jaylikesbunda/ghost_esp",
     "jblanked/flipperhttp": "flipperhttp",
     "jblanked/picoware": "picoware",
+    "jbrazio/gdfu-bootloader": "repo-note:jbrazio/gdfu-bootloader",
     "jbrimbelibap/tinyio": "tinyio",
     "jbsco/esp-aqua-co2": "esp-aqua-co2",
     "jcalugay/vr-gloves": "vr-gloves",
