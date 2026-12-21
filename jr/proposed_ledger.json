@@ -55854,13 +55854,13 @@
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
     "sandtimer-for-sticks3": {
-      "expires": "2026-12-21T14:00:59.730685+00:00",
+      "expires": "2026-12-28T14:00:59.933765+00:00",
       "id": "sandtimer-for-sticks3",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "nongxl/sandtimer_for_sticks3",
       "status": "rejected",
-      "timestamp": "2026-12-14T14:00:59.730685+00:00"
+      "timestamp": "2026-12-21T14:00:59.933765+00:00"
     },
     "sang-froid": {
       "expires": "2027-01-10T19:01:00.639585+00:00",
