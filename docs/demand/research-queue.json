@@ -3683,6 +3683,49 @@
     "term_key": "dead source waveshare esp32 s3 touch lcd 349"
    }
   },
+  "fix-91806e91b87a70639f026cb6": {
+   "term": "quote fix esp32-c6-devkitc-1__ruview",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2026-12-19",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3040"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
+    "id": "esp32-c6-devkitc-1__ruview",
+    "quotes": [
+     "Fresh ESP32-C6 installation using the supported 4 MB layout",
+     "ESP32-C6 research node",
+     "ESP32-C6-DevKit ($6-10)"
+    ],
+    "urls": [
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.esp32c6",
+     "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32",
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md"
+    ],
+    "report_date": "2026-12-19"
+   },
+   "validation": {
+    "verified_on": "2026-12-21",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "demand-work-executor fix-91806e91b87a70639f026cb6 2026-12-21",
+    "primary_sources": [
+     "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32",
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md",
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.esp32c6"
+    ],
+    "expected_ids": [
+     "esp32-c6-devkitc-1__ruview"
+    ],
+    "notes": "Release page states the C6 bundle as 'ESP32-C6 using the supported 4 MB partition layout' (quoted as written). 'ESP32-C6 research node' and 'ESP32-C6-DevKit ($6-10)' are on RuView's root README, which the record does not cite: quote marks dropped, the claim kept as description. 'Two ESP32-C6 boards' passes on the firmware README.",
+    "identity_verified": true,
+    "term_key": "quote fix esp32 c6 devkitc 1 ruview"
+   }
+  },
   "resolver-a40bfd32be39c7b1342bade7": {
    "term": "resolver lilygo dimensions_mm",
    "source": "gauge_gap",
