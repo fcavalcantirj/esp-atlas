@@ -35,7 +35,10 @@ branch.
    **Every `work_record.py` write below is committed on `BRANCH` the same way, right after it**: the
    receipts and queue live in `docs/demand/`, and a change left in the working tree is lost when the
    run ends. Commit only `docs/demand/` and the board files you authored; never leave anything
-   untracked in the checkout.
+   untracked in the checkout. **A commit that touches `docs/demand/` holds nothing else, and its subject starts
+   with `chore(demand):`**; the record or code you author is a commit of its own (`feat(catalog): …`,
+   `fix(catalog): …`, `feat(jr): …`), never with a `work_record.py` write in it. The relay refuses to push a branch
+   with any other shape (the demand guard's R6; 2026-12-19, #2980).
 2. **Research the exact identity against primary sources only.** A PAM feed hint, a store page or a
    reseller is a lead, never a source. Open the manufacturer's product page and datasheet/schematic.
    Decide which of these is true and stop at the first that fits:
@@ -126,7 +129,9 @@ PR and the daily runner over the whole catalog). Fix exactly that, nothing else:
 3. Run `python3 scripts/check_quotes.py <record path>`: every quote PASS (or no quotes left). Run
    `python3 scripts/validate.py`. Touch only that record.
 4. Validation (step 3 of the main path): `expected_ids` is `[<the record's id>]`, `forbidden_ids` `[]`;
-   the kind defaults to `catalog_quote` (the record's quotes PASS at the merge). Commit, open the ONE
+   the kind defaults to `catalog_quote` (the record's quotes PASS at the merge). Commit the record alone
+   (`fix(catalog): <id> quotes match cited pages`), then `validate` and commit it (`chore(demand): validate
+   WORK_KEY`), open the ONE
    draft PR titled `fix(catalog): <id> quotes (demand work WORK_KEY)`, `link`, push, stop (steps 5-6).
 
 ## Dead-source work (a `dead-…` key, source `source_check`)
@@ -153,7 +158,8 @@ else:
    pass. Touch only that record (`data/**/*.md` the item names), plus the demand bookkeeping.
 4. Validation (step 3 of the main path): `expected_ids` is `[<the record's id>]`, `forbidden_ids` `[]`,
    `primary_sources` the official pages you read; the kind defaults to `catalog_source` (after the merge the daily
-   runner reads every url the record cites; all of them must answer). Commit, open the ONE draft PR titled
+   runner reads every url the record cites; all of them must answer). Commit the record alone (`fix(catalog): …`),
+   then `validate` and commit it (`chore(demand): validate WORK_KEY`), open the ONE draft PR titled
    `fix(catalog): <id> dead sources (demand work WORK_KEY)` (body: each dead url, what replaced it or why it was
    removed, the page that shows it), `link`, push, stop (steps 5-6). If no entry can be fixed with evidence and none
    can honestly be removed, `settle --state abandoned --reason "<each url you tried and what it returned>"`.
@@ -185,7 +191,8 @@ boards in `candidate.resolver.boards` are missing the field). Make the extractor
    `data/**`, never a workflow. Do not run the backfill against the catalog yourself; the hourly tick does.
 6. Validation (step 3 of the main path): `expected_ids` is exactly `candidate.resolver.boards`,
    `forbidden_ids` `[]`, `primary_sources` the fixture URLs; the kind defaults to `resolver_live` (the runner
-   counts, after the merge, which of those boards the backfill filled; three or more delivers). Commit, open
+   counts, after the merge, which of those boards the backfill filled; three or more delivers). Commit the code
+   alone (`feat(jr): …`), then `validate` and commit it (`chore(demand): validate WORK_KEY`), open
    the ONE draft PR titled `feat(jr): <vendor> <field> extractor (demand work WORK_KEY)`, `link`, push, stop.
 
 ## Rules
