@@ -768,6 +768,25 @@
       "timestamp": "2026-12-21T15:00:59.876712+00:00",
       "url": "https://docs.m5stack.com/en/core/CoreS3"
     },
+    "m5stack-fire": {
+      "board": "m5stack-fire",
+      "expires": "2026-12-28T21:01:00.295277+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "doc_page": "field_absent",
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-21T21:01:00.295277+00:00",
+      "url": "https://docs.m5stack.com/en/core/fire"
+    },
     "m5stamp-c3": {
       "board": "m5stamp-c3",
       "expires": "2026-12-27T18:01:00.033874+00:00",
