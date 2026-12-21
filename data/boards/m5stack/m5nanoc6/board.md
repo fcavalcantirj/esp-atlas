@@ -42,6 +42,11 @@ notes:
 getting_started: https://docs.m5stack.com/en/core/M5NanoC6
 images:
   photo: https://static-cdn.m5stack.com/resource/docs/products/core/M5NanoC6/img-9809b895-c90a-43d4-8f51-e0de80b60503.webp
+download_mode:
+  mode: manual
+  steps: Press and hold the button on the front of the device, connect the device
+    to a computer via a USB Type-C data cable, then release the button after the device
+    is powered on. The device enters download mode
 sources:
 - field: '*'
   url: https://docs.m5stack.com/en/core/M5NanoC6
@@ -64,6 +69,9 @@ sources:
 - field: images
   url: https://docs.m5stack.com/en/core/M5NanoC6
   verified: '2026-09-11'
+- field: download_mode
+  url: https://docs.m5stack.com/en/core/M5NanoC6
+  verified: '2026-12-21'
 ---
 
 # NanoC6
