@@ -37,6 +37,7 @@ FIELD_SOURCES: dict[str, dict[str, FieldSource]] = {
         "images": FieldSource("wiki_page", dfrobot.wiki_page_candidates, dfrobot.extract_photo, html=True),
     },
     "lilygo": {
+        "dimensions_mm": FieldSource("wiki_page", lilygo.wiki_page_candidates, lilygo.extract_dimensions_mm),
         "images": FieldSource("product_page", lilygo.product_page_candidates, lilygo.extract_photo, html=True),
     },
     "lolin": {

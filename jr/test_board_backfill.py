@@ -1296,7 +1296,8 @@ def test_lilygo_grounds_getting_started_and_photo(tmp_path):
     assert entry["status"] == "backfilled"
     assert entry["url"] == url
     assert entry["written"] == ["getting_started"]
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}
+    # 2026-12-21: dimensions_mm is a lilygo field source (its wiki page); the wiki has no T-QT Pro page: omitted
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images", "dimensions_mm"}
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
