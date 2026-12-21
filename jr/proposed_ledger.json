@@ -1784,7 +1784,7 @@
       "timestamp": "2026-12-16T19:01:00.829241+00:00"
     },
     "arduino-sketches": {
-      "expired_at": "2026-12-21T04:00:59.635484+00:00",
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T04:00:32.449949+00:00",
       "id": "arduino-sketches",
       "pr_ref": null,
@@ -3614,7 +3614,7 @@
       "timestamp": "2026-12-11T20:01:00.373021+00:00"
     },
     "bobinadora-cnc": {
-      "expired_at": "2026-12-21T04:00:59.635484+00:00",
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T04:00:32.449949+00:00",
       "id": "bobinadora-cnc",
       "pr_ref": null,
@@ -4100,11 +4100,12 @@
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "bugcontroller": {
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T05:00:32.251837+00:00",
       "id": "bugcontroller",
       "pr_ref": null,
       "repo": "vkichline/bugcontroller",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-21T05:00:32.251837+00:00"
     },
     "bumper-car-controller": {
@@ -15450,11 +15451,12 @@
       "timestamp": "2026-12-16T08:00:59.609747+00:00"
     },
     "greenpak-burner": {
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T05:00:32.251837+00:00",
       "id": "greenpak-burner",
       "pr_ref": null,
       "repo": "aoisaya/greenpak_burner",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-21T05:00:32.251837+00:00"
     },
     "grizzly-assistant-releases": {
@@ -17433,11 +17435,12 @@
       "timestamp": "2026-10-31T17:00:59.604583+00:00"
     },
     "irsend-test": {
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T05:00:32.251837+00:00",
       "id": "irsend-test",
       "pr_ref": null,
       "repo": "linclip/irsend-test",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-21T05:00:32.251837+00:00"
     },
     "isitdefcon": {
@@ -29593,11 +29596,12 @@
       "timestamp": "2026-09-10T11:00:31.853052+00:00"
     },
     "m5stack-osc": {
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T05:00:32.251837+00:00",
       "id": "m5stack-osc",
       "pr_ref": null,
       "repo": "maceq687/m5stack-osc",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-21T05:00:32.251837+00:00"
     },
     "m5stack-paper-s3-chinese-books": {
@@ -38283,7 +38287,7 @@
       "timestamp": "2026-12-02T07:00:33.194882+00:00"
     },
     "repo-note:andreafuzz/ble_presskey": {
-      "expired_at": "2026-12-21T04:00:59.635484+00:00",
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T04:00:32.449949+00:00",
       "id": "repo-note:andreafuzz/ble_presskey",
       "pr_ref": null,
@@ -40568,7 +40572,7 @@
       "timestamp": "2026-12-11T14:00:59.466795+00:00"
     },
     "repo-note:davidegat/squaredcoso": {
-      "expired_at": "2026-12-21T04:00:59.635484+00:00",
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T04:00:32.449949+00:00",
       "id": "repo-note:davidegat/squaredcoso",
       "pr_ref": null,
@@ -41990,7 +41994,7 @@
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "repo-note:fl4p/daplink-s3": {
-      "expired_at": "2026-12-21T04:00:59.635484+00:00",
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T04:00:32.449949+00:00",
       "id": "repo-note:fl4p/daplink-s3",
       "pr_ref": null,
@@ -42426,7 +42430,7 @@
       "timestamp": "2026-12-21T02:00:59.572750+00:00"
     },
     "repo-note:geisekss/jig_arduino_uno": {
-      "expired_at": "2026-12-21T04:00:59.635484+00:00",
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T04:00:32.449949+00:00",
       "id": "repo-note:geisekss/jig_arduino_uno",
       "pr_ref": null,
@@ -43051,7 +43055,7 @@
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
     "repo-note:henryoyoto/henryoyoto.github.io": {
-      "expired_at": "2026-12-21T04:00:59.635484+00:00",
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T04:00:32.449949+00:00",
       "id": "repo-note:henryoyoto/henryoyoto.github.io",
       "pr_ref": null,
@@ -43453,7 +43457,7 @@
       "timestamp": "2026-11-27T10:00:33.186406+00:00"
     },
     "repo-note:hypnotoad08/sen66-matter-sensor": {
-      "expired_at": "2026-12-21T04:00:59.635484+00:00",
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T04:00:32.449949+00:00",
       "id": "repo-note:hypnotoad08/sen66-matter-sensor",
       "pr_ref": null,
@@ -46436,7 +46440,7 @@
       "timestamp": "2026-12-18T03:00:59.691663+00:00"
     },
     "repo-note:matthias-bs/dyp-r01cw": {
-      "expired_at": "2026-12-21T04:00:59.635484+00:00",
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T04:00:32.449949+00:00",
       "id": "repo-note:matthias-bs/dyp-r01cw",
       "pr_ref": null,
@@ -48866,12 +48870,13 @@
       "timestamp": "2026-12-01T21:00:33.295955+00:00"
     },
     "repo-note:prashantkamdar/m5stickcplus.fakewinxp": {
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T05:00:32.251837+00:00",
       "id": "repo-note:prashantkamdar/m5stickcplus.fakewinxp",
       "pr_ref": null,
       "reason": "ambiguous_board: names m5stick-c, m5stick-cplus",
       "repo": "prashantkamdar/m5stickcplus.fakewinxp",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T05:00:32.251837+00:00"
     },
     "repo-note:prashantkamdar/m5stickcplus.internet_radio": {
@@ -54222,12 +54227,13 @@
       "timestamp": "2026-11-22T04:00:33.436471+00:00"
     },
     "repo-note:yushin-ito/m5battery": {
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T05:00:32.251837+00:00",
       "id": "repo-note:yushin-ito/m5battery",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "yushin-ito/m5battery",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T05:00:32.251837+00:00"
     },
     "repo-note:yushin-ito/m5clock": {
@@ -54241,12 +54247,13 @@
       "timestamp": "2026-11-19T05:00:32.307897+00:00"
     },
     "repo-note:yushin-ito/m5textscroll": {
+      "expired_at": "2026-12-21T05:00:59.342400+00:00",
       "expires": "2026-12-21T05:00:32.251837+00:00",
       "id": "repo-note:yushin-ito/m5textscroll",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "yushin-ito/m5textscroll",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T05:00:32.251837+00:00"
     },
     "repo-note:yushin-ito/m5timer": {
