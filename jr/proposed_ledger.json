@@ -41916,12 +41916,13 @@
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "repo-note:esp-rs/espup": {
+      "expired_at": "2026-12-21T20:00:59.802314+00:00",
       "expires": "2026-12-21T19:01:00.686047+00:00",
       "id": "repo-note:esp-rs/espup",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "esp-rs/espup",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T19:01:00.686047+00:00"
     },
     "repo-note:esp-rs/std-training": {
@@ -44270,12 +44271,13 @@
       "timestamp": "2026-12-21T18:00:59.783223+00:00"
     },
     "repo-note:jeija/esp32free80211": {
+      "expired_at": "2026-12-21T20:00:59.802314+00:00",
       "expires": "2026-12-21T19:01:00.686047+00:00",
       "id": "repo-note:jeija/esp32free80211",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "jeija/esp32free80211",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T19:01:00.686047+00:00"
     },
     "repo-note:jeremyriel/loraread": {
@@ -44859,12 +44861,13 @@
       "timestamp": "2026-12-11T20:01:00.373021+00:00"
     },
     "repo-note:karawin/ka-radio32": {
+      "expired_at": "2026-12-21T20:00:59.802314+00:00",
       "expires": "2026-12-21T19:01:00.686047+00:00",
       "id": "repo-note:karawin/ka-radio32",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "karawin/ka-radio32",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T19:01:00.686047+00:00"
     },
     "repo-note:karazajac/kat": {
@@ -46444,12 +46447,13 @@
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:majerle/lwesp": {
+      "expired_at": "2026-12-21T20:00:59.802314+00:00",
       "expires": "2026-12-21T19:01:00.686047+00:00",
       "id": "repo-note:majerle/lwesp",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "majerle/lwesp",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T19:01:00.686047+00:00"
     },
     "repo-note:make2explore/hand-gesture-recognition-system-on-unihiker-m10": {
@@ -48696,12 +48700,13 @@
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:pcbreflux/espressif": {
+      "expired_at": "2026-12-21T20:00:59.802314+00:00",
       "expires": "2026-12-21T19:01:00.686047+00:00",
       "id": "repo-note:pcbreflux/espressif",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "pcbreflux/espressif",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T19:01:00.686047+00:00"
     },
     "repo-note:pdlsurya/esp32-riscv-bare-metal-sdk": {
@@ -50646,12 +50651,13 @@
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "repo-note:sdima1357/esp32_usb_soft_host": {
+      "expired_at": "2026-12-21T20:00:59.802314+00:00",
       "expires": "2026-12-21T19:01:00.686047+00:00",
       "id": "repo-note:sdima1357/esp32_usb_soft_host",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sdima1357/esp32_usb_soft_host",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T19:01:00.686047+00:00"
     },
     "repo-note:sdima1357/esp8266_usb_soft_host": {
@@ -52685,12 +52691,13 @@
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
     "repo-note:tayfunulu/wifimanager": {
+      "expired_at": "2026-12-21T20:00:59.802314+00:00",
       "expires": "2026-12-21T19:01:00.686047+00:00",
       "id": "repo-note:tayfunulu/wifimanager",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "tayfunulu/wifimanager",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T19:01:00.686047+00:00"
     },
     "repo-note:tboxai/tbox-iot-esp32-s3": {
@@ -52748,12 +52755,13 @@
       "timestamp": "2026-12-18T14:00:59.700771+00:00"
     },
     "repo-note:tech1k/helloesp": {
+      "expired_at": "2026-12-21T20:00:59.802314+00:00",
       "expires": "2026-12-21T19:01:00.686047+00:00",
       "id": "repo-note:tech1k/helloesp",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "tech1k/helloesp",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T19:01:00.686047+00:00"
     },
     "repo-note:tee6/esp32-h2-matter-button": {
@@ -53011,12 +53019,13 @@
       "timestamp": "2026-12-15T14:00:59.739853+00:00"
     },
     "repo-note:timmbogner/farm-data-relay-system": {
+      "expired_at": "2026-12-21T20:00:59.802314+00:00",
       "expires": "2026-12-21T19:01:00.686047+00:00",
       "id": "repo-note:timmbogner/farm-data-relay-system",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "timmbogner/farm-data-relay-system",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T19:01:00.686047+00:00"
     },
     "repo-note:timrogers/wld": {
@@ -58133,14 +58142,14 @@
       "timestamp": "2026-11-21T05:00:32.251837+00:00"
     },
     "stick-rpg": {
-      "expires": "2026-12-21T19:01:00.686047+00:00",
+      "expires": "2027-01-20T20:00:59.802314+00:00",
       "id": "stick-rpg",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "pasta0126/stick-rpg",
       "repo_id": 1464168767,
       "status": "rejected",
-      "timestamp": "2026-11-21T19:01:00.686047+00:00"
+      "timestamp": "2026-12-21T20:00:59.802314+00:00"
     },
     "stickbananaboxing": {
       "expires": "2027-01-14T01:00:59.662961+00:00",
