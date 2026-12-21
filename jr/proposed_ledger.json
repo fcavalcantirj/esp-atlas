@@ -2786,6 +2786,16 @@
       "status": "rejected",
       "timestamp": "2026-12-14T13:01:00.163032+00:00"
     },
+    "balancingball": {
+      "expires": "2027-01-20T01:00:59.280538+00:00",
+      "id": "balancingball",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "sigmaeo/balancingball",
+      "repo_id": 1504909687,
+      "status": "rejected",
+      "timestamp": "2026-12-21T01:00:59.280538+00:00"
+    },
     "balax": {
       "expires": "2027-01-11T02:00:59.882040+00:00",
       "id": "balax",
@@ -68158,6 +68168,7 @@
     "sieciowiecxyz/chargelimes": "repo-note:sieciowiecxyz/chargelimes",
     "sieren/homepoint": "repo-note:sieren/homepoint",
     "sighmon/co2_sensor_scd4x_esp32_http_server": "co2-sensor-scd4x-esp32-http-server",
+    "sigmaeo/balancingball": "balancingball",
     "sigmaeo/core2stepmotordrivermodule": "core2stepmotordrivermodule",
     "sigmdel/supermini_esp32c3_sketches": "repo-note:sigmdel/supermini_esp32c3_sketches",
     "sigmdel/xiao_esp32c6_sketches": "xiao-esp32c6-sketches",

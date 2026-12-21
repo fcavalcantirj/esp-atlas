@@ -23,7 +23,7 @@
     {
       "id": "ruview",
       "source": "stars",
-      "value": 107870
+      "value": 107876
     },
     {
       "id": "flipper-zero-meets-m5stack-cardputer",
@@ -38,7 +38,7 @@
     {
       "id": "xiaozhi-esp32",
       "source": "stars",
-      "value": 34860
+      "value": 34862
     },
     {
       "id": "nerdminer-v2",
@@ -68,7 +68,7 @@
     {
       "id": "wled",
       "source": "stars",
-      "value": 19282
+      "value": 19283
     }
   ]
 }
