@@ -3686,10 +3686,12 @@
   "universe-d1443e3696a5cefe6f472931": {
    "term": "ESP32S3 CAM LCD",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-21",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3042"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
