@@ -1,62 +1,59 @@
 {
  "calls": 6,
  "errors": 0,
- "fetched": "2026-11-11",
+ "fetched": "2026-12-21",
  "notes": [],
  "ref": "main",
  "repo": "Dlazder/m5_crystal_firmware",
  "resolved": {
   "boards": [
+   "m5cardputer-adv",
    "m5stick-cplus2",
    "m5stick-s3"
   ],
-  "socs": [
-   "esp32-s3"
-  ],
+  "socs": [],
   "unresolved": [
-   "cardputer-adv",
    "crystal_firmware_cardputer-adv",
    "crystal_firmware_m5stick-c-plus2",
-   "crystal_firmware_m5sticks3",
-   "esp32-s3-devkitc-1"
+   "crystal_firmware_m5sticks3"
   ]
  },
  "signals": [
   {
    "extra": {
-    "asset": "crystal_firmware_cardputer-adv_v1.3.1.bin",
-    "release": "v1.3.1"
+    "asset": "crystal_firmware_cardputer-adv_v1.4.1.bin",
+    "release": "v.1.4.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "crystal_firmware_cardputer-adv",
-   "url": "https://github.com/Dlazder/m5_crystal_firmware/releases/download/v1.3.1/crystal_firmware_cardputer-adv_v1.3.1.bin"
+   "url": "https://github.com/Dlazder/m5_crystal_firmware/releases/download/v.1.4.1/crystal_firmware_cardputer-adv_v1.4.1.bin"
   },
   {
    "extra": {
-    "asset": "crystal_firmware_m5stick-c-plus2_v1.3.1.bin",
-    "release": "v1.3.1"
+    "asset": "crystal_firmware_m5stick-c-plus2_v1.4.1.bin",
+    "release": "v.1.4.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "crystal_firmware_m5stick-c-plus2",
-   "url": "https://github.com/Dlazder/m5_crystal_firmware/releases/download/v1.3.1/crystal_firmware_m5stick-c-plus2_v1.3.1.bin"
+   "url": "https://github.com/Dlazder/m5_crystal_firmware/releases/download/v.1.4.1/crystal_firmware_m5stick-c-plus2_v1.4.1.bin"
   },
   {
    "extra": {
-    "asset": "crystal_firmware_m5sticks3_v1.3.1.bin",
-    "release": "v1.3.1"
+    "asset": "crystal_firmware_m5sticks3_v1.4.1.bin",
+    "release": "v.1.4.1"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "crystal_firmware_m5sticks3",
-   "url": "https://github.com/Dlazder/m5_crystal_firmware/releases/download/v1.3.1/crystal_firmware_m5sticks3_v1.3.1.bin"
+   "url": "https://github.com/Dlazder/m5_crystal_firmware/releases/download/v.1.4.1/crystal_firmware_m5sticks3_v1.4.1.bin"
   },
   {
    "extra": {
@@ -64,11 +61,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 33,
+   "line": 35,
    "rank": 2,
    "soc": null,
    "token": "m5stickc_plus2",
-   "url": "https://github.com/Dlazder/m5_crystal_firmware/blob/main/platformio.ini#L33"
+   "url": "https://github.com/Dlazder/m5_crystal_firmware/blob/main/platformio.ini#L35"
   },
   {
    "extra": {
@@ -79,11 +76,11 @@
     ]
    },
    "kind": "platformio",
-   "line": 42,
+   "line": 43,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/Dlazder/m5_crystal_firmware/blob/main/platformio.ini#L42"
+   "url": "https://github.com/Dlazder/m5_crystal_firmware/blob/main/platformio.ini#L43"
   },
   {
    "extra": {

@@ -25100,13 +25100,13 @@
       "timestamp": "2026-12-21T06:01:01.326924+00:00"
     },
     "launcher-2132015303096659969": {
-      "expires": "2026-12-21T08:00:59.938755+00:00",
+      "expires": "2026-12-28T09:01:00.812297+00:00",
       "id": "launcher-2132015303096659969",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'pipe runner pixel plumber user:hebian'",
       "repo": "launcher:2132015303096659969",
       "status": "rejected",
-      "timestamp": "2026-12-14T08:00:59.938755+00:00"
+      "timestamp": "2026-12-21T09:01:00.812297+00:00"
     },
     "launcher-2132096613844643841": {
       "expires": "2026-12-28T06:01:01.326924+00:00",
@@ -25136,13 +25136,13 @@
       "timestamp": "2026-12-14T06:01:01.092176+00:00"
     },
     "launcher-2132263961541079042": {
-      "expires": "2026-12-21T08:00:59.938755+00:00",
+      "expires": "2026-12-28T09:01:00.812297+00:00",
       "id": "launcher-2132263961541079042",
       "pr_ref": null,
-      "reason": "no_source_repo: 0 matches for 'morse key user:hebian'",
+      "reason": "no_source_repo: 0 matches for 'morse key code trainer user:hebian'",
       "repo": "launcher:2132263961541079042",
       "status": "rejected",
-      "timestamp": "2026-12-14T08:00:59.938755+00:00"
+      "timestamp": "2026-12-21T09:01:00.812297+00:00"
     },
     "launcher-2132409098615255041": {
       "expires": "2026-12-21T10:01:02.595331+00:00",
@@ -25215,6 +25215,15 @@
       "repo": "launcher:2133094668567965697",
       "status": "rejected",
       "timestamp": "2026-12-16T08:00:59.609747+00:00"
+    },
+    "launcher-2133386911514226689": {
+      "expires": "2027-03-21T09:01:00.812297+00:00",
+      "id": "launcher-2133386911514226689",
+      "pr_ref": null,
+      "reason": "owner_missing: owner not on GitHub (pressxtogo); gh: Validation Failed (HTTP 422)",
+      "repo": "launcher:2133386911514226689",
+      "status": "rejected",
+      "timestamp": "2026-12-21T09:01:00.812297+00:00"
     },
     "launcher-2133389934017769474": {
       "expires": "2027-03-19T21:00:59.624176+00:00",
@@ -25296,6 +25305,15 @@
       "repo": "launcher:2134253490711203841",
       "status": "rejected",
       "timestamp": "2026-12-19T13:00:59.949240+00:00"
+    },
+    "launcher-2134318890878668802": {
+      "expires": "2026-12-28T09:01:00.812297+00:00",
+      "id": "launcher-2134318890878668802",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'pulse clash user:zhuzhe'",
+      "repo": "launcher:2134318890878668802",
+      "status": "rejected",
+      "timestamp": "2026-12-21T09:01:00.812297+00:00"
     },
     "launcher-2134551573097517057": {
       "expires": "2026-12-27T08:00:59.683047+00:00",
@@ -39217,12 +39235,13 @@
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "repo-note:bartloeff/heltec_htit-wb32": {
+      "expired_at": "2026-12-21T09:01:00.812297+00:00",
       "expires": "2026-12-21T09:00:32.125358+00:00",
       "id": "repo-note:bartloeff/heltec_htit-wb32",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "bartloeff/heltec_htit-wb32",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
     "repo-note:bastelschlumpf/m5paperweather": {
@@ -40974,12 +40993,13 @@
       "timestamp": "2026-12-14T07:01:01.193880+00:00"
     },
     "repo-note:dj0abr/sx1262-arduino-esp32-driver": {
+      "expired_at": "2026-12-21T09:01:00.812297+00:00",
       "expires": "2026-12-21T09:00:32.125358+00:00",
       "id": "repo-note:dj0abr/sx1262-arduino-esp32-driver",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "dj0abr/sx1262-arduino-esp32-driver",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
     "repo-note:dj311/epd-wm": {
@@ -43696,12 +43716,13 @@
       "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "repo-note:i-am-engineer/ht-hd01-v2-original-firmware": {
+      "expired_at": "2026-12-21T09:01:00.812297+00:00",
       "expires": "2026-12-21T09:00:32.125358+00:00",
       "id": "repo-note:i-am-engineer/ht-hd01-v2-original-firmware",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "i-am-engineer/ht-hd01-v2-original-firmware",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
     "repo-note:iainiscreative/awesome-nodebots": {
@@ -46896,12 +46917,13 @@
       "timestamp": "2026-12-18T00:01:00.023339+00:00"
     },
     "repo-note:meshnomad/meshnomad-firmware": {
+      "expired_at": "2026-12-21T09:01:00.812297+00:00",
       "expires": "2026-12-21T09:00:32.125358+00:00",
       "id": "repo-note:meshnomad/meshnomad-firmware",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "meshnomad/meshnomad-firmware",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
     "repo-note:mfactory-osaka/esptimecast": {
@@ -47434,12 +47456,13 @@
       "timestamp": "2026-12-04T23:00:56.912411+00:00"
     },
     "repo-note:mtiasqq/emergency_ai": {
+      "expired_at": "2026-12-21T09:01:00.812297+00:00",
       "expires": "2026-12-21T09:00:32.125358+00:00",
       "id": "repo-note:mtiasqq/emergency_ai",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "mtiasqq/emergency_ai",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
     "repo-note:mtjoker/homestatusdisplay": {
@@ -48075,12 +48098,13 @@
       "timestamp": "2026-12-15T08:01:00.070145+00:00"
     },
     "repo-note:nuto/heltec": {
+      "expired_at": "2026-12-21T09:01:00.812297+00:00",
       "expires": "2026-12-21T09:00:32.125358+00:00",
       "id": "repo-note:nuto/heltec",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "nuto/heltec",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
     "repo-note:nuto/loratemperaturesensor": {
@@ -52345,12 +52369,13 @@
       "timestamp": "2026-09-01T23:04:00.148167+00:00"
     },
     "repo-note:sudorgherd/argus-redline": {
+      "expired_at": "2026-12-21T09:01:00.812297+00:00",
       "expires": "2026-12-21T09:00:32.125358+00:00",
       "id": "repo-note:sudorgherd/argus-redline",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sudorgherd/argus-redline",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
     "repo-note:sukesh-ak/esp32-tux": {
@@ -53650,12 +53675,13 @@
       "timestamp": "2026-12-14T21:00:59.997816+00:00"
     },
     "repo-note:vinz68/esp32_stuff": {
+      "expired_at": "2026-12-21T09:01:00.812297+00:00",
       "expires": "2026-12-21T09:00:32.125358+00:00",
       "id": "repo-note:vinz68/esp32_stuff",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "vinz68/esp32_stuff",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
     "repo-note:vlakir/mqtt8266": {
@@ -66523,6 +66549,7 @@
     "launcher:2132809383766519809": "launcher-2132809383766519809",
     "launcher:2133034522793865218": "launcher-2133034522793865218",
     "launcher:2133094668567965697": "launcher-2133094668567965697",
+    "launcher:2133386911514226689": "launcher-2133386911514226689",
     "launcher:2133389934017769474": "launcher-2133389934017769474",
     "launcher:2133695861669359617": "launcher-2133695861669359617",
     "launcher:2133723684048072705": "launcher-2133723684048072705",
@@ -66532,6 +66559,7 @@
     "launcher:2134181590173650946": "launcher-2134181590173650946",
     "launcher:2134228818061856769": "launcher-2134228818061856769",
     "launcher:2134253490711203841": "launcher-2134253490711203841",
+    "launcher:2134318890878668802": "launcher-2134318890878668802",
     "launcher:2134551573097517057": "launcher-2134551573097517057",
     "launcher:214c554f9da22d70e6837d4db79fc793": "launcher-214c554f9da22d70e6837d4db79fc793",
     "launcher:215b511e97a94512db05452db92ba0bf": "launcher-215b511e97a94512db05452db92ba0bf",
