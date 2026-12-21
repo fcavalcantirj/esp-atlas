@@ -40838,6 +40838,15 @@
       "status": "rejected",
       "timestamp": "2026-11-30T14:00:33.724007+00:00"
     },
+    "repo-note:dekiengine/crowpanel-zen-garden": {
+      "expires": "2027-01-20T08:00:59.638166+00:00",
+      "id": "repo-note:dekiengine/crowpanel-zen-garden",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "dekiengine/crowpanel-zen-garden",
+      "status": "rejected",
+      "timestamp": "2026-12-21T08:00:59.638166+00:00"
+    },
     "repo-note:dekiengine/deki-editor": {
       "expires": "2027-01-16T21:01:00.027595+00:00",
       "id": "repo-note:dekiengine/deki-editor",
@@ -64209,6 +64218,7 @@
     "deckerego/macropad_hotkeys": "repo-note:deckerego/macropad_hotkeys",
     "deepcoder/m5nanoc6-zigbee-test": "m5nanoc6-zigbee-test",
     "deffel6/creepereyes-gc9a01": "creepereyes-gc9a01",
+    "dekiengine/crowpanel-zen-garden": "repo-note:dekiengine/crowpanel-zen-garden",
     "dekiengine/deki-editor": "repo-note:dekiengine/deki-editor",
     "dekiengine/deki-elecrow-boards": "repo-note:dekiengine/deki-elecrow-boards",
     "dekiengine/deki-lilygo-boards": "deki-lilygo-boards",
