@@ -4525,11 +4525,13 @@
    "key": "dead-0018a98ab00715bcf5ca7e0c",
    "branch": "jr/research-dead-0018a98ab00715bcf5ca7e0c",
    "term": "dead source waveshare-esp32-s3-touch-lcd-349",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-17",
    "source": "source_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2920"
+   ],
    "dead_source": {
     "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
     "id": "waveshare-esp32-s3-touch-lcd-349",
@@ -4572,7 +4574,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-17",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2920"
   },
   {
    "key": "fix-5ee7c163f47a5fbd24131cd1",
