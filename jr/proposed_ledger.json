@@ -8069,13 +8069,13 @@
       "timestamp": "2026-10-09T13:00:11.675780+00:00"
     },
     "darkroomtimer": {
-      "expires": "2026-12-21T21:00:59.997816+00:00",
+      "expires": "2026-12-28T21:01:00.295277+00:00",
       "id": "darkroomtimer",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "cattivole/darkroomtimer",
       "status": "rejected",
-      "timestamp": "2026-12-14T21:00:59.997816+00:00"
+      "timestamp": "2026-12-21T21:01:00.295277+00:00"
     },
     "darksec-pager": {
       "expires": "2027-01-13T20:00:59.691790+00:00",
@@ -43988,14 +43988,13 @@
       "timestamp": "2026-12-21T04:00:59.635484+00:00"
     },
     "repo-note:infosecredd/repg": {
-      "expired_at": "2026-12-19T13:00:59.949240+00:00",
-      "expires": "2026-12-19T13:00:31.983678+00:00",
+      "expires": "2027-01-20T21:01:00.295277+00:00",
       "id": "repo-note:infosecredd/repg",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "infosecredd/repg",
-      "status": "expired",
-      "timestamp": "2026-11-19T13:00:31.983678+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-21T21:01:00.295277+00:00"
     },
     "repo-note:innovatex-ai/meshsonar-firmware": {
       "expires": "2027-01-10T20:01:00.373021+00:00",
@@ -60401,6 +60400,16 @@
       "status": "rejected",
       "timestamp": "2026-12-05T07:00:59.454413+00:00"
     },
+    "ts2068-p4": {
+      "expires": "2027-01-20T21:01:00.295277+00:00",
+      "id": "ts2068-p4",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "timex-sinclair-projects/ts2068-p4",
+      "repo_id": 1440791628,
+      "status": "rejected",
+      "timestamp": "2026-12-21T21:01:00.295277+00:00"
+    },
     "ttgo-t-beam-car-tracker": {
       "expires": "2027-02-10T14:01:07.316868+00:00",
       "id": "ttgo-t-beam-car-tracker",
@@ -69147,6 +69156,7 @@
     "tillig/marantzvolumemonitor": "marantzvolumemonitor",
     "timboldt/sensor-box": "sensor-box",
     "timboldt/tft-smart-display": "tft-smart-display",
+    "timex-sinclair-projects/ts2068-p4": "ts2068-p4",
     "timhannafin/circuitpygoalbeacon": "circuitpygoalbeacon",
     "timj-code/bc7215_ac_esphome": "bc7215-ac-esphome",
     "timj-code/bc7215_ac_matter": "bc7215-ac-matter",
