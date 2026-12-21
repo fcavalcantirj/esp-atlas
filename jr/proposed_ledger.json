@@ -12286,8 +12286,8 @@
       "pr_ref": null,
       "repo": "mcuw/esp32-template",
       "repo_id": 613261284,
-      "status": "proposed",
-      "timestamp": "2026-12-21T10:00:59.681258+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-21T11:01:01.689490+00:00"
     },
     "esp32-tft": {
       "expires": "2027-01-10T17:00:59.799630+00:00",
@@ -25171,13 +25171,13 @@
       "timestamp": "2026-12-21T09:01:00.812297+00:00"
     },
     "launcher-2132409098615255041": {
-      "expires": "2026-12-21T10:01:02.595331+00:00",
+      "expires": "2026-12-28T11:01:01.689490+00:00",
       "id": "launcher-2132409098615255041",
       "pr_ref": null,
-      "reason": "no_source_repo: no searchable name tokens or owner",
+      "reason": "no_source_repo: 0 matches for 'story floating life user:hebian'",
       "repo": "launcher:2132409098615255041",
       "status": "rejected",
-      "timestamp": "2026-12-14T10:01:02.595331+00:00"
+      "timestamp": "2026-12-21T11:01:01.689490+00:00"
     },
     "launcher-2132425152469004290": {
       "expires": "2026-12-21T12:00:59.723216+00:00",
@@ -60651,6 +60651,16 @@
       "status": "rejected",
       "timestamp": "2026-12-12T19:01:00.156620+00:00"
     },
+    "update": {
+      "expires": "2027-01-20T11:01:01.689490+00:00",
+      "id": "update",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "primastem/update",
+      "repo_id": 796738737,
+      "status": "rejected",
+      "timestamp": "2026-12-21T11:01:01.689490+00:00"
+    },
     "usb-agent": {
       "expires": "2027-01-10T20:01:00.373021+00:00",
       "id": "usb-agent",
@@ -68044,6 +68054,7 @@
     "prcutler/awesome-macropad": "repo-note:prcutler/awesome-macropad",
     "prepas-mpi/prepas-mp2i.fr": "repo-note:prepas-mpi/prepas-mp2i.fr",
     "presetslrdev/jc3636w518-driver": "repo-note:presetslrdev/jc3636w518-driver",
+    "primastem/update": "update",
     "printminion/esp-gif-frame-firmware": "esp-gif-frame-firmware",
     "pro1bossssss/flappystick": "flappystick",
     "probablytheguy/dronk": "repo-note:probablytheguy/dronk",
