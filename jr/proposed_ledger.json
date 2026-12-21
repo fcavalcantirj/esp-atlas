@@ -24990,22 +24990,22 @@
       "timestamp": "2026-12-14T06:01:01.092176+00:00"
     },
     "launcher-2131731838803505153": {
-      "expires": "2026-12-21T06:01:01.092176+00:00",
+      "expires": "2026-12-28T06:01:01.326924+00:00",
       "id": "launcher-2131731838803505153",
       "pr_ref": null,
-      "reason": "no_source_repo: 0 matches for 'star raid corep4x user:hebian'",
+      "reason": "no_source_repo: 0 matches for 'star raid corep4x vertical user:hebian'",
       "repo": "launcher:2131731838803505153",
       "status": "rejected",
-      "timestamp": "2026-12-14T06:01:01.092176+00:00"
+      "timestamp": "2026-12-21T06:01:01.326924+00:00"
     },
     "launcher-2131920267780681729": {
-      "expires": "2026-12-21T06:01:01.092176+00:00",
+      "expires": "2026-12-28T06:01:01.326924+00:00",
       "id": "launcher-2131920267780681729",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'tab lin user:bas-ic'",
       "repo": "launcher:2131920267780681729",
       "status": "rejected",
-      "timestamp": "2026-12-14T06:01:01.092176+00:00"
+      "timestamp": "2026-12-21T06:01:01.326924+00:00"
     },
     "launcher-2132015303096659969": {
       "expires": "2026-12-21T08:00:59.938755+00:00",
@@ -25017,13 +25017,13 @@
       "timestamp": "2026-12-14T08:00:59.938755+00:00"
     },
     "launcher-2132096613844643841": {
-      "expires": "2026-12-21T06:01:01.092176+00:00",
+      "expires": "2026-12-28T06:01:01.326924+00:00",
       "id": "launcher-2132096613844643841",
       "pr_ref": null,
-      "reason": "no_source_repo: 0 matches for 'corep4x user:hebian'",
+      "reason": "no_source_repo: 0 matches for 'internet radio chinese stations user:hebian'",
       "repo": "launcher:2132096613844643841",
       "status": "rejected",
-      "timestamp": "2026-12-14T06:01:01.092176+00:00"
+      "timestamp": "2026-12-21T06:01:01.326924+00:00"
     },
     "launcher-2132166637930278913": {
       "expires": "2027-03-14T06:01:01.092176+00:00",
