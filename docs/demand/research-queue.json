@@ -3646,10 +3646,12 @@
   "fix-91806e91b87a70639f026cb6": {
    "term": "quote fix esp32-c6-devkitc-1__ruview",
    "source": "quote_check",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-19",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3040"
+   ],
    "snapshot": "docs/demand/quote-report.json",
    "quote": {
     "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
