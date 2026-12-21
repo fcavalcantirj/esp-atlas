@@ -419,6 +419,19 @@
       "timestamp": "2026-12-21T18:00:59.783223+00:00",
       "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
     },
+    "heltec-wifi-kit-32-v3": {
+      "board": "heltec-wifi-kit-32-v3",
+      "expires": "2026-12-28T22:01:00.193053+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-21T22:01:00.193053+00:00",
+      "url": "https://docs.heltec.org/en/node/esp32/wifi_kit_32/index.html"
+    },
     "heltec-wifi-lora-32-v3": {
       "board": "heltec-wifi-lora-32-v3",
       "expires": "2026-12-26T09:00:59.920287+00:00",
@@ -517,6 +530,19 @@
       "reason": "doc-unreachable",
       "timestamp": "2026-12-21T05:00:59.342400+00:00",
       "url": "https://lilygo.cc/products/t-deck"
+    },
+    "lilygo-t-display": {
+      "board": "lilygo-t-display",
+      "expires": "2026-12-28T22:01:00.193053+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-21T22:01:00.193053+00:00",
+      "url": "https://lilygo.cc/products/t-display"
     },
     "lilygo-t-display-s3": {
       "board": "lilygo-t-display-s3",
