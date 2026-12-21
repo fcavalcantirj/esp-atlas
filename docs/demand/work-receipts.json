@@ -5045,11 +5045,13 @@
    "key": "resolver-a40bfd32be39c7b1342bade7",
    "branch": "jr/research-resolver-a40bfd32be39c7b1342bade7",
    "term": "resolver lilygo dimensions_mm",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-21",
    "source": "gauge_gap",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3041"
+   ],
    "resolver": {
     "vendor": "lilygo",
     "field": "dimensions_mm",
@@ -5109,7 +5111,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-12-21"
+   "last_attempt_on": "2026-12-21",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3041"
   },
   {
    "key": "universe-d1443e3696a5cefe6f472931",

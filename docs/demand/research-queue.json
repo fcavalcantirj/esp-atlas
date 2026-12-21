@@ -3686,10 +3686,12 @@
   "resolver-a40bfd32be39c7b1342bade7": {
    "term": "resolver lilygo dimensions_mm",
    "source": "gauge_gap",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-20",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3041"
+   ],
    "snapshot": "docs/demand/resolver-report.json",
    "resolver": {
     "vendor": "lilygo",
