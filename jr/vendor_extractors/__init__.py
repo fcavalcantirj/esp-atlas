@@ -51,3 +51,10 @@ FIELD_SOURCES: dict[str, dict[str, FieldSource]] = {
         "images": FieldSource("product_page", sparkfun.product_page_candidates, sparkfun.extract_photo, html=True),
     },
 }
+
+# Per-vendor extractors over the vendor DOC page itself (the page jr/board_doc_resolvers.py resolves, raw html), for a
+# field the shared extractor omits there: their value is a vendor value like the shared one's, corroborated (G3) and
+# cited to that page. m5stack × usb_serial: demand work resolver-4159ba53d429e79a2ec02bf0.
+VENDOR_DOC_EXTRACTORS: dict[str, dict[str, Callable[[str], object]]] = {
+    "m5stack": {"usb_serial": m5stack.extract_usb_serial},
+}

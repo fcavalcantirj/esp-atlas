@@ -1,0 +1,14 @@
+{
+ "calls": 8,
+ "errors": 0,
+ "fetched": "2026-12-20",
+ "notes": [],
+ "ref": "main",
+ "repo": "tushar2704/ESP32-Community",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": []
+}

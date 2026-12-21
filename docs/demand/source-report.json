@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-19",
+ "date": "2026-12-21",
  "complete": true,
  "records": [
   {
@@ -67,17 +67,6 @@
    ]
   },
   {
-   "record": "data/firmware/flipper-zero-meets-m5stack-cardputer/firmware.md",
-   "id": "flipper-zero-meets-m5stack-cardputer",
-   "dead": [
-    {
-     "field": "socs",
-     "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
-     "detail": "HTTP 404"
-    }
-   ]
-  },
-  {
    "record": "data/recipes/lilygo-t-embed__flipper-zero-meets-m5stack-cardputer/recipe.md",
    "id": "lilygo-t-embed__flipper-zero-meets-m5stack-cardputer",
    "dead": [
@@ -135,7 +124,6 @@
    "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
    "detail": "HTTP 404",
    "records": [
-    "data/firmware/flipper-zero-meets-m5stack-cardputer/firmware.md",
     "data/recipes/lilygo-t-embed__flipper-zero-meets-m5stack-cardputer/recipe.md",
     "data/recipes/m5cardputer-adv__flipper-zero-meets-m5stack-cardputer/recipe.md"
    ]
@@ -150,12 +138,12 @@
   }
  ],
  "counts": {
-  "urls": 1229,
-  "checked": 1229,
-  "alive": 1206,
+  "urls": 1252,
+  "checked": 1252,
+  "alive": 1229,
   "dead": 4,
   "inconclusive": 19,
   "listed": 4,
-  "records": 7
+  "records": 6
  }
 }

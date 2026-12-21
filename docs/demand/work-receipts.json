@@ -3822,7 +3822,7 @@
    "branch": "jr/research-universe-e45664fe17092568c4150771",
    "term": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-13",
    "source": "board_universe",
    "linked_work": [
@@ -3894,7 +3894,55 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-14",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2821"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2821",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_part postcondition observed",
+    "closed_on": "2026-12-21",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2821",
+     "merge_sha": "dd37e7dc3589ce067697e1965b6196d227ab6abe",
+     "merged_at": "2026-12-16T17:57:35Z",
+     "verification_kind": "catalog_part",
+     "query": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
+     "checked_at": "2026-12-21T11:15:58.535578+00:00",
+     "expected_ids": [
+      "adafruit-qt-py-esp32-s3-n4r2"
+     ],
+     "forbidden_ids": [],
+     "source": "board_universe",
+     "universe": {
+      "lead": {
+       "source_key": "pioarduino:adafruit_qtpy_esp32s3_n4r2",
+       "entries": [
+        "pioarduino:adafruit_qtpy_esp32s3_n4r2"
+       ],
+       "name_hint": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
+       "chip_hint": "esp32-s3",
+       "vendor_hint": "Adafruit",
+       "brand": "adafruit",
+       "page": "https://www.adafruit.com/product/5700",
+       "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/adafruit_qtpy_esp32s3_n4r2.json"
+      },
+      "generated": "2026-09-07",
+      "registry": {
+       "name": "pioarduino boards/*.json",
+       "repo": "pioarduino/platform-espressif32",
+       "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+       "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+       "fetched": "2026-09-07"
+      },
+      "listed_on": "2026-12-13"
+     },
+     "http": 200,
+     "deployment": "cc579888b69ce608355be03455e3e7f6206d5fb2",
+     "ids": [
+      "adafruit-qt-py-esp32-s3-n4r2"
+     ],
+     "missing": [],
+     "forbidden_hits": []
+    }
+   }
   },
   {
    "key": "universe-cc27644eefcc367f73a44763",
@@ -4192,7 +4240,7 @@
    "branch": "jr/research-universe-4332afdbce869345354c8791",
    "term": "DFRobot Romeo ESP32-S3",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-15",
    "source": "board_universe",
    "linked_work": [
@@ -4264,7 +4312,58 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-16",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2883"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2883",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_part postcondition observed",
+    "closed_on": "2026-12-21",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2883",
+     "merge_sha": "c33673389b2411d1946d56c03bc7161564d928ac",
+     "merged_at": "2026-12-17T00:15:12Z",
+     "verification_kind": "catalog_part",
+     "query": "DFRobot Romeo ESP32-S3",
+     "checked_at": "2026-12-21T11:15:58.535578+00:00",
+     "expected_ids": [
+      "romeo-esp32-s3"
+     ],
+     "forbidden_ids": [
+      "romeo-esp32-c3-mini-1",
+      "romeo-esp32-c3"
+     ],
+     "source": "board_universe",
+     "universe": {
+      "lead": {
+       "source_key": "pioarduino:dfrobot_romeo_esp32s3",
+       "entries": [
+        "pioarduino:dfrobot_romeo_esp32s3"
+       ],
+       "name_hint": "DFRobot Romeo ESP32-S3",
+       "chip_hint": "esp32-s3",
+       "vendor_hint": "DFRobot",
+       "brand": "dfrobot",
+       "page": "https://wiki.dfrobot.com/",
+       "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/dfrobot_romeo_esp32s3.json"
+      },
+      "generated": "2026-09-07",
+      "registry": {
+       "name": "pioarduino boards/*.json",
+       "repo": "pioarduino/platform-espressif32",
+       "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+       "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+       "fetched": "2026-09-07"
+      },
+      "listed_on": "2026-12-15"
+     },
+     "http": 200,
+     "deployment": "cc579888b69ce608355be03455e3e7f6206d5fb2",
+     "ids": [
+      "romeo-esp32-s3"
+     ],
+     "missing": [],
+     "forbidden_hits": []
+    }
+   }
   },
   {
    "key": "universe-47d63a3eb068a9f5db9d85df",
@@ -4749,6 +4848,341 @@
     "evidence": {
      "settled_by": "jr/work_record.py"
     }
+   }
+  },
+  {
+   "key": "resolver-4159ba53d429e79a2ec02bf0",
+   "branch": "jr/research-resolver-4159ba53d429e79a2ec02bf0",
+   "term": "resolver m5stack usb_serial",
+   "phase": "author",
+   "state": "reserved",
+   "started_on": "2026-12-20",
+   "source": "gauge_gap",
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3010"
+   ],
+   "resolver": {
+    "vendor": "m5stack",
+    "field": "usb_serial",
+    "missing": 12,
+    "records": 20,
+    "boards": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3",
+     "m5stack-fire",
+     "m5stamp-s3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "report_date": "2026-12-20"
+   },
+   "candidate": {
+    "term": "resolver m5stack usb_serial",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-12-20",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "m5stack",
+     "field": "usb_serial",
+     "missing": 12,
+     "records": 20,
+     "boards": [
+      "m5atom-lite",
+      "m5atoms3",
+      "m5atoms3-lite",
+      "m5nanoc6",
+      "m5stack-core",
+      "m5stack-core-aws",
+      "m5stack-cores3",
+      "m5stack-fire",
+      "m5stamp-s3",
+      "m5stick-c",
+      "m5stick-cplus",
+      "m5stick-s3"
+     ],
+     "report_date": "2026-12-20"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-12-20",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   },
+   "last_attempt_on": "2026-12-20",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3010"
+  },
+  {
+   "key": "dead-3a0ab8db424f74af5480287b",
+   "branch": "jr/research-dead-3a0ab8db424f74af5480287b",
+   "term": "dead source flipper-zero-meets-m5stack-cardputer",
+   "phase": "author",
+   "state": "reserved",
+   "started_on": "2026-12-20",
+   "source": "source_check",
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3013"
+   ],
+   "dead_source": {
+    "record": "data/firmware/flipper-zero-meets-m5stack-cardputer/firmware.md",
+    "id": "flipper-zero-meets-m5stack-cardputer",
+    "dead": [
+     {
+      "field": "socs",
+      "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
+      "detail": "HTTP 404"
+     }
+    ],
+    "report_date": "2026-12-19"
+   },
+   "candidate": {
+    "term": "dead source flipper-zero-meets-m5stack-cardputer",
+    "source": "source_check",
+    "status": "new",
+    "first_seen": "2026-12-19",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/source-report.json",
+    "dead_source": {
+     "record": "data/firmware/flipper-zero-meets-m5stack-cardputer/firmware.md",
+     "id": "flipper-zero-meets-m5stack-cardputer",
+     "dead": [
+      {
+       "field": "socs",
+       "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
+       "detail": "HTTP 404"
+      }
+     ],
+     "report_date": "2026-12-19"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/source-report.json",
+    "opened_on": "2026-12-19",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   },
+   "last_attempt_on": "2026-12-20",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3013"
+  },
+  {
+   "key": "fix-91806e91b87a70639f026cb6",
+   "branch": "jr/research-fix-91806e91b87a70639f026cb6",
+   "term": "quote fix esp32-c6-devkitc-1__ruview",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-21",
+   "source": "quote_check",
+   "linked_work": [],
+   "quote": {
+    "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
+    "id": "esp32-c6-devkitc-1__ruview",
+    "quotes": [
+     "Fresh ESP32-C6 installation using the supported 4 MB layout",
+     "ESP32-C6 research node",
+     "ESP32-C6-DevKit ($6-10)"
+    ],
+    "urls": [
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.esp32c6",
+     "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32",
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md"
+    ],
+    "report_date": "2026-12-19"
+   },
+   "candidate": {
+    "term": "quote fix esp32-c6-devkitc-1__ruview",
+    "source": "quote_check",
+    "status": "new",
+    "first_seen": "2026-12-19",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/quote-report.json",
+    "quote": {
+     "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
+     "id": "esp32-c6-devkitc-1__ruview",
+     "quotes": [
+      "Fresh ESP32-C6 installation using the supported 4 MB layout",
+      "ESP32-C6 research node",
+      "ESP32-C6-DevKit ($6-10)"
+     ],
+     "urls": [
+      "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.esp32c6",
+      "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32",
+      "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md"
+     ],
+     "report_date": "2026-12-19"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/quote-report.json",
+    "opened_on": "2026-12-19",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "resolver-a40bfd32be39c7b1342bade7",
+   "branch": "jr/research-resolver-a40bfd32be39c7b1342bade7",
+   "term": "resolver lilygo dimensions_mm",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-21",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "lilygo",
+    "field": "dimensions_mm",
+    "missing": 11,
+    "records": 11,
+    "boards": [
+     "lilygo-t-beam",
+     "lilygo-t-beam-supreme",
+     "lilygo-t-deck",
+     "lilygo-t-display",
+     "lilygo-t-display-s3",
+     "lilygo-t-display-s3-amoled",
+     "lilygo-t-dongle-s3",
+     "lilygo-t-embed",
+     "lilygo-t-qt-pro",
+     "lilygo-t-watch-s3",
+     "lilygo-t5-epaper-s3-pro"
+    ],
+    "report_date": "2026-12-20"
+   },
+   "candidate": {
+    "term": "resolver lilygo dimensions_mm",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-12-20",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "lilygo",
+     "field": "dimensions_mm",
+     "missing": 11,
+     "records": 11,
+     "boards": [
+      "lilygo-t-beam",
+      "lilygo-t-beam-supreme",
+      "lilygo-t-deck",
+      "lilygo-t-display",
+      "lilygo-t-display-s3",
+      "lilygo-t-display-s3-amoled",
+      "lilygo-t-dongle-s3",
+      "lilygo-t-embed",
+      "lilygo-t-qt-pro",
+      "lilygo-t-watch-s3",
+      "lilygo-t5-epaper-s3-pro"
+     ],
+     "report_date": "2026-12-20"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-12-20",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "universe-d1443e3696a5cefe6f472931",
+   "branch": "jr/research-universe-d1443e3696a5cefe6f472931",
+   "term": "ESP32S3 CAM LCD",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-21",
+   "source": "board_universe",
+   "linked_work": [],
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32s3camlcd",
+     "entries": [
+      "pioarduino:esp32s3camlcd"
+     ],
+     "name_hint": "ESP32S3 CAM LCD",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://www.espressif.com/en/news/Maple_Eye_ESP32-S3",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3camlcd.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-21"
+   },
+   "candidate": {
+    "term": "ESP32S3 CAM LCD",
+    "source": "board_universe",
+    "status": "new",
+    "first_seen": "2026-12-21",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "data/board_universe.json",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:esp32s3camlcd",
+      "entries": [
+       "pioarduino:esp32s3camlcd"
+      ],
+      "name_hint": "ESP32S3 CAM LCD",
+      "chip_hint": "esp32-s3",
+      "vendor_hint": "Espressif",
+      "brand": "espressif",
+      "page": "https://www.espressif.com/en/news/Maple_Eye_ESP32-S3",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3camlcd.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-21"
+    }
+   },
+   "provenance": {
+    "snapshot": "data/board_universe.json",
+    "opened_on": "2026-12-21",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
    }
   }
  ]
