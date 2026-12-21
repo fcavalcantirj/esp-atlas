@@ -13,6 +13,8 @@ popularity:
   downloads_as_of: '2026-12-21'
   as_of: '2026-12-21'
 socs:
+- esp32
+- esp32-p4
 - esp32-s3
 sources:
 - field: '*'
@@ -32,6 +34,15 @@ sources:
   verified: '2026-12-21'
 - field: popularity.downloads_as_of
   url: https://api.launcherhub.net/giveMeTheList
+  verified: '2026-12-21'
+- field: socs
+  url: https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L90
+  verified: '2026-12-21'
+- field: socs
+  url: https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L80
+  verified: '2026-12-21'
+- field: socs
+  url: https://github.com/mcuw/ESP32-template/blob/main/platformio.ini#L294
   verified: '2026-12-21'
 ---
 
