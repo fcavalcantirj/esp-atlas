@@ -165,6 +165,20 @@
       "timestamp": "2026-12-21T11:01:01.689490+00:00",
       "url": "https://learn.adafruit.com/adafruit-memento-camera-board"
     },
+    "adafruit-qt-py-esp32": {
+      "board": "adafruit-qt-py-esp32",
+      "expires": "2026-12-28T19:01:00.277961+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "learn_factory_reset": "no_pattern_match",
+          "manifest": "field_absent",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-21T19:01:00.277961+00:00",
+      "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-pico/factory-reset"
+    },
     "adafruit-qt-py-esp32-c3": {
       "board": "adafruit-qt-py-esp32-c3",
       "expires": "2026-12-28T13:01:00.366808+00:00",
@@ -204,6 +218,23 @@
       "reason": "doc-unreachable",
       "timestamp": "2026-12-20T15:00:59.703052+00:00",
       "url": null
+    },
+    "adafruit-sparkle-motion-stick": {
+      "board": "adafruit-sparkle-motion-stick",
+      "expires": "2026-12-28T19:01:00.277961+00:00",
+      "field_reasons": {
+        "dimensions_mm": {
+          "product_page": "no_source_page",
+          "vendor": "doc_unreachable"
+        },
+        "images": {
+          "product_page": "no_source_page",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-21T19:01:00.277961+00:00",
+      "url": "https://learn.adafruit.com/adafruit-sparkle-motion-stick"
     },
     "beetle-esp32-c3": {
       "board": "beetle-esp32-c3",

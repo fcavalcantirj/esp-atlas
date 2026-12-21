@@ -57105,6 +57105,16 @@
       "status": "rejected",
       "timestamp": "2026-12-20T10:00:59.754586+00:00"
     },
+    "smartrosary-web-installer": {
+      "expires": "2027-01-20T19:01:00.277961+00:00",
+      "id": "smartrosary-web-installer",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "drlechk/smartrosary-web-installer",
+      "repo_id": 1033364277,
+      "status": "rejected",
+      "timestamp": "2026-12-21T19:01:00.277961+00:00"
+    },
     "smartspeaker-a4": {
       "expires": "2027-01-16T04:00:59.842408+00:00",
       "id": "smartspeaker-a4",
@@ -57361,6 +57371,16 @@
       "repo_id": 189954897,
       "status": "rejected",
       "timestamp": "2026-12-11T20:01:00.373021+00:00"
+    },
+    "sonos-controller": {
+      "expires": "2027-01-20T19:01:00.277961+00:00",
+      "id": "sonos-controller",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "alexives/sonos_controller",
+      "repo_id": 48656301,
+      "status": "rejected",
+      "timestamp": "2026-12-21T19:01:00.277961+00:00"
     },
     "sound-terrarium": {
       "evidence_url": "https://github.com/kariagepompadour/SOUND-TERRARIUM",
@@ -63397,6 +63417,7 @@
     "alexdelprete/ha-neopool-mqtt-package": "repo-note:alexdelprete/ha-neopool-mqtt-package",
     "alexdelprete/ha-sugar-valley-neopool": "repo-note:alexdelprete/ha-sugar-valley-neopool",
     "alexferrari88/esp32-h2-ld2410-zigbee": "repo-note:alexferrari88/esp32-h2-ld2410-zigbee",
+    "alexives/sonos_controller": "sonos-controller",
     "alexkid77/esp32_quake2": "repo-note:alexkid77/esp32_quake2",
     "alexkid77/openlara_esp32p4": "repo-note:alexkid77/openlara_esp32p4",
     "alexlynd/esp8266-wardriving": "repo-note:alexlynd/esp8266-wardriving",
@@ -64489,6 +64510,7 @@
     "drew-alleman/powershell-backdoor-generator": "repo-note:drew-alleman/powershell-backdoor-generator",
     "drhodes/forthos": "forthos",
     "drivedeck/xadas-hud-link": "xadas-hud-link",
+    "drlechk/smartrosary-web-installer": "smartrosary-web-installer",
     "drmakerr/drwalls": "drwalls",
     "dronebridge/esp32": "repo-note:dronebridge/esp32",
     "drozmotix/iobroker.wled": "repo-note:drozmotix/iobroker.wled",
