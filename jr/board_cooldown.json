@@ -18,24 +18,6 @@
       "timestamp": "2026-12-14T08:00:59.938755+00:00",
       "url": "https://www.adafruit.com/product/5933"
     },
-    "adafruit-feather-esp32-s2-reverse-tft": {
-      "board": "adafruit-feather-esp32-s2-reverse-tft",
-      "expires": "2026-12-21T04:00:59.713529+00:00",
-      "field_reasons": {
-        "images": {
-          "product_page": "no_pattern_match",
-          "vendor": "doc_unreachable"
-        },
-        "usb_serial": {
-          "boards_txt": "no_pattern_match",
-          "manifest": "no_pattern_match",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-14T04:00:59.713529+00:00",
-      "url": "https://www.adafruit.com/product/5345"
-    },
     "adafruit-feather-esp32-s2-tft": {
       "board": "adafruit-feather-esp32-s2-tft",
       "expires": "2026-12-21T06:01:01.092176+00:00",
@@ -62,19 +44,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-14T06:01:01.092176+00:00",
       "url": "https://www.adafruit.com/product/5323"
-    },
-    "adafruit-feather-esp32-s3-reverse-tft": {
-      "board": "adafruit-feather-esp32-s3-reverse-tft",
-      "expires": "2026-12-21T04:00:59.713529+00:00",
-      "field_reasons": {
-        "dimensions_mm": {
-          "product_page": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-14T04:00:59.713529+00:00",
-      "url": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather"
     },
     "adafruit-funhouse": {
       "board": "adafruit-funhouse",
@@ -407,37 +376,6 @@
       "timestamp": "2026-12-19T09:00:59.920287+00:00",
       "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
     },
-    "freenove-fnk0104s": {
-      "board": "freenove-fnk0104s",
-      "expires": "2026-12-21T03:01:03.864521+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-14T03:01:03.864521+00:00",
-      "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
-    },
-    "heltec-wifi-kit-32-v3": {
-      "board": "heltec-wifi-kit-32-v3",
-      "expires": "2026-12-21T03:01:03.864521+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-14T03:01:03.864521+00:00",
-      "url": "https://docs.heltec.org/en/node/esp32/wifi_kit_32/index.html"
-    },
     "heltec-wifi-lora-32-v3": {
       "board": "heltec-wifi-lora-32-v3",
       "expires": "2026-12-26T09:00:59.920287+00:00",
@@ -519,18 +457,23 @@
       "timestamp": "2026-12-20T00:01:04.424137+00:00",
       "url": null
     },
-    "lilygo-t-display": {
-      "board": "lilygo-t-display",
-      "expires": "2026-12-21T03:01:03.864521+00:00",
+    "lilygo-t-deck": {
+      "board": "lilygo-t-deck",
+      "expires": "2026-12-28T05:00:59.342400+00:00",
       "field_reasons": {
         "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
         }
       },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-14T03:01:03.864521+00:00",
-      "url": "https://lilygo.cc/products/t-display"
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-21T05:00:59.342400+00:00",
+      "url": "https://lilygo.cc/products/t-deck"
     },
     "lilygo-t-display-s3": {
       "board": "lilygo-t-display-s3",
@@ -544,6 +487,24 @@
       "reason": "doc-unreachable",
       "timestamp": "2026-12-20T16:00:59.590603+00:00",
       "url": "https://lilygo.cc/products/t-display-s3"
+    },
+    "lilygo-t-display-s3-amoled": {
+      "board": "lilygo-t-display-s3-amoled",
+      "expires": "2026-12-28T05:00:59.342400+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-21T05:00:59.342400+00:00",
+      "url": "https://lilygo.cc/products/t-display-s3-amoled"
     },
     "lilygo-t-dongle-s3": {
       "board": "lilygo-t-dongle-s3",
