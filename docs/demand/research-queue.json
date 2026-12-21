@@ -3642,6 +3642,46 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "dead-0018a98ab00715bcf5ca7e0c": {
+   "term": "dead source waveshare-esp32-s3-touch-lcd-349",
+   "source": "source_check",
+   "status": "linked",
+   "first_seen": "2026-12-17",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2920"
+   ],
+   "snapshot": "docs/demand/source-report.json",
+   "dead_source": {
+    "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
+    "id": "waveshare-esp32-s3-touch-lcd-349",
+    "dead": [
+     {
+      "field": "images.pinout",
+      "url": "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp",
+      "detail": "HTTP 404"
+     }
+    ],
+    "report_date": "2026-12-17"
+   },
+   "validation": {
+    "verified_on": "2026-12-17",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_source",
+    "validated_by": "jr-demand-executor dead-0018a98ab00715bcf5ca7e0c 2026-12-17",
+    "primary_sources": [
+     "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49",
+     "https://www.waveshare.com/w/upload/b/b3/ESP32-S3-Touch-LCD-3.49-Hw-list.png",
+     "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49"
+    ],
+    "expected_ids": [
+     "waveshare-esp32-s3-touch-lcd-349"
+    ],
+    "notes": "images.pinout: the dead docs.waveshare.com IntfIntro webp (404) was Waveshare's GPIO interface table (the docs site's IntfIntro naming, e.g. the live ESP32-S3-RLCD-4.2-IntfIntro image, is that table). docs.waveshare.com/ESP32-S3-Touch-LCD-3.49 no longer references any IntfIntro image; its V1/V2 Version Interface Overview sections are HTML tables. The record's '*' source, the Waveshare wiki page, shows the same GPIO interface table under its Interfaces heading as ESP32-S3-Touch-LCD-3.49-Hw-list.png (HTTP 200 image/png), matching the docs V1 table (IO8 LCD_BL, IO21 LCD_RST, EXIO5 LCD_TE). Only images.pinout and its sources[] row changed.",
+    "identity_verified": true,
+    "term_key": "dead source waveshare esp32 s3 touch lcd 349"
+   }
   }
  }
 }
