@@ -47605,14 +47605,13 @@
       "timestamp": "2026-11-26T00:00:33.415656+00:00"
     },
     "repo-note:nmicic/urtb": {
-      "expired_at": "2026-12-19T09:00:59.920287+00:00",
-      "expires": "2026-12-19T09:00:33.766355+00:00",
+      "expires": "2027-01-20T00:01:00.100779+00:00",
       "id": "repo-note:nmicic/urtb",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "nmicic/urtb",
-      "status": "expired",
-      "timestamp": "2026-11-19T09:00:33.766355+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-21T00:01:00.100779+00:00"
     },
     "repo-note:nmrr/flipperzero-geigercounter": {
       "expired_at": "2026-12-19T13:00:59.949240+00:00",

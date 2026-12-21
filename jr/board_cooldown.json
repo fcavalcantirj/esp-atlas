@@ -18,6 +18,28 @@
       "timestamp": "2026-12-14T08:00:59.938755+00:00",
       "url": "https://www.adafruit.com/product/5933"
     },
+    "adafruit-feather-esp32-s2": {
+      "board": "adafruit-feather-esp32-s2",
+      "expires": "2026-12-28T00:01:00.100779+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "learn_factory_reset": "no_source_page",
+          "manifest": "field_absent",
+          "vendor": "doc_unreachable"
+        },
+        "getting_started": {
+          "vendor": "doc_unreachable"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-21T00:01:00.100779+00:00",
+      "url": null
+    },
     "adafruit-feather-esp32-s2-reverse-tft": {
       "board": "adafruit-feather-esp32-s2-reverse-tft",
       "expires": "2026-12-21T04:00:59.713529+00:00",
@@ -563,6 +585,24 @@
       "timestamp": "2026-12-20T16:00:59.590603+00:00",
       "url": "https://lilygo.cc/products/t-display-s3"
     },
+    "lilygo-t-display-s3-amoled": {
+      "board": "lilygo-t-display-s3-amoled",
+      "expires": "2026-12-28T00:01:00.100779+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-21T00:01:00.100779+00:00",
+      "url": "https://lilygo.cc/products/t-display-s3-amoled"
+    },
     "lilygo-t-dongle-s3": {
       "board": "lilygo-t-dongle-s3",
       "expires": "2026-12-27T11:00:59.672142+00:00",
@@ -843,20 +883,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-20T18:01:00.033874+00:00",
       "url": "https://docs.m5stack.com/en/core/Stamp_C3"
-    },
-    "m5stamp-s3": {
-      "board": "m5stamp-s3",
-      "expires": "2026-12-21T00:00:59.635263+00:00",
-      "field_reasons": {
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "corroboration_only",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-14T00:00:59.635263+00:00",
-      "url": "https://docs.m5stack.com/en/core/StampS3"
     },
     "m5stick-c": {
       "board": "m5stick-c",

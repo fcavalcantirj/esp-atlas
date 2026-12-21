@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-21",
   "demand": {
-    "snapshot": "2026-12-13",
+    "snapshot": "2026-12-20",
     "window": {
-      "start": "2026-11-14",
-      "end": "2026-12-11"
+      "start": "2026-11-21",
+      "end": "2026-12-18"
     }
   },
   "stars_from": "runtime",
@@ -13,62 +13,62 @@
     {
       "id": "bruce",
       "source": "search",
-      "value": 2136
+      "value": 2800
     },
     {
       "id": "esp32marauder",
       "source": "search",
-      "value": 1683
+      "value": 1864
     },
     {
       "id": "ruview",
       "source": "stars",
-      "value": 107297
-    },
-    {
-      "id": "flipper-zero-esp32-adv",
-      "source": "search",
-      "value": 1404
+      "value": 107870
     },
     {
       "id": "flipper-zero-meets-m5stack-cardputer",
       "source": "search",
-      "value": 1348
+      "value": 1391
+    },
+    {
+      "id": "flipper-zero-esp32-adv",
+      "source": "search",
+      "value": 1254
     },
     {
       "id": "xiaozhi-esp32",
       "source": "stars",
-      "value": 34571
-    },
-    {
-      "id": "cathack",
-      "source": "search",
-      "value": 583
+      "value": 34860
     },
     {
       "id": "nerdminer-v2",
       "source": "search",
-      "value": 548
-    },
-    {
-      "id": "tasmota",
-      "source": "stars",
-      "value": 25082
-    },
-    {
-      "id": "area512",
-      "source": "search",
-      "value": 545
+      "value": 703
     },
     {
       "id": "esphome",
       "source": "search",
-      "value": 503
+      "value": 686
+    },
+    {
+      "id": "tasmota",
+      "source": "stars",
+      "value": 25096
+    },
+    {
+      "id": "cathack",
+      "source": "search",
+      "value": 646
+    },
+    {
+      "id": "area512",
+      "source": "search",
+      "value": 581
     },
     {
       "id": "wled",
       "source": "stars",
-      "value": 19221
+      "value": 19282
     }
   ]
 }
