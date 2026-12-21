@@ -25180,22 +25180,22 @@
       "timestamp": "2026-12-21T11:01:01.689490+00:00"
     },
     "launcher-2132425152469004290": {
-      "expires": "2026-12-21T12:00:59.723216+00:00",
+      "expires": "2026-12-28T13:01:00.366808+00:00",
       "id": "launcher-2132425152469004290",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'chain captain xiaozhi voice user:m5stack'",
       "repo": "launcher:2132425152469004290",
       "status": "rejected",
-      "timestamp": "2026-12-14T12:00:59.723216+00:00"
+      "timestamp": "2026-12-21T13:01:00.366808+00:00"
     },
     "launcher-2132449996262731778": {
-      "expires": "2026-12-21T13:01:00.163032+00:00",
+      "expires": "2026-12-28T13:01:00.366808+00:00",
       "id": "launcher-2132449996262731778",
       "pr_ref": null,
-      "reason": "no_source_repo: 0 matches for '317 user:3'",
+      "reason": "no_source_repo: 0 matches for 'card console 317 user:3'",
       "repo": "launcher:2132449996262731778",
       "status": "rejected",
-      "timestamp": "2026-12-14T13:01:00.163032+00:00"
+      "timestamp": "2026-12-21T13:01:00.366808+00:00"
     },
     "launcher-2132534171430940674": {
       "expires": "2026-12-22T02:00:59.845388+00:00",
@@ -30016,12 +30016,13 @@
       "timestamp": "2026-12-15T18:00:59.970033+00:00"
     },
     "m5stick-ai": {
+      "expired_at": "2026-12-21T13:01:00.366808+00:00",
       "expires": "2026-12-21T12:00:59.723216+00:00",
       "id": "m5stick-ai",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "vortekkz/m5stick-ai",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-14T12:00:59.723216+00:00"
     },
     "m5stick-crystal-firmware": {
@@ -30485,13 +30486,13 @@
       "timestamp": "2026-12-16T00:00:59.663304+00:00"
     },
     "m5stickstuph": {
-      "expires": "2026-12-21T12:00:59.723216+00:00",
+      "expires": "2026-12-28T13:01:00.366808+00:00",
       "id": "m5stickstuph",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "n0xa/m5stickstuph",
       "status": "rejected",
-      "timestamp": "2026-12-14T12:00:59.723216+00:00"
+      "timestamp": "2026-12-21T13:01:00.366808+00:00"
     },
     "m5stopwatch-diy-badge": {
       "expires": "2027-01-14T21:01:00.006192+00:00",
@@ -31225,13 +31226,13 @@
       "timestamp": "2026-12-14T15:00:59.734925+00:00"
     },
     "marauder-0-13-6-for-m5stickcplus2": {
-      "expires": "2026-12-21T12:00:59.723216+00:00",
+      "expires": "2026-12-28T13:01:00.366808+00:00",
       "id": "marauder-0-13-6-for-m5stickcplus2",
       "pr_ref": null,
       "reason": "repo_unresolved: unparseable repo 'marauder 0.13.6 for m5stickcplus2'",
       "repo": "marauder 0.13.6 for m5stickcplus2",
       "status": "rejected",
-      "timestamp": "2026-12-14T12:00:59.723216+00:00"
+      "timestamp": "2026-12-21T13:01:00.366808+00:00"
     },
     "marauder-csi-stickc-plus2": {
       "expires": "2027-01-14T09:00:59.987585+00:00",
@@ -31420,13 +31421,13 @@
       "timestamp": "2026-11-29T20:00:33.388002+00:00"
     },
     "matthew-5plpeanut-gb": {
-      "expires": "2026-12-21T12:00:59.723216+00:00",
+      "expires": "2026-12-28T13:01:00.366808+00:00",
       "id": "matthew-5plpeanut-gb",
       "pr_ref": null,
       "reason": "repo_unresolved: unparseable repo 'matthew-5plpeanut-gb'",
       "repo": "matthew-5plpeanut-gb",
       "status": "rejected",
-      "timestamp": "2026-12-14T12:00:59.723216+00:00"
+      "timestamp": "2026-12-21T13:01:00.366808+00:00"
     },
     "mavesp8266": {
       "expires": "2027-01-14T07:01:00.119569+00:00",
@@ -33190,13 +33191,13 @@
       "timestamp": "2026-12-16T01:00:59.677139+00:00"
     },
     "name-dll": {
-      "expires": "2026-12-21T12:00:59.723216+00:00",
+      "expires": "2026-12-28T13:01:00.366808+00:00",
       "id": "name-dll",
       "pr_ref": null,
       "reason": "repo_unresolved: unparseable repo 'name_dll'",
       "repo": "name_dll",
       "status": "rejected",
-      "timestamp": "2026-12-14T12:00:59.723216+00:00"
+      "timestamp": "2026-12-21T13:01:00.366808+00:00"
     },
     "namecardknot": {
       "expires": "2027-01-13T16:00:59.732032+00:00",
@@ -61083,13 +61084,13 @@
       "timestamp": "2026-12-15T17:00:59.992471+00:00"
     },
     "volos-tv-remote": {
-      "expires": "2026-12-21T12:00:59.723216+00:00",
+      "expires": "2026-12-28T13:01:00.366808+00:00",
       "id": "volos-tv-remote",
       "pr_ref": null,
       "reason": "repo_unresolved: unparseable repo 'volos-tv-remote'",
       "repo": "volos-tv-remote",
       "status": "rejected",
-      "timestamp": "2026-12-14T12:00:59.723216+00:00"
+      "timestamp": "2026-12-21T13:01:00.366808+00:00"
     },
     "vorpallineos": {
       "expires": "2027-01-19T03:00:59.747200+00:00",

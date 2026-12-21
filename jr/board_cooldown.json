@@ -179,6 +179,20 @@
       "timestamp": "2026-12-14T14:00:59.730685+00:00",
       "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-pico/factory-reset"
     },
+    "adafruit-qt-py-esp32-c3": {
+      "board": "adafruit-qt-py-esp32-c3",
+      "expires": "2026-12-28T13:01:00.366808+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "learn_factory_reset": "doc_unreachable",
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-21T13:01:00.366808+00:00",
+      "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-c3-wifi-dev-board"
+    },
     "adafruit-sparkle-motion": {
       "board": "adafruit-sparkle-motion",
       "expires": "2026-12-27T06:01:00.261912+00:00",
@@ -242,7 +256,7 @@
     },
     "beetle-esp32-c6": {
       "board": "beetle-esp32-c6",
-      "expires": "2026-12-21T12:00:59.723216+00:00",
+      "expires": "2026-12-28T13:01:00.366808+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -255,7 +269,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-14T12:00:59.723216+00:00",
+      "timestamp": "2026-12-21T13:01:00.366808+00:00",
       "url": "https://wiki.dfrobot.com/dfr1117"
     },
     "elecrow-crowpanel-esp32-s3-579-epaper": {
@@ -637,24 +651,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-20T07:01:00.168213+00:00",
       "url": "https://www.wemos.cc/en/latest/d32/d32_pro.html"
-    },
-    "lolin-s3": {
-      "board": "lolin-s3",
-      "expires": "2026-12-21T12:00:59.723216+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-14T12:00:59.723216+00:00",
-      "url": "https://www.wemos.cc/en/latest/s3/s3.html"
     },
     "m5atom-lite": {
       "board": "m5atom-lite",
