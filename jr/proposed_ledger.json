@@ -15506,6 +15506,16 @@
       "status": "rejected",
       "timestamp": "2026-12-11T22:00:59.631943+00:00"
     },
+    "gpio-viewer": {
+      "expires": "2027-01-21T09:01:00.060021+00:00",
+      "id": "gpio-viewer",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "chrisjanbothma79/gpio_viewer",
+      "repo_id": 1086035278,
+      "status": "rejected",
+      "timestamp": "2026-12-22T09:01:00.060021+00:00"
+    },
     "gpls": {
       "expires": "2027-01-15T18:01:00.158235+00:00",
       "id": "gpls",
@@ -16067,6 +16077,16 @@
       "repo_id": 1377317502,
       "status": "rejected",
       "timestamp": "2026-12-12T21:00:59.731485+00:00"
+    },
+    "hearbridge-ps5": {
+      "expires": "2027-01-21T09:01:00.060021+00:00",
+      "id": "hearbridge-ps5",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "x-f1reball-x/hearbridge-ps5",
+      "repo_id": 1408644516,
+      "status": "rejected",
+      "timestamp": "2026-12-22T09:01:00.060021+00:00"
     },
     "heart-calculator": {
       "expires": "2026-12-25T06:01:00.214491+00:00",
@@ -17974,6 +17994,16 @@
       "repo": "aserhat81/kivil",
       "status": "seen",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
+    },
+    "klawiaturka": {
+      "expires": "2027-01-21T09:01:00.060021+00:00",
+      "id": "klawiaturka",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "mijalkrzysztof/klawiaturka",
+      "repo_id": 1502230586,
+      "status": "rejected",
+      "timestamp": "2026-12-22T09:01:00.060021+00:00"
     },
     "klipper-pendant": {
       "expires": "2027-01-11T14:01:07.316868+00:00",
@@ -42920,12 +42950,13 @@
       "timestamp": "2026-11-30T04:00:33.571466+00:00"
     },
     "repo-note:gfriloux/jardin": {
+      "expired_at": "2026-12-22T09:01:00.060021+00:00",
       "expires": "2026-12-22T09:00:33.493208+00:00",
       "id": "repo-note:gfriloux/jardin",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "gfriloux/jardin",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
     "repo-note:ggerganov/ggwave": {
@@ -43118,12 +43149,13 @@
       "timestamp": "2026-12-11T06:00:59.870547+00:00"
     },
     "repo-note:greyivy/esp32-iot-humidifier-mod": {
+      "expired_at": "2026-12-22T09:01:00.060021+00:00",
       "expires": "2026-12-22T09:00:33.493208+00:00",
       "id": "repo-note:greyivy/esp32-iot-humidifier-mod",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "greyivy/esp32-iot-humidifier-mod",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
     "repo-note:grimmnorth/departure-board": {
@@ -43637,12 +43669,13 @@
       "timestamp": "2026-12-19T07:00:59.795892+00:00"
     },
     "repo-note:hogworxslabs/heron_squawk": {
+      "expired_at": "2026-12-22T09:01:00.060021+00:00",
       "expires": "2026-12-22T09:00:33.493208+00:00",
       "id": "repo-note:hogworxslabs/heron_squawk",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "hogworxslabs/heron_squawk",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
     "repo-note:holyszewski/microhamclock": {
@@ -49165,12 +49198,13 @@
       "timestamp": "2026-12-18T02:01:01.295405+00:00"
     },
     "repo-note:pingpongshow/ht_hc01": {
+      "expired_at": "2026-12-22T09:01:00.060021+00:00",
       "expires": "2026-12-22T09:00:33.493208+00:00",
       "id": "repo-note:pingpongshow/ht_hc01",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "pingpongshow/ht_hc01",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
     "repo-note:pinscope-dev/pinscope-esp": {
@@ -51199,12 +51233,13 @@
       "timestamp": "2026-12-18T11:00:59.885267+00:00"
     },
     "repo-note:simon-nunez-aschenbrenner/bloom-mcu": {
+      "expired_at": "2026-12-22T09:01:00.060021+00:00",
       "expires": "2026-12-22T09:00:33.493208+00:00",
       "id": "repo-note:simon-nunez-aschenbrenner/bloom-mcu",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "simon-nunez-aschenbrenner/bloom-mcu",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
     "repo-note:simondo/unsure-hub": {
@@ -52511,12 +52546,13 @@
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "repo-note:stego-lab/espflash": {
+      "expired_at": "2026-12-22T09:01:00.060021+00:00",
       "expires": "2026-12-22T09:00:33.493208+00:00",
       "id": "repo-note:stego-lab/espflash",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "stego-lab/espflash",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
     "repo-note:steitec/t-64": {
@@ -53877,12 +53913,13 @@
       "timestamp": "2026-12-20T05:00:59.740107+00:00"
     },
     "repo-note:vdx-research/helios-engineering-model": {
+      "expired_at": "2026-12-22T09:01:00.060021+00:00",
       "expires": "2026-12-22T09:00:33.493208+00:00",
       "id": "repo-note:vdx-research/helios-engineering-model",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "vdx-research/helios-engineering-model",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
     "repo-note:vectorgrp/xcplite": {
@@ -56043,11 +56080,12 @@
       "timestamp": "2026-10-09T03:00:12.533071+00:00"
     },
     "samna": {
+      "expired_at": "2026-12-22T09:01:00.060021+00:00",
       "expires": "2026-12-22T09:00:33.493208+00:00",
       "id": "samna",
       "pr_ref": null,
       "repo": "mariov1/samna",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
     "sandtimer-for-sticks3": {
@@ -64238,6 +64276,7 @@
     "chrisdacrunk/little-devhelper": "little-devhelper",
     "chrisdiana/breezybox-cardputer": "breezybox-cardputer",
     "chrisdiana/thumbycraft": "thumbycraft",
+    "chrisjanbothma79/gpio_viewer": "gpio-viewer",
     "chrisleewoo/pytracker-midi": "repo-note:chrisleewoo/pytracker-midi",
     "chrismettal/esp-hiro": "repo-note:chrismettal/esp-hiro",
     "chrismyers2000/meshadv-pi-hat": "repo-note:chrismyers2000/meshadv-pi-hat",
@@ -67619,6 +67658,7 @@
     "microsoftshannon/magtag-slidehow": "magtag-slidehow",
     "mictronics/meshtastic2hass": "repo-note:mictronics/meshtastic2hass",
     "migit/verhobot": "repo-note:migit/verhobot",
+    "mijalkrzysztof/klawiaturka": "klawiaturka",
     "mike-logic/bleamit": "bleamit",
     "mikedx/casiof91w-rlcd": "casiof91w-rlcd",
     "mikedx/rick-roll-hotspot-esp32": "rick-roll-hotspot-esp32",
@@ -69763,6 +69803,7 @@
     "wyattearp/fusiongram": "fusiongram",
     "wydrych/m5stack_atoms3lite_mitemperature": "m5stack-atoms3lite-mitemperature",
     "wytchwulf/hexwalker": "hexwalker",
+    "x-f1reball-x/hearbridge-ps5": "hearbridge-ps5",
     "x3nc0n/flipper-fuzzer": "flipper-fuzzer",
     "x43x61x69/paralab-link": "paralab-link",
     "xandervanerven/home-assistant-voice-pe": "home-assistant-voice-pe",
