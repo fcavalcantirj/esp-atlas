@@ -63,12 +63,16 @@ def repo(tmp_path):
 
 
 def _branch(clone, key, files: dict, receipt: dict, candidate: dict | None = None):
+    """A work branch as the executor prompt has the delegate make it: its own files in one commit, the demand pair
+    in a `chore(demand):` commit of its own (the demand guard's R6, which the relay runs before it pushes)."""
     _g(clone, "checkout", "-q", "-b", rw.branch_for(key), "origin/main")
-    for rel, text in files.items():
-        _write(clone, rel, text)
+    if files:
+        for rel, text in files.items():
+            _write(clone, rel, text)
+        _g(clone, "add", "-A"); _g(clone, "commit", "-qm", f"work {key}")
     _write(clone, relay.RECEIPTS, _receipts([receipt]))
     _write(clone, relay.QUEUE, json.dumps({"version": 1, "candidates": {key: candidate or _candidate(key)}}, indent=1))
-    _g(clone, "add", "-A"); _g(clone, "commit", "-qm", f"work {key}")
+    _g(clone, "add", "-A"); _g(clone, "commit", "-qm", f"chore(demand): validate {key}")
     _g(clone, "checkout", "-q", "--detach", "origin/main")
 
 
@@ -127,6 +131,65 @@ def test_a_hygiene_branch_may_modify_only_its_quoted_record(repo):
     _branch(repo, QKEY, {"data/boards/adafruit/feather/board.md": "---\nid: feather\nname: Feather\nnotes: x\n---\n"},
             _row(QKEY, rw.SOURCE_QUOTE, **q))
     assert _relay(repo, QKEY, dry_run=True)["title"] == f"fix(catalog): feather quotes (demand work {QKEY})"
+
+
+QUOTE = {"quote": {"id": "feather", "record": "data/boards/adafruit/feather/board.md"}}
+
+
+def _quote_link(wt, key, url, today):
+    _write(wt, relay.RECEIPTS, _receipts([_row(key, rw.SOURCE_QUOTE, pr_url=url, **QUOTE)]))
+
+
+def _hygiene_branch(clone, *, mixed: bool):
+    """A quote-fix branch: the attempt stamp, then the record fix and the delegate's `validate` write, either in ONE
+    commit titled `fix(catalog):` (#2980's shape, 2026-12-19) or apart, the pair in its own `chore(demand):` commit."""
+    q = {"quote": {"id": "feather", "record": "data/boards/adafruit/feather/board.md"}}
+    _g(clone, "checkout", "-q", "-b", rw.branch_for(QKEY), "origin/main")
+    _write(clone, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE, **q)]))
+    _g(clone, "add", "-A"); _g(clone, "commit", "-qm", f"chore(demand): attempt {QKEY} on 2026-11-29")
+    _write(clone, "data/boards/adafruit/feather/board.md", "---\nid: feather\nname: Feather\nnotes: x\n---\n")
+    if not mixed:
+        _g(clone, "add", "-A"); _g(clone, "commit", "-qm", "fix(catalog): feather quotes match cited pages")
+    _write(clone, relay.QUEUE, json.dumps({"version": 1, "candidates": {QKEY: _candidate(QKEY)}}, indent=1))
+    _g(clone, "add", "-A")
+    _g(clone, "commit", "-qm", "fix(catalog): feather quotes match cited pages" if mixed else f"chore(demand): validate {QKEY}")
+    _g(clone, "checkout", "-q", "--detach", "origin/main")
+
+
+@pytest.mark.parametrize("dry_run", [True, False])
+def test_a_branch_whose_demand_write_rides_in_another_commit_is_never_pushed(repo, dry_run):
+    # 2026-12-19, #2980: the relay opened it, the demand guard's R6 refused it, and no machine path ever closes such a
+    # PR; the relay now runs that rule first and defers with the guard's own words
+    _hygiene_branch(repo, mixed=True)
+    gh = FakeGh()
+    with pytest.raises(relay.Defer, match=r"R6 commit\(s\) touching docs/demand without the chore\(demand\): subject: "
+                                          r"\['fix\(catalog\): feather quotes match cited pages'\]"):
+        _relay(repo, QKEY, gh=gh, dry_run=dry_run, link=_quote_link)
+    assert _g(repo, "ls-remote", "origin", f"refs/heads/{rw.branch_for(QKEY)}") == ""
+    assert not [c for c in gh.calls if c[:2] == ("pr", "create")]
+
+
+def _mixed_under_a_chore_subject(clone):
+    """The record fix and the `validate` write in ONE commit titled `chore(demand):`."""
+    _hygiene_branch(clone, mixed=True)
+    _g(clone, "checkout", "-q", rw.branch_for(QKEY))
+    _g(clone, "commit", "-q", "--amend", "-m", f"chore(demand): validate {QKEY}")
+    _g(clone, "checkout", "-q", "--detach", "origin/main")
+
+
+def test_a_mixed_commit_under_a_chore_subject_is_relayed_because_the_guard_passes_it(repo):
+    # R3 holds the guard's R6 exactly and nothing more (review of #3051, 2026-12-21): R6 judges the subject, the guard's
+    # R1-R5 judge what the PR changes, and a PR that passes them merges. Keeping a commit to docs/demand/ alone is the
+    # executor prompt's instruction, not a reason to hold work the guard would merge.
+    _mixed_under_a_chore_subject(repo)
+    assert _relay(repo, QKEY, dry_run=True, link=_quote_link)["action"] == "would relay"
+
+
+def test_the_same_work_in_its_own_commits_is_relayed(repo):
+    _hygiene_branch(repo, mixed=False)
+    gh = FakeGh()
+    r = _relay(repo, QKEY, gh=gh, link=_quote_link)
+    assert r["action"] == "relayed" and len([c for c in gh.calls if c[:2] == ("pr", "create")]) == 1
 
 
 def test_an_existing_pr_or_a_rewritten_remote_defers(repo):
@@ -337,12 +400,13 @@ def forked(repo, monkeypatch):
     b = rw.branch_for(RKEY)
     _g(repo, "checkout", "-q", "-b", b, "origin/main")
     _write(repo, "jr/vendor_extractors/adafruit.py", "x = 1\n")
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", f"work {RKEY}")
     _write(repo, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE),
                                             _row(RKEY, rw.SOURCE_RESOLVER, last_attempt_on="2026-11-29", **RES)]))
     q = json.loads((repo / relay.QUEUE).read_text())
     q["candidates"][RKEY] = _candidate(RKEY)
     _write(repo, relay.QUEUE, json.dumps(q, indent=1))
-    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", f"work {RKEY}")
+    _g(repo, "add", "-A"); _g(repo, "commit", "-qm", f"chore(demand): validate {RKEY}")
     return repo
 
 

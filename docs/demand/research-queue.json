@@ -3,6 +3,46 @@
  "max_new_per_day": 5,
  "reopen_after_days": 30,
  "candidates": {
+  "dead-0018a98ab00715bcf5ca7e0c": {
+   "term": "dead source waveshare-esp32-s3-touch-lcd-349",
+   "source": "source_check",
+   "status": "linked",
+   "first_seen": "2026-12-17",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2920"
+   ],
+   "snapshot": "docs/demand/source-report.json",
+   "dead_source": {
+    "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
+    "id": "waveshare-esp32-s3-touch-lcd-349",
+    "dead": [
+     {
+      "field": "images.pinout",
+      "url": "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp",
+      "detail": "HTTP 404"
+     }
+    ],
+    "report_date": "2026-12-17"
+   },
+   "validation": {
+    "verified_on": "2026-12-17",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_source",
+    "validated_by": "jr-demand-executor dead-0018a98ab00715bcf5ca7e0c 2026-12-17",
+    "primary_sources": [
+     "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49",
+     "https://www.waveshare.com/w/upload/b/b3/ESP32-S3-Touch-LCD-3.49-Hw-list.png",
+     "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49"
+    ],
+    "expected_ids": [
+     "waveshare-esp32-s3-touch-lcd-349"
+    ],
+    "notes": "images.pinout: the dead docs.waveshare.com IntfIntro webp (404) was Waveshare's GPIO interface table (the docs site's IntfIntro naming, e.g. the live ESP32-S3-RLCD-4.2-IntfIntro image, is that table). docs.waveshare.com/ESP32-S3-Touch-LCD-3.49 no longer references any IntfIntro image; its V1/V2 Version Interface Overview sections are HTML tables. The record's '*' source, the Waveshare wiki page, shows the same GPIO interface table under its Interfaces heading as ESP32-S3-Touch-LCD-3.49-Hw-list.png (HTTP 200 image/png), matching the docs V1 table (IO8 LCD_BL, IO21 LCD_RST, EXIO5 LCD_TE). Only images.pinout and its sources[] row changed.",
+    "identity_verified": true,
+    "term_key": "dead source waveshare esp32 s3 touch lcd 349"
+   }
+  },
   "dead-3a0ab8db424f74af5480287b": {
    "term": "dead source flipper-zero-meets-m5stack-cardputer",
    "source": "source_check",
@@ -372,6 +412,90 @@
     "verdict": "PASS"
    },
    "closed_on": "2026-12-19"
+  },
+  "fix-91806e91b87a70639f026cb6": {
+   "term": "quote fix esp32-c6-devkitc-1__ruview",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2026-12-19",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3040"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
+    "id": "esp32-c6-devkitc-1__ruview",
+    "quotes": [
+     "Fresh ESP32-C6 installation using the supported 4 MB layout",
+     "ESP32-C6 research node",
+     "ESP32-C6-DevKit ($6-10)"
+    ],
+    "urls": [
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.esp32c6",
+     "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32",
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md"
+    ],
+    "report_date": "2026-12-19"
+   },
+   "validation": {
+    "verified_on": "2026-12-21",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "demand-work-executor fix-91806e91b87a70639f026cb6 2026-12-21",
+    "primary_sources": [
+     "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32",
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md",
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.esp32c6"
+    ],
+    "expected_ids": [
+     "esp32-c6-devkitc-1__ruview"
+    ],
+    "notes": "Release page states the C6 bundle as 'ESP32-C6 using the supported 4 MB partition layout' (quoted as written). 'ESP32-C6 research node' and 'ESP32-C6-DevKit ($6-10)' are on RuView's root README, which the record does not cite: quote marks dropped, the claim kept as description. 'Two ESP32-C6 boards' passes on the firmware README.",
+    "identity_verified": true,
+    "term_key": "quote fix esp32 c6 devkitc 1 ruview"
+   }
+  },
+  "fix-d5b3f3ae3b2bbb85debcb368": {
+   "term": "quote fix elecrow-crowpanel-esp32-s3-579-epaper",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2026-12-19",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/2980"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/elecrow/elecrow-crowpanel-esp32-s3-579-epaper/board.md",
+    "id": "elecrow-crowpanel-esp32-s3-579-epaper",
+    "quotes": [
+     "8 MB Flash, 8 MB PSRAM",
+     "BAT interface (SH1.0-2P connector)"
+    ],
+    "urls": [
+     "https://www.elecrow.com/crowpanel-esp32-5-79-e-paper-hmi-display-with-272-792-resolution-black-white-color-driven-by-spi-interface.html",
+     "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+     "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_5.79-inch_HMI_Display.html"
+    ],
+    "report_date": "2026-12-19"
+   },
+   "validation": {
+    "verified_on": "2026-12-19",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr-demand-executor (claude-code delegate) run fix-d5b3f3ae3b2bbb85debcb368 2026-12-19",
+    "primary_sources": [
+     "https://www.elecrow.com/crowpanel-esp32-5-79-e-paper-hmi-display-with-272-792-resolution-black-white-color-driven-by-spi-interface.html",
+     "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_5.79-inch_HMI_Display.html"
+    ],
+    "expected_ids": [
+     "elecrow-crowpanel-esp32-s3-579-epaper"
+    ],
+    "notes": "Quote fix only. '8 MB Flash, 8 MB PSRAM' is not on any cited page: Flash and PSRAM are separate specification-table rows (wiki: Flash | 8 MB, PSRAM | 8 MB), so the quote marks were dropped and the values described. 'BAT interface (SH1.0-2P connector)' was a paraphrase; the product page's interface row says 'UART0x1, BATx1(SH1.0-2P), GPIOx1, TF Card Slot x1', now quoted as \"BATx1(SH1.0-2P)\". No value changed; check_quotes: 8/8 PASS.",
+    "identity_verified": true,
+    "term_key": "quote fix elecrow crowpanel esp32 s3 579 epaper"
+   }
   },
   "fix-d9f7418f5b9e0528ce1f0b4b": {
    "term": "quote fix adafruit-feather-esp32-s2-tft",
@@ -3492,6 +3616,116 @@
    },
    "closed_on": "2026-12-15"
   },
+  "universe-d1443e3696a5cefe6f472931": {
+   "term": "ESP32S3 CAM LCD",
+   "source": "board_universe",
+   "status": "closed",
+   "first_seen": "2026-12-21",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-22",
+     "resolution": "delivered",
+     "work": "universe-d1443e3696a5cefe6f472931",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3042",
+     "merge_sha": "929866551083d22eae1bce144a359470eec36067",
+     "deployment": "7ab38c50767fbf65309b45fffcf54561ded7294d"
+    }
+   ],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3042"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32s3camlcd",
+     "entries": [
+      "pioarduino:esp32s3camlcd"
+     ],
+     "name_hint": "ESP32S3 CAM LCD",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://www.espressif.com/en/news/Maple_Eye_ESP32-S3",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3camlcd.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-21"
+   },
+   "validation": {
+    "verified_on": "2026-12-21",
+    "forbidden_ids": [
+     "esp32-s3-eye"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor (claude-code delegate) run universe-d1443e3696a5cefe6f472931 2026-12-21",
+    "primary_sources": [
+     "https://www.espressif.com/en/news/Maple_Eye_ESP32-S3",
+     "https://github.com/AnalogLamb/Maple-Eye-ESP32S3-Alef/blob/766fad4d0af4840bf7eae62bb6ac852c310753bc/Schematic/SCH__Maple_Eye_ESP32S3_Alef.pdf",
+     "https://github.com/AnalogLamb/Maple-Eye-ESP32S3-Alef/blob/766fad4d0af4840bf7eae62bb6ac852c310753bc/BOM/Maple_Eye_ESP32S3_Alef.csv",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3camlcd.json"
+    ],
+    "expected_ids": [
+     "analoglamb-maple-eye-esp32-s3"
+    ],
+    "notes": "The pioarduino 'ESP32S3 CAM LCD' (esp32s3camlcd) definition names Espressif as vendor but its url is Espressif's news article about AnalogLamb's Maple Eye ESP32-S3; the maker is AnalogLamb (schematic title 'Maple Eye ESP32-S3 Alef', AnalogLamb GitHub repo). The page says it is 'Compatible with Espressif ESP32-S3-EYE', which is Espressif's own distinct board (esp32-s3-eye) and must not be authored here. This board carries two 3.3 cm TFT LCDs (front and back, selected by a switch) per the Espressif page.",
+    "identity_verified": true,
+    "term_key": "esp32s3 cam lcd"
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3042",
+    "merge_sha": "929866551083d22eae1bce144a359470eec36067",
+    "merged_at": "2026-12-21T17:59:31Z",
+    "verification_kind": "catalog_part",
+    "query": "ESP32S3 CAM LCD",
+    "checked_at": "2026-12-22T11:15:58.430270+00:00",
+    "expected_ids": [
+     "analoglamb-maple-eye-esp32-s3"
+    ],
+    "forbidden_ids": [
+     "esp32-s3-eye"
+    ],
+    "source": "board_universe",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:esp32s3camlcd",
+      "entries": [
+       "pioarduino:esp32s3camlcd"
+      ],
+      "name_hint": "ESP32S3 CAM LCD",
+      "chip_hint": "esp32-s3",
+      "vendor_hint": "Espressif",
+      "brand": "espressif",
+      "page": "https://www.espressif.com/en/news/Maple_Eye_ESP32-S3",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3camlcd.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-21"
+    },
+    "http": 200,
+    "deployment": "7ab38c50767fbf65309b45fffcf54561ded7294d",
+    "ids": [
+     "analoglamb-maple-eye-esp32-s3"
+    ],
+    "missing": [],
+    "forbidden_hits": []
+   },
+   "closed_on": "2026-12-22"
+  },
   "universe-e45664fe17092568c4150771": {
    "term": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
    "source": "board_universe",
@@ -3642,143 +3876,6 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
-  },
-  "dead-0018a98ab00715bcf5ca7e0c": {
-   "term": "dead source waveshare-esp32-s3-touch-lcd-349",
-   "source": "source_check",
-   "status": "linked",
-   "first_seen": "2026-12-17",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/2920"
-   ],
-   "snapshot": "docs/demand/source-report.json",
-   "dead_source": {
-    "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
-    "id": "waveshare-esp32-s3-touch-lcd-349",
-    "dead": [
-     {
-      "field": "images.pinout",
-      "url": "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp",
-      "detail": "HTTP 404"
-     }
-    ],
-    "report_date": "2026-12-17"
-   },
-   "validation": {
-    "verified_on": "2026-12-17",
-    "forbidden_ids": [],
-    "verification_kind": "catalog_source",
-    "validated_by": "jr-demand-executor dead-0018a98ab00715bcf5ca7e0c 2026-12-17",
-    "primary_sources": [
-     "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49",
-     "https://www.waveshare.com/w/upload/b/b3/ESP32-S3-Touch-LCD-3.49-Hw-list.png",
-     "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49"
-    ],
-    "expected_ids": [
-     "waveshare-esp32-s3-touch-lcd-349"
-    ],
-    "notes": "images.pinout: the dead docs.waveshare.com IntfIntro webp (404) was Waveshare's GPIO interface table (the docs site's IntfIntro naming, e.g. the live ESP32-S3-RLCD-4.2-IntfIntro image, is that table). docs.waveshare.com/ESP32-S3-Touch-LCD-3.49 no longer references any IntfIntro image; its V1/V2 Version Interface Overview sections are HTML tables. The record's '*' source, the Waveshare wiki page, shows the same GPIO interface table under its Interfaces heading as ESP32-S3-Touch-LCD-3.49-Hw-list.png (HTTP 200 image/png), matching the docs V1 table (IO8 LCD_BL, IO21 LCD_RST, EXIO5 LCD_TE). Only images.pinout and its sources[] row changed.",
-    "identity_verified": true,
-    "term_key": "dead source waveshare esp32 s3 touch lcd 349"
-   }
-  },
-  "fix-91806e91b87a70639f026cb6": {
-   "term": "quote fix esp32-c6-devkitc-1__ruview",
-   "source": "quote_check",
-   "status": "linked",
-   "first_seen": "2026-12-19",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/3040"
-   ],
-   "snapshot": "docs/demand/quote-report.json",
-   "quote": {
-    "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
-    "id": "esp32-c6-devkitc-1__ruview",
-    "quotes": [
-     "Fresh ESP32-C6 installation using the supported 4 MB layout",
-     "ESP32-C6 research node",
-     "ESP32-C6-DevKit ($6-10)"
-    ],
-    "urls": [
-     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.esp32c6",
-     "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32",
-     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md"
-    ],
-    "report_date": "2026-12-19"
-   },
-   "validation": {
-    "verified_on": "2026-12-21",
-    "forbidden_ids": [],
-    "verification_kind": "catalog_quote",
-    "validated_by": "demand-work-executor fix-91806e91b87a70639f026cb6 2026-12-21",
-    "primary_sources": [
-     "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32",
-     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md",
-     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.esp32c6"
-    ],
-    "expected_ids": [
-     "esp32-c6-devkitc-1__ruview"
-    ],
-    "notes": "Release page states the C6 bundle as 'ESP32-C6 using the supported 4 MB partition layout' (quoted as written). 'ESP32-C6 research node' and 'ESP32-C6-DevKit ($6-10)' are on RuView's root README, which the record does not cite: quote marks dropped, the claim kept as description. 'Two ESP32-C6 boards' passes on the firmware README.",
-    "identity_verified": true,
-    "term_key": "quote fix esp32 c6 devkitc 1 ruview"
-   }
-  },
-  "universe-d1443e3696a5cefe6f472931": {
-   "term": "ESP32S3 CAM LCD",
-   "source": "board_universe",
-   "status": "linked",
-   "first_seen": "2026-12-21",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/3042"
-   ],
-   "snapshot": "data/board_universe.json",
-   "universe": {
-    "lead": {
-     "source_key": "pioarduino:esp32s3camlcd",
-     "entries": [
-      "pioarduino:esp32s3camlcd"
-     ],
-     "name_hint": "ESP32S3 CAM LCD",
-     "chip_hint": "esp32-s3",
-     "vendor_hint": "Espressif",
-     "brand": "espressif",
-     "page": "https://www.espressif.com/en/news/Maple_Eye_ESP32-S3",
-     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3camlcd.json"
-    },
-    "generated": "2026-09-07",
-    "registry": {
-     "name": "pioarduino boards/*.json",
-     "repo": "pioarduino/platform-espressif32",
-     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
-     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
-     "fetched": "2026-09-07"
-    },
-    "listed_on": "2026-12-21"
-   },
-   "validation": {
-    "verified_on": "2026-12-21",
-    "forbidden_ids": [
-     "esp32-s3-eye"
-    ],
-    "verification_kind": "catalog_part",
-    "validated_by": "jr-demand-executor (claude-code delegate) run universe-d1443e3696a5cefe6f472931 2026-12-21",
-    "primary_sources": [
-     "https://www.espressif.com/en/news/Maple_Eye_ESP32-S3",
-     "https://github.com/AnalogLamb/Maple-Eye-ESP32S3-Alef/blob/766fad4d0af4840bf7eae62bb6ac852c310753bc/Schematic/SCH__Maple_Eye_ESP32S3_Alef.pdf",
-     "https://github.com/AnalogLamb/Maple-Eye-ESP32S3-Alef/blob/766fad4d0af4840bf7eae62bb6ac852c310753bc/BOM/Maple_Eye_ESP32S3_Alef.csv",
-     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3camlcd.json"
-    ],
-    "expected_ids": [
-     "analoglamb-maple-eye-esp32-s3"
-    ],
-    "notes": "The pioarduino 'ESP32S3 CAM LCD' (esp32s3camlcd) definition names Espressif as vendor but its url is Espressif's news article about AnalogLamb's Maple Eye ESP32-S3; the maker is AnalogLamb (schematic title 'Maple Eye ESP32-S3 Alef', AnalogLamb GitHub repo). The page says it is 'Compatible with Espressif ESP32-S3-EYE', which is Espressif's own distinct board (esp32-s3-eye) and must not be authored here. This board carries two 3.3 cm TFT LCDs (front and back, selected by a switch) per the Espressif page.",
-    "identity_verified": true,
-    "term_key": "esp32s3 cam lcd"
-   }
   },
   "resolver-a40bfd32be39c7b1342bade7": {
    "term": "resolver lilygo dimensions_mm",

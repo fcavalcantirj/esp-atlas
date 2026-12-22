@@ -14,7 +14,10 @@ Per branch, binding everything to ONE commit (TIP), exactly as RELAY v5 did, plu
      (never a human-only path); hygiene = the quoted record + docs/demand/; dead_source = the record whose cited url
      died (modified) + docs/demand/; settle = docs/demand/ only; a
      board (search/pam) = added data/boards/**/board.md + docs/demand/; every class but settle changes more than
-     docs/demand/ and its queue candidate at TIP is validated (work_record.link's own gate, which R7 runs);
+     docs/demand/ and its queue candidate at TIP is validated (work_record.link's own gate, which R7 runs); and the
+     demand guard's own R6 (scripts/demand_guard.py) holds from that merge base to TIP: every commit that touches
+     docs/demand/ has a `chore(demand):` subject, a clean merge of main not counted. A PR the guard must refuse is never
+     opened: no machine path closes one (2026-12-19: #2980 carried its validate write inside its fix(catalog) commit);
   R4 in a throwaway worktree at TIP, with no tokens in the environment: scripts/validate.py and
      `jr/work_record.py check` pass;
   R5 push TIP (never --force, never main) and `git ls-remote` equals TIP;
@@ -115,6 +118,18 @@ def work_class(receipt: dict) -> str:
     c = rw.class_of(receipt.get("source"))
     return {rw.CLASS_RESOLVER: "resolver", rw.CLASS_HYGIENE: "hygiene",
             rw.CLASS_DEAD_SOURCE: "dead_source"}.get(c, "board")
+
+
+def commit_problems(clone: Path, base: str, tip: str) -> list[str]:
+    """R3's commit rule: the demand guard's R6 (scripts/demand_guard.py, this relay's own code, never the branch's),
+    run over base..TIP as the demand-guard job will run it on the PR; [] when it holds."""
+    import demand_guard
+    problems: list[str] = []
+    try:
+        demand_guard._check_commits(clone, base, tip, problems, [])
+    except demand_guard.Unreadable as e:
+        problems.append(f"R6 unreadable: {e}")
+    return problems
 
 
 def path_problems(kind: str, changes: list[tuple[str, str]], receipt: dict) -> list[str]:
@@ -413,7 +428,7 @@ def relay_branch(clone: Path, key: str, *, repo_slug: str, today: str, gh=defaul
         _require_validated(clone, tip, key)
     changes = [tuple(line.split("\t", 1)) for line in
                _git(clone, "diff", "--name-status", "--no-renames", bases[0], tip).splitlines() if line]
-    problems = path_problems(kind, changes, receipt)
+    problems = path_problems(kind, changes, receipt) + commit_problems(clone, bases[0], tip)
     if problems:
         raise Defer("; ".join(problems)[:400])
     title = title_for(kind, key, receipt, _board_name(clone, tip, changes) if kind == "board" else None)

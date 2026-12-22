@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "complete": true,
  "records": [
   {
@@ -10,17 +10,6 @@
     {
      "field": "images.pinout",
      "url": "https://docs.waveshare.com/assets/images/ESP32-S3-RLCD-4.2-IntfIntro-e8c3e55b4a4e70e8df616f3c7682ae6a.webp",
-     "detail": "HTTP 404"
-    }
-   ]
-  },
-  {
-   "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
-   "id": "waveshare-esp32-s3-touch-lcd-349",
-   "dead": [
-    {
-     "field": "images.pinout",
-     "url": "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp",
      "detail": "HTTP 404"
     }
    ]
@@ -114,13 +103,6 @@
    ]
   },
   {
-   "url": "https://docs.waveshare.com/assets/images/ESP32-S3-Touch-LCD-3.49-IntfIntro-c98715985a15287c0b786f08eea5bae0.webp",
-   "detail": "HTTP 404",
-   "records": [
-    "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md"
-   ]
-  },
-  {
    "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
    "detail": "HTTP 404",
    "records": [
@@ -138,12 +120,12 @@
   }
  ],
  "counts": {
-  "urls": 1252,
-  "checked": 1252,
-  "alive": 1229,
-  "dead": 4,
-  "inconclusive": 19,
-  "listed": 4,
-  "records": 6
+  "urls": 1262,
+  "checked": 1262,
+  "alive": 1241,
+  "dead": 3,
+  "inconclusive": 18,
+  "listed": 3,
+  "records": 5
  }
 }
