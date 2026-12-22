@@ -755,6 +755,24 @@
       "timestamp": "2026-12-21T23:01:00.049175+00:00",
       "url": "https://www.wemos.cc/en/latest/s2/s2_mini.html"
     },
+    "lolin-s3": {
+      "board": "lolin-s3",
+      "expires": "2026-12-29T06:01:00.424835+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-22T06:01:00.424835+00:00",
+      "url": "https://www.wemos.cc/en/latest/s3/s3.html"
+    },
     "lolin-s3-mini": {
       "board": "lolin-s3-mini",
       "expires": "2026-12-28T23:01:00.049175+00:00",
