@@ -3876,6 +3876,38 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "universe-3cb33a992f80041e2fed78b1": {
+   "term": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
+   "source": "board_universe",
+   "status": "new",
+   "first_seen": "2026-12-22",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32-p4_r3-evboard",
+     "entries": [
+      "pioarduino:esp32-p4_r3-evboard"
+     ],
+     "name_hint": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
+     "chip_hint": "esp32-p4",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/index.html",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-p4_r3-evboard.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-22"
+   }
   }
  }
 }
