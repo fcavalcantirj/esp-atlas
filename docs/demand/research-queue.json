@@ -3930,6 +3930,60 @@
     "identity_verified": true,
     "term_key": "espressif esp32 c2 devkitm 1"
    }
+  },
+  "universe-3cb33a992f80041e2fed78b1": {
+   "term": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2026-12-22",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3075"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32-p4_r3-evboard",
+     "entries": [
+      "pioarduino:esp32-p4_r3-evboard"
+     ],
+     "name_hint": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
+     "chip_hint": "esp32-p4",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/index.html",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-p4_r3-evboard.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-22"
+   },
+   "validation": {
+    "verified_on": "2026-12-22",
+    "forbidden_ids": [
+     "esp32-p4x-c5-function-ev-board"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor (coding delegate) run universe-3cb33a992f80041e2fed78b1 2026-12-22",
+    "primary_sources": [
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html",
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/index.html",
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-p4_r3-evboard.json"
+    ],
+    "expected_ids": [
+     "esp32-p4x-function-ev-board"
+    ],
+    "notes": "The pioarduino definition esp32-p4_r3-evboard ('ESP32-P4 Function EV Board v1.6 (rev.301)') is the board Espressif now documents as ESP32-P4X-Function-EV-Board: its guide shows v1.6 board images and states the only difference from the (EOL) ESP32-P4-Function-EV-Board is the ESP32-P4 chip revision v3.1 or later; the old guide points chip revision v3.x users to the P4X guide. Kept distinct from the existing esp32-p4-function-ev-board (v1.5.2, pre-v3 chip, record untouched) and from the ESP32-P4X-C5-Function-EV-Board (a separate Espressif board with its own guide).",
+    "identity_verified": true,
+    "term_key": "espressif esp32 p4 function ev board v1 6 rev 301"
+   }
   }
  }
 }
