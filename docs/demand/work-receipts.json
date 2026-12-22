@@ -5334,11 +5334,13 @@
    "key": "universe-3cb33a992f80041e2fed78b1",
    "branch": "jr/research-universe-3cb33a992f80041e2fed78b1",
    "term": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-22",
    "source": "board_universe",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3075"
+   ],
    "universe": {
     "lead": {
      "source_key": "pioarduino:esp32-p4_r3-evboard",
@@ -5403,7 +5405,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-22",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3075"
   }
  ]
 }
