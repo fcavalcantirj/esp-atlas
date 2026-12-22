@@ -46,10 +46,12 @@ io:
   - 53
   - 54
 notes:
-- 'The successor of the end-of-life ESP32-P4-Function-EV-Board: per its user guide the
-  only difference is that the main chip has been upgraded to the ESP32-P4 chip revision
-  v3.1 or later. The PlatformIO (pioarduino) definition esp32-p4_r3-evboard names it
-  ESP32-P4 Function EV Board v1.6 (rev.301), and the user guide shows v1.6 board images'
+- 'Per its user guide, the difference from the ESP32-P4-Function-EV-Board (which Espressif
+  lists under EOL Boards) is that the main chip has been upgraded to the ESP32-P4 chip
+  revision v3.1 or later; the older board''s guide sends chip revision v3.x users to this
+  board''s guide. The PlatformIO (pioarduino) definition esp32-p4_r3-evboard names it
+  ESP32-P4 Function EV Board v1.6 (rev.301); the guide''s isometric and front photos are
+  the v1.6 images'
 - 'With the ESP32-P4 chip revision v3.1 the board does not support Secure Download; the
   user guide says not to enable Secure Download Mode (ESP32-P4 Series SoC Errata, ROM-770)'
 - 'Wireless comes from an onboard ESP32-C6-MINI-1 module (2.4 GHz Wi-Fi 6 & Bluetooth
@@ -135,4 +137,4 @@ sources:
 
 # ESP32-P4X-Function-EV-Board
 
-Espressif's ESP32-P4 multimedia devkit built on ESP32-P4 chip revision v3.1 or later: 16 MB SPI flash and 32 MB PSRAM, an ESP32-C6-MINI-1 module for Wi-Fi 6/BLE, MIPI CSI/DSI connectors, 10/100 Ethernet, MicroSD, an ES8311 audio path and native USB Serial/JTAG flashing. It succeeds the end-of-life ESP32-P4-Function-EV-Board (earlier chip revision) and is a different board from the ESP32-P4X-C5-Function-EV-Board.
+Espressif's ESP32-P4 multimedia devkit built on ESP32-P4 chip revision v3.1 or later: 16 MB SPI flash and 32 MB PSRAM, an ESP32-C6-MINI-1 module for Wi-Fi 6/BLE, MIPI CSI/DSI connectors, 10/100 Ethernet, MicroSD, an ES8311 audio path and native USB Serial/JTAG flashing. It differs from the ESP32-P4-Function-EV-Board (listed by Espressif under EOL boards) by its newer chip revision, and is a different board from the ESP32-P4X-C5-Function-EV-Board.
