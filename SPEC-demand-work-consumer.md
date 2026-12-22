@@ -227,7 +227,10 @@ its open work to recover (the receipt carries the candidate snapshot, as PAM's d
 is `docs/demand/EXECUTOR-PROMPT.md` "Hygiene work": quote the page as written or drop the claim, touch
 only that record, `expected_ids` = the record's id, kind `catalog_quote`. Closure
 (`jr/demand_closure._catalog_quote_receipt`): at the merge, `git show <merge sha>:<record>` is re-checked
-by the same `check_quotes` rule through the closure's page getter; PASS (or no quoted text left)
+by the same `check_quotes` rule through the closure's page getter, which reads a page as `check_quotes.fetch_page`
+does: a GitHub release page together with its file list (`release_files_url`, #2925; 2026-12-22: the getter read
+the tag page alone, so `fix-d5b3f3ae3b2bbb85debcb368` (#2980), whose record quotes a file of the clackups/draftling
+v1.0.1 release, stayed FAIL at the merge while the day's quote report passed it); PASS (or no quoted text left)
 delivers, FAIL and INCONCLUSIVE stay pending and are recorded. Like every kind's, the receipt carries `query` (the
 candidate's term) and `contains_merge` (the merge is an ancestor of the revision the run mined), which
 verify_resolution's shared rules read (2026-12-12: without them a PASS stayed "receipt checks a different query";
@@ -305,7 +308,8 @@ the local tip's or main's; it does not prove GitHub wrote the merge, and need no
 demand merge then conflicted its pair, the relay deferred forever and the chores retry cannot update a conflicted
 branch (2026-12-19: #2920; acceptance `jr/test_relay.py`). The push disarms any
 auto-merge queued for the old head and the demand canary judges the new one; a closed or merged PR is never touched.
-When an earlier pass of the same run already closed an item, the resolver pass only plans, as before (a run's closures stay with the first pass that closes; `jr/test_demand_run_closure.py`).
+The resolver pass closes its own verified work whatever an earlier pass of the run closed ("Every class closes its own
+work", below; `jr/test_demand_run_closure.py`).
 The `resolver_live` receipt now carries `query` and `contains_merge`, which verify_resolution's shared rules read
 for every kind (without them a PASS stayed "receipt checks a different query"), and a delivered resolver or quote
 item no longer needs a GSC window in its evidence. Acceptance: `jr/test_resolver_receipts.py` (main's pair of
@@ -361,8 +365,8 @@ The fifth source class turns those registry boards into board work, one board pe
   that is exhausted (the research window) with no remote trace is settled `abandoned` through `work_record.settle`,
   as the resolver pass does; (2) every live universe item is reconciled or resumed and then skipped for the rest of
   the pass (`plan_work(skip=…)` holds RESUME as it holds a pending RECONCILE), so no item holds the class; (3) new
-  items start while fewer than 3 are live. When an earlier pass of the run already closed an item, the pass settles
-  and closes nothing (a run's closures stay with the first pass that closes); it may still start items.
+  items start while fewer than 3 are live. It closes its own verified work whatever an earlier pass of the run
+  closed ("Every class closes its own work").
 - **Executor and review**: `docs/demand/EXECUTOR-PROMPT.md` "Universe work": ONE board from the vendor's primary
   sources, cite-or-omit, the registry entry a lead (a fact read in the pinned registry file may be cited to that
   file only for what the file states). Only `data/boards/<brand>/<id>/board.md` is added: `scripts/demand_guard.py`
@@ -434,7 +438,8 @@ sixth source class turns such a record into one fix item:
      never holds the class.
   3. It starts ONE new item a day (`MAX_NEW_PER_DAY`).
 
-  When an earlier pass of the run already closed an item, the pass only plans. No recursion: an item gets delegate
+  It closes its own verified work whatever an earlier pass of the run closed ("Every class closes its own work").
+  No recursion: an item gets delegate
   runs only while it has no PR, for at most `MAX_WORK_DAYS` UTC days (the launcher's `launch-state`). After that it
   is abandoned and held for 30 days. A merged item is only ever re-read, never re-run.
 - **The executor** (`docs/demand/EXECUTOR-PROMPT.md` "Dead-source work"):
@@ -628,9 +633,16 @@ it itself (`jr/demand_closure.py`, called from `demand_broker.reserve`):
   re-plan then raises. Its second pass is the PAM class's own pass (`source_class`, 2026-11-08):
   it runs after every search pass, recovers/reconciles existing feed work from its durable
   snapshot even when the feed refresh failed, and starts a new lead only after a successful
-  refresh (`new_pam` = the refresh succeeded, 304 included). That pass is `close=False` when the
-  search pass already closed an item, so linked work closes in one pass of a run. A search, PAM or
-  hygiene settle of exhausted work is not such a closure ("Every class settles its own exhausted work").
+  refresh (`new_pam` = the refresh succeeded, 304 included).
+
+  **Every class closes its own work (2026-12-22).** Each class pass (search, PAM, hygiene, resolver, universe,
+  dead-source) verifies and closes its own linked work in every run, whatever an earlier pass of the run closed; the
+  broker hands each closure to the run as soon as both files are durable, and the run lands them all in its one demand
+  PR, as a universe pass closing two items in one run already did (2026-12-21, #3034). The rule it replaces, "a run
+  closes at most one item" (2026-11-08, when one daily slot served every class), later "a run's closures stay with
+  the first pass that closes", starved every class that runs after one that closes: the universe class closes work
+  most days and runs fifth, so the dead-source class (sixth) never verified `dead-0018a98ab00715bcf5ca7e0c` (#2920,
+  merged 2026-12-21) or `dead-3a0ab8db424f74af5480287b` (#3013, merged 2026-12-20); both PASS when verified.
 
 The first genuine candidate identified is GSC `fnk0104s`, snapshot 2026-11-05,
 window 2026-10-08..2026-11-05: 22 impressions, 1 click, position 8.2, UNRESOLVED.

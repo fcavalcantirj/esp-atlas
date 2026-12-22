@@ -132,7 +132,7 @@ def test_a_broker_error_after_its_writes_still_publishes_them(tmp_path, monkeypa
     assert "Work closed" in create[create.index("--body") + 1]
 
 
-def test_the_second_pass_after_a_closure_never_closes_again(tmp_path, monkeypatch):
+def test_every_class_pass_closes_its_own_work_after_an_earlier_pass_closed(tmp_path, monkeypatch):
     real, calls = demand_run.demand_broker.reserve, []
 
     def spy(*args, **kw):
@@ -143,10 +143,10 @@ def test_the_second_pass_after_a_closure_never_closes_again(tmp_path, monkeypatc
     root = tree(tmp_path)
     run(root, miner=snapshot_miner(without_unresolved(SNAP), queue=json.loads(QUEUE_RAW)),
         pam_refresh=pam_unchanged)
-    # search pass closes; the PAM pass, the hygiene pass (2026-11-17), the universe pass and the dead-source pass
-    # (2026-12-12) only reconcile after a closure
-    assert [(c["new_pam"], c.get("close", True)) for c in calls] == [(False, True), (True, False), (False, False),
-                                                                     (False, False), (False, False), (False, False)]
+    # search pass closes; every later class still closes its own verified work (SPEC "Every class closes its own work",
+    # 2026-12-22: the dead-source class ran sixth, after a universe closure most days, and never verified #2920/#3013)
+    assert [(c["new_pam"], c.get("close", True)) for c in calls] == [(False, True), (True, True), (False, True),
+                                                                     (False, True), (False, True), (False, True)]
     assert [c.get("source_class") for c in calls] == [rw.CLASS_SEARCH, rw.CLASS_PAM, rw.CLASS_HYGIENE, rw.CLASS_RESOLVER,
                                                     rw.CLASS_UNIVERSE, rw.CLASS_DEAD_SOURCE]
 

@@ -241,16 +241,31 @@ def _live_search_receipt(candidate: dict, pr: dict, *, fetch, git, now: datetime
 
 def _page_through(fetch, url: str):
     """A scripts/check_quotes Page read through the closure's injected getter (url -> (status, bytes)),
-    so the quote re-check reads the same way every other closure does and tests inject the pages."""
+    so the quote re-check reads the same way every other closure does and tests inject the pages. A GitHub
+    release page is read with its file list, exactly as check_quotes.fetch_page reads it (#2925): readable only
+    when both are (2026-12-22: the tag page alone left #2980's quoted release file FAIL at the merge)."""
+    import check_quotes
+    page = _page_at(fetch, url, check_quotes.fetch_url(url))
+    files = check_quotes.release_files_url(url)
+    if files is None or page.text is None:
+        return page
+    listed = _page_at(fetch, url, files)
+    if listed.text is None:
+        return check_quotes.Page(url, None, f"release file list {files}: {listed.detail}")
+    return check_quotes.Page(url, page.text + " " + listed.text, f"{page.detail} + release file list")
+
+
+def _page_at(fetch, url: str, target: str):
+    """The cited `url`'s Page read from `target` (the url as fetched, or its release file list)."""
     import check_quotes
     try:
-        status, body = fetch(check_quotes.fetch_url(url))
+        status, body = fetch(target)
     except Exception as e:  # noqa: BLE001 — a page that did not answer is unreadable, never a verdict
         return check_quotes.Page(url, None, type(e).__name__)
     if status != 200:
         return check_quotes.Page(url, None, f"HTTP {status}")
     data = body if isinstance(body, (bytes, bytearray)) else str(body).encode()
-    if check_quotes.fetch_url(url).lower().endswith(".pdf") or data[:5] == b"%PDF-":
+    if target.lower().endswith(".pdf") or data[:5] == b"%PDF-":
         text = check_quotes.pdf_to_text(bytes(data))
         return check_quotes.Page(url, (check_quotes.normalize(text) + " " + check_quotes.normalize(url)) if text is not None else None,
                                  "pdf" if text is not None else "pdf not readable")
