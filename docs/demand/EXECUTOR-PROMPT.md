@@ -37,8 +37,9 @@ branch.
    run ends. Commit only `docs/demand/` and the board files you authored; never leave anything
    untracked in the checkout. **A commit that touches `docs/demand/` holds nothing else, and its subject starts
    with `chore(demand):`**; the record or code you author is a commit of its own (`feat(catalog): …`,
-   `fix(catalog): …`, `feat(jr): …`), never with a `work_record.py` write in it. The relay refuses to push a branch
-   with any other shape (the demand guard's R6; 2026-12-19, #2980).
+   `fix(catalog): …`, `feat(jr): …`), never with a `work_record.py` write in it. The demand guard (R6) refuses a PR
+   in which a commit that touches `docs/demand/` has any other subject, and the relay will not push such a branch
+   (2026-12-19, #2980).
 2. **Research the exact identity against primary sources only.** A PAM feed hint, a store page or a
    reseller is a lead, never a source. Open the manufacturer's product page and datasheet/schematic.
    Decide which of these is true and stop at the first that fits:
