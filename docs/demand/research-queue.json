@@ -3876,6 +3876,38 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "universe-c6759ba91a73643267e335ed": {
+   "term": "Espressif ESP32-C2-DevKitM-1",
+   "source": "board_universe",
+   "status": "new",
+   "first_seen": "2026-12-22",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32-c2-devkitm-1",
+     "entries": [
+      "pioarduino:esp32-c2-devkitm-1"
+     ],
+     "name_hint": "Espressif ESP32-C2-DevKitM-1",
+     "chip_hint": "esp32-c2",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://docs.espressif.com/projects/espressif-esp-dev-kits/en/latest/esp8684/esp8684-devkitm-1/user_guide.html",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-c2-devkitm-1.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-22"
+   }
   }
  }
 }
