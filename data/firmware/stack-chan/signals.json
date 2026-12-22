@@ -1,7 +1,7 @@
 {
  "calls": 11,
  "errors": 0,
- "fetched": "2026-12-15",
+ "fetched": "2026-12-22",
  "notes": [],
  "ref": "develop",
  "repo": "stack-chan/stack-chan",
@@ -13,10 +13,12 @@
   "socs": [],
   "unresolved": [
    "m5stack",
+   "m5stack_stopwatch",
    "m5stackchan_cores3",
    "npm run build:release:m5stack",
    "npm run build:release:m5stack_core2",
    "npm run build:release:m5stack_cores3",
+   "npm run build:release:m5stack_stopwatch",
    "npm run build:release:m5stackchan_cores3",
    "npm run build:release:stackchan_rt",
    "npm run build:release:takao_core2_sg90",
@@ -111,6 +113,28 @@
    "rank": 3,
    "soc": null,
    "token": "npm run build:release:m5stackchan_cores3",
+   "url": "https://github.com/stack-chan/stack-chan/blob/develop/.github/workflows/bundle.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/bundle.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "m5stack_stopwatch",
+   "url": "https://github.com/stack-chan/stack-chan/blob/develop/.github/workflows/bundle.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/bundle.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "npm run build:release:m5stack_stopwatch",
    "url": "https://github.com/stack-chan/stack-chan/blob/develop/.github/workflows/bundle.yml"
   },
   {
