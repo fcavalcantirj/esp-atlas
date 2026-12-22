@@ -9551,6 +9551,16 @@
       "status": "rejected",
       "timestamp": "2026-12-15T19:01:00.732287+00:00"
     },
+    "epaper-immich-frame": {
+      "expires": "2027-01-21T21:01:00.071616+00:00",
+      "id": "epaper-immich-frame",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "sebastius/epaper-immich-frame",
+      "repo_id": 1467956466,
+      "status": "rejected",
+      "timestamp": "2026-12-22T21:01:00.071616+00:00"
+    },
     "epaper-inkplate2": {
       "expires": "2027-01-15T23:00:59.678430+00:00",
       "id": "epaper-inkplate2",
@@ -16621,6 +16631,16 @@
       "repo_id": 893516523,
       "status": "rejected",
       "timestamp": "2026-12-16T15:00:59.914829+00:00"
+    },
+    "homeknob": {
+      "expires": "2027-01-21T21:01:00.071616+00:00",
+      "id": "homeknob",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "openknobdisplay/homeknob",
+      "repo_id": 1504828678,
+      "status": "rejected",
+      "timestamp": "2026-12-22T21:01:00.071616+00:00"
     },
     "homemaster-dev": {
       "expires": "2027-01-19T22:01:00.054231+00:00",
@@ -39539,12 +39559,13 @@
       "timestamp": "2026-11-29T15:00:33.913167+00:00"
     },
     "repo-note:ayutaz/sanotts-jp": {
+      "expired_at": "2026-12-22T21:01:00.071616+00:00",
       "expires": "2026-12-22T21:00:33.278006+00:00",
       "id": "repo-note:ayutaz/sanotts-jp",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'demo'",
       "repo": "ayutaz/sanotts-jp",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
     },
     "repo-note:azlan-works/icarus": {
@@ -39630,12 +39651,13 @@
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
     "repo-note:bastelschlumpf/m5paperweather": {
+      "expired_at": "2026-12-22T21:01:00.071616+00:00",
       "expires": "2026-12-22T21:00:33.278006+00:00",
       "id": "repo-note:bastelschlumpf/m5paperweather",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "bastelschlumpf/m5paperweather",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
     },
     "repo-note:batear-io/batear": {
@@ -41904,12 +41926,13 @@
       "timestamp": "2026-12-01T10:00:33.366228+00:00"
     },
     "repo-note:eggfly/stickwatch": {
+      "expired_at": "2026-12-22T21:01:00.071616+00:00",
       "expires": "2026-12-22T21:00:33.278006+00:00",
       "id": "repo-note:eggfly/stickwatch",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "eggfly/stickwatch",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
     },
     "repo-note:eggsactly/arduino-wardriving": {
@@ -41958,12 +41981,13 @@
       "timestamp": "2026-12-12T23:00:59.644176+00:00"
     },
     "repo-note:elect-gombe/esp32_mmd": {
+      "expired_at": "2026-12-22T21:01:00.071616+00:00",
       "expires": "2026-12-22T21:00:33.278006+00:00",
       "id": "repo-note:elect-gombe/esp32_mmd",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "elect-gombe/esp32_mmd",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
     },
     "repo-note:electroniccats/bastwifi": {
@@ -42859,12 +42883,13 @@
       "timestamp": "2026-12-15T04:00:59.689426+00:00"
     },
     "repo-note:frittna/crypto_coin_ticker": {
+      "expired_at": "2026-12-22T21:01:00.071616+00:00",
       "expires": "2026-12-22T21:00:33.278006+00:00",
       "id": "repo-note:frittna/crypto_coin_ticker",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "frittna/crypto_coin_ticker",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
     },
     "repo-note:from1to9/esp32-input": {
@@ -45674,12 +45699,13 @@
       "timestamp": "2026-11-25T13:00:33.432902+00:00"
     },
     "repo-note:kikuchan/pngle": {
+      "expired_at": "2026-12-22T21:01:00.071616+00:00",
       "expires": "2026-12-22T21:00:33.278006+00:00",
       "id": "repo-note:kikuchan/pngle",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "kikuchan/pngle",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
     },
     "repo-note:kim-hyerin/doit_javascript_basic": {
@@ -48062,12 +48088,13 @@
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "repo-note:nanoframework/nanoframework.m5stack": {
+      "expired_at": "2026-12-22T21:01:00.071616+00:00",
       "expires": "2026-12-22T21:00:33.278006+00:00",
       "id": "repo-note:nanoframework/nanoframework.m5stack",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: GitHub topics match ['library']",
       "repo": "nanoframework/nanoframework.m5stack",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
     },
     "repo-note:naoki-sawada/m5stack-ble": {
@@ -48397,12 +48424,13 @@
       "timestamp": "2026-12-19T20:01:00.918455+00:00"
     },
     "repo-note:nopnop2002/esp-idf-mpu6050-dmp": {
+      "expired_at": "2026-12-22T21:01:00.071616+00:00",
       "expires": "2026-12-22T21:00:33.278006+00:00",
       "id": "repo-note:nopnop2002/esp-idf-mpu6050-dmp",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'demo'",
       "repo": "nopnop2002/esp-idf-mpu6050-dmp",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
     },
     "repo-note:nopnop2002/esp-idf-mqtt-broker": {
@@ -49632,12 +49660,13 @@
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
     },
     "repo-note:project-sternbergia/cybergear_m5": {
+      "expired_at": "2026-12-22T21:01:00.071616+00:00",
       "expires": "2026-12-22T21:00:33.278006+00:00",
       "id": "repo-note:project-sternbergia/cybergear_m5",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "project-sternbergia/cybergear_m5",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
     },
     "repo-note:projectoofficial/esp32": {
@@ -68280,6 +68309,7 @@
     "openhop-dev/openhop_modem": "openhop-modem",
     "openhop-dev/openhop_repeater": "repo-note:openhop-dev/openhop_repeater",
     "openinvertergateway/openinvertergateway": "repo-note:openinvertergateway/openinvertergateway",
+    "openknobdisplay/homeknob": "homeknob",
     "openknobdisplay/knobos": "knobos",
     "openknx/oam-smarthomebridge": "oam-smarthomebridge",
     "openknx/oam-sonos": "oam-sonos",
@@ -68959,6 +68989,7 @@
     "seanheuc/civ-autoloader": "repo-note:seanheuc/civ-autoloader",
     "search": "search",
     "sebaspinto/misspoppyrabbit": "misspoppyrabbit",
+    "sebastius/epaper-immich-frame": "epaper-immich-frame",
     "sebedard-creator/ambiplex": "repo-note:sebedard-creator/ambiplex",
     "seeed-projects/oshw-reterminal-series-e-d": "oshw-reterminal-series-e-d",
     "seeed-projects/oshw-reterminal-sticky": "oshw-reterminal-sticky",
