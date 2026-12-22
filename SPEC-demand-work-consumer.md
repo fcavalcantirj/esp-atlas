@@ -282,6 +282,14 @@ The relay (`jr/relay.py` R6) opens a resolver PR ready, because the agent review
 delegate already opened the branch's PR itself as a draft, the relay marks that one draft ready (`gh pr ready`) and
 reports `{"action": "ready", "pr": N}`, while board and hygiene drafts stay drafts for the demand canary's D6
 (2026-12-07: #2539 waited 17 h as a draft).
+Before it pushes a branch that has no PR yet, the relay (R3) also runs the demand guard's own commit rule (R6 of
+`scripts/demand_guard.py`, main's code) over the commits since the merge base: every one that touches `docs/demand/`
+has a `chore(demand):` subject, a clean merge of main not counted. A branch the guard must refuse is never pushed or
+opened; the key defers with the guard's words. A demand PR has no timeout, and an exhausted receipt whose PR is open
+is never settled, so a PR opened in that shape waited for a person (2026-12-19: the delegate committed its `validate`
+write inside the `fix(catalog):` commit of #2980; every content rule passed, only R6 failed; the owner merged it on
+2026-12-21). The executor prompt names the two commits apart (the record or code alone, then each `work_record.py`
+write as `chore(demand):`).
 Before it pushes, opens or readies a branch, the relay (R8) checks `git merge-tree` against origin/main: when only
 the demand pair conflicts (the second item of a day, after the first merged; GitHub runs no pull_request
 workflow on a conflicted PR, 2026-12-07 #2581), main's `work_record.py refresh` transplants the branch's own
