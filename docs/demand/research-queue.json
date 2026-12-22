@@ -3877,6 +3877,60 @@
    },
    "closed_on": "2026-12-14"
   },
+  "universe-c6759ba91a73643267e335ed": {
+   "term": "Espressif ESP32-C2-DevKitM-1",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2026-12-22",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3072"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32-c2-devkitm-1",
+     "entries": [
+      "pioarduino:esp32-c2-devkitm-1"
+     ],
+     "name_hint": "Espressif ESP32-C2-DevKitM-1",
+     "chip_hint": "esp32-c2",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://docs.espressif.com/projects/espressif-esp-dev-kits/en/latest/esp8684/esp8684-devkitm-1/user_guide.html",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-c2-devkitm-1.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-22"
+   },
+   "validation": {
+    "verified_on": "2026-12-22",
+    "forbidden_ids": [
+     "esp8684-devkitc-02"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor (coding delegate) run universe-c6759ba91a73643267e335ed 2026-12-22",
+    "primary_sources": [
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c2/esp8684-devkitm-1/user_guide.html",
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c2/esp8684-devkitm-1/user_guide-v1.0.html",
+     "https://dl.espressif.com/dl/schematics/esp8684-devkitm-1-schematics_V1.1.pdf",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-c2-devkitm-1.json"
+    ],
+    "expected_ids": [
+     "esp8684-devkitm-1"
+    ],
+    "notes": "The pioarduino entry esp32-c2-devkitm-1 (name 'Espressif ESP32-C2-DevKitM-1') links to Espressif's ESP8684-DevKitM-1 user guide; ESP8684 is the ESP32-C2 family, so the board is authored under its manufacturer name ESP8684-DevKitM-1 with the registry name as aka. The sibling ESP8684-DevKitC-02 (a different C2 dev board in the same docs section) stays distinct. v1.0 (addressable RGB LED on GPIO8) and v1.1 (discrete RGB LED on GPIO0/1/8) are revisions of the same board, both on the market, kept as one record with the difference noted. Ordering variants -H4X (MINI-1) and -H4 (NRND, MINI-1/1U) are both 4 MB.",
+    "identity_verified": true,
+    "term_key": "espressif esp32 c2 devkitm 1"
+   }
+  },
   "resolver-a40bfd32be39c7b1342bade7": {
    "term": "resolver lilygo dimensions_mm",
    "source": "gauge_gap",
