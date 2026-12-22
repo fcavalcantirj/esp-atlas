@@ -12220,13 +12220,12 @@
       "timestamp": "2026-12-17T19:01:00.676350+00:00"
     },
     "esp32-sdl3-example": {
-      "expired_at": "2026-12-22T03:00:59.790598+00:00",
-      "expires": "2026-12-22T03:00:33.646310+00:00",
+      "expires": "2027-01-21T12:00:59.964998+00:00",
       "id": "esp32-sdl3-example",
       "pr_ref": null,
       "repo": "georgik/esp32-sdl3-example",
-      "status": "expired",
-      "timestamp": "2026-11-22T03:00:33.646310+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-22T12:00:59.964998+00:00"
     },
     "esp32-server-900u": {
       "expires": "2027-01-04T02:00:34.977276+00:00",
@@ -30036,6 +30035,15 @@
       "status": "rejected",
       "timestamp": "2026-12-15T07:01:00.119569+00:00"
     },
+    "m5stack-tab5-multitool-firmware": {
+      "expires": "2027-02-20T12:00:59.964998+00:00",
+      "id": "m5stack-tab5-multitool-firmware",
+      "pr_ref": null,
+      "reason": "not_device_firmware: no espressif32 platformio.ini, ESP-IDF project, Arduino sketch or release .bin",
+      "repo": "glowstorekeeper57/m5stack-tab5-multitool-firmware",
+      "status": "rejected",
+      "timestamp": "2026-12-22T12:00:59.964998+00:00"
+    },
     "m5stack-tab5-nc1020": {
       "expires": "2027-01-14T14:00:59.739853+00:00",
       "id": "m5stack-tab5-nc1020",
@@ -40942,14 +40950,13 @@
       "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "repo-note:datanoisetv/usbip-esp32p4": {
-      "expired_at": "2026-12-22T03:00:59.790598+00:00",
-      "expires": "2026-12-22T03:00:33.646310+00:00",
+      "expires": "2027-01-21T12:00:59.964998+00:00",
       "id": "repo-note:datanoisetv/usbip-esp32p4",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "datanoisetv/usbip-esp32p4",
-      "status": "expired",
-      "timestamp": "2026-11-22T03:00:33.646310+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-22T12:00:59.964998+00:00"
     },
     "repo-note:datapartyjs/meshmarauder": {
       "expires": "2026-12-25T09:00:33.578012+00:00",
@@ -45036,14 +45043,13 @@
       "timestamp": "2026-12-05T11:00:59.627119+00:00"
     },
     "repo-note:kaiser-dmr/p4can-zh-ios": {
-      "expired_at": "2026-12-22T03:00:59.790598+00:00",
-      "expires": "2026-12-22T03:00:33.646310+00:00",
+      "expires": "2027-01-21T12:00:59.964998+00:00",
       "id": "repo-note:kaiser-dmr/p4can-zh-ios",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "kaiser-dmr/p4can-zh-ios",
-      "status": "expired",
-      "timestamp": "2026-11-22T03:00:33.646310+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-22T12:00:59.964998+00:00"
     },
     "repo-note:kaosat-dev/adafruit-i2c-pwm-driver": {
       "expires": "2027-01-03T22:00:59.976323+00:00",
@@ -51506,14 +51512,13 @@
       "timestamp": "2026-11-18T01:00:32.420498+00:00"
     },
     "repo-note:socxin/esp32p4": {
-      "expired_at": "2026-12-22T03:00:59.790598+00:00",
-      "expires": "2026-12-22T03:00:33.646310+00:00",
+      "expires": "2027-01-21T12:00:59.964998+00:00",
       "id": "repo-note:socxin/esp32p4",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "socxin/esp32p4",
-      "status": "expired",
-      "timestamp": "2026-11-22T03:00:33.646310+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-22T12:00:59.964998+00:00"
     },
     "repo-note:sodavk/ssd1306_oled_risc-v_lp-core": {
       "expires": "2026-12-30T02:00:33.462947+00:00",
@@ -53492,14 +53497,13 @@
       "timestamp": "2026-12-19T06:01:06.469088+00:00"
     },
     "repo-note:trailcurrentoss/trailcurrentfireside": {
-      "expired_at": "2026-12-22T03:00:59.790598+00:00",
-      "expires": "2026-12-22T03:00:33.646310+00:00",
+      "expires": "2027-01-21T12:00:59.964998+00:00",
       "id": "repo-note:trailcurrentoss/trailcurrentfireside",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "trailcurrentoss/trailcurrentfireside",
-      "status": "expired",
-      "timestamp": "2026-11-22T03:00:33.646310+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-22T12:00:59.964998+00:00"
     },
     "repo-note:treewhiterepo/waves-renaissance-bundle": {
       "expires": "2026-12-29T23:00:33.334914+00:00",
@@ -54576,14 +54580,13 @@
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:xorlent/poesp32-snmp-environmental-monitor": {
-      "expired_at": "2026-12-22T03:00:59.790598+00:00",
-      "expires": "2026-12-22T03:00:33.646310+00:00",
+      "expires": "2027-01-21T12:00:59.964998+00:00",
       "id": "repo-note:xorlent/poesp32-snmp-environmental-monitor",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "xorlent/poesp32-snmp-environmental-monitor",
-      "status": "expired",
-      "timestamp": "2026-11-22T03:00:33.646310+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-22T12:00:59.964998+00:00"
     },
     "repo-note:xormancer/wardriving-utilities": {
       "expires": "2027-01-14T02:00:59.845388+00:00",
@@ -65292,6 +65295,7 @@
     "gkostadinov/ridgeback": "repo-note:gkostadinov/ridgeback",
     "glodisala/iot-project-2023-2024": "iot-project-2023-2024",
     "glomargadaffi/esp32_adblocker_reborn": "repo-note:glomargadaffi/esp32_adblocker_reborn",
+    "glowstorekeeper57/m5stack-tab5-multitool-firmware": "m5stack-tab5-multitool-firmware",
     "glued/neopixel-quake-lights": "neopixel-quake-lights",
     "glydrfreak/vspeed-vario": "repo-note:glydrfreak/vspeed-vario",
     "gmasse/inkplate-arduino-as-esp-idf-component": "inkplate-arduino-as-esp-idf-component",
