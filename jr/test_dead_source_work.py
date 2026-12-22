@@ -445,3 +445,45 @@ def test_main_wires_the_daily_source_report(monkeypatch):
     monkeypatch.setattr(demand_run, "run", fake_run)
     demand_run.main([])
     assert seen["source_refresh"] is source_run.refresh_worktree
+
+
+# --- every class closes its own work (SPEC "Every class closes its own work", 2026-12-22) ----------------------------
+
+
+def test_a_merged_dead_source_item_closes_in_the_run_even_after_an_earlier_pass_closed(tmp_path, monkeypatch):
+    # 2026-12-21/22: the universe pass (fifth) closed an item, so the dead-source pass (sixth) only planned and never
+    # verified #2920 or #3013. A run now lets each class close its own verified work, and the run lands every closure.
+    from test_demand_run import Proc
+    queue, recs = linked()
+    k = key()
+    root = tree(tmp_path)
+    (root / "docs/demand/work-receipts.json").write_text(json.dumps({"version": 1, "receipts": recs}, indent=1))
+    mined = {**copy.deepcopy(REAL_QUEUE)}
+    mined["candidates"] = {**mined["candidates"], **queue["candidates"]}
+    base_git = git_ok()
+
+    def git(*args):
+        norm = args[2:] if args[:1] == ("-C",) else args
+        if norm == ("show", f"{MERGE}:{REC}"):
+            return Proc(returncode=0, stdout=MERGED_RECORD, stderr="")
+        if norm[:3] == ("merge-base", "--is-ancestor", MERGE):
+            return Proc(returncode=0, stdout="", stderr="")
+        return base_git(*args)
+    git.calls = base_git.calls
+    base_gh = gh_remote()
+
+    def gh(*args):
+        return gh_merged(*args) if args[:3] == ("pr", "view", PR) else base_gh(*args)
+    gh.calls = base_gh.calls
+
+    def universe_closed(*a, **kw):                                       # the fifth pass closes one of its own
+        return [broker.Outcome(action=rw.RECONCILE, key="universe-0", reason="existing work", closed="universe-0",
+                               resolution="delivered")]
+    monkeypatch.setattr(demand_run.demand_broker, "universe_pass", universe_closed)
+    result = demand_run.run(now=NOW, root=root, repo_slug=SLUG, python="/venv/bin/python", git=git, gh=gh,
+                            miner=snapshot_miner(SNAP, queue=mined), fetch=getter({SHOP: (403, b"")}))
+    assert result.published and not result.aborted, result.line()
+    assert f"closed {k} (delivered)" in result.work, result.work
+    landed = json.loads((root / "docs/demand/research-queue.json").read_text())["candidates"][k]
+    assert landed["status"] == rw.STATUS_CLOSED and landed["outcome"]["verdict"] == "PASS"
+    assert {"docs/demand/research-queue.json", "docs/demand/work-receipts.json"} <= set(staged(git))
