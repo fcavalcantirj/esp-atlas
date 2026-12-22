@@ -3880,10 +3880,12 @@
   "universe-c6759ba91a73643267e335ed": {
    "term": "Espressif ESP32-C2-DevKitM-1",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-22",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3072"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
