@@ -34201,6 +34201,14 @@
       "status": "rejected",
       "timestamp": "2026-11-28T17:00:33.093885+00:00"
     },
+    "obsidia": {
+      "expires": "2027-01-21T17:00:59.982036+00:00",
+      "id": "obsidia",
+      "pr_ref": null,
+      "repo": "anubisdarkwatch/obsidia",
+      "status": "seen",
+      "timestamp": "2026-12-22T17:00:59.982036+00:00"
+    },
     "ocs2-x-esp32-software": {
       "expires": "2027-01-10T11:00:59.446634+00:00",
       "id": "ocs2-x-esp32-software",
@@ -57061,6 +57069,14 @@
       "status": "rejected",
       "timestamp": "2026-12-12T16:00:59.636599+00:00"
     },
+    "simplego": {
+      "id": "simplego",
+      "pr_ref": null,
+      "repo": "it-and-more-systems/simplego",
+      "repo_id": 1167454134,
+      "status": "proposed",
+      "timestamp": "2026-12-22T17:00:59.982036+00:00"
+    },
     "simplespectrumanalyzer-atommatrix": {
       "expires": "2027-01-14T19:01:00.732287+00:00",
       "id": "simplespectrumanalyzer-atommatrix",
@@ -63904,6 +63920,7 @@
     "antonvanke/hub-75e": "hub-75e",
     "anubisdarkwatch/ghostwatch": "ghostwatch",
     "anubisdarkwatch/nexus-go": "nexus-go",
+    "anubisdarkwatch/obsidia": "obsidia",
     "anubisdarkwatch/rayscout": "rayscout",
     "anubisdarkwatch/scarecrow": "scarecrow",
     "any-sliv/time_tracker_esp32": "time-tracker-esp32",
@@ -65764,6 +65781,7 @@
     "isonimus/esp32-dragon-radar": "esp32-dragon-radar",
     "isonimus/wifi-sapper": "wifi-sapper",
     "isystemsautomation/homemaster-dev": "homemaster-dev",
+    "it-and-more-systems/simplego": "simplego",
     "itohio/fishfeeder": "fishfeeder",
     "itrankolov/esphome-ecodan-hp-mine": "esphome-ecodan-hp-mine",
     "itsmmdoha/ducklogger": "repo-note:itsmmdoha/ducklogger",
