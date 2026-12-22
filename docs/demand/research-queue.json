@@ -3880,10 +3880,12 @@
   "universe-3cb33a992f80041e2fed78b1": {
    "term": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-22",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3075"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
