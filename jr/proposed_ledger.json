@@ -50260,14 +50260,13 @@
       "timestamp": "2026-12-18T21:00:59.307582+00:00"
     },
     "repo-note:rtechai/esp32p4-ui-studio": {
-      "expired_at": "2026-12-22T03:00:59.790598+00:00",
-      "expires": "2026-12-22T03:00:33.646310+00:00",
+      "expires": "2027-01-21T08:00:59.920951+00:00",
       "id": "repo-note:rtechai/esp32p4-ui-studio",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "rtechai/esp32p4-ui-studio",
-      "status": "expired",
-      "timestamp": "2026-11-22T03:00:33.646310+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-22T08:00:59.920951+00:00"
     },
     "repo-note:rtechai/forgeui-p4": {
       "expires": "2026-12-26T03:00:32.957094+00:00",
