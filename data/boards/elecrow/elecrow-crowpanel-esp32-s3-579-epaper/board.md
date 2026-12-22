@@ -15,10 +15,11 @@ power:
 extras:
 - sd-card
 notes:
-- 'Product page: module "ESP32-S3-WROOM-1-N8R8", 240 MHz, "8 MB Flash, 8 MB PSRAM"'
+- 'Product page: module "ESP32-S3-WROOM-1-N8R8", 240 MHz; its specification table lists
+  Flash 8 MB and PSRAM 8 MB'
 - 'Display: 5.79-inch e-paper, "272(H)*792(L) Pixel", driver "SSD1683 x2", "3-/4-wire
   SPI, default 4-wire SPI"; active area "47.74 x 139.00 mm (H x L)"'
-- '"BAT interface (SH1.0-2P connector)" supporting "2.2~3.7V"; charging circuit not
+- 'Battery interface "BATx1(SH1.0-2P)" supporting "2.2~3.7V"; charging circuit not
   detailed on the page (charging omitted); "TF Card Slot x1", "UART0 x1", "GPIO x1";
   Rotary Switch, Menu, Back, Reset and BOOT buttons'
 - USB connector type is not stated (page lists "1x USB Cable" only; omitted)

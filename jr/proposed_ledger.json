@@ -6909,6 +6909,16 @@
       "status": "rejected",
       "timestamp": "2026-12-14T23:00:59.984385+00:00"
     },
+    "comfosense-touch": {
+      "expires": "2027-01-20T23:01:00.049175+00:00",
+      "id": "comfosense-touch",
+      "pr_ref": null,
+      "reason": "evidence_check: named: the source never names esp32-s3-devkitc-1",
+      "repo": "vincentmakes/comfosense-touch",
+      "repo_id": 1073431532,
+      "status": "rejected",
+      "timestamp": "2026-12-21T23:01:00.049175+00:00"
+    },
     "commercial-firmesp32": {
       "expires": "2027-01-14T02:00:59.845388+00:00",
       "id": "commercial-firmesp32",
@@ -69414,6 +69424,7 @@
     "vinceneil666/meshaddon": "repo-note:vinceneil666/meshaddon",
     "vincenius/smart-plant-pot": "smart-plant-pot",
     "vincentbrunn/lumen": "lumen",
+    "vincentmakes/comfosense-touch": "comfosense-touch",
     "viniciusbo/m5-palnagotchi": "m5-palnagotchi",
     "viniciushnf/m5sticks3-gps-gnss-monitor": "m5sticks3-gps-gnss-monitor",
     "vinz68/esp32_stuff": "repo-note:vinz68/esp32_stuff",
