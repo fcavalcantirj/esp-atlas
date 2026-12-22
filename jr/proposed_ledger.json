@@ -833,6 +833,16 @@
       "status": "rejected",
       "timestamp": "2026-12-11T07:01:01.384913+00:00"
     },
+    "aerolink-adv": {
+      "expires": "2027-01-21T11:00:59.684087+00:00",
+      "id": "aerolink-adv",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "jinglenode/aerolink-adv",
+      "repo_id": 1506914126,
+      "status": "rejected",
+      "timestamp": "2026-12-22T11:00:59.684087+00:00"
+    },
     "aether": {
       "expires": "2027-01-10T08:00:59.607232+00:00",
       "id": "aether",
@@ -15056,6 +15066,16 @@
       "status": "rejected",
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
+    "gameday-scoreboard": {
+      "expires": "2027-01-21T11:00:59.684087+00:00",
+      "id": "gameday-scoreboard",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "gameday-scoreboard/gameday-scoreboard",
+      "repo_id": 1358614762,
+      "status": "rejected",
+      "timestamp": "2026-12-22T11:00:59.684087+00:00"
+    },
     "gameday-scoreboard-main": {
       "expires": "2027-01-20T07:00:59.733670+00:00",
       "id": "gameday-scoreboard-main",
@@ -21717,13 +21737,13 @@
       "timestamp": "2026-11-29T17:00:33.723744+00:00"
     },
     "launcher-1897200000000002266": {
-      "expires": "2026-12-22T10:00:59.880959+00:00",
+      "expires": "2026-12-29T11:00:59.684087+00:00",
       "id": "launcher-1897200000000002266",
       "pr_ref": null,
       "reason": "no_source_repo: 2 matches for 'unit lcd user:m5stack'",
       "repo": "launcher:1897200000000002266",
       "status": "rejected",
-      "timestamp": "2026-12-15T10:00:59.880959+00:00"
+      "timestamp": "2026-12-22T11:00:59.684087+00:00"
     },
     "launcher-1897200000000002272": {
       "expires": "2026-12-26T18:00:59.853643+00:00",
@@ -44306,6 +44326,15 @@
       "status": "expired",
       "timestamp": "2026-11-18T09:00:32.863482+00:00"
     },
+    "repo-note:jabla/esp32-zigbee-on-host": {
+      "expires": "2027-01-21T11:00:59.684087+00:00",
+      "id": "repo-note:jabla/esp32-zigbee-on-host",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "jabla/esp32-zigbee-on-host",
+      "status": "rejected",
+      "timestamp": "2026-12-22T11:00:59.684087+00:00"
+    },
     "repo-note:jackra1n/rustberry-poe-monitor": {
       "expires": "2026-12-27T23:00:33.239975+00:00",
       "id": "repo-note:jackra1n/rustberry-poe-monitor",
@@ -49557,6 +49586,15 @@
       "repo": "punitaka/release_301.pitower-gen-2-nvme-raid1-",
       "status": "rejected",
       "timestamp": "2026-12-20T07:01:00.168213+00:00"
+    },
+    "repo-note:pwn3dp4nd4/fpv-pitscope": {
+      "expires": "2027-01-21T11:00:59.684087+00:00",
+      "id": "repo-note:pwn3dp4nd4/fpv-pitscope",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "pwn3dp4nd4/fpv-pitscope",
+      "status": "rejected",
+      "timestamp": "2026-12-22T11:00:59.684087+00:00"
     },
     "repo-note:qeteshpony/doorbell2thread": {
       "expires": "2027-01-10T13:00:59.839258+00:00",
@@ -65152,6 +65190,7 @@
     "galusperes/hometiles": "repo-note:galusperes/hometiles",
     "galusperes/hometiles-bridge": "repo-note:galusperes/hometiles-bridge",
     "gamblor21/funcandle": "funcandle",
+    "gameday-scoreboard/gameday-scoreboard": "gameday-scoreboard",
     "gamemoddesignbr/gamemod_esp32-s2-s3_ps4_server_900u": "gamemod-esp32-s2-s3-ps4-server-900u",
     "gammatroniques/ticmeter": "ticmeter",
     "ganithpasindu/aura-pro": "aura-pro",
@@ -65647,6 +65686,7 @@
     "iz0kew/weatherstation2meshtastic": "weatherstation2meshtastic",
     "j15marti/stackchan-gpt": "stackchan-gpt",
     "jaapp/smart-grind-by-weight": "smart-grind-by-weight",
+    "jabla/esp32-zigbee-on-host": "repo-note:jabla/esp32-zigbee-on-host",
     "jabrena/juno": "juno",
     "jackbrennan-creator/ebook-reader-for-m5stack-core-2": "ebook-reader-for-m5stack-core-2",
     "jackra1n/rustberry-poe-monitor": "repo-note:jackra1n/rustberry-poe-monitor",
@@ -65750,6 +65790,7 @@
     "jimmcmillan/esp32flashmanager": "esp32flashmanager",
     "jimmcmillan/esp32thingplusflasher": "esp32thingplusflasher",
     "jimmyeao/thfha-v1.0a": "repo-note:jimmyeao/thfha-v1.0a",
+    "jinglenode/aerolink-adv": "aerolink-adv",
     "jister24/esp-sparkbot-chassis": "repo-note:jister24/esp-sparkbot-chassis",
     "jj1lfo/m5unified_cw_decoder": "m5unified-cw-decoder",
     "jjohnsen/esphome-altherma": "esphome-altherma",
@@ -68372,6 +68413,7 @@
     "purplxhazee/purplx-": "purplx",
     "putunanda/wican-id": "wican-id",
     "pwifi/pwifi.github.io": "pwifi-github-io",
+    "pwn3dp4nd4/fpv-pitscope": "repo-note:pwn3dp4nd4/fpv-pitscope",
     "pxd2/pxd2.github.io": "pxd2-github-io",
     "pyopower/pttlora": "pttlora",
     "pyzahl/loggingpm2.5wcircuitpython": "loggingpm2-5wcircuitpython",
