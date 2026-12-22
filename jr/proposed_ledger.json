@@ -5122,6 +5122,15 @@
       "status": "rejected",
       "timestamp": "2026-12-15T01:00:59.662961+00:00"
     },
+    "cardputer-classicalsde": {
+      "expires": "2026-12-29T15:00:59.892509+00:00",
+      "id": "cardputer-classicalsde",
+      "pr_ref": null,
+      "reason": "repo_unresolved: gh: No server is currently available to service your request. Sorry about that. ",
+      "repo": "rooneypinto/cardputer-classicalsde",
+      "status": "rejected",
+      "timestamp": "2026-12-22T15:00:59.892509+00:00"
+    },
     "cardputer-codex-companion": {
       "expires": "2027-01-14T21:01:00.006192+00:00",
       "id": "cardputer-codex-companion",
@@ -18130,14 +18139,14 @@
       "timestamp": "2026-12-19T07:00:59.795892+00:00"
     },
     "knobos": {
-      "expires": "2027-01-10T18:00:59.771209+00:00",
+      "expires": "2027-01-21T15:00:59.892509+00:00",
       "id": "knobos",
       "pr_ref": null,
-      "reason": "below_floor: 2 stars / 0 forks",
-      "repo": "automagicle/knobos",
-      "repo_id": 1353106237,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "openknobdisplay/knobos",
+      "repo_id": 1505301404,
       "status": "rejected",
-      "timestamp": "2026-12-11T18:00:59.771209+00:00"
+      "timestamp": "2026-12-22T15:00:59.892509+00:00"
     },
     "koebiyori": {
       "expired_at": "2026-10-12T22:00:11.743095+00:00",
@@ -57946,13 +57955,12 @@
       "timestamp": "2026-12-17T03:01:00.091131+00:00"
     },
     "spectra": {
-      "expired_at": "2026-12-22T06:01:00.424835+00:00",
-      "expires": "2026-12-22T06:00:34.928059+00:00",
+      "expires": "2027-01-21T15:00:59.892509+00:00",
       "id": "spectra",
       "pr_ref": null,
       "repo": "cattivole/spectra",
-      "status": "expired",
-      "timestamp": "2026-11-22T06:00:34.928059+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-22T15:00:59.892509+00:00"
     },
     "spectra6-eink-picture-frame": {
       "expires": "2027-01-15T20:00:59.900798+00:00",
@@ -68211,6 +68219,7 @@
     "openhop-dev/openhop_modem": "openhop-modem",
     "openhop-dev/openhop_repeater": "repo-note:openhop-dev/openhop_repeater",
     "openinvertergateway/openinvertergateway": "repo-note:openinvertergateway/openinvertergateway",
+    "openknobdisplay/knobos": "knobos",
     "openknx/oam-smarthomebridge": "oam-smarthomebridge",
     "openknx/oam-sonos": "oam-sonos",
     "openknx/ofm-shuttercontrollermodule": "ofm-shuttercontrollermodule",
@@ -68735,6 +68744,7 @@
     "ronron-gh/ai_stackchan2_devcam": "ai-stackchan2-devcam",
     "ronron-gh/ai_stackchan_ex": "ai-stackchan-ex",
     "roobeshwar2007-art/project-helicoptor": "project-helicoptor",
+    "rooneypinto/cardputer-classicalsde": "cardputer-classicalsde",
     "root-down-digital/pathshield": "repo-note:root-down-digital/pathshield",
     "roozea/esp32-captive-portal": "esp32-captive-portal",
     "ropg/heltec_esp32_lora_v3": "heltec-esp32-lora-v3",
