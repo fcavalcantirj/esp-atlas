@@ -16,8 +16,10 @@ Per branch, binding everything to ONE commit (TIP), exactly as RELAY v5 did, plu
      board (search/pam) = added data/boards/**/board.md + docs/demand/; every class but settle changes more than
      docs/demand/ and its queue candidate at TIP is validated (work_record.link's own gate, which R7 runs); and the
      demand guard's own R6 (scripts/demand_guard.py) holds from that merge base to TIP: every commit that touches
-     docs/demand/ has a `chore(demand):` subject, a clean merge of main not counted. A PR the guard must refuse is never
-     opened: no machine path closes one (2026-12-19: #2980 carried its validate write inside its fix(catalog) commit);
+     docs/demand/ has a `chore(demand):` subject, a clean merge of main not counted, and (the executor prompt's rule,
+     which R6 does not check) no commit but a merge that touches docs/demand/ changes anything else. A PR the guard must
+     refuse is never opened: no machine path closes one (2026-12-19: #2980 carried its validate write inside its
+     fix(catalog) commit);
   R4 in a throwaway worktree at TIP, with no tokens in the environment: scripts/validate.py and
      `jr/work_record.py check` pass;
   R5 push TIP (never --force, never main) and `git ls-remote` equals TIP;
@@ -129,7 +131,19 @@ def commit_problems(clone: Path, base: str, tip: str) -> list[str]:
         demand_guard._check_commits(clone, base, tip, problems, [])
     except demand_guard.Unreadable as e:
         problems.append(f"R6 unreadable: {e}")
-    return problems
+    return problems + mixed_demand_commits(clone, base, tip)
+
+
+def mixed_demand_commits(clone: Path, base: str, tip: str) -> list[str]:
+    """R3's commit shape, the executor prompt's rule the guard's R6 (subject only) does not check: a commit that
+    touches docs/demand/ holds nothing else; a merge is judged by R6 alone. [] when it holds."""
+    mixed = []
+    for row in _git(clone, "log", "--no-merges", "--format=%H%x1f%s", f"{base}..{tip}", "--", "docs/demand").splitlines():
+        sha, subject = row.split("\x1f", 1)
+        paths = _git(clone, "diff-tree", "--no-commit-id", "--name-only", "-r", sha).splitlines()
+        if any(p and not p.startswith("docs/demand/") for p in paths):
+            mixed.append(subject)
+    return [f"commit(s) touching docs/demand/ that also change other paths: {mixed[:3]}"] if mixed else []
 
 
 def path_problems(kind: str, changes: list[tuple[str, str]], receipt: dict) -> list[str]:

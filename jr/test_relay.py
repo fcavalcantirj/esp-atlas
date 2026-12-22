@@ -140,9 +140,9 @@ def _quote_link(wt, key, url, today):
     _write(wt, relay.RECEIPTS, _receipts([_row(key, rw.SOURCE_QUOTE, pr_url=url, **QUOTE)]))
 
 
-def _hygiene_branch(clone, *, mixed: bool):
+def _hygiene_branch(clone, *, mixed: bool, subject: str = "fix(catalog): feather quotes match cited pages"):
     """A quote-fix branch: the attempt stamp, then the record fix and the delegate's `validate` write, either in ONE
-    commit titled `fix(catalog):` (#2980's shape, 2026-12-19) or apart, the pair in its own `chore(demand):` commit."""
+    commit titled `subject` (#2980's shape, 2026-12-19) or apart, the pair in its own `chore(demand):` commit."""
     q = {"quote": {"id": "feather", "record": "data/boards/adafruit/feather/board.md"}}
     _g(clone, "checkout", "-q", "-b", rw.branch_for(QKEY), "origin/main")
     _write(clone, relay.RECEIPTS, _receipts([_row(QKEY, rw.SOURCE_QUOTE, **q)]))
@@ -152,7 +152,7 @@ def _hygiene_branch(clone, *, mixed: bool):
         _g(clone, "add", "-A"); _g(clone, "commit", "-qm", "fix(catalog): feather quotes match cited pages")
     _write(clone, relay.QUEUE, json.dumps({"version": 1, "candidates": {QKEY: _candidate(QKEY)}}, indent=1))
     _g(clone, "add", "-A")
-    _g(clone, "commit", "-qm", "fix(catalog): feather quotes match cited pages" if mixed else f"chore(demand): validate {QKEY}")
+    _g(clone, "commit", "-qm", subject if mixed else f"chore(demand): validate {QKEY}")
     _g(clone, "checkout", "-q", "--detach", "origin/main")
 
 
@@ -164,6 +164,19 @@ def test_a_branch_whose_demand_write_rides_in_another_commit_is_never_pushed(rep
     gh = FakeGh()
     with pytest.raises(relay.Defer, match=r"R6 commit\(s\) touching docs/demand without the chore\(demand\): subject: "
                                           r"\['fix\(catalog\): feather quotes match cited pages'\]"):
+        _relay(repo, QKEY, gh=gh, dry_run=dry_run, link=_quote_link)
+    assert _g(repo, "ls-remote", "origin", f"refs/heads/{rw.branch_for(QKEY)}") == ""
+    assert not [c for c in gh.calls if c[:2] == ("pr", "create")]
+
+
+@pytest.mark.parametrize("dry_run", [True, False])
+def test_a_demand_commit_that_also_carries_the_record_is_never_pushed(repo, dry_run):
+    # the guard's R6 judges only the subject, so the same mixed commit titled `chore(demand):` passes it; the executor
+    # prompt says a commit touching docs/demand/ holds nothing else and that the relay refuses any other shape
+    _hygiene_branch(repo, mixed=True, subject=f"chore(demand): validate {QKEY}")
+    gh = FakeGh()
+    with pytest.raises(relay.Defer, match=r"commit\(s\) touching docs/demand/ that also change other paths: "
+                                          r"\['chore\(demand\): validate " + QKEY + r"'\]"):
         _relay(repo, QKEY, gh=gh, dry_run=dry_run, link=_quote_link)
     assert _g(repo, "ls-remote", "origin", f"refs/heads/{rw.branch_for(QKEY)}") == ""
     assert not [c for c in gh.calls if c[:2] == ("pr", "create")]
