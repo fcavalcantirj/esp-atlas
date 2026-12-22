@@ -34,6 +34,11 @@ getting_started: https://docs.m5stack.com/en/core/AtomS3%20Lite
 images:
   photo: https://static-cdn.m5stack.com/resource/docs/products/core/AtomS3 Lite/img-dc6432b6-fd9b-4066-9a4d-49786503d1a3.webp
   pinout: https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/471/C124_PinMap_01.jpg
+download_mode:
+  mode: manual
+  steps: Connect the device to a computer via a USB Type-C data cable. Press and hold
+    the reset button until the internal green LED lights up, then release it. The
+    green LED turns off, indicating that the device has entered download mode
 sources:
 - field: '*'
   url: https://docs.m5stack.com/en/core/AtomS3%20Lite
@@ -50,6 +55,9 @@ sources:
 - field: images
   url: https://docs.m5stack.com/en/core/AtomS3%20Lite
   verified: '2026-09-11'
+- field: download_mode
+  url: https://docs.m5stack.com/en/core/AtomS3%20Lite
+  verified: '2026-12-22'
 ---
 
 # AtomS3-Lite
