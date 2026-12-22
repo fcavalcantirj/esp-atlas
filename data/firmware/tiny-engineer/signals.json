@@ -1,0 +1,82 @@
+{
+ "calls": 8,
+ "errors": 0,
+ "fetched": "2026-12-22",
+ "notes": [],
+ "ref": "main",
+ "repo": "jamro/tiny-engineer",
+ "resolved": {
+  "boards": [
+   "esp32-c3-devkitm-1"
+  ],
+  "socs": [
+   "esp32-c3"
+  ],
+  "unresolved": [
+   "Tiny Engineer",
+   "esp32-c3-devkitm-1"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "chipFamily": "ESP32-C3",
+    "release": "v0.3.0"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-c3",
+   "token": "Tiny Engineer",
+   "url": "https://github.com/jamro/tiny-engineer/releases/download/v0.3.0/manifest.json"
+  },
+  {
+   "extra": {
+    "env": "esp32-c3-devkitm-1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 17,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/jamro/tiny-engineer/blob/main/platformio.ini#L17"
+  },
+  {
+   "extra": {
+    "env": "ota",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 17,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/jamro/tiny-engineer/blob/main/platformio.ini#L17"
+  },
+  {
+   "extra": {
+    "env": "expression-demo",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 104,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/jamro/tiny-engineer/blob/main/platformio.ini#L104"
+  },
+  {
+   "extra": {
+    "env": "pcba-test",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 120,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/jamro/tiny-engineer/blob/main/platformio.ini#L120"
+  }
+ ]
+}
