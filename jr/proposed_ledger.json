@@ -4122,13 +4122,12 @@
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "bugcontroller": {
-      "expired_at": "2026-12-21T05:00:59.342400+00:00",
-      "expires": "2026-12-21T05:00:32.251837+00:00",
+      "expires": "2027-01-21T14:00:59.758374+00:00",
       "id": "bugcontroller",
       "pr_ref": null,
       "repo": "vkichline/bugcontroller",
-      "status": "expired",
-      "timestamp": "2026-11-21T05:00:32.251837+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-22T14:00:59.758374+00:00"
     },
     "bumper-car-controller": {
       "expires": "2027-01-10T19:01:00.639585+00:00",
@@ -15651,13 +15650,12 @@
       "timestamp": "2026-12-16T08:00:59.609747+00:00"
     },
     "greenpak-burner": {
-      "expired_at": "2026-12-21T05:00:59.342400+00:00",
-      "expires": "2026-12-21T05:00:32.251837+00:00",
+      "expires": "2027-01-21T14:00:59.758374+00:00",
       "id": "greenpak-burner",
       "pr_ref": null,
       "repo": "aoisaya/greenpak_burner",
-      "status": "expired",
-      "timestamp": "2026-11-21T05:00:32.251837+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-22T14:00:59.758374+00:00"
     },
     "grizzly-assistant-releases": {
       "expires": "2027-01-15T11:00:59.702543+00:00",
@@ -29565,6 +29563,14 @@
       "status": "merged",
       "timestamp": "2026-11-07T08:00:55.079521+00:00"
     },
+    "m5radiocontrol": {
+      "expires": "2027-01-21T14:00:59.758374+00:00",
+      "id": "m5radiocontrol",
+      "pr_ref": null,
+      "repo": "hshin-git/m5radiocontrol",
+      "status": "seen",
+      "timestamp": "2026-12-22T14:00:59.758374+00:00"
+    },
     "m5rally": {
       "expires": "2027-01-14T09:00:59.987585+00:00",
       "id": "m5rally",
@@ -30475,6 +30481,14 @@
       "repo_id": 526433894,
       "status": "rejected",
       "timestamp": "2026-12-16T00:00:59.663304+00:00"
+    },
+    "m5stickclock": {
+      "expires": "2027-01-21T14:00:59.758374+00:00",
+      "id": "m5stickclock",
+      "pr_ref": null,
+      "repo": "arkwnet/m5stickclock",
+      "status": "seen",
+      "timestamp": "2026-12-22T14:00:59.758374+00:00"
     },
     "m5stickcoscilloscope": {
       "expires": "2027-02-15T19:01:00.676350+00:00",
@@ -37675,6 +37689,14 @@
       "repo_id": 1376914529,
       "status": "rejected",
       "timestamp": "2026-12-16T11:00:59.702543+00:00"
+    },
+    "ranger": {
+      "expires": "2027-01-21T14:00:59.758374+00:00",
+      "id": "ranger",
+      "pr_ref": null,
+      "repo": "frameworklabs/ranger",
+      "status": "seen",
+      "timestamp": "2026-12-22T14:00:59.758374+00:00"
     },
     "raspyjack": {
       "expires": "2027-01-15T02:01:00.431271+00:00",
@@ -49461,14 +49483,13 @@
       "timestamp": "2026-12-01T21:00:33.295955+00:00"
     },
     "repo-note:prashantkamdar/m5stickcplus.fakewinxp": {
-      "expired_at": "2026-12-21T05:00:59.342400+00:00",
-      "expires": "2026-12-21T05:00:32.251837+00:00",
+      "expires": "2027-01-21T14:00:59.758374+00:00",
       "id": "repo-note:prashantkamdar/m5stickcplus.fakewinxp",
       "pr_ref": null,
       "reason": "ambiguous_board: names m5stick-c, m5stick-cplus",
       "repo": "prashantkamdar/m5stickcplus.fakewinxp",
-      "status": "expired",
-      "timestamp": "2026-11-21T05:00:32.251837+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-22T14:00:59.758374+00:00"
     },
     "repo-note:prashantkamdar/m5stickcplus.internet_radio": {
       "expired_at": "2026-12-19T05:00:59.722644+00:00",
@@ -53674,14 +53695,13 @@
       "timestamp": "2026-12-17T19:01:00.676350+00:00"
     },
     "repo-note:tuupola/bm8563": {
-      "expired_at": "2026-12-19T05:00:59.722644+00:00",
-      "expires": "2026-12-19T05:00:32.307897+00:00",
+      "expires": "2027-01-21T14:00:59.758374+00:00",
       "id": "repo-note:tuupola/bm8563",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "tuupola/bm8563",
-      "status": "expired",
-      "timestamp": "2026-11-19T05:00:32.307897+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-22T14:00:59.758374+00:00"
     },
     "repo-note:tuupola/esp_effects": {
       "expires": "2026-12-25T21:00:33.420028+00:00",
@@ -54818,14 +54838,13 @@
       "timestamp": "2026-12-17T19:01:00.676350+00:00"
     },
     "repo-note:yonmas/smartmetermonitor_m5stack": {
-      "expired_at": "2026-12-19T05:00:59.722644+00:00",
-      "expires": "2026-12-19T05:00:32.307897+00:00",
+      "expires": "2027-01-21T14:00:59.758374+00:00",
       "id": "repo-note:yonmas/smartmetermonitor_m5stack",
       "pr_ref": null,
-      "reason": "no_board_evidence: no catalogued device named",
+      "reason": "ambiguous_board: names m5stick-c, m5stick-cplus",
       "repo": "yonmas/smartmetermonitor_m5stack",
-      "status": "expired",
-      "timestamp": "2026-11-19T05:00:32.307897+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-22T14:00:59.758374+00:00"
     },
     "repo-note:yubox-node-org/yubox-sampleproject-skeleton": {
       "expired_at": "2026-12-22T04:00:59.730396+00:00",
@@ -54838,24 +54857,22 @@
       "timestamp": "2026-11-22T04:00:33.436471+00:00"
     },
     "repo-note:yushin-ito/m5battery": {
-      "expired_at": "2026-12-21T05:00:59.342400+00:00",
-      "expires": "2026-12-21T05:00:32.251837+00:00",
+      "expires": "2027-01-21T14:00:59.758374+00:00",
       "id": "repo-note:yushin-ito/m5battery",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "yushin-ito/m5battery",
-      "status": "expired",
-      "timestamp": "2026-11-21T05:00:32.251837+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-22T14:00:59.758374+00:00"
     },
     "repo-note:yushin-ito/m5clock": {
-      "expired_at": "2026-12-19T05:00:59.722644+00:00",
-      "expires": "2026-12-19T05:00:32.307897+00:00",
+      "expires": "2027-01-21T14:00:59.758374+00:00",
       "id": "repo-note:yushin-ito/m5clock",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "yushin-ito/m5clock",
-      "status": "expired",
-      "timestamp": "2026-11-19T05:00:32.307897+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-22T14:00:59.758374+00:00"
     },
     "repo-note:yushin-ito/m5textscroll": {
       "expired_at": "2026-12-21T05:00:59.342400+00:00",
@@ -60284,8 +60301,8 @@
       "pr_ref": null,
       "repo": "jamro/tiny-engineer",
       "repo_id": 1341986504,
-      "status": "proposed",
-      "timestamp": "2026-12-22T13:00:59.973864+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-22T14:00:59.758374+00:00"
     },
     "tiny-journal": {
       "id": "tiny-journal",
@@ -63921,7 +63938,7 @@
     "arkhipenko/esp32-mjpeg-multiclient-espcam-drivers": "repo-note:arkhipenko/esp32-mjpeg-multiclient-espcam-drivers",
     "arkhipenko/taskscheduler": "repo-note:arkhipenko/taskscheduler",
     "arkwnet/cruconmate": "cruconmate",
-    "arkwnet/m5stickclock": "repo-note:arkwnet/m5stickclock",
+    "arkwnet/m5stickclock": "m5stickclock",
     "arm-software/cloud-iot-core-kit-examples": "repo-note:arm-software/cloud-iot-core-kit-examples",
     "armccoy/macropad-rp2040-hotkeys": "repo-note:armccoy/macropad-rp2040-hotkeys",
     "armel/breakoutatoms3": "breakoutatoms3",
@@ -65204,7 +65221,7 @@
     "fra-222/opensailingrc-display": "opensailingrc-display",
     "fra-222/opensailingrc-joystick-v2": "opensailingrc-joystick-v2",
     "frameos/frameos": "repo-note:frameos/frameos",
-    "frameworklabs/ranger": "repo-note:frameworklabs/ranger",
+    "frameworklabs/ranger": "ranger",
     "francesco-di-maggio/tesi": "tesi",
     "francescopace/espectre": "repo-note:francescopace/espectre",
     "francis94c/esp-partition-gui": "repo-note:francis94c/esp-partition-gui",
@@ -65592,7 +65609,7 @@
     "hsfl/cubesat-spe": "cubesat-spe",
     "hsgarcia22/m5-mousejiggler": "m5-mousejiggler",
     "hshin-git/gyrom5": "gyrom5",
-    "hshin-git/m5radiocontrol": "repo-note:hshin-git/m5radiocontrol",
+    "hshin-git/m5radiocontrol": "m5radiocontrol",
     "htotoo/esp32-portapack": "esp32-portapack",
     "http:/": "http:/",
     "https:/": "https:/",
