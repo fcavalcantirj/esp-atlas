@@ -5251,11 +5251,13 @@
    "key": "universe-c6759ba91a73643267e335ed",
    "branch": "jr/research-universe-c6759ba91a73643267e335ed",
    "term": "Espressif ESP32-C2-DevKitM-1",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-22",
    "source": "board_universe",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3072"
+   ],
    "universe": {
     "lead": {
      "source_key": "pioarduino:esp32-c2-devkitm-1",
@@ -5320,7 +5322,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-22",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3072"
   },
   {
    "key": "universe-3cb33a992f80041e2fed78b1",
