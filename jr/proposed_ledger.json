@@ -1497,11 +1497,12 @@
       "timestamp": "2026-12-16T13:00:59.856103+00:00"
     },
     "antievilportal": {
+      "expired_at": "2026-12-22T05:00:59.664973+00:00",
       "expires": "2026-12-22T05:00:34.103182+00:00",
       "id": "antievilportal",
       "pr_ref": null,
       "repo": "sonys9/antievilportal",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "antihunter": {
@@ -3045,11 +3046,12 @@
       "timestamp": "2026-12-15T10:00:59.880959+00:00"
     },
     "beetlec-html-mod": {
+      "expired_at": "2026-12-22T05:00:59.664973+00:00",
       "expires": "2026-12-22T05:00:34.103182+00:00",
       "id": "beetlec-html-mod",
       "pr_ref": null,
       "repo": "tkomde/beetlec-html-mod",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "benchtop": {
@@ -4102,11 +4104,12 @@
       "timestamp": "2026-12-11T11:00:59.446634+00:00"
     },
     "bugc": {
+      "expired_at": "2026-12-22T05:00:59.664973+00:00",
       "expires": "2026-12-22T05:00:34.103182+00:00",
       "id": "bugc",
       "pr_ref": null,
       "repo": "vkichline/bugc",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "bugcontroller": {
@@ -8285,11 +8288,12 @@
       "timestamp": "2026-12-04T23:00:56.912411+00:00"
     },
     "delight": {
+      "expired_at": "2026-12-22T05:00:59.664973+00:00",
       "expires": "2026-12-22T05:00:34.103182+00:00",
       "id": "delight",
       "pr_ref": null,
       "repo": "jamestiotio/delight",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "demo-flasher": {
@@ -8866,6 +8870,16 @@
       "status": "rejected",
       "timestamp": "2026-12-14T06:01:01.092176+00:00"
     },
+    "dougfoster-ghost-rover": {
+      "expires": "2027-01-21T05:00:59.664973+00:00",
+      "id": "dougfoster-ghost-rover",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "doug-foster/dougfoster_ghost_rover",
+      "repo_id": 1119089850,
+      "status": "rejected",
+      "timestamp": "2026-12-22T05:00:59.664973+00:00"
+    },
     "doutor-vpd": {
       "id": "doutor-vpd",
       "pr_ref": "#1630",
@@ -9054,6 +9068,16 @@
       "repo_id": 1286603307,
       "status": "rejected",
       "timestamp": "2026-12-11T18:00:59.771209+00:00"
+    },
+    "dylansproject2": {
+      "expires": "2027-01-21T05:00:59.664973+00:00",
+      "id": "dylansproject2",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "engt102-04-fall2026/dylansproject2",
+      "repo_id": 1465805751,
+      "status": "rejected",
+      "timestamp": "2026-12-22T05:00:59.664973+00:00"
     },
     "e-reader": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -14352,6 +14376,16 @@
       "status": "rejected",
       "timestamp": "2026-12-20T23:00:59.738325+00:00"
     },
+    "flightdatarecorder": {
+      "expires": "2027-01-21T05:00:59.664973+00:00",
+      "id": "flightdatarecorder",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "nicholasding/flightdatarecorder",
+      "repo_id": 953567685,
+      "status": "rejected",
+      "timestamp": "2026-12-22T05:00:59.664973+00:00"
+    },
     "flightdesk": {
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "flightdesk",
@@ -14941,6 +14975,16 @@
       "repo_id": 891646695,
       "status": "rejected",
       "timestamp": "2026-12-11T10:00:59.701279+00:00"
+    },
+    "gaggiuino-github-io": {
+      "expires": "2027-01-21T05:00:59.664973+00:00",
+      "id": "gaggiuino-github-io",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "gaggiuino/gaggiuino.github.io",
+      "repo_id": 514606117,
+      "status": "rejected",
+      "timestamp": "2026-12-22T05:00:59.664973+00:00"
     },
     "galaga-cardputer": {
       "expires": "2027-01-13T16:00:59.732032+00:00",
@@ -16148,8 +16192,8 @@
       "pr_ref": null,
       "repo": "tech1k/helloesp",
       "repo_id": 508074411,
-      "status": "proposed",
-      "timestamp": "2026-12-22T04:00:59.730396+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-22T05:00:59.664973+00:00"
     },
     "helloworld-m5stack-papers3-m5papers3": {
       "expires": "2027-01-14T07:01:00.119569+00:00",
@@ -27510,6 +27554,16 @@
       "status": "rejected",
       "timestamp": "2026-12-14T17:00:59.757632+00:00"
     },
+    "loranger": {
+      "expires": "2027-01-21T05:00:59.664973+00:00",
+      "id": "loranger",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "kj7nye/loranger",
+      "repo_id": 1131972201,
+      "status": "rejected",
+      "timestamp": "2026-12-22T05:00:59.664973+00:00"
+    },
     "lorarylr999": {
       "expires": "2027-01-11T11:01:00.254038+00:00",
       "id": "lorarylr999",
@@ -30445,11 +30499,12 @@
       "timestamp": "2026-11-22T21:02:52+00:00"
     },
     "m5stickcuartudpbridge": {
+      "expired_at": "2026-12-22T05:00:59.664973+00:00",
       "expires": "2026-12-22T05:00:34.103182+00:00",
       "id": "m5stickcuartudpbridge",
       "pr_ref": null,
       "repo": "eiichiroito/m5stickcuartudpbridge",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "m5stickradio": {
@@ -30842,11 +30897,12 @@
       "timestamp": "2026-12-15T19:01:00.732287+00:00"
     },
     "m5webassembly": {
+      "expired_at": "2026-12-22T05:00:59.664973+00:00",
       "expires": "2026-12-22T05:00:34.103182+00:00",
       "id": "m5webassembly",
       "pr_ref": null,
       "repo": "realhidden/m5webassembly",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "m5wsjtx": {
@@ -34473,6 +34529,16 @@
       "repo_id": 68460326,
       "status": "merged",
       "timestamp": "2026-09-10T03:00:54.680157+00:00"
+    },
+    "openprinttag-weigh-station": {
+      "expires": "2027-01-21T05:00:59.664973+00:00",
+      "id": "openprinttag-weigh-station",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "normsohl/openprinttag-weigh-station",
+      "repo_id": 1274996033,
+      "status": "rejected",
+      "timestamp": "2026-12-22T05:00:59.664973+00:00"
     },
     "openprofalux": {
       "expires": "2027-01-14T01:00:59.662961+00:00",
@@ -48261,12 +48327,13 @@
       "timestamp": "2026-12-20T20:00:59.738773+00:00"
     },
     "repo-note:nunawa/stick-lightmeter": {
+      "expired_at": "2026-12-22T05:00:59.664973+00:00",
       "expires": "2026-12-22T05:00:34.103182+00:00",
       "id": "repo-note:nunawa/stick-lightmeter",
       "pr_ref": null,
       "reason": "ambiguous_board: names m5stick-c, m5stick-cplus",
       "repo": "nunawa/stick-lightmeter",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "repo-note:nuss171201/automated_ros2": {
@@ -54668,12 +54735,13 @@
       "timestamp": "2026-11-21T05:00:32.251837+00:00"
     },
     "repo-note:yushin-ito/m5timer": {
+      "expired_at": "2026-12-22T05:00:59.664973+00:00",
       "expires": "2026-12-22T05:00:34.103182+00:00",
       "id": "repo-note:yushin-ito/m5timer",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "yushin-ito/m5timer",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "repo-note:yuvalbloch/esp32-library-compatibility": {
@@ -56669,8 +56737,8 @@
       "pr_ref": null,
       "repo": "b0z0dcl0wn/signalsweep",
       "repo_id": 1356750253,
-      "status": "proposed",
-      "timestamp": "2026-12-22T04:00:59.730396+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-22T05:00:59.664973+00:00"
     },
     "sigurdos-tdeck": {
       "evidence_url": "https://github.com/hermes-gadget/SigurdOS-tdeck",
@@ -62282,11 +62350,12 @@
       "timestamp": "2026-12-16T10:00:59.987732+00:00"
     },
     "wisun-arduino": {
+      "expired_at": "2026-12-22T05:00:59.664973+00:00",
       "expires": "2026-12-22T05:00:34.103182+00:00",
       "id": "wisun-arduino",
       "pr_ref": null,
       "repo": "rin-ofumi/wisun_arduino",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-22T05:00:34.103182+00:00"
     },
     "wiview": {
@@ -64596,6 +64665,7 @@
     "dottorconti/dottorconti.github.io": "dottorconti-github-io",
     "doubarry-dev/environmental-measuring-box": "repo-note:doubarry-dev/environmental-measuring-box",
     "doudar/smartspin2k": "repo-note:doudar/smartspin2k",
+    "doug-foster/dougfoster_ghost_rover": "dougfoster-ghost-rover",
     "dougborg/airhound": "airhound",
     "dougcalobrisi/m0601-rs": "repo-note:dougcalobrisi/m0601-rs",
     "douglasck42/teensy-motivator": "teensy-motivator",
@@ -64748,6 +64818,7 @@
     "engineer2031/nm": "nm",
     "engmung/patternflow": "patternflow",
     "engneer-hamachan/area512": "area512",
+    "engt102-04-fall2026/dylansproject2": "dylansproject2",
     "enjoyneering/dfplayer": "repo-note:enjoyneering/dfplayer",
     "eno0419/ai-passport-study-pet": "repo-note:eno0419/ai-passport-study-pet",
     "enricoporcine154/esp32-c3-laser-engraver": "repo-note:enricoporcine154/esp32-c3-laser-engraver",
@@ -65019,6 +65090,7 @@
     "gabemx5/esp32-c3-semaphore": "esp32-c3-semaphore",
     "gabrielprat/jellyfin-ambilight": "repo-note:gabrielprat/jellyfin-ambilight",
     "gadathegod/mantraplayer-lolin": "repo-note:gadathegod/mantraplayer-lolin",
+    "gaggiuino/gaggiuino.github.io": "gaggiuino-github-io",
     "gahingwoo/cyd-stream-deck": "cyd-stream-deck",
     "gallaugher/c02-sensor-scd40-with-feather-esp32-s3-reverse-tft": "c02-sensor-scd40-with-feather-esp32-s3-r",
     "galusperes/hometiles": "repo-note:galusperes/hometiles",
@@ -65919,6 +65991,7 @@
     "kiwibryn/seeedlorae5lorawan-tinyclr": "repo-note:kiwibryn/seeedlorae5lorawan-tinyclr",
     "kiwibryn/sensirionsht20-netcore": "repo-note:kiwibryn/sensirionsht20-netcore",
     "kiwibryn/sx127x-netcore": "repo-note:kiwibryn/sx127x-netcore",
+    "kj7nye/loranger": "loranger",
     "kkq-kkq/m5stickc-audiospectrum": "m5stickc-audiospectrum",
     "klamann/raspi-poe-mon": "repo-note:klamann/raspi-poe-mon",
     "klaus-liebler/ampelkreuzung": "ampelkreuzung",
@@ -67782,6 +67855,7 @@
     "nhtranngoc/mk3-controls": "mk3-controls",
     "ni5arga/protestchat": "repo-note:ni5arga/protestchat",
     "nicell/inklink": "repo-note:nicell/inklink",
+    "nicholasding/flightdatarecorder": "flightdatarecorder",
     "nickoscope/in9-spectrum-analyzer": "in9-spectrum-analyzer",
     "nickrehm/drehmflight": "repo-note:nickrehm/drehmflight",
     "nickz1969/espdisplay": "espdisplay",
@@ -67861,6 +67935,7 @@
     "nopnop2002/esp-idf-sx126x": "repo-note:nopnop2002/esp-idf-sx126x",
     "nopnop2002/esp-idf-ultrasonic": "esp-idf-ultrasonic",
     "norbert-walter/windsensor_yachta": "windsensor-yachta",
+    "normsohl/openprinttag-weigh-station": "openprinttag-weigh-station",
     "northstrix/esp32-cheap-yellow-display-electronic-shelf-label-with-google-firebase": "esp32-cheap-yellow-display-electronic-sh",
     "notef-neighbor/musedive-iphone": "musedive-iphone",
     "nothans/iot-debugger": "repo-note:nothans/iot-debugger",

@@ -1,0 +1,68 @@
+{
+ "calls": 8,
+ "errors": 0,
+ "fetched": "2026-12-22",
+ "notes": [
+  "latest release v1.3 has no binaries; read v1.0 instead"
+ ],
+ "ref": "master",
+ "repo": "Tech1k/helloesp",
+ "resolved": {
+  "boards": [
+   "esp32-doit-devkit-v1"
+  ],
+  "socs": [],
+  "unresolved": [
+   "desktop",
+   "javascript",
+   "mobile"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "esp32doit-devkit-v1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 3,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32doit-devkit-v1",
+   "url": "https://github.com/Tech1k/helloesp/blob/master/platformio.ini#L3"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/codeql.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "javascript",
+   "url": "https://github.com/Tech1k/helloesp/blob/master/.github/workflows/codeql.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/lighthouse.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "desktop",
+   "url": "https://github.com/Tech1k/helloesp/blob/master/.github/workflows/lighthouse.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/lighthouse.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "mobile",
+   "url": "https://github.com/Tech1k/helloesp/blob/master/.github/workflows/lighthouse.yml"
+  }
+ ]
+}

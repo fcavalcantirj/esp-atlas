@@ -6,12 +6,16 @@ url: https://github.com/B0z0dcl0wn/SignalSweep
 category: multi
 socs:
 - esp32-c5
+- esp32-s3
 sources:
 - field: '*'
   url: https://github.com/B0z0dcl0wn/SignalSweep
   verified: '2026-12-22'
 - field: popularity
   url: https://github.com/B0z0dcl0wn/SignalSweep
+  verified: '2026-12-22'
+- field: socs
+  url: https://github.com/B0z0dcl0wn/SignalSweep/releases/download/v0.14.0/manifest.json
   verified: '2026-12-22'
 maintainer: b0z0dcl0wn
 popularity:
