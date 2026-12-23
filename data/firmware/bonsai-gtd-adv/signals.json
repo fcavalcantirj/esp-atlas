@@ -1,0 +1,66 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-23",
+ "notes": [],
+ "ref": "main",
+ "repo": "sipjjeo/bonsai-gtd-adv",
+ "resolved": {
+  "boards": [],
+  "socs": [
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "bonsai-gtd-cardputer-v11-app",
+   "bonsai-gtd-cardputer-v11-full",
+   "full"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "bonsai-gtd-adv-v1.1.0-full.bin",
+    "release": "v1.1.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "full",
+   "url": "https://github.com/sipjjeo/bonsai-gtd-adv/releases/download/v1.1.0/bonsai-gtd-adv-v1.1.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "bonsai-gtd-cardputer-v11-app.bin",
+    "release": "v1.1.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bonsai-gtd-cardputer-v11-app",
+   "url": "https://github.com/sipjjeo/bonsai-gtd-adv/releases/download/v1.1.0/bonsai-gtd-cardputer-v11-app.bin"
+  },
+  {
+   "extra": {
+    "asset": "bonsai-gtd-cardputer-v11-full.bin",
+    "release": "v1.1.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "bonsai-gtd-cardputer-v11-full",
+   "url": "https://github.com/sipjjeo/bonsai-gtd-adv/releases/download/v1.1.0/bonsai-gtd-cardputer-v11-full.bin"
+  },
+  {
+   "extra": {},
+   "kind": "idf",
+   "line": 2,
+   "rank": 4,
+   "soc": "esp32-s3",
+   "token": "esp32s3",
+   "url": "https://github.com/sipjjeo/bonsai-gtd-adv/blob/main/sdkconfig.defaults#L2"
+  }
+ ]
+}

@@ -8402,6 +8402,16 @@
       "status": "rejected",
       "timestamp": "2026-12-12T01:00:59.728739+00:00"
     },
+    "deskbuddy": {
+      "expires": "2027-01-22T05:00:59.665225+00:00",
+      "id": "deskbuddy",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "newmedia/deskbuddy",
+      "repo_id": 1421175539,
+      "status": "rejected",
+      "timestamp": "2026-12-23T05:00:59.665225+00:00"
+    },
     "deskclock-cardputer": {
       "expires": "2027-01-13T15:00:59.734925+00:00",
       "id": "deskclock-cardputer",
@@ -27402,6 +27412,16 @@
       "repo": "saturnsvoid/lilystrike",
       "status": "seen",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
+    },
+    "lin-bus-adapter": {
+      "expires": "2027-01-22T05:00:59.665225+00:00",
+      "id": "lin-bus-adapter",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "rajiva35/lin-bus-adapter",
+      "repo_id": 1454976172,
+      "status": "rejected",
+      "timestamp": "2026-12-23T05:00:59.665225+00:00"
     },
     "liner": {
       "expired_at": "2026-11-08T21:00:55.166276+00:00",
@@ -68278,6 +68298,7 @@
     "new-kringster/pantry_tracker_code": "pantry-tracker-code",
     "new-kringster/tab5spotify": "tab5spotify",
     "newam/stm32wl-unlock": "repo-note:newam/stm32wl-unlock",
+    "newmedia/deskbuddy": "deskbuddy",
     "nexodevlab/amstradcpc464cardputeradv": "amstradcpc464cardputeradv",
     "nexodevlab/gameboycardputeradv": "gameboycardputeradv",
     "nexodevlab/spectrum48kcardputeradv": "spectrum48kcardputeradv",
@@ -68797,6 +68818,7 @@
     "raibisch/m5isobusvt": "m5isobusvt",
     "raimundsch/sht45-installer": "sht45-installer",
     "rainy214-lang/podcast-player": "podcast-player",
+    "rajiva35/lin-bus-adapter": "lin-bus-adapter",
     "rajkumaar23/puck-key": "puck-key",
     "rakanabdullah77/rak2": "rak2",
     "rakesh2109/ids_data_collection": "ids-data-collection",
