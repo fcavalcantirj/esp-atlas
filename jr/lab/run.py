@@ -16,8 +16,9 @@ One item = (recipe, board, version, asset URL, sha256, offset). For a board list
      again (then parking goes back once more); otherwise `inconclusive`. A lab failure is never a verdict;
   6. write docs/lab/<board>/<recipe>/<run>.log (the only log kept for that recipe and board) and result.json; delete
      every downloaded .bin, whatever happened. Each capture is judged as the log keeps it (`evidence`: redacted, a
-     console line reading as the capture separator escaped, capped at CAPTURE_CAP with a marker), so main's check_lab
-     re-judges the very text the verdict came from, and two capped captures always fit LOG_CAP.
+     console line reading as the capture separator escaped, capped at CAPTURE_CAP with a marker followed by the cut
+     part's lines the verdict reads), so main's check_lab re-judges the very text the verdict came from, and two capped
+     captures always fit LOG_CAP.
 
 A composed item (`compose: "parking"`: an app-only release on a board whose entry has `compose_apps`; SPEC-coverage-
 verification.md, amendment 2026-12-14) is flashed as `parking[0:slot] + app` at 0x0, once esp_image.compose proves the
@@ -71,6 +72,10 @@ TRUNCATED = b"\n[truncated by the lab]\n"
 # Two captures and the header always fit LOG_CAP: 5 fixed lines, the `# composed` line and two usb blocks of at most
 # 120 s (boards.py's capture_seconds cap) at one ~36-byte line a second stay under 12 KiB.
 CAPTURE_CAP = 26 * 1024
+# A capped capture keeps, after its marker, the cut part's lines the verdict reads (`_verdict_lines`): at most
+# LOOP_RESETS `rst:` lines and one line per panic or image error, each clipped to KEPT_LINE_BYTES.
+KEPT_LINE_BYTES = 160
+KEPT_RESERVE = 3 * 1024
 SEPARATOR_LINE = re.compile(r"(?m)^# --- capture ---$")
 FLASH_TIMEOUT = 300
 PORT_WAIT_SECONDS = 10
@@ -92,14 +97,41 @@ def redact(text: str) -> str:
     return text
 
 
+def _clip(line: str) -> str:
+    return line.encode("utf-8", "replace")[:KEPT_LINE_BYTES].decode("utf-8", "ignore")
+
+
+def _verdict_lines(head: str, rest: str) -> list[str]:
+    """The lines of a capture's cut part that the verdict reads and its kept head lacks: `rst:` lines until the
+    whole holds LOOP_RESETS, and for each panic or image error the head does not name, its first line (from just
+    before the words, after a `… ` that no `rst:` match can start)."""
+    need = max(0, verdict.LOOP_RESETS - len(verdict.RST.findall(head)))
+    missing = [s for s in verdict.PANIC + verdict.IMAGE_ERRORS if s not in head]
+    kept = []
+    for line in rest.split("\n"):
+        if need and verdict.RST.match(line):
+            kept.append(_clip(line))
+            need -= 1
+        for s in [s for s in missing if s in line]:
+            if not any(s in k for k in kept):
+                kept.append(_clip("… " + line[max(0, line.index(s) - 20):]))
+            missing.remove(s)
+    return kept
+
+
 def evidence(text: str | None) -> str:
     """A capture as the log keeps it and the lab judges it: redacted, a console line that reads as the capture
-    separator escaped (only the runner starts a capture section), and capped at CAPTURE_CAP bytes with a marker."""
+    separator escaped (only the runner starts a capture section), and capped at CAPTURE_CAP bytes: its whole lines
+    up to the cap, the marker, then the cut part's lines the verdict reads (`_verdict_lines`), so a panic, an image
+    error or a boot loop past the cap still decides the verdict."""
     text = SEPARATOR_LINE.sub(lambda m: m.group(0) + " [printed by the board]", redact(text or ""))
     data = text.encode("utf-8", "replace")
     if len(data) <= CAPTURE_CAP:
         return text
-    return data[:CAPTURE_CAP - len(TRUNCATED)].decode("utf-8", "ignore") + TRUNCATED.decode()
+    cut = data.rfind(b"\n", 0, CAPTURE_CAP - len(TRUNCATED) - KEPT_RESERVE) + 1
+    head = data[:cut].decode("utf-8", "ignore")
+    kept = _verdict_lines(head, data[cut:].decode("utf-8", "ignore"))
+    return head + TRUNCATED.decode() + "".join(f"{ln}\n" for ln in kept)
 
 
 class Lab:
@@ -394,7 +426,10 @@ class RealEffects:
         while True:
             now = time.monotonic() - start
             if nxt <= now <= seconds:                                # a late wake-up past the window is no sample of it
-                samples.append((now, self.usb(serial)))
+                dev = self.usb(serial)
+                at = time.monotonic() - start                        # stamped once read: never earlier than it saw
+                if at <= seconds:
+                    samples.append((at, dev))
                 nxt += USB_SAMPLE_SECONDS
             if now >= seconds:
                 break

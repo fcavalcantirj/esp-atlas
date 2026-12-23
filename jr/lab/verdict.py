@@ -20,6 +20,7 @@ block at USB_SAMPLE_SECONDS over the claimed window counts, and only its samples
 from __future__ import annotations
 
 import re
+from decimal import ROUND_CEILING, Decimal
 
 BOOTS, BROKEN_SIGNAL, INCONCLUSIVE = "boots", "broken_signal", "inconclusive"
 MAX_BOOT_RESETS = 2
@@ -69,12 +70,20 @@ def _dev_text(dev) -> str:
     return "absent" if dev is None else f"{dev[0]}:{dev[1]} devnum {int(dev[2])}"
 
 
+def _stamp(t) -> str:
+    """Seconds rounded UP to the millisecond, shortest form (2.0, 10.04, 10.001): read back, a stamp is never
+    earlier than its sample, so rounding cannot bring a sighting inside USB_BOOT_SECONDS."""
+    ms = Decimal(float(t)).quantize(Decimal("0.001"), rounding=ROUND_CEILING)
+    text = f"{ms:f}".rstrip("0")
+    return text + "0" if text.endswith(".") else text
+
+
 def usb_block(before, samples: list, *, every: float, window: int) -> list[str]:
     """The log header's USB lines: the board's USB device before the flash, then each sample (seconds since the
     flash, (vid, pid, devnum) or None when no device carries the board's serial). The count is declared, so nothing
     printed after the block can extend it."""
     return ([f"# usb before {_dev_text(before)}", f"# usb samples {len(samples)} every {every:.1f}s for {int(window)}s"]
-            + [f"# usb t={t:.1f} {_dev_text(dev)}" for t, dev in samples])
+            + [f"# usb t={_stamp(t)} {_dev_text(dev)}" for t, dev in samples])
 
 
 def _parse_dev(m, at: int):

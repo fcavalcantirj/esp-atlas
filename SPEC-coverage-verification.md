@@ -186,6 +186,8 @@ refused `app_only` for that reason. This section says how the lab tests them wit
     before it, is a re-enumeration. An absent sample, or a `devnum` change, is a disconnect.
   - **Why it is unforgeable.** The first block in the log is the one read, and its line count is declared, so nothing
     the firmware prints can add a line to it.
+  - **Stamps.** A sample is stamped once its read is done and written rounded up to the millisecond, so no stamp is
+    earlier than what it saw and rounding never brings a sighting inside the 10 s deadline.
 - **Recovery.** The reset-ladder rung `touch_1200` is aimed at the board's USB serial, not at its by-id name:
   1. The lab opens the port that carries the serial now (the app's own CDC port after a takeover) at 1200 baud with DTR
      and RTS released, then closes it. A protocol error while the board resets mid-call counts as the touch.
@@ -194,12 +196,14 @@ refused `app_only` for that reason. This section says how the lab tests them wit
 
   Before parking is restored, a board whose by-id port is gone walks its ladder first.
 - **One strand per image, never a loop.** An item after which parking could not be restored is parked at once and named
-  in the strand reason. Without that, `PARK_AFTER` would run it twice.
+  in the strand reason. Without that, `PARK_AFTER` would run it twice. The image is the board and the app's sha256,
+  whatever recipe names those bytes.
 - **The board restores itself after the person's step.** A board stranded with that reason ("left the board without
   its parking image") has its parking image written back by the stranded canary: the reset ladder, the flash, the
   capture. The canary does this only after the backup and parking-image checks pass, then judges the canary as usual.
-  It flashes at most once an hour per board (`restore_tried` in the runner's state), which bounds flash wear at a
-  15-minute pass. A board stranded for any other reason keeps the reset-and-capture canary and is never flashed by it.
+  It flashes at most once an hour per board (`restore_tried` in the runner's state, stamped when the restore is tried),
+  which bounds flash wear at a 15-minute pass. A board stranded for any other reason keeps the reset-and-capture
+  canary and is never flashed by it.
 - **Residue, stated plainly.** An app that disables the USB-Serial/JTAG and ignores the touch needs a person. Espressif
   says download mode then needs GPIO0 low plus a reset. The Cardputer-ADV brings out neither G0 nor EN on a header: power
   off, hold G0, connect. The nudge for that strand says: "hold G0 while plugging the board in; the lab writes its

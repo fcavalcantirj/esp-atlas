@@ -57,10 +57,16 @@ def next_item(queue: list, boards: dict, *, present: set, in_flight: set, state:
             continue
         if item["recipe"] in in_flight or item["sha256"] in (parked.get(item["recipe"]), published.get(item["recipe"])):
             continue
-        if f"{item['recipe']}@{item['sha256']}" in (state.get("stranded_images") or []):
+        if stranded_image(item) in (state.get("stranded_images") or []):
             continue
         return item, b
     return None
+
+
+def stranded_image(item: dict) -> str:
+    """The one-strand key: the board and the image's digest, whatever recipe names those bytes (two recipes of one
+    board may ship the same app, and the lab composes it into that board's one parking image)."""
+    return f"{item['board']}@{item['sha256']}"
 
 
 def record(state: dict, item: dict, res: dict, *, serial: str, now: str) -> None:
@@ -82,8 +88,8 @@ def record(state: dict, item: dict, res: dict, *, serial: str, now: str) -> None
     if op:                                  # parking did not come back after these bytes: one strand per image
         state.setdefault("parked", {})[item["recipe"]] = item["sha256"]
         images = state.setdefault("stranded_images", [])     # every image that stranded it, across releases
-        if f"{item['recipe']}@{item['sha256']}" not in images:
-            images.append(f"{item['recipe']}@{item['sha256']}")
+        if stranded_image(item) not in images:
+            images.append(stranded_image(item))
         state.setdefault("stranded", {})[serial] = now
         why = f"{item['recipe']} {UNRESTORED}: {op}"
         state.setdefault("stranded_why", {})[serial] = why[:200]
@@ -95,13 +101,15 @@ def mark_published(state: dict, item: dict) -> None:
     state.setdefault("published", {})[item["recipe"]] = item["sha256"]
 
 
-def canary_ok(lab, state: dict | None = None, *, now: datetime | None = None, save=None) -> bool:
+def canary_ok(lab, state: dict | None = None, *, now=None, save=None) -> bool:
     """A stranded board could run an item again: its full-flash backup and parking image pass run.py's checks (a
     board refusal strands it too), and the parking image boots (a reset and a capture, no flash). A board an item
     left without its parking image (UNRESTORED) gets the parking image written back first (run.py's _restore: the
     ladder, the flash, the capture), at most once per RESTORE_EVERY (`restore_tried`); a person has to put it in
-    download mode for that flash to reach it, and the nudge says how. `save` writes the state to disk: the try is
-    saved before the flash, so a restart mid-flash cannot flash the board again within the hour."""
+    download mode for that flash to reach it, and the nudge says how. `now` is a datetime or a clock (a callable
+    returning one), read when the restore is tried: the hour counts from the flash, not from the pass that led to
+    it. `save` writes the state to disk: the try is saved before the flash, so a restart mid-flash cannot flash the
+    board again within the hour."""
     serial = lab.b["serial"]
     if not lab.fx.backup_ok(serial, lab.b["backup_sha256"]):
         return False
@@ -110,9 +118,10 @@ def canary_ok(lab, state: dict | None = None, *, now: datetime | None = None, sa
         return False
     st = state if state is not None else {}
     tried = (st.get("restore_tried") or {}).get(serial)
-    if now is not None and UNRESTORED in str((st.get("stranded_why") or {}).get(serial) or "") and (
-            tried is None or now - datetime.fromisoformat(tried.replace("Z", "+00:00")) >= RESTORE_EVERY):
-        st.setdefault("restore_tried", {})[serial] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    at = now() if callable(now) else now
+    if at is not None and UNRESTORED in str((st.get("stranded_why") or {}).get(serial) or "") and (
+            tried is None or at - datetime.fromisoformat(tried.replace("Z", "+00:00")) >= RESTORE_EVERY):
+        st.setdefault("restore_tried", {})[serial] = at.strftime("%Y-%m-%dT%H:%M:%SZ")
         if save is not None:
             save()
         lab.work.mkdir(parents=True, exist_ok=True)
@@ -169,8 +178,11 @@ def in_flight_recipes(gh=_gh) -> set:
             and p["title"].startswith("lab: ") and len(p["title"].split()) > 1}
 
 
-def one_pass(clone: Path, state: dict, env: dict, *, now: datetime, save=None) -> str:
+def one_pass(clone: Path, state: dict, env: dict, *, now: datetime, save=None, clock=None) -> str:
+    """`now` stamps the pass; `clock` (default: the system's UTC clock) times a stranded board's restore when it is
+    tried, minutes into the pass when another board's restore came first."""
     from lab import feeder, publish, run
+    clock = clock or (lambda: datetime.now(timezone.utc))
     if str(env.get("JR_LAB", "")).strip() == "0":
         return "off"
     subprocess.run(["git", "-C", str(clone), "pull", "-q", "--ff-only"], capture_output=True, text=True, check=True)
@@ -184,7 +196,7 @@ def one_pass(clone: Path, state: dict, env: dict, *, now: datetime, save=None) -
         if b["serial"] in (state.get("stranded") or {}) and b["serial"] in present:
             fx = run.RealEffects(env, chip=lab_boards.chip_name(b), serial=b["serial"])
             lab = run.Lab(b, effects=fx, out=work / "o", work=work, env=env)
-            if canary_ok(lab, state, now=now, save=save):
+            if canary_ok(lab, state, now=clock, save=save):
                 unstrand(state, b["serial"])
     pick = next_item(queue, doc, present=present, in_flight=in_flight_recipes(), state=state, done=feeder.done_on(clone))
     if pick is None:
