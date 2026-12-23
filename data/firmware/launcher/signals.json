@@ -1,7 +1,7 @@
 {
  "calls": 30,
  "errors": 0,
- "fetched": "2026-12-16",
+ "fetched": "2026-12-23",
  "notes": [
   "extra_configs matched more than 40 files; kept the 40 naming an ESP32 family first",
   "call budget exhausted while expanding extra_configs",
@@ -23,7 +23,6 @@
    "m5stack-papers3"
   ],
   "socs": [
-   "esp32",
    "esp32-c3",
    "esp32-c5",
    "esp32-c6",
@@ -66,6 +65,7 @@
    "elecrow-esp32s3-5in",
    "elecrow-thinknode-m9",
    "esp32p4_es",
+   "esp32s31",
    "espressif-korvo",
    "headless-esp32-4mb",
    "headless-esp32-8mb",
@@ -1365,18 +1365,6 @@
   },
   {
    "extra": {
-    "env": "ESP32-E32R40T",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 24,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
     "env": "elecrow-esp32p4-7in",
     "file": "boards/elecrow-esp32p4-7in/platformio.ini"
    },
@@ -1473,6 +1461,18 @@
   },
   {
    "extra": {
+    "env": "waveshare-esp32-s3-epaper-397",
+    "file": "boards/waveshare-esp32-s3-epaper-397/platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 24,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/waveshare-esp32-s3-epaper-397/platformio.ini#L24"
+  },
+  {
+   "extra": {
     "env": "waveshare-esp32-s3-lcd-147",
     "file": "boards/waveshare-esp32-s3-lcd-147/platformio.ini"
    },
@@ -1545,195 +1545,15 @@
   },
   {
    "extra": {
-    "env": "CYD-2432S022C",
-    "file": "boards/CYD-2432S028/platformio.ini"
+    "env": "waveshare-esp32-s31-touch-lcd-43c",
+    "file": "boards/waveshare-esp32-s31-touch-lcd-43c/platformio.ini"
    },
    "kind": "platformio",
-   "line": 24,
+   "line": 2,
    "rank": 2,
    "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
-    "env": "CYD-2432S022C-lovyan",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 24,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
-    "env": "CYD-2432S024R",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 24,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
-    "env": "CYD-2432S028",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 24,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
-    "env": "CYD-2-USB",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 24,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
-    "env": "CYD-2432S032C",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 24,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
-    "env": "CYD-2432S032R",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 24,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
-    "env": "CYD-2432W328C",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 24,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
-    "env": "CYD-2432W328C_2",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 24,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
-    "env": "CYD-2432W328R",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 24,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
-    "env": "CYD-3248S035C",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 24,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
-    "env": "CYD-3248S035R",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 24,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L24"
-  },
-  {
-   "extra": {
-    "env": "CYD-3248W535C",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 39,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32s3",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L39"
-  },
-  {
-   "extra": {
-    "env": "CYD-4827S043R",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 39,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32s3",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L39"
-  },
-  {
-   "extra": {
-    "env": "CYD-8048S043C",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 39,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32s3",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L39"
-  },
-  {
-   "extra": {
-    "env": "CYD-8048W550C",
-    "file": "boards/CYD-2432S028/platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 39,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32s3",
-   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/CYD-2432S028/platformio.ini#L39"
+   "token": "esp32s31",
+   "url": "https://github.com/bmorcelli/Launcher/blob/main/boards/waveshare-esp32-s31-touch-lcd-43c/platformio.ini#L2"
   }
  ]
 }
