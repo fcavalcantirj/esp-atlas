@@ -130,8 +130,6 @@ class Decision:
     queue_changed: bool = False
     receipts_changed: bool = False   # a reservation or settled receipt: docs/demand/work-receipts.json
     work_closed: bool = False        # the broker closed work in docs/demand/research-queue.json (a closure or a settle)
-    turn_closed: bool = False        # an earlier pass closed an item: every later pass only plans; a search, PAM or
-                                     # hygiene settle of exhausted work never sets it (SPEC "Every class settles ...")
     closed: list = field(default_factory=list)    # the work keys this run's broker closed
     pair_landed: bool = False        # only the queue/receipts pair (a queue change, the broker's writes) lands
     owned: dict = field(default_factory=dict)     # file name -> the exact bytes this run last wrote there
@@ -496,15 +494,14 @@ def _publication(d: Decision) -> tuple[list[str], str, str]:
             _pr_body(snap, d.why, d.research) + note)
 
 
-def _note_work(d: Decision, work: demand_broker.Outcome, *, turn: bool = True) -> None:
+def _note_work(d: Decision, work: demand_broker.Outcome) -> None:
     """Land what the broker's explicit result says it wrote; never inferred from file bytes, which a
     concurrent writer may have changed. A pair file the broker found changed by another writer is
-    never this run's own again. `turn=False` (a search, PAM or hygiene settle of exhausted work) lands the
-    closure but leaves every later pass its own closures."""
+    never this run's own again. Every class pass closes its own verified work whatever an earlier pass closed (SPEC
+    "Every class closes its own work", 2026-12-22); the run lands every closure."""
     d.foreign.update(work.foreign)
     if work.closed:
         d.work_closed = True
-        d.turn_closed = d.turn_closed or turn
         d.closed.append(work.closed)
     if work.changed:
         d.receipts_changed = d.receipts_changed or work.receipts_changed
@@ -539,7 +536,7 @@ def _reserve_work(wt_path: Path, d: Decision, gh, now: datetime, repo_slug: str 
         except Exception as e:  # noqa: BLE001
             return f"defer: broker error {type(e).__name__}: {e}"
         for out in settled:
-            _note_work(d, out, turn=False)          # a settle never takes a later pass's closure turn
+            _note_work(d, out)
         if any(o.foreign for o in settled):
             return "; ".join(o.line() for o in settled)
     lines = [o.line() for o in settled]
@@ -844,11 +841,10 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
         # own pass, whatever search demand did. It recovers/reconciles existing feed work from its
         # durable snapshot every run; it starts ONE new lead only after a successful refresh (304
         # included), from the refresh's current classification. Caps, unreadable remote state and
-        # timeouts retain priority; linked work closes in one pass of a run (each pass's own settles of exhausted
-        # work excepted: SPEC "Every class settles its own exhausted work").
+        # timeouts retain priority; every class pass closes its own linked work (SPEC "Every class closes its own work").
         if not res.source_error:
             second = _reserve_work(wt.path, decision, gh, now, repo_slug, new_pam=decision.pam_ready,
-                                   source_class=rw.CLASS_PAM, close=not decision.turn_closed, **closer)
+                                   source_class=rw.CLASS_PAM, **closer)
             res.work = f"{res.work} · then {second}"
         # The dead-source report (2026-12-12, jr/source_run.py) is refreshed before the hygiene pass; its class's
         # own pass runs sixth, after universe, so no earlier class's pass changes.
@@ -859,7 +855,7 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
         _refresh_quotes(wt.path, decision, res, quote_refresh, now)
         if not res.source_error:
             third = _reserve_work(wt.path, decision, gh, now, repo_slug, new_quote=decision.quote_ready,
-                                  source_class=rw.CLASS_HYGIENE, close=not decision.turn_closed, **closer)
+                                  source_class=rw.CLASS_HYGIENE, **closer)
             res.work = f"{res.work} · then {third}"
         # The fourth pass is the resolver class (2026-11-17, the model boundary): the gauge's vendor × field
         # gaps ranked by boards missing then page demand (jr/resolver_run.py); one CODE item a day for the
@@ -867,7 +863,7 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
         _refresh_resolvers(wt.path, decision, res, resolver_refresh, now)
         if not res.source_error:
             fourth = _resolver_work(wt.path, decision, gh, now, repo_slug, new_resolver=decision.resolver_ready,
-                                    close=not decision.turn_closed, **closer)
+                                    **closer)
             res.work = f"{res.work} · then {fourth}"
         # The fifth pass is the universe class (2026-12-12, owner: "find new boards … ALL MUST BE AUTONOMOUS",
         # "no cap."): registry boards the catalog lacks (jr/universe_leads.py over this worktree), one board per
@@ -875,14 +871,14 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
         universe, res.universe = _read_universe(wt.path, universe_reader)
         if not res.source_error:
             fifth = _universe_work(wt.path, decision, gh, now, repo_slug, universe=universe,
-                                   close=not decision.turn_closed, **closer)
+                                   **closer)
             res.work = f"{res.work} · then {fifth}"
         # The sixth pass is the dead_source class (2026-12-12, owner: "tries http code for board assets, not 200,
         # insert this om a qeue … and daily consume from LLM to proper fix"): a record whose cited url was DEAD on two
         # daily runs is one fix item, one a day; exhausted work is settled abandoned by the pass itself.
         if not res.source_error:
             sixth = _dead_source_work(wt.path, decision, gh, now, repo_slug, new_source=decision.source_ready,
-                                      close=not decision.turn_closed, **closer)
+                                      **closer)
             res.work = f"{res.work} · then {sixth}"
         if res.pam_receipt:
             revision = git("rev-parse", "HEAD")

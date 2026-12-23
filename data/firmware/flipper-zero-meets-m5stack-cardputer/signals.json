@@ -1,164 +1,45 @@
 {
- "calls": 7,
+ "calls": 5,
  "errors": 0,
- "fetched": "2026-12-15",
+ "fetched": "2026-12-22",
  "notes": [],
  "ref": "Main",
  "repo": "ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer",
  "resolved": {
-  "boards": [
-   "m5cardputer",
-   "m5cardputer-adv"
-  ],
+  "boards": [],
   "socs": [
    "esp32-c6",
    "esp32-s3"
   ],
   "unresolved": [
-   "8MB",
-   "build_cardputer",
-   "build_cardputer_adv",
-   "flipper-cardputer",
-   "flipper-cardputer-adv",
-   "furi_esp32",
-   "m5stack_cardputer_adv",
-   "merged_image"
+   "Flipper-cardputer_adv-app",
+   "Flipper-cardputer_adv-merged"
   ]
  },
  "signals": [
   {
    "extra": {
-    "asset": "furi_esp32.bin",
-    "release": "v.2.0beta"
+    "asset": "Flipper-cardputer_adv-app.bin",
+    "release": "v2.0-beta.4"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "furi_esp32",
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/releases/download/v.2.0beta/furi_esp32.bin"
+   "token": "Flipper-cardputer_adv-app",
+   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/releases/download/v2.0-beta.4/Flipper-cardputer_adv-app.bin"
   },
   {
    "extra": {
-    "asset": "merged_image.bin",
-    "release": "v.2.0beta"
+    "asset": "Flipper-cardputer_adv-merged.bin",
+    "release": "v2.0-beta.4"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "merged_image",
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/releases/download/v.2.0beta/merged_image.bin"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/build.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "m5stack_cardputer_adv",
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/build.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "cardputer_adv",
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/build.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "build_cardputer_adv",
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/build.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "flipper-cardputer-adv",
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/build.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "esp32s3",
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/build.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "8MB",
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/build.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "m5stack_cardputer",
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/build.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "cardputer",
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/build.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "build_cardputer",
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml"
-  },
-  {
-   "extra": {
-    "workflow": ".github/workflows/build.yml"
-   },
-   "kind": "ci",
-   "line": null,
-   "rank": 3,
-   "soc": null,
-   "token": "flipper-cardputer",
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml"
+   "token": "Flipper-cardputer_adv-merged",
+   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/releases/download/v2.0-beta.4/Flipper-cardputer_adv-merged.bin"
   },
   {
    "extra": {},

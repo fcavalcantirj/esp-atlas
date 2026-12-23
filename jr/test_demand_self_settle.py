@@ -310,12 +310,12 @@ def test_a_pass_after_a_closure_still_settles_its_own_exhausted_work(tmp_path):
                                     source_class=rw.CLASS_PAM, close=False)
     assert states(d)[PAM_KEY] == "abandoned" and f"closed {PAM_KEY} (abandoned)" in line
     assert decision.work_closed is True and decision.closed == [PAM_KEY]   # the queue lands with the receipt
-    assert decision.turn_closed is False                               # no later pass loses its closure turn
     assert states(d)[GSC_KEY] == "reserved" and states(d)[quote_key(ROW)] == "reserved"
 
 
-def test_a_reconcile_closure_still_takes_the_turn():
+def test_a_reconcile_closure_lands_with_the_run_and_takes_no_later_pass_s_closures():
+    # SPEC "Every class closes its own work" (2026-12-22): there is no closing turn; every pass closes its own
     d = demand_run.Decision(snap(D2), False, "no-op")
     demand_run._note_work(d, broker.Outcome(rw.DEFER, "x", "k", changed=True, queue_changed=True,
                                             receipts_changed=True, closed="k", resolution="delivered"))
-    assert d.work_closed is True and d.turn_closed is True
+    assert d.work_closed is True and d.closed == ["k"] and not hasattr(d, "turn_closed")

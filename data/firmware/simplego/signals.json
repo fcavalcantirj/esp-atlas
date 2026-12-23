@@ -1,0 +1,70 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-22",
+ "notes": [
+  "latest release None has no binaries; read v0.4.0-beta instead"
+ ],
+ "ref": "main",
+ "repo": "IT-and-MORE-Systems/SimpleGo",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": [
+   "open",
+   "open-update",
+   "vault",
+   "vault-update"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "simplego-v0.4.0-beta-open-update.bin",
+    "release": "v0.4.0-beta"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "open-update",
+   "url": "https://github.com/IT-and-MORE-Systems/SimpleGo/releases/download/v0.4.0-beta/simplego-v0.4.0-beta-open-update.bin"
+  },
+  {
+   "extra": {
+    "asset": "simplego-v0.4.0-beta-open.bin",
+    "release": "v0.4.0-beta"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "open",
+   "url": "https://github.com/IT-and-MORE-Systems/SimpleGo/releases/download/v0.4.0-beta/simplego-v0.4.0-beta-open.bin"
+  },
+  {
+   "extra": {
+    "asset": "simplego-v0.4.0-beta-vault-update.bin",
+    "release": "v0.4.0-beta"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "vault-update",
+   "url": "https://github.com/IT-and-MORE-Systems/SimpleGo/releases/download/v0.4.0-beta/simplego-v0.4.0-beta-vault-update.bin"
+  },
+  {
+   "extra": {
+    "asset": "simplego-v0.4.0-beta-vault.bin",
+    "release": "v0.4.0-beta"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "vault",
+   "url": "https://github.com/IT-and-MORE-Systems/SimpleGo/releases/download/v0.4.0-beta/simplego-v0.4.0-beta-vault.bin"
+  }
+ ]
+}
