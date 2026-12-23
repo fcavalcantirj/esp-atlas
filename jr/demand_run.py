@@ -350,6 +350,33 @@ def _with_rest_files(gh, pr: dict) -> dict:
     return {**pr, "files": files}
 
 
+def _reads_once(gh):
+    """`gh` for the run's class passes (SPEC-demand-work-consumer.md "One remote read per run", 2026-12-23): the
+    deterministic branch listing and each branch's PR listing are asked once per run, and every later pass of the run
+    is answered from that same answer. An answer GitHub did not give (a non-zero exit) or one that does not read as
+    JSON is never kept, so the next pass asks again; every other call reaches GitHub each time."""
+    kept: dict = {}
+
+    def read(*args):
+        if not _a_branch_listing(args):
+            return gh(*args)
+        if args in kept:
+            return kept[args]
+        answer = gh(*args)
+        if (getattr(answer, "returncode", 1) == 0
+                and demand_broker._json_pages(getattr(answer, "stdout", "") or "") is not None):
+            kept[args] = answer
+        return answer
+
+    return read
+
+
+def _a_branch_listing(args: tuple) -> bool:
+    """The broker's two reads of the remote's deterministic work (demand_broker.remote_listing)."""
+    return (args[:3] == ("pr", "list", "--head")
+            or (args[:1] == ("api",) and len(args) > 1 and "/git/matching-refs/heads/" in str(args[1])))
+
+
 def _close_superseded(gh, keep_branch: str, prefix: str = BRANCH_PREFIX) -> list[int]:
     p = gh("pr", "list", "--state", "open", "--limit", "500", "--json", "number,headRefName,labels,files,changedFiles")
     try:
@@ -832,9 +859,10 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
         decision.base = {research_queue.QUEUE_NAME: queue_before, demand_broker.RECEIPTS_NAME: main_receipts}
         closer = {"git": git, "mined_revision": wt.base_sha,      # the catalog revision this run mined
                   "fetch": fetch}                                # the live getter catalog_search reads through
+        passes_gh = _reads_once(gh)          # every class pass judges one answer per branch listing (SPEC 2026-12-23)
         receipts_before = _read_bytes(demand_dir / demand_broker.RECEIPTS_NAME)
         if not res.source_error:
-            res.work = _reserve_work(wt.path, decision, gh, now, repo_slug, source_class=rw.CLASS_SEARCH,
+            res.work = _reserve_work(wt.path, decision, passes_gh, now, repo_slug, source_class=rw.CLASS_SEARCH,
                                      **closer)
         _refresh_pam(wt.path, decision, res, pam_refresh, now)
         # One daily slot PER SOURCE CLASS (decision 2026-11-08): the second pass is the PAM class's
@@ -843,7 +871,7 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
         # included), from the refresh's current classification. Caps, unreadable remote state and
         # timeouts retain priority; every class pass closes its own linked work (SPEC "Every class closes its own work").
         if not res.source_error:
-            second = _reserve_work(wt.path, decision, gh, now, repo_slug, new_pam=decision.pam_ready,
+            second = _reserve_work(wt.path, decision, passes_gh, now, repo_slug, new_pam=decision.pam_ready,
                                    source_class=rw.CLASS_PAM, **closer)
             res.work = f"{res.work} · then {second}"
         # The dead-source report (2026-12-12, jr/source_run.py) is refreshed before the hygiene pass; its class's
@@ -854,7 +882,7 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
         # fix item a day, and the pass recovers/reconciles its own live work every run.
         _refresh_quotes(wt.path, decision, res, quote_refresh, now)
         if not res.source_error:
-            third = _reserve_work(wt.path, decision, gh, now, repo_slug, new_quote=decision.quote_ready,
+            third = _reserve_work(wt.path, decision, passes_gh, now, repo_slug, new_quote=decision.quote_ready,
                                   source_class=rw.CLASS_HYGIENE, **closer)
             res.work = f"{res.work} · then {third}"
         # The fourth pass is the resolver class (2026-11-17, the model boundary): the gauge's vendor × field
@@ -862,7 +890,7 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
         # delegate — an extractor with fixtures and a RED test — never a record.
         _refresh_resolvers(wt.path, decision, res, resolver_refresh, now)
         if not res.source_error:
-            fourth = _resolver_work(wt.path, decision, gh, now, repo_slug, new_resolver=decision.resolver_ready,
+            fourth = _resolver_work(wt.path, decision, passes_gh, now, repo_slug, new_resolver=decision.resolver_ready,
                                     **closer)
             res.work = f"{res.work} · then {fourth}"
         # The fifth pass is the universe class (2026-12-12, owner: "find new boards … ALL MUST BE AUTONOMOUS",
@@ -870,14 +898,14 @@ def run(*, git=publish.default_git, gh=publish.default_gh, miner=default_miner,
         # item, up to UNIVERSE_MAX_LIVE live at once.
         universe, res.universe = _read_universe(wt.path, universe_reader)
         if not res.source_error:
-            fifth = _universe_work(wt.path, decision, gh, now, repo_slug, universe=universe,
+            fifth = _universe_work(wt.path, decision, passes_gh, now, repo_slug, universe=universe,
                                    **closer)
             res.work = f"{res.work} · then {fifth}"
         # The sixth pass is the dead_source class (2026-12-12, owner: "tries http code for board assets, not 200,
         # insert this om a qeue … and daily consume from LLM to proper fix"): a record whose cited url was DEAD on two
         # daily runs is one fix item, one a day; exhausted work is settled abandoned by the pass itself.
         if not res.source_error:
-            sixth = _dead_source_work(wt.path, decision, gh, now, repo_slug, new_source=decision.source_ready,
+            sixth = _dead_source_work(wt.path, decision, passes_gh, now, repo_slug, new_source=decision.source_ready,
                                       **closer)
             res.work = f"{res.work} · then {sixth}"
         if res.pam_receipt:
