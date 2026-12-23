@@ -1,7 +1,7 @@
 {
  "calls": 12,
  "errors": 0,
- "fetched": "2026-12-15",
+ "fetched": "2026-12-23",
  "notes": [],
  "ref": "main",
  "repo": "usetrmnl/trmnl-firmware",
@@ -306,11 +306,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 694,
+   "line": 696,
    "rank": 2,
    "soc": null,
    "token": "seeed_xiao_esp32s3",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L694"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L696"
   },
   {
    "extra": {
@@ -318,11 +318,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 712,
+   "line": 714,
    "rank": 2,
    "soc": null,
    "token": "seeed_xiao_esp32s3",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L712"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L714"
   },
   {
    "extra": {
@@ -330,11 +330,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 725,
+   "line": 727,
    "rank": 2,
    "soc": null,
    "token": "seeed_xiao_esp32s3",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L725"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L727"
   },
   {
    "extra": {
@@ -342,11 +342,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 743,
+   "line": 745,
    "rank": 2,
    "soc": null,
    "token": "seeed_xiao_esp32s3",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L743"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L745"
   },
   {
    "extra": {
@@ -354,11 +354,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 766,
+   "line": 768,
    "rank": 2,
    "soc": null,
    "token": "seeed_xiao_esp32s3",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L766"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L768"
   },
   {
    "extra": {
@@ -366,11 +366,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 791,
+   "line": 793,
    "rank": 2,
    "soc": null,
    "token": "seeed_xiao_esp32s3",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L791"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L793"
   },
   {
    "extra": {
@@ -378,11 +378,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 815,
+   "line": 817,
    "rank": 2,
    "soc": null,
    "token": "esp32c5_n8r4",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L815"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L817"
   },
   {
    "extra": {
@@ -390,11 +390,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 862,
+   "line": 864,
    "rank": 2,
    "soc": null,
    "token": "esp32c5_n8r8",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L862"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L864"
   },
   {
    "extra": {
@@ -402,11 +402,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 907,
+   "line": 909,
    "rank": 2,
    "soc": null,
-   "token": "esp32c5_n16r8",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L907"
+   "token": "esp32c5_n8r4",
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L909"
   },
   {
    "extra": {
@@ -414,11 +414,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 953,
+   "line": 949,
    "rank": 2,
    "soc": null,
    "token": "esp32-c5-devkitc-1",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L953"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L949"
   },
   {
    "extra": {
@@ -426,11 +426,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 983,
+   "line": 979,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L983"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L979"
   },
   {
    "extra": {
@@ -438,11 +438,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1003,
+   "line": 1001,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1003"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1001"
   },
   {
    "extra": {
@@ -474,11 +474,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1085,
+   "line": 1087,
    "rank": 2,
    "soc": null,
    "token": "esp32s3_n16r8",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1085"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1087"
   },
   {
    "extra": {
@@ -486,11 +486,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1124,
+   "line": 1128,
    "rank": 2,
    "soc": null,
    "token": "esp32s3_n16r8",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1124"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1128"
   },
   {
    "extra": {
@@ -498,11 +498,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1156,
+   "line": 1160,
    "rank": 2,
    "soc": null,
    "token": "esp32s3_n16r8",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1156"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1160"
   },
   {
    "extra": {
@@ -510,11 +510,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1187,
+   "line": 1192,
    "rank": 2,
    "soc": null,
    "token": "esp32s3_n16r8",
-   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1187"
+   "url": "https://github.com/usetrmnl/trmnl-firmware/blob/main/platformio.ini#L1192"
   },
   {
    "extra": {
