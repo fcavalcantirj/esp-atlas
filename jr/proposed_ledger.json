@@ -11485,6 +11485,16 @@
       "status": "rejected",
       "timestamp": "2026-11-21T09:02:35+00:00"
     },
+    "esp32-hil-10inch-rack": {
+      "expires": "2027-01-22T12:00:59.386295+00:00",
+      "id": "esp32-hil-10inch-rack",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "teasit/esp32-hil-10inch-rack",
+      "repo_id": 1488996894,
+      "status": "rejected",
+      "timestamp": "2026-12-23T12:00:59.386295+00:00"
+    },
     "esp32-homekit-remote": {
       "id": "esp32-homekit-remote",
       "pr_ref": "#1501",
@@ -12099,6 +12109,16 @@
       "repo_id": 1459092675,
       "status": "rejected",
       "timestamp": "2026-12-18T03:00:59.691663+00:00"
+    },
+    "esp32-remote-pc-power-on-via-tencent-clo": {
+      "expires": "2027-01-22T12:00:59.386295+00:00",
+      "id": "esp32-remote-pc-power-on-via-tencent-clo",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "longchentian/esp32-remote-pc-power-on-via-tencent-cloud",
+      "repo_id": 853753114,
+      "status": "rejected",
+      "timestamp": "2026-12-23T12:00:59.386295+00:00"
     },
     "esp32-retroamp": {
       "expires": "2027-01-10T16:00:59.462641+00:00",
@@ -13306,6 +13326,16 @@
       "repo_id": 111591577,
       "status": "rejected",
       "timestamp": "2026-12-05T13:00:59.783335+00:00"
+    },
+    "esp8684-wifi-analyzer": {
+      "expires": "2027-01-22T12:00:59.386295+00:00",
+      "id": "esp8684-wifi-analyzer",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "husainalhajhasan1/esp8684-wifi-analyzer",
+      "repo_id": 1455144798,
+      "status": "rejected",
+      "timestamp": "2026-12-23T12:00:59.386295+00:00"
     },
     "esparagus-media-center": {
       "expires": "2027-01-20T07:00:59.733670+00:00",
@@ -27720,6 +27750,16 @@
       "repo_id": 1273738175,
       "status": "rejected",
       "timestamp": "2026-12-19T17:00:59.740265+00:00"
+    },
+    "local-device-portal": {
+      "expires": "2027-01-22T12:00:59.386295+00:00",
+      "id": "local-device-portal",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "cocohusky/local-device-portal",
+      "repo_id": 1280766560,
+      "status": "rejected",
+      "timestamp": "2026-12-23T12:00:59.386295+00:00"
     },
     "localproof": {
       "expires": "2027-01-11T23:00:59.644176+00:00",
@@ -49215,6 +49255,15 @@
       "status": "rejected",
       "timestamp": "2026-12-11T20:01:00.373021+00:00"
     },
+    "repo-note:osptek/devboard-esp32p4c5": {
+      "expires": "2027-01-22T12:00:59.386295+00:00",
+      "id": "repo-note:osptek/devboard-esp32p4c5",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "osptek/devboard-esp32p4c5",
+      "status": "rejected",
+      "timestamp": "2026-12-23T12:00:59.386295+00:00"
+    },
     "repo-note:osptek/devboard-esp32p4c5_module": {
       "expires": "2026-12-28T02:00:33.114600+00:00",
       "id": "repo-note:osptek/devboard-esp32p4c5_module",
@@ -49232,6 +49281,15 @@
       "repo": "osptek/esp32-p4c5-core-board",
       "status": "rejected",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
+    },
+    "repo-note:osptek/module-esp32p4c5": {
+      "expires": "2027-01-22T12:00:59.386295+00:00",
+      "id": "repo-note:osptek/module-esp32p4c5",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "osptek/module-esp32p4c5",
+      "status": "rejected",
+      "timestamp": "2026-12-23T12:00:59.386295+00:00"
     },
     "repo-note:osrbot/mfi-qspi-forge": {
       "expires": "2026-12-29T21:00:33.353524+00:00",
@@ -56275,6 +56333,16 @@
       "repo_id": 1495189413,
       "status": "rejected",
       "timestamp": "2026-12-19T11:00:59.921753+00:00"
+    },
+    "rpr0521-esp32c2": {
+      "expires": "2027-01-22T12:00:59.386295+00:00",
+      "id": "rpr0521-esp32c2",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "poichi-web/rpr0521-esp32c2",
+      "repo_id": 1282524467,
+      "status": "rejected",
+      "timestamp": "2026-12-23T12:00:59.386295+00:00"
     },
     "rrfremote": {
       "expires": "2027-01-15T01:00:59.677139+00:00",
@@ -64956,6 +65024,7 @@
     "cn0xroot/awesome-esp32": "awesome-esp32",
     "coatsy/showcase-countdown": "showcase-countdown",
     "coco-synthesis/tandy-deluxe-bluetooth-joystick": "tandy-deluxe-bluetooth-joystick",
+    "cocohusky/local-device-portal": "local-device-portal",
     "codelee321/onofflinevoiceproject": "onofflinevoiceproject",
     "codeljo/riscv-bare-metal": "repo-note:codeljo/riscv-bare-metal",
     "codigohardwareecia/m5cardputer_knowledge": "m5cardputer-knowledge",
@@ -66155,6 +66224,7 @@
     "huming2207/soul-injector": "repo-note:huming2207/soul-injector",
     "hump-coder/mhi-rc-ex3-esphome": "mhi-rc-ex3-esphome",
     "humphreyscarter/lidar-snow-depth-sensor": "lidar-snow-depth-sensor",
+    "husainalhajhasan1/esp8684-wifi-analyzer": "esp8684-wifi-analyzer",
     "huskerminion/techo5": "repo-note:huskerminion/techo5",
     "huskerminion/techo5-dot": "repo-note:huskerminion/techo5-dot",
     "huwenhou/esp32-eink42-bwr-stock-ota": "esp32-eink42-bwr-stock-ota",
@@ -67900,6 +67970,7 @@
     "lokutor-ai/oido": "repo-note:lokutor-ai/oido",
     "lolzik-2/cardputer-adv-fw": "cardputer-adv-fw",
     "lolzik-2/medusa": "medusa",
+    "longchentian/esp32-remote-pc-power-on-via-tencent-cloud": "esp32-remote-pc-power-on-via-tencent-clo",
     "loony2392/divera-247-motion-sensor": "divera-247-motion-sensor",
     "loopmasta/rdio": "rdio",
     "loopstick/esp32_v2_tutorial": "esp32-v2-tutorial",
@@ -68787,8 +68858,10 @@
     "oschwand/m5stick-yes": "m5stick-yes",
     "oshri-almog/esp32c5-wireshark-sniffer": "repo-note:oshri-almog/esp32c5-wireshark-sniffer",
     "oshri-almog/halowrouter": "repo-note:oshri-almog/halowrouter",
+    "osptek/devboard-esp32p4c5": "repo-note:osptek/devboard-esp32p4c5",
     "osptek/devboard-esp32p4c5_module": "repo-note:osptek/devboard-esp32p4c5_module",
     "osptek/esp32-p4c5-core-board": "repo-note:osptek/esp32-p4c5-core-board",
+    "osptek/module-esp32p4c5": "repo-note:osptek/module-esp32p4c5",
     "osrbot/mfi-qspi-forge": "repo-note:osrbot/mfi-qspi-forge",
     "osrdesign/raoul": "repo-note:osrdesign/raoul",
     "othex-labs/archy-radio": "archy-radio",
@@ -68991,6 +69064,7 @@
     "pmnxis/esp32p4-hal-testing": "esp32p4-hal-testing",
     "pnwclw/prostokont-firmware": "prostokont-firmware",
     "poemusica/rpi-matrix-gif": "repo-note:poemusica/rpi-matrix-gif",
+    "poichi-web/rpr0521-esp32c2": "rpr0521-esp32c2",
     "pokeypoke/datatracker": "datatracker",
     "pokorino/basiliskii-esp32-s31": "repo-note:pokorino/basiliskii-esp32-s31",
     "polhenarejos/polhenarejos.github.io": "polhenarejos-github-io",
@@ -69964,6 +70038,7 @@
     "teamprof/mpyprof": "mpyprof",
     "teapot174/airmouses3": "airmouses3",
     "teapot174/esp-graber": "esp-graber",
+    "teasit/esp32-hil-10inch-rack": "esp32-hil-10inch-rack",
     "tech-nickk2/edge-ai-wildlife-and-anti-poaching-monitoring-system": "edge-ai-wildlife-and-anti-poaching-monit",
     "tech-sync-green/waves-api-2500": "repo-note:tech-sync-green/waves-api-2500",
     "tech1k/helloesp": "helloesp",
