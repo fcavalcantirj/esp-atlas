@@ -10628,8 +10628,8 @@
       "pr_ref": null,
       "repo": "esp-works/esp32_bootloader",
       "repo_id": 1257682846,
-      "status": "proposed",
-      "timestamp": "2026-12-23T20:01:00.239196+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-23T21:00:59.696295+00:00"
     },
     "esp32-braiinshud-cyberpunk": {
       "expires": "2027-01-13T13:01:00.163032+00:00",
@@ -17322,6 +17322,16 @@
       "repo_id": 1127148671,
       "status": "rejected",
       "timestamp": "2026-12-15T07:01:00.119569+00:00"
+    },
+    "improv-wifi-demo": {
+      "expires": "2027-01-22T21:00:59.696295+00:00",
+      "id": "improv-wifi-demo",
+      "pr_ref": null,
+      "reason": "below_floor: 21 stars / 7 forks",
+      "repo": "jnthas/improv-wifi-demo",
+      "repo_id": 612981791,
+      "status": "rejected",
+      "timestamp": "2026-12-23T21:00:59.696295+00:00"
     },
     "improvwifiweb": {
       "expires": "2027-01-13T13:01:00.163032+00:00",
@@ -66699,6 +66709,7 @@
     "jmdmahdi/esp32-usb-to-ble": "repo-note:jmdmahdi/esp32-usb-to-ble",
     "jneilliii/octoprint-tasmotamqtt": "repo-note:jneilliii/octoprint-tasmotamqtt",
     "jniebuhr/gaggimate-docs": "gaggimate-docs",
+    "jnthas/improv-wifi-demo": "improv-wifi-demo",
     "joachimth/esp32-ecu-reversing-for-speeduino": "esp32-ecu-reversing-for-speeduino",
     "joachimth/track-robot": "track-robot",
     "joachimth/track-robot-v2": "track-robot-v2",

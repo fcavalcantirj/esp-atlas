@@ -37,6 +37,7 @@
   "esp32-devkitc-v4__tasmota": "2026-08-26",
   "esp32-doit-devkit-v1__helloesp": "2026-12-22",
   "esp32-p4-function-ev-board__wled": "2026-11-27",
+  "esp32-pico-kit__esp32-bootloader": "2026-12-23",
   "esp32-pico-kit__openmqttgateway": "2026-11-27",
   "esp32-s2-saola-1__mycilajsyapp": "2026-12-17",
   "esp32-s2-saola-1__mycilasafeboot": "2026-12-17",
