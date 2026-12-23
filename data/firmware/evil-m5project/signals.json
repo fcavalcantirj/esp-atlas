@@ -1,14 +1,267 @@
 {
- "calls": 5,
+ "calls": 4,
  "errors": 0,
- "fetched": "2026-12-16",
+ "fetched": "2026-12-23",
  "notes": [],
  "ref": "main",
  "repo": "7h30th3r0n3/Evil-M5Project",
  "resolved": {
-  "boards": [],
+  "boards": [
+   "m5atoms3",
+   "m5cardputer",
+   "m5stack-core2"
+  ],
   "socs": [],
-  "unresolved": []
+  "unresolved": [
+   "esp32dev",
+   "evil-awok-c5-mini-full",
+   "evil-awok-c5-touch-full",
+   "evil-awok-mini-full",
+   "evil-awok-touch-full",
+   "evil-cardputer-full",
+   "evil-core2-full",
+   "evil-corefire-full",
+   "evil-cores3-full",
+   "evil-cyd-full",
+   "evil-stickcplus1-full",
+   "evil-stickcplus2-full",
+   "evil-sticks3-full",
+   "evil-tab5-full",
+   "evil-tdeck-full",
+   "evil-tpager-full"
+  ]
  },
- "signals": []
+ "signals": [
+  {
+   "extra": {
+    "asset": "evil-awok-c5-mini-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-awok-c5-mini-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-awok-c5-mini-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-awok-c5-touch-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-awok-c5-touch-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-awok-c5-touch-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-awok-mini-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-awok-mini-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-awok-mini-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-awok-touch-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-awok-touch-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-awok-touch-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-cardputer-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-cardputer-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-cardputer-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-core2-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-core2-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-core2-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-corefire-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-corefire-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-corefire-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-cores3-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-cores3-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-cores3-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-cyd-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-cyd-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-cyd-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-stickcplus1-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-stickcplus1-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-stickcplus1-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-stickcplus2-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-stickcplus2-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-stickcplus2-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-sticks3-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-sticks3-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-sticks3-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-tab5-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-tab5-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-tab5-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-tdeck-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-tdeck-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-tdeck-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "asset": "evil-tpager-v2.0.0-full.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "evil-tpager-full",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/releases/download/v2.0.0/evil-tpager-v2.0.0-full.bin"
+  },
+  {
+   "extra": {
+    "env": "cardputer",
+    "file": "platformio.ini",
+    "product_markers": [
+     "cardputer"
+    ]
+   },
+   "kind": "platformio",
+   "line": 26,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-stamps3",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/platformio.ini#L26"
+  },
+  {
+   "extra": {
+    "env": "atoms3r",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 31,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-atoms3",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/platformio.ini#L31"
+  },
+  {
+   "extra": {
+    "env": "cyd",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 36,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/platformio.ini#L36"
+  },
+  {
+   "extra": {
+    "env": "core2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 41,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core2",
+   "url": "https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/platformio.ini#L41"
+  }
+ ]
 }
