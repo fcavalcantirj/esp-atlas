@@ -3693,6 +3693,15 @@
       "status": "rejected",
       "timestamp": "2026-12-12T06:01:00.383006+00:00"
     },
+    "bonsai-gtd-adv": {
+      "evidence_url": "https://github.com/sipjjeo/bonsai-gtd-adv",
+      "id": "bonsai-gtd-adv",
+      "pr_ref": null,
+      "repo": "sipjjeo/bonsai-gtd-adv",
+      "repo_id": 1505102664,
+      "status": "proposed",
+      "timestamp": "2026-12-23T03:00:59.938972+00:00"
+    },
     "boocore": {
       "expired_at": "2026-12-05T02:00:34.977276+00:00",
       "expires": "2026-12-05T00:00:59.720006+00:00",
@@ -25602,6 +25611,33 @@
       "status": "rejected",
       "timestamp": "2026-12-21T10:00:59.681258+00:00"
     },
+    "launcher-2134960254171648001": {
+      "expires": "2026-12-30T03:00:59.938972+00:00",
+      "id": "launcher-2134960254171648001",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'adv amiibo user:hebian'",
+      "repo": "launcher:2134960254171648001",
+      "status": "rejected",
+      "timestamp": "2026-12-23T03:00:59.938972+00:00"
+    },
+    "launcher-2134961267704238081": {
+      "expires": "2027-03-23T03:00:59.938972+00:00",
+      "id": "launcher-2134961267704238081",
+      "pr_ref": null,
+      "reason": "owner_missing: owner not on GitHub (brinners); gh: Validation Failed (HTTP 422)",
+      "repo": "launcher:2134961267704238081",
+      "status": "rejected",
+      "timestamp": "2026-12-23T03:00:59.938972+00:00"
+    },
+    "launcher-2135015123570036738": {
+      "expires": "2026-12-30T03:00:59.938972+00:00",
+      "id": "launcher-2135015123570036738",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'deep blue midnight diner user:drdavid'",
+      "repo": "launcher:2135015123570036738",
+      "status": "rejected",
+      "timestamp": "2026-12-23T03:00:59.938972+00:00"
+    },
     "launcher-2135015849033633794": {
       "expires": "2026-12-28T15:00:59.876712+00:00",
       "id": "launcher-2135015849033633794",
@@ -27438,6 +27474,16 @@
       "status": "rejected",
       "timestamp": "2026-12-11T00:00:59.863436+00:00"
     },
+    "littleseed": {
+      "expires": "2027-01-22T03:00:59.938972+00:00",
+      "id": "littleseed",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "mdmarinato/littleseed",
+      "repo_id": 1486488160,
+      "status": "rejected",
+      "timestamp": "2026-12-23T03:00:59.938972+00:00"
+    },
     "littlespeaker": {
       "expires": "2027-01-14T08:01:00.070145+00:00",
       "id": "littlespeaker",
@@ -27977,6 +28023,16 @@
       "repo_id": 305013244,
       "status": "rejected",
       "timestamp": "2026-12-17T04:00:59.842408+00:00"
+    },
+    "m2midi": {
+      "expires": "2027-01-22T03:00:59.938972+00:00",
+      "id": "m2midi",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "art-8bit/m2midi",
+      "repo_id": 1240025437,
+      "status": "rejected",
+      "timestamp": "2026-12-23T03:00:59.938972+00:00"
     },
     "m33k-x-flasher": {
       "expires": "2026-12-28T02:00:33.114600+00:00",
@@ -36644,6 +36700,16 @@
       "status": "rejected",
       "timestamp": "2026-12-15T14:00:59.739853+00:00"
     },
+    "pond": {
+      "expires": "2027-01-22T03:00:59.938972+00:00",
+      "id": "pond",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "tolomeis/pond",
+      "repo_id": 1492468125,
+      "status": "rejected",
+      "timestamp": "2026-12-23T03:00:59.938972+00:00"
+    },
     "pong-fiction": {
       "expires": "2027-01-03T23:00:56.912411+00:00",
       "id": "pong-fiction",
@@ -40868,6 +40934,15 @@
       "repo": "cursedprograms/kida-robot-v00",
       "status": "rejected",
       "timestamp": "2026-12-02T02:00:33.258005+00:00"
+    },
+    "repo-note:cwierzbicki00/esp32-signed-ota": {
+      "expires": "2027-01-22T03:00:59.938972+00:00",
+      "id": "repo-note:cwierzbicki00/esp32-signed-ota",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "cwierzbicki00/esp32-signed-ota",
+      "status": "rejected",
+      "timestamp": "2026-12-23T03:00:59.938972+00:00"
     },
     "repo-note:cx-artlab/boopface": {
       "expires": "2027-01-04T12:00:59.795370+00:00",
@@ -58647,6 +58722,15 @@
       "status": "expired",
       "timestamp": "2026-10-06T17:13:28.519469+00:00"
     },
+    "sticks3-ai-quota-monitor": {
+      "expires": "2026-12-30T03:00:59.938972+00:00",
+      "id": "sticks3-ai-quota-monitor",
+      "pr_ref": null,
+      "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
+      "repo": "sipjjeo/sticks3-ai-quota-monitor",
+      "status": "rejected",
+      "timestamp": "2026-12-23T03:00:59.938972+00:00"
+    },
     "sticks3-ai-usage": {
       "expires": "2027-01-14T22:00:59.689219+00:00",
       "id": "sticks3-ai-usage",
@@ -59445,6 +59529,16 @@
       "repo_id": 1280167511,
       "status": "rejected",
       "timestamp": "2026-12-15T16:00:59.743621+00:00"
+    },
+    "tab5-tab-lin": {
+      "expires": "2027-01-22T03:00:59.938972+00:00",
+      "id": "tab5-tab-lin",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "tomasz2001/tab5_tab-lin",
+      "repo_id": 1505397135,
+      "status": "rejected",
+      "timestamp": "2026-12-23T03:00:59.938972+00:00"
     },
     "tab5-uvc-display": {
       "expired_at": "2026-10-11T23:00:11.520972+00:00",
@@ -64090,6 +64184,7 @@
     "arosspope/ticker-tape": "repo-note:arosspope/ticker-tape",
     "aroum/cardmotion": "cardmotion",
     "aroum/cardulator": "cardulator",
+    "art-8bit/m2midi": "m2midi",
     "artem76228/paperos": "paperos",
     "artem76228/paperweb": "paperweb",
     "arthubhub/meshcore-cardputer": "meshcore-cardputer",
@@ -64732,6 +64827,7 @@
     "cutedottech/cute.tech": "cute-tech",
     "cvhviz/cairn": "cairn",
     "cwgstreet/cloudsmoker": "cloudsmoker",
+    "cwierzbicki00/esp32-signed-ota": "repo-note:cwierzbicki00/esp32-signed-ota",
     "cx-artlab/boopface": "repo-note:cx-artlab/boopface",
     "cxandy/airmidi-firmware": "airmidi-firmware",
     "cyberchuck01/cyberchuck-hacking101": "cyberchuck-hacking101",
@@ -67206,6 +67302,9 @@
     "launcher:2134318890878668802": "launcher-2134318890878668802",
     "launcher:2134551573097517057": "launcher-2134551573097517057",
     "launcher:2134937002703491073": "launcher-2134937002703491073",
+    "launcher:2134960254171648001": "launcher-2134960254171648001",
+    "launcher:2134961267704238081": "launcher-2134961267704238081",
+    "launcher:2135015123570036738": "launcher-2135015123570036738",
     "launcher:2135015849033633794": "launcher-2135015849033633794",
     "launcher:2135060867161165826": "launcher-2135060867161165826",
     "launcher:214c554f9da22d70e6837d4db79fc793": "launcher-214c554f9da22d70e6837d4db79fc793",
@@ -67843,6 +67942,7 @@
     "mcyork/temp_chirp": "temp-chirp",
     "mdelgert/esp32": "esp32",
     "mdelgert/improvwifiweb": "improvwifiweb",
+    "mdmarinato/littleseed": "littleseed",
     "mdzio/ccu-jack": "repo-note:mdzio/ccu-jack",
     "meam510-group30/grand-theft-autonomous-30": "grand-theft-autonomous-30",
     "mecp-org/mecp": "repo-note:mecp-org/mecp",
@@ -69147,12 +69247,14 @@
     "sinricpro/esp8266-esp32-sdk": "repo-note:sinricpro/esp8266-esp32-sdk",
     "sinxne0/darksec-pager": "darksec-pager",
     "sipeed/platform-gd32v": "repo-note:sipeed/platform-gd32v",
+    "sipjjeo/bonsai-gtd-adv": "bonsai-gtd-adv",
     "sipjjeo/cardputer-adv-g850": "cardputer-adv-g850",
     "sipjjeo/cardputer-fm-radio-v2": "cardputer-fm-radio-v2",
     "sipjjeo/cardputer-g850": "cardputer-adv-g850",
     "sipjjeo/cardputer-sf2-player": "cardputer-sf2-player",
     "sipjjeo/midmod-stickcplus2": "midmod-stickcplus2",
     "sipjjeo/roverc-espnow-remote": "roverc-espnow-remote",
+    "sipjjeo/sticks3-ai-quota-monitor": "sticks3-ai-quota-monitor",
     "sipjjeo/vigil-cardputer-adv": "vigil-cardputer-adv",
     "sira-fiinikkusu/reterminal-sticky-voice-companion": "reterminal-sticky-voice-companion",
     "sircryptic/wardriver": "repo-note:sircryptic/wardriver",
@@ -69701,7 +69803,9 @@
     "todd-herbert/heltec-eink-modules": "repo-note:todd-herbert/heltec-eink-modules",
     "toitlang/toit": "repo-note:toitlang/toit",
     "toitware/toit-color-tft": "toit-color-tft",
+    "tolomeis/pond": "pond",
     "tom-23/tasmomanager": "repo-note:tom-23/tasmomanager",
+    "tomasz2001/tab5_tab-lin": "tab5-tab-lin",
     "tomaszk00/lumen-desk": "lumen-desk",
     "tombrk/promqtt": "repo-note:tombrk/promqtt",
     "tombueng/luxdmx": "luxdmx",
