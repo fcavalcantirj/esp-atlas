@@ -45,7 +45,7 @@
    "board": "m5cardputer-adv",
    "firmware": "m5-crystal",
    "offset": "0x0",
-   "queued_at": "2026-12-22T05:00:59Z",
+   "queued_at": "2026-12-23T05:00:59Z",
    "recipe": "m5cardputer-adv__m5-crystal",
    "release": "v.1.4.1",
    "repo": "Dlazder/m5_crystal_firmware",
@@ -94,14 +94,14 @@
  ],
  "refused": [
   {
-   "reason": "no_asset",
-   "recipe": "esp32-doit-devkit-v1__helloesp",
-   "release": "v1.3"
-  },
-  {
    "reason": "app_only",
    "recipe": "m5cardputer-adv__bitmap16dx",
    "release": "v.0.9.1"
+  },
+  {
+   "reason": "ambiguous_board",
+   "recipe": "m5cardputer-adv__bonsai-gtd-adv",
+   "release": "v1.1.0"
   },
   {
    "reason": "app_only",

@@ -5123,7 +5123,7 @@
    "branch": "jr/research-universe-d1443e3696a5cefe6f472931",
    "term": "ESP32S3 CAM LCD",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-21",
    "source": "board_universe",
    "linked_work": [
@@ -5195,7 +5195,215 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-21",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3042"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3042",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_part postcondition observed",
+    "closed_on": "2026-12-22",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3042",
+     "merge_sha": "929866551083d22eae1bce144a359470eec36067",
+     "merged_at": "2026-12-21T17:59:31Z",
+     "verification_kind": "catalog_part",
+     "query": "ESP32S3 CAM LCD",
+     "checked_at": "2026-12-22T11:15:58.430270+00:00",
+     "expected_ids": [
+      "analoglamb-maple-eye-esp32-s3"
+     ],
+     "forbidden_ids": [
+      "esp32-s3-eye"
+     ],
+     "source": "board_universe",
+     "universe": {
+      "lead": {
+       "source_key": "pioarduino:esp32s3camlcd",
+       "entries": [
+        "pioarduino:esp32s3camlcd"
+       ],
+       "name_hint": "ESP32S3 CAM LCD",
+       "chip_hint": "esp32-s3",
+       "vendor_hint": "Espressif",
+       "brand": "espressif",
+       "page": "https://www.espressif.com/en/news/Maple_Eye_ESP32-S3",
+       "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3camlcd.json"
+      },
+      "generated": "2026-09-07",
+      "registry": {
+       "name": "pioarduino boards/*.json",
+       "repo": "pioarduino/platform-espressif32",
+       "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+       "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+       "fetched": "2026-09-07"
+      },
+      "listed_on": "2026-12-21"
+     },
+     "http": 200,
+     "deployment": "7ab38c50767fbf65309b45fffcf54561ded7294d",
+     "ids": [
+      "analoglamb-maple-eye-esp32-s3"
+     ],
+     "missing": [],
+     "forbidden_hits": []
+    }
+   }
+  },
+  {
+   "key": "universe-c6759ba91a73643267e335ed",
+   "branch": "jr/research-universe-c6759ba91a73643267e335ed",
+   "term": "Espressif ESP32-C2-DevKitM-1",
+   "phase": "author",
+   "state": "reserved",
+   "started_on": "2026-12-22",
+   "source": "board_universe",
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3072"
+   ],
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32-c2-devkitm-1",
+     "entries": [
+      "pioarduino:esp32-c2-devkitm-1"
+     ],
+     "name_hint": "Espressif ESP32-C2-DevKitM-1",
+     "chip_hint": "esp32-c2",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://docs.espressif.com/projects/espressif-esp-dev-kits/en/latest/esp8684/esp8684-devkitm-1/user_guide.html",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-c2-devkitm-1.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-22"
+   },
+   "candidate": {
+    "term": "Espressif ESP32-C2-DevKitM-1",
+    "source": "board_universe",
+    "status": "new",
+    "first_seen": "2026-12-22",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "data/board_universe.json",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:esp32-c2-devkitm-1",
+      "entries": [
+       "pioarduino:esp32-c2-devkitm-1"
+      ],
+      "name_hint": "Espressif ESP32-C2-DevKitM-1",
+      "chip_hint": "esp32-c2",
+      "vendor_hint": "Espressif",
+      "brand": "espressif",
+      "page": "https://docs.espressif.com/projects/espressif-esp-dev-kits/en/latest/esp8684/esp8684-devkitm-1/user_guide.html",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-c2-devkitm-1.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-22"
+    }
+   },
+   "provenance": {
+    "snapshot": "data/board_universe.json",
+    "opened_on": "2026-12-22",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   },
+   "last_attempt_on": "2026-12-22",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3072"
+  },
+  {
+   "key": "universe-3cb33a992f80041e2fed78b1",
+   "branch": "jr/research-universe-3cb33a992f80041e2fed78b1",
+   "term": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
+   "phase": "author",
+   "state": "reserved",
+   "started_on": "2026-12-22",
+   "source": "board_universe",
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3075"
+   ],
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32-p4_r3-evboard",
+     "entries": [
+      "pioarduino:esp32-p4_r3-evboard"
+     ],
+     "name_hint": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
+     "chip_hint": "esp32-p4",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/index.html",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-p4_r3-evboard.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-22"
+   },
+   "candidate": {
+    "term": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
+    "source": "board_universe",
+    "status": "new",
+    "first_seen": "2026-12-22",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "data/board_universe.json",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:esp32-p4_r3-evboard",
+      "entries": [
+       "pioarduino:esp32-p4_r3-evboard"
+      ],
+      "name_hint": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
+      "chip_hint": "esp32-p4",
+      "vendor_hint": "Espressif",
+      "brand": "espressif",
+      "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/index.html",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-p4_r3-evboard.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-22"
+    }
+   },
+   "provenance": {
+    "snapshot": "data/board_universe.json",
+    "opened_on": "2026-12-22",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   },
+   "last_attempt_on": "2026-12-22",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3075"
   }
  ]
 }

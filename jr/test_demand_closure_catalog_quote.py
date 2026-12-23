@@ -97,6 +97,29 @@ def test_a_record_without_quoted_text_after_the_fix_passes():
     assert rec["verdict"] == "PASS" and rec["quotes"] == []
 
 
+# 2026-12-22, fix-d5b3f3ae3b2bbb85debcb368 (#2980): the record quotes a file of a GitHub release. The tag page names
+# none of its files; GitHub serves them at releases/expanded_assets/<tag>, which scripts/check_quotes.fetch_page reads
+# (#2925) and the closure's getter did not, so the closure said FAIL while the day's quote report passed the record.
+REL = "https://github.com/clackups/draftling/releases/tag/v1.0.1"
+FILES = "https://github.com/clackups/draftling/releases/expanded_assets/v1.0.1"
+REL_RECORD = RECORD.replace("https://docs.m5stack.com/en/core/M5Dial", REL).replace(
+    "'The docs table reads \"PORT.A GND 5V G13 G15\" for the Grove port'", "'The release ships \"m5dial_v1.bin\"'")
+REL_TAG_PAGE = b"<html><body><h1>v1.0.1</h1><p>Assets are loading</p></body></html>"
+REL_FILES = b"<html><body><ul><li><a>m5dial_v1.bin</a></li><li><a>Source code (zip)</a></li></ul></body></html>"
+
+
+def test_a_quoted_release_file_is_read_from_the_releases_file_list_as_the_quotes_job_reads_it():
+    rec, why = demand_closure.observe(candidate(), pr(), {}, mined_revision=None, git=git_show(REL_RECORD), now=NOW,
+                                      fetch=fetch({REL: (200, REL_TAG_PAGE), FILES: (200, REL_FILES)}))
+    assert why == "" and rec["verdict"] == "PASS", rec["quotes"]
+
+
+def test_a_release_whose_file_list_does_not_answer_is_inconclusive_not_a_fail():
+    rec, _ = demand_closure.observe(candidate(), pr(), {}, mined_revision=None, git=git_show(REL_RECORD), now=NOW,
+                                    fetch=fetch({REL: (200, REL_TAG_PAGE), FILES: (503, b"")}))
+    assert rec["verdict"] == "INCONCLUSIVE", rec["quotes"]
+
+
 MINED = "a1b2c3d4" + "0" * 32
 
 

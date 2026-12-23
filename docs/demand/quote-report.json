@@ -1,21 +1,8 @@
 {
  "version": 1,
- "date": "2026-12-19",
+ "date": "2026-12-22",
  "complete": true,
  "records": [
-  {
-   "record": "data/boards/elecrow/elecrow-crowpanel-esp32-s3-579-epaper/board.md",
-   "id": "elecrow-crowpanel-esp32-s3-579-epaper",
-   "urls": [
-    "https://www.elecrow.com/crowpanel-esp32-5-79-e-paper-hmi-display-with-272-792-resolution-black-white-color-driven-by-spi-interface.html",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_5.79-inch_HMI_Display.html"
-   ],
-   "quotes": [
-    "8 MB Flash, 8 MB PSRAM",
-    "BAT interface (SH1.0-2P connector)"
-   ]
-  },
   {
    "record": "data/boards/lilygo/lilygo-t-beam/board.md",
    "id": "lilygo-t-beam",
@@ -157,20 +144,6 @@
     "1x OV3660 camera sensor",
     "The OV2640 camera has been discontinued, and the subsequent XIAO ESP32-S3 Sense uses the OV3660 camera model.",
     "Detachable OV2640 camera sensor for 1600x1200 resolution and OV3660 camera sensor for 2048x1536 compatible with OV5640 camera sensor"
-   ]
-  },
-  {
-   "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
-   "id": "esp32-c6-devkitc-1__ruview",
-   "urls": [
-    "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.esp32c6",
-    "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32",
-    "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md"
-   ],
-   "quotes": [
-    "Fresh ESP32-C6 installation using the supported 4 MB layout",
-    "ESP32-C6 research node",
-    "ESP32-C6-DevKit ($6-10)"
    ]
   },
   {
@@ -348,11 +321,11 @@
   }
  ],
  "counts": {
-  "with_quotes": 94,
-  "judged": 94,
-  "fail": 14,
+  "with_quotes": 95,
+  "judged": 95,
+  "fail": 12,
   "inconclusive": 10,
-  "pages": 437,
-  "pages_read": 408
+  "pages": 443,
+  "pages_read": 414
  }
 }
