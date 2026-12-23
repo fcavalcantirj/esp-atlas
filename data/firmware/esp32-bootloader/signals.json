@@ -1,0 +1,31 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-23",
+ "notes": [],
+ "ref": "main",
+ "repo": "ESP-WORKS/ESP32_Bootloader",
+ "resolved": {
+  "boards": [],
+  "socs": [
+   "esp32"
+  ],
+  "unresolved": [
+   "pico32"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "pico32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 14,
+   "rank": 2,
+   "soc": null,
+   "token": "pico32",
+   "url": "https://github.com/ESP-WORKS/ESP32_Bootloader/blob/main/platformio.ini#L14"
+  }
+ ]
+}
