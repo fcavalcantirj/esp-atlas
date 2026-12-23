@@ -1,7 +1,7 @@
 {
  "calls": 10,
  "errors": 0,
- "fetched": "2026-12-16",
+ "fetched": "2026-12-23",
  "notes": [],
  "ref": "master",
  "repo": "justcallmekoko/ESP32Marauder",
@@ -13,7 +13,6 @@
    "m5cardputer-adv",
    "m5nanoc6",
    "m5stack-core2",
-   "m5stick-c",
    "m5stick-cplus",
    "m5stick-cplus2",
    "xiao-esp32c5"
@@ -101,7 +100,8 @@
    "esp32:esp32:esp32c6:CDCOnBoot=cdc,PartitionScheme=min_spiffs",
    "esp32:esp32:esp32s3:PartitionScheme=min_spiffs,FlashSize=4M",
    "esp32:esp32:m5stack_core2:PartitionScheme=default",
-   "esp32:esp32:m5stick-c:PartitionScheme=min_spiffs",
+   "esp32:esp32:m5stack_stickc_plus2:PartitionScheme=min_spiffs",
+   "esp32:esp32:m5stack_stickc_plus:PartitionScheme=min_spiffs",
    "esp32_lddb",
    "flipper",
    "kit",
@@ -1237,7 +1237,7 @@
    "line": null,
    "rank": 3,
    "soc": null,
-   "token": "esp32:esp32:m5stick-c:PartitionScheme=min_spiffs",
+   "token": "esp32:esp32:m5stack_stickc_plus:PartitionScheme=min_spiffs",
    "url": "https://github.com/justcallmekoko/ESP32Marauder/blob/master/.github/workflows/build_parallel.yml"
   },
   {
@@ -1270,7 +1270,7 @@
    "line": null,
    "rank": 3,
    "soc": null,
-   "token": "m5stick-c",
+   "token": "m5stack_stickc_plus",
    "url": "https://github.com/justcallmekoko/ESP32Marauder/blob/master/.github/workflows/build_parallel.yml"
   },
   {
@@ -1303,6 +1303,17 @@
    "line": null,
    "rank": 3,
    "soc": null,
+   "token": "esp32:esp32:m5stack_stickc_plus2:PartitionScheme=min_spiffs",
+   "url": "https://github.com/justcallmekoko/ESP32Marauder/blob/master/.github/workflows/build_parallel.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build_parallel.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
    "token": "m5stickc_plus2",
    "url": "https://github.com/justcallmekoko/ESP32Marauder/blob/master/.github/workflows/build_parallel.yml"
   },
@@ -1315,6 +1326,17 @@
    "rank": 3,
    "soc": null,
    "token": "User_Setup_marauder_m5stickcp2.h",
+   "url": "https://github.com/justcallmekoko/ESP32Marauder/blob/master/.github/workflows/build_parallel.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build_parallel.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "m5stack_stickc_plus2",
    "url": "https://github.com/justcallmekoko/ESP32Marauder/blob/master/.github/workflows/build_parallel.yml"
   },
   {
@@ -2502,7 +2524,7 @@
    "line": null,
    "rank": 3,
    "soc": null,
-   "token": "esp32:esp32:m5stick-c:PartitionScheme=min_spiffs",
+   "token": "esp32:esp32:m5stack_stickc_plus:PartitionScheme=min_spiffs",
    "url": "https://github.com/justcallmekoko/ESP32Marauder/blob/master/.github/workflows/nightly_build.yml"
   },
   {
@@ -2535,7 +2557,7 @@
    "line": null,
    "rank": 3,
    "soc": null,
-   "token": "m5stick-c",
+   "token": "m5stack_stickc_plus",
    "url": "https://github.com/justcallmekoko/ESP32Marauder/blob/master/.github/workflows/nightly_build.yml"
   },
   {
@@ -2568,6 +2590,17 @@
    "line": null,
    "rank": 3,
    "soc": null,
+   "token": "esp32:esp32:m5stack_stickc_plus2:PartitionScheme=min_spiffs",
+   "url": "https://github.com/justcallmekoko/ESP32Marauder/blob/master/.github/workflows/nightly_build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/nightly_build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
    "token": "m5stickc_plus2",
    "url": "https://github.com/justcallmekoko/ESP32Marauder/blob/master/.github/workflows/nightly_build.yml"
   },
@@ -2580,6 +2613,17 @@
    "rank": 3,
    "soc": null,
    "token": "User_Setup_marauder_m5stickcp2.h",
+   "url": "https://github.com/justcallmekoko/ESP32Marauder/blob/master/.github/workflows/nightly_build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/nightly_build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "m5stack_stickc_plus2",
    "url": "https://github.com/justcallmekoko/ESP32Marauder/blob/master/.github/workflows/nightly_build.yml"
   },
   {

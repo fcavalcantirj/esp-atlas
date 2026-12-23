@@ -1584,6 +1584,16 @@
       "status": "rejected",
       "timestamp": "2026-12-05T03:01:01.081098+00:00"
     },
+    "apple-hid-agent": {
+      "expires": "2027-01-22T17:01:00.120618+00:00",
+      "id": "apple-hid-agent",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "chenshaorong0118/apple-hid-agent",
+      "repo_id": 1491569968,
+      "status": "rejected",
+      "timestamp": "2026-12-23T17:01:00.120618+00:00"
+    },
     "applejuice": {
       "expires": "2027-01-13T12:00:59.723216+00:00",
       "id": "applejuice",
@@ -34845,6 +34855,16 @@
       "status": "rejected",
       "timestamp": "2026-12-15T11:00:59.797881+00:00"
     },
+    "open-lepro-lights": {
+      "expires": "2027-01-22T17:01:00.120618+00:00",
+      "id": "open-lepro-lights",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "deca1111/open-lepro-lights",
+      "repo_id": 1486425293,
+      "status": "rejected",
+      "timestamp": "2026-12-23T17:01:00.120618+00:00"
+    },
     "open-pcb-routing-benchmarks": {
       "expires": "2027-01-14T11:00:59.797881+00:00",
       "id": "open-pcb-routing-benchmarks",
@@ -38619,14 +38639,13 @@
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "repo-note:18684092/car": {
-      "expired_at": "2026-12-22T07:00:59.845035+00:00",
-      "expires": "2026-12-22T07:00:33.373089+00:00",
+      "expires": "2027-01-22T17:01:00.120618+00:00",
       "id": "repo-note:18684092/car",
       "pr_ref": null,
       "reason": "stopword_name: 'CAR' names a radio, not a firmware",
       "repo": "18684092/car",
-      "status": "expired",
-      "timestamp": "2026-11-22T07:00:33.373089+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T17:01:00.120618+00:00"
     },
     "repo-note:18861870889/this-is-javis-2": {
       "expires": "2026-12-25T14:00:39.942222+00:00",
@@ -39371,14 +39390,13 @@
       "timestamp": "2026-11-18T08:00:31.492566+00:00"
     },
     "repo-note:anducampu/esp32-s3-lilygo-t-embed-si4732": {
-      "expired_at": "2026-12-22T07:00:59.845035+00:00",
-      "expires": "2026-12-22T07:00:33.373089+00:00",
+      "expires": "2027-01-22T17:01:00.120618+00:00",
       "id": "repo-note:anducampu/esp32-s3-lilygo-t-embed-si4732",
       "pr_ref": null,
       "reason": "chip_family_mismatch: repo names ['esp32-s3'], but board 'm5stack-core2' is esp32",
       "repo": "anducampu/esp32-s3-lilygo-t-embed-si4732",
-      "status": "expired",
-      "timestamp": "2026-11-22T07:00:33.373089+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T17:01:00.120618+00:00"
     },
     "repo-note:andygeiss/esp32": {
       "expires": "2026-12-28T19:00:38.217334+00:00",
@@ -39873,14 +39891,13 @@
       "timestamp": "2026-12-01T03:00:34.101821+00:00"
     },
     "repo-note:autoscatto/meteo5": {
-      "expired_at": "2026-12-22T07:00:59.845035+00:00",
-      "expires": "2026-12-22T07:00:33.373089+00:00",
+      "expires": "2027-01-22T17:01:00.120618+00:00",
       "id": "repo-note:autoscatto/meteo5",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "autoscatto/meteo5",
-      "status": "expired",
-      "timestamp": "2026-11-22T07:00:33.373089+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T17:01:00.120618+00:00"
     },
     "repo-note:auxuwa/todohelper": {
       "expires": "2027-01-01T01:00:33.270942+00:00",
@@ -43162,14 +43179,13 @@
       "timestamp": "2026-12-23T14:00:59.647984+00:00"
     },
     "repo-note:foky26/msxemul": {
-      "expired_at": "2026-12-22T07:00:59.845035+00:00",
-      "expires": "2026-12-22T07:00:33.373089+00:00",
+      "expires": "2027-01-22T17:01:00.120618+00:00",
       "id": "repo-note:foky26/msxemul",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "foky26/msxemul",
-      "status": "expired",
-      "timestamp": "2026-11-22T07:00:33.373089+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T17:01:00.120618+00:00"
     },
     "repo-note:foobert/daily-reminder": {
       "expires": "2027-01-22T06:01:00.244449+00:00",
@@ -51726,6 +51742,15 @@
       "status": "rejected",
       "timestamp": "2026-12-05T11:00:59.627119+00:00"
     },
+    "repo-note:siberbaba/siberbaba": {
+      "expires": "2027-01-22T17:01:00.120618+00:00",
+      "id": "repo-note:siberbaba/siberbaba",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "siberbaba/siberbaba",
+      "status": "rejected",
+      "timestamp": "2026-12-23T17:01:00.120618+00:00"
+    },
     "repo-note:sichroteph/yacp": {
       "expires": "2027-01-18T16:00:59.800180+00:00",
       "id": "repo-note:sichroteph/yacp",
@@ -53248,14 +53273,13 @@
       "timestamp": "2026-11-28T18:00:33.698986+00:00"
     },
     "repo-note:storagebits/kronograf": {
-      "expired_at": "2026-12-22T07:00:59.845035+00:00",
-      "expires": "2026-12-22T07:00:33.373089+00:00",
+      "expires": "2027-01-22T17:01:00.120618+00:00",
       "id": "repo-note:storagebits/kronograf",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "storagebits/kronograf",
-      "status": "expired",
-      "timestamp": "2026-11-22T07:00:33.373089+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T17:01:00.120618+00:00"
     },
     "repo-note:stryderuk/bluetoothhid": {
       "expires": "2027-01-16T18:01:00.425070+00:00",
@@ -54447,14 +54471,13 @@
       "timestamp": "2026-12-11T13:00:59.839258+00:00"
     },
     "repo-note:valerio-vaccaro/sfyl-wallet": {
-      "expired_at": "2026-12-22T07:00:59.845035+00:00",
-      "expires": "2026-12-22T07:00:33.373089+00:00",
+      "expires": "2027-01-22T17:01:00.120618+00:00",
       "id": "repo-note:valerio-vaccaro/sfyl-wallet",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "valerio-vaccaro/sfyl-wallet",
-      "status": "expired",
-      "timestamp": "2026-11-22T07:00:33.373089+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T17:01:00.120618+00:00"
     },
     "repo-note:vandalon/ultimatrix": {
       "expires": "2026-12-30T10:00:33.509802+00:00",
@@ -65029,6 +65052,7 @@
     "chemobook/kamerton": "kamerton",
     "chendbdb/autonavi_hardware": "autonavi-hardware",
     "chenenke/esp32s31zero": "repo-note:chenenke/esp32s31zero",
+    "chenshaorong0118/apple-hid-agent": "apple-hid-agent",
     "chenxuuu/sms_forwarding": "repo-note:chenxuuu/sms_forwarding",
     "chenzhongxian/ext-dfrobothchosensor": "repo-note:chenzhongxian/ext-dfrobothchosensor",
     "chicagolandmesh/chicagolandmesh.org": "repo-note:chicagolandmesh/chicagolandmesh.org",
@@ -65392,6 +65416,7 @@
     "deadsec-security/bed-weight-sensor": "bed-weight-sensor",
     "deadsec-security/smart-mifasol-humidifier": "smart-mifasol-humidifier",
     "death-kiss78/myradio": "myradio",
+    "deca1111/open-lepro-lights": "open-lepro-lights",
     "decibility/decibilitywearable": "decibilitywearable",
     "deckerego/ampule": "repo-note:deckerego/ampule",
     "deckerego/macropad_4chord_midi": "repo-note:deckerego/macropad_4chord_midi",
@@ -69686,6 +69711,7 @@
     "shreyadk24/intelligent-system-for-smart-parking-and-automatic-billing": "intelligent-system-for-smart-parking-and",
     "shulcn/torus-bot": "torus-bot",
     "siara-cc/esp32-idf-sqlite3": "repo-note:siara-cc/esp32-idf-sqlite3",
+    "siberbaba/siberbaba": "repo-note:siberbaba/siberbaba",
     "sichroteph/yacp": "repo-note:sichroteph/yacp",
     "sickdaflip/rp6": "rp6",
     "sickyj/switch2-wake-beacon-esphome": "switch2-wake-beacon-esphome",
