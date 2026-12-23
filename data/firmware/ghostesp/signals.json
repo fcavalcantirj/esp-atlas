@@ -1,12 +1,13 @@
 {
  "calls": 7,
  "errors": 0,
- "fetched": "2026-12-16",
+ "fetched": "2026-12-23",
  "notes": [],
  "ref": "Development-deki",
  "repo": "GhostESP-Revival/GhostESP",
  "resolved": {
   "boards": [
+   "freenove-fnk0104b",
    "lilygo-t-deck",
    "lilygo-t-dongle-s3",
    "m5cardputer",
@@ -85,6 +86,9 @@
    "FeberisPro.zip",
    "Flipper_JCMK_GPS",
    "Flipper_JCMK_GPS.zip",
+   "Freenove_FNK0104B.zip",
+   "GhostCam",
+   "GhostCam.zip",
    "GhostLink P1 Core",
    "GhostLink P1 Peer",
    "GhostLink_P1_Core.zip",
@@ -126,6 +130,10 @@
    "RabbitLabs_Minion",
    "RabbitLabs_Minion.zip",
    "S3TWatch",
+   "Sputnik_SCR",
+   "Sputnik_SCR.zip",
+   "Sputnik_SCR_Peer",
+   "Sputnik_SCR_Peer.zip",
    "Sunton_LCD",
    "Sunton_LCD.zip",
    "TDisplayS3-Touch",
@@ -145,7 +153,6 @@
    "XIAO_S3_WIO_SX1262.zip",
    "configs/sdkconfig.ACE_C5",
    "configs/sdkconfig.ACE_S3",
-   "configs/sdkconfig.Banshee_lite_s3",
    "configs/sdkconfig.CYD2432S028R",
    "configs/sdkconfig.CYD2USB",
    "configs/sdkconfig.CYD2USB2.4Inch",
@@ -159,6 +166,8 @@
    "configs/sdkconfig.NM-CYD-C5",
    "configs/sdkconfig.Pancake",
    "configs/sdkconfig.S3TWatch",
+   "configs/sdkconfig.Sputnik_SCR",
+   "configs/sdkconfig.Sputnik_SCR_Peer",
    "configs/sdkconfig.TDisplayS3-Touch",
    "configs/sdkconfig.TDongleC5",
    "configs/sdkconfig.TDongleS3",
@@ -166,7 +175,8 @@
    "configs/sdkconfig.WaveshareC5_35",
    "configs/sdkconfig.atoms3r",
    "configs/sdkconfig.awokmini",
-   "configs/sdkconfig.banshee_lite_c5",
+   "configs/sdkconfig.banshee-lc5",
+   "configs/sdkconfig.banshee-ls3",
    "configs/sdkconfig.cardputer",
    "configs/sdkconfig.cardputeradv",
    "configs/sdkconfig.crowpanel_1p28_rotary",
@@ -190,7 +200,9 @@
    "configs/sdkconfig.default.esp32s3",
    "configs/sdkconfig.feberispro",
    "configs/sdkconfig.flipper.jcmk_gps",
+   "configs/sdkconfig.freenove_fnk0104b",
    "configs/sdkconfig.ghostboard",
+   "configs/sdkconfig.ghostcam",
    "configs/sdkconfig.ghostlink_p1_core",
    "configs/sdkconfig.ghostlink_p1_peer",
    "configs/sdkconfig.heltecv3",
@@ -230,6 +242,7 @@
    "esp32v5_awok.zip",
    "ghostboard",
    "ghostboard.zip",
+   "ghostcam",
    "luac-linux-aarch64",
    "luac-linux-x86_64",
    "luac-macos-arm64",
@@ -1462,6 +1475,39 @@
    "line": null,
    "rank": 3,
    "soc": null,
+   "token": "Freenove FNK0104B",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "configs/sdkconfig.freenove_fnk0104b",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "Freenove_FNK0104B.zip",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
    "token": "CrowPanel Advance 2.4-inch",
    "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
   },
@@ -2122,6 +2168,72 @@
    "line": null,
    "rank": 3,
    "soc": null,
+   "token": "Sputnik_SCR",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "configs/sdkconfig.Sputnik_SCR",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "Sputnik_SCR.zip",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "Sputnik_SCR_Peer",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "configs/sdkconfig.Sputnik_SCR_Peer",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "Sputnik_SCR_Peer.zip",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
    "token": "Banshee C5",
    "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
   },
@@ -2177,7 +2289,7 @@
    "line": null,
    "rank": 3,
    "soc": null,
-   "token": "configs/sdkconfig.banshee_lite_c5",
+   "token": "configs/sdkconfig.banshee-lc5",
    "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
   },
   {
@@ -2210,7 +2322,7 @@
    "line": null,
    "rank": 3,
    "soc": null,
-   "token": "configs/sdkconfig.Banshee_lite_s3",
+   "token": "configs/sdkconfig.banshee-ls3",
    "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
   },
   {
@@ -2442,6 +2554,50 @@
    "rank": 3,
    "soc": null,
    "token": "xiao_esp32s3_sense",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "GhostCam",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "configs/sdkconfig.ghostcam",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "GhostCam.zip",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "ghostcam",
    "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
   },
   {
