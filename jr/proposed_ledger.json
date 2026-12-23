@@ -40063,6 +40063,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
+    "repo-note:beecue/fastbee": {
+      "expires": "2027-01-22T10:01:00.124738+00:00",
+      "id": "repo-note:beecue/fastbee",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "beecue/fastbee",
+      "status": "rejected",
+      "timestamp": "2026-12-23T10:01:00.124738+00:00"
+    },
     "repo-note:beegee-tokyo/dhtesp": {
       "expires": "2027-02-23T19:00:34.766806+00:00",
       "id": "repo-note:beegee-tokyo/dhtesp",
@@ -64625,6 +64634,7 @@
     "beanpiechen/micropythonshell": "micropythonshell",
     "bedson87/yeelight_ylxd01yl_xiao_esp32c6_ld2410_bh1750": "repo-note:bedson87/yeelight_ylxd01yl_xiao_esp32c6_ld2410_bh1750",
     "beebowman/magtag": "magtag",
+    "beecue/fastbee": "repo-note:beecue/fastbee",
     "beegee-tokyo/dhtesp": "repo-note:beegee-tokyo/dhtesp",
     "belekos/tab5os": "tab5os",
     "belked/pighixxx-uploads-archive": "repo-note:belked/pighixxx-uploads-archive",
