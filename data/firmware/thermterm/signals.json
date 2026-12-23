@@ -1,0 +1,29 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-23",
+ "notes": [],
+ "ref": "main",
+ "repo": "daniloc/ThermTerm",
+ "resolved": {
+  "boards": [
+   "adafruit-feather-esp32-s3-reverse-tft"
+  ],
+  "socs": [],
+  "unresolved": []
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "adafruit_feather_esp32s3_reversetft",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 13,
+   "rank": 2,
+   "soc": null,
+   "token": "adafruit_feather_esp32s3_reversetft",
+   "url": "https://github.com/daniloc/ThermTerm/blob/main/platformio.ini#L13"
+  }
+ ]
+}
