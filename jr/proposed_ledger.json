@@ -38863,14 +38863,13 @@
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:alexsantini10/rilevazioni-temperatura-multisistema": {
-      "expired_at": "2026-12-22T20:01:00.927832+00:00",
-      "expires": "2026-12-22T20:00:33.232813+00:00",
+      "expires": "2027-01-22T06:01:00.244449+00:00",
       "id": "repo-note:alexsantini10/rilevazioni-temperatura-multisistema",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "alexsantini10/rilevazioni-temperatura-multisistema",
-      "status": "expired",
-      "timestamp": "2026-11-22T20:00:33.232813+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T06:01:00.244449+00:00"
     },
     "repo-note:alfredtorch/rgbfighter": {
       "expires": "2026-12-31T16:00:33.439966+00:00",
@@ -39218,14 +39217,13 @@
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:antonovav/plants-light-nodemcu": {
-      "expired_at": "2026-12-22T20:01:00.927832+00:00",
-      "expires": "2026-12-22T20:00:33.232813+00:00",
+      "expires": "2027-01-22T06:01:00.244449+00:00",
       "id": "repo-note:antonovav/plants-light-nodemcu",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "antonovav/plants-light-nodemcu",
-      "status": "expired",
-      "timestamp": "2026-11-22T20:00:33.232813+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T06:01:00.244449+00:00"
     },
     "repo-note:arashsm79/ofmon": {
       "expires": "2026-12-29T19:00:33.961829+00:00",
@@ -40004,14 +40002,13 @@
       "timestamp": "2026-12-18T16:01:04.873692+00:00"
     },
     "repo-note:biohzrdmx/board-arena": {
-      "expired_at": "2026-12-22T20:01:00.927832+00:00",
-      "expires": "2026-12-22T20:00:33.232813+00:00",
+      "expires": "2027-01-22T06:01:00.244449+00:00",
       "id": "repo-note:biohzrdmx/board-arena",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "biohzrdmx/board-arena",
-      "status": "expired",
-      "timestamp": "2026-11-22T20:00:33.232813+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T06:01:00.244449+00:00"
     },
     "repo-note:bitenginetech/bitengine-hub-firmware": {
       "expires": "2026-12-30T02:00:33.462947+00:00",
@@ -42899,14 +42896,13 @@
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
     },
     "repo-note:foobert/daily-reminder": {
-      "expired_at": "2026-12-22T20:01:00.927832+00:00",
-      "expires": "2026-12-22T20:00:33.232813+00:00",
+      "expires": "2027-01-22T06:01:00.244449+00:00",
       "id": "repo-note:foobert/daily-reminder",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "foobert/daily-reminder",
-      "status": "expired",
-      "timestamp": "2026-11-22T20:00:33.232813+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T06:01:00.244449+00:00"
     },
     "repo-note:foonerd/evo-esp32": {
       "expires": "2026-12-30T02:00:33.462947+00:00",
@@ -44399,14 +44395,13 @@
       "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:imejpul/henleyiot": {
-      "expired_at": "2026-12-22T20:01:00.927832+00:00",
-      "expires": "2026-12-22T20:00:33.232813+00:00",
+      "expires": "2027-01-22T06:01:00.244449+00:00",
       "id": "repo-note:imejpul/henleyiot",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "imejpul/henleyiot",
-      "status": "expired",
-      "timestamp": "2026-11-22T20:00:33.232813+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T06:01:00.244449+00:00"
     },
     "repo-note:imjeffparedes/iot-water-quality-artik": {
       "expires": "2027-01-16T05:00:59.558655+00:00",
@@ -45408,14 +45403,13 @@
       "timestamp": "2026-11-25T19:00:34.766806+00:00"
     },
     "repo-note:katrotz/nodemcu-sds011": {
-      "expired_at": "2026-12-22T20:01:00.927832+00:00",
-      "expires": "2026-12-22T20:00:33.232813+00:00",
+      "expires": "2027-01-22T06:01:00.244449+00:00",
       "id": "repo-note:katrotz/nodemcu-sds011",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "katrotz/nodemcu-sds011",
-      "status": "expired",
-      "timestamp": "2026-11-22T20:00:33.232813+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T06:01:00.244449+00:00"
     },
     "repo-note:kaviles22/emg_signalclassification": {
       "expires": "2026-12-30T19:00:35.656954+00:00",
@@ -49123,14 +49117,13 @@
       "timestamp": "2026-12-22T13:00:59.973864+00:00"
     },
     "repo-note:pantaluna/esp32_lolind32_battery_voltage_using_lib": {
-      "expired_at": "2026-12-22T20:01:00.927832+00:00",
-      "expires": "2026-12-22T20:00:33.232813+00:00",
+      "expires": "2027-01-22T06:01:00.244449+00:00",
       "id": "repo-note:pantaluna/esp32_lolind32_battery_voltage_using_lib",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "pantaluna/esp32_lolind32_battery_voltage_using_lib",
-      "status": "expired",
-      "timestamp": "2026-11-22T20:00:33.232813+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T06:01:00.244449+00:00"
     },
     "repo-note:papercodein/elecrow": {
       "expires": "2027-01-17T06:01:00.214491+00:00",
