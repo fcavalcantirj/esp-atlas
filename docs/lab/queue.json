@@ -40,6 +40,19 @@
    "version": "1.9.1"
   },
   {
+   "asset_name": "crystal_firmware_cardputer-adv_v1.4.1.bin",
+   "asset_url": "https://github.com/Dlazder/m5_crystal_firmware/releases/download/v.1.4.1/crystal_firmware_cardputer-adv_v1.4.1.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "m5-crystal",
+   "offset": "0x0",
+   "queued_at": "2026-12-23T05:00:59Z",
+   "recipe": "m5cardputer-adv__m5-crystal",
+   "release": "v.1.4.1",
+   "repo": "Dlazder/m5_crystal_firmware",
+   "sha256": "1d3e457b3c8d20a002a97237c165f35c9d71696f382bcf3a13c09ba0e846700f",
+   "version": "v.1.4.1"
+  },
+  {
    "asset_name": "Microgroove.bin",
    "asset_url": "https://github.com/matoslav/MicroGroove/releases/download/v1.0.0/Microgroove.bin",
    "board": "m5cardputer-adv",
@@ -84,6 +97,11 @@
    "reason": "app_only",
    "recipe": "m5cardputer-adv__bitmap16dx",
    "release": "v.0.9.1"
+  },
+  {
+   "reason": "ambiguous_board",
+   "recipe": "m5cardputer-adv__bonsai-gtd-adv",
+   "release": "v1.1.0"
   },
   {
    "reason": "app_only",
