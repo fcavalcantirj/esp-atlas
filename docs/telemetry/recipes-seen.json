@@ -2,6 +2,7 @@
  "version": 1,
  "recipes": {
   "adafruit-feather-esp32-s3-reverse-tft__deskhog": "2026-12-16",
+  "adafruit-feather-esp32-s3-reverse-tft__thermterm": "2026-12-23",
   "adafruit-feather-esp32-s3-tft__nightdriverstrip": "2026-11-10",
   "adafruit-huzzah32-esp32-feather__openmqttgateway": "2026-09-10",
   "adafruit-huzzah32-esp32-feather__rtkbasestation": "2026-12-20",

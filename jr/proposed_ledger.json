@@ -3858,6 +3858,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T08:00:59.609747+00:00"
     },
+    "breeos": {
+      "expires": "2027-01-22T19:01:00.059759+00:00",
+      "id": "breeos",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "bree1111/breeos",
+      "repo_id": 1507318115,
+      "status": "rejected",
+      "timestamp": "2026-12-23T19:01:00.059759+00:00"
+    },
     "breezedudegs": {
       "expires": "2027-01-15T16:00:59.806344+00:00",
       "id": "breezedudegs",
@@ -60698,8 +60708,8 @@
       "pr_ref": null,
       "repo": "daniloc/thermterm",
       "repo_id": 669982652,
-      "status": "proposed",
-      "timestamp": "2026-12-23T18:00:59.768450+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-23T19:01:00.059759+00:00"
     },
     "thewizwikii-github-io": {
       "expires": "2027-01-16T04:00:59.842408+00:00",
@@ -64918,6 +64928,7 @@
     "braniganmatthew/marchvr": "marchvr",
     "bravelink-inc/tab5-pocket-dictionary": "tab5-pocket-dictionary",
     "breazile/mandoputer": "mandoputer",
+    "bree1111/breeos": "breeos",
     "breezedude/breezedudegs": "breezedudegs",
     "brent-a/mcsim": "repo-note:brent-a/mcsim",
     "brettdottech/info-orbs-flasher": "info-orbs-flasher",
