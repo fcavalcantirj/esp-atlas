@@ -25470,13 +25470,13 @@
       "timestamp": "2026-12-16T18:01:00.158235+00:00"
     },
     "launcher-2133094668567965697": {
-      "expires": "2026-12-23T08:00:59.609747+00:00",
+      "expires": "2026-12-30T08:00:59.771782+00:00",
       "id": "launcher-2133094668567965697",
       "pr_ref": null,
-      "reason": "no_source_repo: 0 matches for 'stackchan contra user:hebian'",
+      "reason": "no_source_repo: 0 matches for 'stackchan contra all levels user:hebian'",
       "repo": "launcher:2133094668567965697",
       "status": "rejected",
-      "timestamp": "2026-12-16T08:00:59.609747+00:00"
+      "timestamp": "2026-12-23T08:00:59.771782+00:00"
     },
     "launcher-2133386911514226689": {
       "expires": "2027-03-21T09:01:00.812297+00:00",
@@ -56709,6 +56709,16 @@
       "status": "expired",
       "timestamp": "2026-09-13T06:00:47.661752+00:00"
     },
+    "second-ahead": {
+      "expires": "2027-01-22T08:00:59.771782+00:00",
+      "id": "second-ahead",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "jayasimhareddyk/second-ahead",
+      "repo_id": 1419807082,
+      "status": "rejected",
+      "timestamp": "2026-12-23T08:00:59.771782+00:00"
+    },
     "sectrustkey": {
       "close_checked": "2026-11-29T03:00:33.845029+00:00",
       "closed_at": "2026-11-25T06:02:13+00:00",
@@ -66090,6 +66100,7 @@
     "jay-jayismyname1/cardputer-abs-b-radar": "cardputer-abs-b-radar",
     "jay-jayismyname1/cardputer-adv-b-radar": "cardputer-abs-b-radar",
     "jay-jayismyname1/cardputer-usb-adv-": "cardputer-usb-adv",
+    "jayasimhareddyk/second-ahead": "second-ahead",
     "jaychugstein/beacon-buddies": "repo-note:jaychugstein/beacon-buddies",
     "jaycollett/meshcore-testbot": "meshcore-testbot",
     "jayden-sudo/ble-page-turner": "ble-page-turner",
