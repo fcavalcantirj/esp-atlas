@@ -644,6 +644,18 @@ it itself (`jr/demand_closure.py`, called from `demand_broker.reserve`):
   most days and runs fifth, so the dead-source class (sixth) never verified `dead-0018a98ab00715bcf5ca7e0c` (#2920,
   merged 2026-12-21) or `dead-3a0ab8db424f74af5480287b` (#3013, merged 2026-12-20); both PASS when verified.
 
+  **One remote read per run (2026-12-23).** The run asks GitHub once for the deterministic branch listing and once
+  for each branch's PRs, and every class pass of that run judges the same answers. An answer GitHub did not give (a
+  non-zero exit) is never kept: the next pass asks again, as before. Nothing in the run creates a branch or a PR
+  before its one publication, so no pass sees less of the run's own state than before; a change someone else makes
+  while the run is going is seen by the next day's run, as a change made just after the run already is. Every other
+  call (a PR's view, the publication, the superseded-snapshot close) still reaches GitHub each time. Measured
+  2026-12-23: each step of each pass listed the PRs of all 36 deterministic branches on the remote, one call per
+  branch (34 of them belong to a merged PR, and merged branches stay), about 300 calls in the dead-source pass alone.
+  The run grew from 8.4 min (2026-12-16) to 13.2 min (2026-12-21), and on 2026-12-23 the 900 s kill of
+  `scripts/jr-demand.sh` stopped it in its sixth pass, so none of its closures landed. The same dead-source pass on a
+  copy of that day's main, with each listing asked once, took 47 s instead of 224 s, with the same four outcomes.
+
 The first genuine candidate identified is GSC `fnk0104s`, snapshot 2026-11-05,
 window 2026-10-08..2026-11-05: 22 impressions, 1 click, position 8.2, UNRESOLVED.
 Public search already returns `freenove-fnk0104s`. Its new work is therefore a
