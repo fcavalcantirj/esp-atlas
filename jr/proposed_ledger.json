@@ -2695,6 +2695,16 @@
       "status": "rejected",
       "timestamp": "2026-12-12T09:00:59.697452+00:00"
     },
+    "axeoff": {
+      "expires": "2027-01-22T20:01:00.239196+00:00",
+      "id": "axeoff",
+      "pr_ref": null,
+      "reason": "already_catalogued: colonelpanichacks/axeoff is already in the atlas",
+      "repo": "colonelpanichacks/axeoff",
+      "repo_id": 1412380482,
+      "status": "rejected",
+      "timestamp": "2026-12-23T20:01:00.239196+00:00"
+    },
     "axisorange": {
       "id": "axisorange",
       "pr_ref": null,
@@ -6925,6 +6935,16 @@
       "status": "expired",
       "timestamp": "2026-09-29T16:00:28.597305+00:00"
     },
+    "codexmeter": {
+      "expires": "2027-01-22T20:01:00.239196+00:00",
+      "id": "codexmeter",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "mrwancc/codexmeter",
+      "repo_id": 1285656500,
+      "status": "rejected",
+      "timestamp": "2026-12-23T20:01:00.239196+00:00"
+    },
     "coffee-roaster": {
       "expires": "2027-01-14T21:01:00.006192+00:00",
       "id": "coffee-roaster",
@@ -10602,6 +10622,15 @@
       "status": "rejected",
       "timestamp": "2026-12-16T05:01:01.324868+00:00"
     },
+    "esp32-bootloader": {
+      "evidence_url": "https://github.com/ESP-WORKS/ESP32_Bootloader",
+      "id": "esp32-bootloader",
+      "pr_ref": null,
+      "repo": "esp-works/esp32_bootloader",
+      "repo_id": 1257682846,
+      "status": "proposed",
+      "timestamp": "2026-12-23T20:01:00.239196+00:00"
+    },
     "esp32-braiinshud-cyberpunk": {
       "expires": "2027-01-13T13:01:00.163032+00:00",
       "id": "esp32-braiinshud-cyberpunk",
@@ -11051,6 +11080,16 @@
       "repo_id": 1010100376,
       "status": "rejected",
       "timestamp": "2026-12-17T03:01:00.091131+00:00"
+    },
+    "esp32-div-kilaz": {
+      "expires": "2027-01-22T20:01:00.239196+00:00",
+      "id": "esp32-div-kilaz",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "icbizlabs/esp32-div-kilaz",
+      "repo_id": 1213731165,
+      "status": "rejected",
+      "timestamp": "2026-12-23T20:01:00.239196+00:00"
     },
     "esp32-divoom": {
       "expires": "2027-01-16T05:00:59.558655+00:00",
@@ -13860,6 +13899,16 @@
       "status": "rejected",
       "timestamp": "2026-12-04T23:00:56.912411+00:00"
     },
+    "esposito": {
+      "expires": "2027-01-22T20:01:00.239196+00:00",
+      "id": "esposito",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ralsina/esposito",
+      "repo_id": 1238077050,
+      "status": "rejected",
+      "timestamp": "2026-12-23T20:01:00.239196+00:00"
+    },
     "espp": {
       "expires": "2027-02-15T17:00:59.326923+00:00",
       "id": "espp",
@@ -16337,6 +16386,16 @@
       "repo_id": 1254262902,
       "status": "rejected",
       "timestamp": "2026-12-16T01:00:59.677139+00:00"
+    },
+    "hbg3": {
+      "expires": "2027-01-22T20:01:00.239196+00:00",
+      "id": "hbg3",
+      "pr_ref": null,
+      "reason": "below_floor: 13 stars / 1 forks",
+      "repo": "mraanderson/hbg3",
+      "repo_id": 714716211,
+      "status": "rejected",
+      "timestamp": "2026-12-23T20:01:00.239196+00:00"
     },
     "hcomet-github-io": {
       "expires": "2027-01-20T07:00:59.733670+00:00",
@@ -34674,6 +34733,16 @@
       "status": "rejected",
       "timestamp": "2026-12-17T15:00:59.637473+00:00"
     },
+    "ohmyclawd": {
+      "expires": "2027-01-22T20:01:00.239196+00:00",
+      "id": "ohmyclawd",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "officialdad/ohmyclawd",
+      "repo_id": 1240807425,
+      "status": "rejected",
+      "timestamp": "2026-12-23T20:01:00.239196+00:00"
+    },
     "oled-drivr19": {
       "expires": "2027-01-13T08:00:59.938755+00:00",
       "id": "oled-drivr19",
@@ -46715,6 +46784,15 @@
       "status": "rejected",
       "timestamp": "2026-12-12T06:01:00.383006+00:00"
     },
+    "repo-note:leotrax3d/freergb": {
+      "expires": "2027-01-22T20:01:00.239196+00:00",
+      "id": "repo-note:leotrax3d/freergb",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "leotrax3d/freergb",
+      "status": "rejected",
+      "timestamp": "2026-12-23T20:01:00.239196+00:00"
+    },
     "repo-note:lepczynski-cloud/crowpanel-pocket-arcade": {
       "expired_at": "2026-12-17T17:00:59.326923+00:00",
       "expires": "2026-12-17T16:00:31.699892+00:00",
@@ -49191,6 +49269,15 @@
       "repo": "opc007/esp32-phone-agent",
       "status": "rejected",
       "timestamp": "2026-11-28T14:00:33.304964+00:00"
+    },
+    "repo-note:opendevs-society/nexus": {
+      "expires": "2027-01-22T20:01:00.239196+00:00",
+      "id": "repo-note:opendevs-society/nexus",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "opendevs-society/nexus",
+      "status": "rejected",
+      "timestamp": "2026-12-23T20:01:00.239196+00:00"
     },
     "repo-note:openhop-dev/openhop-ha-integration": {
       "expires": "2027-01-19T01:00:59.706526+00:00",
@@ -62590,14 +62677,14 @@
       "timestamp": "2026-12-12T16:00:59.636599+00:00"
     },
     "weather-station": {
-      "expires": "2027-01-14T09:00:59.987585+00:00",
+      "expires": "2027-01-22T20:01:00.239196+00:00",
       "id": "weather-station",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
-      "repo": "ivanheftig/weather-station",
-      "repo_id": 796881036,
+      "repo": "majchrzamemil/weather-station",
+      "repo_id": 1508918085,
       "status": "rejected",
-      "timestamp": "2026-12-15T09:00:59.987585+00:00"
+      "timestamp": "2026-12-23T20:01:00.239196+00:00"
     },
     "weathergrrl": {
       "expires": "2027-01-14T10:00:59.880959+00:00",
@@ -65141,6 +65228,7 @@
     "colinwang98/pocketcamera": "pocketcamera",
     "coloboxp/poo-away": "poo-away",
     "colomax/fishfeeder": "fishfeeder",
+    "colonelpanichacks/axeoff": "axeoff",
     "colonelpanichacks/deepwoods_device_detection": "deepwoods-device-detection",
     "colonelpanichacks/oui-spy-recon-app": "oui-spy-recon-app",
     "colonelpanichacks/oui-spy-unified-blue": "oui-spy-unified-blue",
@@ -65735,6 +65823,7 @@
     "esp-rs/esp-idf-sys": "repo-note:esp-rs/esp-idf-sys",
     "esp-rs/espup": "repo-note:esp-rs/espup",
     "esp-rs/std-training": "repo-note:esp-rs/std-training",
+    "esp-works/esp32_bootloader": "esp32-bootloader",
     "esp32-bit-pirate": "esp32-bit-pirate",
     "esp32-bot/balax": "balax",
     "esp32-musings/ota_update_stm32_using_esp32": "ota-update-stm32-using-esp32",
@@ -66368,6 +66457,7 @@
     "iandchasse/silkscreen-pcb": "repo-note:iandchasse/silkscreen-pcb",
     "ianrmurphy/ws2811_led_christmas_tree": "ws2811-led-christmas-tree",
     "ibvadim/klipper-pendant": "klipper-pendant",
+    "icbizlabs/esp32-div-kilaz": "esp32-div-kilaz",
     "icecherryhd-sys/w-midi": "w-midi",
     "icefoxj/claude-monitor": "claude-monitor",
     "icei-puc-minas-ec-ti/plu-ti1-2025-2-t1-g1-lockwise": "plu-ti1-2025-2-t1-g1-lockwise",
@@ -68002,6 +68092,7 @@
     "leopardcodeai/chakrav": "repo-note:leopardcodeai/chakrav",
     "leoribg/esp-idf-blink-hackster": "esp-idf-blink-hackster",
     "leotrax3d/birdbox": "birdbox",
+    "leotrax3d/freergb": "repo-note:leotrax3d/freergb",
     "lepczynski-cloud/crowpanel-pocket-arcade": "repo-note:lepczynski-cloud/crowpanel-pocket-arcade",
     "lepczynski-cloud/crowpanel_ai_assistant": "crowpanel-ai-assistant",
     "lepczynski-cloud/m5stack-touch-control-deck": "m5stack-touch-control-deck",
@@ -68255,6 +68346,7 @@
     "maheshyadav216/project-intelligent-voice-assistant-in-restaurant": "project-intelligent-voice-assistant-in-r",
     "maheshyadav216/project-smart-home-environment-monitoring-system": "project-smart-home-environment-monitorin",
     "maikramer/quads3": "repo-note:maikramer/quads3",
+    "majchrzamemil/weather-station": "weather-station",
     "majerle/lwesp": "repo-note:majerle/lwesp",
     "majstertukan/cardputer-ha-remote": "cardputer-ha-remote",
     "make2explore/hand-gesture-recognition-system-on-unihiker-m10": "repo-note:make2explore/hand-gesture-recognition-system-on-unihiker-m10",
@@ -68646,6 +68738,7 @@
     "mr-proxy-source/badusb-payloads": "repo-note:mr-proxy-source/badusb-payloads",
     "mr-sven/x3d-rfm-esp32": "x3d-rfm-esp32",
     "mraanderson/cardputeradv-motionlab": "cardputeradv-motionlab",
+    "mraanderson/hbg3": "hbg3",
     "mrarm/hakrwatch": "hakrwatch",
     "mrchaosbude/esp32-cyd-aquarium": "esp32-cyd-aquarium",
     "mrcodetastic/esp32-hub75-matrixpanel-dma": "repo-note:mrcodetastic/esp32-hub75-matrixpanel-dma",
@@ -68658,6 +68751,7 @@
     "mrspy00/bruceevolution": "bruceevolution",
     "mrtartuf0/onda-flac-player": "repo-note:mrtartuf0/onda-flac-player",
     "mrtims/moist": "repo-note:mrtims/moist",
+    "mrwancc/codexmeter": "codexmeter",
     "msfbeast/planck": "planck",
     "msm187/stickpet": "stickpet",
     "mtekman/doorbell-camera": "doorbell-camera",
@@ -68891,6 +68985,7 @@
     "ocean-lhy/xiaozhi-esp32": "repo-note:ocean-lhy/xiaozhi-esp32",
     "oceantroop/orca-one": "orca-one",
     "official-mesh/dualboot": "repo-note:official-mesh/dualboot",
+    "officialdad/ohmyclawd": "ohmyclawd",
     "officialtomblack/debrief": "repo-note:officialtomblack/debrief",
     "ogarcia/meshctl": "repo-note:ogarcia/meshctl",
     "ohararp/esp32-flipdotbinaryclock": "esp32-flipdotbinaryclock",
@@ -68941,6 +69036,7 @@
     "openbrt/omniremote": "omniremote",
     "openbrt/voxstick": "voxstick",
     "opendeskbot/brufik_in_one_v2": "brufik-in-one-v2",
+    "opendevs-society/nexus": "repo-note:opendevs-society/nexus",
     "opendisplay/opendisplay.org": "opendisplay-org",
     "openhop-dev/openhop-ha-integration": "repo-note:openhop-dev/openhop-ha-integration",
     "openhop-dev/openhop_modem": "openhop-modem",
@@ -69290,6 +69386,7 @@
     "rakanabdullah77/rak2": "rak2",
     "rakesh2109/ids_data_collection": "ids-data-collection",
     "rakwireless/wisblock": "repo-note:rakwireless/wisblock",
+    "ralsina/esposito": "esposito",
     "ramb0t/glitchpixel404": "glitchpixel404",
     "ramborogers/m5stickcplus2-amg8833-thermal-camera": "m5stickcplus2-amg8833-thermal-camera",
     "ramtuc/esp32-p4x-advent2026": "esp32-p4x-advent2026",
