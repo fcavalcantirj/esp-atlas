@@ -10170,6 +10170,16 @@
       "status": "rejected",
       "timestamp": "2026-12-14T16:00:59.732032+00:00"
     },
+    "esp-wifi-repeater": {
+      "expires": "2027-01-22T01:00:59.789539+00:00",
+      "id": "esp-wifi-repeater",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "martin-ger/esp_wifi_repeater",
+      "repo_id": 76649430,
+      "status": "rejected",
+      "timestamp": "2026-12-23T01:00:59.789539+00:00"
+    },
     "esp-wordclock8x8": {
       "expires": "2027-01-14T17:00:59.992471+00:00",
       "id": "esp-wordclock8x8",
@@ -15473,6 +15483,16 @@
       "repo_id": 949012020,
       "status": "rejected",
       "timestamp": "2026-12-15T17:00:59.992471+00:00"
+    },
+    "glow-worm-luciferin": {
+      "expires": "2027-01-22T01:00:59.789539+00:00",
+      "id": "glow-worm-luciferin",
+      "pr_ref": null,
+      "reason": "evidence_check: named: the source never names lolin-c3-mini",
+      "repo": "sblantipodi/glow_worm_luciferin",
+      "repo_id": 199472183,
+      "status": "rejected",
+      "timestamp": "2026-12-23T01:00:59.789539+00:00"
     },
     "glowingsquare": {
       "expires": "2027-01-13T17:00:59.757632+00:00",
@@ -67704,6 +67724,7 @@
     "martin-ger/esp32_ethernet_router": "esp32-ethernet-router",
     "martin-ger/esp32_nat_router": "esp32-nat-router",
     "martin-ger/esp32_pppoe_router": "esp32-pppoe-router",
+    "martin-ger/esp_wifi_repeater": "esp-wifi-repeater",
     "martin-ger/mqtt_vpn": "repo-note:martin-ger/mqtt_vpn",
     "martin78b/corem5s3-tv": "corem5s3-tv",
     "martinberlin/cale-idf": "repo-note:martinberlin/cale-idf",
@@ -68960,6 +68981,7 @@
     "saurav2107/paperos": "paperos",
     "sauvryn/bt-dragon": "repo-note:sauvryn/bt-dragon",
     "say4n/edf-energy-monitor": "edf-energy-monitor",
+    "sblantipodi/glow_worm_luciferin": "glow-worm-luciferin",
     "sbrin/lopaka": "repo-note:sbrin/lopaka",
     "sbstjn/noduino": "repo-note:sbstjn/noduino",
     "sc-makers/ppltmini-atoms3": "ppltmini-atoms3",
