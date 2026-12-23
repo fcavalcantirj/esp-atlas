@@ -1517,13 +1517,12 @@
       "timestamp": "2026-12-16T13:00:59.856103+00:00"
     },
     "antievilportal": {
-      "expired_at": "2026-12-22T06:01:00.424835+00:00",
-      "expires": "2026-12-22T05:00:34.103182+00:00",
+      "expires": "2027-01-22T15:00:59.742416+00:00",
       "id": "antievilportal",
       "pr_ref": null,
       "repo": "sonys9/antievilportal",
-      "status": "expired",
-      "timestamp": "2026-11-22T05:00:34.103182+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-23T15:00:59.742416+00:00"
     },
     "antihunter": {
       "expires": "2027-01-17T07:00:59.688144+00:00",
@@ -3066,13 +3065,12 @@
       "timestamp": "2026-12-15T10:00:59.880959+00:00"
     },
     "beetlec-html-mod": {
-      "expired_at": "2026-12-22T06:01:00.424835+00:00",
-      "expires": "2026-12-22T05:00:34.103182+00:00",
+      "expires": "2027-01-22T15:00:59.742416+00:00",
       "id": "beetlec-html-mod",
       "pr_ref": null,
       "repo": "tkomde/beetlec-html-mod",
-      "status": "expired",
-      "timestamp": "2026-11-22T05:00:34.103182+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-23T15:00:59.742416+00:00"
     },
     "benchtop": {
       "expires": "2027-01-13T08:00:59.938755+00:00",
@@ -4132,13 +4130,12 @@
       "timestamp": "2026-12-11T11:00:59.446634+00:00"
     },
     "bugc": {
-      "expired_at": "2026-12-22T06:01:00.424835+00:00",
-      "expires": "2026-12-22T05:00:34.103182+00:00",
+      "expires": "2027-01-22T15:00:59.742416+00:00",
       "id": "bugc",
       "pr_ref": null,
       "repo": "vkichline/bugc",
-      "status": "expired",
-      "timestamp": "2026-11-22T05:00:34.103182+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-23T15:00:59.742416+00:00"
     },
     "bugcontroller": {
       "expires": "2027-01-21T14:00:59.758374+00:00",
@@ -8324,13 +8321,12 @@
       "timestamp": "2026-12-04T23:00:56.912411+00:00"
     },
     "delight": {
-      "expired_at": "2026-12-22T06:01:00.424835+00:00",
-      "expires": "2026-12-22T05:00:34.103182+00:00",
+      "expires": "2027-01-22T15:00:59.742416+00:00",
       "id": "delight",
       "pr_ref": null,
       "repo": "jamestiotio/delight",
-      "status": "expired",
-      "timestamp": "2026-11-22T05:00:34.103182+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-23T15:00:59.742416+00:00"
     },
     "demo-flasher": {
       "expires": "2027-01-11T09:00:59.697452+00:00",
@@ -17959,13 +17955,12 @@
       "timestamp": "2026-10-31T17:00:59.604583+00:00"
     },
     "irsend-test": {
-      "expired_at": "2026-12-21T05:00:59.342400+00:00",
-      "expires": "2026-12-21T05:00:32.251837+00:00",
+      "expires": "2027-01-22T15:00:59.742416+00:00",
       "id": "irsend-test",
       "pr_ref": null,
       "repo": "linclip/irsend-test",
-      "status": "expired",
-      "timestamp": "2026-11-21T05:00:32.251837+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-23T15:00:59.742416+00:00"
     },
     "isitdefcon": {
       "expires": "2027-01-13T18:00:59.667270+00:00",
@@ -30335,13 +30330,12 @@
       "timestamp": "2026-09-10T11:00:31.853052+00:00"
     },
     "m5stack-osc": {
-      "expired_at": "2026-12-21T05:00:59.342400+00:00",
-      "expires": "2026-12-21T05:00:32.251837+00:00",
+      "expires": "2027-01-22T15:00:59.742416+00:00",
       "id": "m5stack-osc",
       "pr_ref": null,
       "repo": "maceq687/m5stack-osc",
-      "status": "expired",
-      "timestamp": "2026-11-21T05:00:32.251837+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-23T15:00:59.742416+00:00"
     },
     "m5stack-paper-s3-chinese-books": {
       "expires": "2027-01-14T14:00:59.739853+00:00",
@@ -31369,13 +31363,12 @@
       "timestamp": "2026-12-15T19:01:00.732287+00:00"
     },
     "m5webassembly": {
-      "expired_at": "2026-12-22T06:01:00.424835+00:00",
-      "expires": "2026-12-22T05:00:34.103182+00:00",
+      "expires": "2027-01-22T15:00:59.742416+00:00",
       "id": "m5webassembly",
       "pr_ref": null,
       "repo": "realhidden/m5webassembly",
-      "status": "expired",
-      "timestamp": "2026-11-22T05:00:34.103182+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-23T15:00:59.742416+00:00"
     },
     "m5wsjtx": {
       "expires": "2027-01-14T08:01:00.070145+00:00",
@@ -48976,14 +48969,13 @@
       "timestamp": "2026-12-20T20:00:59.738773+00:00"
     },
     "repo-note:nunawa/stick-lightmeter": {
-      "expired_at": "2026-12-22T06:01:00.424835+00:00",
-      "expires": "2026-12-22T05:00:34.103182+00:00",
+      "expires": "2027-01-22T15:00:59.742416+00:00",
       "id": "repo-note:nunawa/stick-lightmeter",
       "pr_ref": null,
       "reason": "ambiguous_board: names m5stick-c, m5stick-cplus",
       "repo": "nunawa/stick-lightmeter",
-      "status": "expired",
-      "timestamp": "2026-11-22T05:00:34.103182+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T15:00:59.742416+00:00"
     },
     "repo-note:nuss171201/automated_ros2": {
       "expires": "2027-01-14T08:01:00.070145+00:00",
@@ -55388,24 +55380,22 @@
       "timestamp": "2026-12-22T14:00:59.758374+00:00"
     },
     "repo-note:yushin-ito/m5textscroll": {
-      "expired_at": "2026-12-21T05:00:59.342400+00:00",
-      "expires": "2026-12-21T05:00:32.251837+00:00",
+      "expires": "2027-01-22T15:00:59.742416+00:00",
       "id": "repo-note:yushin-ito/m5textscroll",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "yushin-ito/m5textscroll",
-      "status": "expired",
-      "timestamp": "2026-11-21T05:00:32.251837+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T15:00:59.742416+00:00"
     },
     "repo-note:yushin-ito/m5timer": {
-      "expired_at": "2026-12-22T06:01:00.424835+00:00",
-      "expires": "2026-12-22T05:00:34.103182+00:00",
+      "expires": "2027-01-22T15:00:59.742416+00:00",
       "id": "repo-note:yushin-ito/m5timer",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "yushin-ito/m5timer",
-      "status": "expired",
-      "timestamp": "2026-11-22T05:00:34.103182+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-23T15:00:59.742416+00:00"
     },
     "repo-note:yuvalbloch/esp32-library-compatibility": {
       "expires": "2026-12-27T04:00:33.280906+00:00",
