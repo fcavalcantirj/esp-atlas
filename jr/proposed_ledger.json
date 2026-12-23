@@ -3699,8 +3699,8 @@
       "pr_ref": null,
       "repo": "sipjjeo/bonsai-gtd-adv",
       "repo_id": 1505102664,
-      "status": "proposed",
-      "timestamp": "2026-12-23T03:00:59.938972+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-23T04:00:59.888510+00:00"
     },
     "boocore": {
       "expired_at": "2026-12-05T02:00:34.977276+00:00",
@@ -9201,6 +9201,16 @@
       "repo_id": 1354356425,
       "status": "rejected",
       "timestamp": "2026-12-16T14:01:00.364447+00:00"
+    },
+    "ecran": {
+      "expires": "2027-01-22T04:00:59.888510+00:00",
+      "id": "ecran",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "tag59/ecran",
+      "repo_id": 1507695350,
+      "status": "rejected",
+      "timestamp": "2026-12-23T04:00:59.888510+00:00"
     },
     "ed-edk60-demos": {
       "expires": "2027-01-04T11:00:59.627119+00:00",
@@ -35962,12 +35972,13 @@
     },
     "photobooth-buzzer": {
       "closed_at": "2026-12-16T03:03:02+00:00",
+      "expired_at": "2026-12-23T04:00:59.888510+00:00",
       "expires": "2026-12-23T03:03:02+00:00",
       "id": "photobooth-buzzer",
       "pr_ref": "#2768",
       "reason": "PR timed out (expired): #2768",
       "repo": "photobooth-app/photobooth-buzzer",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-16T04:00:59.930858+00:00"
     },
     "photodiode-lvds-receiver": {
@@ -60289,12 +60300,13 @@
     },
     "thermterm": {
       "closed_at": "2026-12-16T03:03:02+00:00",
+      "expired_at": "2026-12-23T04:00:59.888510+00:00",
       "expires": "2026-12-23T03:03:02+00:00",
       "id": "thermterm",
       "pr_ref": "#2768",
       "reason": "PR timed out (expired): #2768",
       "repo": "daniloc/thermterm",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-16T04:00:59.930858+00:00"
     },
     "thewizwikii-github-io": {
@@ -69600,6 +69612,7 @@
     "tactilityproject/tactility": "tactility",
     "tadfmac/web-pio": "web-pio",
     "tadgeobrien/hive-monitor": "hive-monitor",
+    "tag59/ecran": "ecran",
     "takai/m5-weather-stick": "m5-weather-stick",
     "takkao/openfontrender": "repo-note:takkao/openfontrender",
     "takmashhido/sectrustkey": "sectrustkey",
