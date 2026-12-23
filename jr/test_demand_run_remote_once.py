@@ -57,3 +57,12 @@ def test_only_the_branch_listings_are_kept_every_other_call_reaches_github():
             assert reads(*args).returncode == 0
     assert gh.calls.count(head) == 1 and gh.calls.count(refs) == 1
     assert all(gh.calls.count(args) == 3 for args in others)
+
+
+def test_a_listing_answer_that_does_not_read_as_json_is_asked_again():
+    head = ("pr", "list", "--head", "jr/research-x", "--state", "all", "--limit", "100", "--json", "number,url")
+    gh = recorder({head: (0, '[{"url": "https://github.com/o/r/pull/1"')})       # cut short, exit 0
+    reads = demand_run._reads_once(gh)
+    for _ in range(3):
+        reads(*head)
+    assert gh.calls.count(head) == 3

@@ -646,7 +646,7 @@ it itself (`jr/demand_closure.py`, called from `demand_broker.reserve`):
 
   **One remote read per run (2026-12-23).** The run asks GitHub once for the deterministic branch listing and once
   for each branch's PRs, and every class pass of that run judges the same answers. An answer GitHub did not give (a
-  non-zero exit) is never kept: the next pass asks again, as before. Nothing in the run creates a branch or a PR
+  non-zero exit), or one that does not read as JSON, is never kept: the next pass asks again, as before. Nothing in the run creates a branch or a PR
   before its one publication, so no pass sees less of the run's own state than before; a change someone else makes
   while the run is going is seen by the next day's run, as a change made just after the run already is. Every other
   call (a PR's view, the publication, the superseded-snapshot close) still reaches GitHub each time. Measured
