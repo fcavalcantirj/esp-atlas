@@ -4649,6 +4649,16 @@
       "status": "rejected",
       "timestamp": "2026-12-11T14:00:59.466795+00:00"
     },
+    "card-8": {
+      "expires": "2027-01-23T14:00:59.766513+00:00",
+      "id": "card-8",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "cambrel/card-8",
+      "repo_id": 1485064703,
+      "status": "rejected",
+      "timestamp": "2026-12-24T14:00:59.766513+00:00"
+    },
     "card-craft": {
       "expires": "2027-01-13T14:00:59.730685+00:00",
       "id": "card-craft",
@@ -65467,6 +65477,7 @@
     "calthause/genmon-cyd-dashboard-display": "genmon-cyd-dashboard-display",
     "calthause/lebanonfireemsincidents-4inch": "lebanonfireemsincidents-4inch",
     "camble/safe-power-monitor": "repo-note:camble/safe-power-monitor",
+    "cambrel/card-8": "card-8",
     "cameleonnbss/dolphy-enhanced": "repo-note:cameleonnbss/dolphy-enhanced",
     "camemake/cm_esp_p4_c5-open-hardware-platform": "repo-note:camemake/cm_esp_p4_c5-open-hardware-platform",
     "cameronbolton/funhouse_die_roller": "funhouse-die-roller",
