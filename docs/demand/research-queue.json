@@ -4244,7 +4244,7 @@
   "resolver-4d1f466517db913ef570a8db": {
    "term": "resolver lilygo download_mode",
    "source": "gauge_gap",
-   "status": "new",
+   "status": "validated",
    "first_seen": "2026-12-24",
    "history": [],
    "linked_work": [],
@@ -4268,6 +4268,35 @@
      "lilygo-t5-epaper-s3-pro"
     ],
     "report_date": "2026-12-24"
+   },
+   "validation": {
+    "verified_on": "2026-12-24",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "jr demand work executor (coding delegate), run jr/research-resolver-4d1f466517db913ef570a8db 2026-12-24",
+    "primary_sources": [
+     "https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/",
+     "https://wiki.lilygo.cc/products/t-deck-series/t-deck/",
+     "https://wiki.lilygo.cc/products/t-dongle-series/t-dongle-s3/",
+     "https://wiki.lilygo.cc/products/t-display-series/t-display-s3/",
+     "https://wiki.lilygo.cc/products/t-beam-series/t-beam/"
+    ],
+    "expected_ids": [
+     "lilygo-t-beam",
+     "lilygo-t-beam-supreme",
+     "lilygo-t-deck",
+     "lilygo-t-display",
+     "lilygo-t-display-s3",
+     "lilygo-t-display-s3-amoled",
+     "lilygo-t-dongle-s3",
+     "lilygo-t-embed",
+     "lilygo-t-qt-pro",
+     "lilygo-t-watch-s3",
+     "lilygo-t5-epaper-s3-pro"
+    ],
+    "notes": "lilygo x download_mode: the store page (lilygo.cc/products) never states download mode; the board's wiki.lilygo.cc page states it as one Q./A. entry of its FAQ section, quoted whole. Live 2026-12-24 the extractor grounds lilygo-t-beam-supreme, lilygo-t-deck, lilygo-t-dongle-s3; the other wiki pages state no quotable FAQ answer (T-Display-S3: a bullet list) and lilygo-t-qt-pro has no wiki page (404), so they are omitted.",
+    "identity_verified": true,
+    "term_key": "resolver lilygo download mode"
    }
   }
  }
