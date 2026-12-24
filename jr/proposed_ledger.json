@@ -11726,6 +11726,16 @@
       "status": "rejected",
       "timestamp": "2026-12-11T01:00:59.750325+00:00"
     },
+    "esp32-irrigation-controller": {
+      "expires": "2027-01-23T05:00:59.649274+00:00",
+      "id": "esp32-irrigation-controller",
+      "pr_ref": null,
+      "reason": "below_floor: 22 stars / 4 forks",
+      "repo": "numerik11/esp32-irrigation-controller",
+      "repo_id": 970072520,
+      "status": "rejected",
+      "timestamp": "2026-12-24T05:00:59.649274+00:00"
+    },
     "esp32-iss-tracker": {
       "expires": "2027-01-11T15:01:02.865565+00:00",
       "id": "esp32-iss-tracker",
@@ -13898,6 +13908,12 @@
       "timestamp": "2026-12-23T09:00:59.864271+00:00"
     },
     "espindmd": {
+      "aliases": [
+        {
+          "id": "espindmd",
+          "repo": "ni2clas/espindmd"
+        }
+      ],
       "expires": "2027-01-19T20:00:59.738773+00:00",
       "id": "espindmd",
       "pr_ref": null,
@@ -69021,6 +69037,7 @@
     "nfleagles500/qt_py_esp32_pico_v3_02": "qt-py-esp32-pico-v3-02",
     "ngowdar/roku-kids-remote-metro": "roku-kids-remote-metro",
     "nhtranngoc/mk3-controls": "mk3-controls",
+    "ni2clas/espindmd": "espindmd",
     "ni5arga/protestchat": "repo-note:ni5arga/protestchat",
     "nicell/inklink": "repo-note:nicell/inklink",
     "nicholasding/flightdatarecorder": "flightdatarecorder",
@@ -69127,6 +69144,7 @@
     "nullbeing/raincity-m5stack-cores3": "raincity-m5stack-cores3",
     "nullbeing/tab5sa": "tab5sa",
     "nullpainter/stackchan": "stackchan",
+    "numerik11/esp32-irrigation-controller": "esp32-irrigation-controller",
     "nunawa/stick-lightmeter": "repo-note:nunawa/stick-lightmeter",
     "nuss171201/automated_ros2": "repo-note:nuss171201/automated_ros2",
     "nuto/heltec": "repo-note:nuto/heltec",
