@@ -4240,6 +4240,68 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "resolver-a40bfd32be39c7b1342bade7": {
+   "term": "resolver lilygo dimensions_mm",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-20",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3041"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "lilygo",
+    "field": "dimensions_mm",
+    "missing": 11,
+    "records": 11,
+    "boards": [
+     "lilygo-t-beam",
+     "lilygo-t-beam-supreme",
+     "lilygo-t-deck",
+     "lilygo-t-display",
+     "lilygo-t-display-s3",
+     "lilygo-t-display-s3-amoled",
+     "lilygo-t-dongle-s3",
+     "lilygo-t-embed",
+     "lilygo-t-qt-pro",
+     "lilygo-t-watch-s3",
+     "lilygo-t5-epaper-s3-pro"
+    ],
+    "report_date": "2026-12-20"
+   },
+   "validation": {
+    "verified_on": "2026-12-21",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "jr-demand-executor (Claude Code delegate) run resolver-a40bfd32be39c7b1342bade7 2026-12-21",
+    "primary_sources": [
+     "https://wiki.lilygo.cc/products/t-deck-series/t-deck/",
+     "https://wiki.lilygo.cc/products/t-embed-series/t-embed/",
+     "https://wiki.lilygo.cc/products/t-watch-series/t-watch-s3/",
+     "https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/",
+     "https://wiki.lilygo.cc/products/t5-series/t5-e-paper-s3-pro/",
+     "https://wiki.lilygo.cc/products/t-display-series/t-display-s3/",
+     "https://wiki.lilygo.cc/products/t-beam-series/t-beam/"
+    ],
+    "expected_ids": [
+     "lilygo-t-beam",
+     "lilygo-t-beam-supreme",
+     "lilygo-t-deck",
+     "lilygo-t-display",
+     "lilygo-t-display-s3",
+     "lilygo-t-display-s3-amoled",
+     "lilygo-t-dongle-s3",
+     "lilygo-t-embed",
+     "lilygo-t-qt-pro",
+     "lilygo-t-watch-s3",
+     "lilygo-t5-epaper-s3-pro"
+    ],
+    "notes": "lilygo.cc store pages state no board size in text. The LILYGO documentation wiki states it as the spec table's 'Dimensions' row (e.g. '100 × 68 × 11 mm'). New field source lilygo × dimensions_mm reads that row from the board's wiki page (explicit map, each page opened 2026-12-21). Live dry-run (write=False) on 2026-12-21: 5 of 11 fill (t-beam-supreme 114×33×28, t-deck 100×68×11, t-embed 95.4×36.4, t-watch-s3 51.5×42×20, t5-epaper-s3-pro 129×69×11); t-beam, t-display, t-display-s3, t-display-s3-amoled, t-dongle-s3 wiki pages show only a dimension drawing (omitted); the wiki has no T-QT Pro page (no_source_page).",
+    "identity_verified": true,
+    "term_key": "resolver lilygo dimensions mm"
+   }
   }
  }
 }

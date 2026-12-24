@@ -3,8 +3,9 @@
 A vendor's doc resolver (jr/board_doc_resolvers.py) names the one page that grounds the flash fields; some fields
 live on another vendor page (adafruit states a board's size on its product page, never in its Learn guide,
 and how to enter the ROM bootloader on its Learn guide's Factory Reset page, never on the guide's overview).
-A field source names, for one vendor × field, the page to read (derived from the board's own cited sources,
-never a free guess) and the pure extractor over that page's visible text, or over its raw HTML (`html=True`: an
+A field source names, for one vendor × field, the page to read (derived from the board's own cited sources, or
+from an explicit per-board map of pages opened and confirmed, like the doc resolvers' (lilygo's wiki pages); never a
+free guess) and the pure extractor over that page's visible text, or over its raw HTML (`html=True`: an
 image is stated in tags, not in text). Cite-or-omit: an extractor returns a value only when the page states it, and
 the backfill cites the page it read. `images` is grounded only here (2026-12-04): its photo comes from the one page
 the board cites for the whole record (SPEC-vendor-image-grounding.md "Cited-page photo resolver")."""
@@ -37,6 +38,8 @@ FIELD_SOURCES: dict[str, dict[str, FieldSource]] = {
         "images": FieldSource("wiki_page", dfrobot.wiki_page_candidates, dfrobot.extract_photo, html=True),
     },
     "lilygo": {
+        "dimensions_mm": FieldSource("wiki_page", lilygo.wiki_page_candidates, lilygo.extract_dimensions_mm,
+                                     html=True),
         "images": FieldSource("product_page", lilygo.product_page_candidates, lilygo.extract_photo, html=True),
     },
     "lolin": {
