@@ -12020,6 +12020,16 @@
       "status": "rejected",
       "timestamp": "2026-12-14T21:00:59.997816+00:00"
     },
+    "esp32-mmdvm-waveshare-lcd-2": {
+      "expires": "2027-01-23T20:00:59.710699+00:00",
+      "id": "esp32-mmdvm-waveshare-lcd-2",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "pabloarrieta2022/esp32-mmdvm-waveshare-lcd-2",
+      "repo_id": 1510214570,
+      "status": "rejected",
+      "timestamp": "2026-12-24T20:00:59.710699+00:00"
+    },
     "esp32-monday": {
       "expires": "2027-01-10T16:00:59.462641+00:00",
       "id": "esp32-monday",
@@ -36467,6 +36477,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T11:00:59.702543+00:00"
     },
+    "periscope": {
+      "expires": "2027-01-23T20:00:59.710699+00:00",
+      "id": "periscope",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "d3mocide/periscope",
+      "repo_id": 1510512413,
+      "status": "rejected",
+      "timestamp": "2026-12-24T20:00:59.710699+00:00"
+    },
     "periscope-os": {
       "expires": "2027-01-15T02:01:00.431271+00:00",
       "id": "periscope-os",
@@ -39172,14 +39192,13 @@
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:acelot/termtastic": {
-      "expired_at": "2026-12-24T09:00:59.871787+00:00",
-      "expires": "2026-12-24T09:00:33.074536+00:00",
+      "expires": "2027-01-23T20:00:59.710699+00:00",
       "id": "repo-note:acelot/termtastic",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "acelot/termtastic",
-      "status": "expired",
-      "timestamp": "2026-11-24T09:00:33.074536+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T20:00:59.710699+00:00"
     },
     "repo-note:adam-halimi/smartcoverdispenser": {
       "expires": "2027-01-14T04:00:59.689426+00:00",
@@ -40954,14 +40973,13 @@
       "timestamp": "2026-12-20T01:00:59.706526+00:00"
     },
     "repo-note:brianshea2/meshmap.net": {
-      "expired_at": "2026-12-24T09:00:59.871787+00:00",
-      "expires": "2026-12-24T09:00:33.074536+00:00",
+      "expires": "2027-01-23T20:00:59.710699+00:00",
       "id": "repo-note:brianshea2/meshmap.net",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "brianshea2/meshmap.net",
-      "status": "expired",
-      "timestamp": "2026-11-24T09:00:33.074536+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T20:00:59.710699+00:00"
     },
     "repo-note:bunleab25/ble_based_embedded_connectivity_raspberry-pi_edge_gateway_and_cloudflare-powered_cloud_integration": {
       "expires": "2027-01-04T10:00:59.614013+00:00",
@@ -41290,14 +41308,13 @@
       "timestamp": "2026-12-01T17:00:33.543494+00:00"
     },
     "repo-note:chrismyers2000/meshadv-pi-hat": {
-      "expired_at": "2026-12-24T09:00:59.871787+00:00",
-      "expires": "2026-12-24T09:00:33.074536+00:00",
+      "expires": "2027-01-23T20:00:59.710699+00:00",
       "id": "repo-note:chrismyers2000/meshadv-pi-hat",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "chrismyers2000/meshadv-pi-hat",
-      "status": "expired",
-      "timestamp": "2026-11-24T09:00:33.074536+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T20:00:59.710699+00:00"
     },
     "repo-note:christinadigital47/waves-dbx-160": {
       "expires": "2027-01-23T10:00:59.995718+00:00",
@@ -45222,14 +45239,13 @@
       "timestamp": "2026-11-29T11:00:33.348608+00:00"
     },
     "repo-note:irongiu/meshstation": {
-      "expired_at": "2026-12-24T09:00:59.871787+00:00",
-      "expires": "2026-12-24T09:00:33.074536+00:00",
+      "expires": "2027-01-23T20:00:59.710699+00:00",
       "id": "repo-note:irongiu/meshstation",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "irongiu/meshstation",
-      "status": "expired",
-      "timestamp": "2026-11-24T09:00:33.074536+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T20:00:59.710699+00:00"
     },
     "repo-note:ironsheep/p2-vs-rpi-robotdog-fnk0050": {
       "expires": "2027-01-10T06:00:59.870547+00:00",
@@ -48236,14 +48252,13 @@
       "timestamp": "2026-12-21T04:00:59.635484+00:00"
     },
     "repo-note:meshaddicts/meshinfo": {
-      "expired_at": "2026-12-24T09:00:59.871787+00:00",
-      "expires": "2026-12-24T09:00:33.074536+00:00",
+      "expires": "2027-01-23T20:00:59.710699+00:00",
       "id": "repo-note:meshaddicts/meshinfo",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "meshaddicts/meshinfo",
-      "status": "expired",
-      "timestamp": "2026-11-24T09:00:33.074536+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T20:00:59.710699+00:00"
     },
     "repo-note:meshcore-beacon/beacon-web": {
       "expires": "2026-12-25T10:00:33.219895+00:00",
@@ -49101,14 +49116,13 @@
       "timestamp": "2026-12-18T03:00:59.691663+00:00"
     },
     "repo-note:ni5arga/protestchat": {
-      "expired_at": "2026-12-24T09:00:59.871787+00:00",
-      "expires": "2026-12-24T09:00:33.074536+00:00",
+      "expires": "2027-01-23T20:00:59.710699+00:00",
       "id": "repo-note:ni5arga/protestchat",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ni5arga/protestchat",
-      "status": "expired",
-      "timestamp": "2026-11-24T09:00:33.074536+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T20:00:59.710699+00:00"
     },
     "repo-note:nicell/inklink": {
       "expires": "2026-12-28T23:00:33.275417+00:00",
@@ -49999,14 +50013,13 @@
       "timestamp": "2026-12-19T18:00:59.853643+00:00"
     },
     "repo-note:pdxlocations/contact": {
-      "expired_at": "2026-12-24T09:00:59.871787+00:00",
-      "expires": "2026-12-24T09:00:33.074536+00:00",
+      "expires": "2027-01-23T20:00:59.710699+00:00",
       "id": "repo-note:pdxlocations/contact",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "pdxlocations/contact",
-      "status": "expired",
-      "timestamp": "2026-11-24T09:00:33.074536+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T20:00:59.710699+00:00"
     },
     "repo-note:pdxlocations/mudp": {
       "expires": "2026-12-28T09:00:39.811039+00:00",
@@ -65830,6 +65843,7 @@
     "d0ra1mon/d0racatch": "repo-note:d0ra1mon/d0racatch",
     "d3crypt-1/infiltra-firmware": "infiltra",
     "d3mocide/meshrf": "repo-note:d3mocide/meshrf",
+    "d3mocide/periscope": "periscope",
     "d3vko/wardriving_platform": "repo-note:d3vko/wardriving_platform",
     "d4rkmen/m5apps": "m5apps",
     "d4rkmen/m5gemini": "m5gemini",
@@ -69541,6 +69555,7 @@
     "ozinfl/wavesentinel-refactored2": "wavesentinel-refactored2",
     "p-r-m-n/esp32-61850-socket": "esp32-61850-socket",
     "p0px/esp32-gattacker": "esp32-gattacker",
+    "pabloarrieta2022/esp32-mmdvm-waveshare-lcd-2": "esp32-mmdvm-waveshare-lcd-2",
     "paciente8159/ucnc": "repo-note:paciente8159/ucnc",
     "pacificelectronicdesigns/x10dr3fwupdatertest1": "x10dr3fwupdatertest1",
     "paintbase/home-assistant-voice": "home-assistant-voice",
