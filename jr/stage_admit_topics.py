@@ -130,6 +130,20 @@ def _paid_skips(skipped, held_urls) -> list[tuple[str, str]]:
     return out
 
 
+def _refused_edges(dropped_guard) -> list[tuple[str, str]]:
+    """(owner/repo, reason) for each candidate the drain's evidence check refused (an evidence_check FAIL, or a
+    sibling edge on another chip): a paid, deterministic decision, remembered like stage_admit's launcher path
+    does. Unremembered, the same top-ranked refusals took the whole budget every rotation and the clean repos
+    ranked below them were never tried (incident 6dc6d10ac1fe-4)."""
+    out = []
+    for d in dropped_guard:
+        key = str(d.get("reason") or "").split(":")[0]
+        owner_repo = drain._owner_repo(d.get("github") or "")
+        if key in ("evidence_check", "chip_family_mismatch") and owner_repo.count("/") == 1 and all(owner_repo.split("/")):
+            out.append((owner_repo, d["reason"]))
+    return out
+
+
 def _review(skipped) -> tuple[list[dict], str]:
     """(StageResult.review, summary suffix) for the gate's needs_review skips: the repos the
     owner must judge, never admitted and never guessed."""
@@ -402,10 +416,11 @@ def run(ctx, budget: int, raw=None):
         memory.record_rejected(s["firmware_id"], s["repo"], s["reason"],
                                ttl_days=device_evidence.ttl_days(s["reason"]), path=ctx.ledger_path, now=ctx.now)
 
-    # Every other paid skip (a scorer skip, an unreadable repo, an id the ledger holds) is remembered
-    # too, so the next tick's prefilter walks past it to the next repos of the same search
-    # (SPEC-espatlas-jr.md §3b "The GitHub-topics source remembers every paid decision").
-    for owner_repo, reason in _paid_skips(report["skipped"], {url for url, _hold in late}):
+    # Every other paid skip (a scorer skip, an unreadable repo, an id the ledger holds) and every
+    # evidence refusal is remembered too, so the next tick's prefilter walks past it to the next
+    # repos of the same search (SPEC-espatlas-jr.md §3b "The GitHub-topics source remembers every paid decision").
+    for owner_repo, reason in (_paid_skips(report["skipped"], {url for url, _hold in late})
+                               + _refused_edges(report["dropped_guard"])):
         key = reason.split(":")[0]
         memory.record_rejected(stage_admit.repo_note_key(owner_repo), owner_repo, reason,
                                ttl_days=stage_admit.REJECT_TTLS.get(key, memory.SEEN_TTL_DAYS),
