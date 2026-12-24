@@ -38,9 +38,9 @@ def extract_photo(raw: str, page_url: str) -> dict | None:
     return {"photo": photo} if photo else None
 
 
-# The board's own wiki page. Its <series> folder is not derivable from the board id (t-deck -> t-deck-series, t5-e-paper-
-# s3-pro -> t5-series) and the store page links only to the wiki root, so this is an explicit map: each page opened on
-# 2026-12-24 (200, its <title> naming the board). The wiki has no T-QT Pro page (404): that board is not mapped.
+# The board's own wiki page. Its <series> folder is not derivable from the board id (t-deck -> t-deck-series,
+# t5-e-paper-s3-pro -> t5-series) and the store page links only to the wiki root, so this is an explicit map: each page
+# opened on 2026-12-24 (200, its <title> naming the board). The wiki has no T-QT Pro page (404): that board is not mapped.
 WIKI_BASE = "https://wiki.lilygo.cc/products"
 WIKI_PATHS: dict[str, str] = {
     "lilygo-t-beam": "t-beam-series/t-beam",
@@ -70,15 +70,17 @@ _ENTRY_RE = re.compile(r"<li>\s*<p>\s*<strong>\s*Q\.(?P<question>(?:(?!</strong>
                        r"A\.(?P<answer>(?:(?!</p>).)*)</p>\s*</li>", re.I | re.S)
 # what makes FAQ text about entering download mode: the mode by name, the bootloader, the BOOT button (however cased) or
 # its pin (the IDE's "Upload Mode" menu and its "USB CDC On Boot" option are neither)
-_TOPIC_RE = re.compile(r"\bdownload mode\b|\bbootloader\b|\bboot\s+(?:button|key)\b|(?-i:\bBOOT\b)|\b(?:GPIO|IO)0\b", re.I)
+_TOPIC_RE = re.compile(r"\bdownload mode\b|\bbootloader\b|\bboot\s+(?:button|key)\b|(?-i:\bBOOT\b)"
+                       r"|\b(?:GPIO|IO)0\b", re.I)
 _MODE_RE = re.compile(r"\bdownload mode\b", re.I)
-# the instruction: a sentence that opens by holding or pressing BOOT ("Hold the BOOT button …", "Hold the trackball center
-# button (BOOT), …"), before the answer first names download mode: the entry, not a caveat ("Do not hold BOOT …",
+# the instruction: a sentence that opens by holding or pressing BOOT ("Hold the BOOT button …", "Hold the trackball
+# center button (BOOT), …"), before the answer first names download mode: the entry, not a caveat ("Do not hold BOOT …",
 # "It isn't necessary to press BOOT …") nor a way out first ("Press RST to exit download mode; hold BOOT …")
-_BOOT_ENGAGE_RE = re.compile(r"(?:^|[.;!?]\s+)(?:press\s+and\s+hold|hold|press)(?:\s+down)?\s+(?:the\s+)?(?:[\w-]+\s+){0,3}?"
-                             r"\(?(?-i:BOOT)\b", re.I)
+_BOOT_ENGAGE_RE = re.compile(r"(?:^|[.;!?]\s+)(?:press\s+and\s+hold|hold|press)(?:\s+down)?\s+(?:the\s+)?"
+                             r"(?:[\w-]+\s+){0,3}?\(?(?-i:BOOT)\b", re.I)
 _NOT_MANUAL_RE = re.compile(r"\bautomatic|\bby itself\b|\bon its own\b|\bno need\b", re.I)
-# the question asks how to flash this board; an entry naming another chip on it (T-Deck's ESP32-C3 keyboard) is another's
+# the question asks how to flash this board; an entry naming another chip on it (T-Deck's ESP32-C3 keyboard) is
+# another's
 _FLASHING_QUESTION_RE = re.compile(r"\b(?:flash|upload|download|burn|program)", re.I)
 _OTHER_CHIP_RE = re.compile(r"\bESP32|\bkeyboard\b|\bMCU\b|\bcoprocessor\b", re.I)
 # inline tags are text as the page shows it; a line break is a space; any other tag is a block the answer cannot hold

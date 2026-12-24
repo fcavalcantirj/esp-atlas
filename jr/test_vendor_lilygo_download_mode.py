@@ -35,12 +35,13 @@ WIKI = {
 }
 # copied from the pages: the FAQ answer's text, its final period dropped (the `steps` convention)
 STEPS = {
-    "lilygo-t-beam-supreme": "Ensure USB CDC On Boot is enabled. Hold the BOOT button and click RESET to enter download mode",
+    "lilygo-t-beam-supreme": ("Ensure USB CDC On Boot is enabled. Hold the BOOT button and click RESET to enter "
+                              "download mode"),
     "lilygo-t-deck": ("Hold the trackball center button (BOOT), then insert USB, then click Upload. After completion, "
                       "press RST to exit download mode"),
     "lilygo-t-dongle-s3": ("Hold the BOOT button while plugging the T-Dongle-S3 into the computer USB port to enter "
-                           "download mode. After flashing, unplug and power it again. Do not hold BOOT while powering on "
-                           "for normal startup"),
+                           "download mode. After flashing, unplug and power it again. Do not hold BOOT while "
+                           "powering on for normal startup"),
 }
 
 
@@ -95,12 +96,15 @@ def _faq(*entries: str) -> str:
     _faq("<li><p><strong>Please enter the upload mode manually.</strong></p><ul><li>Press and hold the <strong>BOOT"
          "</strong> button</li></ul></li>"),                                 # a list: it cannot be quoted whole
     _faq(QA.format("Cannot flash?", "", GOOD), "<li><p>Or enter download mode with the trackball.</p></li>"),  # + other
-    _faq(QA.format("Cannot flash?", "", "<code>Hold</code> the BOOT button:</p><ul><li>then download mode</li></ul><p>")),
-    _faq(QA.format("Board stuck after flashing?", "", "Press RST to exit download mode; do not hold BOOT.")),  # exit only
+    _faq(QA.format("Cannot flash?", "",
+                   "<code>Hold</code> the BOOT button:</p><ul><li>then download mode</li></ul><p>")),
+    # exit only
+    _faq(QA.format("Board stuck after flashing?", "", "Press RST to exit download mode; do not hold BOOT.")),
     _faq(QA.format("Cannot flash?", "", "No need to press BOOT: the board enters download mode by itself.")),  # auto
     _faq(QA.format("Cannot flash?", "", "Set Upload Mode to UART0/Hardware CDC, then press Upload; the BOOT button is "
                    "not needed.")),                                          # the IDE's Upload Mode menu: no mode named
-    _faq(QA.format("Cannot flash firmware?", "", "Hold the BOOT button, press and release RST, then click Upload.")),  # T-Beam
+    # T-Beam's: BOOT steps that never say they are download mode
+    _faq(QA.format("Cannot flash firmware?", "", "Hold the BOOT button, press and release RST, then click Upload.")),
     # an answer that runs on past its paragraph is never cut short
     _faq("<li><p><strong>Q. Upload fails?</strong> A. Hold BOOT and press RST to enter download mode, then:</p><ul><li>"
          "release BOOT</li></ul></li>"),
@@ -111,18 +115,18 @@ def _faq(*entries: str) -> str:
     _faq(QA.format("Battery life is short?", "", GOOD)),                    # not a question about flashing the board
     _faq(QA.format("Board stuck in download mode after upload?", "", "Press RST to exit download mode; hold the BOOT "
                    "button only when you upload again.")),                   # the way out first: no entry
-    _faq(QA.format("Board won't run after upload?", "", "It isn't necessary to press BOOT: the board enters download mode "
-                   "on its own.")),
-    _faq(QA.format("Board won't run after upload?", "", "Avoid pressing the BOOT button while powering on, or the board "
-                   "enters download mode.")),
+    _faq(QA.format("Board won't run after upload?", "", "It isn't necessary to press BOOT: the board enters download "
+                   "mode on its own.")),
+    _faq(QA.format("Board won't run after upload?", "", "Avoid pressing the BOOT button while powering on, or the "
+                   "board enters download mode.")),
     _faq(QA.format("Board won't run after upload?", "", "Don&rsquo;t hold BOOT while powering on, or it stays in "
                    "download mode.")),                                       # a typographic apostrophe
-    _faq(QA.format("Upload keeps failing?", "", "For the ESP32-C3 keyboard, hold its BOOT button and press RST to enter "
-                   "download mode.")),                                       # another chip, named in the answer
+    _faq(QA.format("Upload keeps failing?", "", "For the ESP32-C3 keyboard, hold its BOOT button and press RST to "
+                   "enter download mode.")),                                       # another chip, named in the answer
     # a second procedure the FAQ states in other words: which one is the board's would be a guess
     _faq(QA.format("Cannot flash?", "", GOOD), QA.format("Still failing?", "", "Hold the Boot button and press RST.")),
     _faq(QA.format("Cannot flash?", "", GOOD), QA.format("Still failing?", "", "Connect IO0 to GND, then reset.")),
-    _faq(QA.format("Cannot flash?", "", GOOD), QA.format("Still failing?", "", "Enter the bootloader with the button.")),
+    _faq(QA.format("Cannot flash?", "", GOOD), QA.format("Still failing?", "", "Enter the bootloader with a button.")),
 ])
 def test_anything_but_one_quotable_faq_answer_naming_download_mode_is_omitted(raw):
     assert lilygo.extract_download_mode(raw, WIKI["lilygo-t-deck"]) is None
