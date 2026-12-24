@@ -4,7 +4,8 @@ LILYGO's store page (`lilygo.cc/products/<slug>`, the vendor doc page) never sta
 board's page on LILYGO's documentation site (`wiki.lilygo.cc/products/<series>/<slug>/`) does, as one entry of its FAQ
 section (`<h2 id="faq">`): `<li><p><strong>Q. Upload keeps failing?</strong><br> A. Hold the BOOT button while …</p>
 </li>`. The extractor quotes that one answer whole, as the page writes it, and nothing else (cite-or-omit). A FAQ that
-states the mode in another form (T-Display-S3: a bold line over a bullet list) is omitted: it cannot be quoted whole.
+speaks of download mode or BOOT in another form is omitted: T-Display-S3 (a bold line over a bullet list: it cannot be
+quoted whole), T-Beam, T-Watch-S3, T5 E-Paper S3 Pro (BOOT steps that never say they are download mode).
 Fixtures: jr/fixtures/doc_resolvers/lilygo/ (pages as served, SOURCES.md)."""
 from __future__ import annotations
 
@@ -19,12 +20,18 @@ from vendor_extractors import FIELD_SOURCES, lilygo
 REPO = Path(__file__).resolve().parent.parent
 FIX = REPO / "jr" / "fixtures" / "doc_resolvers" / "lilygo"
 TODAY = "2026-12-24"
+W = "https://wiki.lilygo.cc/products"
 WIKI = {
-    "lilygo-t-beam": "https://wiki.lilygo.cc/products/t-beam-series/t-beam/",
-    "lilygo-t-beam-supreme": "https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/",
-    "lilygo-t-deck": "https://wiki.lilygo.cc/products/t-deck-series/t-deck/",
-    "lilygo-t-display-s3": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3/",
-    "lilygo-t-dongle-s3": "https://wiki.lilygo.cc/products/t-dongle-series/t-dongle-s3/",
+    "lilygo-t-beam": f"{W}/t-beam-series/t-beam/",
+    "lilygo-t-beam-supreme": f"{W}/t-beam-series/t-beam-supreme/",
+    "lilygo-t-deck": f"{W}/t-deck-series/t-deck/",
+    "lilygo-t-display": f"{W}/t-display-series/t-display/",
+    "lilygo-t-display-s3": f"{W}/t-display-series/t-display-s3/",
+    "lilygo-t-display-s3-amoled": f"{W}/t-display-series/t-display-s3-amoled/",
+    "lilygo-t-dongle-s3": f"{W}/t-dongle-series/t-dongle-s3/",
+    "lilygo-t-embed": f"{W}/t-embed-series/t-embed/",
+    "lilygo-t-watch-s3": f"{W}/t-watch-series/t-watch-s3/",
+    "lilygo-t5-epaper-s3-pro": f"{W}/t5-series/t5-e-paper-s3-pro/",
 }
 # copied from the pages: the FAQ answer's text, its final period dropped (the `steps` convention)
 STEPS = {
@@ -48,14 +55,12 @@ def test_the_faq_answer_is_quoted_whole_as_written(board_id):
     assert lilygo.extract_download_mode(_raw(board_id), WIKI[board_id]) == {"mode": "manual", "steps": STEPS[board_id]}
 
 
-def test_a_page_whose_faq_never_names_download_mode_grounds_nothing():
-    # T-Beam: its FAQ answers other questions only
-    assert lilygo.extract_download_mode(_raw("lilygo-t-beam"), WIKI["lilygo-t-beam"]) is None
-
-
-def test_a_faq_that_states_the_mode_in_a_form_it_cannot_quote_whole_grounds_nothing():
-    # T-Display-S3: "Can't upload any sketch，Please enter the upload mode manually." over a bullet list, no Q./A. entry
-    assert lilygo.extract_download_mode(_raw("lilygo-t-display-s3"), WIKI["lilygo-t-display-s3"]) is None
+@pytest.mark.parametrize("board_id", sorted(set(WIKI) - set(STEPS)))
+def test_every_other_mapped_page_grounds_nothing(board_id):
+    # T-Display, T-Display-S3-AMOLED, T-Embed: their FAQ never speaks of it. T-Beam ("Hold the BOOT button, press and
+    # release RST, then click Upload."), T-Watch-S3, T5: BOOT steps that never say they are download mode. T-Display-S3:
+    # "Can't upload any sketch，Please enter the upload mode manually." over a bullet list, no Q./A. entry to quote whole
+    assert lilygo.extract_download_mode(_raw(board_id), WIKI[board_id]) is None
 
 
 def test_the_shared_extractor_misses_these_answers():
@@ -91,6 +96,19 @@ def _faq(*entries: str) -> str:
          "</strong> button</li></ul></li>"),                                 # a list: it cannot be quoted whole
     _faq(QA.format("Cannot flash?", "", GOOD), "<li><p>Or enter download mode with the trackball.</p></li>"),  # + other
     _faq(QA.format("Cannot flash?", "", "<code>Hold</code> the BOOT button:</p><ul><li>then download mode</li></ul><p>")),
+    _faq(QA.format("Board stuck after flashing?", "", "Press RST to exit download mode; do not hold BOOT.")),  # exit only
+    _faq(QA.format("Cannot flash?", "", "No need to press BOOT: the board enters download mode by itself.")),  # auto
+    _faq(QA.format("Cannot flash?", "", "Set Upload Mode to UART0/Hardware CDC, then press Upload; the BOOT button is "
+                   "not needed.")),                                          # the IDE's Upload Mode menu: no mode named
+    _faq(QA.format("Cannot flash firmware?", "", "Hold the BOOT button, press and release RST, then click Upload.")),  # T-Beam
+    # an answer that runs on past its paragraph is never cut short
+    _faq("<li><p><strong>Q. Upload fails?</strong> A. Hold BOOT and press RST to enter download mode, then:</p><ul><li>"
+         "release BOOT</li></ul></li>"),
+    _faq("<li><p><strong>Q. Upload fails?</strong> A. " + GOOD + "</p><p>On V1.1 boards use IO0.</p></li>"),
+    _faq(QA.format("How to flash the ESP32-C3 keyboard MCU?", "", "Hold BOOT on the 6-pin header and press RST to "
+                   "enter download mode.")),                                 # another chip's procedure
+    _faq(QA.format("How do I enter download mode?", "", "See the Quick Start.")),  # the question speaks of it: no steps
+    _faq(QA.format("Battery life is short?", "", GOOD)),                    # not a question about flashing the board
 ])
 def test_anything_but_one_quotable_faq_answer_naming_download_mode_is_omitted(raw):
     assert lilygo.extract_download_mode(raw, WIKI["lilygo-t-deck"]) is None
@@ -120,6 +138,14 @@ def test_the_same_answer_stated_twice_is_one_statement():
 def test_the_page_is_the_wiki_page_of_the_board():
     for board_id, url in WIKI.items():
         assert lilygo.wiki_page_candidates({"id": board_id}) == [url]
+
+
+def test_boot_held_in_a_clause_that_negates_it_is_no_instruction():
+    raw = _faq(QA.format("Upload fails?", "", "Do not hold BOOT; it enters download mode after RST."))
+    assert lilygo.extract_download_mode(raw, WIKI["lilygo-t-deck"]) is None
+    raw = _faq(QA.format("Upload fails?", "", "Hold the trackball center button (BOOT) to enter download mode. Do not "
+                         "hold BOOT afterwards."))
+    assert lilygo.extract_download_mode(raw, WIKI["lilygo-t-deck"])["steps"].startswith("Hold the trackball")
 
 
 def test_a_board_the_wiki_has_no_page_for_names_no_page():
@@ -161,6 +187,19 @@ def test_backfill_writes_download_mode_cited_to_the_wiki_page(tmp_path, board_id
     assert fm["download_mode"] == {"mode": "manual", "steps": STEPS[board_id]}
     cited = [s for s in fm["sources"] if s["field"] == "download_mode"]
     assert cited == [{"field": "download_mode", "url": url, "verified": TODAY}]
+
+
+def test_backfill_writes_download_mode_in_one_run_with_the_store_page_served(tmp_path):
+    # the production path: the vendor doc (the store page, as served to the photo resolver) grounds no gated field for
+    # T-Beam Supreme, which lacks getting_started, so the wiki page is read in the same run
+    path = _board(tmp_path, "lilygo-t-beam-supreme")
+    store = (REPO / "jr" / "fixtures" / "vendor_images" / "lilygo-t-beam-supreme.html").read_text(encoding="utf-8")
+    url = WIKI["lilygo-t-beam-supreme"]
+    pages = {"https://lilygo.cc/products/t-beam-supreme": store, url: _raw("lilygo-t-beam-supreme")}
+    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch(pages), TODAY)
+    assert entry["written"] == ["download_mode"] and entry["url"] == url
+    fm, _ = board_backfill.parse_frontmatter(path)
+    assert fm["download_mode"] == {"mode": "manual", "steps": STEPS["lilygo-t-beam-supreme"]}
 
 
 @pytest.mark.parametrize("board_id", ["lilygo-t-beam", "lilygo-t-display-s3"])

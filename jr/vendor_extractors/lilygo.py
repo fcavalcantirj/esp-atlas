@@ -11,8 +11,11 @@ download mode; the product's page on LILYGO's documentation site (`wiki.lilygo.c
 one entry of its FAQ section (`<h2 id="faq">`): `<li><p><strong>Q. Upload keeps failing?</strong><br> A. Hold the BOOT
 button while plugging the T-Dongle-S3 into the computer USB port to enter download mode. …</p></li>`. The answer is
 quoted whole, as the page writes it: a precondition ("Ensure USB CDC On Boot is enabled.") and the way back ("press RST
-to exit download mode") are part of it. A FAQ that names the mode anywhere but in one such answer (T-Display-S3: a bold
-line over a bullet list) is omitted: it cannot be quoted whole. Fixtures: jr/fixtures/doc_resolvers/lilygo/SOURCES.md."""
+to exit download mode") are part of it. A FAQ that speaks of download mode or BOOT anywhere but in one such answer is
+omitted: T-Display-S3 (a bold line over a bullet list: it cannot be quoted whole), T-Beam (BOOT steps that never name
+the mode).
+Only the FAQ is read: the Quick Start's upload hint is another wording of the same act, never compared (as the m5stack
+extractor reads only its Download Mode sections). Fixtures: jr/fixtures/doc_resolvers/lilygo/SOURCES.md."""
 from __future__ import annotations
 
 import html
@@ -61,14 +64,23 @@ def wiki_page_candidates(fm: dict) -> list[str]:
 
 # the FAQ section: its heading up to the next h2
 _FAQ_SECTION_RE = re.compile(r'<h2 id="faq"[^>]*>.*?</h2>(?P<body>.*?)(?=<h2\b|$)', re.I | re.S)
-# one FAQ entry: the bold question, an optional line break, then the answer paragraph
-_QA_RE = re.compile(r"<p>\s*<strong>\s*Q\.(?:(?!</strong>).)*</strong>\s*(?:<br\s*/?>)?\s*A\.(?P<answer>.*?)</p>",
-                    re.I | re.S)
-_MODE_RE = re.compile(r"\b(?:download|upload) mode\b", re.I)
-# an instruction: the BOOT button (as the wiki prints it) held or pressed, never an automatic entry
-_ENGAGE_RE = re.compile(r"\b(?:hold|press)", re.I)
-_BOOT_RE = re.compile(r"\bBOOT\b")
-_AUTOMATIC_RE = re.compile(r"\bautomatic", re.I)
+# one FAQ entry: the bold question, an optional line break, then the answer, all in the entry's one paragraph (an answer
+# that runs on into a list or a second paragraph is not this shape, so it is never cut short)
+_ENTRY_RE = re.compile(r"<li>\s*<p>\s*<strong>\s*Q\.(?P<question>(?:(?!</strong>).)*)</strong>\s*(?:<br\s*/?>)?\s*"
+                       r"A\.(?P<answer>(?:(?!</p>).)*)</p>\s*</li>", re.I | re.S)
+# what makes FAQ text about entering download mode: the mode by name, or the BOOT button as the wiki prints it (the IDE's
+# "Upload Mode" menu and its "USB CDC On Boot" option are neither)
+_TOPIC_RE = re.compile(r"(?i:\bdownload mode\b)|\bBOOT\b")
+_MODE_RE = re.compile(r"\bdownload mode\b", re.I)
+# the instruction: BOOT held or pressed ("Hold the BOOT button", "Hold the trackball center button (BOOT)") in a clause
+# that does not negate it ("Do not hold BOOT while powering on" is a caveat, not the entry)
+_BOOT_ENGAGE_RE = re.compile(r"(?P<clause>[^.;:!?]*?)\b(?:hold|press)(?:ing)?\b(?:\s+down)?\s+(?:the\s+)?(?:[\w-]+\s+){0,3}?"
+                             r"\(?BOOT\b", re.I)
+_NEGATED_RE = re.compile(r"\b(?:not|no|never|don't|without)\b", re.I)
+_NOT_MANUAL_RE = re.compile(r"\bautomatic|\bby itself\b|\bno need\b", re.I)
+# the question asks how to flash this board; one about another chip on it (T-Deck's ESP32-C3 keyboard) is another's
+_FLASHING_QUESTION_RE = re.compile(r"\b(?:flash|upload|download|burn|program)", re.I)
+_OTHER_CHIP_RE = re.compile(r"\bESP32|\bkeyboard\b|\bMCU\b|\bcoprocessor\b", re.I)
 # inline tags are text as the page shows it; a line break is a space; any other tag is a block the answer cannot hold
 _INLINE_TAG_RE = re.compile(r"</?(?:a|b|code|em|i|span|strong|sub|sup|u)\b[^>]*>|<br\s*/?>", re.I)
 _STEPS_MAX = 600
@@ -86,30 +98,37 @@ def _visible(fragment: str) -> str:
     return html.unescape(re.sub(r"(?s)<[^>]+>", " ", fragment))
 
 
-def _instruction(answer: str | None) -> str | None:
-    """The answer when it is one complete manual instruction naming download mode, else None."""
-    if (not answer or len(answer) > _STEPS_MAX or not _MODE_RE.search(answer) or not _BOOT_RE.search(answer)
-            or not _ENGAGE_RE.search(answer) or _AUTOMATIC_RE.search(answer)):
+def _engages_boot(answer: str) -> bool:
+    return any(not _NEGATED_RE.search(m.group("clause")) for m in _BOOT_ENGAGE_RE.finditer(answer))
+
+
+def _instruction(question: str | None, answer: str | None) -> str | None:
+    """The answer when its entry is one complete manual instruction to put this board in download mode: a question about
+    flashing it, an answer that names download mode and holds or presses BOOT; else None."""
+    if (not question or not answer or len(answer) > _STEPS_MAX or not _FLASHING_QUESTION_RE.search(question)
+            or _OTHER_CHIP_RE.search(question) or not _MODE_RE.search(answer) or not _engages_boot(answer)
+            or _NOT_MANUAL_RE.search(answer)):
         return None
     return answer.rstrip(".").rstrip()
 
 
 def extract_download_mode(raw: str, page_url: str) -> dict | None:
-    """{"mode": "manual", "steps": <the one FAQ answer naming download mode, as written>}; None when the page has no FAQ
-    section or two, its FAQ names the mode outside a Q./A. answer, or in an answer that is not a complete manual
-    instruction, or in two different ones (then which one is the board's would be a guess: never pick another)."""
+    """{"mode": "manual", "steps": <the one FAQ answer that puts the board in download mode, as written>}; None when the
+    page has no FAQ section or two, or its FAQ speaks of download mode or BOOT anywhere but in complete manual
+    instructions (an entry of another shape, a question about another chip, an answer that never names the mode), or in
+    two different ones (then which one is the board's would be a guess: never pick another)."""
     sections = list(_FAQ_SECTION_RE.finditer(raw or ""))
     if len(sections) != 1:
         return None
     body = sections[0].group("body")
     found = set()
-    for qa in _QA_RE.finditer(body):
-        if not _MODE_RE.search(_visible(qa.group("answer"))):
+    for entry in _ENTRY_RE.finditer(body):
+        if not _TOPIC_RE.search(_visible(entry.group(0))):
             continue
-        steps = _instruction(_text(qa.group("answer")))
+        steps = _instruction(_text(entry.group("question")), _text(entry.group("answer")))
         if steps is None:
             return None
         found.add(steps)
-    if _MODE_RE.search(_visible(_QA_RE.sub(" ", body))):
-        return None  # the FAQ names the mode where no one answer can be quoted whole
+    if _TOPIC_RE.search(_visible(_ENTRY_RE.sub(" ", body))):
+        return None  # the FAQ speaks of it where no one entry can be quoted whole
     return {"mode": "manual", "steps": found.pop()} if len(found) == 1 else None
