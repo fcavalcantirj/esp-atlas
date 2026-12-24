@@ -4244,10 +4244,12 @@
   "resolver-4d1f466517db913ef570a8db": {
    "term": "resolver lilygo download_mode",
    "source": "gauge_gap",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-24",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3131"
+   ],
    "snapshot": "docs/demand/resolver-report.json",
    "resolver": {
     "vendor": "lilygo",
