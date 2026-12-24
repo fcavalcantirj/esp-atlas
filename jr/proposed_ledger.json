@@ -47514,6 +47514,15 @@
       "status": "rejected",
       "timestamp": "2026-11-28T03:00:33.452622+00:00"
     },
+    "repo-note:lxydiy/liclock": {
+      "expires": "2027-01-23T15:00:59.678112+00:00",
+      "id": "repo-note:lxydiy/liclock",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "lxydiy/liclock",
+      "status": "rejected",
+      "timestamp": "2026-12-24T15:00:59.678112+00:00"
+    },
     "repo-note:lyndlabs/cutie-wardriver": {
       "expires": "2027-01-10T00:00:59.863436+00:00",
       "id": "repo-note:lyndlabs/cutie-wardriver",
@@ -68678,6 +68687,7 @@
     "lvgl-micropython/lvgl_micropython": "lvgl-micropython",
     "lvgl/lv_esp_idf": "repo-note:lvgl/lv_esp_idf",
     "lxveace/cyber-controller": "cyber-controller",
+    "lxydiy/liclock": "repo-note:lxydiy/liclock",
     "lyndlabs/cutie-wardriver": "repo-note:lyndlabs/cutie-wardriver",
     "lyndlabs/dns-driveby": "repo-note:lyndlabs/dns-driveby",
     "lyndlabs/kismet-esp32": "repo-note:lyndlabs/kismet-esp32",
