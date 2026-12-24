@@ -41680,14 +41680,13 @@
       "timestamp": "2026-12-17T09:01:00.179467+00:00"
     },
     "repo-note:d-raco/lilygo_t-wristband": {
-      "expired_at": "2026-12-24T08:00:59.596478+00:00",
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T18:00:59.783080+00:00",
       "id": "repo-note:d-raco/lilygo_t-wristband",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "d-raco/lilygo_t-wristband",
-      "status": "expired",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T18:00:59.783080+00:00"
     },
     "repo-note:d0ra1mon/d0racatch": {
       "expires": "2027-01-14T02:00:59.845388+00:00",
@@ -42793,14 +42792,13 @@
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
     "repo-note:elehobica/gd32v_wav_player": {
-      "expired_at": "2026-12-24T08:00:59.596478+00:00",
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T18:00:59.783080+00:00",
       "id": "repo-note:elehobica/gd32v_wav_player",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "elehobica/gd32v_wav_player",
-      "status": "expired",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T18:00:59.783080+00:00"
     },
     "repo-note:elehobica/pico_st7735_80x160": {
       "expires": "2027-01-10T10:00:59.701279+00:00",
@@ -44001,14 +43999,13 @@
       "timestamp": "2026-12-14T07:01:01.193880+00:00"
     },
     "repo-note:glomargadaffi/esp32_adblocker_reborn": {
-      "expired_at": "2026-12-24T08:00:59.596478+00:00",
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T18:00:59.783080+00:00",
       "id": "repo-note:glomargadaffi/esp32_adblocker_reborn",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "glomargadaffi/esp32_adblocker_reborn",
-      "status": "expired",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T18:00:59.783080+00:00"
     },
     "repo-note:glydrfreak/vspeed-vario": {
       "expires": "2026-12-31T20:00:33.524669+00:00",
@@ -51460,14 +51457,13 @@
       "timestamp": "2026-12-17T22:01:00.253894+00:00"
     },
     "repo-note:russhughes/thmi_py": {
-      "expired_at": "2026-12-24T08:00:59.596478+00:00",
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T18:00:59.783080+00:00",
       "id": "repo-note:russhughes/thmi_py",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "russhughes/thmi_py",
-      "status": "expired",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T18:00:59.783080+00:00"
     },
     "repo-note:rust-embedded-community/epd-waveshare": {
       "expires": "2027-01-16T13:00:59.690474+00:00",
@@ -52637,14 +52633,13 @@
       "timestamp": "2026-11-28T10:00:33.393246+00:00"
     },
     "repo-note:solid-droid/bubbleos": {
-      "expired_at": "2026-12-24T08:00:59.596478+00:00",
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T18:00:59.783080+00:00",
       "id": "repo-note:solid-droid/bubbleos",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "solid-droid/bubbleos",
-      "status": "expired",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T18:00:59.783080+00:00"
     },
     "repo-note:solitary-dev-50/jishi-s3-open-source": {
       "expires": "2027-01-18T04:01:05.143822+00:00",
@@ -60178,13 +60173,12 @@
       "timestamp": "2026-12-21T07:00:59.733670+00:00"
     },
     "t-dongle-s3-stockmarket": {
-      "expired_at": "2026-12-24T08:00:59.596478+00:00",
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T18:00:59.783080+00:00",
       "id": "t-dongle-s3-stockmarket",
       "pr_ref": null,
       "repo": "pjpmarques/t-dongle-s3-stockmarket",
-      "status": "expired",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-24T18:00:59.783080+00:00"
     },
     "t-embed": {
       "expired_at": "2026-11-08T00:00:55.177876+00:00",
