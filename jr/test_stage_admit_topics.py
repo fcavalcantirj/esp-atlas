@@ -554,6 +554,39 @@ def test_a_remembered_skip_is_scored_again_after_its_ttl(root, monkeypatch):
     assert led["by_id"][stage_admit.repo_note_key("n/vague")]["status"] == "expired"
 
 
+def test_an_evidence_check_refusal_is_remembered_so_the_next_tick_reaches_the_next_clean_repo(root, monkeypatch):
+    """Dec 22-24 (incident 6dc6d10ac1fe-4): 48 ticks of scored_clean=7..9 authored=0. With budget 2 the same two
+    top-ranked repos per topic pair (marlin, opendtu under esp32,esp32-s3) failed the drain's evidence check every
+    day and nothing remembered it, so the clean repos ranked below them were never authored. The refusal is now a
+    TTL'd rejection under the repo's note key, like the launcher path's (stage_admit REJECT_TTLS)."""
+    import receipt_guard
+    entries = [_topic_entry("Big Cardputer Tool", "https://github.com/n/bigtool", "A Cardputer tool"),
+               _topic_entry("My Cardputer Tool", "https://github.com/n/newtool", "A Cardputer tool")]
+    monkeypatch.setattr(source_topics, "fetch_topic_repos", lambda topics, search=None: entries)
+    metas = {"n/bigtool": _meta("n/bigtool", stars=900, description="A Cardputer tool", rid=401),
+             "n/newtool": _meta("n/newtool", stars=30, description="A Cardputer tool", rid=402)}
+    monkeypatch.setattr(drain, "default_fetch_meta", _fake_fetch_meta(metas))
+    sources = {"n/bigtool": {"description": "A tool", "readme": "", "platformio": "", "assets": ""},
+               "n/newtool": {"description": "Firmware for the M5Stack Cardputer", "readme": "", "platformio": "", "assets": ""}}
+    monkeypatch.setattr(receipt_guard, "live_sources", lambda owner_repo, **kw: sources[owner_repo])
+
+    first = stage_admit_topics.run(_ctx(root), budget=1)
+
+    assert first.admitted == 0 and "bigtool: evidence_check: named: the source never names" in first.summary
+    rec = _repo_note(root, "n/bigtool")
+    assert rec["status"] == "rejected" and rec["reason"].startswith("evidence_check: named: ")
+    assert _expires_days(rec) == memory.SEEN_TTL_DAYS
+    assert _repo_note(root, "n/newtool") is None                          # never checked, never remembered
+    import sys
+    sys.path.insert(0, str(REPO / "scripts"))
+    import ledger_guard  # noqa: E402
+    assert ledger_guard.check({"by_id": {}}, json.loads((root / "jr" / "proposed_ledger.json").read_text())) == []
+
+    second = stage_admit_topics.run(_ctx(root, now=NOW + timedelta(hours=1)), budget=1)
+
+    assert second.admitted == 1 and {it["id"] for it in second.items} == {"newtool"}
+
+
 def test_dry_run_records_no_skip(root, monkeypatch):
     entries = [_topic_entry("Old Cardputer Tool", "https://github.com/n/old", "A Cardputer tool")]
     monkeypatch.setattr(source_topics, "fetch_topic_repos", lambda topics, search=None: entries)
