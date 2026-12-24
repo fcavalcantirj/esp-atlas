@@ -208,8 +208,8 @@ def test_backfill_writes_download_mode_cited_to_the_wiki_page(tmp_path, board_id
 
 
 def test_backfill_writes_download_mode_in_one_run_with_the_store_page_served(tmp_path):
-    # the production path: the vendor doc (the store page, as served to the photo resolver) grounds no gated field for
-    # T-Beam Supreme, which lacks getting_started, so the wiki page is read in the same run
+    # the production path with every page it could read served: T-Beam Supreme has no vendor doc (no store-page slug in
+    # LILYGO_DOC_PATHS) and no gated field grounds before the field sources, so the wiki page is read in the same run
     path = _board(tmp_path, "lilygo-t-beam-supreme")
     store = (REPO / "jr" / "fixtures" / "vendor_images" / "lilygo-t-beam-supreme.html").read_text(encoding="utf-8")
     url = WIKI["lilygo-t-beam-supreme"]
