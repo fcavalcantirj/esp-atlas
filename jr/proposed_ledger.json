@@ -8329,6 +8329,16 @@
       "status": "rejected",
       "timestamp": "2026-12-05T11:00:59.627119+00:00"
     },
+    "dbmap": {
+      "expires": "2027-01-23T11:00:59.735228+00:00",
+      "id": "dbmap",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "hemskgren/dbmap",
+      "repo_id": 1400590965,
+      "status": "rejected",
+      "timestamp": "2026-12-24T11:00:59.735228+00:00"
+    },
     "dccspeedtools": {
       "expires": "2027-01-17T03:00:59.691663+00:00",
       "id": "dccspeedtools",
@@ -9867,6 +9877,16 @@
       "repo": "jbsco/esp-aqua-co2",
       "status": "seen",
       "timestamp": "2026-12-11T02:01:00.063308+00:00"
+    },
+    "esp-ble-hci": {
+      "expires": "2027-01-23T11:00:59.735228+00:00",
+      "id": "esp-ble-hci",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "thatzokay/esp-ble-hci",
+      "repo_id": 1508779773,
+      "status": "rejected",
+      "timestamp": "2026-12-24T11:00:59.735228+00:00"
     },
     "esp-bsp": {
       "expires": "2027-01-16T14:00:59.872006+00:00",
@@ -14041,6 +14061,16 @@
       "repo_id": 991357459,
       "status": "rejected",
       "timestamp": "2026-12-14T14:00:59.730685+00:00"
+    },
+    "espresso-dot-screen": {
+      "expires": "2027-01-23T11:00:59.735228+00:00",
+      "id": "espresso-dot-screen",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "mgbernal/espresso-dot-screen",
+      "repo_id": 1504891995,
+      "status": "rejected",
+      "timestamp": "2026-12-24T11:00:59.735228+00:00"
     },
     "espsdrtx": {
       "expires": "2027-01-15T21:00:59.881172+00:00",
@@ -66676,6 +66706,7 @@
     "heltecautomation/esp32_lorawan": "esp32-lorawan",
     "heltecautomation/heltec_esp32": "heltec-esp32",
     "heltecautomation/platform-asrmicro650x": "repo-note:heltecautomation/platform-asrmicro650x",
+    "hemskgren/dbmap": "dbmap",
     "hendrikve/arduino-dfr0554": "repo-note:hendrikve/arduino-dfr0554",
     "hendrikvh/esphome-rtsp-audio": "esphome-rtsp-audio",
     "hengmyj/xiaozhi-adv-car": "xiaozhi-adv-car",
@@ -68933,6 +68964,7 @@
     "mfacen/firefly-web-installer": "firefly-web-installer",
     "mfactory-osaka/esptimecast": "repo-note:mfactory-osaka/esptimecast",
     "mgarrity0/pov-strip": "pov-strip",
+    "mgbernal/espresso-dot-screen": "espresso-dot-screen",
     "mhaberler/sensorpod": "sensorpod",
     "mhamidjamil/ttgo_tcall": "repo-note:mhamidjamil/ttgo_tcall",
     "mheidenreich/adcbasics": "repo-note:mheidenreich/adcbasics",
@@ -70657,6 +70689,7 @@
     "thatlarrypearson/telemetry-imu": "telemetry-imu",
     "thatlarrypearson/telemetry-trailer-connector": "telemetry-trailer-connector",
     "thatsfguy/agnostic-lora-net": "agnostic-lora-net",
+    "thatzokay/esp-ble-hci": "esp-ble-hci",
     "the-masked-bear/adsorb": "adsorb",
     "the-masked-bear/wifisense-pi": "repo-note:the-masked-bear/wifisense-pi",
     "the-tithe/the-tithe": "the-tithe",
