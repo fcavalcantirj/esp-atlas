@@ -10750,6 +10750,12 @@
       "timestamp": "2026-12-14T13:01:00.163032+00:00"
     },
     "esp32-bus-pirate": {
+      "aliases": [
+        {
+          "id": "esp32-bus-pirate",
+          "repo": "geo-tp/esp32-bit-pirate"
+        }
+      ],
       "expires": "2027-01-13T12:00:59.723216+00:00",
       "id": "esp32-bus-pirate",
       "pr_ref": null,
@@ -42129,6 +42135,15 @@
       "status": "rejected",
       "timestamp": "2026-12-19T00:00:59.669064+00:00"
     },
+    "repo-note:derpyspike/oximesh": {
+      "expires": "2027-01-23T21:00:59.754900+00:00",
+      "id": "repo-note:derpyspike/oximesh",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "derpyspike/oximesh",
+      "status": "rejected",
+      "timestamp": "2026-12-24T21:00:59.754900+00:00"
+    },
     "repo-note:designer2k2/warpi": {
       "expires": "2026-12-30T13:00:33.727910+00:00",
       "id": "repo-note:designer2k2/warpi",
@@ -65972,6 +65987,7 @@
     "derekseaman/esphome-seeed-xiao-esp32-c6-config": "esphome-seeed-xiao-esp32-c6-config",
     "deron-durometer/deron-durometer.github.io": "deron-durometer-github-io",
     "derpyspike/jentastic": "repo-note:derpyspike/jentastic",
+    "derpyspike/oximesh": "repo-note:derpyspike/oximesh",
     "derunix/m5stack-stick-s3-animation": "m5stack-stick-s3-animation",
     "designer2k2/warpi": "repo-note:designer2k2/warpi",
     "designer2k2/xmas-tree": "repo-note:designer2k2/xmas-tree",
@@ -66558,6 +66574,7 @@
     "geo-tp/bitcoin-card-wallet": "bitcoin-card-wallet",
     "geo-tp/bluetooth-keyboard-mouse-emulator": "bluetooth-keyboard-mouse-emulator",
     "geo-tp/cardputer-game-station-emulators": "cardputer-game-station-emulators",
+    "geo-tp/esp32-bit-pirate": "esp32-bus-pirate",
     "geo-tp/esp32-bus-pirate": "esp32-bus-pirate",
     "geo-tp/esp32-usb-stick": "esp32-usb-stick",
     "geo-tp/m5-card-computer-i2c-scanner": "m5-card-computer-i2c-scanner",
