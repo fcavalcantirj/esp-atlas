@@ -4,9 +4,18 @@
 lilygo's store page (`lilygo.cc/products/<slug>`, the page a board record cites for the whole record) states its
 product image as `og:image` (http) and `og:image:secure_url` (https), the same file its gallery leads with; its
 schema.org Product names no image. The photo is that one og:image (vendor_extractors.page_image.og_photo).
-Fixtures: jr/fixtures/vendor_images/SOURCES.md."""
+Fixtures: jr/fixtures/vendor_images/SOURCES.md.
+
+download_mode (resolver work resolver-4d1f466517db913ef570a8db, 2026-12-24): the store page never states how to enter
+download mode; the product's page on LILYGO's documentation site (`wiki.lilygo.cc/products/<series>/<slug>/`) does, as
+one entry of its FAQ section (`<h2 id="faq">`): `<li><p><strong>Q. Upload keeps failing?</strong><br> A. Hold the BOOT
+button while plugging the T-Dongle-S3 into the computer USB port to enter download mode. …</p></li>`. The answer is
+quoted whole, as the page writes it: a precondition ("Ensure USB CDC On Boot is enabled.") and the way back ("press RST
+to exit download mode") are part of it. A FAQ that names the mode anywhere but in one such answer (T-Display-S3: a bold
+line over a bullet list) is omitted: it cannot be quoted whole. Fixtures: jr/fixtures/doc_resolvers/lilygo/SOURCES.md."""
 from __future__ import annotations
 
+import html
 import re
 
 from vendor_extractors.page_image import cited_page, og_photo
@@ -24,3 +33,83 @@ def extract_photo(raw: str, page_url: str) -> dict | None:
     """{"photo": <the page's one og:image>}, or None."""
     photo = og_photo(raw, page_url, OWN)
     return {"photo": photo} if photo else None
+
+
+# The board's own wiki page. Its <series> folder is not derivable from the board id (t-deck -> t-deck-series, t5-e-paper-
+# s3-pro -> t5-series) and the store page links only to the wiki root, so this is an explicit map: each page opened on
+# 2026-12-24 (200, its <title> naming the board). The wiki has no T-QT Pro page (404): that board is not mapped.
+WIKI_BASE = "https://wiki.lilygo.cc/products"
+WIKI_PATHS: dict[str, str] = {
+    "lilygo-t-beam": "t-beam-series/t-beam",
+    "lilygo-t-beam-supreme": "t-beam-series/t-beam-supreme",
+    "lilygo-t-deck": "t-deck-series/t-deck",
+    "lilygo-t-display": "t-display-series/t-display",
+    "lilygo-t-display-s3": "t-display-series/t-display-s3",
+    "lilygo-t-display-s3-amoled": "t-display-series/t-display-s3-amoled",
+    "lilygo-t-dongle-s3": "t-dongle-series/t-dongle-s3",
+    "lilygo-t-embed": "t-embed-series/t-embed",
+    "lilygo-t-watch-s3": "t-watch-series/t-watch-s3",
+    "lilygo-t5-epaper-s3-pro": "t5-series/t5-e-paper-s3-pro",
+}
+
+
+def wiki_page_candidates(fm: dict) -> list[str]:
+    """The wiki page of the board's own product, or [] when the wiki has none for it."""
+    path = WIKI_PATHS.get(fm.get("id") or "")
+    return [f"{WIKI_BASE}/{path}/"] if path else []
+
+
+# the FAQ section: its heading up to the next h2
+_FAQ_SECTION_RE = re.compile(r'<h2 id="faq"[^>]*>.*?</h2>(?P<body>.*?)(?=<h2\b|$)', re.I | re.S)
+# one FAQ entry: the bold question, an optional line break, then the answer paragraph
+_QA_RE = re.compile(r"<p>\s*<strong>\s*Q\.(?:(?!</strong>).)*</strong>\s*(?:<br\s*/?>)?\s*A\.(?P<answer>.*?)</p>",
+                    re.I | re.S)
+_MODE_RE = re.compile(r"\b(?:download|upload) mode\b", re.I)
+# an instruction: the BOOT button (as the wiki prints it) held or pressed, never an automatic entry
+_ENGAGE_RE = re.compile(r"\b(?:hold|press)", re.I)
+_BOOT_RE = re.compile(r"\bBOOT\b")
+_AUTOMATIC_RE = re.compile(r"\bautomatic", re.I)
+# inline tags are text as the page shows it; a line break is a space; any other tag is a block the answer cannot hold
+_INLINE_TAG_RE = re.compile(r"</?(?:a|b|code|em|i|span|strong|sub|sup|u)\b[^>]*>|<br\s*/?>", re.I)
+_STEPS_MAX = 600
+
+
+def _text(fragment: str) -> str | None:
+    """The fragment's visible text, or None when it holds a block tag (its text would run on across blocks)."""
+    fragment = _INLINE_TAG_RE.sub(lambda m: " " if m.group(0).lower().startswith("<br") else "", fragment)
+    if "<" in fragment:
+        return None
+    return re.sub(r"\s+", " ", html.unescape(fragment)).strip()
+
+
+def _visible(fragment: str) -> str:
+    return html.unescape(re.sub(r"(?s)<[^>]+>", " ", fragment))
+
+
+def _instruction(answer: str | None) -> str | None:
+    """The answer when it is one complete manual instruction naming download mode, else None."""
+    if (not answer or len(answer) > _STEPS_MAX or not _MODE_RE.search(answer) or not _BOOT_RE.search(answer)
+            or not _ENGAGE_RE.search(answer) or _AUTOMATIC_RE.search(answer)):
+        return None
+    return answer.rstrip(".").rstrip()
+
+
+def extract_download_mode(raw: str, page_url: str) -> dict | None:
+    """{"mode": "manual", "steps": <the one FAQ answer naming download mode, as written>}; None when the page has no FAQ
+    section or two, its FAQ names the mode outside a Q./A. answer, or in an answer that is not a complete manual
+    instruction, or in two different ones (then which one is the board's would be a guess: never pick another)."""
+    sections = list(_FAQ_SECTION_RE.finditer(raw or ""))
+    if len(sections) != 1:
+        return None
+    body = sections[0].group("body")
+    found = set()
+    for qa in _QA_RE.finditer(body):
+        if not _MODE_RE.search(_visible(qa.group("answer"))):
+            continue
+        steps = _instruction(_text(qa.group("answer")))
+        if steps is None:
+            return None
+        found.add(steps)
+    if _MODE_RE.search(_visible(_QA_RE.sub(" ", body))):
+        return None  # the FAQ names the mode where no one answer can be quoted whole
+    return {"mode": "manual", "steps": found.pop()} if len(found) == 1 else None
