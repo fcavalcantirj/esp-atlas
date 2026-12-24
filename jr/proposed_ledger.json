@@ -991,6 +991,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T13:00:59.856103+00:00"
     },
+    "ai-meter": {
+      "expires": "2027-01-22T23:00:59.868699+00:00",
+      "id": "ai-meter",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "kaipert7/ai-meter",
+      "repo_id": 1146141296,
+      "status": "rejected",
+      "timestamp": "2026-12-23T23:00:59.868699+00:00"
+    },
     "ai-offline-chat-adv": {
       "expires": "2027-01-13T12:00:59.723216+00:00",
       "id": "ai-offline-chat-adv",
@@ -46532,6 +46542,15 @@
       "status": "rejected",
       "timestamp": "2026-12-11T00:00:59.863436+00:00"
     },
+    "repo-note:kuritaku2202/stack-chan": {
+      "expires": "2027-01-22T23:00:59.868699+00:00",
+      "id": "repo-note:kuritaku2202/stack-chan",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "kuritaku2202/stack-chan",
+      "status": "rejected",
+      "timestamp": "2026-12-23T23:00:59.868699+00:00"
+    },
     "repo-note:kuronons/fz_graphics": {
       "expires": "2027-01-19T04:00:59.872467+00:00",
       "id": "repo-note:kuronons/fz_graphics",
@@ -56824,6 +56843,16 @@
       "status": "seen",
       "timestamp": "2026-12-22T18:01:03.530562+00:00"
     },
+    "sandbox": {
+      "expires": "2027-01-22T23:00:59.868699+00:00",
+      "id": "sandbox",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "jlmree/sandbox",
+      "repo_id": 1485923385,
+      "status": "rejected",
+      "timestamp": "2026-12-23T23:00:59.868699+00:00"
+    },
     "sandtimer-for-sticks3": {
       "expires": "2026-12-28T14:00:59.933765+00:00",
       "id": "sandtimer-for-sticks3",
@@ -60630,6 +60659,16 @@
       "repo_id": 619337643,
       "status": "rejected",
       "timestamp": "2026-12-12T06:01:00.383006+00:00"
+    },
+    "test-stack-chan": {
+      "expires": "2027-01-22T23:00:59.868699+00:00",
+      "id": "test-stack-chan",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "aoki-rt/test_stack_chan",
+      "repo_id": 850990538,
+      "status": "rejected",
+      "timestamp": "2026-12-23T23:00:59.868699+00:00"
     },
     "testautomator": {
       "expires": "2027-01-11T16:00:59.636599+00:00",
@@ -64689,6 +64728,7 @@
     "any-sliv/time_tracker_esp32": "time-tracker-esp32",
     "anyd3v/any-8ball": "any-8ball",
     "aoisaya/greenpak_burner": "greenpak-burner",
+    "aoki-rt/test_stack_chan": "test-stack-chan",
     "aoszczepalski/tablica-led": "tablica-led",
     "aparatowo/squirrel": "squirrel",
     "apeadv/m5clock-atoms3r": "m5clock-atoms3r",
@@ -66700,6 +66740,7 @@
     "jkobler/tricorder-gui": "tricorder-gui",
     "jkpe/eight-sleep-m5stack-atoms3": "eight-sleep-m5stack-atoms3",
     "jl1nie/wifikey2": "wifikey2",
+    "jlmree/sandbox": "sandbox",
     "jlmurdoch/rfm69hcw_reference": "rfm69hcw-reference",
     "jls851999/maqueen-studio-3d": "repo-note:jls851999/maqueen-studio-3d",
     "jlw-7/wally": "repo-note:jlw-7/wally",
@@ -66849,6 +66890,7 @@
     "kaelor9/enginelink": "enginelink",
     "kaini-industries/cardputer-chess": "cardputer-chess",
     "kaini-industries/cardputer-rng": "cardputer-rng",
+    "kaipert7/ai-meter": "ai-meter",
     "kaiser-dmr/p4can-companion": "repo-note:kaiser-dmr/p4can-companion",
     "kaiser-dmr/p4can-firmware-ban-reboot-fix": "repo-note:kaiser-dmr/p4can-firmware-ban-reboot-fix",
     "kaiser-dmr/p4can-zh-ios": "repo-note:kaiser-dmr/p4can-zh-ios",
@@ -67052,6 +67094,7 @@
     "kundensohn/clockntrol": "clockntrol",
     "kunichiko/mimicx-firmware": "mimicx-firmware",
     "kurankat/kis2kml": "repo-note:kurankat/kis2kml",
+    "kuritaku2202/stack-chan": "repo-note:kuritaku2202/stack-chan",
     "kuronons/fz_graphics": "repo-note:kuronons/fz_graphics",
     "kutukvpavel/f30_eth_adapter": "f30-eth-adapter",
     "kvn-la/byobyok": "byobyok",
