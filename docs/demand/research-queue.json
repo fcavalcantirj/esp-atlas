@@ -4240,6 +4240,66 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "resolver-4d1f466517db913ef570a8db": {
+   "term": "resolver lilygo download_mode",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-24",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3131"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "lilygo",
+    "field": "download_mode",
+    "missing": 11,
+    "records": 11,
+    "boards": [
+     "lilygo-t-beam",
+     "lilygo-t-beam-supreme",
+     "lilygo-t-deck",
+     "lilygo-t-display",
+     "lilygo-t-display-s3",
+     "lilygo-t-display-s3-amoled",
+     "lilygo-t-dongle-s3",
+     "lilygo-t-embed",
+     "lilygo-t-qt-pro",
+     "lilygo-t-watch-s3",
+     "lilygo-t5-epaper-s3-pro"
+    ],
+    "report_date": "2026-12-24"
+   },
+   "validation": {
+    "verified_on": "2026-12-24",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "jr demand work executor (coding delegate), run jr/research-resolver-4d1f466517db913ef570a8db 2026-12-24",
+    "primary_sources": [
+     "https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/",
+     "https://wiki.lilygo.cc/products/t-deck-series/t-deck/",
+     "https://wiki.lilygo.cc/products/t-dongle-series/t-dongle-s3/",
+     "https://wiki.lilygo.cc/products/t-display-series/t-display-s3/",
+     "https://wiki.lilygo.cc/products/t-beam-series/t-beam/"
+    ],
+    "expected_ids": [
+     "lilygo-t-beam",
+     "lilygo-t-beam-supreme",
+     "lilygo-t-deck",
+     "lilygo-t-display",
+     "lilygo-t-display-s3",
+     "lilygo-t-display-s3-amoled",
+     "lilygo-t-dongle-s3",
+     "lilygo-t-embed",
+     "lilygo-t-qt-pro",
+     "lilygo-t-watch-s3",
+     "lilygo-t5-epaper-s3-pro"
+    ],
+    "notes": "lilygo x download_mode: the store page (lilygo.cc/products) never states download mode; the board's wiki.lilygo.cc page states it as one Q./A. entry of its FAQ section, quoted whole. Live 2026-12-24 the extractor grounds lilygo-t-beam-supreme, lilygo-t-deck, lilygo-t-dongle-s3; the other wiki pages state no quotable FAQ answer (T-Display-S3: a bullet list) and lilygo-t-qt-pro has no wiki page (404), so they are omitted.",
+    "identity_verified": true,
+    "term_key": "resolver lilygo download mode"
+   }
   }
  }
 }

@@ -335,7 +335,10 @@ def test_a_board_with_a_pinout_but_no_photo_gets_the_photo_beside_it(tmp_path):
 
 def test_a_cooled_board_wakes_on_its_cited_page(tmp_path):
     path = _board(tmp_path, FIX / "lilygo-t-beam-supreme.board.md", "lilygo", "lilygo-t-beam-supreme")
-    assert stage_backfill._doc_candidates(path, tmp_path / "data") == [T_BEAM_SUPREME]
+    # every page its field sources would read: its wiki page for download_mode (it has none yet), its cited store page
+    # for images
+    assert stage_backfill._doc_candidates(path, tmp_path / "data") == [
+        "https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/", T_BEAM_SUPREME]
 
 
 # ─── the tick publishes it, and the trusted gate re-derives it ───────────────────────────────────

@@ -5635,11 +5635,13 @@
    "key": "resolver-4d1f466517db913ef570a8db",
    "branch": "jr/research-resolver-4d1f466517db913ef570a8db",
    "term": "resolver lilygo download_mode",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-24",
    "source": "gauge_gap",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3131"
+   ],
    "resolver": {
     "vendor": "lilygo",
     "field": "download_mode",
@@ -5698,7 +5700,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-24",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3131"
   },
   {
    "key": "universe-302a1625e9d95f3d2744754d",
