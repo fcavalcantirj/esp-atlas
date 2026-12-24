@@ -41225,6 +41225,15 @@
       "status": "expired",
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
+    "repo-note:christinadigital47/waves-dbx-160": {
+      "expires": "2027-01-23T10:00:59.995718+00:00",
+      "id": "repo-note:christinadigital47/waves-dbx-160",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "christinadigital47/waves-dbx-160",
+      "status": "rejected",
+      "timestamp": "2026-12-24T10:00:59.995718+00:00"
+    },
     "repo-note:chronoswing/buddydash": {
       "expires": "2026-12-30T11:00:33.466797+00:00",
       "id": "repo-note:chronoswing/buddydash",
@@ -41966,6 +41975,15 @@
       "repo": "deckerego/macropad_hotkeys",
       "status": "rejected",
       "timestamp": "2026-11-30T14:00:33.724007+00:00"
+    },
+    "repo-note:dedifisher/waves-abbey-road-redd-consoles": {
+      "expires": "2027-01-23T10:00:59.995718+00:00",
+      "id": "repo-note:dedifisher/waves-abbey-road-redd-consoles",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "dedifisher/waves-abbey-road-redd-consoles",
+      "status": "rejected",
+      "timestamp": "2026-12-24T10:00:59.995718+00:00"
     },
     "repo-note:dekiengine/crowpanel-zen-garden": {
       "expires": "2027-01-20T08:00:59.638166+00:00",
@@ -43082,6 +43100,15 @@
       "repo": "expresslrs/expresslrs",
       "status": "rejected",
       "timestamp": "2026-12-17T14:00:59.872006+00:00"
+    },
+    "repo-note:f4stlink/waves-eddie-kramer-vocal": {
+      "expires": "2027-01-23T10:00:59.995718+00:00",
+      "id": "repo-note:f4stlink/waves-eddie-kramer-vocal",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "f4stlink/waves-eddie-kramer-vocal",
+      "status": "rejected",
+      "timestamp": "2026-12-24T10:00:59.995718+00:00"
     },
     "repo-note:fabkury/p3a": {
       "expires": "2027-01-16T17:00:59.326923+00:00",
@@ -44280,6 +44307,15 @@
       "status": "rejected",
       "timestamp": "2026-11-28T11:00:32.872748+00:00"
     },
+    "repo-note:hawkscripthub/waves-abbey-road-reverb-plates": {
+      "expires": "2027-01-23T10:00:59.995718+00:00",
+      "id": "repo-note:hawkscripthub/waves-abbey-road-reverb-plates",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "hawkscripthub/waves-abbey-road-reverb-plates",
+      "status": "rejected",
+      "timestamp": "2026-12-24T10:00:59.995718+00:00"
+    },
     "repo-note:headblockhead/metronome": {
       "expires": "2027-02-20T09:00:33.493208+00:00",
       "id": "repo-note:headblockhead/metronome",
@@ -45206,6 +45242,15 @@
       "status": "rejected",
       "timestamp": "2026-12-12T01:00:59.728739+00:00"
     },
+    "repo-note:jacobchauhan/waves-ovox": {
+      "expires": "2027-01-23T10:00:59.995718+00:00",
+      "id": "repo-note:jacobchauhan/waves-ovox",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "jacobchauhan/waves-ovox",
+      "status": "rejected",
+      "timestamp": "2026-12-24T10:00:59.995718+00:00"
+    },
     "repo-note:jacobdonais/doit.generalfunctions": {
       "expires": "2027-01-11T03:00:59.650795+00:00",
       "id": "repo-note:jacobdonais/doit.generalfunctions",
@@ -45407,6 +45452,15 @@
       "repo": "jimmyeao/thfha-v1.0a",
       "status": "rejected",
       "timestamp": "2026-12-01T10:00:33.366228+00:00"
+    },
+    "repo-note:jisheikh/waves-v-eq-4": {
+      "expires": "2027-01-23T10:00:59.995718+00:00",
+      "id": "repo-note:jisheikh/waves-v-eq-4",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "jisheikh/waves-v-eq-4",
+      "status": "rejected",
+      "timestamp": "2026-12-24T10:00:59.995718+00:00"
     },
     "repo-note:jister24/esp-sparkbot-chassis": {
       "expires": "2026-12-27T16:00:33.080425+00:00",
@@ -47084,6 +47138,15 @@
       "status": "rejected",
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
+    "repo-note:lindabarnes1999/waves-puigtec-meq5": {
+      "expires": "2027-01-23T10:00:59.995718+00:00",
+      "id": "repo-note:lindabarnes1999/waves-puigtec-meq5",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "lindabarnes1999/waves-puigtec-meq5",
+      "status": "rejected",
+      "timestamp": "2026-12-24T10:00:59.995718+00:00"
+    },
     "repo-note:lipanlp/tesla-p4can-ultra": {
       "expires": "2027-01-10T14:00:59.466795+00:00",
       "id": "repo-note:lipanlp/tesla-p4can-ultra",
@@ -47191,6 +47254,15 @@
       "repo": "lokutor-ai/oido",
       "status": "rejected",
       "timestamp": "2026-12-05T08:00:59.383858+00:00"
+    },
+    "repo-note:longwarmcore/waves-l1-ultramaximizer": {
+      "expires": "2027-01-23T10:00:59.995718+00:00",
+      "id": "repo-note:longwarmcore/waves-l1-ultramaximizer",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "longwarmcore/waves-l1-ultramaximizer",
+      "status": "rejected",
+      "timestamp": "2026-12-24T10:00:59.995718+00:00"
     },
     "repo-note:loramesher/loramesher": {
       "expires": "2026-12-31T03:00:34.101821+00:00",
@@ -48055,6 +48127,15 @@
       "repo": "medialabuniovi/iot_cooper",
       "status": "expired",
       "timestamp": "2026-11-22T07:00:33.373089+00:00"
+    },
+    "repo-note:mehmet-morales/waves-sibilance": {
+      "expires": "2027-01-23T10:00:59.995718+00:00",
+      "id": "repo-note:mehmet-morales/waves-sibilance",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "mehmet-morales/waves-sibilance",
+      "status": "rejected",
+      "timestamp": "2026-12-24T10:00:59.995718+00:00"
     },
     "repo-note:melihkoray/phosphor": {
       "expires": "2026-12-25T23:00:35.749165+00:00",
@@ -50490,6 +50571,15 @@
       "repo": "pwn3dp4nd4/fpv-pitscope",
       "status": "rejected",
       "timestamp": "2026-12-22T11:00:59.684087+00:00"
+    },
+    "repo-note:q1ang2005/waves-reel-adt": {
+      "expires": "2027-01-23T10:00:59.995718+00:00",
+      "id": "repo-note:q1ang2005/waves-reel-adt",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "q1ang2005/waves-reel-adt",
+      "status": "rejected",
+      "timestamp": "2026-12-24T10:00:59.995718+00:00"
     },
     "repo-note:qeteshpony/doorbell2thread": {
       "expires": "2027-01-10T13:00:59.839258+00:00",
@@ -59165,6 +59255,16 @@
       "status": "rejected",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
+    "stackchan-contra": {
+      "expires": "2027-01-23T10:00:59.995718+00:00",
+      "id": "stackchan-contra",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "wwhebian-sudo/stackchan-contra",
+      "repo_id": 1509786261,
+      "status": "rejected",
+      "timestamp": "2026-12-24T10:00:59.995718+00:00"
+    },
     "stackchan-corep4x-demo": {
       "expires": "2027-01-17T08:00:59.877265+00:00",
       "id": "stackchan-corep4x-demo",
@@ -65422,6 +65522,7 @@
     "chrisleewoo/pytracker-midi": "repo-note:chrisleewoo/pytracker-midi",
     "chrismettal/esp-hiro": "repo-note:chrismettal/esp-hiro",
     "chrismyers2000/meshadv-pi-hat": "repo-note:chrismyers2000/meshadv-pi-hat",
+    "christinadigital47/waves-dbx-160": "repo-note:christinadigital47/waves-dbx-160",
     "christopheralberts/smart-watch": "smart-watch",
     "chronoswing/buddydash": "repo-note:chronoswing/buddydash",
     "chunhuajiang/esp-idf-zh": "repo-note:chunhuajiang/esp-idf-zh",
@@ -65762,6 +65863,7 @@
     "deckerego/ampule": "repo-note:deckerego/ampule",
     "deckerego/macropad_4chord_midi": "repo-note:deckerego/macropad_4chord_midi",
     "deckerego/macropad_hotkeys": "repo-note:deckerego/macropad_hotkeys",
+    "dedifisher/waves-abbey-road-redd-consoles": "repo-note:dedifisher/waves-abbey-road-redd-consoles",
     "deepcoder/m5nanoc6-zigbee-test": "m5nanoc6-zigbee-test",
     "deffel6/creepereyes-gc9a01": "creepereyes-gc9a01",
     "dekiengine/crowpanel-zen-garden": "repo-note:dekiengine/crowpanel-zen-garden",
@@ -66126,6 +66228,7 @@
     "ez2k/voiceops": "voiceops",
     "f0n00b/xnrf": "xnrf",
     "f1devbin/tdisplay-hub": "tdisplay-hub",
+    "f4stlink/waves-eddie-kramer-vocal": "repo-note:f4stlink/waves-eddie-kramer-vocal",
     "fabcity/planetai-node": "planetai-node",
     "fabio-d/esp32-tuntap": "esp32-tuntap",
     "fabioc-aloha/hardware-hacking-with-muse": "hardware-hacking-with-muse",
@@ -66545,6 +66648,7 @@
     "haswitchplate/openhasp-docs": "openhasp-docs",
     "haumacher/phoneblock": "phoneblock",
     "hawav/esp32-oled": "esp32-oled",
+    "hawkscripthub/waves-abbey-road-reverb-plates": "repo-note:hawkscripthub/waves-abbey-road-reverb-plates",
     "hb9ezs/meowpass": "meowpass",
     "hb9iiu/esp32-iss-tracker": "esp32-iss-tracker",
     "hb9iiu/esp32_s3_waveshare_display_adc_calibrator": "esp32-s3-waveshare-display-adc-calibrato",
@@ -66821,6 +66925,7 @@
     "jackbrennan-creator/ebook-reader-for-m5stack-core-2": "ebook-reader-for-m5stack-core-2",
     "jackra1n/rustberry-poe-monitor": "repo-note:jackra1n/rustberry-poe-monitor",
     "jackyaiwu/xiaoling-ai": "repo-note:jackyaiwu/xiaoling-ai",
+    "jacobchauhan/waves-ovox": "repo-note:jacobchauhan/waves-ovox",
     "jacobdonais/doit.generalfunctions": "repo-note:jacobdonais/doit.generalfunctions",
     "jacobdonais/doit.useradministration": "repo-note:jacobdonais/doit.useradministration",
     "jacobikson/pocketchat": "pocketchat",
@@ -66925,6 +67030,7 @@
     "jimmcmillan/esp32thingplusflasher": "esp32thingplusflasher",
     "jimmyeao/thfha-v1.0a": "repo-note:jimmyeao/thfha-v1.0a",
     "jinglenode/aerolink-adv": "aerolink-adv",
+    "jisheikh/waves-v-eq-4": "repo-note:jisheikh/waves-v-eq-4",
     "jister24/esp-sparkbot-chassis": "repo-note:jister24/esp-sparkbot-chassis",
     "jj1lfo/m5unified_cw_decoder": "m5unified-cw-decoder",
     "jjohnsen/esphome-altherma": "esphome-altherma",
@@ -68393,6 +68499,7 @@
     "linclip/m5_gesticatormidi": "m5-gesticatormidi",
     "linclip/m5stickc_tvremote": "m5stickc-tvremote",
     "linclip/tab5-weather-clock": "tab5-weather-clock",
+    "lindabarnes1999/waves-puigtec-meq5": "repo-note:lindabarnes1999/waves-puigtec-meq5",
     "lindekai/nina_pocket_companion": "nina-pocket-companion",
     "linyuxuanlin/mjtd04yl-esphome-gateway": "mjtd04yl-esphome-gateway",
     "lipanlp/tesla-p4can-ultra": "repo-note:lipanlp/tesla-p4can-ultra",
@@ -68427,6 +68534,7 @@
     "lolzik-2/cardputer-adv-fw": "cardputer-adv-fw",
     "lolzik-2/medusa": "medusa",
     "longchentian/esp32-remote-pc-power-on-via-tencent-cloud": "esp32-remote-pc-power-on-via-tencent-clo",
+    "longwarmcore/waves-l1-ultramaximizer": "repo-note:longwarmcore/waves-l1-ultramaximizer",
     "loony2392/divera-247-motion-sensor": "divera-247-motion-sensor",
     "loopmasta/rdio": "rdio",
     "loopstick/esp32_v2_tutorial": "esp32-v2-tutorial",
@@ -68792,6 +68900,7 @@
     "mehaanm/operation-phantom32": "operation-phantom32",
     "mehedycse/noxbrain_open": "noxbrain-open",
     "mehflexx17": "mehflexx17",
+    "mehmet-morales/waves-sibilance": "repo-note:mehmet-morales/waves-sibilance",
     "mein9/crowpanel7-kids-games": "crowpanel7-kids-games",
     "meister5/m5stack-cardputer-adv-gps-tracker": "m5stack-cardputer-adv-gps-tracker",
     "meister5/synthcard": "synthcard",
@@ -69598,6 +69707,7 @@
     "pxd2/pxd2.github.io": "pxd2-github-io",
     "pyopower/pttlora": "pttlora",
     "pyzahl/loggingpm2.5wcircuitpython": "loggingpm2-5wcircuitpython",
+    "q1ang2005/waves-reel-adt": "repo-note:q1ang2005/waves-reel-adt",
     "qazwsx-maker/gnome": "gnome",
     "qbaa134/beacon-spammer": "beacon-spammer",
     "qeteshpony/doorbell2thread": "repo-note:qeteshpony/doorbell2thread",
@@ -71047,6 +71157,7 @@
     "wujiapeng-dev/esp32-s31-modules": "repo-note:wujiapeng-dev/esp32-s31-modules",
     "wusiu/webradio_wusiu_cardputer_adv": "webradio-wusiu-cardputer-adv",
     "wusiyu/m5cardputer-userdemo-plus": "m5cardputer-userdemo-plus",
+    "wwhebian-sudo/stackchan-contra": "stackchan-contra",
     "wyattearp/fusiongram": "fusiongram",
     "wydrych/m5stack_atoms3lite_mitemperature": "m5stack-atoms3lite-mitemperature",
     "wytchwulf/hexwalker": "hexwalker",
