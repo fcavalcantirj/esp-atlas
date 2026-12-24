@@ -39224,6 +39224,15 @@
       "status": "rejected",
       "timestamp": "2026-12-16T00:00:59.663304+00:00"
     },
+    "repo-note:adamsthws/firmware-liberator": {
+      "expires": "2027-01-23T22:00:59.961885+00:00",
+      "id": "repo-note:adamsthws/firmware-liberator",
+      "pr_ref": null,
+      "reason": "evidence_check: named: the source never names esp32-c3-devkitm-1",
+      "repo": "adamsthws/firmware-liberator",
+      "status": "rejected",
+      "timestamp": "2026-12-24T22:00:59.961885+00:00"
+    },
     "repo-note:adolanium/hermes-gadget-sdk": {
       "expires": "2026-12-29T03:00:33.845029+00:00",
       "id": "repo-note:adolanium/hermes-gadget-sdk",
@@ -44618,14 +44627,13 @@
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "repo-note:hn/bsh-home-appliances": {
-      "expired_at": "2026-12-17T11:01:00.223500+00:00",
-      "expires": "2026-12-17T11:00:31.753985+00:00",
+      "expires": "2027-01-23T22:00:59.961885+00:00",
       "id": "repo-note:hn/bsh-home-appliances",
       "pr_ref": null,
-      "reason": "no_board_evidence: no catalogued device named",
+      "reason": "evidence_check: named: the source never names esp32-c3-devkitm-1",
       "repo": "hn/bsh-home-appliances",
-      "status": "expired",
-      "timestamp": "2026-11-17T11:00:31.753985+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-24T22:00:59.961885+00:00"
     },
     "repo-note:hn/ginlong-solis": {
       "expires": "2026-12-25T11:00:33.440257+00:00",
@@ -54559,6 +54567,15 @@
       "status": "rejected",
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
+    "repo-note:toreamun/amshan-homeassistant": {
+      "expires": "2027-01-23T22:00:59.961885+00:00",
+      "id": "repo-note:toreamun/amshan-homeassistant",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "toreamun/amshan-homeassistant",
+      "status": "rejected",
+      "timestamp": "2026-12-24T22:00:59.961885+00:00"
+    },
     "repo-note:tostmann/thbr": {
       "expired_at": "2026-12-19T02:00:59.865165+00:00",
       "expires": "2026-12-19T02:00:32.224989+00:00",
@@ -55755,6 +55772,15 @@
       "repo": "xyzroe/q_sensor",
       "status": "rejected",
       "timestamp": "2026-12-11T12:00:59.908621+00:00"
+    },
+    "repo-note:xyzroe/xzg": {
+      "expires": "2027-01-23T22:00:59.961885+00:00",
+      "id": "repo-note:xyzroe/xzg",
+      "pr_ref": null,
+      "reason": "stopword_name: 'XZG' names a radio, not a firmware",
+      "repo": "xyzroe/xzg",
+      "status": "rejected",
+      "timestamp": "2026-12-24T22:00:59.961885+00:00"
     },
     "repo-note:xyzroe/zigusb_c6": {
       "expires": "2027-01-10T12:00:59.908621+00:00",
@@ -64903,6 +64929,7 @@
     "adammelancon/cardputer-iss-tracker": "repo-note:adammelancon/cardputer-iss-tracker",
     "adammelancon/cardputer-satellite-tracker": "cardputer-iss-tracker",
     "adamsinnott/bins-out": "bins-out",
+    "adamsthws/firmware-liberator": "repo-note:adamsthws/firmware-liberator",
     "addevx/ad-arcade-m5stickcplus2": "ad-arcade-m5stickcplus2",
     "adfffgyujyhkbvuyyhcbhj/m5-retroboy-os": "m5-retroboy-os",
     "adikx83/ps5-wake-esp32": "ps5-wake-esp32",
@@ -70921,6 +70948,7 @@
     "tophe75/zimacube-fan": "zimacube-fan",
     "tophertimemachine/tronview": "repo-note:tophertimemachine/tronview",
     "topllab/warduino": "repo-note:topllab/warduino",
+    "toreamun/amshan-homeassistant": "repo-note:toreamun/amshan-homeassistant",
     "torlando-tech/pyxis": "pyxis",
     "torobins/speeduino-dash": "speeduino-dash",
     "torxgewinde/firebeetle-2-esp32-e": "firebeetle-2-esp32-e",
@@ -71324,6 +71352,7 @@
     "xxtrippxx88/airmouse-m5stick-c-plus": "airmouse-m5stick-c-plus",
     "xynapxone/flasher": "flasher",
     "xyzroe/q_sensor": "repo-note:xyzroe/q_sensor",
+    "xyzroe/xzg": "repo-note:xyzroe/xzg",
     "xyzroe/zigusb_c6": "repo-note:xyzroe/zigusb_c6",
     "y-board/demo-flasher": "demo-flasher",
     "y88huang/claude-desktop-buddy-cardputer": "claude-desktop-buddy-cardputer",

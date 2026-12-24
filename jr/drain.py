@@ -253,6 +253,7 @@ def score_candidates(entries: list[dict], catalogued_repos: set[str], catalogued
             "homepage": meta.get("homepage"),
             "description": (meta.get("description") or e.get("description") or "").strip(),
             "repo_id": meta.get("id"),   # the GitHub id THIS fetch read, carried with its own candidate
+            "github": gh,                # the url the prefilter keys on, so a refusal can be remembered under it
         })
     return scored, skipped
 
@@ -359,7 +360,8 @@ def author_selected(selected: list[dict], existing_ids: set[str] | None = None,
     with its receipt in the recipe's notes ("Evidence check v4 PASS — …"), the line the tick canary's receipt
     guard reads. Before this the drain wrote "the repo lists X as a supported device" with no check: the guard
     refused every such recipe and Jr closed its own tick PRs after three days.
-    Returns (authored_ids, dropped: [{id, reason}])."""
+    Returns (authored_ids, dropped: [{id, reason}]); an evidence refusal also carries the candidate's `github`, so
+    the caller can remember it (jr/stage_admit_topics.py)."""
     existing_ids = set(tools.catalogued_firmware_ids()) if existing_ids is None else set(existing_ids)
     gate = gate or live_evidence_gate
     catalog = None
@@ -375,11 +377,12 @@ def author_selected(selected: list[dict], existing_ids: set[str] | None = None,
         target, receipt, refusals = gate(rec["board"], _owner_repo(rec["url"]), catalog)
         if target is None:
             why = refusals[0][1].split(": ", 1)[-1] if refusals else "refused"
-            dropped.append({"id": fid, "reason": f"evidence_check: {why}"})
+            dropped.append({"id": fid, "github": s.get("github"), "reason": f"evidence_check: {why}"})
             continue
         if target != rec["board"]:
             if tools.board_soc(target) != tools.board_soc(rec["board"]):
-                dropped.append({"id": fid, "reason": f"chip_family_mismatch: evidence moved the edge to '{target}'"})
+                dropped.append({"id": fid, "github": s.get("github"),
+                                "reason": f"chip_family_mismatch: evidence moved the edge to '{target}'"})
                 continue
             rec = dict(rec, board=target)
         notes = ({rec["board"]: f"{rec['name']} names this board in its repository (description, README, root "
