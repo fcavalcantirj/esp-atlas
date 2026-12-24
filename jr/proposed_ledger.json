@@ -4013,6 +4013,16 @@
       "status": "rejected",
       "timestamp": "2026-12-11T04:00:59.755781+00:00"
     },
+    "bruce-d0wd": {
+      "expires": "2027-01-23T07:00:59.821589+00:00",
+      "id": "bruce-d0wd",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "real3rr0r303yt/bruce-d0wd",
+      "repo_id": 1448649594,
+      "status": "rejected",
+      "timestamp": "2026-12-24T07:00:59.821589+00:00"
+    },
     "bruce-firmware-wdgwars": {
       "expired_at": "2026-11-08T00:00:55.177876+00:00",
       "expires": "2026-11-07T23:52:12.575946+00:00",
@@ -4905,14 +4915,14 @@
       "timestamp": "2026-12-15T00:00:59.608121+00:00"
     },
     "cardputer-adv-fw": {
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T07:00:59.821589+00:00",
       "id": "cardputer-adv-fw",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "lolzik-2/cardputer-adv-fw",
       "repo_id": 1468772291,
       "status": "rejected",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "timestamp": "2026-12-24T07:00:59.821589+00:00"
     },
     "cardputer-adv-g850": {
       "aliases": [
@@ -7695,14 +7705,14 @@
       "timestamp": "2026-12-11T18:00:59.771209+00:00"
     },
     "cyber-clock": {
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T07:00:59.821589+00:00",
       "id": "cyber-clock",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "andjiang0083/cyber-clock",
       "repo_id": 1385119776,
       "status": "rejected",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "timestamp": "2026-12-24T07:00:59.821589+00:00"
     },
     "cyber-controller": {
       "id": "cyber-controller",
@@ -15411,14 +15421,14 @@
       "timestamp": "2026-12-14T16:00:59.732032+00:00"
     },
     "gameboycardputeradv": {
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T07:00:59.821589+00:00",
       "id": "gameboycardputeradv",
       "pr_ref": null,
       "reason": "below_floor: 1 stars / 0 forks",
       "repo": "nexodevlab/gameboycardputeradv",
       "repo_id": 1467819656,
       "status": "rejected",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "timestamp": "2026-12-24T07:00:59.821589+00:00"
     },
     "gameday-scoreboard": {
       "expires": "2027-01-21T11:00:59.684087+00:00",
@@ -15690,14 +15700,14 @@
       "timestamp": "2026-09-08T17:00:16.540728+00:00"
     },
     "ghost-firmware": {
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T07:00:59.821589+00:00",
       "id": "ghost-firmware",
       "pr_ref": null,
-      "reason": "below_floor: 3 stars / 0 forks",
+      "reason": "below_floor: 4 stars / 0 forks",
       "repo": "pinoyunknown/ghost-firmware",
       "repo_id": 1385172266,
       "status": "rejected",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "timestamp": "2026-12-24T07:00:59.821589+00:00"
     },
     "ghostble": {
       "evidence_url": "https://github.com/SmonSE/GhostBLE",
@@ -27774,11 +27784,12 @@
       "timestamp": "2026-12-20T18:01:00.033874+00:00"
     },
     "lilygo47-calendar": {
+      "expired_at": "2026-12-24T07:00:59.821589+00:00",
       "expires": "2026-12-24T07:00:33.225443+00:00",
       "id": "lilygo47-calendar",
       "pr_ref": null,
       "repo": "blizniukp/lilygo47_calendar",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
     "lilyshark": {
@@ -31173,14 +31184,14 @@
       "timestamp": "2026-12-18T13:00:59.658020+00:00"
     },
     "m5sticks3-gps-gnss-monitor": {
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T07:00:59.821589+00:00",
       "id": "m5sticks3-gps-gnss-monitor",
       "pr_ref": null,
       "reason": "below_floor: 4 stars / 1 forks",
       "repo": "viniciushnf/m5sticks3-gps-gnss-monitor",
       "repo_id": 1341026760,
       "status": "rejected",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "timestamp": "2026-12-24T07:00:59.821589+00:00"
     },
     "m5sticks3-pomodoro-task": {
       "expires": "2027-01-10T07:01:01.384913+00:00",
@@ -36957,14 +36968,14 @@
       "timestamp": "2026-12-12T03:00:59.650795+00:00"
     },
     "pocket-apocalypse": {
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T07:00:59.821589+00:00",
       "id": "pocket-apocalypse",
       "pr_ref": null,
-      "reason": "below_floor: 1 stars / 0 forks",
+      "reason": "below_floor: 4 stars / 0 forks",
       "repo": "therezor/pocket-apocalypse",
       "repo_id": 1460477608,
       "status": "rejected",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "timestamp": "2026-12-24T07:00:59.821589+00:00"
     },
     "pocket-gambler": {
       "expires": "2027-01-14T04:00:59.689426+00:00",
@@ -38097,14 +38108,14 @@
       "timestamp": "2026-12-15T13:00:59.676055+00:00"
     },
     "r8t5": {
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T07:00:59.821589+00:00",
       "id": "r8t5",
       "pr_ref": null,
-      "reason": "below_floor: 2 stars / 0 forks",
+      "reason": "below_floor: 3 stars / 0 forks",
       "repo": "layer812/r8t5",
       "repo_id": 1334249022,
       "status": "rejected",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "timestamp": "2026-12-24T07:00:59.821589+00:00"
     },
     "race-2d-sticks3": {
       "expires": "2027-01-14T20:00:59.543409+00:00",
@@ -39407,13 +39418,13 @@
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
     },
     "repo-note:aliense44/firmware": {
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T07:00:59.821589+00:00",
       "id": "repo-note:aliense44/firmware",
       "pr_ref": null,
-      "reason": "fork_of_catalogued: source=brucedevices/firmware",
+      "reason": "below_floor: 5 stars / 2 forks",
       "repo": "aliense44/firmware",
       "status": "rejected",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "timestamp": "2026-12-24T07:00:59.821589+00:00"
     },
     "repo-note:allekslar/zigbee-gateway_v1": {
       "expires": "2027-01-11T13:00:59.650490+00:00",
@@ -39616,12 +39627,13 @@
       "timestamp": "2026-11-26T01:00:33.067521+00:00"
     },
     "repo-note:andypiper/mpy-rp2040-lcd": {
+      "expired_at": "2026-12-24T07:00:59.821589+00:00",
       "expires": "2026-12-24T07:00:33.225443+00:00",
       "id": "repo-note:andypiper/mpy-rp2040-lcd",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "andypiper/mpy-rp2040-lcd",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
     "repo-note:andyshinn/wbld": {
@@ -39781,12 +39793,13 @@
       "timestamp": "2026-11-27T10:00:33.186406+00:00"
     },
     "repo-note:argosautomation/cz-tv": {
+      "expired_at": "2026-12-24T07:00:59.821589+00:00",
       "expires": "2026-12-24T07:00:33.225443+00:00",
       "id": "repo-note:argosautomation/cz-tv",
       "pr_ref": null,
       "reason": "stopword_name: 'cz-tv' names a radio, not a firmware",
       "repo": "argosautomation/cz-tv",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
     "repo-note:arkhipenko/dictionary": {
@@ -41531,12 +41544,13 @@
       "timestamp": "2026-12-17T09:01:00.179467+00:00"
     },
     "repo-note:d-raco/lilygo_t-wristband": {
+      "expired_at": "2026-12-24T07:00:59.821589+00:00",
       "expires": "2026-12-24T07:00:33.225443+00:00",
       "id": "repo-note:d-raco/lilygo_t-wristband",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "d-raco/lilygo_t-wristband",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
     "repo-note:d0ra1mon/d0racatch": {
@@ -42634,12 +42648,13 @@
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
     "repo-note:elehobica/gd32v_wav_player": {
+      "expired_at": "2026-12-24T07:00:59.821589+00:00",
       "expires": "2026-12-24T07:00:33.225443+00:00",
       "id": "repo-note:elehobica/gd32v_wav_player",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "elehobica/gd32v_wav_player",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
     "repo-note:elehobica/pico_st7735_80x160": {
@@ -43832,12 +43847,13 @@
       "timestamp": "2026-12-14T07:01:01.193880+00:00"
     },
     "repo-note:glomargadaffi/esp32_adblocker_reborn": {
+      "expired_at": "2026-12-24T07:00:59.821589+00:00",
       "expires": "2026-12-24T07:00:33.225443+00:00",
       "id": "repo-note:glomargadaffi/esp32_adblocker_reborn",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "glomargadaffi/esp32_adblocker_reborn",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
     "repo-note:glydrfreak/vspeed-vario": {
@@ -51213,12 +51229,13 @@
       "timestamp": "2026-12-17T22:01:00.253894+00:00"
     },
     "repo-note:russhughes/thmi_py": {
+      "expired_at": "2026-12-24T07:00:59.821589+00:00",
       "expires": "2026-12-24T07:00:33.225443+00:00",
       "id": "repo-note:russhughes/thmi_py",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "russhughes/thmi_py",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
     "repo-note:rust-embedded-community/epd-waveshare": {
@@ -52389,12 +52406,13 @@
       "timestamp": "2026-11-28T10:00:33.393246+00:00"
     },
     "repo-note:solid-droid/bubbleos": {
+      "expired_at": "2026-12-24T07:00:59.821589+00:00",
       "expires": "2026-12-24T07:00:33.225443+00:00",
       "id": "repo-note:solid-droid/bubbleos",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "solid-droid/bubbleos",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
     "repo-note:solitary-dev-50/jishi-s3-open-source": {
@@ -58022,14 +58040,14 @@
       "timestamp": "2026-12-05T08:00:59.383858+00:00"
     },
     "slowdraw": {
-      "expires": "2026-12-24T07:00:33.225443+00:00",
+      "expires": "2027-01-23T07:00:59.821589+00:00",
       "id": "slowdraw",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "bradmcnally/slowdraw",
       "repo_id": 1359492857,
       "status": "rejected",
-      "timestamp": "2026-11-24T07:00:33.225443+00:00"
+      "timestamp": "2026-12-24T07:00:59.821589+00:00"
     },
     "smalltalkje": {
       "id": "smalltalkje",
@@ -59919,11 +59937,12 @@
       "timestamp": "2026-12-21T07:00:59.733670+00:00"
     },
     "t-dongle-s3-stockmarket": {
+      "expired_at": "2026-12-24T07:00:59.821589+00:00",
       "expires": "2026-12-24T07:00:33.225443+00:00",
       "id": "t-dongle-s3-stockmarket",
       "pr_ref": null,
       "repo": "pjpmarques/t-dongle-s3-stockmarket",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
     "t-embed": {
@@ -69598,6 +69617,7 @@
     "rdelfosse/vibe-m5stack": "vibe-m5stack",
     "rdennis2910/esp32-heart-rate-and-spo2-monitor": "esp32-heart-rate-and-spo2-monitor",
     "rdlauer/indoor-tracker-circuitpython": "indoor-tracker-circuitpython",
+    "real3rr0r303yt/bruce-d0wd": "bruce-d0wd",
     "realclearwave/cardputer86": "cardputer86",
     "realdavy/ac_matter": "ac-matter",
     "realhidden/m5webassembly": "m5webassembly",
