@@ -922,6 +922,16 @@
       "status": "merged",
       "timestamp": "2026-12-12T09:00:59.697452+00:00"
     },
+    "agnostic-lora-net": {
+      "expires": "2027-01-23T09:00:59.871787+00:00",
+      "id": "agnostic-lora-net",
+      "pr_ref": null,
+      "reason": "below_floor: 7 stars / 2 forks",
+      "repo": "thatsfguy/agnostic-lora-net",
+      "repo_id": 1264123657,
+      "status": "rejected",
+      "timestamp": "2026-12-24T09:00:59.871787+00:00"
+    },
     "agri-cruiser": {
       "expires": "2027-01-04T00:00:56.720639+00:00",
       "id": "agri-cruiser",
@@ -4290,6 +4300,16 @@
       "repo_id": 1187188945,
       "status": "rejected",
       "timestamp": "2026-12-05T03:01:01.081098+00:00"
+    },
+    "bw-esp32-flasher": {
+      "expires": "2027-01-23T09:00:59.871787+00:00",
+      "id": "bw-esp32-flasher",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "berkayr/bw-esp32-flasher",
+      "repo_id": 1457196456,
+      "status": "rejected",
+      "timestamp": "2026-12-24T09:00:59.871787+00:00"
     },
     "bwifikill-cardputer-adv": {
       "expires": "2027-01-10T04:00:59.755781+00:00",
@@ -14357,6 +14377,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T08:00:59.609747+00:00"
     },
+    "fakeobd": {
+      "expires": "2027-01-23T09:00:59.871787+00:00",
+      "id": "fakeobd",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "badwordz/fakeobd",
+      "repo_id": 1509538605,
+      "status": "rejected",
+      "timestamp": "2026-12-24T09:00:59.871787+00:00"
+    },
     "fallout-radio": {
       "expires": "2027-01-17T03:00:59.691663+00:00",
       "id": "fallout-radio",
@@ -16717,11 +16747,12 @@
       "timestamp": "2026-12-12T14:01:07.316868+00:00"
     },
     "heltecos": {
+      "expired_at": "2026-12-24T09:00:59.871787+00:00",
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "heltecos",
       "pr_ref": null,
       "repo": "grimworld/heltecos",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "hermes": {
@@ -26069,6 +26100,15 @@
       "repo": "launcher:2135761616530739201",
       "status": "rejected",
       "timestamp": "2026-12-24T03:01:04.823758+00:00"
+    },
+    "launcher-2135970159485685762": {
+      "expires": "2026-12-31T09:00:59.871787+00:00",
+      "id": "launcher-2135970159485685762",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'aeris home air quality user:cuilingji'",
+      "repo": "launcher:2135970159485685762",
+      "status": "rejected",
+      "timestamp": "2026-12-24T09:00:59.871787+00:00"
     },
     "launcher-214c554f9da22d70e6837d4db79fc793": {
       "expired_at": "2026-11-12T05:00:55.352053+00:00",
@@ -37991,6 +38031,16 @@
       "status": "merged",
       "timestamp": "2026-12-19T12:00:59.678944+00:00"
     },
+    "qrpickle": {
+      "expires": "2027-01-23T09:00:59.871787+00:00",
+      "id": "qrpickle",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "bmp/qrpickle",
+      "repo_id": 1248152738,
+      "status": "rejected",
+      "timestamp": "2026-12-24T09:00:59.871787+00:00"
+    },
     "qt-py-esp32-pico-v3-02": {
       "expires": "2027-01-19T05:00:59.740107+00:00",
       "id": "qt-py-esp32-pico-v3-02",
@@ -39048,12 +39098,13 @@
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:acelot/termtastic": {
+      "expired_at": "2026-12-24T09:00:59.871787+00:00",
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "repo-note:acelot/termtastic",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "acelot/termtastic",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "repo-note:adam-halimi/smartcoverdispenser": {
@@ -40829,12 +40880,13 @@
       "timestamp": "2026-12-20T01:00:59.706526+00:00"
     },
     "repo-note:brianshea2/meshmap.net": {
+      "expired_at": "2026-12-24T09:00:59.871787+00:00",
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "repo-note:brianshea2/meshmap.net",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "brianshea2/meshmap.net",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "repo-note:bunleab25/ble_based_embedded_connectivity_raspberry-pi_edge_gateway_and_cloudflare-powered_cloud_integration": {
@@ -41164,12 +41216,13 @@
       "timestamp": "2026-12-01T17:00:33.543494+00:00"
     },
     "repo-note:chrismyers2000/meshadv-pi-hat": {
+      "expired_at": "2026-12-24T09:00:59.871787+00:00",
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "repo-note:chrismyers2000/meshadv-pi-hat",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "chrismyers2000/meshadv-pi-hat",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "repo-note:chronoswing/buddydash": {
@@ -45062,12 +45115,13 @@
       "timestamp": "2026-11-29T11:00:33.348608+00:00"
     },
     "repo-note:irongiu/meshstation": {
+      "expired_at": "2026-12-24T09:00:59.871787+00:00",
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "repo-note:irongiu/meshstation",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "irongiu/meshstation",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "repo-note:ironsheep/p2-vs-rpi-robotdog-fnk0050": {
@@ -48021,12 +48075,13 @@
       "timestamp": "2026-12-21T04:00:59.635484+00:00"
     },
     "repo-note:meshaddicts/meshinfo": {
+      "expired_at": "2026-12-24T09:00:59.871787+00:00",
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "repo-note:meshaddicts/meshinfo",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "meshaddicts/meshinfo",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "repo-note:meshcore-beacon/beacon-web": {
@@ -48784,12 +48839,13 @@
       "timestamp": "2026-12-01T03:00:34.101821+00:00"
     },
     "repo-note:nateyo/heltec-t114-platformio-base": {
+      "expired_at": "2026-12-24T09:00:59.871787+00:00",
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "repo-note:nateyo/heltec-t114-platformio-base",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "nateyo/heltec-t114-platformio-base",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "repo-note:ndom91/crowpanel-homelab-dashboard": {
@@ -48884,12 +48940,13 @@
       "timestamp": "2026-12-18T03:00:59.691663+00:00"
     },
     "repo-note:ni5arga/protestchat": {
+      "expired_at": "2026-12-24T09:00:59.871787+00:00",
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "repo-note:ni5arga/protestchat",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ni5arga/protestchat",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "repo-note:nicell/inklink": {
@@ -49781,12 +49838,13 @@
       "timestamp": "2026-12-19T18:00:59.853643+00:00"
     },
     "repo-note:pdxlocations/contact": {
+      "expired_at": "2026-12-24T09:00:59.871787+00:00",
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "repo-note:pdxlocations/contact",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "pdxlocations/contact",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "repo-note:pdxlocations/mudp": {
@@ -49907,12 +49965,13 @@
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:pham-tuan-binh/radio-llm": {
+      "expired_at": "2026-12-24T09:00:59.871787+00:00",
       "expires": "2026-12-24T09:00:33.074536+00:00",
       "id": "repo-note:pham-tuan-binh/radio-llm",
       "pr_ref": null,
       "reason": "stopword_name: 'radio-llm' names a radio, not a firmware",
       "repo": "pham-tuan-binh/radio-llm",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "repo-note:phancak/esp32p4c5_board": {
@@ -65029,6 +65088,7 @@
     "backwoodsneckbeard/onthespot": "onthespot",
     "bad-antics/nullsec": "repo-note:bad-antics/nullsec",
     "badgib/brucescripts": "repo-note:badgib/brucescripts",
+    "badwordz/fakeobd": "fakeobd",
     "badwordz/stickwatch": "stickwatch",
     "baking-bits/bitbridge": "bitbridge",
     "baldesarra/pixelia": "pixelia",
@@ -65087,6 +65147,7 @@
     "benv-b/esp32drop": "repo-note:benv-b/esp32drop",
     "benzino77/tasmocompiler": "tasmocompiler",
     "berej/berejhunt": "berejhunt",
+    "berkayr/bw-esp32-flasher": "bw-esp32-flasher",
     "bertrand-sifre/zigbee-pressure-sensor": "repo-note:bertrand-sifre/zigbee-pressure-sensor",
     "bertrik/its-g5-receiver": "repo-note:bertrik/its-g5-receiver",
     "beryllium-org/micro": "micro",
@@ -65152,6 +65213,7 @@
     "bmorcelli/esp32marauder": "esp32marauder",
     "bmorcelli/launcher": "launcher",
     "bmorcelli/m5stick-launcher": "m5stick-launcher",
+    "bmp/qrpickle": "qrpickle",
     "bnap00/bambu-monitor": "bambu-monitor",
     "bnicholsonnc/wio-terminal-pihole-monitor": "repo-note:bnicholsonnc/wio-terminal-pihole-monitor",
     "bnussbau/epaper-pipeline-cmd": "epaper-pipeline-cmd",
@@ -68077,6 +68139,7 @@
     "launcher:2135692536314499074": "launcher-2135692536314499074",
     "launcher:2135699649472401409": "launcher-2135699649472401409",
     "launcher:2135761616530739201": "launcher-2135761616530739201",
+    "launcher:2135970159485685762": "launcher-2135970159485685762",
     "launcher:214c554f9da22d70e6837d4db79fc793": "launcher-214c554f9da22d70e6837d4db79fc793",
     "launcher:215b511e97a94512db05452db92ba0bf": "launcher-215b511e97a94512db05452db92ba0bf",
     "launcher:2548946a6457aaec0fdb7586e1eec770": "launcher-2548946a6457aaec0fdb7586e1eec770",
@@ -70483,6 +70546,7 @@
     "thatblend/espressway32": "repo-note:thatblend/espressway32",
     "thatlarrypearson/telemetry-imu": "telemetry-imu",
     "thatlarrypearson/telemetry-trailer-connector": "telemetry-trailer-connector",
+    "thatsfguy/agnostic-lora-net": "agnostic-lora-net",
     "the-masked-bear/adsorb": "adsorb",
     "the-masked-bear/wifisense-pi": "repo-note:the-masked-bear/wifisense-pi",
     "the-tithe/the-tithe": "the-tithe",
