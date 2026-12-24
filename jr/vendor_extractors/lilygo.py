@@ -68,17 +68,17 @@ _FAQ_SECTION_RE = re.compile(r'<h2 id="faq"[^>]*>.*?</h2>(?P<body>.*?)(?=<h2\b|$
 # that runs on into a list or a second paragraph is not this shape, so it is never cut short)
 _ENTRY_RE = re.compile(r"<li>\s*<p>\s*<strong>\s*Q\.(?P<question>(?:(?!</strong>).)*)</strong>\s*(?:<br\s*/?>)?\s*"
                        r"A\.(?P<answer>(?:(?!</p>).)*)</p>\s*</li>", re.I | re.S)
-# what makes FAQ text about entering download mode: the mode by name, or the BOOT button as the wiki prints it (the IDE's
-# "Upload Mode" menu and its "USB CDC On Boot" option are neither)
-_TOPIC_RE = re.compile(r"(?i:\bdownload mode\b)|\bBOOT\b")
+# what makes FAQ text about entering download mode: the mode by name, the bootloader, the BOOT button (however cased) or
+# its pin (the IDE's "Upload Mode" menu and its "USB CDC On Boot" option are neither)
+_TOPIC_RE = re.compile(r"\bdownload mode\b|\bbootloader\b|\bboot\s+(?:button|key)\b|(?-i:\bBOOT\b)|\b(?:GPIO|IO)0\b", re.I)
 _MODE_RE = re.compile(r"\bdownload mode\b", re.I)
-# the instruction: BOOT held or pressed ("Hold the BOOT button", "Hold the trackball center button (BOOT)") in a clause
-# that does not negate it ("Do not hold BOOT while powering on" is a caveat, not the entry)
-_BOOT_ENGAGE_RE = re.compile(r"(?P<clause>[^.;:!?]*?)\b(?:hold|press)(?:ing)?\b(?:\s+down)?\s+(?:the\s+)?(?:[\w-]+\s+){0,3}?"
-                             r"\(?BOOT\b", re.I)
-_NEGATED_RE = re.compile(r"\b(?:not|no|never|don't|without)\b", re.I)
-_NOT_MANUAL_RE = re.compile(r"\bautomatic|\bby itself\b|\bno need\b", re.I)
-# the question asks how to flash this board; one about another chip on it (T-Deck's ESP32-C3 keyboard) is another's
+# the instruction: a sentence that opens by holding or pressing BOOT ("Hold the BOOT button …", "Hold the trackball center
+# button (BOOT), …"), before the answer first names download mode: the entry, not a caveat ("Do not hold BOOT …",
+# "It isn't necessary to press BOOT …") nor a way out first ("Press RST to exit download mode; hold BOOT …")
+_BOOT_ENGAGE_RE = re.compile(r"(?:^|[.;!?]\s+)(?:press\s+and\s+hold|hold|press)(?:\s+down)?\s+(?:the\s+)?(?:[\w-]+\s+){0,3}?"
+                             r"\(?(?-i:BOOT)\b", re.I)
+_NOT_MANUAL_RE = re.compile(r"\bautomatic|\bby itself\b|\bon its own\b|\bno need\b", re.I)
+# the question asks how to flash this board; an entry naming another chip on it (T-Deck's ESP32-C3 keyboard) is another's
 _FLASHING_QUESTION_RE = re.compile(r"\b(?:flash|upload|download|burn|program)", re.I)
 _OTHER_CHIP_RE = re.compile(r"\bESP32|\bkeyboard\b|\bMCU\b|\bcoprocessor\b", re.I)
 # inline tags are text as the page shows it; a line break is a space; any other tag is a block the answer cannot hold
@@ -99,14 +99,15 @@ def _visible(fragment: str) -> str:
 
 
 def _engages_boot(answer: str) -> bool:
-    return any(not _NEGATED_RE.search(m.group("clause")) for m in _BOOT_ENGAGE_RE.finditer(answer))
+    engage, mode = _BOOT_ENGAGE_RE.search(answer), _MODE_RE.search(answer)
+    return engage is not None and mode is not None and engage.start() < mode.start()
 
 
 def _instruction(question: str | None, answer: str | None) -> str | None:
     """The answer when its entry is one complete manual instruction to put this board in download mode: a question about
     flashing it, an answer that names download mode and holds or presses BOOT; else None."""
     if (not question or not answer or len(answer) > _STEPS_MAX or not _FLASHING_QUESTION_RE.search(question)
-            or _OTHER_CHIP_RE.search(question) or not _MODE_RE.search(answer) or not _engages_boot(answer)
+            or _OTHER_CHIP_RE.search(question) or _OTHER_CHIP_RE.search(answer) or not _engages_boot(answer)
             or _NOT_MANUAL_RE.search(answer)):
         return None
     return answer.rstrip(".").rstrip()

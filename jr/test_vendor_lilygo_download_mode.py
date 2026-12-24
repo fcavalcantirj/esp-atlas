@@ -109,6 +109,20 @@ def _faq(*entries: str) -> str:
                    "enter download mode.")),                                 # another chip's procedure
     _faq(QA.format("How do I enter download mode?", "", "See the Quick Start.")),  # the question speaks of it: no steps
     _faq(QA.format("Battery life is short?", "", GOOD)),                    # not a question about flashing the board
+    _faq(QA.format("Board stuck in download mode after upload?", "", "Press RST to exit download mode; hold the BOOT "
+                   "button only when you upload again.")),                   # the way out first: no entry
+    _faq(QA.format("Board won't run after upload?", "", "It isn't necessary to press BOOT: the board enters download mode "
+                   "on its own.")),
+    _faq(QA.format("Board won't run after upload?", "", "Avoid pressing the BOOT button while powering on, or the board "
+                   "enters download mode.")),
+    _faq(QA.format("Board won't run after upload?", "", "Don&rsquo;t hold BOOT while powering on, or it stays in "
+                   "download mode.")),                                       # a typographic apostrophe
+    _faq(QA.format("Upload keeps failing?", "", "For the ESP32-C3 keyboard, hold its BOOT button and press RST to enter "
+                   "download mode.")),                                       # another chip, named in the answer
+    # a second procedure the FAQ states in other words: which one is the board's would be a guess
+    _faq(QA.format("Cannot flash?", "", GOOD), QA.format("Still failing?", "", "Hold the Boot button and press RST.")),
+    _faq(QA.format("Cannot flash?", "", GOOD), QA.format("Still failing?", "", "Connect IO0 to GND, then reset.")),
+    _faq(QA.format("Cannot flash?", "", GOOD), QA.format("Still failing?", "", "Enter the bootloader with the button.")),
 ])
 def test_anything_but_one_quotable_faq_answer_naming_download_mode_is_omitted(raw):
     assert lilygo.extract_download_mode(raw, WIKI["lilygo-t-deck"]) is None
