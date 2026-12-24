@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-22",
+ "date": "2026-12-24",
  "complete": true,
  "records": [
   {
@@ -56,28 +56,6 @@
    ]
   },
   {
-   "record": "data/recipes/lilygo-t-embed__flipper-zero-meets-m5stack-cardputer/recipe.md",
-   "id": "lilygo-t-embed__flipper-zero-meets-m5stack-cardputer",
-   "dead": [
-    {
-     "field": "board",
-     "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
-     "detail": "HTTP 404"
-    }
-   ]
-  },
-  {
-   "record": "data/recipes/m5cardputer-adv__flipper-zero-meets-m5stack-cardputer/recipe.md",
-   "id": "m5cardputer-adv__flipper-zero-meets-m5stack-cardputer",
-   "dead": [
-    {
-     "field": "board",
-     "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
-     "detail": "HTTP 404"
-    }
-   ]
-  },
-  {
    "record": "data/recipes/m5cardputer__evil-portal-m5stack/recipe.md",
    "id": "m5cardputer__evil-portal-m5stack",
    "dead": [
@@ -103,14 +81,6 @@
    ]
   },
   {
-   "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/.github/workflows/build.yml",
-   "detail": "HTTP 404",
-   "records": [
-    "data/recipes/lilygo-t-embed__flipper-zero-meets-m5stack-cardputer/recipe.md",
-    "data/recipes/m5cardputer-adv__flipper-zero-meets-m5stack-cardputer/recipe.md"
-   ]
-  },
-  {
    "url": "https://github.com/marivaaldo/evil-portal-m5stack",
    "detail": "HTTP 404",
    "records": [
@@ -120,12 +90,12 @@
   }
  ],
  "counts": {
-  "urls": 1262,
-  "checked": 1262,
-  "alive": 1241,
-  "dead": 3,
-  "inconclusive": 18,
-  "listed": 3,
-  "records": 5
+  "urls": 1279,
+  "checked": 1279,
+  "alive": 1258,
+  "dead": 2,
+  "inconclusive": 19,
+  "listed": 2,
+  "records": 3
  }
 }

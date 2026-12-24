@@ -6,9 +6,19 @@
   "dead-0018a98ab00715bcf5ca7e0c": {
    "term": "dead source waveshare-esp32-s3-touch-lcd-349",
    "source": "source_check",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-17",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-24",
+     "resolution": "delivered",
+     "work": "dead-0018a98ab00715bcf5ca7e0c",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2920",
+     "merge_sha": "e44e5a898340823b9763ba62a2b46e2824a795eb",
+     "snapshot": "docs/demand/2026-12-24.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/2920"
    ],
@@ -41,14 +51,74 @@
     "notes": "images.pinout: the dead docs.waveshare.com IntfIntro webp (404) was Waveshare's GPIO interface table (the docs site's IntfIntro naming, e.g. the live ESP32-S3-RLCD-4.2-IntfIntro image, is that table). docs.waveshare.com/ESP32-S3-Touch-LCD-3.49 no longer references any IntfIntro image; its V1/V2 Version Interface Overview sections are HTML tables. The record's '*' source, the Waveshare wiki page, shows the same GPIO interface table under its Interfaces heading as ESP32-S3-Touch-LCD-3.49-Hw-list.png (HTTP 200 image/png), matching the docs V1 table (IO8 LCD_BL, IO21 LCD_RST, EXIO5 LCD_TE). Only images.pinout and its sources[] row changed.",
     "identity_verified": true,
     "term_key": "dead source waveshare esp32 s3 touch lcd 349"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2920",
+    "merge_sha": "e44e5a898340823b9763ba62a2b46e2824a795eb",
+    "merged_at": "2026-12-21T16:34:12Z",
+    "verification_kind": "catalog_source",
+    "query": "dead source waveshare-esp32-s3-touch-lcd-349",
+    "checked_at": "2026-12-24T11:15:58.147159+00:00",
+    "expected_ids": [
+     "waveshare-esp32-s3-touch-lcd-349"
+    ],
+    "forbidden_ids": [],
+    "source": "source_check",
+    "record": "data/boards/waveshare/waveshare-esp32-s3-touch-lcd-349/board.md",
+    "verdict": "PASS",
+    "urls": [
+     {
+      "url": "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49",
+      "fields": [
+       "*"
+      ],
+      "status": "ALIVE",
+      "detail": "HTTP 200"
+     },
+     {
+      "url": "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+      "fields": [
+       "aka"
+      ],
+      "status": "ALIVE",
+      "detail": "HTTP 200"
+     },
+     {
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49",
+      "fields": [
+       "getting_started"
+      ],
+      "status": "ALIVE",
+      "detail": "HTTP 200"
+     },
+     {
+      "url": "https://www.waveshare.com/w/upload/b/b3/ESP32-S3-Touch-LCD-3.49-Hw-list.png",
+      "fields": [
+       "images.pinout"
+      ],
+      "status": "ALIVE",
+      "detail": "HTTP 200"
+     }
+    ]
+   },
+   "closed_on": "2026-12-24"
   },
   "dead-3a0ab8db424f74af5480287b": {
    "term": "dead source flipper-zero-meets-m5stack-cardputer",
    "source": "source_check",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-19",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-24",
+     "resolution": "delivered",
+     "work": "dead-3a0ab8db424f74af5480287b",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3013",
+     "merge_sha": "c057e3a5a67df42bf922f05ec64d631ab867543e",
+     "snapshot": "docs/demand/2026-12-24.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/3013"
    ],
@@ -82,7 +152,55 @@
     "notes": "Dead url .github/workflows/build.yml was removed upstream in commit 98363556 (release v2.0-beta.4). Its build matrix backed socs [esp32-c6 (waveshare_c6_1.9), esp32-s3]. The repo's live sdkconfig.defaults line 1-2 '# Target: ESP32-C6 (RISC-V, for Waveshare ESP32-C6-LCD-1.9)' / CONFIG_IDF_TARGET=\"esp32c6\" and sdkconfig.defaults.esp32s3 line 1 '# Target-specific overrides for ESP32-S3 boards' state the same two targets; socs value unchanged, only its citations replaced.",
     "identity_verified": true,
     "term_key": "dead source flipper zero meets m5stack cardputer"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3013",
+    "merge_sha": "c057e3a5a67df42bf922f05ec64d631ab867543e",
+    "merged_at": "2026-12-20T17:34:47Z",
+    "verification_kind": "catalog_source",
+    "query": "dead source flipper-zero-meets-m5stack-cardputer",
+    "checked_at": "2026-12-24T11:15:58.147159+00:00",
+    "expected_ids": [
+     "flipper-zero-meets-m5stack-cardputer"
+    ],
+    "forbidden_ids": [],
+    "source": "source_check",
+    "record": "data/firmware/flipper-zero-meets-m5stack-cardputer/firmware.md",
+    "verdict": "PASS",
+    "urls": [
+     {
+      "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer",
+      "fields": [
+       "*",
+       "popularity",
+       "summary",
+       "popularity.forks",
+       "popularity.github_as_of",
+       "popularity.github_repo_id",
+       "popularity.stars"
+      ],
+      "status": "ALIVE",
+      "detail": "HTTP 200"
+     },
+     {
+      "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/sdkconfig.defaults",
+      "fields": [
+       "socs"
+      ],
+      "status": "ALIVE",
+      "detail": "HTTP 200"
+     },
+     {
+      "url": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer/blob/Main/sdkconfig.defaults.esp32s3",
+      "fields": [
+       "socs"
+      ],
+      "status": "ALIVE",
+      "detail": "HTTP 200"
+     }
+    ]
+   },
+   "closed_on": "2026-12-24"
   },
   "dead-a73661c37bca84ba9a329b98": {
    "term": "dead source evil-portal-m5stack",
@@ -459,9 +577,19 @@
   "fix-d5b3f3ae3b2bbb85debcb368": {
    "term": "quote fix elecrow-crowpanel-esp32-s3-579-epaper",
    "source": "quote_check",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-19",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-24",
+     "resolution": "delivered",
+     "work": "fix-d5b3f3ae3b2bbb85debcb368",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2980",
+     "merge_sha": "5df7e85c79fb622f4111104d0f742704d987e350",
+     "snapshot": "docs/demand/2026-12-24.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/2980"
    ],
@@ -495,7 +623,23 @@
     "notes": "Quote fix only. '8 MB Flash, 8 MB PSRAM' is not on any cited page: Flash and PSRAM are separate specification-table rows (wiki: Flash | 8 MB, PSRAM | 8 MB), so the quote marks were dropped and the values described. 'BAT interface (SH1.0-2P connector)' was a paraphrase; the product page's interface row says 'UART0x1, BATx1(SH1.0-2P), GPIOx1, TF Card Slot x1', now quoted as \"BATx1(SH1.0-2P)\". No value changed; check_quotes: 8/8 PASS.",
     "identity_verified": true,
     "term_key": "quote fix elecrow crowpanel esp32 s3 579 epaper"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2980",
+    "merge_sha": "5df7e85c79fb622f4111104d0f742704d987e350",
+    "merged_at": "2026-12-21T23:06:28Z",
+    "verification_kind": "catalog_quote",
+    "query": "quote fix elecrow-crowpanel-esp32-s3-579-epaper",
+    "checked_at": "2026-12-24T11:15:58.147159+00:00",
+    "expected_ids": [
+     "elecrow-crowpanel-esp32-s3-579-epaper"
+    ],
+    "forbidden_ids": [],
+    "source": "quote_check",
+    "record": "data/boards/elecrow/elecrow-crowpanel-esp32-s3-579-epaper/board.md",
+    "verdict": "PASS"
+   },
+   "closed_on": "2026-12-24"
   },
   "fix-d9f7418f5b9e0528ce1f0b4b": {
    "term": "quote fix adafruit-feather-esp32-s2-tft",
@@ -3406,6 +3550,116 @@
    "closed_on": "2026-11-10",
    "snapshot": "docs/demand/2026-11-10.json"
   },
+  "universe-3cb33a992f80041e2fed78b1": {
+   "term": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
+   "source": "board_universe",
+   "status": "closed",
+   "first_seen": "2026-12-22",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-24",
+     "resolution": "delivered",
+     "work": "universe-3cb33a992f80041e2fed78b1",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3075",
+     "merge_sha": "62c7a4c10f94f5beec7c7c3646f06b2e9f2e7b07",
+     "deployment": "cc3ae9d0c49b7532ab5d24e1004c72ff0b75006d"
+    }
+   ],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3075"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32-p4_r3-evboard",
+     "entries": [
+      "pioarduino:esp32-p4_r3-evboard"
+     ],
+     "name_hint": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
+     "chip_hint": "esp32-p4",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/index.html",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-p4_r3-evboard.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-22"
+   },
+   "validation": {
+    "verified_on": "2026-12-22",
+    "forbidden_ids": [
+     "esp32-p4x-c5-function-ev-board"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor (coding delegate) run universe-3cb33a992f80041e2fed78b1 2026-12-22",
+    "primary_sources": [
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html",
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/index.html",
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-p4_r3-evboard.json"
+    ],
+    "expected_ids": [
+     "esp32-p4x-function-ev-board"
+    ],
+    "notes": "The pioarduino definition esp32-p4_r3-evboard ('ESP32-P4 Function EV Board v1.6 (rev.301)') is the board Espressif now documents as ESP32-P4X-Function-EV-Board: its guide shows v1.6 board images and states the only difference from the (EOL) ESP32-P4-Function-EV-Board is the ESP32-P4 chip revision v3.1 or later; the old guide points chip revision v3.x users to the P4X guide. Kept distinct from the existing esp32-p4-function-ev-board (v1.5.2, pre-v3 chip, record untouched) and from the ESP32-P4X-C5-Function-EV-Board (a separate Espressif board with its own guide).",
+    "identity_verified": true,
+    "term_key": "espressif esp32 p4 function ev board v1 6 rev 301"
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3075",
+    "merge_sha": "62c7a4c10f94f5beec7c7c3646f06b2e9f2e7b07",
+    "merged_at": "2026-12-22T17:28:48Z",
+    "verification_kind": "catalog_part",
+    "query": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
+    "checked_at": "2026-12-24T11:15:58.147159+00:00",
+    "expected_ids": [
+     "esp32-p4x-function-ev-board"
+    ],
+    "forbidden_ids": [
+     "esp32-p4x-c5-function-ev-board"
+    ],
+    "source": "board_universe",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:esp32-p4_r3-evboard",
+      "entries": [
+       "pioarduino:esp32-p4_r3-evboard"
+      ],
+      "name_hint": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
+      "chip_hint": "esp32-p4",
+      "vendor_hint": "Espressif",
+      "brand": "espressif",
+      "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/index.html",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-p4_r3-evboard.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-22"
+    },
+    "http": 200,
+    "deployment": "cc3ae9d0c49b7532ab5d24e1004c72ff0b75006d",
+    "ids": [
+     "esp32-p4x-function-ev-board"
+    ],
+    "missing": [],
+    "forbidden_hits": []
+   },
+   "closed_on": "2026-12-24"
+  },
   "universe-4332afdbce869345354c8791": {
    "term": "DFRobot Romeo ESP32-S3",
    "source": "board_universe",
@@ -3570,6 +3824,116 @@
     "identity_verified": true,
     "term_key": "doit espduino32"
    }
+  },
+  "universe-c6759ba91a73643267e335ed": {
+   "term": "Espressif ESP32-C2-DevKitM-1",
+   "source": "board_universe",
+   "status": "closed",
+   "first_seen": "2026-12-22",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-24",
+     "resolution": "delivered",
+     "work": "universe-c6759ba91a73643267e335ed",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3072",
+     "merge_sha": "06362c280f3fa0311e1e4946a9643746a15d9180",
+     "deployment": "cc3ae9d0c49b7532ab5d24e1004c72ff0b75006d"
+    }
+   ],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3072"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32-c2-devkitm-1",
+     "entries": [
+      "pioarduino:esp32-c2-devkitm-1"
+     ],
+     "name_hint": "Espressif ESP32-C2-DevKitM-1",
+     "chip_hint": "esp32-c2",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://docs.espressif.com/projects/espressif-esp-dev-kits/en/latest/esp8684/esp8684-devkitm-1/user_guide.html",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-c2-devkitm-1.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-22"
+   },
+   "validation": {
+    "verified_on": "2026-12-22",
+    "forbidden_ids": [
+     "esp8684-devkitc-02"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor (coding delegate) run universe-c6759ba91a73643267e335ed 2026-12-22",
+    "primary_sources": [
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c2/esp8684-devkitm-1/user_guide.html",
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c2/esp8684-devkitm-1/user_guide-v1.0.html",
+     "https://dl.espressif.com/dl/schematics/esp8684-devkitm-1-schematics_V1.1.pdf",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-c2-devkitm-1.json"
+    ],
+    "expected_ids": [
+     "esp8684-devkitm-1"
+    ],
+    "notes": "The pioarduino entry esp32-c2-devkitm-1 (name 'Espressif ESP32-C2-DevKitM-1') links to Espressif's ESP8684-DevKitM-1 user guide; ESP8684 is the ESP32-C2 family, so the board is authored under its manufacturer name ESP8684-DevKitM-1 with the registry name as aka. The sibling ESP8684-DevKitC-02 (a different C2 dev board in the same docs section) stays distinct. v1.0 (addressable RGB LED on GPIO8) and v1.1 (discrete RGB LED on GPIO0/1/8) are revisions of the same board, both on the market, kept as one record with the difference noted. Ordering variants -H4X (MINI-1) and -H4 (NRND, MINI-1/1U) are both 4 MB.",
+    "identity_verified": true,
+    "term_key": "espressif esp32 c2 devkitm 1"
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3072",
+    "merge_sha": "06362c280f3fa0311e1e4946a9643746a15d9180",
+    "merged_at": "2026-12-22T16:54:24Z",
+    "verification_kind": "catalog_part",
+    "query": "Espressif ESP32-C2-DevKitM-1",
+    "checked_at": "2026-12-24T11:15:58.147159+00:00",
+    "expected_ids": [
+     "esp8684-devkitm-1"
+    ],
+    "forbidden_ids": [
+     "esp8684-devkitc-02"
+    ],
+    "source": "board_universe",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:esp32-c2-devkitm-1",
+      "entries": [
+       "pioarduino:esp32-c2-devkitm-1"
+      ],
+      "name_hint": "Espressif ESP32-C2-DevKitM-1",
+      "chip_hint": "esp32-c2",
+      "vendor_hint": "Espressif",
+      "brand": "espressif",
+      "page": "https://docs.espressif.com/projects/espressif-esp-dev-kits/en/latest/esp8684/esp8684-devkitm-1/user_guide.html",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-c2-devkitm-1.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-22"
+    },
+    "http": 200,
+    "deployment": "cc3ae9d0c49b7532ab5d24e1004c72ff0b75006d",
+    "ids": [
+     "esp8684-devkitm-1"
+    ],
+    "missing": [],
+    "forbidden_hits": []
+   },
+   "closed_on": "2026-12-24"
   },
   "universe-cc27644eefcc367f73a44763": {
    "term": "Arduino Nesso-N1",
@@ -3876,114 +4240,6 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
-  },
-  "universe-c6759ba91a73643267e335ed": {
-   "term": "Espressif ESP32-C2-DevKitM-1",
-   "source": "board_universe",
-   "status": "linked",
-   "first_seen": "2026-12-22",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/3072"
-   ],
-   "snapshot": "data/board_universe.json",
-   "universe": {
-    "lead": {
-     "source_key": "pioarduino:esp32-c2-devkitm-1",
-     "entries": [
-      "pioarduino:esp32-c2-devkitm-1"
-     ],
-     "name_hint": "Espressif ESP32-C2-DevKitM-1",
-     "chip_hint": "esp32-c2",
-     "vendor_hint": "Espressif",
-     "brand": "espressif",
-     "page": "https://docs.espressif.com/projects/espressif-esp-dev-kits/en/latest/esp8684/esp8684-devkitm-1/user_guide.html",
-     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-c2-devkitm-1.json"
-    },
-    "generated": "2026-09-07",
-    "registry": {
-     "name": "pioarduino boards/*.json",
-     "repo": "pioarduino/platform-espressif32",
-     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
-     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
-     "fetched": "2026-09-07"
-    },
-    "listed_on": "2026-12-22"
-   },
-   "validation": {
-    "verified_on": "2026-12-22",
-    "forbidden_ids": [
-     "esp8684-devkitc-02"
-    ],
-    "verification_kind": "catalog_part",
-    "validated_by": "jr-demand-executor (coding delegate) run universe-c6759ba91a73643267e335ed 2026-12-22",
-    "primary_sources": [
-     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c2/esp8684-devkitm-1/user_guide.html",
-     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c2/esp8684-devkitm-1/user_guide-v1.0.html",
-     "https://dl.espressif.com/dl/schematics/esp8684-devkitm-1-schematics_V1.1.pdf",
-     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-c2-devkitm-1.json"
-    ],
-    "expected_ids": [
-     "esp8684-devkitm-1"
-    ],
-    "notes": "The pioarduino entry esp32-c2-devkitm-1 (name 'Espressif ESP32-C2-DevKitM-1') links to Espressif's ESP8684-DevKitM-1 user guide; ESP8684 is the ESP32-C2 family, so the board is authored under its manufacturer name ESP8684-DevKitM-1 with the registry name as aka. The sibling ESP8684-DevKitC-02 (a different C2 dev board in the same docs section) stays distinct. v1.0 (addressable RGB LED on GPIO8) and v1.1 (discrete RGB LED on GPIO0/1/8) are revisions of the same board, both on the market, kept as one record with the difference noted. Ordering variants -H4X (MINI-1) and -H4 (NRND, MINI-1/1U) are both 4 MB.",
-    "identity_verified": true,
-    "term_key": "espressif esp32 c2 devkitm 1"
-   }
-  },
-  "universe-3cb33a992f80041e2fed78b1": {
-   "term": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
-   "source": "board_universe",
-   "status": "linked",
-   "first_seen": "2026-12-22",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/3075"
-   ],
-   "snapshot": "data/board_universe.json",
-   "universe": {
-    "lead": {
-     "source_key": "pioarduino:esp32-p4_r3-evboard",
-     "entries": [
-      "pioarduino:esp32-p4_r3-evboard"
-     ],
-     "name_hint": "Espressif ESP32-P4 Function EV Board v1.6 (rev.301)",
-     "chip_hint": "esp32-p4",
-     "vendor_hint": "Espressif",
-     "brand": "espressif",
-     "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/index.html",
-     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-p4_r3-evboard.json"
-    },
-    "generated": "2026-09-07",
-    "registry": {
-     "name": "pioarduino boards/*.json",
-     "repo": "pioarduino/platform-espressif32",
-     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
-     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
-     "fetched": "2026-09-07"
-    },
-    "listed_on": "2026-12-22"
-   },
-   "validation": {
-    "verified_on": "2026-12-22",
-    "forbidden_ids": [
-     "esp32-p4x-c5-function-ev-board"
-    ],
-    "verification_kind": "catalog_part",
-    "validated_by": "jr-demand-executor (coding delegate) run universe-3cb33a992f80041e2fed78b1 2026-12-22",
-    "primary_sources": [
-     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html",
-     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/index.html",
-     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html",
-     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-p4_r3-evboard.json"
-    ],
-    "expected_ids": [
-     "esp32-p4x-function-ev-board"
-    ],
-    "notes": "The pioarduino definition esp32-p4_r3-evboard ('ESP32-P4 Function EV Board v1.6 (rev.301)') is the board Espressif now documents as ESP32-P4X-Function-EV-Board: its guide shows v1.6 board images and states the only difference from the (EOL) ESP32-P4-Function-EV-Board is the ESP32-P4 chip revision v3.1 or later; the old guide points chip revision v3.x users to the P4X guide. Kept distinct from the existing esp32-p4-function-ev-board (v1.5.2, pre-v3 chip, record untouched) and from the ESP32-P4X-C5-Function-EV-Board (a separate Espressif board with its own guide).",
-    "identity_verified": true,
-    "term_key": "espressif esp32 p4 function ev board v1 6 rev 301"
-   }
   },
   "resolver-a40bfd32be39c7b1342bade7": {
    "term": "resolver lilygo dimensions_mm",
