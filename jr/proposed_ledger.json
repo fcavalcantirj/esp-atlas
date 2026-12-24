@@ -1149,14 +1149,14 @@
       "timestamp": "2026-12-16T04:00:59.930858+00:00"
     },
     "air-quality-sensor": {
-      "expires": "2027-01-15T15:00:59.914829+00:00",
+      "expires": "2027-01-23T16:00:59.595864+00:00",
       "id": "air-quality-sensor",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
-      "repo": "originalgoomba/air-quality-sensor",
-      "repo_id": 607942338,
+      "repo": "dillon-kelley/air-quality-sensor",
+      "repo_id": 1507645982,
       "status": "rejected",
-      "timestamp": "2026-12-16T15:00:59.914829+00:00"
+      "timestamp": "2026-12-24T16:00:59.595864+00:00"
     },
     "air-sensor": {
       "expires": "2027-01-17T16:01:04.873692+00:00",
@@ -26168,6 +26168,15 @@
       "status": "rejected",
       "timestamp": "2026-12-24T13:01:00.012321+00:00"
     },
+    "launcher-2136118960737390594": {
+      "expires": "2027-03-24T16:00:59.595864+00:00",
+      "id": "launcher-2136118960737390594",
+      "pr_ref": null,
+      "reason": "owner_missing: owner not on GitHub (aert33133); gh: Validation Failed (HTTP 422)",
+      "repo": "launcher:2136118960737390594",
+      "status": "rejected",
+      "timestamp": "2026-12-24T16:00:59.595864+00:00"
+    },
     "launcher-214c554f9da22d70e6837d4db79fc793": {
       "expired_at": "2026-11-12T05:00:55.352053+00:00",
       "expires": "2026-11-12T03:01:00.115486+00:00",
@@ -31264,13 +31273,12 @@
       "timestamp": "2026-11-22T21:02:52+00:00"
     },
     "m5stickcuartudpbridge": {
-      "expired_at": "2026-12-22T06:01:00.424835+00:00",
-      "expires": "2026-12-22T05:00:34.103182+00:00",
+      "expires": "2027-01-23T16:00:59.595864+00:00",
       "id": "m5stickcuartudpbridge",
       "pr_ref": null,
       "repo": "eiichiroito/m5stickcuartudpbridge",
-      "status": "expired",
-      "timestamp": "2026-11-22T05:00:34.103182+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-24T16:00:59.595864+00:00"
     },
     "m5stickradio": {
       "expires": "2026-12-25T13:00:59.658020+00:00",
@@ -35808,6 +35816,14 @@
       "repo_id": 1417003418,
       "status": "rejected",
       "timestamp": "2026-12-15T21:01:00.006192+00:00"
+    },
+    "owly-bot": {
+      "expires": "2027-01-23T16:00:59.595864+00:00",
+      "id": "owly-bot",
+      "pr_ref": null,
+      "repo": "vilaksh01/owly-bot",
+      "status": "seen",
+      "timestamp": "2026-12-24T16:00:59.595864+00:00"
     },
     "oxford-6000-for-m5-stack-tab5": {
       "expires": "2027-01-17T08:00:59.877265+00:00",
@@ -65976,6 +65992,7 @@
     "diegoguevara/hamqso-firmware": "hamqso-firmware",
     "diegomardev/diegomardev-web": "diegomardev-web",
     "digital-farms/microcast": "microcast",
+    "dillon-kelley/air-quality-sensor": "air-quality-sensor",
     "dillonborowski/gps-denied-inertial-nav": "gps-denied-inertial-nav",
     "dillonsimeone/website": "website",
     "dimascad/mse4998-haptic-peltier": "mse4998-haptic-peltier",
@@ -68316,6 +68333,7 @@
     "launcher:2135970159485685762": "launcher-2135970159485685762",
     "launcher:2136048772654469121": "launcher-2136048772654469121",
     "launcher:2136060179877892097": "launcher-2136060179877892097",
+    "launcher:2136118960737390594": "launcher-2136118960737390594",
     "launcher:214c554f9da22d70e6837d4db79fc793": "launcher-214c554f9da22d70e6837d4db79fc793",
     "launcher:215b511e97a94512db05452db92ba0bf": "launcher-215b511e97a94512db05452db92ba0bf",
     "launcher:2548946a6457aaec0fdb7586e1eec770": "launcher-2548946a6457aaec0fdb7586e1eec770",
@@ -71063,6 +71081,7 @@
     "vicliu624/trail-mate": "trail-mate",
     "vietanhdev/bap": "repo-note:vietanhdev/bap",
     "vikas-meu/clawd_handy": "clawd-handy",
+    "vilaksh01/owly-bot": "owly-bot",
     "vincasmiliunas/esp32-arduino-tb6612fng": "repo-note:vincasmiliunas/esp32-arduino-tb6612fng",
     "vinceneil666/meshaddon": "repo-note:vinceneil666/meshaddon",
     "vincenius/smart-plant-pot": "smart-plant-pot",
