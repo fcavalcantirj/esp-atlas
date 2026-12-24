@@ -15,10 +15,11 @@ One item = (recipe, board, version, asset URL, sha256, offset). For a board list
   5. a broken signal becomes `broken` only when both canaries booted AND a second flash of the candidate shows it
      again (then parking goes back once more); otherwise `inconclusive`. A lab failure is never a verdict;
   6. write docs/lab/<board>/<recipe>/<run>.log (the only log kept for that recipe and board) and result.json; delete
-     every downloaded .bin, whatever happened. Each capture is judged as the log keeps it (`evidence`: redacted, a
-     console line reading as the capture separator escaped, capped at CAPTURE_CAP with a marker followed by the cut
-     part's lines the verdict reads), so main's check_lab re-judges the very text the verdict came from, and two capped
-     captures always fit LOG_CAP.
+     every downloaded .bin, whatever happened. Each capture is judged as the log keeps it (`evidence`: redacted, with
+     any panic or image error printed inside a secret kept; a console line reading as one of the log's own lines
+     escaped; capped at CAPTURE_CAP with a marker, the count of `rst:` lines cut, and the cut part's lines the verdict
+     reads), so main's check_lab re-judges the very text the verdict came from, and two capped captures always fit
+     LOG_CAP.
 
 A composed item (`compose: "parking"`: an app-only release on a board whose entry has `compose_apps`; SPEC-coverage-
 verification.md, amendment 2026-12-14) is flashed as `parking[0:slot] + app` at 0x0, once esp_image.compose proves the
@@ -63,20 +64,24 @@ LOG_CAP = 64 * 1024
 # The log is published in a public repo: a value a firmware prints under a secret-looking key is replaced before it
 # is written (Bruce 1.17 dumps its config at boot, factory passwords included). Names (ssid) are kept.
 SECRET_KEY = r"(?:pwd|pass|passwd|password|psk|secret|token|apikey|api_key|key)"
-_REDACT = (re.compile(rf'("[A-Za-z0-9_]*{SECRET_KEY}"\s*:\s*")([^"]*)(")', re.I),
+# A value ends at its line's end: a quote left open never swallows the console lines after it.
+_REDACT = (re.compile(rf'("[A-Za-z0-9_]*{SECRET_KEY}"\s*:\s*")([^"\n]*)("|$)', re.I | re.M),
            re.compile(rf'(\b[A-Za-z0-9_]*{SECRET_KEY}\s*=\s*)(\S+)', re.I),
            # unquoted `Password: value` / `PSK: value`: the rest of the line (a value may hold spaces)
            re.compile(rf'(\b[A-Za-z0-9_]*{SECRET_KEY}[ \t]*:[ \t]*)([^\s][^\n]*)', re.I),
-           re.compile(r'(WIFI:[^\n]*?\bP:)([^;]*)(;)'))
+           re.compile(r'(WIFI:[^\n]*?\bP:)([^;\n]*)(;|$)', re.M))
+VERDICT_WORDS = verdict.PANIC + verdict.IMAGE_ERRORS
 TRUNCATED = b"\n[truncated by the lab]\n"
 # Two captures and the header always fit LOG_CAP: 5 fixed lines, the `# composed` line and two usb blocks of at most
 # 120 s (boards.py's capture_seconds cap) at one ~36-byte line a second stay under 12 KiB.
 CAPTURE_CAP = 26 * 1024
-# A capped capture keeps, after its marker, the cut part's lines the verdict reads (`_verdict_lines`): at most
-# LOOP_RESETS `rst:` lines and one line per panic or image error, each clipped to KEPT_LINE_BYTES.
+# A capped capture keeps, after its marker and its cut count (verdict.cut_line), the cut part's lines the verdict reads
+# (`_verdict_lines`): one line per panic or image error, the last bootloader entry line and the start of the app output
+# after it, each clipped to KEPT_LINE_BYTES (with its escapes, under 2.6 KiB).
 KEPT_LINE_BYTES = 160
 KEPT_RESERVE = 3 * 1024
 SEPARATOR_LINE = re.compile(r"(?m)^# --- capture ---$")
+PRINTED_BY_BOARD = " [printed by the board]"
 FLASH_TIMEOUT = 300
 PORT_WAIT_SECONDS = 10
 CAPTURE_POLL = 0.5
@@ -91,9 +96,27 @@ class Fetch:
     reason: str | None = None
 
 
+def _redacted(m: re.Match) -> str:
+    """A secret's value replaced, but every panic or image error that starts inside it kept verbatim: the verdict reads
+    them, and a panic redacted away would let the USB rule call a crash `boots`. A word the value's end cuts is kept
+    last, so it joins the rest of itself after the match."""
+    start, end = m.start(2), m.end(2)
+    found = sorted((i, w) for w in VERDICT_WORDS for i in [m.string.find(w, start)] if start <= i < end)
+    words = "".join(" " + m.string[i:min(i + len(w), end)] for i, w in found)
+    return m.group(1) + "[redacted]" + words + ((m.group(3) or "") if (m.lastindex or 0) >= 3 else "")
+
+
 def redact(text: str) -> str:
     for rx in _REDACT:
-        text = rx.sub(lambda m: m.group(1) + "[redacted]" + (m.group(3) if m.lastindex and m.lastindex >= 3 else ""), text)
+        text = rx.sub(_redacted, text)
+    return text
+
+
+def _escape(text: str) -> str:
+    """A console line that reads as one of the log's own lines (the capture separator, a cut count) marked as the
+    board's: only the runner writes those."""
+    for rx in (SEPARATOR_LINE, verdict.CUT_RESETS):
+        text = rx.sub(lambda m: m.group(0) + PRINTED_BY_BOARD, text)
     return text
 
 
@@ -101,37 +124,51 @@ def _clip(line: str) -> str:
     return line.encode("utf-8", "replace")[:KEPT_LINE_BYTES].decode("utf-8", "ignore")
 
 
+def _after_entry(rest: str) -> list[str]:
+    """The cut part's last bootloader `entry 0x…` line and the app output after it, from its first non-blank character
+    and clipped to KEPT_LINE_BYTES: `boots` reads them. Every kept line starts a line of the cut part (the first one
+    gets a space when the output starts mid-line), so each `rst:` it holds is one the cut part holds; escaped again,
+    so a clip never leaves a line reading as one of the log's own."""
+    entries = list(verdict.ENTRY.finditer(rest))
+    if not entries:
+        return []
+    start = entries[-1].start()
+    eol = rest.find("\n", start)
+    post = "" if eol < 0 else rest[eol + 1:]
+    p = len(post) - len(post.lstrip())
+    lead = "" if p == 0 or post[p - 1] == "\n" else " "
+    after = _escape(_clip(lead + post[p:p + KEPT_LINE_BYTES]).rstrip("\n")) if post[p:] else ""
+    return [_clip(rest[start:] if eol < 0 else rest[start:eol])] + ([after] if after else [])
+
+
 def _verdict_lines(head: str, rest: str) -> list[str]:
-    """The lines of a capture's cut part that the verdict reads and its kept head lacks: `rst:` lines until the
-    whole holds LOOP_RESETS, and for each panic or image error the head does not name, its first line (from just
-    before the words, after a `… ` that no `rst:` match can start)."""
-    need = max(0, verdict.LOOP_RESETS - len(verdict.RST.findall(head)))
-    missing = [s for s in verdict.PANIC + verdict.IMAGE_ERRORS if s not in head]
+    """The lines of a capture's cut part that the verdict reads and its kept head lacks: for each panic or image error
+    the head does not name, its first line (from just before the words, after a `… ` that no line-anchored match can
+    start), then the last bootloader entry and the output after it (`_after_entry`)."""
+    missing = [s for s in VERDICT_WORDS if s not in head]
     kept = []
     for line in rest.split("\n"):
-        if need and verdict.RST.match(line):
-            kept.append(_clip(line))
-            need -= 1
         for s in [s for s in missing if s in line]:
             if not any(s in k for k in kept):
                 kept.append(_clip("… " + line[max(0, line.index(s) - 20):]))
             missing.remove(s)
-    return kept
+    return kept + _after_entry(rest)
 
 
 def evidence(text: str | None) -> str:
-    """A capture as the log keeps it and the lab judges it: redacted, a console line that reads as the capture
-    separator escaped (only the runner starts a capture section), and capped at CAPTURE_CAP bytes: its whole lines
-    up to the cap, the marker, then the cut part's lines the verdict reads (`_verdict_lines`), so a panic, an image
-    error or a boot loop past the cap still decides the verdict."""
-    text = SEPARATOR_LINE.sub(lambda m: m.group(0) + " [printed by the board]", redact(text or ""))
+    """A capture as the log keeps it and the lab judges it: redacted, a console line that reads as one of the log's own
+    escaped (`_escape`), and capped at CAPTURE_CAP bytes: its whole lines up to the cap, the marker, the count of the
+    `rst:` lines cut (verdict.cut_line), then the cut part's lines the verdict reads (`_verdict_lines`), so a panic, an
+    image error, a boot loop or a late boot past the cap still decides the verdict, with the board's reset count."""
+    text = _escape(redact(text or ""))
     data = text.encode("utf-8", "replace")
     if len(data) <= CAPTURE_CAP:
         return text
     cut = data.rfind(b"\n", 0, CAPTURE_CAP - len(TRUNCATED) - KEPT_RESERVE) + 1
-    head = data[:cut].decode("utf-8", "ignore")
-    kept = _verdict_lines(head, data[cut:].decode("utf-8", "ignore"))
-    return head + TRUNCATED.decode() + "".join(f"{ln}\n" for ln in kept)
+    head, rest = data[:cut].decode("utf-8", "ignore"), data[cut:].decode("utf-8", "ignore")
+    kept = "".join(f"{ln}\n" for ln in _verdict_lines(head, rest))
+    cut_resets = len(verdict.RST.findall(rest)) - len(verdict.RST.findall(kept))
+    return head + TRUNCATED.decode() + verdict.cut_line(cut_resets) + "\n" + kept
 
 
 class Lab:
@@ -327,6 +364,7 @@ class RealEffects:
         self.backup_dir = Path(env["JR_LAB_BACKUP_DIR"]) if env.get("JR_LAB_BACKUP_DIR") else None
         self.usb_dir = Path(env.get("JR_LAB_USB_DIR") or "/sys/bus/usb/devices")
         self.chip, self.serial = chip, serial
+        self.flashed_at = None                                       # monotonic time the last flash returned
 
     def _dev(self, port: str) -> str:
         return str(self.serial_dir / port)
@@ -352,6 +390,7 @@ class RealEffects:
     def flash(self, port: str, offset: str, path: str) -> tuple[int, str]:
         rc = self._esptool(port, "--baud", "921600", "--before", "default-reset", "--after", "hard-reset",
                            "write-flash", offset, path)
+        self.flashed_at = time.monotonic()                           # esptool's hard reset: the app starts here
         return rc, ""
 
     def port_present(self, port: str) -> bool:
@@ -420,9 +459,13 @@ class RealEffects:
 
     def capture_app(self, serial: str, seconds: int, baud: int) -> tuple[str, list]:
         """The capture of a composed image: read from whichever port carries the board's USB serial (reopened as it
-        re-enumerates), and sample its USB device every USB_SAMPLE_SECONDS from the flash to the window's end."""
+        re-enumerates), and sample its USB device every USB_SAMPLE_SECONDS from the flash to the window's end. The
+        clock starts when the flash returned (`flashed_at`), not when this call began: a runner descheduled in
+        between stamps its samples that much later, never inside USB_BOOT_SECONDS."""
         import serial as pyserial
-        start, buf, samples, nxt, s = time.monotonic(), bytearray(), [], USB_SAMPLE_SECONDS, None
+        start = time.monotonic() if self.flashed_at is None else self.flashed_at
+        self.flashed_at = None
+        buf, samples, nxt, s = bytearray(), [], USB_SAMPLE_SECONDS, None
         while True:
             now = time.monotonic() - start
             if nxt <= now <= seconds:                                # a late wake-up past the window is no sample of it

@@ -353,3 +353,11 @@ def test_a_panic_the_firmware_prints_after_a_hash_is_never_dropped_from_the_re_j
     assert r["result"] == check_lab.FAIL and "panic" in " ".join(r["problems"]), r
     r = check(table={ASSET: IMAGE, LOGURL: log_text(capture=CLEAN + panic)})
     assert r["result"] == check_lab.FAIL and "panic" in " ".join(r["problems"]), r
+
+
+def test_a_usb_block_short_of_its_declared_count_never_swallows_the_panic_after_it():
+    """#2827's fifth review: 30 samples declared, 29 written; the next line is the panic, the rest a clean boot."""
+    panic = "Guru Meditation Error: Core  1 panic'ed (LoadProhibited). Exception was unhandled.\n"
+    log = composed_log(usb=TAKEOVER[:-1], capture=panic + CLEAN)
+    r = c_check(table={APP_URL: APP, PARK_URL: PARK, C_LOG: log})
+    assert r["result"] == check_lab.FAIL and "panic" in " ".join(r["problems"]), r

@@ -108,7 +108,8 @@ def canary_ok(lab, state: dict | None = None, *, now=None, save=None) -> bool:
     ladder, the flash, the capture), at most once per RESTORE_EVERY (`restore_tried`); a person has to put it in
     download mode for that flash to reach it, and the nudge says how. `now` is a datetime or a clock (a callable
     returning one), read when the restore is tried: the hour counts from the flash, not from the pass that led to
-    it. `save` writes the state to disk: the try is saved before the flash, so a restart mid-flash cannot flash the
+    it, and its stamp is rounded up to the second, never down, so the next try is never sooner than RESTORE_EVERY.
+    `save` writes the state to disk: the try is saved before the flash, so a restart mid-flash cannot flash the
     board again within the hour."""
     serial = lab.b["serial"]
     if not lab.fx.backup_ok(serial, lab.b["backup_sha256"]):
@@ -121,7 +122,8 @@ def canary_ok(lab, state: dict | None = None, *, now=None, save=None) -> bool:
     at = now() if callable(now) else now
     if at is not None and UNRESTORED in str((st.get("stranded_why") or {}).get(serial) or "") and (
             tried is None or at - datetime.fromisoformat(tried.replace("Z", "+00:00")) >= RESTORE_EVERY):
-        st.setdefault("restore_tried", {})[serial] = at.strftime("%Y-%m-%dT%H:%M:%SZ")
+        stamp = at.replace(microsecond=0) + (timedelta(seconds=1) if at.microsecond else timedelta(0))
+        st.setdefault("restore_tried", {})[serial] = stamp.strftime("%Y-%m-%dT%H:%M:%SZ")
         if save is not None:
             save()
         lab.work.mkdir(parents=True, exist_ok=True)

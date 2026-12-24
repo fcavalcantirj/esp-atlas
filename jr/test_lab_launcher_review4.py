@@ -1,6 +1,6 @@
 """#2827's fourth review: five ways the lab could call a run better than it was, or touch a board sooner than it may.
 
-- a capture over CAPTURE_CAP keeps every line the verdict reads (a panic, an image error, resets up to LOOP_RESETS),
+- a capture over CAPTURE_CAP keeps every line the verdict reads (a panic, an image error, its cut reset count),
   so a panic past the cap never lets the USB rule decide `boots`;
 - the one-strand limit is the board and the image's digest, whatever recipe names those bytes;
 - a 206 shorter than the range it declares is unreadable, never a read;
@@ -40,7 +40,7 @@ def test_the_capped_capture_keeps_the_resets_and_errors_the_cut_would_drop():
     kept = run.evidence(full)
     assert len(kept.encode()) <= run.CAPTURE_CAP and run.TRUNCATED.decode() in kept
     assert verdict.judge(full)["verdict"] == verdict.judge(kept)["verdict"] == verdict.BROKEN_SIGNAL
-    assert verdict.judge(kept)["resets"] == verdict.LOOP_RESETS                    # enough to decide, never more
+    assert verdict.judge(kept)["resets"] == verdict.judge(full)["resets"] == 10    # the board's count (5th review)
     bad = run.evidence(full.replace("rst:0x3 (RTC_SW_SYS_RST)\n" * 9, "E (40) boot: invalid magic byte\n"))
     assert verdict.judge(bad)["verdict"] == verdict.BROKEN_SIGNAL and "invalid magic byte" in bad
 

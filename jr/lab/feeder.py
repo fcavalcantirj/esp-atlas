@@ -155,7 +155,9 @@ def _range(url: str, start: int, n: int) -> bytes | None:
     """n bytes from `start` of an allowlisted release asset (one range request), or None. The bytes count only when
     the answer says they start there: a 206 whose Content-Range begins at `start`, or a 200 (the whole file, the
     Range ignored) for `start` 0. A 200 for a later range would hand back the file's first bytes. A 206 counts only
-    when it carries every byte its Content-Range declares (up to n): a body cut short is a failed read. A 416 (no
+    when it carries every byte its Content-Range declares (up to n): a body cut short is a failed read. It must
+    declare the whole range asked for, unless its total length says the file ends sooner: a range cut short while
+    the file goes on is not the bytes asked for (one byte of a two-byte table magic is no answer). A 416 (no
     byte of the range exists, RFC 9110 15.5.17) is b"": the file ends before `start`, unless its Content-Range says
     otherwise."""
     from esp_atlas_core.flash import is_allowed_bin_url
@@ -167,11 +169,14 @@ def _range(url: str, start: int, n: int) -> bytes | None:
             status, served = getattr(resp, "status", None), str(resp.headers.get("Content-Range") or "")
             if status == 200 and start == 0:
                 return resp.read(n)
-            got = re.fullmatch(rf"bytes {start}-(\d+)/(?:\d+|\*)", served.strip())
+            got = re.fullmatch(rf"bytes {start}-(\d+)/(\d+|\*)", served.strip())
             if status != 206 or got is None or int(got[1]) < start:
                 return None
+            end, total = int(got[1]), got[2]
+            if end < start + n - 1 and (total == "*" or end != int(total) - 1):
+                return None
             data = resp.read(n)
-            return data if len(data) == min(int(got[1]) - start + 1, n) else None
+            return data if len(data) == min(end - start + 1, n) else None
     except urllib.error.HTTPError as e:
         served = str((e.headers or {}).get("Content-Range") or "")
         length = re.fullmatch(r"bytes \*/(\d+)", served)

@@ -7,7 +7,8 @@
                  reproduced it (constraint 4 of the lab handover);
   inconclusive   anything else (silence, a panic without a loop, too little output, a required marker missing).
 
-`boots` means booted, never "works".
+`boots` means booted, never "works". A capture jr/lab/run.py capped declares the `rst:` lines it cut on one line
+(`cut_line`, right after its truncation marker); `judge` counts them, so a capped capture's resets are the board's.
 
 A composed Launcher app (SPEC-coverage-verification.md, amendment 2026-12-14) may take the USB port over and print
 nothing on the lab's serial port. For it, when the capture alone is inconclusive and shows no panic, the USB lines the
@@ -31,11 +32,17 @@ PANIC = ("Guru Meditation", "abort() was called", "Backtrace:", "panic'ed", "Sta
 IMAGE_ERRORS = ("invalid magic byte", "No bootable app", "is not bootable", "Checksum failure", "image corrupt",
                 "invalid header")
 MIN_APP_CHARS = 16
+CUT_RESETS = re.compile(r"(?m)^\[rst: lines cut by the lab: (\d+)\]$")
+
+
+def cut_line(n: int) -> str:
+    """The line a capped capture carries for the `rst:` lines its cut part held and its kept lines do not."""
+    return f"[rst: lines cut by the lab: {int(n)}]"
 
 
 def judge(text: str, *, boot_marker: str | None = None, require_marker: bool = False) -> dict:
     text = text or ""
-    resets = len(RST.findall(text))
+    resets = len(RST.findall(text)) + sum(int(n) for n in CUT_RESETS.findall(text))
     image_errors = [e for e in IMAGE_ERRORS if e in text]
     panics = [p for p in PANIC if p in text]
     if resets >= LOOP_RESETS or image_errors:
@@ -91,11 +98,17 @@ def _parse_dev(m, at: int):
 
 
 def split_usb(lines) -> tuple[list, list]:
-    """(the usb block that opens `lines`, the lines after it): a block is its two header lines and its declared count."""
+    """(the usb block that opens `lines`, the lines after it): a block is its two header lines and its sample lines up
+    to the declared count, ending at the first line that is not a sample. A block short of its count stays short (so
+    judge_usb calls it malformed) and never takes a console line for a sample."""
     lines = list(lines or [])
     head = USB_SAMPLES.match(lines[1]) if len(lines) > 1 and USB_BEFORE.match(lines[0]) else None
-    n = 2 + int(head.group(1)) if head else 0
-    return lines[:n], lines[n:]
+    if head is None:
+        return [], lines
+    n, end = int(head.group(1)), 2
+    while end < len(lines) and end - 2 < n and USB_SAMPLE.match(lines[end]):
+        end += 1
+    return lines[:end], lines[end:]
 
 
 def judge_usb(lines, *, window: int | None = None) -> dict:

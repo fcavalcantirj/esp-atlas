@@ -164,7 +164,8 @@ refused `app_only` for that reason. This section says how the lab tests them wit
   the spike, GLIDE gave 0 chars and showed up as its own device, 303a:474c "Atomic Creations GLIDE", with the board's
   serial. For a composed item, when the serial capture alone is inconclusive and shows no panic, the USB rule decides:
   - **`boots`:** the log's USB lines show the board's USB serial back under a new descriptor (a vid:pid other than the
-    one before the flash) within 10 s of the flash. From then on it stays enumerated for the whole window, with
+    one before the flash) within 10 s of the flash (counted from when esptool returned, not from when the capture
+    began). From then on it stays enumerated for the whole window, with
     0 disconnects.
   - **`broken_signal`:** at least `LOOP_RESETS` re-enumerations in the window. `broken` then needs the same
     reproduction as any item.
@@ -201,7 +202,8 @@ refused `app_only` for that reason. This section says how the lab tests them wit
 - **The board restores itself after the person's step.** A board stranded with that reason ("left the board without
   its parking image") has its parking image written back by the stranded canary: the reset ladder, the flash, the
   capture. The canary does this only after the backup and parking-image checks pass, then judges the canary as usual.
-  It flashes at most once an hour per board (`restore_tried` in the runner's state, stamped when the restore is tried),
+  It flashes at most once an hour per board (`restore_tried` in the runner's state, stamped when the restore is
+  tried and rounded up to the second),
   which bounds flash wear at a 15-minute pass. A board stranded for any other reason keeps the reset-and-capture
   canary and is never flashed by it.
 - **Residue, stated plainly.** An app that disables the USB-Serial/JTAG and ignores the touch needs a person. Espressif
