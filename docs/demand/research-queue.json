@@ -4330,10 +4330,12 @@
   "universe-302a1625e9d95f3d2744754d": {
    "term": "Espressif ESP32-PICO-DevKitM-2",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-24",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3162"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
