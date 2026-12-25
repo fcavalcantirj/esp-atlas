@@ -4330,7 +4330,7 @@
   "universe-63c8e9ab6de4f4a4dee4aa8f": {
    "term": "Espressif ESP32-S2-Kaluga-1 Kit",
    "source": "board_universe",
-   "status": "new",
+   "status": "validated",
    "first_seen": "2026-12-24",
    "history": [],
    "linked_work": [],
@@ -4357,6 +4357,29 @@
      "fetched": "2026-09-07"
     },
     "listed_on": "2026-12-24"
+   },
+   "validation": {
+    "verified_on": "2026-12-25",
+    "forbidden_ids": [
+     "esp32-s2-kaluga-1-v1-2",
+     "esp-lyrat-8311a",
+     "esp-lyrap-cam",
+     "esp-lyrap-toucha",
+     "esp-lyrap-lcd32"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor (coding delegate) run universe-63c8e9ab6de4f4a4dee4aa8f 2026-12-25",
+    "primary_sources": [
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-kaluga-1/user_guide.html",
+     "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/hw-reference/esp32s2/user-guide-esp32-s2-kaluga-1-kit.html",
+     "https://dl.espressif.com/dl/schematics/ESP32-S2-Kaluga-1_V1_3_SCH_20200526A.pdf"
+    ],
+    "expected_ids": [
+     "esp32-s2-kaluga-1"
+    ],
+    "notes": "Espressif's ESP32-S2-Kaluga-1 Kit; the record is the kit's main board (ESP32-S2-WROVER module, FT2232 USB-to-UART/JTAG bridge, two Micro-USB ports) as documented in the v1.3 user guide. The v1.2 revision (initial release, own guide user_guide_v1.2.html) is a sibling revision not authored separately; the four extension boards (ESP-LyraT-8311A, ESP-LyraP-CAM, ESP-LyraP-TouchA, ESP-LyraP-LCD32) ship in the kit but are not ESP32 boards and must not appear as board records. No esp32-s2-wrover module record exists, so the board references soc esp32-s2 and omits module flash/PSRAM.",
+    "identity_verified": true,
+    "term_key": "espressif esp32 s2 kaluga 1 kit"
    }
   }
  }
