@@ -1,7 +1,7 @@
 {
  "calls": 7,
  "errors": 0,
- "fetched": "2026-11-15",
+ "fetched": "2026-12-25",
  "notes": [],
  "ref": "main",
  "repo": "arthubhub/meshcore-cardputer",
@@ -11,72 +11,37 @@
   "unresolved": [
    "cardputer_adv_companion_ble",
    "cardputer_adv_demo",
-   "cardputer_adv_dual",
+   "cardputer_adv_dual-meshcore-cardputer",
    "cardputer_adv_standalone",
    "cardputer_adv_standalone_map",
+   "cardputer_adv_standalone_map-meshcore-cardputer",
    "m5stack_cardputer_adv"
   ]
  },
  "signals": [
   {
    "extra": {
-    "asset": "cardputer_adv_companion_ble-v0.8.1.bin",
-    "release": "cardputer-v0.8.1"
+    "asset": "cardputer_adv_dual-meshcore-cardputer-v1.1.0.bin",
+    "release": "meshcore-cardputer-v1.1.0"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "cardputer_adv_companion_ble",
-   "url": "https://github.com/arthubhub/meshcore-cardputer/releases/download/cardputer-v0.8.1/cardputer_adv_companion_ble-v0.8.1.bin"
+   "token": "cardputer_adv_dual-meshcore-cardputer",
+   "url": "https://github.com/arthubhub/meshcore-cardputer/releases/download/meshcore-cardputer-v1.1.0/cardputer_adv_dual-meshcore-cardputer-v1.1.0.bin"
   },
   {
    "extra": {
-    "asset": "cardputer_adv_demo-v0.8.1.bin",
-    "release": "cardputer-v0.8.1"
+    "asset": "cardputer_adv_standalone_map-meshcore-cardputer-v1.1.0.bin",
+    "release": "meshcore-cardputer-v1.1.0"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "cardputer_adv_demo",
-   "url": "https://github.com/arthubhub/meshcore-cardputer/releases/download/cardputer-v0.8.1/cardputer_adv_demo-v0.8.1.bin"
-  },
-  {
-   "extra": {
-    "asset": "cardputer_adv_dual-v0.8.1.bin",
-    "release": "cardputer-v0.8.1"
-   },
-   "kind": "asset",
-   "line": null,
-   "rank": 1,
-   "soc": null,
-   "token": "cardputer_adv_dual",
-   "url": "https://github.com/arthubhub/meshcore-cardputer/releases/download/cardputer-v0.8.1/cardputer_adv_dual-v0.8.1.bin"
-  },
-  {
-   "extra": {
-    "asset": "cardputer_adv_standalone-v0.8.1.bin",
-    "release": "cardputer-v0.8.1"
-   },
-   "kind": "asset",
-   "line": null,
-   "rank": 1,
-   "soc": null,
-   "token": "cardputer_adv_standalone",
-   "url": "https://github.com/arthubhub/meshcore-cardputer/releases/download/cardputer-v0.8.1/cardputer_adv_standalone-v0.8.1.bin"
-  },
-  {
-   "extra": {
-    "asset": "cardputer_adv_standalone_map-v0.8.1.bin",
-    "release": "cardputer-v0.8.1"
-   },
-   "kind": "asset",
-   "line": null,
-   "rank": 1,
-   "soc": null,
-   "token": "cardputer_adv_standalone_map",
-   "url": "https://github.com/arthubhub/meshcore-cardputer/releases/download/cardputer-v0.8.1/cardputer_adv_standalone_map-v0.8.1.bin"
+   "token": "cardputer_adv_standalone_map-meshcore-cardputer",
+   "url": "https://github.com/arthubhub/meshcore-cardputer/releases/download/meshcore-cardputer-v1.1.0/cardputer_adv_standalone_map-meshcore-cardputer-v1.1.0.bin"
   },
   {
    "extra": {

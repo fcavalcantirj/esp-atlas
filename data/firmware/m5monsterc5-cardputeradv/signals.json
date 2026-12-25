@@ -1,7 +1,7 @@
 {
  "calls": 8,
  "errors": 0,
- "fetched": "2026-11-15",
+ "fetched": "2026-12-25",
  "notes": [],
  "ref": "main",
  "repo": "C5Lab/M5MonsterC5-CardputerADV",
@@ -27,194 +27,194 @@
   {
    "extra": {
     "asset": "bootloader-adv.bin",
-    "release": "v1.8.7"
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "bootloader-adv",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/bootloader-adv.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/bootloader-adv.bin"
   },
   {
    "extra": {
     "asset": "bootloader-k132.bin",
-    "release": "v1.8.7"
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "bootloader-k132",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/bootloader-k132.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/bootloader-k132.bin"
   },
   {
    "extra": {
-    "asset": "M5MonsterC5-CardputerADV-adv-1.8.7.bin",
-    "release": "v1.8.7"
+    "asset": "M5MonsterC5-CardputerADV-adv-1.8.8.bin",
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "adv",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/M5MonsterC5-CardputerADV-adv-1.8.7.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/M5MonsterC5-CardputerADV-adv-1.8.8.bin"
   },
   {
    "extra": {
-    "asset": "M5MonsterC5-CardputerADV-adv-full-1.8.7.bin",
-    "release": "v1.8.7"
+    "asset": "M5MonsterC5-CardputerADV-adv-full-1.8.8.bin",
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "adv-full",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/M5MonsterC5-CardputerADV-adv-full-1.8.7.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/M5MonsterC5-CardputerADV-adv-full-1.8.8.bin"
   },
   {
    "extra": {
     "asset": "M5MonsterC5-CardputerADV-adv-full.bin",
-    "release": "v1.8.7"
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "adv-full",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/M5MonsterC5-CardputerADV-adv-full.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/M5MonsterC5-CardputerADV-adv-full.bin"
   },
   {
    "extra": {
-    "asset": "M5MonsterC5-CardputerADV-adv-launcher-1.8.7.bin",
-    "release": "v1.8.7"
+    "asset": "M5MonsterC5-CardputerADV-adv-launcher-1.8.8.bin",
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "adv-launcher",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/M5MonsterC5-CardputerADV-adv-launcher-1.8.7.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/M5MonsterC5-CardputerADV-adv-launcher-1.8.8.bin"
   },
   {
    "extra": {
     "asset": "M5MonsterC5-CardputerADV-adv-launcher.bin",
-    "release": "v1.8.7"
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "adv-launcher",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/M5MonsterC5-CardputerADV-adv-launcher.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/M5MonsterC5-CardputerADV-adv-launcher.bin"
   },
   {
    "extra": {
     "asset": "M5MonsterC5-CardputerADV-adv.bin",
-    "release": "v1.8.7"
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "adv",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/M5MonsterC5-CardputerADV-adv.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/M5MonsterC5-CardputerADV-adv.bin"
   },
   {
    "extra": {
-    "asset": "M5MonsterC5-CardputerADV-k132-1.8.7.bin",
-    "release": "v1.8.7"
+    "asset": "M5MonsterC5-CardputerADV-k132-1.8.8.bin",
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "k132",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/M5MonsterC5-CardputerADV-k132-1.8.7.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/M5MonsterC5-CardputerADV-k132-1.8.8.bin"
   },
   {
    "extra": {
-    "asset": "M5MonsterC5-CardputerADV-k132-full-1.8.7.bin",
-    "release": "v1.8.7"
+    "asset": "M5MonsterC5-CardputerADV-k132-full-1.8.8.bin",
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "k132-full",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/M5MonsterC5-CardputerADV-k132-full-1.8.7.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/M5MonsterC5-CardputerADV-k132-full-1.8.8.bin"
   },
   {
    "extra": {
     "asset": "M5MonsterC5-CardputerADV-k132-full.bin",
-    "release": "v1.8.7"
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "k132-full",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/M5MonsterC5-CardputerADV-k132-full.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/M5MonsterC5-CardputerADV-k132-full.bin"
   },
   {
    "extra": {
-    "asset": "M5MonsterC5-CardputerADV-k132-launcher-1.8.7.bin",
-    "release": "v1.8.7"
+    "asset": "M5MonsterC5-CardputerADV-k132-launcher-1.8.8.bin",
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "k132-launcher",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/M5MonsterC5-CardputerADV-k132-launcher-1.8.7.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/M5MonsterC5-CardputerADV-k132-launcher-1.8.8.bin"
   },
   {
    "extra": {
     "asset": "M5MonsterC5-CardputerADV-k132-launcher.bin",
-    "release": "v1.8.7"
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "k132-launcher",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/M5MonsterC5-CardputerADV-k132-launcher.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/M5MonsterC5-CardputerADV-k132-launcher.bin"
   },
   {
    "extra": {
     "asset": "M5MonsterC5-CardputerADV-k132.bin",
-    "release": "v1.8.7"
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "k132",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/M5MonsterC5-CardputerADV-k132.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/M5MonsterC5-CardputerADV-k132.bin"
   },
   {
    "extra": {
     "asset": "partition-table-adv.bin",
-    "release": "v1.8.7"
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "partition-table-adv",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/partition-table-adv.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/partition-table-adv.bin"
   },
   {
    "extra": {
     "asset": "partition-table-k132.bin",
-    "release": "v1.8.7"
+    "release": "v1.8.8"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "partition-table-k132",
-   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.7/partition-table-k132.bin"
+   "url": "https://github.com/C5Lab/M5MonsterC5-CardputerADV/releases/download/v1.8.8/partition-table-k132.bin"
   },
   {
    "extra": {
