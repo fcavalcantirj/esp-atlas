@@ -5117,7 +5117,7 @@
    "branch": "jr/research-fix-91806e91b87a70639f026cb6",
    "term": "quote fix esp32-c6-devkitc-1__ruview",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-21",
    "source": "quote_check",
    "linked_work": [
@@ -5173,7 +5173,27 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-21",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3040"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3040",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_quote postcondition observed",
+    "closed_on": "2026-12-25",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3040",
+     "merge_sha": "72edb9b0530bca40cad999b39003cdf662156646",
+     "merged_at": "2026-12-21T17:15:27Z",
+     "verification_kind": "catalog_quote",
+     "query": "quote fix esp32-c6-devkitc-1__ruview",
+     "checked_at": "2026-12-25T11:15:58.288948+00:00",
+     "expected_ids": [
+      "esp32-c6-devkitc-1__ruview"
+     ],
+     "forbidden_ids": [],
+     "source": "quote_check",
+     "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "resolver-a40bfd32be39c7b1342bade7",
@@ -5846,6 +5866,61 @@
    "provenance": {
     "snapshot": "data/board_universe.json",
     "opened_on": "2026-12-24",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "fix-600419ed0317863104ead9da",
+   "branch": "jr/research-fix-600419ed0317863104ead9da",
+   "term": "quote fix esp32-s3-devkitc-1__ruview",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-25",
+   "source": "quote_check",
+   "linked_work": [],
+   "quote": {
+    "record": "data/recipes/esp32-s3-devkitc-1__ruview/recipe.md",
+    "id": "esp32-s3-devkitc-1__ruview",
+    "quotes": [
+     "Recommended boards | ESP32-S3-DevKitC-1, XIAO ESP32-S3"
+    ],
+    "urls": [
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md",
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.devkitc",
+     "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32"
+    ],
+    "report_date": "2026-12-22"
+   },
+   "candidate": {
+    "term": "quote fix esp32-s3-devkitc-1__ruview",
+    "source": "quote_check",
+    "status": "new",
+    "first_seen": "2026-12-22",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/quote-report.json",
+    "quote": {
+     "record": "data/recipes/esp32-s3-devkitc-1__ruview/recipe.md",
+     "id": "esp32-s3-devkitc-1__ruview",
+     "quotes": [
+      "Recommended boards | ESP32-S3-DevKitC-1, XIAO ESP32-S3"
+     ],
+     "urls": [
+      "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md",
+      "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.devkitc",
+      "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32"
+     ],
+     "report_date": "2026-12-22"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/quote-report.json",
+    "opened_on": "2026-12-22",
     "status": "new",
     "remote": {
      "branch": false,

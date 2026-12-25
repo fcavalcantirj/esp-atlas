@@ -534,9 +534,19 @@
   "fix-91806e91b87a70639f026cb6": {
    "term": "quote fix esp32-c6-devkitc-1__ruview",
    "source": "quote_check",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-19",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-25",
+     "resolution": "delivered",
+     "work": "fix-91806e91b87a70639f026cb6",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3040",
+     "merge_sha": "72edb9b0530bca40cad999b39003cdf662156646",
+     "snapshot": "docs/demand/2026-12-25.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/3040"
    ],
@@ -572,7 +582,23 @@
     "notes": "Release page states the C6 bundle as 'ESP32-C6 using the supported 4 MB partition layout' (quoted as written). 'ESP32-C6 research node' and 'ESP32-C6-DevKit ($6-10)' are on RuView's root README, which the record does not cite: quote marks dropped, the claim kept as description. 'Two ESP32-C6 boards' passes on the firmware README.",
     "identity_verified": true,
     "term_key": "quote fix esp32 c6 devkitc 1 ruview"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3040",
+    "merge_sha": "72edb9b0530bca40cad999b39003cdf662156646",
+    "merged_at": "2026-12-21T17:15:27Z",
+    "verification_kind": "catalog_quote",
+    "query": "quote fix esp32-c6-devkitc-1__ruview",
+    "checked_at": "2026-12-25T11:15:58.288948+00:00",
+    "expected_ids": [
+     "esp32-c6-devkitc-1__ruview"
+    ],
+    "forbidden_ids": [],
+    "source": "quote_check",
+    "record": "data/recipes/esp32-c6-devkitc-1__ruview/recipe.md",
+    "verdict": "PASS"
+   },
+   "closed_on": "2026-12-25"
   },
   "fix-d5b3f3ae3b2bbb85debcb368": {
    "term": "quote fix elecrow-crowpanel-esp32-s3-579-epaper",
@@ -3067,6 +3093,66 @@
     "term_key": "resolver m5stack usb serial"
    }
   },
+  "resolver-4d1f466517db913ef570a8db": {
+   "term": "resolver lilygo download_mode",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-24",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3131"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "lilygo",
+    "field": "download_mode",
+    "missing": 11,
+    "records": 11,
+    "boards": [
+     "lilygo-t-beam",
+     "lilygo-t-beam-supreme",
+     "lilygo-t-deck",
+     "lilygo-t-display",
+     "lilygo-t-display-s3",
+     "lilygo-t-display-s3-amoled",
+     "lilygo-t-dongle-s3",
+     "lilygo-t-embed",
+     "lilygo-t-qt-pro",
+     "lilygo-t-watch-s3",
+     "lilygo-t5-epaper-s3-pro"
+    ],
+    "report_date": "2026-12-24"
+   },
+   "validation": {
+    "verified_on": "2026-12-24",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "jr demand work executor (coding delegate), run jr/research-resolver-4d1f466517db913ef570a8db 2026-12-24",
+    "primary_sources": [
+     "https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/",
+     "https://wiki.lilygo.cc/products/t-deck-series/t-deck/",
+     "https://wiki.lilygo.cc/products/t-dongle-series/t-dongle-s3/",
+     "https://wiki.lilygo.cc/products/t-display-series/t-display-s3/",
+     "https://wiki.lilygo.cc/products/t-beam-series/t-beam/"
+    ],
+    "expected_ids": [
+     "lilygo-t-beam",
+     "lilygo-t-beam-supreme",
+     "lilygo-t-deck",
+     "lilygo-t-display",
+     "lilygo-t-display-s3",
+     "lilygo-t-display-s3-amoled",
+     "lilygo-t-dongle-s3",
+     "lilygo-t-embed",
+     "lilygo-t-qt-pro",
+     "lilygo-t-watch-s3",
+     "lilygo-t5-epaper-s3-pro"
+    ],
+    "notes": "lilygo x download_mode: the store page (lilygo.cc/products) never states download mode; the board's wiki.lilygo.cc page states it as one Q./A. entry of its FAQ section, quoted whole. Live 2026-12-24 the extractor grounds lilygo-t-beam-supreme, lilygo-t-deck, lilygo-t-dongle-s3; the other wiki pages state no quotable FAQ answer (T-Display-S3: a bullet list) and lilygo-t-qt-pro has no wiki page (404), so they are omitted.",
+    "identity_verified": true,
+    "term_key": "resolver lilygo download mode"
+   }
+  },
   "resolver-906d1e69dc72ee70e4abcd8b": {
    "term": "resolver espressif dimensions_mm",
    "source": "gauge_gap",
@@ -4240,66 +4326,6 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
-  },
-  "resolver-4d1f466517db913ef570a8db": {
-   "term": "resolver lilygo download_mode",
-   "source": "gauge_gap",
-   "status": "linked",
-   "first_seen": "2026-12-24",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/3131"
-   ],
-   "snapshot": "docs/demand/resolver-report.json",
-   "resolver": {
-    "vendor": "lilygo",
-    "field": "download_mode",
-    "missing": 11,
-    "records": 11,
-    "boards": [
-     "lilygo-t-beam",
-     "lilygo-t-beam-supreme",
-     "lilygo-t-deck",
-     "lilygo-t-display",
-     "lilygo-t-display-s3",
-     "lilygo-t-display-s3-amoled",
-     "lilygo-t-dongle-s3",
-     "lilygo-t-embed",
-     "lilygo-t-qt-pro",
-     "lilygo-t-watch-s3",
-     "lilygo-t5-epaper-s3-pro"
-    ],
-    "report_date": "2026-12-24"
-   },
-   "validation": {
-    "verified_on": "2026-12-24",
-    "forbidden_ids": [],
-    "verification_kind": "resolver_live",
-    "validated_by": "jr demand work executor (coding delegate), run jr/research-resolver-4d1f466517db913ef570a8db 2026-12-24",
-    "primary_sources": [
-     "https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/",
-     "https://wiki.lilygo.cc/products/t-deck-series/t-deck/",
-     "https://wiki.lilygo.cc/products/t-dongle-series/t-dongle-s3/",
-     "https://wiki.lilygo.cc/products/t-display-series/t-display-s3/",
-     "https://wiki.lilygo.cc/products/t-beam-series/t-beam/"
-    ],
-    "expected_ids": [
-     "lilygo-t-beam",
-     "lilygo-t-beam-supreme",
-     "lilygo-t-deck",
-     "lilygo-t-display",
-     "lilygo-t-display-s3",
-     "lilygo-t-display-s3-amoled",
-     "lilygo-t-dongle-s3",
-     "lilygo-t-embed",
-     "lilygo-t-qt-pro",
-     "lilygo-t-watch-s3",
-     "lilygo-t5-epaper-s3-pro"
-    ],
-    "notes": "lilygo x download_mode: the store page (lilygo.cc/products) never states download mode; the board's wiki.lilygo.cc page states it as one Q./A. entry of its FAQ section, quoted whole. Live 2026-12-24 the extractor grounds lilygo-t-beam-supreme, lilygo-t-deck, lilygo-t-dongle-s3; the other wiki pages state no quotable FAQ answer (T-Display-S3: a bullet list) and lilygo-t-qt-pro has no wiki page (404), so they are omitted.",
-    "identity_verified": true,
-    "term_key": "resolver lilygo download mode"
-   }
   }
  }
 }
