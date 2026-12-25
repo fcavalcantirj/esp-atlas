@@ -4330,10 +4330,12 @@
   "universe-63c8e9ab6de4f4a4dee4aa8f": {
    "term": "Espressif ESP32-S2-Kaluga-1 Kit",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-24",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3164"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
