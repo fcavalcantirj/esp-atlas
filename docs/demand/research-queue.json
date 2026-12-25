@@ -4326,6 +4326,153 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "universe-302a1625e9d95f3d2744754d": {
+   "term": "Espressif ESP32-PICO-DevKitM-2",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2026-12-24",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3162"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32-pico-devkitm-2",
+     "entries": [
+      "pioarduino:esp32-pico-devkitm-2"
+     ],
+     "name_hint": "Espressif ESP32-PICO-DevKitM-2",
+     "chip_hint": "esp32",
+     "vendor_hint": "Espressif Systems",
+     "brand": "espressif",
+     "page": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-pico-devkitm-2.html",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-pico-devkitm-2.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-24"
+   },
+   "validation": {
+    "verified_on": "2026-12-25",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor (claude-code delegate) run 2026-12-25 universe-302a1625e9d95f3d2744754d",
+    "primary_sources": [
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-pico-devkitm-2/user_guide.html",
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-pico-devkitm-2/index.html",
+     "https://www.espressif.com/sites/default/files/documentation/esp32-pico-mini-02_datasheet_en.pdf"
+    ],
+    "expected_ids": [
+     "esp32-pico-devkitm-2"
+    ],
+    "notes": "ESP32-PICO-DevKitM-2 is built on the ESP32-PICO-MINI-02 module (8 MB flash, 2 MB PSRAM per the user guide's ordering table), a CP2102N USB-to-UART bridge and a Micro-B USB port. It is distinct from the catalogued esp32-pico-kit (ESP32-PICO-KIT v4/v4.1, ESP32-PICO-D4 SiP, 4 MB flash, no PSRAM) and from ESP32-PICO-KIT-1 (a separate esp-dev-kits board). The user guide names one orderable variant, ESP32-PICO-DevKitM-2 with ESP32-PICO-MINI-02; the -02U (external antenna) build is mentioned as selectable and stays inside this one record as a note, not a separate id.",
+    "identity_verified": true,
+    "term_key": "espressif esp32 pico devkitm 2"
+   }
+  },
+  "fix-600419ed0317863104ead9da": {
+   "term": "quote fix esp32-s3-devkitc-1__ruview",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2026-12-22",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3165"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/recipes/esp32-s3-devkitc-1__ruview/recipe.md",
+    "id": "esp32-s3-devkitc-1__ruview",
+    "quotes": [
+     "Recommended boards | ESP32-S3-DevKitC-1, XIAO ESP32-S3"
+    ],
+    "urls": [
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md",
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.devkitc",
+     "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32"
+    ],
+    "report_date": "2026-12-22"
+   },
+   "validation": {
+    "verified_on": "2026-12-25",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr-demand-work-executor fix-600419ed0317863104ead9da 2026-12-25",
+    "primary_sources": [
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md"
+    ],
+    "expected_ids": [
+     "esp32-s3-devkitc-1__ruview"
+    ],
+    "notes": "The README's 'Recommended boards' table row renders as cells; the quote now carries only the value cell's text \"ESP32-S3-DevKitC-1, XIAO ESP32-S3\" (README line 352), the row label is described unquoted. check_quotes: 2/2 PASS.",
+    "identity_verified": true,
+    "term_key": "quote fix esp32 s3 devkitc 1 ruview"
+   }
+  },
+  "universe-63c8e9ab6de4f4a4dee4aa8f": {
+   "term": "Espressif ESP32-S2-Kaluga-1 Kit",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2026-12-24",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3164"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32-s2-kaluga-1",
+     "entries": [
+      "pioarduino:esp32-s2-kaluga-1"
+     ],
+     "name_hint": "Espressif ESP32-S2-Kaluga-1 Kit",
+     "chip_hint": "esp32-s2",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/hw-reference/esp32s2/user-guide-esp32-s2-kaluga-1-kit.html",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-s2-kaluga-1.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-24"
+   },
+   "validation": {
+    "verified_on": "2026-12-25",
+    "forbidden_ids": [
+     "esp32-s2-kaluga-1-v1-2",
+     "esp-lyrat-8311a",
+     "esp-lyrap-cam",
+     "esp-lyrap-toucha",
+     "esp-lyrap-lcd32"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor (coding delegate) run universe-63c8e9ab6de4f4a4dee4aa8f 2026-12-25",
+    "primary_sources": [
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-kaluga-1/user_guide.html",
+     "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/hw-reference/esp32s2/user-guide-esp32-s2-kaluga-1-kit.html",
+     "https://dl.espressif.com/dl/schematics/ESP32-S2-Kaluga-1_V1_3_SCH_20200526A.pdf"
+    ],
+    "expected_ids": [
+     "esp32-s2-kaluga-1"
+    ],
+    "notes": "Espressif's ESP32-S2-Kaluga-1 Kit; the record is the kit's main board (ESP32-S2-WROVER module, FT2232 USB-to-UART/JTAG bridge, two Micro-USB ports) as documented in the v1.3 user guide. The v1.2 revision (initial release, own guide user_guide_v1.2.html) is a sibling revision not authored separately; the four extension boards (ESP-LyraT-8311A, ESP-LyraP-CAM, ESP-LyraP-TouchA, ESP-LyraP-LCD32) ship in the kit but are not ESP32 boards and must not appear as board records. No esp32-s2-wrover module record exists, so the board references soc esp32-s2 and omits module flash/PSRAM.",
+    "identity_verified": true,
+    "term_key": "espressif esp32 s2 kaluga 1 kit"
+   }
   }
  }
 }
