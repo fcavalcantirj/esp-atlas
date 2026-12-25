@@ -1,7 +1,7 @@
 {
  "calls": 5,
  "errors": 0,
- "fetched": "2026-12-18",
+ "fetched": "2026-12-25",
  "notes": [],
  "ref": "main",
  "repo": "BamBam1121/inw-mesh",
@@ -20,26 +20,26 @@
   {
    "extra": {
     "asset": "otadata-blank.bin",
-    "release": "v1.2.19"
+    "release": "v1.2.21"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "otadata-blank",
-   "url": "https://github.com/BamBam1121/inw-mesh/releases/download/v1.2.19/otadata-blank.bin"
+   "url": "https://github.com/BamBam1121/inw-mesh/releases/download/v1.2.21/otadata-blank.bin"
   },
   {
    "extra": {
-    "asset": "squatch-mesh-tlorapager-1.2.19-full.bin",
-    "release": "v1.2.19"
+    "asset": "squatch-mesh-tlorapager-1.2.21-full.bin",
+    "release": "v1.2.21"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "squatch-mesh-tlorapager-full",
-   "url": "https://github.com/BamBam1121/inw-mesh/releases/download/v1.2.19/squatch-mesh-tlorapager-1.2.19-full.bin"
+   "url": "https://github.com/BamBam1121/inw-mesh/releases/download/v1.2.21/squatch-mesh-tlorapager-1.2.21-full.bin"
   },
   {
    "extra": {
