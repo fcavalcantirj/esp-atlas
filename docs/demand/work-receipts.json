@@ -5728,11 +5728,13 @@
    "key": "universe-302a1625e9d95f3d2744754d",
    "branch": "jr/research-universe-302a1625e9d95f3d2744754d",
    "term": "Espressif ESP32-PICO-DevKitM-2",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-24",
    "source": "board_universe",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3162"
+   ],
    "universe": {
     "lead": {
      "source_key": "pioarduino:esp32-pico-devkitm-2",
@@ -5797,17 +5799,21 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-25",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3162"
   },
   {
    "key": "universe-63c8e9ab6de4f4a4dee4aa8f",
    "branch": "jr/research-universe-63c8e9ab6de4f4a4dee4aa8f",
    "term": "Espressif ESP32-S2-Kaluga-1 Kit",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-24",
    "source": "board_universe",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3164"
+   ],
    "universe": {
     "lead": {
      "source_key": "pioarduino:esp32-s2-kaluga-1",
@@ -5872,17 +5878,21 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-25",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3164"
   },
   {
    "key": "fix-600419ed0317863104ead9da",
    "branch": "jr/research-fix-600419ed0317863104ead9da",
    "term": "quote fix esp32-s3-devkitc-1__ruview",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-25",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3165"
+   ],
    "quote": {
     "record": "data/recipes/esp32-s3-devkitc-1__ruview/recipe.md",
     "id": "esp32-s3-devkitc-1__ruview",
@@ -5927,7 +5937,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-25",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3165"
   }
  ]
 }
