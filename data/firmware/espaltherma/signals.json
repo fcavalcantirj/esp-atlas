@@ -1,0 +1,626 @@
+{
+ "calls": 6,
+ "errors": 0,
+ "fetched": "2026-12-25",
+ "notes": [],
+ "ref": "main",
+ "repo": "raomin/ESPAltherma",
+ "resolved": {
+  "boards": [
+   "esp32-doit-devkit-v1",
+   "m5atom-lite",
+   "m5stack-core2",
+   "m5stick-c",
+   "m5stick-cplus",
+   "m5stick-cplus2",
+   "m5stick-s3"
+  ],
+  "socs": [
+   "esp32",
+   "esp32-c3",
+   "esp32-c6",
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "esp32-c3-devkitm-1",
+   "esp32-c6-devkitc-1",
+   "esp32-ota",
+   "esp32-poe",
+   "esp32-poe-ota",
+   "esp32-s3-devkitc-1",
+   "esp32c3-ota",
+   "esp32c6-ota",
+   "esp32s3-ota",
+   "m5stack-atom-ota",
+   "m5stack-tough",
+   "m5stack-tough-ota",
+   "m5stickc-ota",
+   "m5stickcplus-ota",
+   "m5stickcplus2-ota",
+   "m5sticks3-ota",
+   "web-esp32",
+   "web-esp32-poe",
+   "web-esp32c3",
+   "web-esp32c6",
+   "web-esp32s3",
+   "web-m5stack-atom",
+   "web-m5stack-tough",
+   "web-m5stickc",
+   "web-m5stickcplus",
+   "web-m5stickcplus2",
+   "web-m5sticks3",
+   "web-wt32-eth01",
+   "wt32-eth01",
+   "wt32-eth01-ota"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "esp32-ota.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-ota",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/esp32-ota.bin"
+  },
+  {
+   "extra": {
+    "asset": "esp32-poe-ota.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-poe-ota",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/esp32-poe-ota.bin"
+  },
+  {
+   "extra": {
+    "asset": "esp32-poe.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32-poe",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/esp32-poe.bin"
+  },
+  {
+   "extra": {
+    "asset": "esp32.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "esp32",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/esp32.bin"
+  },
+  {
+   "extra": {
+    "asset": "esp32c3-ota.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32c3-ota",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/esp32c3-ota.bin"
+  },
+  {
+   "extra": {
+    "asset": "esp32c3.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-c3",
+   "token": "esp32c3",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/esp32c3.bin"
+  },
+  {
+   "extra": {
+    "asset": "esp32c6-ota.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32c6-ota",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/esp32c6-ota.bin"
+  },
+  {
+   "extra": {
+    "asset": "esp32c6.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-c6",
+   "token": "esp32c6",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/esp32c6.bin"
+  },
+  {
+   "extra": {
+    "asset": "esp32s3-ota.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "esp32s3-ota",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/esp32s3-ota.bin"
+  },
+  {
+   "extra": {
+    "asset": "esp32s3.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "esp32s3",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/esp32s3.bin"
+  },
+  {
+   "extra": {
+    "asset": "m5stack-atom-ota.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stack-atom-ota",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/m5stack-atom-ota.bin"
+  },
+  {
+   "extra": {
+    "asset": "m5stack-atom.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stack-atom",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/m5stack-atom.bin"
+  },
+  {
+   "extra": {
+    "asset": "m5stack-tough-ota.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stack-tough-ota",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/m5stack-tough-ota.bin"
+  },
+  {
+   "extra": {
+    "asset": "m5stack-tough.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stack-tough",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/m5stack-tough.bin"
+  },
+  {
+   "extra": {
+    "asset": "m5stickc-ota.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stickc-ota",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/m5stickc-ota.bin"
+  },
+  {
+   "extra": {
+    "asset": "m5stickc.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stickc",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/m5stickc.bin"
+  },
+  {
+   "extra": {
+    "asset": "m5stickcplus-ota.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stickcplus-ota",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/m5stickcplus-ota.bin"
+  },
+  {
+   "extra": {
+    "asset": "m5stickcplus.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stickcplus",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/m5stickcplus.bin"
+  },
+  {
+   "extra": {
+    "asset": "m5stickcplus2-ota.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stickcplus2-ota",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/m5stickcplus2-ota.bin"
+  },
+  {
+   "extra": {
+    "asset": "m5stickcplus2.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5stickcplus2",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/m5stickcplus2.bin"
+  },
+  {
+   "extra": {
+    "asset": "m5sticks3-ota.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5sticks3-ota",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/m5sticks3-ota.bin"
+  },
+  {
+   "extra": {
+    "asset": "m5sticks3.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "m5sticks3",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/m5sticks3.bin"
+  },
+  {
+   "extra": {
+    "asset": "wt32-eth01-ota.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "wt32-eth01-ota",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/wt32-eth01-ota.bin"
+  },
+  {
+   "extra": {
+    "asset": "wt32-eth01.bin",
+    "release": "v2.0.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "wt32-eth01",
+   "url": "https://github.com/raomin/ESPAltherma/releases/download/v2.0.0/wt32-eth01.bin"
+  },
+  {
+   "extra": {
+    "env": "web-esp32",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 68,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32doit-devkit-v1",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/platformio.ini#L68"
+  },
+  {
+   "extra": {
+    "env": "web-esp32c3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 72,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/platformio.ini#L72"
+  },
+  {
+   "extra": {
+    "env": "web-esp32c6",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 79,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c6-devkitc-1",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/platformio.ini#L79"
+  },
+  {
+   "extra": {
+    "env": "web-esp32s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 88,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/platformio.ini#L88"
+  },
+  {
+   "extra": {
+    "env": "web-m5stickc",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 95,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stick-c",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/platformio.ini#L95"
+  },
+  {
+   "extra": {
+    "env": "web-m5stickcplus",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 99,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stick-c",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/platformio.ini#L99"
+  },
+  {
+   "extra": {
+    "env": "web-m5stickcplus2",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 104,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stick-c",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/platformio.ini#L104"
+  },
+  {
+   "extra": {
+    "env": "web-m5sticks3",
+    "file": "platformio.ini",
+    "product_markers": [
+     "sticks3"
+    ]
+   },
+   "kind": "platformio",
+   "line": 111,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/platformio.ini#L111"
+  },
+  {
+   "extra": {
+    "env": "web-m5stack-tough",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 117,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-core2",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/platformio.ini#L117"
+  },
+  {
+   "extra": {
+    "env": "web-m5stack-atom",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 125,
+   "rank": 2,
+   "soc": null,
+   "token": "m5stack-atom",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/platformio.ini#L125"
+  },
+  {
+   "extra": {
+    "env": "web-wt32-eth01",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 130,
+   "rank": 2,
+   "soc": null,
+   "token": "wt32-eth01",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/platformio.ini#L130"
+  },
+  {
+   "extra": {
+    "env": "web-esp32-poe",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 135,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-poe",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/platformio.ini#L135"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "web-esp32",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "web-esp32c3",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "web-esp32c6",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "web-esp32s3",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "web-m5stickc",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "web-m5stickcplus",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "web-m5stickcplus2",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "web-m5sticks3",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "web-m5stack-tough",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "web-m5stack-atom",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "web-wt32-eth01",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/.github/workflows/build.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "web-esp32-poe",
+   "url": "https://github.com/raomin/ESPAltherma/blob/main/.github/workflows/build.yml"
+  }
+ ]
+}

@@ -14,6 +14,9 @@ popularity:
   as_of: '2026-12-25'
 socs:
 - esp32
+- esp32-c3
+- esp32-c6
+- esp32-s3
 sources:
 - field: '*'
   url: https://github.com/raomin/ESPAltherma
@@ -32,6 +35,9 @@ sources:
   verified: '2026-12-25'
 - field: popularity.downloads_as_of
   url: https://api.launcherhub.net/giveMeTheList
+  verified: '2026-12-25'
+- field: socs
+  url: https://github.com/raomin/ESPAltherma/releases/tag/v2.0.0
   verified: '2026-12-25'
 ---
 
