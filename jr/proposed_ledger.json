@@ -11134,7 +11134,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-25T13:01:00.396354+00:00"
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -12357,11 +12357,12 @@
       "timestamp": "2026-12-11T16:00:59.462641+00:00"
     },
     "esp32-robot-brain": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "esp32-robot-brain",
       "pr_ref": null,
       "repo": "artrobin-cn/esp32-robot-brain",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "esp32-rtc-ntp": {
@@ -14866,11 +14867,12 @@
       "timestamp": "2026-12-22T05:00:59.664973+00:00"
     },
     "flightdesk": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "flightdesk",
       "pr_ref": null,
       "repo": "jeanne0r/flightdesk",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "flip-current22-letsmonitorallthethings": {
@@ -19334,12 +19336,13 @@
       "timestamp": "2026-12-25T03:01:00.294750+00:00"
     },
     "launcher-1897200000000000103": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:59.700771+00:00",
       "id": "launcher-1897200000000000103",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'torta cara adv user:gabrielwlucio'",
       "repo": "launcher:1897200000000000103",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-18T14:00:59.700771+00:00"
     },
     "launcher-1897200000000000106": {
@@ -19785,14 +19788,13 @@
       "timestamp": "2026-12-25T03:01:00.294750+00:00"
     },
     "launcher-1897200000000000411": {
-      "expired_at": "2026-12-25T12:00:59.674937+00:00",
-      "expires": "2026-12-25T11:00:59.885267+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "launcher-1897200000000000411",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'multi adv timer dados user:gabrielwlucio'",
       "repo": "launcher:1897200000000000411",
-      "status": "expired",
-      "timestamp": "2026-12-18T11:00:59.885267+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "launcher-1897200000000000418": {
       "expires": "2026-12-26T16:00:59.800180+00:00",
@@ -20445,12 +20447,13 @@
       "timestamp": "2026-12-25T06:01:00.277836+00:00"
     },
     "launcher-1897200000000000959": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:59.700771+00:00",
       "id": "launcher-1897200000000000959",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bpm eng pulsometer user:aliense44'",
       "repo": "launcher:1897200000000000959",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-18T14:00:59.700771+00:00"
     },
     "launcher-1897200000000000960": {
@@ -20670,14 +20673,13 @@
       "timestamp": "2026-12-19T19:01:00.259246+00:00"
     },
     "launcher-1897200000000001050": {
-      "expired_at": "2026-12-25T13:01:00.396354+00:00",
-      "expires": "2026-12-25T13:00:59.658020+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "launcher-1897200000000001050",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stack chan bit basic user:akita11'",
       "repo": "launcher:1897200000000001050",
-      "status": "expired",
-      "timestamp": "2026-12-18T13:00:59.658020+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "launcher-1897200000000001058": {
       "expires": "2027-02-20T07:00:33.373089+00:00",
@@ -20852,14 +20854,13 @@
       "timestamp": "2026-12-18T21:00:59.307582+00:00"
     },
     "launcher-1897200000000001183": {
-      "expired_at": "2026-12-25T12:00:59.674937+00:00",
-      "expires": "2026-12-25T12:00:59.565769+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "launcher-1897200000000001183",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 powerhub user:m5stack'",
       "repo": "launcher:1897200000000001183",
-      "status": "expired",
-      "timestamp": "2026-12-18T12:00:59.565769+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "launcher-1897200000000001184": {
       "expires": "2026-12-26T19:01:00.259246+00:00",
@@ -21042,14 +21043,13 @@
       "timestamp": "2026-12-19T18:00:59.853643+00:00"
     },
     "launcher-1897200000000001274": {
-      "expired_at": "2026-12-25T13:01:00.396354+00:00",
-      "expires": "2026-12-25T13:00:59.658020+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "launcher-1897200000000001274",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'easylauncher user:pkolbas'",
       "repo": "launcher:1897200000000001274",
-      "status": "expired",
-      "timestamp": "2026-12-18T13:00:59.658020+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "launcher-1897200000000001281": {
       "expires": "2026-12-26T14:00:59.718303+00:00",
@@ -21592,12 +21592,13 @@
       "timestamp": "2026-12-19T14:00:59.718303+00:00"
     },
     "launcher-1897200000000001679": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:59.700771+00:00",
       "id": "launcher-1897200000000001679",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'efishery m5tough kit test user:chzj'",
       "repo": "launcher:1897200000000001679",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-18T14:00:59.700771+00:00"
     },
     "launcher-1897200000000001680": {
@@ -21700,12 +21701,13 @@
       "timestamp": "2026-12-19T17:00:59.740265+00:00"
     },
     "launcher-1897200000000001737": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:59.700771+00:00",
       "id": "launcher-1897200000000001737",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'polytopes visualizer user:andjiang'",
       "repo": "launcher:1897200000000001737",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-18T14:00:59.700771+00:00"
     },
     "launcher-1897200000000001741": {
@@ -21872,12 +21874,13 @@
       "timestamp": "2026-11-27T20:00:33.130566+00:00"
     },
     "launcher-1897200000000001861": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:59.700771+00:00",
       "id": "launcher-1897200000000001861",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'quest log user:vanille'",
       "repo": "launcher:1897200000000001861",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-18T14:00:59.700771+00:00"
     },
     "launcher-1897200000000001866": {
@@ -22071,12 +22074,13 @@
       "timestamp": "2026-12-25T12:00:59.674937+00:00"
     },
     "launcher-1897200000000002019": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:59.700771+00:00",
       "id": "launcher-1897200000000002019",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'fingerprint manager user:peien'",
       "repo": "launcher:1897200000000002019",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-18T14:00:59.700771+00:00"
     },
     "launcher-1897200000000002020": {
@@ -22152,12 +22156,13 @@
       "timestamp": "2026-12-19T12:00:59.678944+00:00"
     },
     "launcher-1897200000000002066": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:59.700771+00:00",
       "id": "launcher-1897200000000002066",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'afternoon paralysis user:jrdntnnr'",
       "repo": "launcher:1897200000000002066",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-18T14:00:59.700771+00:00"
     },
     "launcher-1897200000000002078": {
@@ -22494,12 +22499,13 @@
       "timestamp": "2026-12-25T11:00:59.739833+00:00"
     },
     "launcher-1897200000000002390": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:59.700771+00:00",
       "id": "launcher-1897200000000002390",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'chronostamp microserver lite user:artlogic'",
       "repo": "launcher:1897200000000002390",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-18T14:00:59.700771+00:00"
     },
     "launcher-1897200000000002392": {
@@ -23008,12 +23014,13 @@
       "timestamp": "2026-12-15T02:00:59.845388+00:00"
     },
     "launcher-1897200000000002802": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:59.700771+00:00",
       "id": "launcher-1897200000000002802",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bitcoin price ticker user:kwindapp'",
       "repo": "launcher:1897200000000002802",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-18T14:00:59.700771+00:00"
     },
     "launcher-1897200000000002805": {
@@ -23026,14 +23033,13 @@
       "timestamp": "2026-11-22T20:00:33.232813+00:00"
     },
     "launcher-1897200000000002817": {
-      "expired_at": "2026-12-25T12:00:59.674937+00:00",
-      "expires": "2026-12-25T12:00:59.565769+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "launcher-1897200000000002817",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'usb keyboard hid user:javicar31'",
       "repo": "launcher:1897200000000002817",
-      "status": "expired",
-      "timestamp": "2026-12-18T12:00:59.565769+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "launcher-1897200000000002818": {
       "expires": "2026-12-26T05:00:59.722644+00:00",
@@ -23235,14 +23241,13 @@
       "timestamp": "2026-12-19T04:01:05.143822+00:00"
     },
     "launcher-1897200000000002995": {
-      "expired_at": "2026-12-25T12:00:59.674937+00:00",
-      "expires": "2026-12-25T11:00:59.885267+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "launcher-1897200000000002995",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'keyboard touchpad user:javicar31'",
       "repo": "launcher:1897200000000002995",
-      "status": "expired",
-      "timestamp": "2026-12-18T11:00:59.885267+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "launcher-1897200000000003010": {
       "expires": "2026-12-26T09:00:59.920287+00:00",
@@ -23935,14 +23940,13 @@
       "timestamp": "2026-12-19T12:00:59.678944+00:00"
     },
     "launcher-2095691882913476609": {
-      "expired_at": "2026-12-25T12:00:59.674937+00:00",
-      "expires": "2026-12-25T12:00:59.565769+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "launcher-2095691882913476609",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'unit rollercan 485 updater user:m5stack'",
       "repo": "launcher:2095691882913476609",
-      "status": "expired",
-      "timestamp": "2026-12-18T12:00:59.565769+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "launcher-2095718795906584578": {
       "expired_at": "2026-12-25T10:00:59.558491+00:00",
@@ -24389,13 +24393,13 @@
       "timestamp": "2026-11-29T19:00:33.961829+00:00"
     },
     "launcher-2112505826964230145": {
-      "expires": "2026-12-25T14:00:59.700771+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "launcher-2112505826964230145",
       "pr_ref": null,
       "reason": "no_source_repo: no searchable name tokens or owner",
       "repo": "launcher:2112505826964230145",
       "status": "rejected",
-      "timestamp": "2026-12-18T14:00:59.700771+00:00"
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "launcher-2112569732558573569": {
       "expires": "2027-02-20T09:00:33.493208+00:00",
@@ -25036,13 +25040,13 @@
       "timestamp": "2026-12-19T17:00:59.740265+00:00"
     },
     "launcher-2125516964208881666": {
-      "expires": "2026-12-25T14:00:59.700771+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "launcher-2125516964208881666",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'voices3r satellite user:m5stack'",
       "repo": "launcher:2125516964208881666",
       "status": "rejected",
-      "timestamp": "2026-12-18T14:00:59.700771+00:00"
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "launcher-2125517808853626881": {
       "expires": "2026-12-27T14:00:33.464823+00:00",
@@ -25587,14 +25591,13 @@
       "timestamp": "2026-12-19T23:00:59.612654+00:00"
     },
     "launcher-2130312213490991106": {
-      "expired_at": "2026-12-25T11:00:59.739833+00:00",
-      "expires": "2026-12-25T10:00:59.836457+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "launcher-2130312213490991106",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stackchan director station robot user:hebian'",
       "repo": "launcher:2130312213490991106",
-      "status": "expired",
-      "timestamp": "2026-12-18T10:00:59.836457+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "launcher-2130462325655633922": {
       "expires": "2027-03-11T19:01:00.639585+00:00",
@@ -27096,14 +27099,13 @@
       "timestamp": "2026-12-19T00:00:59.669064+00:00"
     },
     "launcher-CFW1d9f6ad6df11bfae5129121bdfab6": {
-      "expired_at": "2026-12-25T13:01:00.396354+00:00",
-      "expires": "2026-12-25T13:00:59.658020+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "launcher-CFW1d9f6ad6df11bfae5129121bdfab6",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'factory user:lilygo'",
       "repo": "launcher:cfw1d9f6ad6df11bfae5129121bdfab6",
-      "status": "expired",
-      "timestamp": "2026-12-18T13:00:59.658020+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "launcher-CFW277dfcd747a4ad3d74513d7e56c6c": {
       "expires": "2027-01-01T06:01:00.277836+00:00",
@@ -28419,13 +28421,13 @@
       "timestamp": "2026-11-16T15:00:33.094076+00:00"
     },
     "lorachat-for-as923": {
-      "expires": "2026-12-25T14:00:59.700771+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "lorachat-for-as923",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "kwonbowon/lorachat-for-as923",
       "status": "rejected",
-      "timestamp": "2026-12-18T14:00:59.700771+00:00"
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "lorachat-m5-stickc-2": {
       "expires": "2027-01-13T17:00:59.757632+00:00",
@@ -29904,13 +29906,13 @@
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
     },
     "m5corehamcat": {
-      "expires": "2026-12-25T14:00:59.700771+00:00",
+      "expires": "2027-01-01T14:00:59.948302+00:00",
       "id": "m5corehamcat",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "ji1ore/m5corehamcat",
       "status": "rejected",
-      "timestamp": "2026-12-18T14:00:59.700771+00:00"
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "m5corep4x-userdemo": {
       "expires": "2027-01-11T20:00:59.743839+00:00",
@@ -33800,11 +33802,12 @@
       "timestamp": "2026-12-14T20:00:59.691790+00:00"
     },
     "moonstation": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "moonstation",
       "pr_ref": null,
       "repo": "spotlighton/moonstation",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "morphase": {
@@ -39154,12 +39157,13 @@
       "timestamp": "2026-12-23T17:01:00.120618+00:00"
     },
     "repo-note:18861870889/this-is-javis-2": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "repo-note:18861870889/this-is-javis-2",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "18861870889/this-is-javis-2",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "repo-note:1orgar/amr": {
@@ -40282,12 +40286,13 @@
       "timestamp": "2026-12-19T19:01:00.259246+00:00"
     },
     "repo-note:asmsaifs/ticwatch2-revive": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "repo-note:asmsaifs/ticwatch2-revive",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "asmsaifs/ticwatch2-revive",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "repo-note:asuka02eva/esp-aichat": {
@@ -40916,12 +40921,13 @@
       "timestamp": "2026-11-28T11:00:32.872748+00:00"
     },
     "repo-note:blebarak/purple-face-watcher": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "repo-note:blebarak/purple-face-watcher",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "blebarak/purple-face-watcher",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "repo-note:blinker-iot/blinker-library": {
@@ -45862,12 +45868,13 @@
       "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
     "repo-note:joelbaby/esp32-oled-animated-faces": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "repo-note:joelbaby/esp32-oled-animated-faces",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'demo'",
       "repo": "joelbaby/esp32-oled-animated-faces",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "repo-note:joelkoen/wigledl": {
@@ -46034,12 +46041,13 @@
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "repo-note:joseba-rodriguez/elver-humanoid": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "repo-note:joseba-rodriguez/elver-humanoid",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "joseba-rodriguez/elver-humanoid",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "repo-note:josephhewitt/wardriver_rev3": {
@@ -47669,14 +47677,13 @@
       "timestamp": "2026-12-02T02:00:33.258005+00:00"
     },
     "repo-note:louishitchcock/fpvgatec5mk": {
-      "expired_at": "2026-12-17T02:00:59.832290+00:00",
-      "expires": "2026-12-17T02:00:33.347838+00:00",
+      "expires": "2027-01-24T14:00:59.948302+00:00",
       "id": "repo-note:louishitchcock/fpvgatec5mk",
       "pr_ref": null,
-      "reason": "no_board_evidence: no catalogued device named",
+      "reason": "evidence_check: named: the source never names esp32-c5-devkitc-1",
       "repo": "louishitchcock/fpvgatec5mk",
-      "status": "expired",
-      "timestamp": "2026-11-17T02:00:33.347838+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "repo-note:louishitchcock/fpvgatec5rx": {
       "expires": "2027-01-17T16:01:04.873692+00:00",
@@ -49281,12 +49288,13 @@
       "timestamp": "2026-12-25T11:00:59.739833+00:00"
     },
     "repo-note:nangongbee/voxengine": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "repo-note:nangongbee/voxengine",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "nangongbee/voxengine",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "repo-note:nanoframework/nanoframework.m5stack": {
@@ -54990,12 +54998,13 @@
       "timestamp": "2026-12-05T11:00:59.627119+00:00"
     },
     "repo-note:trueyuanying/sparkbot-xiaobai": {
+      "expired_at": "2026-12-25T14:00:59.948302+00:00",
       "expires": "2026-12-25T14:00:39.942222+00:00",
       "id": "repo-note:trueyuanying/sparkbot-xiaobai",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "trueyuanying/sparkbot-xiaobai",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "repo-note:tsbarnes/epdtext": {
@@ -57922,7 +57931,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-25T13:01:00.396354+00:00"
+      "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "securegen": {
       "id": "securegen",
