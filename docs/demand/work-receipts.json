@@ -5882,11 +5882,13 @@
    "key": "fix-600419ed0317863104ead9da",
    "branch": "jr/research-fix-600419ed0317863104ead9da",
    "term": "quote fix esp32-s3-devkitc-1__ruview",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-25",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3165"
+   ],
    "quote": {
     "record": "data/recipes/esp32-s3-devkitc-1__ruview/recipe.md",
     "id": "esp32-s3-devkitc-1__ruview",
@@ -5931,7 +5933,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-25",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3165"
   }
  ]
 }
