@@ -47,6 +47,11 @@ platformio_definitions:
 - id: m5stack-atoms3
   platform_package: https://github.com/pioarduino/platform-espressif32/releases/download/61.04.00/platform-espressif32.zip
   manifest_digest: df41eb1418353a1b99ecc39afd94c14535a947b2a755798b0701606651535664
+download_mode:
+  mode: manual
+  steps: Connect the device to a computer via a USB Type-C data cable. Press and hold
+    the reset button until the internal green LED lights up, then release it. The
+    green LED turns off, indicating that the device has entered download mode
 sources:
 - field: '*'
   url: https://docs.m5stack.com/en/core/AtomS3
@@ -75,6 +80,9 @@ sources:
 - field: platformio_definitions
   url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/m5stack-atoms3.json
   verified: '2026-12-18'
+- field: download_mode
+  url: https://docs.m5stack.com/en/core/AtomS3
+  verified: '2026-12-25'
 ---
 
 # AtomS3
