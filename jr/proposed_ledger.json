@@ -20560,14 +20560,13 @@
       "timestamp": "2026-11-25T14:00:39.942222+00:00"
     },
     "launcher-1897200000000001016": {
-      "expired_at": "2026-12-25T02:00:59.631550+00:00",
-      "expires": "2026-12-25T01:01:00.991512+00:00",
+      "expires": "2027-01-01T04:00:59.611150+00:00",
       "id": "launcher-1897200000000001016",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'live wind ecowitt weatherstation user:kwindapp'",
       "repo": "launcher:1897200000000001016",
-      "status": "expired",
-      "timestamp": "2026-12-18T01:01:00.991512+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T04:00:59.611150+00:00"
     },
     "launcher-1897200000000001020": {
       "expires": "2026-12-26T07:00:59.795892+00:00",
@@ -24458,14 +24457,13 @@
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
     },
     "launcher-2118238930734776322": {
-      "expired_at": "2026-12-25T03:01:00.294750+00:00",
-      "expires": "2026-12-25T02:01:01.295405+00:00",
+      "expires": "2027-01-01T04:00:59.611150+00:00",
       "id": "launcher-2118238930734776322",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stackchan spk test user:kur1k0'",
       "repo": "launcher:2118238930734776322",
-      "status": "expired",
-      "timestamp": "2026-12-18T02:01:01.295405+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T04:00:59.611150+00:00"
     },
     "launcher-2118367043565223938": {
       "expires": "2027-02-26T03:00:33.452622+00:00",
@@ -24702,14 +24700,13 @@
       "timestamp": "2026-12-19T21:00:59.624176+00:00"
     },
     "launcher-2122586321891311618": {
-      "expired_at": "2026-12-25T03:01:00.294750+00:00",
-      "expires": "2026-12-25T02:01:01.295405+00:00",
+      "expires": "2027-01-01T04:00:59.611150+00:00",
       "id": "launcher-2122586321891311618",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'rovercpro self test stickcplus user:kur1k0'",
       "repo": "launcher:2122586321891311618",
-      "status": "expired",
-      "timestamp": "2026-12-18T02:01:01.295405+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T04:00:59.611150+00:00"
     },
     "launcher-2122590750057119746": {
       "expires": "2027-02-26T02:00:33.114600+00:00",
@@ -25958,14 +25955,13 @@
       "timestamp": "2026-12-18T00:01:00.023339+00:00"
     },
     "launcher-2133723684048072705": {
-      "expired_at": "2026-12-25T03:01:00.294750+00:00",
-      "expires": "2026-12-25T03:00:59.691663+00:00",
+      "expires": "2027-01-01T04:00:59.611150+00:00",
       "id": "launcher-2133723684048072705",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'calc user:nszy007'",
       "repo": "launcher:2133723684048072705",
-      "status": "expired",
-      "timestamp": "2026-12-18T03:00:59.691663+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-25T04:00:59.611150+00:00"
     },
     "launcher-2133770679332761601": {
       "expires": "2026-12-25T11:00:59.885267+00:00",
@@ -26174,6 +26170,15 @@
       "status": "rejected",
       "timestamp": "2026-12-24T09:00:59.871787+00:00"
     },
+    "launcher-2136047234603192322": {
+      "expires": "2027-01-01T04:00:59.611150+00:00",
+      "id": "launcher-2136047234603192322",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'm5quakeglobe coreink user:elephas'",
+      "repo": "launcher:2136047234603192322",
+      "status": "rejected",
+      "timestamp": "2026-12-25T04:00:59.611150+00:00"
+    },
     "launcher-2136048772654469121": {
       "expires": "2026-12-31T12:00:59.726033+00:00",
       "id": "launcher-2136048772654469121",
@@ -26200,6 +26205,15 @@
       "repo": "launcher:2136118960737390594",
       "status": "rejected",
       "timestamp": "2026-12-24T16:00:59.595864+00:00"
+    },
+    "launcher-2136149618528522242": {
+      "expires": "2027-01-01T04:00:59.611150+00:00",
+      "id": "launcher-2136149618528522242",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'airmouse user:ddmarkoboss'",
+      "repo": "launcher:2136149618528522242",
+      "status": "rejected",
+      "timestamp": "2026-12-25T04:00:59.611150+00:00"
     },
     "launcher-2136152753623961601": {
       "expires": "2027-03-25T03:01:00.294750+00:00",
@@ -68428,9 +68442,11 @@
     "launcher:2135699649472401409": "launcher-2135699649472401409",
     "launcher:2135761616530739201": "launcher-2135761616530739201",
     "launcher:2135970159485685762": "launcher-2135970159485685762",
+    "launcher:2136047234603192322": "launcher-2136047234603192322",
     "launcher:2136048772654469121": "launcher-2136048772654469121",
     "launcher:2136060179877892097": "launcher-2136060179877892097",
     "launcher:2136118960737390594": "launcher-2136118960737390594",
+    "launcher:2136149618528522242": "launcher-2136149618528522242",
     "launcher:2136152753623961601": "launcher-2136152753623961601",
     "launcher:2136268737592594433": "launcher-2136268737592594433",
     "launcher:214c554f9da22d70e6837d4db79fc793": "launcher-214c554f9da22d70e6837d4db79fc793",
