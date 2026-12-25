@@ -1,21 +1,21 @@
 {
  "version": 1,
  "source": "pam_feed",
- "checked_at": "2026-11-26T11:15:32.161061Z",
+ "checked_at": "2026-12-25T11:15:58.288948Z",
  "feeds": {
   "products": {
    "url": "https://pamfinds.com/api/products.json",
-   "fetched_at": "2026-11-26T11:15:32.161061Z",
-   "etag": "\"7042121f0c9485972427a8fb5331eb9e\"",
-   "sha256": "f398995fe88502deb37e9d080dad4b7a5eec9177d95256939503142646f2b0af",
-   "bytes": 110700
+   "fetched_at": "2026-12-25T11:15:58.288948Z",
+   "etag": "\"db2b6760a644af1d72f30437b11d3ccc\"",
+   "sha256": "59965f5b1d59a1acf43cfad48783e3e78732bfa4447ea334bde465aa4548e478",
+   "bytes": 111040
   },
   "specs": {
    "url": "https://pamfinds.com/api/specs.json",
-   "fetched_at": "2026-11-26T11:15:32.161061Z",
-   "etag": "\"3d50f1857095b968f65bb57b89ada6ee\"",
-   "sha256": "cc53e9bcf63dd57979e81c09d2d77d49b1315e4132bde89b917d085ff4eafe80",
-   "bytes": 349173
+   "fetched_at": "2026-12-25T11:15:58.288948Z",
+   "etag": "\"e036492290178cd56bce1fdeaa03be22\"",
+   "sha256": "e1e3c72e3378036cc4605f4296974f34dd7e42c647c86fda5ed3a25f26b8cebc",
+   "bytes": 349154
   }
  },
  "leads": [
