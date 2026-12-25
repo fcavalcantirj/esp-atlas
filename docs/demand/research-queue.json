@@ -4377,6 +4377,43 @@
     "identity_verified": true,
     "term_key": "espressif esp32 pico devkitm 2"
    }
+  },
+  "fix-600419ed0317863104ead9da": {
+   "term": "quote fix esp32-s3-devkitc-1__ruview",
+   "source": "quote_check",
+   "status": "validated",
+   "first_seen": "2026-12-22",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/recipes/esp32-s3-devkitc-1__ruview/recipe.md",
+    "id": "esp32-s3-devkitc-1__ruview",
+    "quotes": [
+     "Recommended boards | ESP32-S3-DevKitC-1, XIAO ESP32-S3"
+    ],
+    "urls": [
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md",
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/sdkconfig.defaults.devkitc",
+     "https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32"
+    ],
+    "report_date": "2026-12-22"
+   },
+   "validation": {
+    "verified_on": "2026-12-25",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr-demand-work-executor fix-600419ed0317863104ead9da 2026-12-25",
+    "primary_sources": [
+     "https://github.com/ruvnet/RuView/blob/main/firmware/esp32-csi-node/README.md"
+    ],
+    "expected_ids": [
+     "esp32-s3-devkitc-1__ruview"
+    ],
+    "notes": "The README's 'Recommended boards' table row renders as cells; the quote now carries only the value cell's text \"ESP32-S3-DevKitC-1, XIAO ESP32-S3\" (README line 352), the row label is described unquoted. check_quotes: 2/2 PASS.",
+    "identity_verified": true,
+    "term_key": "quote fix esp32 s3 devkitc 1 ruview"
+   }
   }
  }
 }
