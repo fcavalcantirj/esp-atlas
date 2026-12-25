@@ -5728,11 +5728,13 @@
    "key": "universe-302a1625e9d95f3d2744754d",
    "branch": "jr/research-universe-302a1625e9d95f3d2744754d",
    "term": "Espressif ESP32-PICO-DevKitM-2",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-24",
    "source": "board_universe",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3162"
+   ],
    "universe": {
     "lead": {
      "source_key": "pioarduino:esp32-pico-devkitm-2",
@@ -5797,7 +5799,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-25",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3162"
   },
   {
    "key": "universe-63c8e9ab6de4f4a4dee4aa8f",
