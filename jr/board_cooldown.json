@@ -965,7 +965,7 @@
     },
     "m5stick-s3": {
       "board": "m5stick-s3",
-      "expires": "2026-12-26T19:01:00.259246+00:00",
+      "expires": "2027-01-02T19:01:01.875813+00:00",
       "field_reasons": {
         "usb_serial": {
           "boards_txt": "no_board_key",
@@ -974,7 +974,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-19T19:01:00.259246+00:00",
+      "timestamp": "2026-12-26T19:01:01.875813+00:00",
       "url": "https://docs.m5stack.com/en/core/StickS3"
     },
     "romeo-esp32-s3": {
