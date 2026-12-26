@@ -14,6 +14,7 @@ popularity:
   as_of: '2026-12-26'
 socs:
 - esp32-c3
+- esp32-s3
 sources:
 - field: '*'
   url: https://github.com/Keralots/SmallOLED-PCMonitor
@@ -32,6 +33,9 @@ sources:
   verified: '2026-12-26'
 - field: popularity.downloads_as_of
   url: https://api.launcherhub.net/giveMeTheList
+  verified: '2026-12-26'
+- field: socs
+  url: https://github.com/Keralots/SmallOLED-PCMonitor/blob/main/platformio.ini#L75
   verified: '2026-12-26'
 ---
 
