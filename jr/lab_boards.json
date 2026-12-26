@@ -13,10 +13,11 @@
         "offset": "0x0",
         "boot_marker": "Press the button to enter the Launcher!"
       },
-      "reset_ladder": ["esptool_hard_reset"],
+      "reset_ladder": ["esptool_hard_reset", "touch_1200"],
       "baud": 115200,
       "capture_seconds": 30,
-      "asset_words": ["cardputeradv", "cpadv"]
+      "asset_words": ["cardputeradv", "cpadv"],
+      "compose_apps": true
     },
     {
       "serial": "28:05:A5:32:95:F0",

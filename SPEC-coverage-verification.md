@@ -118,3 +118,98 @@ Rules:
   - files under `docs/lab/`.
 - **`broken` needs more.** It requires the parking image to boot before and after, and a second flash that
   reproduces the failure.
+
+## Amendment 2026-12-14: Launcher apps
+
+A release whose only image for the board's chip is an app image is what M5Stack Launcher-style app stores install: the
+app alone, written into the Launcher's app partition. Measured 2026-12-14: 12 of the Cardputer-ADV's 39 recipes are
+refused `app_only` for that reason. This section says how the lab tests them without stranding its bench. The spike
+(LEDGER 095, GLIDE 4.0 on the Cardputer-ADV) is where the numbers below come from.
+
+- **When a release counts as a Launcher app.** Its only image for the chip is an app image (the feeder's `app_only`:
+  0xE9 and the chip id at 0x0, no partition table at 0x8000). It is testable only on a board whose `jr/lab_boards.json`
+  entry opts in with `compose_apps: true`. That file is human-only: the opt-in is a person's consent to the strand risk
+  on that board. An entry that opts in must list `touch_1200` in its reset ladder (the recovery below), or it is refused.
+  On a board that does not opt in, the release is refused `app_only`, as before.
+- **How the lab tests it.**
+  - The lab composes `parking[0:slot] + app`. The slot is the start of the parking image's single app partition, read
+    from its partition table at 0x8000. The feeder reads it with a range request on the parking image; the lab and the
+    re-check read it again from the parking bytes. The app must fit that partition's size.
+  - The composed bytes must pass the same `esp_image.validate_merged` as a merged release, with the first app at the
+    slot. The lab flashes them at 0x0.
+  - The queue holds composed items (`compose: "parking"`, `offset` = the slot, `sha256` = the app's digest) after every
+    merged item. A feed that cannot read the slot refuses the release `parking_unreadable`; a parking table without
+    exactly one app partition refuses it `no_parking_slot`. Both are retried at the next feed.
+- **What `tested` records.**
+  - `offset` is the slot (`0x10000` for Launcher 2.8.0); `asset_url` and `sha256` are the app's.
+  - `installed_with: {url, sha256}` is the parking image. It needs a sources[] row `tested.installed_with.url` whose url
+    IS that value (cite-or-omit, `esp_atlas_core.validate`).
+  - The log names the composition and the composed sha256.
+  - `resets` is the serial capture's `rst:` count, or the USB re-enumeration count when the USB rule below decides.
+  - The API's `RecipeTested` model carries `installed_with` (optional, `None` for a merged result), so the record and
+    its response say the same thing.
+  - The site shows no lab badge for a composed result: the badge's copy is the owner's, and it names the lab's own
+    serial capture, which may not be what decided a composed `boots`.
+- **No flash rail, ever, for a composed result.** The site's installer writes one image at one offset, so it cannot
+  install the composition, and the app alone at the slot is not what the lab tested. The writer adds no rail. A recipe
+  that already carries `flash.bin_url` or `flash.parts` is a named refusal (`RailConflict`). `scripts/check_lab.py`
+  FAILs any composed `tested` whose recipe carries one.
+- **The re-check.** `check_lab.py`:
+  - checks that `installed_with` is the parking image listed for that board, and that the board opts in;
+  - re-fetches both files and checks each hash;
+  - re-composes and re-validates, and checks that the slot is `tested.offset`;
+  - re-hashes the composition against the log's composed sha256;
+  - then re-judges the log.
+- **Boot by the app's own USB device.** An app that takes the USB port over prints nothing on the lab's serial port. In
+  the spike, GLIDE gave 0 chars and showed up as its own device, 303a:474c "Atomic Creations GLIDE", with the board's
+  serial. For a composed item, when the serial capture alone is inconclusive and shows no panic, the USB rule decides:
+  - **`boots`:** the log's USB lines show the board's USB serial back under a new descriptor (a vid:pid other than the
+    one before the flash) within 10 s of the flash (counted from when esptool returned, not from when the capture
+    began). From then on it stays enumerated for the whole window, with
+    0 disconnects.
+  - **`broken_signal`:** at least `LOOP_RESETS` re-enumerations in the window. `broken` then needs the same
+    reproduction as any item.
+  - **`inconclusive`:** anything else.
+
+  Its meaning is unchanged: `boots` means booted, never "works".
+- **The USB lines.** `jr/lab/run.py` writes them in the log header, for composed items only, before the first capture.
+  `jr/lab/verdict.py` reads them from the log alone, in run.py and in the re-check alike:
+
+      # composed parking <url> sha256 <hex> slot 0x<hex> size 0x<hex> composed_sha256 <hex>
+      # usb before <vid>:<pid> devnum <n>            (or: # usb before absent)
+      # usb samples <N> every <s>s for <window>s
+      # usb t=<seconds> <vid>:<pid> devnum <n>        (or: # usb t=<seconds> absent), exactly N lines
+
+  - **Which device.** It is the one whose sysfs `serial`, hex digits only, equals the board's serial, hex digits only:
+    the USB-Serial/JTAG spells it with colons and an app without. The sysfs root is `JR_LAB_USB_DIR` (default
+    `/sys/bus/usb/devices`), so fakes can stand in for it.
+  - **Re-enumerations and disconnects.** A sample present after an absent one, or at another `devnum` than the sample
+    before it, is a re-enumeration. An absent sample, or a `devnum` change, is a disconnect.
+  - **Why it is unforgeable.** The first block in the log is the one read, and its line count is declared, so nothing
+    the firmware prints can add a line to it.
+  - **Stamps.** A sample is stamped once its read is done and written rounded up to the millisecond, so no stamp is
+    earlier than what it saw and rounding never brings a sighting inside the 10 s deadline.
+- **Recovery.** The reset-ladder rung `touch_1200` is aimed at the board's USB serial, not at its by-id name:
+  1. The lab opens the port that carries the serial now (the app's own CDC port after a takeover) at 1200 baud with DTR
+     and RTS released, then closes it. A protocol error while the board resets mid-call counts as the touch.
+  2. The board comes back in ROM download mode under its by-id name (in the spike, within 4 s).
+  3. The parking image is flashed.
+
+  Before parking is restored, a board whose by-id port is gone walks its ladder first.
+- **One strand per image, never a loop.** An item after which parking could not be restored is parked at once and named
+  in the strand reason. Without that, `PARK_AFTER` would run it twice. The image is the board and the app's sha256,
+  whatever recipe names those bytes.
+- **The board restores itself after the person's step.** A board stranded with that reason ("left the board without
+  its parking image") has its parking image written back by the stranded canary: the reset ladder, the flash, the
+  capture. The canary does this only after the backup and parking-image checks pass, then judges the canary as usual.
+  It flashes at most once an hour per board (`restore_tried` in the runner's state, stamped when the restore is
+  tried and rounded up to the second),
+  which bounds flash wear at a 15-minute pass. A board stranded for any other reason keeps the reset-and-capture
+  canary and is never flashed by it.
+- **Residue, stated plainly.** An app that disables the USB-Serial/JTAG and ignores the touch needs a person. Espressif
+  says download mode then needs GPIO0 low plus a reset. The Cardputer-ADV brings out neither G0 nor EN on a header: power
+  off, hold G0, connect. The nudge for that strand says: "hold G0 while plugging the board in; the lab writes its
+  parking image back within the hour; if the board is not back then, unplug it and plug it in once more". The second
+  replug is there because, per Espressif's esptool docs on `--after`, the USB-Serial/JTAG takes RTS as a core reset that
+  does not re-sample the strapping pins, so a chip put in download mode by hand may stay there after the flash
+  ([advanced options](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/advanced-options.html)).

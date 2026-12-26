@@ -321,6 +321,16 @@
           "type": "string",
           "pattern": "^0x[0-9a-f]+$"
         },
+        "installed_with": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "A Launcher app (SPEC-coverage-verification.md, amendment 2026-12-14): the lab tested this app image written into the app slot (`offset`) of this parking image, the composition flashed whole at 0x0. Cite-or-omit: a sources[] row `tested.installed_with.url` whose url IS that value. A composed result never carries a flash rail: the site cannot install the composition.",
+          "required": ["url", "sha256"],
+          "properties": {
+            "url": {"type": "string", "pattern": "^https://"},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        },
         "board_serial": {
           "type": "string",
           "minLength": 1
