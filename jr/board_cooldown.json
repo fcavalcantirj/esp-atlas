@@ -1179,7 +1179,7 @@
     },
     "xiao-esp32c5": {
       "board": "xiao-esp32c5",
-      "expires": "2026-12-26T22:01:00.342983+00:00",
+      "expires": "2027-01-02T23:00:59.740445+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -1192,12 +1192,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-19T22:01:00.342983+00:00",
+      "timestamp": "2026-12-26T23:00:59.740445+00:00",
       "url": "https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/"
     },
     "xiao-esp32c6": {
       "board": "xiao-esp32c6",
-      "expires": "2026-12-26T22:01:00.342983+00:00",
+      "expires": "2027-01-02T23:00:59.740445+00:00",
       "field_reasons": {
         "usb_serial": {
           "boards_txt": "field_absent",
@@ -1206,12 +1206,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-19T22:01:00.342983+00:00",
+      "timestamp": "2026-12-26T23:00:59.740445+00:00",
       "url": "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/"
     },
     "xiao-esp32s3": {
       "board": "xiao-esp32s3",
-      "expires": "2026-12-26T23:00:59.612654+00:00",
+      "expires": "2027-01-02T23:00:59.740445+00:00",
       "field_reasons": {
         "usb_serial": {
           "boards_txt": "no_pattern_match",
@@ -1220,12 +1220,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-19T23:00:59.612654+00:00",
+      "timestamp": "2026-12-26T23:00:59.740445+00:00",
       "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
     },
     "xiao-esp32s3-sense": {
       "board": "xiao-esp32s3-sense",
-      "expires": "2026-12-26T23:00:59.612654+00:00",
+      "expires": "2027-01-02T23:00:59.740445+00:00",
       "field_reasons": {
         "usb_serial": {
           "boards_txt": "no_board_key",
@@ -1234,7 +1234,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-19T23:00:59.612654+00:00",
+      "timestamp": "2026-12-26T23:00:59.740445+00:00",
       "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
     }
   }
