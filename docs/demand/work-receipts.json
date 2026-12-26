@@ -5729,7 +5729,7 @@
    "branch": "jr/research-universe-302a1625e9d95f3d2744754d",
    "term": "Espressif ESP32-PICO-DevKitM-2",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-24",
    "source": "board_universe",
    "linked_work": [
@@ -5801,14 +5801,62 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-25",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3162"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3162",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_part postcondition observed",
+    "closed_on": "2026-12-26",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3162",
+     "merge_sha": "3828e1bd2450ba012e3a7d07b8f4beee5353aa7f",
+     "merged_at": "2026-12-25T17:10:28Z",
+     "verification_kind": "catalog_part",
+     "query": "Espressif ESP32-PICO-DevKitM-2",
+     "checked_at": "2026-12-26T11:15:58.181497+00:00",
+     "expected_ids": [
+      "esp32-pico-devkitm-2"
+     ],
+     "forbidden_ids": [],
+     "source": "board_universe",
+     "universe": {
+      "lead": {
+       "source_key": "pioarduino:esp32-pico-devkitm-2",
+       "entries": [
+        "pioarduino:esp32-pico-devkitm-2"
+       ],
+       "name_hint": "Espressif ESP32-PICO-DevKitM-2",
+       "chip_hint": "esp32",
+       "vendor_hint": "Espressif Systems",
+       "brand": "espressif",
+       "page": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-pico-devkitm-2.html",
+       "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-pico-devkitm-2.json"
+      },
+      "generated": "2026-09-07",
+      "registry": {
+       "name": "pioarduino boards/*.json",
+       "repo": "pioarduino/platform-espressif32",
+       "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+       "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+       "fetched": "2026-09-07"
+      },
+      "listed_on": "2026-12-24"
+     },
+     "http": 200,
+     "deployment": "ba6564dcfea759f3e50e7325b8d2b76e93de5835",
+     "ids": [
+      "esp32-pico-devkitm-2"
+     ],
+     "missing": [],
+     "forbidden_hits": []
+    }
+   }
   },
   {
    "key": "universe-63c8e9ab6de4f4a4dee4aa8f",
    "branch": "jr/research-universe-63c8e9ab6de4f4a4dee4aa8f",
    "term": "Espressif ESP32-S2-Kaluga-1 Kit",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-24",
    "source": "board_universe",
    "linked_work": [
@@ -5880,14 +5928,68 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-25",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3164"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3164",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_part postcondition observed",
+    "closed_on": "2026-12-26",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3164",
+     "merge_sha": "a785b1099adbad71a635a16f23d339f6f80c569c",
+     "merged_at": "2026-12-25T17:55:25Z",
+     "verification_kind": "catalog_part",
+     "query": "Espressif ESP32-S2-Kaluga-1 Kit",
+     "checked_at": "2026-12-26T11:15:58.181497+00:00",
+     "expected_ids": [
+      "esp32-s2-kaluga-1"
+     ],
+     "forbidden_ids": [
+      "esp32-s2-kaluga-1-v1-2",
+      "esp-lyrat-8311a",
+      "esp-lyrap-cam",
+      "esp-lyrap-toucha",
+      "esp-lyrap-lcd32"
+     ],
+     "source": "board_universe",
+     "universe": {
+      "lead": {
+       "source_key": "pioarduino:esp32-s2-kaluga-1",
+       "entries": [
+        "pioarduino:esp32-s2-kaluga-1"
+       ],
+       "name_hint": "Espressif ESP32-S2-Kaluga-1 Kit",
+       "chip_hint": "esp32-s2",
+       "vendor_hint": "Espressif",
+       "brand": "espressif",
+       "page": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/hw-reference/esp32s2/user-guide-esp32-s2-kaluga-1-kit.html",
+       "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32-s2-kaluga-1.json"
+      },
+      "generated": "2026-09-07",
+      "registry": {
+       "name": "pioarduino boards/*.json",
+       "repo": "pioarduino/platform-espressif32",
+       "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+       "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+       "fetched": "2026-09-07"
+      },
+      "listed_on": "2026-12-24"
+     },
+     "http": 200,
+     "deployment": "ba6564dcfea759f3e50e7325b8d2b76e93de5835",
+     "ids": [
+      "esp32-s2-kaluga-1"
+     ],
+     "missing": [],
+     "forbidden_hits": []
+    }
+   }
   },
   {
    "key": "fix-600419ed0317863104ead9da",
    "branch": "jr/research-fix-600419ed0317863104ead9da",
    "term": "quote fix esp32-s3-devkitc-1__ruview",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-25",
    "source": "quote_check",
    "linked_work": [
@@ -5939,7 +6041,228 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-25",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3165"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3165",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_quote postcondition observed",
+    "closed_on": "2026-12-26",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3165",
+     "merge_sha": "0f600677840845df76e07d63ed5e80a04b473e39",
+     "merged_at": "2026-12-25T17:33:23Z",
+     "verification_kind": "catalog_quote",
+     "query": "quote fix esp32-s3-devkitc-1__ruview",
+     "checked_at": "2026-12-26T11:15:58.181497+00:00",
+     "expected_ids": [
+      "esp32-s3-devkitc-1__ruview"
+     ],
+     "forbidden_ids": [],
+     "source": "quote_check",
+     "record": "data/recipes/esp32-s3-devkitc-1__ruview/recipe.md",
+     "verdict": "PASS"
+    }
+   }
+  },
+  {
+   "key": "fix-03813267cd80607f9fc0188e",
+   "branch": "jr/research-fix-03813267cd80607f9fc0188e",
+   "term": "quote fix lilygo-t-beam",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-26",
+   "source": "quote_check",
+   "linked_work": [],
+   "quote": {
+    "record": "data/boards/lilygo/lilygo-t-beam/board.md",
+    "id": "lilygo-t-beam",
+    "quotes": [
+     "Free: (cross mark)"
+    ],
+    "urls": [
+     "https://www.lilygo.cc/products/t-beam",
+     "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam/t_beam_hw.md",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/ttgo-t-beam.json",
+     "https://lilygo.cc/products/t-beam",
+     "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/ttgo-t-beam.json",
+     "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/ttgo-t-beam.json"
+    ],
+    "report_date": "2026-12-26"
+   },
+   "candidate": {
+    "term": "quote fix lilygo-t-beam",
+    "source": "quote_check",
+    "status": "new",
+    "first_seen": "2026-12-26",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/quote-report.json",
+    "quote": {
+     "record": "data/boards/lilygo/lilygo-t-beam/board.md",
+     "id": "lilygo-t-beam",
+     "quotes": [
+      "Free: (cross mark)"
+     ],
+     "urls": [
+      "https://www.lilygo.cc/products/t-beam",
+      "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam/t_beam_hw.md",
+      "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+      "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/ttgo-t-beam.json",
+      "https://lilygo.cc/products/t-beam",
+      "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/ttgo-t-beam.json",
+      "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/ttgo-t-beam.json"
+     ],
+     "report_date": "2026-12-26"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/quote-report.json",
+    "opened_on": "2026-12-26",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "resolver-de2f03267f0f5a75920b86fe",
+   "branch": "jr/research-resolver-de2f03267f0f5a75920b86fe",
+   "term": "resolver adafruit usb_serial",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-26",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "usb_serial",
+    "missing": 8,
+    "records": 27,
+    "boards": [
+     "adafruit-feather-esp32-s2",
+     "adafruit-feather-esp32-s2-reverse-tft",
+     "adafruit-feather-esp32-s2-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-matrixportal-s3",
+     "adafruit-metro-esp32-s2",
+     "adafruit-pycamera-s3"
+    ],
+    "report_date": "2026-12-26"
+   },
+   "candidate": {
+    "term": "resolver adafruit usb_serial",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-12-26",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "adafruit",
+     "field": "usb_serial",
+     "missing": 8,
+     "records": 27,
+     "boards": [
+      "adafruit-feather-esp32-s2",
+      "adafruit-feather-esp32-s2-reverse-tft",
+      "adafruit-feather-esp32-s2-tft",
+      "adafruit-funhouse",
+      "adafruit-magtag",
+      "adafruit-matrixportal-s3",
+      "adafruit-metro-esp32-s2",
+      "adafruit-pycamera-s3"
+     ],
+     "report_date": "2026-12-26"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-12-26",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "universe-d31aaf2c4916604f24a63c8a",
+   "branch": "jr/research-universe-d31aaf2c4916604f24a63c8a",
+   "term": "Espressif ESP32-S3-Box",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-26",
+   "source": "board_universe",
+   "linked_work": [],
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32s3box",
+     "entries": [
+      "pioarduino:esp32s3box"
+     ],
+     "name_hint": "Espressif ESP32-S3-Box",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://www.adafruit.com/product/5290",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3box.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-26"
+   },
+   "candidate": {
+    "term": "Espressif ESP32-S3-Box",
+    "source": "board_universe",
+    "status": "new",
+    "first_seen": "2026-12-26",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "data/board_universe.json",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:esp32s3box",
+      "entries": [
+       "pioarduino:esp32s3box"
+      ],
+      "name_hint": "Espressif ESP32-S3-Box",
+      "chip_hint": "esp32-s3",
+      "vendor_hint": "Espressif",
+      "brand": "espressif",
+      "page": "https://www.adafruit.com/product/5290",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3box.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-26"
+    }
+   },
+   "provenance": {
+    "snapshot": "data/board_universe.json",
+    "opened_on": "2026-12-26",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
   }
  ]
 }

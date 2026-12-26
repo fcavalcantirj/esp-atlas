@@ -1,13 +1,13 @@
 {
  "version": 1,
- "date": "2026-12-24",
+ "date": "2026-12-26",
  "complete": true,
  "records": [
   {
    "vendor": "espressif",
    "field": "dimensions_mm",
-   "missing": 19,
-   "records": 21,
+   "missing": 21,
+   "records": 23,
    "boards": [
     "esp-wrover-kit",
     "esp32-c3-devkitc-02",
@@ -23,7 +23,9 @@
     "esp32-lyrat",
     "esp32-p4-function-ev-board",
     "esp32-p4x-function-ev-board",
+    "esp32-pico-devkitm-2",
     "esp32-s2-devkitc-1",
+    "esp32-s2-kaluga-1",
     "esp32-s2-saola-1",
     "esp32-s3-devkitc-1",
     "esp32-s3-devkitm-1",
@@ -74,7 +76,7 @@
     "m5stick-cplus",
     "m5stick-s3"
    ],
-   "demand_impressions": 20,
+   "demand_impressions": 41,
    "ranks_poorly": 0
   },
   {
@@ -151,7 +153,7 @@
     "m5stick-cplus",
     "m5stick-s3"
    ],
-   "demand_impressions": 20,
+   "demand_impressions": 41,
    "ranks_poorly": 0
   },
   {
@@ -216,7 +218,7 @@
     "adafruit-metro-esp32-s3",
     "adafruit-sparkle-motion-stick"
    ],
-   "demand_impressions": 123,
+   "demand_impressions": 108,
    "ranks_poorly": 1
   },
   {
@@ -290,7 +292,7 @@
     "adafruit-qt-py-esp32",
     "adafruit-qt-py-esp32-c3"
    ],
-   "demand_impressions": 123,
+   "demand_impressions": 108,
    "ranks_poorly": 1
   },
   {
@@ -420,6 +422,6 @@
  "counts": {
   "vendors": 18,
   "gaps": 25,
-  "boards_missing_total": 163
+  "boards_missing_total": 165
  }
 }
