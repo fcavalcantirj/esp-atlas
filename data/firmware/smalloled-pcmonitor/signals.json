@@ -1,0 +1,263 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-12-26",
+ "notes": [],
+ "ref": "main",
+ "repo": "Keralots/SmallOLED-PCMonitor",
+ "resolved": {
+  "boards": [
+   "esp32-c3-devkitm-1"
+  ],
+  "socs": [
+   "esp32-c3",
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "OTA_ONLY_firmware-ESP32-S3-OLED_0.96inch",
+   "OTA_ONLY_firmware-ESP32-S3-OLED_1.3inch",
+   "OTA_ONLY_firmware-ESP32-S3-OLED_1.54inch",
+   "OTA_ONLY_firmware-OLED_0.96inch",
+   "OTA_ONLY_firmware-OLED_1.3inch",
+   "OTA_ONLY_firmware-OLED_1.54inch",
+   "esp32-c3-devkitm-1",
+   "esp32-s3-devkitc-1",
+   "firmware-ESP32-S3-OLED_0.96inch",
+   "firmware-ESP32-S3-OLED_1.3inch",
+   "firmware-ESP32-S3-OLED_1.54inch",
+   "firmware-OLED_0.96inch",
+   "firmware-OLED_1.3inch",
+   "firmware-OLED_1.54inch"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "firmware-v1.9.1-ESP32-S3-OLED_0.96inch.bin",
+    "release": "v1.9.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-ESP32-S3-OLED_0.96inch",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/releases/download/v1.9.1/firmware-v1.9.1-ESP32-S3-OLED_0.96inch.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-v1.9.1-ESP32-S3-OLED_1.3inch.bin",
+    "release": "v1.9.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-ESP32-S3-OLED_1.3inch",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/releases/download/v1.9.1/firmware-v1.9.1-ESP32-S3-OLED_1.3inch.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-v1.9.1-ESP32-S3-OLED_1.54inch.bin",
+    "release": "v1.9.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-ESP32-S3-OLED_1.54inch",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/releases/download/v1.9.1/firmware-v1.9.1-ESP32-S3-OLED_1.54inch.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-v1.9.1-OLED_0.96inch.bin",
+    "release": "v1.9.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-OLED_0.96inch",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/releases/download/v1.9.1/firmware-v1.9.1-OLED_0.96inch.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-v1.9.1-OLED_1.3inch.bin",
+    "release": "v1.9.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-OLED_1.3inch",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/releases/download/v1.9.1/firmware-v1.9.1-OLED_1.3inch.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware-v1.9.1-OLED_1.54inch.bin",
+    "release": "v1.9.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware-OLED_1.54inch",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/releases/download/v1.9.1/firmware-v1.9.1-OLED_1.54inch.bin"
+  },
+  {
+   "extra": {
+    "asset": "OTA_ONLY_firmware-v1.9.1-ESP32-S3-OLED_0.96inch.bin",
+    "release": "v1.9.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "OTA_ONLY_firmware-ESP32-S3-OLED_0.96inch",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/releases/download/v1.9.1/OTA_ONLY_firmware-v1.9.1-ESP32-S3-OLED_0.96inch.bin"
+  },
+  {
+   "extra": {
+    "asset": "OTA_ONLY_firmware-v1.9.1-ESP32-S3-OLED_1.3inch.bin",
+    "release": "v1.9.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "OTA_ONLY_firmware-ESP32-S3-OLED_1.3inch",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/releases/download/v1.9.1/OTA_ONLY_firmware-v1.9.1-ESP32-S3-OLED_1.3inch.bin"
+  },
+  {
+   "extra": {
+    "asset": "OTA_ONLY_firmware-v1.9.1-ESP32-S3-OLED_1.54inch.bin",
+    "release": "v1.9.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "OTA_ONLY_firmware-ESP32-S3-OLED_1.54inch",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/releases/download/v1.9.1/OTA_ONLY_firmware-v1.9.1-ESP32-S3-OLED_1.54inch.bin"
+  },
+  {
+   "extra": {
+    "asset": "OTA_ONLY_firmware-v1.9.1-OLED_0.96inch.bin",
+    "release": "v1.9.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "OTA_ONLY_firmware-OLED_0.96inch",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/releases/download/v1.9.1/OTA_ONLY_firmware-v1.9.1-OLED_0.96inch.bin"
+  },
+  {
+   "extra": {
+    "asset": "OTA_ONLY_firmware-v1.9.1-OLED_1.3inch.bin",
+    "release": "v1.9.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "OTA_ONLY_firmware-OLED_1.3inch",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/releases/download/v1.9.1/OTA_ONLY_firmware-v1.9.1-OLED_1.3inch.bin"
+  },
+  {
+   "extra": {
+    "asset": "OTA_ONLY_firmware-v1.9.1-OLED_1.54inch.bin",
+    "release": "v1.9.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "OTA_ONLY_firmware-OLED_1.54inch",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/releases/download/v1.9.1/OTA_ONLY_firmware-v1.9.1-OLED_1.54inch.bin"
+  },
+  {
+   "extra": {
+    "env": "esp32-c3-devkitm-1",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 25,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/blob/main/platformio.ini#L25"
+  },
+  {
+   "extra": {
+    "env": "oled-096",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 25,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/blob/main/platformio.ini#L25"
+  },
+  {
+   "extra": {
+    "env": "oled-13",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 25,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/blob/main/platformio.ini#L25"
+  },
+  {
+   "extra": {
+    "env": "oled-154",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 25,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/blob/main/platformio.ini#L25"
+  },
+  {
+   "extra": {
+    "env": "oled-096-s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 75,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/blob/main/platformio.ini#L75"
+  },
+  {
+   "extra": {
+    "env": "oled-13-s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 75,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/blob/main/platformio.ini#L75"
+  },
+  {
+   "extra": {
+    "env": "oled-154-s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 75,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/Keralots/SmallOLED-PCMonitor/blob/main/platformio.ini#L75"
+  }
+ ]
+}
