@@ -2318,3 +2318,6 @@
 {"calls": 63, "counts": {}, "paths": 0, "produced": 0, "seconds": 89.9, "stage": "admit_topics", "tick": "2026-12-26T22:00Z", "units": 2}
 {"calls": 63, "counts": {"cooled": 2, "cooling": 76, "filled": 3, "linked": 2, "skipped": 2}, "paths": 6, "produced": 5, "seconds": 89.9, "stage": "backfill", "tick": "2026-12-26T22:00Z", "units": 5}
 {"calls": 63, "counts": {}, "paths": 1, "produced": 0, "seconds": 89.9, "stage": "boardmap", "tick": "2026-12-26T22:00Z", "units": 1}
+{"calls": 57, "counts": {}, "paths": 0, "produced": 0, "seconds": 76.5, "stage": "admit_topics", "tick": "2026-12-26T23:00Z", "units": 2}
+{"calls": 57, "counts": {"cooled": 4, "cooling": 74, "filled": 1, "linked": 2, "skipped": 4}, "paths": 4, "produced": 3, "seconds": 76.5, "stage": "backfill", "tick": "2026-12-26T23:00Z", "units": 5}
+{"calls": 57, "counts": {}, "paths": 1, "produced": 0, "seconds": 76.5, "stage": "boardmap", "tick": "2026-12-26T23:00Z", "units": 1}
