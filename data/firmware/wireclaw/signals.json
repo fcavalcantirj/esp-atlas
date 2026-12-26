@@ -1,0 +1,59 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-26",
+ "notes": [],
+ "ref": "main",
+ "repo": "M64GitHub/WireClaw",
+ "resolved": {
+  "boards": [],
+  "socs": [
+   "esp32-c3",
+   "esp32-c6",
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "esp32-c3-devkitm-1",
+   "esp32-c6-devkitc-1",
+   "esp32-s3-devkitc-1"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "esp32-c6",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 23,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c6-devkitc-1",
+   "url": "https://github.com/M64GitHub/WireClaw/blob/main/platformio.ini#L23"
+  },
+  {
+   "extra": {
+    "env": "esp32-s3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 28,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/M64GitHub/WireClaw/blob/main/platformio.ini#L28"
+  },
+  {
+   "extra": {
+    "env": "esp32-c3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 36,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/M64GitHub/WireClaw/blob/main/platformio.ini#L36"
+  }
+ ]
+}

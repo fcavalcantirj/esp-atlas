@@ -11194,7 +11194,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-26T17:00:59.755826+00:00"
+      "timestamp": "2026-12-26T18:00:59.828905+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -58347,7 +58347,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-26T17:00:59.755826+00:00"
+      "timestamp": "2026-12-26T18:00:59.828905+00:00"
     },
     "securegen": {
       "id": "securegen",
@@ -64551,8 +64551,8 @@
       "pr_ref": null,
       "repo": "m64github/wireclaw",
       "repo_id": 1153888488,
-      "status": "proposed",
-      "timestamp": "2026-12-26T17:00:59.755826+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-26T18:00:59.828905+00:00"
     },
     "wireless-communication-board-wcb": {
       "expires": "2027-01-16T04:00:59.842408+00:00",

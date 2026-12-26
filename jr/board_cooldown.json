@@ -318,6 +318,18 @@
       "timestamp": "2026-12-19T20:01:00.918455+00:00",
       "url": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_5.79-inch_HMI_Display.html"
     },
+    "esp32-s3-box": {
+      "board": "esp32-s3-box",
+      "expires": "2027-01-02T18:00:59.828905+00:00",
+      "field_reasons": {
+        "getting_started": {
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-26T18:00:59.828905+00:00",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-box/user_guide.html"
+    },
     "firebeetle-2-esp32-c6": {
       "board": "firebeetle-2-esp32-c6",
       "expires": "2027-01-02T06:01:00.350731+00:00",
@@ -807,7 +819,7 @@
     },
     "m5stack-core": {
       "board": "m5stack-core",
-      "expires": "2026-12-26T17:00:59.740265+00:00",
+      "expires": "2027-01-02T18:00:59.828905+00:00",
       "field_reasons": {
         "download_mode": {
           "doc_page": "field_absent",
@@ -821,12 +833,12 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-19T17:00:59.740265+00:00",
+      "timestamp": "2026-12-26T18:00:59.828905+00:00",
       "url": "https://docs.m5stack.com/en/core/basic"
     },
     "m5stack-core-aws": {
       "board": "m5stack-core-aws",
-      "expires": "2026-12-26T17:00:59.740265+00:00",
+      "expires": "2027-01-02T18:00:59.828905+00:00",
       "field_reasons": {
         "download_mode": {
           "doc_page": "field_absent",
@@ -840,7 +852,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-19T17:00:59.740265+00:00",
+      "timestamp": "2026-12-26T18:00:59.828905+00:00",
       "url": "https://docs.m5stack.com/en/core/core2_for_aws"
     },
     "m5stack-core2": {
