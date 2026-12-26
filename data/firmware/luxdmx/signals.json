@@ -1,9 +1,9 @@
 {
  "calls": 7,
  "errors": 0,
- "fetched": "2026-12-19",
+ "fetched": "2026-12-26",
  "notes": [
-  "latest release None has no binaries; read v1.0.308 instead"
+  "latest release None has no binaries; read v1.0.310 instead"
  ],
  "ref": "master",
  "repo": "tombueng/LuxDMX",
@@ -33,110 +33,110 @@
   {
    "extra": {
     "asset": "bootloader-esp32s3-psram.bin",
-    "release": "v1.0.308"
+    "release": "v1.0.310"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "bootloader-esp32s3-psram",
-   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.308/bootloader-esp32s3-psram.bin"
+   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.310/bootloader-esp32s3-psram.bin"
   },
   {
    "extra": {
     "asset": "bootloader-esp32s3.bin",
-    "release": "v1.0.308"
+    "release": "v1.0.310"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "bootloader-esp32s3",
-   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.308/bootloader-esp32s3.bin"
+   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.310/bootloader-esp32s3.bin"
   },
   {
    "extra": {
     "asset": "bootloader-wt32eth01.bin",
-    "release": "v1.0.308"
+    "release": "v1.0.310"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "bootloader-wt32eth01",
-   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.308/bootloader-wt32eth01.bin"
+   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.310/bootloader-wt32eth01.bin"
   },
   {
    "extra": {
     "asset": "firmware-esp32s3-psram.bin",
-    "release": "v1.0.308"
+    "release": "v1.0.310"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-esp32s3-psram",
-   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.308/firmware-esp32s3-psram.bin"
+   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.310/firmware-esp32s3-psram.bin"
   },
   {
    "extra": {
     "asset": "firmware-esp32s3.bin",
-    "release": "v1.0.308"
+    "release": "v1.0.310"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-esp32s3",
-   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.308/firmware-esp32s3.bin"
+   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.310/firmware-esp32s3.bin"
   },
   {
    "extra": {
     "asset": "firmware-wt32eth01.bin",
-    "release": "v1.0.308"
+    "release": "v1.0.310"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware-wt32eth01",
-   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.308/firmware-wt32eth01.bin"
+   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.310/firmware-wt32eth01.bin"
   },
   {
    "extra": {
     "asset": "partitions-esp32s3-psram.bin",
-    "release": "v1.0.308"
+    "release": "v1.0.310"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "partitions-esp32s3-psram",
-   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.308/partitions-esp32s3-psram.bin"
+   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.310/partitions-esp32s3-psram.bin"
   },
   {
    "extra": {
     "asset": "partitions-esp32s3.bin",
-    "release": "v1.0.308"
+    "release": "v1.0.310"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "partitions-esp32s3",
-   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.308/partitions-esp32s3.bin"
+   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.310/partitions-esp32s3.bin"
   },
   {
    "extra": {
     "asset": "partitions-wt32eth01.bin",
-    "release": "v1.0.308"
+    "release": "v1.0.310"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "partitions-wt32eth01",
-   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.308/partitions-wt32eth01.bin"
+   "url": "https://github.com/tombueng/LuxDMX/releases/download/v1.0.310/partitions-wt32eth01.bin"
   },
   {
    "extra": {
