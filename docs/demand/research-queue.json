@@ -4613,6 +4613,49 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "fix-03813267cd80607f9fc0188e": {
+   "term": "quote fix lilygo-t-beam",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2026-12-26",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3193"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/lilygo/lilygo-t-beam/board.md",
+    "id": "lilygo-t-beam",
+    "quotes": [
+     "Free: (cross mark)"
+    ],
+    "urls": [
+     "https://www.lilygo.cc/products/t-beam",
+     "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam/t_beam_hw.md",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/ttgo-t-beam.json",
+     "https://lilygo.cc/products/t-beam",
+     "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/ttgo-t-beam.json",
+     "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/ttgo-t-beam.json"
+    ],
+    "report_date": "2026-12-26"
+   },
+   "validation": {
+    "verified_on": "2026-12-26",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr-demand-executor (claude-code delegate) run fix-03813267cd80607f9fc0188e 2026-12-26",
+    "primary_sources": [
+     "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam/t_beam_hw.md"
+    ],
+    "expected_ids": [
+     "lilygo-t-beam"
+    ],
+    "notes": "The Pins Map table renders the Free column as a cross-mark emoji on every row; the text 'Free: (cross mark)' does not appear on the page. Quote marks dropped, claim kept as description (cite-or-omit); no value changed.",
+    "identity_verified": true,
+    "term_key": "quote fix lilygo t beam"
+   }
   }
  }
 }

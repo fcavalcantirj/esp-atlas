@@ -35,7 +35,7 @@ notes:
 - 'io.gpio_exposed=13 QUOTED: official "Pins Map" table lists every named GPIO with
   a per-row Free column -- {21,22,12,34,5,19,27,23,33,32,18,38,35} (SDA/SCL 21/22
   shared by I2C bus, OLED, and PMU). io.gpio_free=0 QUOTED: every row in that table
-  is marked "Free: (cross mark)" -- SDA/SCL consumed by the shared I2C bus (OLED SSD1306
+  has a cross mark in its Free column -- SDA/SCL consumed by the shared I2C bus (OLED SSD1306
   + AXP2101 PMU), GPIO12/34 by GNSS, GPIO5/19/27/23/33/32/18 by the LoRa radio, GPIO38
   by Button1, GPIO35 by the PMU IRQ line -- so no header pin is independently free;
   esp32''s soc.reserved_pins subtraction is moot since gpio_free is already 0 from
