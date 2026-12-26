@@ -4617,10 +4617,12 @@
   "fix-03813267cd80607f9fc0188e": {
    "term": "quote fix lilygo-t-beam",
    "source": "quote_check",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-26",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3193"
+   ],
    "snapshot": "docs/demand/quote-report.json",
    "quote": {
     "record": "data/boards/lilygo/lilygo-t-beam/board.md",

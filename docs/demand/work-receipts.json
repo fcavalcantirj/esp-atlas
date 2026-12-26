@@ -6067,11 +6067,13 @@
    "key": "fix-03813267cd80607f9fc0188e",
    "branch": "jr/research-fix-03813267cd80607f9fc0188e",
    "term": "quote fix lilygo-t-beam",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-26",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3193"
+   ],
    "quote": {
     "record": "data/boards/lilygo/lilygo-t-beam/board.md",
     "id": "lilygo-t-beam",
@@ -6125,7 +6127,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-12-26"
+   "last_attempt_on": "2026-12-26",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3193"
   },
   {
    "key": "resolver-de2f03267f0f5a75920b86fe",
