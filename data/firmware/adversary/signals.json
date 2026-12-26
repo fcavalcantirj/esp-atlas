@@ -1,7 +1,7 @@
 {
  "calls": 9,
  "errors": 0,
- "fetched": "2026-12-19",
+ "fetched": "2026-12-26",
  "notes": [],
  "ref": "main",
  "repo": "Isonimus/adversary",
@@ -10,6 +10,7 @@
    "m5cardputer"
   ],
   "socs": [
+   "esp32",
    "esp32-s3"
   ],
   "unresolved": [
