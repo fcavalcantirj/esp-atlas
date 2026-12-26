@@ -380,6 +380,37 @@
       "timestamp": "2026-12-21T18:00:59.783223+00:00",
       "url": "https://wiki.dfrobot.com/dfr0478"
     },
+    "freenove-esp32-wrover": {
+      "board": "freenove-esp32-wrover",
+      "expires": "2027-01-02T08:00:59.788064+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-26T08:00:59.788064+00:00",
+      "url": null
+    },
+    "freenove-fnk0104a": {
+      "board": "freenove-fnk0104a",
+      "expires": "2027-01-02T08:00:59.788064+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-26T08:00:59.788064+00:00",
+      "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
+    },
     "freenove-fnk0104b": {
       "board": "freenove-fnk0104b",
       "expires": "2026-12-26T09:00:59.920287+00:00",
