@@ -5,6 +5,7 @@ name: Adversary
 url: https://github.com/Isonimus/adversary
 category: pentest
 socs:
+- esp32
 - esp32-s3
 logo:
   kind: "readme-image"
@@ -20,6 +21,9 @@ sources:
 - field: logo
   url: "https://github.com/Isonimus/adversary/blob/d699b77f83688f39aa830671b431ff8cbfa9e285/README.md"
   verified: '2026-11-30'
+- field: socs
+  url: https://github.com/Isonimus/adversary/blob/main/platformio.ini#L134
+  verified: '2026-12-26'
 maintainer: isonimus
 capabilities:
 - rfid-nfc
