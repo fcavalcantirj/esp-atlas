@@ -6193,11 +6193,13 @@
    "key": "universe-d31aaf2c4916604f24a63c8a",
    "branch": "jr/research-universe-d31aaf2c4916604f24a63c8a",
    "term": "Espressif ESP32-S3-Box",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-26",
    "source": "board_universe",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3195"
+   ],
    "universe": {
     "lead": {
      "source_key": "pioarduino:esp32s3box",
@@ -6263,7 +6265,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-12-26"
+   "last_attempt_on": "2026-12-26",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3195"
   }
  ]
 }

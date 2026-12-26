@@ -4617,10 +4617,12 @@
   "universe-d31aaf2c4916604f24a63c8a": {
    "term": "Espressif ESP32-S3-Box",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-26",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3195"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
