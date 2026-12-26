@@ -6135,7 +6135,7 @@
    "branch": "jr/research-resolver-de2f03267f0f5a75920b86fe",
    "term": "resolver adafruit usb_serial",
    "phase": "research",
-   "state": "reserved",
+   "state": "abandoned",
    "started_on": "2026-12-26",
    "source": "gauge_gap",
    "linked_work": [],
@@ -6191,6 +6191,15 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
+   },
+   "last_attempt_on": "2026-12-26",
+   "resolution": {
+    "status": "abandoned",
+    "reason": "No adafruit page grounds usb_serial for these boards within the schema enum: the 6 ESP32-S2 boards' Learn guides (e.g. https://learn.adafruit.com/adafruit-funhouse, https://learn.adafruit.com/adafruit-magtag, fetched 2026-12-26) state only 'native USB' and a ROM bootloader 'which is a USB serial port', i.e. the S2's USB OTG, which has no usb_serial enum value (schema/board.schema.json; scripts/derive_usb_serial.py leaves esp32-s2 untouched) and is not 'other' (a bridge chip); the 2 ESP32-S3 boards' guides, pinouts, factory-reset and product pages (https://learn.adafruit.com/adafruit-matrixportal-s3, https://www.adafruit.com/product/5778, https://learn.adafruit.com/adafruit-memento-camera-board, https://www.adafruit.com/product/5420) say 'native USB' but never USB-Serial-JTAG or a bridge chip, so at most 2 boards could be filled and only by inference from the chip; the gap needs a schema value for native USB OTG (owner decision), not an extractor",
+    "closed_on": "2026-12-26",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
    }
   },
   {
