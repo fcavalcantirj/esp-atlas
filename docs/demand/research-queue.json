@@ -4617,7 +4617,7 @@
   "fix-03813267cd80607f9fc0188e": {
    "term": "quote fix lilygo-t-beam",
    "source": "quote_check",
-   "status": "new",
+   "status": "validated",
    "first_seen": "2026-12-26",
    "history": [],
    "linked_work": [],
@@ -4638,6 +4638,21 @@
      "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/ttgo-t-beam.json"
     ],
     "report_date": "2026-12-26"
+   },
+   "validation": {
+    "verified_on": "2026-12-26",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr-demand-executor (claude-code delegate) run fix-03813267cd80607f9fc0188e 2026-12-26",
+    "primary_sources": [
+     "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam/t_beam_hw.md"
+    ],
+    "expected_ids": [
+     "lilygo-t-beam"
+    ],
+    "notes": "The Pins Map table renders the Free column as a cross-mark emoji on every row; the text 'Free: (cross mark)' does not appear on the page. Quote marks dropped, claim kept as description (cite-or-omit); no value changed.",
+    "identity_verified": true,
+    "term_key": "quote fix lilygo t beam"
    }
   }
  }
