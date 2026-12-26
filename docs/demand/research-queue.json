@@ -4613,6 +4613,45 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "resolver-de2f03267f0f5a75920b86fe": {
+   "term": "resolver adafruit usb_serial",
+   "source": "gauge_gap",
+   "status": "closed",
+   "first_seen": "2026-12-26",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-26",
+     "resolution": "abandoned",
+     "work": "resolver-de2f03267f0f5a75920b86fe",
+     "reason": "No adafruit page grounds usb_serial for these boards within the schema enum: the 6 ESP32-S2 boards' Learn guides (e.g. https://learn.adafruit.com/adafruit-funhouse, https://learn.adafruit.com/adafruit-magtag, fetched 2026-12-26) state only 'native USB' and a ROM bootloader 'which is a USB serial port', i.e. the S2's USB OTG, which has no usb_serial enum value (schema/board.schema.json; scripts/derive_usb_serial.py leaves esp32-s2 untouched) and is not 'other' (a bridge chip); the 2 ESP32-S3 boards' guides, pinouts, factory-reset and product pages (https://learn.adafruit.com/adafruit-matrixportal-s3, https://www.adafruit.com/product/5778, https://learn.adafruit.com/adafruit-memento-camera-board, https://www.adafruit.com/product/5420) say 'native USB' but never USB-Serial-JTAG or a bridge chip, so at most 2 boards could be filled and only by inference from the chip; the gap needs a schema value for native USB OTG (owner decision), not an extractor"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "usb_serial",
+    "missing": 8,
+    "records": 27,
+    "boards": [
+     "adafruit-feather-esp32-s2",
+     "adafruit-feather-esp32-s2-reverse-tft",
+     "adafruit-feather-esp32-s2-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-matrixportal-s3",
+     "adafruit-metro-esp32-s2",
+     "adafruit-pycamera-s3"
+    ],
+    "report_date": "2026-12-26"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "No adafruit page grounds usb_serial for these boards within the schema enum: the 6 ESP32-S2 boards' Learn guides (e.g. https://learn.adafruit.com/adafruit-funhouse, https://learn.adafruit.com/adafruit-magtag, fetched 2026-12-26) state only 'native USB' and a ROM bootloader 'which is a USB serial port', i.e. the S2's USB OTG, which has no usb_serial enum value (schema/board.schema.json; scripts/derive_usb_serial.py leaves esp32-s2 untouched) and is not 'other' (a bridge chip); the 2 ESP32-S3 boards' guides, pinouts, factory-reset and product pages (https://learn.adafruit.com/adafruit-matrixportal-s3, https://www.adafruit.com/product/5778, https://learn.adafruit.com/adafruit-memento-camera-board, https://www.adafruit.com/product/5420) say 'native USB' but never USB-Serial-JTAG or a bridge chip, so at most 2 boards could be filled and only by inference from the chip; the gap needs a schema value for native USB OTG (owner decision), not an extractor"
+   },
+   "closed_on": "2026-12-26"
   }
  }
 }
