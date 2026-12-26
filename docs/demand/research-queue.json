@@ -4695,6 +4695,66 @@
     "reason": "No adafruit page grounds usb_serial for these boards within the schema enum: the 6 ESP32-S2 boards' Learn guides (e.g. https://learn.adafruit.com/adafruit-funhouse, https://learn.adafruit.com/adafruit-magtag, fetched 2026-12-26) state only 'native USB' and a ROM bootloader 'which is a USB serial port', i.e. the S2's USB OTG, which has no usb_serial enum value (schema/board.schema.json; scripts/derive_usb_serial.py leaves esp32-s2 untouched) and is not 'other' (a bridge chip); the 2 ESP32-S3 boards' guides, pinouts, factory-reset and product pages (https://learn.adafruit.com/adafruit-matrixportal-s3, https://www.adafruit.com/product/5778, https://learn.adafruit.com/adafruit-memento-camera-board, https://www.adafruit.com/product/5420) say 'native USB' but never USB-Serial-JTAG or a bridge chip, so at most 2 boards could be filled and only by inference from the chip; the gap needs a schema value for native USB OTG (owner decision), not an extractor"
    },
    "closed_on": "2026-12-26"
+  },
+  "universe-d31aaf2c4916604f24a63c8a": {
+   "term": "Espressif ESP32-S3-Box",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2026-12-26",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3195"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32s3box",
+     "entries": [
+      "pioarduino:esp32s3box"
+     ],
+     "name_hint": "Espressif ESP32-S3-Box",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://www.adafruit.com/product/5290",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3box.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-26"
+   },
+   "validation": {
+    "verified_on": "2026-12-26",
+    "forbidden_ids": [
+     "esp32-s3-box-lite",
+     "esp32-s3-box-3",
+     "esp32-s3-box-3b"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr demand executor (coding delegate), run universe-d31aaf2c4916604f24a63c8a 2026-12-26",
+    "primary_sources": [
+     "https://www.espressif.com/en/news/ESP32-S3-BOX",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/README.md",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/hardware_overview/esp32_s3_box/hardware_overview_for_box.md",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/_static/_table/specs_for_box.md",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/_static/_table/ports.md",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/getting_started.md",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/firmware_update.md",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/hardware/esp32_s3_box_v2.5/schematic/SCH_ESP32-S3-BOX_V2.5_20211011.pdf"
+    ],
+    "expected_ids": [
+     "esp32-s3-box"
+    ],
+    "notes": "The original ESP32-S3-BOX (mainboard v2.5, End of Life per the esp-box README), pioarduino board esp32s3box. Siblings kept distinct: ESP32-S3-BOX-Lite (no touch panel, no Dock, own specs_for_lite table and MB v1.1 schematic), ESP32-S3-BOX-3 and ESP32-S3-BOX-3B (the active successor with its own hardware overview and V1.0 schematics). Mainboard schematic shows U4 ESP32-S3-WROOM-1 with USB D-/D+ on GPIO19/GPIO20 (native USB Serial/JTAG).",
+    "identity_verified": true,
+    "term_key": "espressif esp32 s3 box"
+   }
   }
  }
 }
