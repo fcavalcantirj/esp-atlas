@@ -1,0 +1,70 @@
+{
+ "calls": 6,
+ "errors": 0,
+ "fetched": "2026-12-25",
+ "notes": [],
+ "ref": "main",
+ "repo": "B0z0dcl0wn/SignalSweep",
+ "resolved": {
+  "boards": [],
+  "socs": [
+   "esp32-c5",
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "SignalSweep",
+   "c5-signalsweep",
+   "signalsweep"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "c5-signalsweep.bin",
+    "release": "v0.14.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "c5-signalsweep",
+   "url": "https://github.com/B0z0dcl0wn/SignalSweep/releases/download/v0.14.0/c5-signalsweep.bin"
+  },
+  {
+   "extra": {
+    "asset": "signalsweep.bin",
+    "release": "v0.14.0"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "signalsweep",
+   "url": "https://github.com/B0z0dcl0wn/SignalSweep/releases/download/v0.14.0/signalsweep.bin"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32-S3",
+    "release": "v0.14.0"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "SignalSweep",
+   "url": "https://github.com/B0z0dcl0wn/SignalSweep/releases/download/v0.14.0/manifest.json"
+  },
+  {
+   "extra": {
+    "chipFamily": "ESP32-C5",
+    "release": "v0.14.0"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-c5",
+   "token": "SignalSweep",
+   "url": "https://github.com/B0z0dcl0wn/SignalSweep/releases/download/v0.14.0/manifest.json"
+  }
+ ]
+}
