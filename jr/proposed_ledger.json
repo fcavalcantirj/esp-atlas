@@ -11154,7 +11154,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-26T01:00:59.791090+00:00"
+      "timestamp": "2026-12-26T02:00:59.649616+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -12377,13 +12377,12 @@
       "timestamp": "2026-12-11T16:00:59.462641+00:00"
     },
     "esp32-robot-brain": {
-      "expired_at": "2026-12-25T14:00:59.948302+00:00",
-      "expires": "2026-12-25T14:00:39.942222+00:00",
+      "expires": "2027-01-25T02:00:59.649616+00:00",
       "id": "esp32-robot-brain",
       "pr_ref": null,
       "repo": "artrobin-cn/esp32-robot-brain",
-      "status": "expired",
-      "timestamp": "2026-11-25T14:00:39.942222+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-26T02:00:59.649616+00:00"
     },
     "esp32-rtc-ntp": {
       "expires": "2027-01-16T05:00:59.558655+00:00",
@@ -20051,14 +20050,13 @@
       "timestamp": "2026-12-25T06:01:00.277836+00:00"
     },
     "launcher-1897200000000000571": {
-      "expired_at": "2026-12-26T01:00:59.791090+00:00",
-      "expires": "2026-12-26T01:00:59.650418+00:00",
+      "expires": "2027-01-02T02:00:59.649616+00:00",
       "id": "launcher-1897200000000000571",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'm5stampclaw user:tranquocnhat94'",
       "repo": "launcher:1897200000000000571",
-      "status": "expired",
-      "timestamp": "2026-12-19T01:00:59.650418+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-26T02:00:59.649616+00:00"
     },
     "launcher-1897200000000000577": {
       "expires": "2027-01-02T01:00:59.791090+00:00",
@@ -20178,14 +20176,13 @@
       "timestamp": "2026-12-19T16:00:59.800180+00:00"
     },
     "launcher-1897200000000000651": {
-      "expired_at": "2026-12-26T01:00:59.791090+00:00",
-      "expires": "2026-12-26T01:00:59.650418+00:00",
+      "expires": "2027-01-02T02:00:59.649616+00:00",
       "id": "launcher-1897200000000000651",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'ntrip client user:mikesutton'",
       "repo": "launcher:1897200000000000651",
-      "status": "expired",
-      "timestamp": "2026-12-19T01:00:59.650418+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-26T02:00:59.649616+00:00"
     },
     "launcher-1897200000000000652": {
       "expires": "2027-02-26T01:00:34.210679+00:00",
@@ -22206,14 +22203,13 @@
       "timestamp": "2026-12-25T16:00:59.689330+00:00"
     },
     "launcher-1897200000000002078": {
-      "expired_at": "2026-12-25T23:01:01.967293+00:00",
-      "expires": "2026-12-25T23:00:59.637658+00:00",
+      "expires": "2027-01-02T02:00:59.649616+00:00",
       "id": "launcher-1897200000000002078",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'novelreader user:hookby'",
       "repo": "launcher:1897200000000002078",
-      "status": "expired",
-      "timestamp": "2026-12-18T23:00:59.637658+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-26T02:00:59.649616+00:00"
     },
     "launcher-1897200000000002095": {
       "expires": "2027-01-01T03:01:00.294750+00:00",
@@ -23810,14 +23806,13 @@
       "timestamp": "2026-12-25T07:00:59.859314+00:00"
     },
     "launcher-1897200000000003424": {
-      "expired_at": "2026-12-26T01:00:59.791090+00:00",
-      "expires": "2026-12-26T01:00:59.650418+00:00",
+      "expires": "2027-01-02T02:00:59.649616+00:00",
       "id": "launcher-1897200000000003424",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'evan user:evan-me'",
       "repo": "launcher:1897200000000003424",
-      "status": "expired",
-      "timestamp": "2026-12-19T01:00:59.650418+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-26T02:00:59.649616+00:00"
     },
     "launcher-1897200000000003427": {
       "expires": "2027-02-26T00:00:33.314981+00:00",
@@ -40364,14 +40359,13 @@
       "timestamp": "2026-12-19T19:01:00.259246+00:00"
     },
     "repo-note:asmsaifs/ticwatch2-revive": {
-      "expired_at": "2026-12-25T14:00:59.948302+00:00",
-      "expires": "2026-12-25T14:00:39.942222+00:00",
+      "expires": "2027-01-25T02:00:59.649616+00:00",
       "id": "repo-note:asmsaifs/ticwatch2-revive",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "asmsaifs/ticwatch2-revive",
-      "status": "expired",
-      "timestamp": "2026-11-25T14:00:39.942222+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-26T02:00:59.649616+00:00"
     },
     "repo-note:asuka02eva/esp-aichat": {
       "expires": "2027-01-19T05:00:59.740107+00:00",
@@ -40793,12 +40787,13 @@
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "repo-note:benv-b/esp32drop": {
+      "expired_at": "2026-12-26T02:00:59.649616+00:00",
       "expires": "2026-12-26T02:00:33.267631+00:00",
       "id": "repo-note:benv-b/esp32drop",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "benv-b/esp32drop",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "repo-note:bertrand-sifre/zigbee-pressure-sensor": {
@@ -44650,12 +44645,13 @@
       "timestamp": "2026-12-19T14:00:59.718303+00:00"
     },
     "repo-note:haqqscripter/esp32-c5-cam_hardware": {
+      "expired_at": "2026-12-26T02:00:59.649616+00:00",
       "expires": "2026-12-26T02:00:33.267631+00:00",
       "id": "repo-note:haqqscripter/esp32-c5-cam_hardware",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "haqqscripter/esp32-c5-cam_hardware",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "repo-note:haqqscripter/esp_cam_io_parl": {
@@ -45414,12 +45410,13 @@
       "timestamp": "2026-11-29T02:00:33.971324+00:00"
     },
     "repo-note:implferris/iot-book": {
+      "expired_at": "2026-12-26T02:00:59.649616+00:00",
       "expires": "2026-12-26T02:00:33.267631+00:00",
       "id": "repo-note:implferris/iot-book",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "implferris/iot-book",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "repo-note:impulseadventure/guislice": {
@@ -46116,14 +46113,13 @@
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "repo-note:joseba-rodriguez/elver-humanoid": {
-      "expired_at": "2026-12-25T14:00:59.948302+00:00",
-      "expires": "2026-12-25T14:00:39.942222+00:00",
+      "expires": "2027-01-25T02:00:59.649616+00:00",
       "id": "repo-note:joseba-rodriguez/elver-humanoid",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "joseba-rodriguez/elver-humanoid",
-      "status": "expired",
-      "timestamp": "2026-11-25T14:00:39.942222+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-26T02:00:59.649616+00:00"
     },
     "repo-note:josephhewitt/wardriver_rev3": {
       "expires": "2026-12-28T13:00:33.136329+00:00",
@@ -46300,12 +46296,13 @@
       "timestamp": "2026-12-15T15:00:59.439353+00:00"
     },
     "repo-note:kaboom748/esp-analogradio": {
+      "expired_at": "2026-12-26T02:00:59.649616+00:00",
       "expires": "2026-12-26T02:00:33.267631+00:00",
       "id": "repo-note:kaboom748/esp-analogradio",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "kaboom748/esp-analogradio",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "repo-note:kaboom748/esp-analogtv": {
@@ -50191,12 +50188,13 @@
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
     },
     "repo-note:oshri-almog/esp32c5-wireshark-sniffer": {
+      "expired_at": "2026-12-26T02:00:59.649616+00:00",
       "expires": "2026-12-26T02:00:33.267631+00:00",
       "id": "repo-note:oshri-almog/esp32c5-wireshark-sniffer",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "oshri-almog/esp32c5-wireshark-sniffer",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "repo-note:oshri-almog/halowrouter": {
@@ -50227,12 +50225,13 @@
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "repo-note:osptek/esp32-p4c5-core-board": {
+      "expired_at": "2026-12-26T02:00:59.649616+00:00",
       "expires": "2026-12-26T02:00:33.267631+00:00",
       "id": "repo-note:osptek/esp32-p4c5-core-board",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "osptek/esp32-p4c5-core-board",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "repo-note:osptek/module-esp32p4c5": {
@@ -52409,12 +52408,13 @@
       "timestamp": "2026-12-01T19:00:34.150670+00:00"
     },
     "repo-note:sd1471123/esp32-chinaremoteid_scan_sim": {
+      "expired_at": "2026-12-26T02:00:59.649616+00:00",
       "expires": "2026-12-26T02:00:33.267631+00:00",
       "id": "repo-note:sd1471123/esp32-chinaremoteid_scan_sim",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sd1471123/esp32-chinaremoteid_scan_sim",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "repo-note:sd1471123/esp32c5-sdr-rid-dualboot": {
@@ -52834,12 +52834,13 @@
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
     "repo-note:simondo/unsure-hub": {
+      "expired_at": "2026-12-26T02:00:59.649616+00:00",
       "expires": "2026-12-26T02:00:33.267631+00:00",
       "id": "repo-note:simondo/unsure-hub",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "simondo/unsure-hub",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "repo-note:simonroedig/rememory": {
@@ -56289,12 +56290,13 @@
       "timestamp": "2026-12-04T22:00:59.976323+00:00"
     },
     "repo-note:ye-shaiyoe/monitoring_esp32c5_realtime": {
+      "expired_at": "2026-12-26T02:00:59.649616+00:00",
       "expires": "2026-12-26T02:00:33.267631+00:00",
       "id": "repo-note:ye-shaiyoe/monitoring_esp32c5_realtime",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ye-shaiyoe/monitoring_esp32c5_realtime",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-26T02:00:33.267631+00:00"
     },
     "repo-note:yeraze/meshmonitor": {
@@ -58068,7 +58070,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-26T01:00:59.791090+00:00"
+      "timestamp": "2026-12-26T02:00:59.649616+00:00"
     },
     "securegen": {
       "id": "securegen",
