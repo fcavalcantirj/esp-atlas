@@ -46,6 +46,12 @@ notes:
 getting_started: https://docs.m5stack.com/en/core/Cardputer
 images:
   photo: https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/481/K132-main-pictures_01.jpg
+download_mode:
+  mode: manual
+  steps: Set the side power switch on the Cardputer to the OFF position. Before powering
+    on, press and hold the G0 button while connecting the device to a computer via
+    a USB Type-C data cable. Release the button after the device is powered on; the
+    device enters download mode
 sources:
 - field: '*'
   url: https://docs.m5stack.com/en/core/Cardputer
@@ -68,6 +74,9 @@ sources:
 - field: images
   url: https://docs.m5stack.com/en/core/Cardputer
   verified: '2026-09-11'
+- field: download_mode
+  url: https://docs.m5stack.com/en/core/Cardputer
+  verified: '2026-12-26'
 ---
 
 # Cardputer
