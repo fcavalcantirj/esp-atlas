@@ -55,9 +55,6 @@ download_mode:
     the Boot/Reset sequence is the fallback, and Reset must be pressed after flashing
     to run the new firmware
 usb_serial: native-usb-serial-jtag
-getting_started: https://github.com/espressif/esp-box/blob/v0.5.0/docs/getting_started.md
-images:
-  photo: https://raw.githubusercontent.com/espressif/esp-box/v0.5.0/docs/_static/esp32_s3_box.png
 sources:
 - field: '*'
   url: https://github.com/espressif/esp-box/blob/v0.5.0/docs/_static/_table/specs_for_box.md
@@ -89,11 +86,17 @@ sources:
 - field: usb
   url: https://github.com/espressif/esp-box/blob/v0.5.0/hardware/esp32_s3_box_v2.5/schematic/SCH_ESP32-S3-BOX_V2.5_20211011.pdf
   verified: '2026-12-26'
+- field: usb
+  url: https://github.com/espressif/esp-box/blob/v0.5.0/docs/firmware_update.md
+  verified: '2026-12-26'
 - field: display
   url: https://github.com/espressif/esp-box/blob/v0.5.0/docs/_static/_table/specs_for_box.md
   verified: '2026-12-26'
 - field: extras
   url: https://github.com/espressif/esp-box/blob/v0.5.0/docs/_static/_table/specs_for_box.md
+  verified: '2026-12-26'
+- field: extras
+  url: https://www.espressif.com/en/news/ESP32-S3-BOX
   verified: '2026-12-26'
 - field: notes
   url: https://github.com/espressif/esp-box/blob/v0.5.0/README.md
@@ -127,12 +130,6 @@ sources:
   verified: '2026-12-26'
 - field: usb_serial
   url: https://github.com/espressif/esp-box/blob/v0.5.0/docs/firmware_update.md
-  verified: '2026-12-26'
-- field: getting_started
-  url: https://github.com/espressif/esp-box/blob/master/README.md
-  verified: '2026-12-26'
-- field: images
-  url: https://github.com/espressif/esp-box/blob/v0.5.0/README.md
   verified: '2026-12-26'
 ---
 
