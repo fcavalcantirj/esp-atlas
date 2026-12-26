@@ -63,6 +63,10 @@ notes:
   V3.0'
 images:
   photo: https://lilygo.cc/cdn/shop/files/LILYGO-T-BEAM_10_3bb84be5-da09-4626-8b93-99be997d49b8.jpg
+download_mode:
+  mode: manual
+  steps: Ensure USB CDC On Boot is enabled. Hold the BOOT button and click RESET to
+    enter download mode
 sources:
 - field: '*'
   url: https://lilygo.cc/products/t-beam-supreme
@@ -109,6 +113,9 @@ sources:
 - field: images
   url: https://lilygo.cc/products/t-beam-supreme
   verified: '2026-12-05'
+- field: download_mode
+  url: https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/
+  verified: '2026-12-26'
 ---
 
 # T-Beam Supreme
