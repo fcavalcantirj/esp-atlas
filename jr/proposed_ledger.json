@@ -11194,7 +11194,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-26T21:01:00.010669+00:00"
+      "timestamp": "2026-12-26T22:00:59.851163+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -58386,7 +58386,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-26T21:01:00.010669+00:00"
+      "timestamp": "2026-12-26T22:00:59.851163+00:00"
     },
     "securegen": {
       "id": "securegen",
