@@ -10790,6 +10790,12 @@
       "timestamp": "2026-12-14T13:01:00.163032+00:00"
     },
     "esp32-bus-pirate": {
+      "aliases": [
+        {
+          "id": "esp32-bus-pirate",
+          "repo": "geo-tp/esp32-bit-pirate"
+        }
+      ],
       "expires": "2027-01-13T12:00:59.723216+00:00",
       "id": "esp32-bus-pirate",
       "pr_ref": null,
@@ -67224,6 +67230,7 @@
     "geo-tp/bitcoin-card-wallet": "bitcoin-card-wallet",
     "geo-tp/bluetooth-keyboard-mouse-emulator": "bluetooth-keyboard-mouse-emulator",
     "geo-tp/cardputer-game-station-emulators": "cardputer-game-station-emulators",
+    "geo-tp/esp32-bit-pirate": "esp32-bus-pirate",
     "geo-tp/esp32-bus-pirate": "esp32-bus-pirate",
     "geo-tp/esp32-usb-stick": "esp32-usb-stick",
     "geo-tp/m5-card-computer-i2c-scanner": "m5-card-computer-i2c-scanner",

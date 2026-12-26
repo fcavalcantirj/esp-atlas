@@ -1,7 +1,7 @@
 {
  "calls": 8,
  "errors": 0,
- "fetched": "2026-11-11",
+ "fetched": "2026-12-24",
  "notes": [],
  "ref": "pioarduino",
  "repo": "geo-tp/ESP32-Bit-Pirate",
@@ -9,8 +9,10 @@
   "boards": [
    "esp32-s3-devkitc-1",
    "heltec-wifi-lora-32-v3",
+   "heltec-wifi-lora-32-v4",
    "lilygo-t-display-s3",
    "m5cardputer",
+   "m5cardputer-adv",
    "m5stamp-s3",
    "um-pros3",
    "xiao-esp32s3"
@@ -19,234 +21,233 @@
    "esp32-s3"
   ],
   "unresolved": [
-   "bit_pirate_18_atom-lite-s3",
-   "bit_pirate_18_cardputer",
-   "bit_pirate_18_cardputer-adv",
-   "bit_pirate_18_heltec_wifi_lora_32_V4",
-   "bit_pirate_18_m5stack-stamps3",
-   "bit_pirate_18_m5stack-sticks3",
-   "bit_pirate_18_s3-devkit",
-   "bit_pirate_18_s3-devkit-n16-r8",
-   "bit_pirate_18_s3-supermini",
-   "bit_pirate_18_t-display-s3",
-   "bit_pirate_18_t-embed-s3",
-   "bit_pirate_18_t-embed-s3-cc1101",
-   "bit_pirate_18_t-embed-s3-cc1101plus",
-   "bit_pirate_18_um_pros3",
-   "bit_pirate_18_vision-master-t190",
-   "bit_pirate_18_waveshare-s3-geek",
-   "bit_pirate_18_xiao-esp32s3",
+   "bit_pirate_19_atom-lite-s3",
+   "bit_pirate_19_cardputer",
+   "bit_pirate_19_cardputer-adv",
+   "bit_pirate_19_heltec_wifi_lora_32_V4",
+   "bit_pirate_19_m5stack-stamps3",
+   "bit_pirate_19_m5stack-sticks3",
+   "bit_pirate_19_s3-devkit",
+   "bit_pirate_19_s3-devkit-n16-r8",
+   "bit_pirate_19_s3-supermini",
+   "bit_pirate_19_t-display-s3",
+   "bit_pirate_19_t-embed-s3",
+   "bit_pirate_19_t-embed-s3-cc1101",
+   "bit_pirate_19_t-embed-s3-cc1101plus",
+   "bit_pirate_19_um_pros3",
+   "bit_pirate_19_vision-master-t190",
+   "bit_pirate_19_waveshare-s3-geek",
+   "bit_pirate_19_xiao-esp32s3",
    "esp32-s3-devkitc-1",
    "esp32-s3-devkitc1-n16r2",
    "esp32-s3-devkitc1-n16r8",
-   "esp32-s3-fh4r2",
-   "m5stack-stamps3"
+   "esp32-s3-fh4r2"
   ]
  },
  "signals": [
   {
    "extra": {
-    "asset": "bit_pirate_18_atom-lite-s3.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_atom-lite-s3.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_atom-lite-s3",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_atom-lite-s3.bin"
+   "token": "bit_pirate_19_atom-lite-s3",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_atom-lite-s3.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_cardputer-adv.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_cardputer-adv.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_cardputer-adv",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_cardputer-adv.bin"
+   "token": "bit_pirate_19_cardputer-adv",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_cardputer-adv.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_cardputer.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_cardputer.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_cardputer",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_cardputer.bin"
+   "token": "bit_pirate_19_cardputer",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_cardputer.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_heltec_wifi_lora_32_V4.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_heltec_wifi_lora_32_V4.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_heltec_wifi_lora_32_V4",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_heltec_wifi_lora_32_V4.bin"
+   "token": "bit_pirate_19_heltec_wifi_lora_32_V4",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_heltec_wifi_lora_32_V4.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_m5stack-stamps3.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_m5stack-stamps3.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_m5stack-stamps3",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_m5stack-stamps3.bin"
+   "token": "bit_pirate_19_m5stack-stamps3",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_m5stack-stamps3.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_m5stack-sticks3.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_m5stack-sticks3.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_m5stack-sticks3",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_m5stack-sticks3.bin"
+   "token": "bit_pirate_19_m5stack-sticks3",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_m5stack-sticks3.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_s3-devkit-n16-r8.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_s3-devkit-n16-r8.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_s3-devkit-n16-r8",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_s3-devkit-n16-r8.bin"
+   "token": "bit_pirate_19_s3-devkit-n16-r8",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_s3-devkit-n16-r8.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_s3-devkit.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_s3-devkit.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_s3-devkit",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_s3-devkit.bin"
+   "token": "bit_pirate_19_s3-devkit",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_s3-devkit.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_s3-supermini.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_s3-supermini.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_s3-supermini",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_s3-supermini.bin"
+   "token": "bit_pirate_19_s3-supermini",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_s3-supermini.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_t-display-s3.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_t-display-s3.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_t-display-s3",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_t-display-s3.bin"
+   "token": "bit_pirate_19_t-display-s3",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_t-display-s3.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_t-embed-s3-cc1101.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_t-embed-s3-cc1101.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_t-embed-s3-cc1101",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_t-embed-s3-cc1101.bin"
+   "token": "bit_pirate_19_t-embed-s3-cc1101",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_t-embed-s3-cc1101.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_t-embed-s3-cc1101plus.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_t-embed-s3-cc1101plus.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_t-embed-s3-cc1101plus",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_t-embed-s3-cc1101plus.bin"
+   "token": "bit_pirate_19_t-embed-s3-cc1101plus",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_t-embed-s3-cc1101plus.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_t-embed-s3.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_t-embed-s3.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_t-embed-s3",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_t-embed-s3.bin"
+   "token": "bit_pirate_19_t-embed-s3",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_t-embed-s3.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_um_pros3.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_um_pros3.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_um_pros3",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_um_pros3.bin"
+   "token": "bit_pirate_19_um_pros3",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_um_pros3.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_vision-master-t190.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_vision-master-t190.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_vision-master-t190",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_vision-master-t190.bin"
+   "token": "bit_pirate_19_vision-master-t190",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_vision-master-t190.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_waveshare-s3-geek.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_waveshare-s3-geek.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_waveshare-s3-geek",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_waveshare-s3-geek.bin"
+   "token": "bit_pirate_19_waveshare-s3-geek",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_waveshare-s3-geek.bin"
   },
   {
    "extra": {
-    "asset": "bit_pirate_18_xiao-esp32s3.bin",
-    "release": "v1.8"
+    "asset": "bit_pirate_19_xiao-esp32s3.bin",
+    "release": "v1.9"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
-   "token": "bit_pirate_18_xiao-esp32s3",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.8/bit_pirate_18_xiao-esp32s3.bin"
+   "token": "bit_pirate_19_xiao-esp32s3",
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/releases/download/v1.9/bit_pirate_19_xiao-esp32s3.bin"
   },
   {
    "extra": {
@@ -284,11 +285,11 @@
     ]
    },
    "kind": "platformio",
-   "line": 282,
+   "line": 285,
    "rank": 2,
    "soc": null,
    "token": "m5stack-stamps3",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L282"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L285"
   },
   {
    "extra": {
@@ -296,11 +297,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 363,
+   "line": 369,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L363"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L369"
   },
   {
    "extra": {
@@ -308,11 +309,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 446,
+   "line": 454,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L446"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L454"
   },
   {
    "extra": {
@@ -320,11 +321,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 522,
+   "line": 530,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc1-n16r8",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L522"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L530"
   },
   {
    "extra": {
@@ -332,11 +333,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 600,
+   "line": 608,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-fh4r2",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L600"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L608"
   },
   {
    "extra": {
@@ -344,11 +345,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 679,
+   "line": 687,
    "rank": 2,
    "soc": null,
    "token": "m5stack-stamps3",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L679"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L687"
   },
   {
    "extra": {
@@ -356,11 +357,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 756,
+   "line": 764,
    "rank": 2,
    "soc": null,
    "token": "m5stack-stamps3",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L756"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L764"
   },
   {
    "extra": {
@@ -368,11 +369,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 833,
+   "line": 841,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc1-n16r8",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L833"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L841"
   },
   {
    "extra": {
@@ -380,11 +381,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 914,
+   "line": 922,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc1-n16r2",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L914"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L922"
   },
   {
    "extra": {
@@ -392,11 +393,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 995,
+   "line": 1003,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L995"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1003"
   },
   {
    "extra": {
@@ -404,11 +405,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1080,
+   "line": 1088,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1080"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1088"
   },
   {
    "extra": {
@@ -416,11 +417,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1080,
+   "line": 1088,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1080"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1088"
   },
   {
    "extra": {
@@ -428,11 +429,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1195,
+   "line": 1203,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1195"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1203"
   },
   {
    "extra": {
@@ -440,11 +441,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1271,
+   "line": 1279,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc1-n16r8",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1271"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1279"
   },
   {
    "extra": {
@@ -452,11 +453,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1351,
+   "line": 1359,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc1-n16r2",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1351"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1359"
   },
   {
    "extra": {
@@ -464,11 +465,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1439,
+   "line": 1447,
    "rank": 2,
    "soc": null,
    "token": "heltec_wifi_lora_32_V3",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1439"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1447"
   },
   {
    "extra": {
@@ -476,11 +477,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1515,
+   "line": 1523,
    "rank": 2,
    "soc": null,
    "token": "um_pros3",
-   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1515"
+   "url": "https://github.com/geo-tp/ESP32-Bit-Pirate/blob/pioarduino/platformio.ini#L1523"
   }
  ]
 }

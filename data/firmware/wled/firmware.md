@@ -11,6 +11,7 @@ socs:
 - esp32-c3
 - esp32-c5
 - esp32-c6
+- esp32-p4
 - esp32-s2
 - esp32-s3
 distribution:
@@ -69,6 +70,9 @@ sources:
 - field: logo
   url: "https://github.com/wled/WLED/blob/59e46f915304637a1a63438cb9c91c4dcd1666bd/readme.md"
   verified: '2026-11-30'
+- field: socs
+  url: https://github.com/wled/WLED/blob/main/platformio.ini#L569
+  verified: '2026-12-24'
 summary: "WLED is a fast, feature\u2011rich firmware for ESP32 microcontrollers that\
   \ controls addressable LEDs\u2014from simple strips to large 2D matrices and HUB75\
   \ panels\u2014offering hundreds of built\u2011in effects, segment control, and extensive\

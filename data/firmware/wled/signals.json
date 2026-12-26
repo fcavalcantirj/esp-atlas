@@ -1,23 +1,26 @@
 {
  "calls": 12,
  "errors": 0,
- "fetched": "2026-11-11",
+ "fetched": "2026-12-24",
  "notes": [],
  "ref": "main",
  "repo": "wled/WLED",
  "resolved": {
   "boards": [
+   "analoglamb-maple-eye-esp32-s3",
    "esp32-c3-devkitm-1",
    "esp32-c5-devkitc-1",
    "esp32-c6-devkitc-1",
    "esp32-c6-devkitm-1",
    "esp32-s3-devkitc-1",
+   "freenove-esp32-wrover",
    "lolin-s2-mini",
    "lolin-s3-mini"
   ],
   "socs": [
    "esp32",
    "esp32-c3",
+   "esp32-p4",
    "esp32-s2",
    "esp32-s3"
   ],
@@ -44,7 +47,6 @@
    "ESP32_Ethernet",
    "ESP32_HUB75",
    "ESP32_HUB75_forum_pinout",
-   "ESP32_WROVER",
    "ESP8266",
    "ESP8266_160",
    "ESP8266_compat",
@@ -54,7 +56,6 @@
    "esp32-poe",
    "esp32-s3-devkitc-1",
    "esp32dev",
-   "esp32s3camlcd",
    "esp_wroom_02",
    "lilygo-t7-s3",
    "nodemcuv2",
@@ -464,11 +465,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 520,
+   "line": 487,
    "rank": 2,
    "soc": null,
    "token": "esp32-c6-devkitc-1",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L520"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L487"
   },
   {
    "extra": {
@@ -476,11 +477,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 545,
+   "line": 512,
    "rank": 2,
    "soc": null,
    "token": "esp32-c6-devkitm-1",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L545"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L512"
   },
   {
    "extra": {
@@ -488,11 +489,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 557,
+   "line": 524,
    "rank": 2,
    "soc": null,
    "token": "esp32-c5-devkitc-1",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L557"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L524"
   },
   {
    "extra": {
@@ -500,11 +501,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 576,
+   "line": 543,
    "rank": 2,
    "soc": null,
    "token": "esp32-c5-devkitc1-n8r4",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L576"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L543"
   },
   {
    "extra": {
@@ -512,11 +513,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 602,
+   "line": 569,
    "rank": 2,
    "soc": null,
    "token": "esp32-p4-evboard",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L602"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L569"
   },
   {
    "extra": {
@@ -524,11 +525,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 623,
+   "line": 590,
    "rank": 2,
    "soc": null,
    "token": "esp32-p4-evboard",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L623"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L590"
   },
   {
    "extra": {
@@ -536,11 +537,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 643,
+   "line": 610,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L643"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L610"
   },
   {
    "extra": {
@@ -548,11 +549,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 643,
+   "line": 610,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L643"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L610"
   },
   {
    "extra": {
@@ -560,11 +561,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 643,
+   "line": 610,
    "rank": 2,
    "soc": null,
    "token": "nodemcuv2",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L643"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L610"
   },
   {
    "extra": {
@@ -572,11 +573,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 668,
+   "line": 635,
    "rank": 2,
    "soc": null,
    "token": "esp_wroom_02",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L668"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L635"
   },
   {
    "extra": {
@@ -584,11 +585,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 668,
+   "line": 635,
    "rank": 2,
    "soc": null,
    "token": "esp_wroom_02",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L668"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L635"
   },
   {
    "extra": {
@@ -596,11 +597,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 668,
+   "line": 635,
    "rank": 2,
    "soc": null,
    "token": "esp_wroom_02",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L668"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L635"
   },
   {
    "extra": {
@@ -608,11 +609,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 698,
+   "line": 664,
    "rank": 2,
    "soc": null,
    "token": "esp_wroom_02",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L698"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L664"
   },
   {
    "extra": {
@@ -620,11 +621,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 725,
+   "line": 691,
    "rank": 2,
    "soc": null,
    "token": "esp01_1m",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L725"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L691"
   },
   {
    "extra": {
@@ -632,11 +633,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 725,
+   "line": 691,
    "rank": 2,
    "soc": null,
    "token": "esp01_1m",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L725"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L691"
   },
   {
    "extra": {
@@ -644,23 +645,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 725,
+   "line": 691,
    "rank": 2,
    "soc": null,
    "token": "esp01_1m",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L725"
-  },
-  {
-   "extra": {
-    "env": "esp32dev_V4",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 755,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32dev",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L755"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L691"
   },
   {
    "extra": {
@@ -668,11 +657,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 771,
+   "line": 717,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L771"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L717"
   },
   {
    "extra": {
@@ -680,11 +669,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 771,
+   "line": 717,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L771"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L717"
   },
   {
    "extra": {
@@ -692,11 +681,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 805,
+   "line": 750,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L805"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L750"
   },
   {
    "extra": {
@@ -704,23 +693,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 821,
+   "line": 766,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L821"
-  },
-  {
-   "extra": {
-    "env": "esp32_eth_V4",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 839,
-   "rank": 2,
-   "soc": null,
-   "token": "esp32-poe",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L839"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L766"
   },
   {
    "extra": {
@@ -728,11 +705,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 855,
+   "line": 784,
    "rank": 2,
    "soc": null,
    "token": "esp32-poe",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L855"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L784"
   },
   {
    "extra": {
@@ -740,11 +717,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 874,
+   "line": 803,
    "rank": 2,
    "soc": null,
    "token": "ttgo-t7-v14-mini32",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L874"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L803"
   },
   {
    "extra": {
@@ -752,11 +729,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 888,
+   "line": 817,
    "rank": 2,
    "soc": null,
    "token": "esp32-c3-devkitm-1",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L888"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L817"
   },
   {
    "extra": {
@@ -764,11 +741,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 888,
+   "line": 817,
    "rank": 2,
    "soc": null,
    "token": "esp32-c3-devkitm-1",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L888"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L817"
   },
   {
    "extra": {
@@ -776,11 +753,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 908,
+   "line": 838,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L908"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L838"
   },
   {
    "extra": {
@@ -788,11 +765,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 931,
+   "line": 861,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L931"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L861"
   },
   {
    "extra": {
@@ -800,11 +777,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 931,
+   "line": 861,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L931"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L861"
   },
   {
    "extra": {
@@ -812,11 +789,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 964,
+   "line": 891,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L964"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L891"
   },
   {
    "extra": {
@@ -824,11 +801,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 978,
+   "line": 905,
    "rank": 2,
    "soc": null,
    "token": "esp32s3camlcd",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L978"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L905"
   },
   {
    "extra": {
@@ -836,11 +813,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 978,
+   "line": 905,
    "rank": 2,
    "soc": null,
    "token": "esp32s3camlcd",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L978"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L905"
   },
   {
    "extra": {
@@ -848,11 +825,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1018,
+   "line": 938,
    "rank": 2,
    "soc": null,
    "token": "lolin_s3_mini",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L1018"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L938"
   },
   {
    "extra": {
@@ -860,11 +837,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1036,
+   "line": 956,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L1036"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L956"
   },
   {
    "extra": {
@@ -872,11 +849,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1050,
+   "line": 970,
    "rank": 2,
    "soc": null,
    "token": "lolin_s2_mini",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L1050"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L970"
   },
   {
    "extra": {
@@ -884,11 +861,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 771,
+   "line": 717,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L771"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L717"
   },
   {
    "extra": {
@@ -896,11 +873,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 623,
+   "line": 590,
    "rank": 2,
    "soc": null,
    "token": "esp32-p4-evboard",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L623"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L590"
   },
   {
    "extra": {
@@ -908,11 +885,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 771,
+   "line": 717,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L771"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L717"
   },
   {
    "extra": {
@@ -920,11 +897,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 771,
+   "line": 717,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L771"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L717"
   },
   {
    "extra": {
@@ -932,11 +909,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 931,
+   "line": 861,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L931"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L861"
   },
   {
    "extra": {
@@ -944,11 +921,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1151,
+   "line": 1073,
    "rank": 2,
    "soc": null,
    "token": "adafruit_matrixportal_esp32s3_wled",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L1151"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L1073"
   },
   {
    "extra": {
@@ -956,11 +933,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 978,
+   "line": 905,
    "rank": 2,
    "soc": null,
    "token": "esp32s3camlcd",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L978"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L905"
   },
   {
    "extra": {
@@ -968,11 +945,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 1185,
+   "line": 1107,
    "rank": 2,
    "soc": null,
    "token": "lilygo-t7-s3",
-   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L1185"
+   "url": "https://github.com/wled/WLED/blob/main/platformio.ini#L1107"
   }
  ]
 }
