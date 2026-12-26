@@ -88,7 +88,9 @@
    `[wiki, wiki, T_BEAM_SUPREME]`. Its comment should say the second wiki entry is `dimensions_mm`.
    This is a `ci-fix:` on the PR, or part of the human's merge, because a `conflict:` heal changes
    nothing beyond the resolution. The expectation stays exact.
-3. Rerun `jr-tests` on that head. The node must pass there, not be skipped.
+3. Rerun `jr-tests` on that head. The node must pass there, not be skipped, on the same runner image
+   as red run 51630527533 (its `jr-tests` job log: `Image: ubuntu-26.04`, `Version: 20261214.36.1`).
+   A pass on another image does not close this incident.
 
 The PR's `sources-live` check was also red in run 51630527533. That check is not part of this
 incident.
