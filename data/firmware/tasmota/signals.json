@@ -1,7 +1,7 @@
 {
  "calls": 12,
  "errors": 0,
- "fetched": "2026-12-19",
+ "fetched": "2026-12-26",
  "notes": [],
  "ref": "development",
  "repo": "arendst/Tasmota",
@@ -3398,6 +3398,18 @@
   {
    "extra": {
     "env": "tasmota32-zbbrdgpro",
+    "file": "platformio_tasmota_env32.ini"
+   },
+   "kind": "platformio",
+   "line": 8,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/arendst/Tasmota/blob/development/platformio_tasmota_env32.ini#L8"
+  },
+  {
+   "extra": {
+    "env": "tasmota32-donglemax",
     "file": "platformio_tasmota_env32.ini"
    },
    "kind": "platformio",

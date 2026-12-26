@@ -302,7 +302,7 @@
     },
     "elecrow-crowpanel-esp32-s3-579-epaper": {
       "board": "elecrow-crowpanel-esp32-s3-579-epaper",
-      "expires": "2026-12-26T20:01:00.918455+00:00",
+      "expires": "2027-01-02T22:00:59.851163+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -315,7 +315,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-19T20:01:00.918455+00:00",
+      "timestamp": "2026-12-26T22:00:59.851163+00:00",
       "url": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_5.79-inch_HMI_Display.html"
     },
     "esp32-s3-box": {
@@ -1165,7 +1165,7 @@
     },
     "xiao-esp32c3": {
       "board": "xiao-esp32c3",
-      "expires": "2026-12-26T21:00:59.624176+00:00",
+      "expires": "2027-01-02T22:00:59.851163+00:00",
       "field_reasons": {
         "usb_serial": {
           "boards_txt": "no_pattern_match",
@@ -1174,7 +1174,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-19T21:00:59.624176+00:00",
+      "timestamp": "2026-12-26T22:00:59.851163+00:00",
       "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/"
     },
     "xiao-esp32c5": {
