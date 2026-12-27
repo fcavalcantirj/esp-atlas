@@ -4785,10 +4785,12 @@
   "fix-00be1fbf1dbbec390887b10e": {
    "term": "quote fix lilygo-t-watch-s3",
    "source": "quote_check",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-27",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3227"
+   ],
    "snapshot": "docs/demand/quote-report.json",
    "quote": {
     "record": "data/boards/lilygo/lilygo-t-watch-s3/board.md",
