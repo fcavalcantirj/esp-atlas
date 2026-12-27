@@ -4825,10 +4825,12 @@
   "universe-30465e7b8c07c9bbda27f6d2": {
    "term": "Espressif ESP32-S3-USB-OTG",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-27",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3230"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
