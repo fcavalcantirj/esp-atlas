@@ -6427,11 +6427,13 @@
    "key": "universe-30465e7b8c07c9bbda27f6d2",
    "branch": "jr/research-universe-30465e7b8c07c9bbda27f6d2",
    "term": "Espressif ESP32-S3-USB-OTG",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-27",
    "source": "board_universe",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3230"
+   ],
    "universe": {
     "lead": {
      "source_key": "pioarduino:esp32s3usbotg",
@@ -6496,7 +6498,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-27",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3230"
   }
  ]
 }
