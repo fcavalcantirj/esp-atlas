@@ -11211,7 +11211,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-27T19:01:00.396351+00:00"
+      "timestamp": "2026-12-27T20:00:59.731123+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -13160,13 +13160,12 @@
       "timestamp": "2026-12-14T07:01:01.193880+00:00"
     },
     "esp32-winkeyer": {
-      "expired_at": "2026-12-27T06:00:59.914342+00:00",
-      "expires": "2026-12-27T06:00:33.568785+00:00",
+      "expires": "2027-01-26T20:00:59.731123+00:00",
       "id": "esp32-winkeyer",
       "pr_ref": null,
       "repo": "jtroyer76/esp32_winkeyer",
-      "status": "expired",
-      "timestamp": "2026-11-27T06:00:33.568785+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-27T20:00:59.731123+00:00"
     },
     "esp32aprs-lora": {
       "expires": "2027-01-13T10:01:02.595331+00:00",
@@ -33776,13 +33775,12 @@
       "timestamp": "2026-12-15T08:01:00.070145+00:00"
     },
     "miniminal-web-flasher": {
-      "expired_at": "2026-12-27T06:00:59.914342+00:00",
-      "expires": "2026-12-27T06:00:33.568785+00:00",
+      "expires": "2027-01-26T20:00:59.731123+00:00",
       "id": "miniminal-web-flasher",
       "pr_ref": null,
       "repo": "perrymitchell/miniminal-web-flasher",
-      "status": "expired",
-      "timestamp": "2026-11-27T06:00:33.568785+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-27T20:00:59.731123+00:00"
     },
     "minipillscale": {
       "expires": "2027-01-14T21:01:00.006192+00:00",
@@ -58733,7 +58731,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-27T19:01:00.396351+00:00"
+      "timestamp": "2026-12-27T20:00:59.731123+00:00"
     },
     "securegen": {
       "id": "securegen",

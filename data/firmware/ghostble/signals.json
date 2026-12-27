@@ -1,7 +1,7 @@
 {
  "calls": 5,
  "errors": 0,
- "fetched": "2026-11-11",
+ "fetched": "2026-12-27",
  "notes": [],
  "ref": "main",
  "repo": "SmonSE/GhostBLE",
@@ -20,27 +20,27 @@
  "signals": [
   {
    "extra": {
-    "asset": "GhostBLE-Cardputer-v1.5.0.bin",
-    "release": "v1.5.0"
+    "asset": "GhostBLE-Cardputer-v1.5.3.bin",
+    "release": "v1.5.3"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "Cardputer",
-   "url": "https://github.com/SmonSE/GhostBLE/releases/download/v1.5.0/GhostBLE-Cardputer-v1.5.0.bin"
+   "url": "https://github.com/SmonSE/GhostBLE/releases/download/v1.5.3/GhostBLE-Cardputer-v1.5.3.bin"
   },
   {
    "extra": {
-    "asset": "GhostBLE-StickS3-v1.5.0.bin",
-    "release": "v1.5.0"
+    "asset": "GhostBLE-StickS3-v1.5.3.bin",
+    "release": "v1.5.3"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "StickS3",
-   "url": "https://github.com/SmonSE/GhostBLE/releases/download/v1.5.0/GhostBLE-StickS3-v1.5.0.bin"
+   "url": "https://github.com/SmonSE/GhostBLE/releases/download/v1.5.3/GhostBLE-StickS3-v1.5.3.bin"
   },
   {
    "extra": {
@@ -66,11 +66,11 @@
     ]
    },
    "kind": "platformio",
-   "line": 27,
+   "line": 25,
    "rank": 2,
    "soc": null,
    "token": "m5stack-stamps3",
-   "url": "https://github.com/SmonSE/GhostBLE/blob/main/platformio.ini#L27"
+   "url": "https://github.com/SmonSE/GhostBLE/blob/main/platformio.ini#L25"
   }
  ]
 }
