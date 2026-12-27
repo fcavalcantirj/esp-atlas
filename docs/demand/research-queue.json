@@ -4872,6 +4872,60 @@
     "identity_verified": true,
     "term_key": "espressif esp32 s3 usb otg"
    }
+  },
+  "resolver-ec351679d206ce6166195ecc": {
+   "term": "resolver dfrobot download_mode",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-26",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3228"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "dfrobot",
+    "field": "download_mode",
+    "missing": 7,
+    "records": 7,
+    "boards": [
+     "beetle-esp32-c3",
+     "beetle-esp32-c6",
+     "firebeetle-2-esp32-c6",
+     "firebeetle-2-esp32-e",
+     "firebeetle-2-esp32-s3",
+     "firebeetle-esp32",
+     "romeo-esp32-s3"
+    ],
+    "report_date": "2026-12-26"
+   },
+   "validation": {
+    "verified_on": "2026-12-27",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "jr-demand-executor (coding delegate) run resolver-ec351679d206ce6166195ecc 2026-12-27",
+    "primary_sources": [
+     "https://wiki.dfrobot.com/dfr0868/",
+     "https://wiki.dfrobot.com/dfr1117/",
+     "https://wiki.dfrobot.com/dfr1075/",
+     "https://wiki.dfrobot.com/dfr0654/",
+     "https://wiki.dfrobot.com/dfr0975",
+     "https://wiki.dfrobot.com/dfr0478/",
+     "https://wiki.dfrobot.com/dfr0994"
+    ],
+    "expected_ids": [
+     "beetle-esp32-c3",
+     "beetle-esp32-c6",
+     "firebeetle-2-esp32-c6",
+     "firebeetle-2-esp32-e",
+     "firebeetle-2-esp32-s3",
+     "firebeetle-esp32",
+     "romeo-esp32-s3"
+    ],
+    "notes": "dfrobot x download_mode extractor (jr/vendor_extractors/dfrobot.py) over the wiki page each board cites for '*': quotes the one 'How to solve' resolution of the FAQ burning-error entry when it holds BOOT through a reset and says it is to burn. Grounds 3 of the 7 on the fixtures: firebeetle-2-esp32-c6 (dfr1075), firebeetle-2-esp32-s3 (dfr0975), romeo-esp32-s3 (dfr0994). Omitted, cite-or-omit: beetle-esp32-c3 (dfr0868, one resolution per board revision V1.0.0/V2.0.0), beetle-esp32-c6 (dfr1117) and firebeetle-2-esp32-e (dfr0654) (no burning FAQ entry), firebeetle-esp32 (dfr0478, no FAQ).",
+    "identity_verified": true,
+    "term_key": "resolver dfrobot download mode"
+   }
   }
  }
 }
