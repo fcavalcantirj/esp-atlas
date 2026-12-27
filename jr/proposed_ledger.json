@@ -11194,7 +11194,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-27T03:01:00.039981+00:00"
+      "timestamp": "2026-12-27T04:00:59.730472+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -40225,12 +40225,13 @@
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "repo-note:anindo7/arduino_projects": {
+      "expired_at": "2026-12-27T04:00:59.730472+00:00",
       "expires": "2026-12-27T04:00:33.280906+00:00",
       "id": "repo-note:anindo7/arduino_projects",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "anindo7/arduino_projects",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
     "repo-note:anjinmeili/matrixprism": {
@@ -41562,12 +41563,13 @@
       "timestamp": "2026-12-12T00:00:59.741466+00:00"
     },
     "repo-note:cartufer/egbert": {
+      "expired_at": "2026-12-27T04:00:59.730472+00:00",
       "expires": "2026-12-27T04:00:33.280906+00:00",
       "id": "repo-note:cartufer/egbert",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "cartufer/egbert",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
     "repo-note:caseywebb/mayfly": {
@@ -44292,12 +44294,13 @@
       "timestamp": "2026-11-19T11:00:35.342145+00:00"
     },
     "repo-note:gdex1974/airsensorexternalesp32": {
+      "expired_at": "2026-12-27T04:00:59.730472+00:00",
       "expires": "2026-12-27T04:00:33.280906+00:00",
       "id": "repo-note:gdex1974/airsensorexternalesp32",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "gdex1974/airsensorexternalesp32",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
     "repo-note:gdex1974/airsensorinternalesp32": {
@@ -45007,12 +45010,13 @@
       "timestamp": "2026-12-11T14:00:59.466795+00:00"
     },
     "repo-note:henrique-1/openair-aqstation": {
+      "expired_at": "2026-12-27T04:00:59.730472+00:00",
       "expires": "2026-12-27T04:00:33.280906+00:00",
       "id": "repo-note:henrique-1/openair-aqstation",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "henrique-1/openair-aqstation",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
     "repo-note:henryoyoto/henryoyoto.github.io": {
@@ -46219,12 +46223,13 @@
       "timestamp": "2026-11-29T18:00:33.319135+00:00"
     },
     "repo-note:johannesl2/esp32-c6-temp-monitor": {
+      "expired_at": "2026-12-27T04:00:59.730472+00:00",
       "expires": "2026-12-27T04:00:33.280906+00:00",
       "id": "repo-note:johannesl2/esp32-c6-temp-monitor",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "johannesl2/esp32-c6-temp-monitor",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
     "repo-note:johanson/irur": {
@@ -47644,12 +47649,13 @@
       "timestamp": "2026-12-14T07:01:01.193880+00:00"
     },
     "repo-note:legohead259/rosphoros": {
+      "expired_at": "2026-12-27T04:00:59.730472+00:00",
       "expires": "2026-12-27T04:00:33.280906+00:00",
       "id": "repo-note:legohead259/rosphoros",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "legohead259/rosphoros",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
     "repo-note:lellosant/esphacluster": {
@@ -48650,12 +48656,13 @@
       "timestamp": "2026-12-19T19:01:00.259246+00:00"
     },
     "repo-note:matthias-bs/m5serialpngcapture": {
+      "expired_at": "2026-12-27T04:00:59.730472+00:00",
       "expires": "2026-12-27T04:00:33.280906+00:00",
       "id": "repo-note:matthias-bs/m5serialpngcapture",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "matthias-bs/m5serialpngcapture",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
     "repo-note:matthias-bs/sx1276_radio_lite": {
@@ -52794,12 +52801,13 @@
       "timestamp": "2026-11-19T14:00:32.325670+00:00"
     },
     "repo-note:sdumanic/esp32-poe2-environment-logger": {
+      "expired_at": "2026-12-27T04:00:59.730472+00:00",
       "expires": "2026-12-27T04:00:33.280906+00:00",
       "id": "repo-note:sdumanic/esp32-poe2-environment-logger",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sdumanic/esp32-poe2-environment-logger",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
     "repo-note:seanchangx/qbit": {
@@ -56774,12 +56782,13 @@
       "timestamp": "2026-12-23T15:00:59.742416+00:00"
     },
     "repo-note:yuvalbloch/esp32-library-compatibility": {
+      "expired_at": "2026-12-27T04:00:59.730472+00:00",
       "expires": "2026-12-27T04:00:33.280906+00:00",
       "id": "repo-note:yuvalbloch/esp32-library-compatibility",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: GitHub topics match ['arduino-library']",
       "repo": "yuvalbloch/esp32-library-compatibility",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
     "repo-note:z4ziggy/m5stickcoscilloscope": {
@@ -56955,12 +56964,13 @@
       "timestamp": "2026-12-01T01:00:35.181132+00:00"
     },
     "repo-note:zoerlyx/iot-based-inclined-plane-velocity-analyzer": {
+      "expired_at": "2026-12-27T04:00:59.730472+00:00",
       "expires": "2026-12-27T04:00:33.280906+00:00",
       "id": "repo-note:zoerlyx/iot-based-inclined-plane-velocity-analyzer",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "zoerlyx/iot-based-inclined-plane-velocity-analyzer",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
     "repo-note:zpmdd/gbs-anywhere-esp32": {
@@ -58418,7 +58428,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-27T03:01:00.039981+00:00"
+      "timestamp": "2026-12-27T04:00:59.730472+00:00"
     },
     "securegen": {
       "id": "securegen",
