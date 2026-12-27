@@ -349,13 +349,12 @@
       "timestamp": "2026-12-15T21:01:00.006192+00:00"
     },
     "acom-digimon": {
-      "expired_at": "2026-12-27T06:00:59.914342+00:00",
-      "expires": "2026-12-27T05:00:34.450928+00:00",
+      "expires": "2027-01-26T19:01:00.396351+00:00",
       "id": "acom-digimon",
       "pr_ref": null,
       "repo": "ultramcu/acom-digimon",
-      "status": "expired",
-      "timestamp": "2026-11-27T05:00:34.450928+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-27T19:01:00.396351+00:00"
     },
     "actpaddle": {
       "expires": "2027-01-10T03:01:00.129707+00:00",
@@ -924,6 +923,12 @@
       "timestamp": "2026-12-12T09:00:59.697452+00:00"
     },
     "agnostic-lora-net": {
+      "aliases": [
+        {
+          "id": "agnostic-lora-net",
+          "repo": "thatsfguy/reticulum-lora-mesh"
+        }
+      ],
       "expires": "2027-01-23T09:00:59.871787+00:00",
       "id": "agnostic-lora-net",
       "pr_ref": null,
@@ -11206,7 +11211,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-27T18:00:59.744683+00:00"
+      "timestamp": "2026-12-27T19:01:00.396351+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -12070,13 +12075,12 @@
       "timestamp": "2026-12-11T19:01:00.639585+00:00"
     },
     "esp32-microros-joystick": {
-      "expired_at": "2026-12-27T06:00:59.914342+00:00",
-      "expires": "2026-12-27T05:00:34.450928+00:00",
+      "expires": "2027-01-26T19:01:00.396351+00:00",
       "id": "esp32-microros-joystick",
       "pr_ref": null,
       "repo": "nilutpolkashyap/esp32_microros_joystick",
-      "status": "expired",
-      "timestamp": "2026-11-27T05:00:34.450928+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-27T19:01:00.396351+00:00"
     },
     "esp32-mini-cpu": {
       "expires": "2027-01-14T01:00:59.662961+00:00",
@@ -29176,13 +29180,12 @@
       "timestamp": "2026-12-19T20:01:00.918455+00:00"
     },
     "m5-espalexa": {
-      "expired_at": "2026-12-27T06:00:59.914342+00:00",
-      "expires": "2026-12-27T05:00:34.450928+00:00",
+      "expires": "2027-01-26T19:01:00.396351+00:00",
       "id": "m5-espalexa",
       "pr_ref": null,
       "repo": "nabeo114/m5_espalexa",
-      "status": "expired",
-      "timestamp": "2026-11-27T05:00:34.450928+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-27T19:01:00.396351+00:00"
     },
     "m5-fire-kids-clock": {
       "expires": "2027-01-17T11:00:59.885267+00:00",
@@ -30134,13 +30137,12 @@
       "timestamp": "2026-12-14T18:00:59.667270+00:00"
     },
     "m5core2mpdcli": {
-      "expired_at": "2026-12-27T06:00:59.914342+00:00",
-      "expires": "2026-12-27T05:00:34.450928+00:00",
+      "expires": "2027-01-26T19:01:00.396351+00:00",
       "id": "m5core2mpdcli",
       "pr_ref": null,
       "repo": "dheijl/m5core2mpdcli",
-      "status": "expired",
-      "timestamp": "2026-11-27T05:00:34.450928+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-27T19:01:00.396351+00:00"
     },
     "m5corehamcat": {
       "expires": "2027-01-01T14:00:59.948302+00:00",
@@ -40456,12 +40458,13 @@
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "repo-note:arkhipenko/esp32-mjpeg-multiclient-espcam-drivers": {
+      "expired_at": "2026-12-27T19:01:00.396351+00:00",
       "expires": "2026-12-27T19:00:35.650716+00:00",
       "id": "repo-note:arkhipenko/esp32-mjpeg-multiclient-espcam-drivers",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "arkhipenko/esp32-mjpeg-multiclient-espcam-drivers",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "repo-note:arkhipenko/taskscheduler": {
@@ -40976,12 +40979,13 @@
       "timestamp": "2026-12-18T11:00:59.885267+00:00"
     },
     "repo-note:bbulkow/fastled-idf": {
+      "expired_at": "2026-12-27T19:01:00.396351+00:00",
       "expires": "2026-12-27T19:00:35.650716+00:00",
       "id": "repo-note:bbulkow/fastled-idf",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "bbulkow/fastled-idf",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "repo-note:bcsabaengine/svelteesp32": {
@@ -41039,12 +41043,13 @@
       "timestamp": "2026-11-25T19:00:34.766806+00:00"
     },
     "repo-note:belked/pighixxx-uploads-archive": {
+      "expired_at": "2026-12-27T19:01:00.396351+00:00",
       "expires": "2026-12-27T19:00:35.650716+00:00",
       "id": "repo-note:belked/pighixxx-uploads-archive",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "belked/pighixxx-uploads-archive",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "repo-note:benv-b/esp32drop": {
@@ -41320,12 +41325,13 @@
       "timestamp": "2026-11-29T21:00:33.353524+00:00"
     },
     "repo-note:boarchuz/hulp": {
+      "expired_at": "2026-12-27T19:01:00.396351+00:00",
       "expires": "2026-12-27T19:00:35.650716+00:00",
       "id": "repo-note:boarchuz/hulp",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "boarchuz/hulp",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "repo-note:bobson854/edge101_efusereader": {
@@ -41879,12 +41885,13 @@
       "timestamp": "2026-11-30T11:00:33.466797+00:00"
     },
     "repo-note:chunhuajiang/esp-idf-zh": {
+      "expired_at": "2026-12-27T19:01:00.396351+00:00",
       "expires": "2026-12-27T19:00:35.650716+00:00",
       "id": "repo-note:chunhuajiang/esp-idf-zh",
       "pr_ref": null,
       "reason": "stopword_name: 'esp-idf-zh' names a radio, not a firmware",
       "repo": "chunhuajiang/esp-idf-zh",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "repo-note:cifertech/esp32-div": {
@@ -45611,14 +45618,13 @@
       "timestamp": "2026-12-22T13:00:59.973864+00:00"
     },
     "repo-note:hyx0329/axp2101-rs": {
-      "expired_at": "2026-12-27T06:00:59.914342+00:00",
-      "expires": "2026-12-27T05:00:34.450928+00:00",
+      "expires": "2027-01-26T19:01:00.396351+00:00",
       "id": "repo-note:hyx0329/axp2101-rs",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "hyx0329/axp2101-rs",
-      "status": "expired",
-      "timestamp": "2026-11-27T05:00:34.450928+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-27T19:01:00.396351+00:00"
     },
     "repo-note:hyx0329/ft6336-rs": {
       "expires": "2026-12-30T05:00:34.074263+00:00",
@@ -46682,14 +46688,13 @@
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
     "repo-note:k-phi/m5core2blindscontroller": {
-      "expired_at": "2026-12-27T06:00:59.914342+00:00",
-      "expires": "2026-12-27T05:00:34.450928+00:00",
+      "expires": "2027-01-26T19:01:00.396351+00:00",
       "id": "repo-note:k-phi/m5core2blindscontroller",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "k-phi/m5core2blindscontroller",
-      "status": "expired",
-      "timestamp": "2026-11-27T05:00:34.450928+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-27T19:01:00.396351+00:00"
     },
     "repo-note:k4ttitude/kinda": {
       "expires": "2027-01-11T06:01:00.383006+00:00",
@@ -46856,12 +46861,13 @@
       "timestamp": "2026-12-27T08:00:59.700853+00:00"
     },
     "repo-note:kendallgoto/switchbota": {
+      "expired_at": "2026-12-27T19:01:00.396351+00:00",
       "expires": "2026-12-27T19:00:35.650716+00:00",
       "id": "repo-note:kendallgoto/switchbota",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "kendallgoto/switchbota",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "repo-note:keralots/bambuhelper": {
@@ -50713,14 +50719,13 @@
       "timestamp": "2026-11-27T23:00:33.239975+00:00"
     },
     "repo-note:orescek/m5stackprojects": {
-      "expired_at": "2026-12-27T06:00:59.914342+00:00",
-      "expires": "2026-12-27T05:00:34.450928+00:00",
+      "expires": "2027-01-26T19:01:00.396351+00:00",
       "id": "repo-note:orescek/m5stackprojects",
       "pr_ref": null,
       "reason": "already_rejected: 'm5stackprojects' is in the proposed ledger",
       "repo": "orescek/m5stackprojects",
-      "status": "expired",
-      "timestamp": "2026-11-27T05:00:34.450928+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-27T19:01:00.396351+00:00"
     },
     "repo-note:oshri-almog/esp32c5-wireshark-sniffer": {
       "expired_at": "2026-12-26T02:00:59.649616+00:00",
@@ -55639,12 +55644,13 @@
       "timestamp": "2026-11-27T09:00:33.423338+00:00"
     },
     "repo-note:topllab/warduino": {
+      "expired_at": "2026-12-27T19:01:00.396351+00:00",
       "expires": "2026-12-27T19:00:35.650716+00:00",
       "id": "repo-note:topllab/warduino",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "topllab/warduino",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "repo-note:toreamun/amshan-homeassistant": {
@@ -56725,12 +56731,13 @@
       "timestamp": "2026-12-12T06:01:00.383006+00:00"
     },
     "repo-note:xingrz/web-esptool": {
+      "expired_at": "2026-12-27T19:01:00.396351+00:00",
       "expires": "2026-12-27T19:00:35.650716+00:00",
       "id": "repo-note:xingrz/web-esptool",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "xingrz/web-esptool",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "repo-note:xingyangjp/esp32-ai-robot": {
@@ -58726,7 +58733,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-27T18:00:59.744683+00:00"
+      "timestamp": "2026-12-27T19:01:00.396351+00:00"
     },
     "securegen": {
       "id": "securegen",
@@ -72144,6 +72151,7 @@
     "thatlarrypearson/telemetry-imu": "telemetry-imu",
     "thatlarrypearson/telemetry-trailer-connector": "telemetry-trailer-connector",
     "thatsfguy/agnostic-lora-net": "agnostic-lora-net",
+    "thatsfguy/reticulum-lora-mesh": "agnostic-lora-net",
     "thatzokay/esp-ble-hci": "esp-ble-hci",
     "the-masked-bear/adsorb": "adsorb",
     "the-masked-bear/wifisense-pi": "repo-note:the-masked-bear/wifisense-pi",
