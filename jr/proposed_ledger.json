@@ -11194,7 +11194,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-27T01:00:59.732584+00:00"
+      "timestamp": "2026-12-27T03:01:00.039981+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -16320,13 +16320,14 @@
       "timestamp": "2026-12-23T14:00:59.647984+00:00"
     },
     "guitar-audio-tools": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "guitar-audio-tools",
       "pr_ref": null,
       "reason": "below_floor: 4 stars / 3 forks",
       "repo": "vlastimilcerveny34/guitar-audio-tools",
       "repo_id": 1390805758,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "guition-esp32-4848s040-platformio": {
@@ -32447,13 +32448,14 @@
       "timestamp": "2026-12-11T07:01:01.384913+00:00"
     },
     "mantishid-msc": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "mantishid-msc",
       "pr_ref": null,
       "reason": "below_floor: 5 stars / 1 forks",
       "repo": "rubio473/mantishid-msc",
       "repo_id": 1302906484,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "maptastic": {
@@ -34687,13 +34689,14 @@
       "timestamp": "2026-12-14T18:00:59.667270+00:00"
     },
     "neon-snake-cardputer-adv": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "neon-snake-cardputer-adv",
       "pr_ref": null,
       "reason": "below_floor: 1 stars / 0 forks",
       "repo": "jcarlosgv/neon-snake-cardputer-adv",
       "repo_id": 1472622565,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "neopixel-internet-monitor": {
@@ -36382,13 +36385,14 @@
       "timestamp": "2026-12-04T22:00:59.976323+00:00"
     },
     "pantry-tracker-code": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "pantry-tracker-code",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "new-kringster/pantry_tracker_code",
       "repo_id": 1447745897,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "pantryraider": {
@@ -41585,12 +41589,13 @@
       "timestamp": "2026-12-15T17:00:59.992471+00:00"
     },
     "repo-note:catorendal-a11y/diy-welding-positioner-esp32-p4": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "repo-note:catorendal-a11y/diy-welding-positioner-esp32-p4",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "catorendal-a11y/diy-welding-positioner-esp32-p4",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:ccattuto/esp-agentic-dev": {
@@ -41649,12 +41654,13 @@
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "repo-note:chalandi/baremetal_esp32p4_nosdk": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "repo-note:chalandi/baremetal_esp32p4_nosdk",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "chalandi/baremetal_esp32p4_nosdk",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:cheerlights/cheerlights-esp32": {
@@ -42744,12 +42750,13 @@
       "timestamp": "2026-11-28T03:00:33.452622+00:00"
     },
     "repo-note:dmatking/m5stack-tab5-gps": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "repo-note:dmatking/m5stack-tab5-gps",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "dmatking/m5stack-tab5-gps",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:dmellok/meshssi": {
@@ -43596,12 +43603,13 @@
       "timestamp": "2026-12-11T04:00:59.755781+00:00"
     },
     "repo-note:espkvm/espkvm-term": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "repo-note:espkvm/espkvm-term",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "espkvm/espkvm-term",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:espresense/espresense": {
@@ -46229,12 +46237,13 @@
       "timestamp": "2026-12-11T22:00:59.631943+00:00"
     },
     "repo-note:john-odell/esp32-p4-rtl-sdr": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "repo-note:john-odell/esp32-p4-rtl-sdr",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "john-odell/esp32-p4-rtl-sdr",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:john30/ebusd-esp32": {
@@ -46546,12 +46555,13 @@
       "timestamp": "2026-12-15T14:00:59.739853+00:00"
     },
     "repo-note:kaiser-dmr/p4can-companion": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "repo-note:kaiser-dmr/p4can-companion",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "kaiser-dmr/p4can-companion",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:kaiser-dmr/p4can-firmware-ban-reboot-fix": {
@@ -47488,12 +47498,13 @@
       "timestamp": "2026-12-01T11:00:33.268916+00:00"
     },
     "repo-note:lamiskin/espcontrol-community-devices": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "repo-note:lamiskin/espcontrol-community-devices",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "lamiskin/espcontrol-community-devices",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:landonr/homething": {
@@ -49358,12 +49369,13 @@
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:mozgi512/clientre5": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "repo-note:mozgi512/clientre5",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "mozgi512/clientre5",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:mpwrd-os/mpwrd-os": {
@@ -51313,12 +51325,13 @@
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:profi-max/jc8012p4a1_bsp_esp32p4": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "repo-note:profi-max/jc8012p4a1_bsp_esp32p4",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched phrase 'board support package'",
       "repo": "profi-max/jc8012p4a1_bsp_esp32p4",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:project-march/input-device": {
@@ -56479,12 +56492,13 @@
       "timestamp": "2026-12-01T17:00:33.543494+00:00"
     },
     "repo-note:xorlent/esp32p4_ulp": {
+      "expired_at": "2026-12-27T03:01:00.039981+00:00",
       "expires": "2026-12-27T03:00:33.160697+00:00",
       "id": "repo-note:xorlent/esp32p4_ulp",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "xorlent/esp32p4_ulp",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:xorlent/poesp32-snmp-environmental-monitor": {
@@ -58404,7 +58418,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-27T01:00:59.732584+00:00"
+      "timestamp": "2026-12-27T03:01:00.039981+00:00"
     },
     "securegen": {
       "id": "securegen",
