@@ -6366,11 +6366,13 @@
    "key": "resolver-ec351679d206ce6166195ecc",
    "branch": "jr/research-resolver-ec351679d206ce6166195ecc",
    "term": "resolver dfrobot download_mode",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-27",
    "source": "gauge_gap",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3228"
+   ],
    "resolver": {
     "vendor": "dfrobot",
     "field": "download_mode",
@@ -6421,7 +6423,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-27",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3228"
   },
   {
    "key": "universe-30465e7b8c07c9bbda27f6d2",
