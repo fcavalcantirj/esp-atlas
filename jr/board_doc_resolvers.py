@@ -351,8 +351,9 @@ def unexpected_maker_doc_candidates(board_id: str, soc: str) -> list[str]:
 # Grounding on these wiki pages: getting_started grounds for all 6 (the resolved 200 page IS the
 # link); usb_serial grounds ch340 only where the page NAMES the bridge in product prose
 # (firebeetle-2-esp32-e / firebeetle-esp32 → ch340; the other four label only a JTAG debug PIN,
-# not the USB-Serial-JTAG flashing peripheral → omitted); download_mode is not stated and the
-# default image heuristic finds nothing (both → omitted, cite-or-omit; no image gate needed).
+# not the USB-Serial-JTAG flashing peripheral → omitted); download_mode is not stated in a sentence
+# the shared extractor takes (the wiki's FAQ states it: vendor_extractors.dfrobot, a field source)
+# and the default image heuristic finds nothing (both → omitted here, cite-or-omit).
 # `soc` is accepted for a uniform resolver signature but unused: the map is keyed by board id.
 DFROBOT_DOC_URLS = {
     "beetle-esp32-c3": "https://wiki.dfrobot.com/dfr0868",
