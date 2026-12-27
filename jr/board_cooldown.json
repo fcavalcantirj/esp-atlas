@@ -572,20 +572,21 @@
     },
     "lilygo-t-embed": {
       "board": "lilygo-t-embed",
-      "expires": "2026-12-27T19:01:00.563460+00:00",
+      "expires": "2027-01-03T21:00:59.818085+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
-          "vendor": "doc_unreachable"
+          "vendor": "field_absent",
+          "wiki_page": "no_pattern_match"
         },
         "usb_serial": {
           "boards_txt": "no_board_key",
           "manifest": "no_manifest",
-          "vendor": "doc_unreachable"
+          "vendor": "source_gated"
         }
       },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-20T19:01:00.563460+00:00",
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-27T21:00:59.818085+00:00",
       "url": "https://lilygo.cc/products/t-embed"
     },
     "lilygo-t-qt-pro": {
@@ -627,39 +628,22 @@
     },
     "lilygo-t5-epaper-s3-pro": {
       "board": "lilygo-t5-epaper-s3-pro",
-      "expires": "2026-12-27T21:00:59.658195+00:00",
+      "expires": "2027-01-03T21:00:59.818085+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
-          "vendor": "doc_unreachable"
+          "vendor": "field_absent",
+          "wiki_page": "no_pattern_match"
         },
         "usb_serial": {
           "boards_txt": "no_board_key",
           "manifest": "no_manifest",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-20T21:00:59.658195+00:00",
-      "url": "https://lilygo.cc/products/t5-e-paper-s3-pro"
-    },
-    "lolin-c3-mini": {
-      "board": "lolin-c3-mini",
-      "expires": "2026-12-27T21:00:59.658195+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "corroboration_only",
-          "vendor": "field_absent"
+          "vendor": "source_gated"
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-20T21:00:59.658195+00:00",
-      "url": "https://www.wemos.cc/en/latest/c3/c3_mini.html"
+      "timestamp": "2026-12-27T21:00:59.818085+00:00",
+      "url": "https://lilygo.cc/products/t5-e-paper-s3-pro"
     },
     "lolin-d32": {
       "board": "lolin-d32",
@@ -1030,24 +1014,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-27T11:00:59.897214+00:00",
       "url": "https://docs.waveshare.com/ESP32-S3-RLCD-4.2"
-    },
-    "waveshare-esp32-s3-touch-lcd-349": {
-      "board": "waveshare-esp32-s3-touch-lcd-349",
-      "expires": "2026-12-27T19:01:00.563460+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "source_gated"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-20T19:01:00.563460+00:00",
-      "url": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49"
     },
     "xiao-esp32c3": {
       "board": "xiao-esp32c3",

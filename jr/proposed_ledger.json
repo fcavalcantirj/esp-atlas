@@ -11211,7 +11211,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-27T20:00:59.731123+00:00"
+      "timestamp": "2026-12-27T21:00:59.818085+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -40060,12 +40060,13 @@
       "timestamp": "2026-12-12T13:00:59.650490+00:00"
     },
     "repo-note:allenbina/reterminal_e1001_homeassistant": {
+      "expired_at": "2026-12-27T21:00:59.818085+00:00",
       "expires": "2026-12-27T21:00:33.512014+00:00",
       "id": "repo-note:allenbina/reterminal_e1001_homeassistant",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "allenbina/reterminal_e1001_homeassistant",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "repo-note:alphafox02/s31-sdr": {
@@ -41014,12 +41015,13 @@
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
     "repo-note:bedson87/yeelight_ylxd01yl_xiao_esp32c6_ld2410_bh1750": {
+      "expired_at": "2026-12-27T21:00:59.818085+00:00",
       "expires": "2026-12-27T21:00:33.512014+00:00",
       "id": "repo-note:bedson87/yeelight_ylxd01yl_xiao_esp32c6_ld2410_bh1750",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "bedson87/yeelight_ylxd01yl_xiao_esp32c6_ld2410_bh1750",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "repo-note:beecue/fastbee": {
@@ -47374,12 +47376,13 @@
       "timestamp": "2026-12-18T06:01:00.214491+00:00"
     },
     "repo-note:kiwibryn/seeedlorae5lorawan-netcore": {
+      "expired_at": "2026-12-27T21:00:59.818085+00:00",
       "expires": "2026-12-27T21:00:33.512014+00:00",
       "id": "repo-note:kiwibryn/seeedlorae5lorawan-netcore",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'library'",
       "repo": "kiwibryn/seeedlorae5lorawan-netcore",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "repo-note:kiwibryn/seeedlorae5lorawan-netnf": {
@@ -47392,12 +47395,13 @@
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:kiwibryn/seeedlorae5lorawan-tinyclr": {
+      "expired_at": "2026-12-27T21:00:59.818085+00:00",
       "expires": "2026-12-27T21:00:33.512014+00:00",
       "id": "repo-note:kiwibryn/seeedlorae5lorawan-tinyclr",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'library'",
       "repo": "kiwibryn/seeedlorae5lorawan-tinyclr",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "repo-note:kiwibryn/sensirionsht20-netcore": {
@@ -47756,12 +47760,13 @@
       "timestamp": "2026-12-17T13:00:59.690474+00:00"
     },
     "repo-note:lazershrimp/seeed-e1003-ha-solar-dashboard": {
+      "expired_at": "2026-12-27T21:00:59.818085+00:00",
       "expires": "2026-12-27T21:00:33.512014+00:00",
       "id": "repo-note:lazershrimp/seeed-e1003-ha-solar-dashboard",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "lazershrimp/seeed-e1003-ha-solar-dashboard",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "repo-note:lazrhog/adafruit_flora_facemask_8x8_neopixel_grid": {
@@ -49983,12 +49988,13 @@
       "timestamp": "2026-12-25T23:01:01.967293+00:00"
     },
     "repo-note:newam/stm32wl-unlock": {
+      "expired_at": "2026-12-27T21:00:59.818085+00:00",
       "expires": "2026-12-27T21:00:33.512014+00:00",
       "id": "repo-note:newam/stm32wl-unlock",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "newam/stm32wl-unlock",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "repo-note:next-flip/momentum-firmware": {
@@ -53127,12 +53133,13 @@
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "repo-note:seeed-solution/reterminal_skill": {
+      "expired_at": "2026-12-27T21:00:59.818085+00:00",
       "expires": "2026-12-27T21:00:33.512014+00:00",
       "id": "repo-note:seeed-solution/reterminal_skill",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "seeed-solution/reterminal_skill",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "repo-note:seeed-solution/vibe-pet": {
@@ -55726,12 +55733,13 @@
       "timestamp": "2026-12-05T10:00:59.614013+00:00"
     },
     "repo-note:trlafleur/rhf0m062-rhf0m0e5-lorawan-examples-ttn": {
+      "expired_at": "2026-12-27T21:00:59.818085+00:00",
       "expires": "2026-12-27T21:00:33.512014+00:00",
       "id": "repo-note:trlafleur/rhf0m062-rhf0m0e5-lorawan-examples-ttn",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "trlafleur/rhf0m062-rhf0m0e5-lorawan-examples-ttn",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "repo-note:trombik/esp_wireguard": {
@@ -58731,7 +58739,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-27T20:00:59.731123+00:00"
+      "timestamp": "2026-12-27T21:00:59.818085+00:00"
     },
     "securegen": {
       "id": "securegen",
@@ -60995,11 +61003,12 @@
       "timestamp": "2026-12-11T02:01:00.063308+00:00"
     },
     "sticky-micronotes": {
+      "expired_at": "2026-12-27T21:00:59.818085+00:00",
       "expires": "2026-12-27T21:00:33.512014+00:00",
       "id": "sticky-micronotes",
       "pr_ref": null,
       "repo": "lowflowio/sticky-micronotes",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-27T21:00:33.512014+00:00"
     },
     "sticky-the-reterminal": {
