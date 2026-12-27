@@ -6305,11 +6305,13 @@
    "key": "fix-00be1fbf1dbbec390887b10e",
    "branch": "jr/research-fix-00be1fbf1dbbec390887b10e",
    "term": "quote fix lilygo-t-watch-s3",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-27",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3227"
+   ],
    "quote": {
     "record": "data/boards/lilygo/lilygo-t-watch-s3/board.md",
     "id": "lilygo-t-watch-s3",
@@ -6356,7 +6358,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-27",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3227"
   },
   {
    "key": "resolver-ec351679d206ce6166195ecc",
@@ -6423,11 +6427,13 @@
    "key": "universe-30465e7b8c07c9bbda27f6d2",
    "branch": "jr/research-universe-30465e7b8c07c9bbda27f6d2",
    "term": "Espressif ESP32-S3-USB-OTG",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-27",
    "source": "board_universe",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3230"
+   ],
    "universe": {
     "lead": {
      "source_key": "pioarduino:esp32s3usbotg",
@@ -6492,7 +6498,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-27",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3230"
   }
  ]
 }

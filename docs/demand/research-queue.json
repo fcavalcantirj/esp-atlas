@@ -4781,6 +4781,97 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "fix-00be1fbf1dbbec390887b10e": {
+   "term": "quote fix lilygo-t-watch-s3",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2026-12-27",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3227"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/lilygo/lilygo-t-watch-s3/board.md",
+    "id": "lilygo-t-watch-s3",
+    "quotes": [
+     "Free: (cross mark)"
+    ],
+    "urls": [
+     "https://www.lilygo.cc/products/t-watch-s3",
+     "https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-s3.md",
+     "https://lilygo.cc/products/t-watch-s3",
+     "https://lilygo.cc/cdn/shop/files/watch2020V3_S3_a0c58be7-8f5f-4f20-a1bc-775c1942a7f3_600x600.jpg?v=1685504665"
+    ],
+    "report_date": "2026-12-27"
+   },
+   "validation": {
+    "verified_on": "2026-12-27",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "demand-work-executor fix-00be1fbf1dbbec390887b10e 2026-12-27",
+    "primary_sources": [
+     "https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-s3.md"
+    ],
+    "expected_ids": [
+     "lilygo-t-watch-s3"
+    ],
+    "notes": "The Pins Map table's Free column shows a cross-mark emoji in every row; the record quoted the composed text \"Free: (cross mark)\", which no cited page holds. Quote marks and the quoted claim removed; the note now describes the column. No value changed (io.gpio_free stays 0).",
+    "identity_verified": true,
+    "term_key": "quote fix lilygo t watch s3"
+   }
+  },
+  "universe-30465e7b8c07c9bbda27f6d2": {
+   "term": "Espressif ESP32-S3-USB-OTG",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2026-12-27",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3230"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32s3usbotg",
+     "entries": [
+      "pioarduino:esp32s3usbotg"
+     ],
+     "name_hint": "Espressif ESP32-S3-USB-OTG",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://docs.espressif.com/projects/espressif-esp-dev-kits/en/latest/esp32s3/esp32-s3-usb-otg/user_guide.html",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3usbotg.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-27"
+   },
+   "validation": {
+    "verified_on": "2026-12-27",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor (Claude Code delegate) run universe-30465e7b8c07c9bbda27f6d2 2026-12-27",
+    "primary_sources": [
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-usb-otg/user_guide.html",
+     "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3_USB_OTG.pdf",
+     "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf"
+    ],
+    "expected_ids": [
+     "esp32-s3-usb-otg"
+    ],
+    "notes": "Espressif's ESP32-S3-USB-OTG development board: one part number (ordering table: ESP32-S3-USB-OTG, ESP32-S3-MINI-1, 8 MB flash). The kit's ESP32-S3-USB-OTG_SUB subboard only holds the 1.3-inch LCD and is part of this record, not a separate board. No other revision or memory variant is listed, so no sibling id is forbidden. Not in data/boards (searched esp32-s3-usb-otg / esp32s3usbotg / USB-OTG).",
+    "identity_verified": true,
+    "term_key": "espressif esp32 s3 usb otg"
+   }
   }
  }
 }
