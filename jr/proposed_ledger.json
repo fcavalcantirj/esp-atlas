@@ -11206,7 +11206,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-27T12:00:59.690183+00:00"
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -28394,6 +28394,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T04:00:59.930858+00:00"
     },
+    "llm5": {
+      "expires": "2027-01-26T13:00:59.868060+00:00",
+      "id": "llm5",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "thedeadlypixel/llm5",
+      "repo_id": 1513647953,
+      "status": "rejected",
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
+    },
     "lm-editor": {
       "expires": "2027-01-11T14:01:07.316868+00:00",
       "id": "lm-editor",
@@ -39576,12 +39586,13 @@
       "timestamp": "2026-12-19T15:00:59.733748+00:00"
     },
     "repo-note:acegoal07/flipperzero_nfc_playlist": {
+      "expired_at": "2026-12-27T13:00:59.868060+00:00",
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:acegoal07/flipperzero_nfc_playlist",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "acegoal07/flipperzero_nfc_playlist",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:acelot/termtastic": {
@@ -40274,12 +40285,13 @@
       "timestamp": "2026-12-19T18:00:59.853643+00:00"
     },
     "repo-note:antitree/nfc_canary": {
+      "expired_at": "2026-12-27T13:00:59.868060+00:00",
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:antitree/nfc_canary",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "antitree/nfc_canary",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:antonovav/plants-light-nodemcu": {
@@ -40532,6 +40544,15 @@
       "status": "expired",
       "timestamp": "2026-11-19T07:00:32.950177+00:00"
     },
+    "repo-note:ashley-media1989/waves-chris-lord-alge-bundle": {
+      "expires": "2027-01-26T13:00:59.868060+00:00",
+      "id": "repo-note:ashley-media1989/waves-chris-lord-alge-bundle",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ashley-media1989/waves-chris-lord-alge-bundle",
+      "status": "rejected",
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
+    },
     "repo-note:askrejans/g86-info": {
       "expires": "2027-01-18T19:01:00.259246+00:00",
       "id": "repo-note:askrejans/g86-info",
@@ -40569,12 +40590,13 @@
       "timestamp": "2026-11-30T14:00:33.724007+00:00"
     },
     "repo-note:at0m-b0mb/specter-flipperzero": {
+      "expired_at": "2026-12-27T13:00:59.868060+00:00",
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:at0m-b0mb/specter-flipperzero",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "at0m-b0mb/specter-flipperzero",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:at0m-b0mb/wraith-flipperzero": {
@@ -41743,6 +41765,15 @@
       "repo": "chopper1026/mogo-e4p",
       "status": "rejected",
       "timestamp": "2026-12-02T01:00:33.270942+00:00"
+    },
+    "repo-note:choprashashank05/waves-tune": {
+      "expires": "2027-01-26T13:00:59.868060+00:00",
+      "id": "repo-note:choprashashank05/waves-tune",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "choprashashank05/waves-tune",
+      "status": "rejected",
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
     },
     "repo-note:chrisleewoo/pytracker-midi": {
       "expires": "2027-01-10T01:00:59.750325+00:00",
@@ -43250,6 +43281,15 @@
       "status": "rejected",
       "timestamp": "2026-12-11T02:01:00.063308+00:00"
     },
+    "repo-note:ekoharris09/waves-maserati-drm": {
+      "expires": "2027-01-26T13:00:59.868060+00:00",
+      "id": "repo-note:ekoharris09/waves-maserati-drm",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ekoharris09/waves-maserati-drm",
+      "status": "rejected",
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
+    },
     "repo-note:ele-dev/huawei-psu-regulator": {
       "expires": "2027-01-11T23:00:59.644176+00:00",
       "id": "repo-note:ele-dev/huawei-psu-regulator",
@@ -44677,12 +44717,13 @@
       "timestamp": "2026-12-12T12:00:59.780652+00:00"
     },
     "repo-note:grugnoymeme/flipperducky-badusb-payload-generator": {
+      "expired_at": "2026-12-27T13:00:59.868060+00:00",
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:grugnoymeme/flipperducky-badusb-payload-generator",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "grugnoymeme/flipperducky-badusb-payload-generator",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:grugnoymeme/flipperzero-badusb": {
@@ -44729,6 +44770,15 @@
       "repo": "gurvinny/spectre",
       "status": "rejected",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
+    },
+    "repo-note:gusmend571/waves-morphoder": {
+      "expires": "2027-01-26T13:00:59.868060+00:00",
+      "id": "repo-note:gusmend571/waves-morphoder",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "gusmend571/waves-morphoder",
+      "status": "rejected",
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
     },
     "repo-note:gustavoffg991/boatproject": {
       "expires": "2027-01-21T13:00:59.973864+00:00",
@@ -44793,6 +44843,15 @@
       "repo": "h4fide/esp32-c6-rgb-led-control",
       "status": "rejected",
       "timestamp": "2026-12-11T12:00:59.908621+00:00"
+    },
+    "repo-note:halimastudio70/waves-puigtec-eqp1a": {
+      "expires": "2027-01-26T13:00:59.868060+00:00",
+      "id": "repo-note:halimastudio70/waves-puigtec-eqp1a",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "halimastudio70/waves-puigtec-eqp1a",
+      "status": "rejected",
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
     },
     "repo-note:hallard/denky-d4": {
       "expires": "2026-12-30T11:00:33.466797+00:00",
@@ -45699,12 +45758,13 @@
       "timestamp": "2026-12-19T16:00:59.800180+00:00"
     },
     "repo-note:infosecredd/badps": {
+      "expired_at": "2026-12-27T13:00:59.868060+00:00",
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:infosecredd/badps",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "infosecredd/badps",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:infosecredd/redds-pcap-uploader": {
@@ -48350,12 +48410,13 @@
       "timestamp": "2026-11-30T23:00:33.877260+00:00"
     },
     "repo-note:maehw/serialhex2flipperzeroinfrared": {
+      "expired_at": "2026-12-27T13:00:59.868060+00:00",
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:maehw/serialhex2flipperzeroinfrared",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "maehw/serialhex2flipperzeroinfrared",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:maikramer/quads3": {
@@ -49171,12 +49232,13 @@
       "timestamp": "2026-12-11T06:00:59.870547+00:00"
     },
     "repo-note:minorglitch/zerofido": {
+      "expired_at": "2026-12-27T13:00:59.868060+00:00",
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:minorglitch/zerofido",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "minorglitch/zerofido",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:mirrexagon/nixpkgs-esp-dev": {
@@ -49669,6 +49731,15 @@
       "repo": "naidujeffrey8/waves-maserati-aco",
       "status": "rejected",
       "timestamp": "2026-12-25T11:00:59.739833+00:00"
+    },
+    "repo-note:nancyadams77/waves-api-550a": {
+      "expires": "2027-01-26T13:00:59.868060+00:00",
+      "id": "repo-note:nancyadams77/waves-api-550a",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "nancyadams77/waves-api-550a",
+      "status": "rejected",
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
     },
     "repo-note:nangongbee/voxengine": {
       "expired_at": "2026-12-25T14:00:59.948302+00:00",
@@ -50423,6 +50494,15 @@
       "status": "rejected",
       "timestamp": "2026-11-28T14:00:33.304964+00:00"
     },
+    "repo-note:open-old/waves-maserati-b72": {
+      "expires": "2027-01-26T13:00:59.868060+00:00",
+      "id": "repo-note:open-old/waves-maserati-b72",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "open-old/waves-maserati-b72",
+      "status": "rejected",
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
+    },
     "repo-note:openastrotech/openastrotracker-firmware": {
       "expires": "2027-01-25T17:00:59.755826+00:00",
       "id": "repo-note:openastrotech/openastrotracker-firmware",
@@ -50774,6 +50854,15 @@
       "status": "expired",
       "timestamp": "2026-11-19T14:00:32.325670+00:00"
     },
+    "repo-note:patterson-christian/waves-v-comp": {
+      "expires": "2027-01-26T13:00:59.868060+00:00",
+      "id": "repo-note:patterson-christian/waves-v-comp",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "patterson-christian/waves-v-comp",
+      "status": "rejected",
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
+    },
     "repo-note:pauliquib/esp32-s31-wroom-3-step-3d_model": {
       "expires": "2027-01-11T06:01:00.383006+00:00",
       "id": "repo-note:pauliquib/esp32-s31-wroom-3-step-3d_model",
@@ -50802,12 +50891,13 @@
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:pbek/usb_hid_autofire": {
+      "expired_at": "2026-12-27T13:00:59.868060+00:00",
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:pbek/usb_hid_autofire",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "pbek/usb_hid_autofire",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:pcbreflux/espressif": {
@@ -51501,6 +51591,15 @@
       "status": "rejected",
       "timestamp": "2026-12-22T11:00:59.684087+00:00"
     },
+    "repo-note:pxie67/waves-puigchild-670": {
+      "expires": "2027-01-26T13:00:59.868060+00:00",
+      "id": "repo-note:pxie67/waves-puigchild-670",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "pxie67/waves-puigchild-670",
+      "status": "rejected",
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
+    },
     "repo-note:q1ang2005/waves-reel-adt": {
       "expires": "2027-01-23T10:00:59.995718+00:00",
       "id": "repo-note:q1ang2005/waves-reel-adt",
@@ -51729,12 +51828,13 @@
       "timestamp": "2026-12-11T15:01:00.373909+00:00"
     },
     "repo-note:recongrunt/flipdeflock": {
+      "expired_at": "2026-12-27T13:00:59.868060+00:00",
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:recongrunt/flipdeflock",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "recongrunt/flipdeflock",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:recrof/nrf_dfu_py": {
@@ -51908,6 +52008,15 @@
       "repo": "rishabh12005/minor-ii",
       "status": "rejected",
       "timestamp": "2026-12-01T02:00:34.721518+00:00"
+    },
+    "repo-note:ritukowalski/waves-diamond-bundle": {
+      "expires": "2027-01-26T13:00:59.868060+00:00",
+      "id": "repo-note:ritukowalski/waves-diamond-bundle",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "ritukowalski/waves-diamond-bundle",
+      "status": "rejected",
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
     },
     "repo-note:ritwickverma/tizenambilight": {
       "expires": "2026-12-28T10:00:33.393246+00:00",
@@ -53070,12 +53179,13 @@
       "timestamp": "2026-11-29T15:00:33.913167+00:00"
     },
     "repo-note:shlucus/flipperzero-googleportal": {
+      "expired_at": "2026-12-27T13:00:59.868060+00:00",
       "expires": "2026-12-27T13:00:33.764787+00:00",
       "id": "repo-note:shlucus/flipperzero-googleportal",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "shlucus/flipperzero-googleportal",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "repo-note:showmik/hexprite": {
@@ -58502,7 +58612,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-27T12:00:59.690183+00:00"
+      "timestamp": "2026-12-27T13:00:59.868060+00:00"
     },
     "securegen": {
       "id": "securegen",
@@ -66247,6 +66357,7 @@
     "asg02fever/m5-dial-rgb-light-strip-controller-": "m5-dial-rgb-light-strip-controller",
     "ashaikh23/esp32-s2-reverse-tft-feather-live-stock-dashboard": "esp32-s2-reverse-tft-feather-live-stock-",
     "ashimdkl/solartrackr": "solartrackr",
+    "ashley-media1989/waves-chris-lord-alge-bundle": "repo-note:ashley-media1989/waves-chris-lord-alge-bundle",
     "asitos/esp32-flash-lab": "esp32-flash-lab",
     "askrejans/g86-info": "repo-note:askrejans/g86-info",
     "askuric/esp32-qtpy-gamepad": "esp32-qtpy-gamepad",
@@ -66663,6 +66774,7 @@
     "chnzzh/espcua": "espcua",
     "chongjiazhen/cardputer-puzzles": "cardputer-puzzles",
     "chopper1026/mogo-e4p": "repo-note:chopper1026/mogo-e4p",
+    "choprashashank05/waves-tune": "repo-note:choprashashank05/waves-tune",
     "chpeer/eink-calendar-display": "eink-calendar-display",
     "chris-70/wifibinaryclock": "wifibinaryclock",
     "chris023/orion-waveshare-rotary-dial": "orion-waveshare-rotary-dial",
@@ -67236,6 +67348,7 @@
     "eiswolf-bg/eiswolfs-flightradar-cyd": "eiswolfs-flightradar-cyd",
     "ekaone/sim808-dfrobot": "repo-note:ekaone/sim808-dfrobot",
     "eknowles/spothunter": "spothunter",
+    "ekoharris09/waves-maserati-drm": "repo-note:ekoharris09/waves-maserati-drm",
     "elarreglador/cheatsheet_esp-idf": "cheatsheet-esp-idf",
     "ele-dev/huawei-psu-regulator": "repo-note:ele-dev/huawei-psu-regulator",
     "elebree/fritzgate": "fritzgate",
@@ -67738,6 +67851,7 @@
     "guovv90/esp32.note_cn": "esp32-note-cn",
     "gurugio/lowlevelprogramming-university": "repo-note:gurugio/lowlevelprogramming-university",
     "gurvinny/spectre": "repo-note:gurvinny/spectre",
+    "gusmend571/waves-morphoder": "repo-note:gusmend571/waves-morphoder",
     "gustavoffg991/boatproject": "repo-note:gustavoffg991/boatproject",
     "guvtg/animated-train": "animated-train",
     "gvrubio/gvm5bubblelevel": "gvm5bubblelevel",
@@ -67784,6 +67898,7 @@
     "halbeshuhn/cardputer-radiopod": "cardputer-radiopod",
     "halbeshuhn/cardputer-webradio": "cardputer-webradio",
     "halfmarble/neatoboard": "neatoboard",
+    "halimastudio70/waves-puigtec-eqp1a": "repo-note:halimastudio70/waves-puigtec-eqp1a",
     "hallard/denky-d4": "repo-note:hallard/denky-d4",
     "hallard/wemos-matrix-shield-dma": "repo-note:hallard/wemos-matrix-shield-dma",
     "hallard/wemos-tic": "repo-note:hallard/wemos-tic",
@@ -70393,6 +70508,7 @@
     "name_dll": "name-dll",
     "nananauno/m5guruguru-starter": "m5guruguru-starter",
     "nananauno/m5peasytag": "m5peasytag",
+    "nancyadams77/waves-api-550a": "repo-note:nancyadams77/waves-api-550a",
     "nangongbee/voxengine": "repo-note:nangongbee/voxengine",
     "naninunenoy/axisorange": "axisorange",
     "nanoframework/home": "home",
@@ -70624,6 +70740,7 @@
     "opc007/esp32-phone-agent": "repo-note:opc007/esp32-phone-agent",
     "open-flight/open-gps": "open-gps",
     "open-flight/openwrist": "openwrist",
+    "open-old/waves-maserati-b72": "repo-note:open-old/waves-maserati-b72",
     "openastrotech/openastrotracker-firmware": "repo-note:openastrotech/openastrotracker-firmware",
     "openbrt/netdisk-recording-badge": "netdisk-recording-badge",
     "openbrt/omniremote": "omniremote",
@@ -70720,6 +70837,7 @@
     "pathink1973/aimilia-companion": "repo-note:pathink1973/aimilia-companion",
     "patrickdarke/darksidepwr": "darksidepwr",
     "patrickread/temperature-funhouse": "temperature-funhouse",
+    "patterson-christian/waves-v-comp": "repo-note:patterson-christian/waves-v-comp",
     "pauliquib/esp32-s31-wroom-3-step-3d_model": "repo-note:pauliquib/esp32-s31-wroom-3-step-3d_model",
     "paullagier/pala-one-firmware": "pala-one-firmware",
     "paulobrien/muse-gadget-sdk": "muse-gadget-sdk",
@@ -70940,6 +71058,7 @@
     "pwifi/pwifi.github.io": "pwifi-github-io",
     "pwn3dp4nd4/fpv-pitscope": "repo-note:pwn3dp4nd4/fpv-pitscope",
     "pxd2/pxd2.github.io": "pxd2-github-io",
+    "pxie67/waves-puigchild-670": "repo-note:pxie67/waves-puigchild-670",
     "pyopower/pttlora": "pttlora",
     "pyzahl/loggingpm2.5wcircuitpython": "loggingpm2-5wcircuitpython",
     "q1ang2005/waves-reel-adt": "repo-note:q1ang2005/waves-reel-adt",
@@ -71104,6 +71223,7 @@
     "rishabh12005/minor-ii": "repo-note:rishabh12005/minor-ii",
     "rishi-k-s/parayu_docs": "parayu-docs",
     "risinek/esp32-wifi-penetration-too": "esp32-wifi-penetration-too",
+    "ritukowalski/waves-diamond-bundle": "repo-note:ritukowalski/waves-diamond-bundle",
     "ritwickverma/tizenambilight": "repo-note:ritwickverma/tizenambilight",
     "riverblack639/waves-cla-76": "repo-note:riverblack639/waves-cla-76",
     "riviarammer/m5term": "m5term",
@@ -71910,6 +72030,7 @@
     "thebolined/ai-cardputer-adv-a-portable-ai-assistant": "ai-cardputer-adv-a-portable-ai-assistant",
     "thebricktop/anarch-cardputer": "anarch-cardputer",
     "thedeadlypixel/audiowiz": "audiowiz",
+    "thedeadlypixel/llm5": "llm5",
     "thededman/realtime_pc_stats": "realtime-pc-stats",
     "thedevleon/bgt60trxx-rs": "bgt60trxx-rs",
     "thediyguy999/thediyguy999_esp32_web_flasher": "thediyguy999-esp32-web-flasher",
