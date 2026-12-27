@@ -1,7 +1,7 @@
 {
  "calls": 6,
  "errors": 0,
- "fetched": "2026-12-20",
+ "fetched": "2026-12-27",
  "notes": [
   "latest release None has no binaries; read v0.1.0-alpha.7 instead"
  ],
@@ -40,18 +40,6 @@
    "soc": null,
    "token": "tdeck.factory",
    "url": "https://github.com/maxmoneycash/lilyshark/releases/download/v0.1.0-alpha.7/lilyshark-tdeck.factory.bin"
-  },
-  {
-   "extra": {
-    "env": "t-deck",
-    "file": "platformio.ini"
-   },
-   "kind": "platformio",
-   "line": 26,
-   "rank": 2,
-   "soc": null,
-   "token": "T-Deck",
-   "url": "https://github.com/maxmoneycash/lilyshark/blob/main/platformio.ini#L26"
   }
  ]
 }
