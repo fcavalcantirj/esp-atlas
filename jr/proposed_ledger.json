@@ -11194,7 +11194,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-26T22:00:59.851163+00:00"
+      "timestamp": "2026-12-26T23:00:59.740445+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -24021,12 +24021,13 @@
       "timestamp": "2026-12-16T08:00:59.609747+00:00"
     },
     "launcher-2091818877550206978": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T22:01:00.342983+00:00",
       "id": "launcher-2091818877550206978",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stackchan test user:kur1k0'",
       "repo": "launcher:2091818877550206978",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
     },
     "launcher-2091906564768538625": {
@@ -24130,12 +24131,13 @@
       "timestamp": "2026-12-25T19:01:00.738148+00:00"
     },
     "launcher-2100777141080014849": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T22:01:00.342983+00:00",
       "id": "launcher-2100777141080014849",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'addon uvc camera user:m5stack'",
       "repo": "launcher:2100777141080014849",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
     },
     "launcher-2102952029751865346": {
@@ -24468,12 +24470,13 @@
       "timestamp": "2026-12-26T11:01:00.135339+00:00"
     },
     "launcher-2111778955439984641": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T23:00:59.612654+00:00",
       "id": "launcher-2111778955439984641",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'm5cores3 nfc inspector rfid user:zytorx'",
       "repo": "launcher:2111778955439984641",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T23:00:59.612654+00:00"
     },
     "launcher-2111813107178622978": {
@@ -24632,12 +24635,13 @@
       "timestamp": "2026-11-27T18:00:33.572951+00:00"
     },
     "launcher-2117768802100412418": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T22:01:00.342983+00:00",
       "id": "launcher-2117768802100412418",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'meshcore sensor user:siberianhamster'",
       "repo": "launcher:2117768802100412418",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
     },
     "launcher-2118238930734776322": {
@@ -24749,12 +24753,13 @@
       "timestamp": "2026-12-26T03:00:59.724686+00:00"
     },
     "launcher-2119809185456234497": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T22:01:00.342983+00:00",
       "id": "launcher-2119809185456234497",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'goop user:crackulator'",
       "repo": "launcher:2119809185456234497",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
     },
     "launcher-2119809553573519361": {
@@ -24903,12 +24908,13 @@
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "launcher-2122601783576444930": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T22:01:00.342983+00:00",
       "id": "launcher-2122601783576444930",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'whistle into flute real user:gywan94'",
       "repo": "launcher:2122601783576444930",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
     },
     "launcher-2122756958639308802": {
@@ -25014,12 +25020,13 @@
       "timestamp": "2026-12-19T20:01:00.918455+00:00"
     },
     "launcher-2124201186976284673": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T22:01:00.342983+00:00",
       "id": "launcher-2124201186976284673",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'pingo virtual pet pocket user:roobsaibot'",
       "repo": "launcher:2124201186976284673",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
     },
     "launcher-2124462548377878529": {
@@ -25364,12 +25371,13 @@
       "timestamp": "2026-12-19T19:01:00.259246+00:00"
     },
     "launcher-2127332428492877825": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T22:01:00.342983+00:00",
       "id": "launcher-2127332428492877825",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'harpmate harmonica pressure trainer user:hebian'",
       "repo": "launcher:2127332428492877825",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
     },
     "launcher-2127647306474631170": {
@@ -25427,21 +25435,23 @@
       "timestamp": "2026-12-26T16:00:59.789782+00:00"
     },
     "launcher-2127664857590050817": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T23:00:59.612654+00:00",
       "id": "launcher-2127664857590050817",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stamplc switch user:m5stack'",
       "repo": "launcher:2127664857590050817",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T23:00:59.612654+00:00"
     },
     "launcher-2127666150895300609": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T23:00:59.612654+00:00",
       "id": "launcher-2127666150895300609",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'station bat sensor user:m5stack'",
       "repo": "launcher:2127666150895300609",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T23:00:59.612654+00:00"
     },
     "launcher-2127667211278266369": {
@@ -25508,12 +25518,13 @@
       "timestamp": "2026-12-20T08:00:59.683047+00:00"
     },
     "launcher-2127781899685113858": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T23:00:59.612654+00:00",
       "id": "launcher-2127781899685113858",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'sqlboy user:puppet17'",
       "repo": "launcher:2127781899685113858",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T23:00:59.612654+00:00"
     },
     "launcher-2128148114211385345": {
@@ -25616,12 +25627,13 @@
       "timestamp": "2026-12-26T01:00:59.791090+00:00"
     },
     "launcher-2128689443504959490": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T22:01:00.342983+00:00",
       "id": "launcher-2128689443504959490",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'vnc tailscale touch remote user:gywan94'",
       "repo": "launcher:2128689443504959490",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
     },
     "launcher-2128736262393999361": {
@@ -25670,12 +25682,13 @@
       "timestamp": "2026-12-26T06:01:00.350731+00:00"
     },
     "launcher-2130149713897107457": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T22:01:00.342983+00:00",
       "id": "launcher-2130149713897107457",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bluetooth environment monitoring user:3'",
       "repo": "launcher:2130149713897107457",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
     },
     "launcher-2130183904516943874": {
@@ -25715,12 +25728,13 @@
       "timestamp": "2026-12-12T03:00:59.650795+00:00"
     },
     "launcher-2130310578639372290": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T23:00:59.612654+00:00",
       "id": "launcher-2130310578639372290",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stackchan director station remote user:hebian'",
       "repo": "launcher:2130310578639372290",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T23:00:59.612654+00:00"
     },
     "launcher-2130312213490991106": {
@@ -25779,12 +25793,13 @@
       "timestamp": "2026-12-12T20:00:59.743839+00:00"
     },
     "launcher-2130668245954232321": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T23:00:59.612654+00:00",
       "id": "launcher-2130668245954232321",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stackchan changes corep4x head user:hebian'",
       "repo": "launcher:2130668245954232321",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T23:00:59.612654+00:00"
     },
     "launcher-2130799480080859138": {
@@ -25890,12 +25905,13 @@
       "timestamp": "2026-12-12T20:00:59.743839+00:00"
     },
     "launcher-2131170972455043073": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T22:01:00.342983+00:00",
       "id": "launcher-2131170972455043073",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'skyraid pixel thunder barrage user:hebian'",
       "repo": "launcher:2131170972455043073",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T22:01:00.342983+00:00"
     },
     "launcher-2131174285636435970": {
@@ -25926,12 +25942,13 @@
       "timestamp": "2026-12-26T16:00:59.789782+00:00"
     },
     "launcher-2131272296398245889": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T23:00:59.612654+00:00",
       "id": "launcher-2131272296398245889",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'clawmachine claw machine user:hebian'",
       "repo": "launcher:2131272296398245889",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T23:00:59.612654+00:00"
     },
     "launcher-2131293246191751170": {
@@ -25945,12 +25962,13 @@
       "timestamp": "2026-12-19T19:01:00.259246+00:00"
     },
     "launcher-2131310292677873665": {
+      "expired_at": "2026-12-26T23:00:59.740445+00:00",
       "expires": "2026-12-26T23:00:59.612654+00:00",
       "id": "launcher-2131310292677873665",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bomb raid user:hebian'",
       "repo": "launcher:2131310292677873665",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-19T23:00:59.612654+00:00"
     },
     "launcher-2131386021981638658": {
@@ -58386,7 +58404,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-26T22:00:59.851163+00:00"
+      "timestamp": "2026-12-26T23:00:59.740445+00:00"
     },
     "securegen": {
       "id": "securegen",
