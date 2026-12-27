@@ -707,6 +707,19 @@
       "timestamp": "2026-12-20T21:00:59.658195+00:00",
       "url": "https://www.wemos.cc/en/latest/c3/c3_mini.html"
     },
+    "lolin-d32": {
+      "board": "lolin-d32",
+      "expires": "2027-01-03T03:01:00.039981+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-27T03:01:00.039981+00:00",
+      "url": "https://www.wemos.cc/en/latest/d32/d32.html"
+    },
     "lolin-d32-pro": {
       "board": "lolin-d32-pro",
       "expires": "2026-12-27T07:01:00.168213+00:00",
