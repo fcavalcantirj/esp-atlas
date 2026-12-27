@@ -9263,14 +9263,14 @@
       "timestamp": "2026-12-16T17:01:00.047135+00:00"
     },
     "dualmesh": {
-      "expires": "2026-12-27T14:00:33.464823+00:00",
+      "expires": "2027-01-26T14:00:59.779593+00:00",
       "id": "dualmesh",
       "pr_ref": null,
-      "reason": "below_floor: 2 stars / 0 forks",
+      "reason": "below_floor: 8 stars / 1 forks",
       "repo": "geekgarage/dualmesh",
       "repo_id": 1468811350,
       "status": "rejected",
-      "timestamp": "2026-11-27T14:00:33.464823+00:00"
+      "timestamp": "2026-12-27T14:00:59.779593+00:00"
     },
     "dualmesh-cardputer": {
       "expired_at": "2026-11-08T13:00:55.345814+00:00",
@@ -11206,7 +11206,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-27T13:00:59.868060+00:00"
+      "timestamp": "2026-12-27T14:00:59.779593+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -25176,13 +25176,13 @@
       "timestamp": "2026-12-25T14:00:59.948302+00:00"
     },
     "launcher-2125517808853626881": {
-      "expires": "2026-12-27T14:00:33.464823+00:00",
+      "expires": "2027-01-26T14:00:59.779593+00:00",
       "id": "launcher-2125517808853626881",
       "pr_ref": null,
       "reason": "resolved: m5stack/StackChan-BSP",
       "repo": "launcher:2125517808853626881",
       "status": "seen",
-      "timestamp": "2026-11-27T14:00:33.464823+00:00"
+      "timestamp": "2026-12-27T14:00:59.779593+00:00"
     },
     "launcher-2125550125731065857": {
       "expires": "2027-02-25T10:00:33.186406+00:00",
@@ -40258,12 +40258,13 @@
       "timestamp": "2026-12-01T10:00:33.366228+00:00"
     },
     "repo-note:ankitaggarwal011/piscope": {
+      "expired_at": "2026-12-27T14:00:59.779593+00:00",
       "expires": "2026-12-27T14:00:33.464823+00:00",
       "id": "repo-note:ankitaggarwal011/piscope",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ankitaggarwal011/piscope",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "repo-note:anthony-j-garot/rem": {
@@ -43371,6 +43372,15 @@
       "status": "rejected",
       "timestamp": "2026-12-17T14:00:59.872006+00:00"
     },
+    "repo-note:emresurucu/elv1": {
+      "expires": "2027-01-26T14:00:59.779593+00:00",
+      "id": "repo-note:emresurucu/elv1",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "emresurucu/elv1",
+      "status": "rejected",
+      "timestamp": "2026-12-27T14:00:59.779593+00:00"
+    },
     "repo-note:emuqi/esp-mosaico-fluidbox": {
       "expires": "2027-01-01T01:00:33.270942+00:00",
       "id": "repo-note:emuqi/esp-mosaico-fluidbox",
@@ -43426,12 +43436,13 @@
       "timestamp": "2026-12-01T21:00:33.295955+00:00"
     },
     "repo-note:eno0419/ai-passport-study-pet": {
+      "expired_at": "2026-12-27T14:00:59.779593+00:00",
       "expires": "2026-12-27T14:00:33.464823+00:00",
       "id": "repo-note:eno0419/ai-passport-study-pet",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "eno0419/ai-passport-study-pet",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "repo-note:enricoporcine154/esp32-c3-laser-engraver": {
@@ -44324,12 +44335,13 @@
       "timestamp": "2026-12-26T16:00:59.789782+00:00"
     },
     "repo-note:garthvh/ansible-raspi-playbooks": {
+      "expired_at": "2026-12-27T14:00:59.779593+00:00",
       "expires": "2026-12-27T14:00:33.464823+00:00",
       "id": "repo-note:garthvh/ansible-raspi-playbooks",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "garthvh/ansible-raspi-playbooks",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "repo-note:gbroeckling/padspanha": {
@@ -47482,13 +47494,13 @@
       "timestamp": "2026-12-25T11:00:59.739833+00:00"
     },
     "repo-note:kritishmohapatra/100_days_100_iot_projects": {
-      "expires": "2026-12-27T14:00:33.464823+00:00",
+      "expires": "2027-01-26T14:00:59.779593+00:00",
       "id": "repo-note:kritishmohapatra/100_days_100_iot_projects",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "kritishmohapatra/100_days_100_iot_projects",
       "status": "rejected",
-      "timestamp": "2026-11-27T14:00:33.464823+00:00"
+      "timestamp": "2026-12-27T14:00:59.779593+00:00"
     },
     "repo-note:kritishmohapatra/micropidash": {
       "expires": "2026-12-30T14:00:33.724007+00:00",
@@ -48848,12 +48860,13 @@
       "timestamp": "2026-11-30T15:00:36.278843+00:00"
     },
     "repo-note:mcer12/pixelfonts": {
+      "expired_at": "2026-12-27T14:00:59.779593+00:00",
       "expires": "2026-12-27T14:00:33.464823+00:00",
       "id": "repo-note:mcer12/pixelfonts",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "mcer12/pixelfonts",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "repo-note:mchilli/macropad": {
@@ -49132,12 +49145,13 @@
       "timestamp": "2026-11-18T00:00:31.739025+00:00"
     },
     "repo-note:microsoft/pxt": {
+      "expired_at": "2026-12-27T14:00:59.779593+00:00",
       "expires": "2026-12-27T14:00:33.464823+00:00",
       "id": "repo-note:microsoft/pxt",
       "pr_ref": null,
       "reason": "stopword_name: 'pxt' names a radio, not a firmware",
       "repo": "microsoft/pxt",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "repo-note:microsoft/pxt-adafruit": {
@@ -49351,12 +49365,13 @@
       "timestamp": "2026-11-28T19:00:38.217334+00:00"
     },
     "repo-note:mlb-led-scoreboard/mlb-led-scoreboard": {
+      "expired_at": "2026-12-27T14:00:59.779593+00:00",
       "expires": "2026-12-27T14:00:33.464823+00:00",
       "id": "repo-note:mlb-led-scoreboard/mlb-led-scoreboard",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "mlb-led-scoreboard/mlb-led-scoreboard",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "repo-note:mmcoms/penware": {
@@ -51438,12 +51453,13 @@
       "timestamp": "2026-12-25T11:00:59.739833+00:00"
     },
     "repo-note:prcutler/awesome-macropad": {
+      "expired_at": "2026-12-27T14:00:59.779593+00:00",
       "expires": "2026-12-27T14:00:33.464823+00:00",
       "id": "repo-note:prcutler/awesome-macropad",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "prcutler/awesome-macropad",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "repo-note:prepas-mpi/prepas-mp2i.fr": {
@@ -51847,12 +51863,13 @@
       "timestamp": "2026-12-19T00:00:59.669064+00:00"
     },
     "repo-note:reef-pi/reef-pi": {
+      "expired_at": "2026-12-27T14:00:59.779593+00:00",
       "expires": "2026-12-27T14:00:33.464823+00:00",
       "id": "repo-note:reef-pi/reef-pi",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "reef-pi/reef-pi",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "repo-note:reinhardjesolowitz24/esp32-shelly-zendure-monitor": {
@@ -58427,24 +58444,24 @@
       "timestamp": "2026-12-05T10:00:59.614013+00:00"
     },
     "scheff-echolink": {
-      "expires": "2026-12-27T14:00:33.464823+00:00",
+      "expires": "2027-01-26T14:00:59.779593+00:00",
       "id": "scheff-echolink",
       "pr_ref": null,
-      "reason": "below_floor: 1 stars / 0 forks",
+      "reason": "below_floor: 2 stars / 0 forks",
       "repo": "oumike/scheff-echolink",
       "repo_id": 1389352200,
       "status": "rejected",
-      "timestamp": "2026-11-27T14:00:33.464823+00:00"
+      "timestamp": "2026-12-27T14:00:59.779593+00:00"
     },
     "scheff-zello": {
-      "expires": "2026-12-27T14:00:33.464823+00:00",
+      "expires": "2027-01-26T14:00:59.779593+00:00",
       "id": "scheff-zello",
       "pr_ref": null,
       "reason": "below_floor: 1 stars / 0 forks",
       "repo": "oumike/scheff-zello",
       "repo_id": 1389999290,
       "status": "rejected",
-      "timestamp": "2026-11-27T14:00:33.464823+00:00"
+      "timestamp": "2026-12-27T14:00:59.779593+00:00"
     },
     "schimihack": {
       "expired_at": "2026-10-11T19:00:11.582762+00:00",
@@ -58612,7 +58629,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-27T13:00:59.868060+00:00"
+      "timestamp": "2026-12-27T14:00:59.779593+00:00"
     },
     "securegen": {
       "id": "securegen",
@@ -60433,14 +60450,14 @@
       "timestamp": "2026-12-14T21:00:59.997816+00:00"
     },
     "stackchan-bsp": {
-      "expires": "2026-12-27T14:00:33.464823+00:00",
+      "expires": "2027-01-26T14:00:59.779593+00:00",
       "id": "stackchan-bsp",
       "pr_ref": null,
       "reason": "already_catalogued: m5stack/stackchan-bsp is already in the atlas",
       "repo": "m5stack/stackchan-bsp",
       "repo_id": 1209051423,
       "status": "rejected",
-      "timestamp": "2026-11-27T14:00:33.464823+00:00"
+      "timestamp": "2026-12-27T14:00:59.779593+00:00"
     },
     "stackchan-contra": {
       "expires": "2027-01-23T10:00:59.995718+00:00",
@@ -67387,6 +67404,7 @@
     "emilyanthony4244/sheikah_slate": "sheikah-slate",
     "eminkaan9999-creator/hisar": "hisar",
     "emperornerd/esp32mesh": "esp32mesh",
+    "emresurucu/elv1": "repo-note:emresurucu/elv1",
     "emuqi/esp-mosaico-fluidbox": "repo-note:emuqi/esp-mosaico-fluidbox",
     "emuqi/esp-mosaico-webcam": "repo-note:emuqi/esp-mosaico-webcam",
     "emuqi/quotaframe": "quotaframe",
