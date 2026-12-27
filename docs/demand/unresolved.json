@@ -1,6 +1,45 @@
 {
- "count": 10,
+ "count": 9,
  "items": [
+  {
+   "term": "m5 stick s3",
+   "raw_terms": [
+    "m5 stick s3"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W52",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-20.json"
+   },
+   "impressions": 48,
+   "clicks": 2,
+   "ctr": 0.0417,
+   "position": 10.8,
+   "events": null,
+   "zero_result": null,
+   "weight": 49.68,
+   "trends_interest": null,
+   "resolved": {
+    "board": "m5stick-s3",
+    "board_model": null,
+    "chip": "esp32-s3",
+    "firmware_token": null,
+    "capability": [],
+    "part": null
+   },
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/parts/m5stick-s3",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-27"
+  },
   {
    "term": "esp32 firmware",
    "raw_terms": [
@@ -38,46 +77,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-26"
-  },
-  {
-   "term": "m5 stick s3",
-   "raw_terms": [
-    "m5 stick s3"
-   ],
-   "source": [
-    "gsc_query"
-   ],
-   "sources": [
-    "gsc"
-   ],
-   "lane_yield": {
-    "lane": "demand",
-    "week": "2026-W52",
-    "per_page": 0.0,
-    "pages": 7,
-    "source": "outcomes-2026-12-20.json"
-   },
-   "impressions": 41,
-   "clicks": 2,
-   "ctr": 0.0488,
-   "position": 10.9,
-   "events": null,
-   "zero_result": null,
-   "weight": 42.51,
-   "trends_interest": null,
-   "resolved": {
-    "board": "m5stick-s3",
-    "board_model": null,
-    "chip": "esp32-s3",
-    "firmware_token": null,
-    "capability": [],
-    "part": null
-   },
-   "gap": "UNRESOLVED",
-   "landing_page": "https://esp-atlas.com/parts/m5stick-s3",
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-26"
+   "last_seen": "2026-12-27"
   },
   {
    "term": "teamnerdminer@getalby.com",
@@ -97,19 +97,19 @@
     "pages": 7,
     "source": "outcomes-2026-12-20.json"
    },
-   "impressions": 54,
-   "clicks": 2,
-   "ctr": 0.037,
-   "position": 7.8,
+   "impressions": 51,
+   "clicks": 1,
+   "ctr": 0.0196,
+   "position": 7.5,
    "events": null,
    "zero_result": null,
-   "weight": 40.56,
+   "weight": 37.5,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/nerdminer-v2",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-26"
+   "last_seen": "2026-12-27"
   },
   {
    "term": "esp32 firmware list",
@@ -129,13 +129,13 @@
     "pages": 7,
     "source": "outcomes-2026-12-20.json"
    },
-   "impressions": 39,
-   "clicks": 4,
-   "ctr": 0.1026,
-   "position": 6.9,
+   "impressions": 38,
+   "clicks": 3,
+   "ctr": 0.0789,
+   "position": 7.0,
    "events": null,
    "zero_result": null,
-   "weight": 24.15,
+   "weight": 24.5,
    "trends_interest": null,
    "resolved": {
     "board": null,
@@ -148,7 +148,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware",
    "first_seen": "2026-12-06",
-   "last_seen": "2026-12-26"
+   "last_seen": "2026-12-27"
   },
   {
    "term": "esp c6",
@@ -168,19 +168,19 @@
     "pages": 7,
     "source": "outcomes-2026-12-20.json"
    },
-   "impressions": 13,
+   "impressions": 12,
    "clicks": null,
    "ctr": 0.0,
-   "position": 14.9,
+   "position": 15.5,
    "events": null,
    "zero_result": null,
-   "weight": 19.37,
+   "weight": 18.6,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/parts/esp32-c6",
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-26"
+   "last_seen": "2026-12-27"
   },
   {
    "term": "\ub2e4\ub9c8\uace0\uce58 \ud38c\uc6e8\uc5b4 \ud30c\uc77c",
@@ -212,7 +212,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/tamaputer",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-26"
+   "last_seen": "2026-12-27"
   },
   {
    "term": "brucedevices/firmware",
@@ -244,7 +244,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/bruce",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-26"
+   "last_seen": "2026-12-27"
   },
   {
    "term": "keeloq_mfcodes",
@@ -264,19 +264,19 @@
     "pages": 7,
     "source": "outcomes-2026-12-20.json"
    },
-   "impressions": 19,
+   "impressions": 20,
    "clicks": 4,
-   "ctr": 0.2105,
-   "position": 7.8,
+   "ctr": 0.2,
+   "position": 8.0,
    "events": null,
    "zero_result": null,
-   "weight": 11.7,
+   "weight": 12.8,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/flipper-zero-meets-m5stack-cardputer",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-12-26"
+   "last_seen": "2026-12-27"
   },
   {
    "term": "esp 32 s31",
@@ -308,46 +308,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/parts/esp32-s31",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-26"
-  },
-  {
-   "term": "esp32 groovebox",
-   "raw_terms": [
-    "esp32 groovebox"
-   ],
-   "source": [
-    "gsc_query"
-   ],
-   "sources": [
-    "gsc"
-   ],
-   "lane_yield": {
-    "lane": "demand",
-    "week": "2026-W52",
-    "per_page": 0.0,
-    "pages": 7,
-    "source": "outcomes-2026-12-20.json"
-   },
-   "impressions": 10,
-   "clicks": 2,
-   "ctr": 0.2,
-   "position": 6.4,
-   "events": null,
-   "zero_result": null,
-   "weight": 5.12,
-   "trends_interest": null,
-   "resolved": {
-    "board": null,
-    "board_model": null,
-    "chip": "esp32",
-    "firmware_token": null,
-    "capability": [],
-    "part": null
-   },
-   "gap": "UNRESOLVED",
-   "landing_page": "https://esp-atlas.com/firmware/microgroove",
-   "first_seen": "2026-12-24",
-   "last_seen": "2026-12-26"
+   "last_seen": "2026-12-27"
   }
  ]
 }
