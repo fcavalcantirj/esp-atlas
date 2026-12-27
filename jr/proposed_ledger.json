@@ -11211,7 +11211,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-27T21:00:59.818085+00:00"
+      "timestamp": "2026-12-27T22:00:59.674752+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -48799,12 +48799,13 @@
       "timestamp": "2026-11-30T19:00:35.656954+00:00"
     },
     "repo-note:mathews2115/autodashbackend": {
+      "expired_at": "2026-12-27T22:00:59.674752+00:00",
       "expires": "2026-12-27T22:00:33.236163+00:00",
       "id": "repo-note:mathews2115/autodashbackend",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "mathews2115/autodashbackend",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "repo-note:mathieucarbou/myciladimmer": {
@@ -53874,12 +53875,13 @@
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sparkfun/cherry_mx_switch_breakout": {
+      "expired_at": "2026-12-27T22:00:59.674752+00:00",
       "expires": "2026-12-27T22:00:33.236163+00:00",
       "id": "repo-note:sparkfun/cherry_mx_switch_breakout",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/cherry_mx_switch_breakout",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "repo-note:sparkfun/cherrymx-chord-keyer": {
@@ -53928,12 +53930,13 @@
       "timestamp": "2026-12-26T11:01:00.135339+00:00"
     },
     "repo-note:sparkfun/hc-sr04_ultrasonicsensor": {
+      "expired_at": "2026-12-27T22:00:59.674752+00:00",
       "expires": "2026-12-27T22:00:33.236163+00:00",
       "id": "repo-note:sparkfun/hc-sr04_ultrasonicsensor",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/hc-sr04_ultrasonicsensor",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "repo-note:sparkfun/hx711-load-cell-amplifier": {
@@ -54018,12 +54021,13 @@
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/mma8452_accelerometer": {
+      "expired_at": "2026-12-27T22:00:59.674752+00:00",
       "expires": "2026-12-27T22:00:33.236163+00:00",
       "id": "repo-note:sparkfun/mma8452_accelerometer",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/mma8452_accelerometer",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "repo-note:sparkfun/motor_driver-dual_tb6612fng": {
@@ -54090,12 +54094,13 @@
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sparkfun/qwiic_gps-rtk2": {
+      "expired_at": "2026-12-27T22:00:59.674752+00:00",
       "expires": "2026-12-27T22:00:33.236163+00:00",
       "id": "repo-note:sparkfun/qwiic_gps-rtk2",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/qwiic_gps-rtk2",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "repo-note:sparkfun/qwiic_i2c_py": {
@@ -54144,12 +54149,13 @@
       "timestamp": "2026-12-02T05:00:33.262862+00:00"
     },
     "repo-note:sparkfun/qwiic_py": {
+      "expired_at": "2026-12-27T22:00:59.674752+00:00",
       "expires": "2026-12-27T22:00:33.236163+00:00",
       "id": "repo-note:sparkfun/qwiic_py",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/qwiic_py",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "repo-note:sparkfun/qwiic_spectral_sensor_as7265x": {
@@ -54189,12 +54195,13 @@
       "timestamp": "2026-12-11T09:00:59.428201+00:00"
     },
     "repo-note:sparkfun/rf_links": {
+      "expired_at": "2026-12-27T22:00:59.674752+00:00",
       "expires": "2026-12-27T22:00:33.236163+00:00",
       "id": "repo-note:sparkfun/rf_links",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/rf_links",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "repo-note:sparkfun/rogue_router": {
@@ -54243,12 +54250,13 @@
       "timestamp": "2026-12-18T13:00:59.658020+00:00"
     },
     "repo-note:sparkfun/sparkfun_adxl345_arduino_library": {
+      "expired_at": "2026-12-27T22:00:59.674752+00:00",
       "expires": "2026-12-27T22:00:33.236163+00:00",
       "id": "repo-note:sparkfun/sparkfun_adxl345_arduino_library",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "sparkfun/sparkfun_adxl345_arduino_library",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "repo-note:sparkfun/sparkfun_as3935_lightning_detector_arduino_library": {
@@ -54261,12 +54269,13 @@
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/sparkfun_as7265x_arduino_library": {
+      "expired_at": "2026-12-27T22:00:59.674752+00:00",
       "expires": "2026-12-27T22:00:33.236163+00:00",
       "id": "repo-note:sparkfun/sparkfun_as7265x_arduino_library",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "sparkfun/sparkfun_as7265x_arduino_library",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "repo-note:sparkfun/sparkfun_as7331_arduino_library": {
@@ -54459,12 +54468,13 @@
       "timestamp": "2026-12-12T10:00:59.770152+00:00"
     },
     "repo-note:sparkfun/sparkfun_rtk_everywhere_firmware": {
+      "expired_at": "2026-12-27T22:00:59.674752+00:00",
       "expires": "2026-12-27T22:00:33.236163+00:00",
       "id": "repo-note:sparkfun/sparkfun_rtk_everywhere_firmware",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/sparkfun_rtk_everywhere_firmware",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "repo-note:sparkfun/sparkfun_si4703_arduino_library": {
@@ -55144,14 +55154,13 @@
       "timestamp": "2026-11-28T14:00:33.304964+00:00"
     },
     "repo-note:tdeckmaxmesh/maxmesh": {
-      "expired_at": "2026-12-27T08:00:59.700853+00:00",
-      "expires": "2026-12-27T08:00:32.923383+00:00",
+      "expires": "2027-01-26T22:00:59.674752+00:00",
       "id": "repo-note:tdeckmaxmesh/maxmesh",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "tdeckmaxmesh/maxmesh",
-      "status": "expired",
-      "timestamp": "2026-11-27T08:00:32.923383+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-27T22:00:59.674752+00:00"
     },
     "repo-note:teabot/pwm-zigbee-sensor": {
       "expires": "2027-01-10T13:00:59.839258+00:00",
@@ -58739,7 +58748,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-27T21:00:59.818085+00:00"
+      "timestamp": "2026-12-27T22:00:59.674752+00:00"
     },
     "securegen": {
       "id": "securegen",
@@ -60598,6 +60607,16 @@
       "repo_id": 1447698122,
       "status": "rejected",
       "timestamp": "2026-12-15T13:00:59.676055+00:00"
+    },
+    "stackchan-m5-tara": {
+      "expires": "2027-01-26T22:00:59.674752+00:00",
+      "id": "stackchan-m5-tara",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "le-tarantino/stackchan-m5-tara",
+      "repo_id": 1513164288,
+      "status": "rejected",
+      "timestamp": "2026-12-27T22:00:59.674752+00:00"
     },
     "stackchan-mcp": {
       "expires": "2027-01-15T02:01:00.431271+00:00",
@@ -69878,6 +69897,7 @@
     "ldchenzee/p4can-pureedition": "repo-note:ldchenzee/p4can-pureedition",
     "ldicocco/firmware-without-a-board": "repo-note:ldicocco/firmware-without-a-board",
     "ldijkman/randomnerd_esp32_wifi_manager": "randomnerd-esp32-wifi-manager",
+    "le-tarantino/stackchan-m5-tara": "stackchan-m5-tara",
     "leakydata/bme690-toolkit": "bme690-toolkit",
     "leandrosummo/m5cybernews-world": "m5cybernews-world",
     "leanmcu/esp32c3mini-th-sensor-usb": "esp32c3mini-th-sensor-usb",

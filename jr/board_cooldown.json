@@ -645,6 +645,24 @@
       "timestamp": "2026-12-27T21:00:59.818085+00:00",
       "url": "https://lilygo.cc/products/t5-e-paper-s3-pro"
     },
+    "lolin-c3-mini": {
+      "board": "lolin-c3-mini",
+      "expires": "2027-01-03T22:00:59.674752+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "corroboration_only",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-27T22:00:59.674752+00:00",
+      "url": "https://www.wemos.cc/en/latest/c3/c3_mini.html"
+    },
     "lolin-d32": {
       "board": "lolin-d32",
       "expires": "2027-01-03T03:01:00.039981+00:00",
