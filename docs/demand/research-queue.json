@@ -4782,6 +4782,46 @@
    },
    "closed_on": "2026-12-14"
   },
+  "fix-00be1fbf1dbbec390887b10e": {
+   "term": "quote fix lilygo-t-watch-s3",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2026-12-27",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3227"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/lilygo/lilygo-t-watch-s3/board.md",
+    "id": "lilygo-t-watch-s3",
+    "quotes": [
+     "Free: (cross mark)"
+    ],
+    "urls": [
+     "https://www.lilygo.cc/products/t-watch-s3",
+     "https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-s3.md",
+     "https://lilygo.cc/products/t-watch-s3",
+     "https://lilygo.cc/cdn/shop/files/watch2020V3_S3_a0c58be7-8f5f-4f20-a1bc-775c1942a7f3_600x600.jpg?v=1685504665"
+    ],
+    "report_date": "2026-12-27"
+   },
+   "validation": {
+    "verified_on": "2026-12-27",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "demand-work-executor fix-00be1fbf1dbbec390887b10e 2026-12-27",
+    "primary_sources": [
+     "https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-s3.md"
+    ],
+    "expected_ids": [
+     "lilygo-t-watch-s3"
+    ],
+    "notes": "The Pins Map table's Free column shows a cross-mark emoji in every row; the record quoted the composed text \"Free: (cross mark)\", which no cited page holds. Quote marks and the quoted claim removed; the note now describes the column. No value changed (io.gpio_free stays 0).",
+    "identity_verified": true,
+    "term_key": "quote fix lilygo t watch s3"
+   }
+  },
   "resolver-ec351679d206ce6166195ecc": {
    "term": "resolver dfrobot download_mode",
    "source": "gauge_gap",
