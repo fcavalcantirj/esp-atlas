@@ -12,7 +12,7 @@ board record cites for the whole record (`field: '*'`), fetched 2026-12-27 for d
 | `romeo-esp32-s3.html` | https://wiki.dfrobot.com/dfr0994 | the same entry twice, the same steps both times |
 | `beetle-esp32-c3.html` | https://wiki.dfrobot.com/dfr0868/ | "Why burning error?" answered under "Resolutions" per board revision, V1.0.0 and V2.0.0 (a negative: two procedures) |
 | `beetle-esp32-c6.html` | https://wiki.dfrobot.com/dfr1117/ | a serial-print entry only (a negative) |
-| `firebeetle-2-esp32-e.html` | https://wiki.dfrobot.com/dfr0654/ | SD-library, CH340-driver and board-link entries, nothing about burning (a negative) |
+| `firebeetle-2-esp32-e.html` | https://wiki.dfrobot.com/dfr0654/ | an SD-library entry about the serial monitor "after uploading the program", answered "Press RST button to reset and try again." (a reset, no BOOT), CH340-driver and board-link entries (a negative) |
 | `firebeetle-esp32.html` | https://wiki.dfrobot.com/dfr0478/ | no FAQ section (a negative) |
 
 sha256 of each file as fetched:

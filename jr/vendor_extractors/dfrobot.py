@@ -12,8 +12,14 @@ mode"; it states how to put the board in it as the resolution of one entry of it
 `<p><strong>How to solve</strong></p>` and the steps, "Press Boot, press RST and release both, then try burning again."
 That resolution is quoted whole, as the page writes it, when it holds BOOT, then resets the chip, releases, and says it is
 to burn: the manual entry the schema's `steps` names. A resolution in another shape is omitted: Beetle ESP32-C3 (one per
-board revision, V1.0.0 and V2.0.0, each its own paragraph: which one is the board's would be a guess). Fixtures:
-jr/fixtures/doc_resolvers/dfrobot/SOURCES.md."""
+board revision, V1.0.0 and V2.0.0, each its own paragraph: which one is the board's would be a guess), and so is the whole
+FAQ when any other entry states a way into the mode (BOOT held, a strapping pin to GND, the mode by name) or a heading
+other than "Principle" follows the resolution.
+Unlike the lilygo FAQ extractor, the page need not name the mode: LILYGO's wiki writes "download mode" where it means it,
+so there BOOT steps that never name it are ambiguous (T-Beam: omitted); DFRobot's wiki never writes it on any of these
+pages, its word is "burn", and the one sentence binds the sequence (BOOT held through a reset) to burning. The
+FireBeetle 2 ESP32-C6 answer's own "Principle" states the result: "the device enters into the programming mode".
+Fixtures: jr/fixtures/doc_resolvers/dfrobot/SOURCES.md."""
 from __future__ import annotations
 
 import html
@@ -36,13 +42,18 @@ def extract_photo(raw: str, page_url: str) -> dict | None:
     return {"photo": photo} if photo else None
 
 
-# the FAQ section; each entry's question and answer, as the wiki renders them
+# the FAQ section: its list, and each entry of it, one after another, as the wiki renders them
 _FAQ_RE = re.compile(r'<div\b[^>]*\bclass="faq"', re.I)
-_ENTRY_RE = re.compile(r'<span class="faq-question">(?P<question>.*?)</span>.*?<span class="faq-answer">(?P<answer>.*?)'
+_LIST_OPEN_RE = re.compile(r'<div\b[^>]*\bclass="faq"[^>]*>\s*(?:<p>[^<]*</p>\s*)?<ul\b[^>]*\bclass="faq-content"[^>]*>', re.I)
+_ENTRY_RE = re.compile(r'\s*<li>\s*<div class="question">\s*<span class="faq-question">(?P<question>.*?)</span>\s*'
+                       r'(?:<i\b[^>]*>\s*</i>\s*)?</div>\s*<div class="answer">\s*<span class="faq-answer">(?P<answer>.*?)'
                        r'</span>\s*</div>\s*</li>', re.I | re.S)
-# the answer's resolution: after its bold "How to solve" / "Resolutions" heading, up to the next bold heading ("Principle")
-_SOLVE_RE = re.compile(r"<p>\s*<strong>\s*(?:How to solve|Resolutions?|Solutions?)\s*</strong>\s*(?:<br\s*/?>\s*)*</p>"
-                       r"(?P<body>.*?)(?=<p>\s*<strong>|$)", re.I | re.S)
+_LIST_CLOSE_RE = re.compile(r"\s*</ul>", re.I)
+# a bold heading inside an answer; the resolution's own heading; the one heading that may follow it ("Principle", the
+# why: it states no step)
+_HEADING_RE = re.compile(r"<p>\s*<strong>(?P<title>[^<]*)</strong>\s*(?:<br\s*/?>\s*)*</p>", re.I)
+_SOLVE_TITLE_RE = re.compile(r"^\s*(?:How to solve|Resolutions?|Solutions?)\s*$", re.I)
+_AFTER_TITLE_RE = re.compile(r"^\s*Principle\s*$", re.I)
 _EMPTY_P_RE = re.compile(r"<p>\s*(?:<br\s*/?>\s*)*</p>", re.I)
 _ONE_P_RE = re.compile(r"^<p>(?P<inner>(?:(?!<p\b|</p>).)*)</p>$", re.I | re.S)
 # inline tags are text as the page shows it; a line break is a space; any other tag is a block the resolution cannot hold
@@ -57,7 +68,11 @@ _RELEASE_RE = re.compile(r"\brelease\b", re.I)
 _BURN_RE = re.compile(r"\bburn", re.I)
 _NOT_MANUAL_RE = re.compile(r"\b(?:do not|don't|never|avoid|no need)\b|\bautomatic", re.I)
 _OTHER_CHIP_RE = re.compile(r"\bESP32|\bcoprocessor\b|\bkeyboard\b|\bMCU\b", re.I)
+# another entry that states a way into the mode, in any shape: then which procedure is the board's would be a guess
+_PROCEDURE_RE = re.compile(_BOOT_ENGAGE_RE.pattern + r"|\b(?:download|bootloader|programming) mode\b"
+                           r"|\b(?:connect|short)\s+(?:the\s+)?(?:pin\s*|GPIO|IO)\d+\s+to\s+GND\b", re.I)
 _STEPS_MAX = 400
+_UNQUOTABLE = object()  # an entry that states a procedure the extractor cannot quote whole
 
 
 def _text(fragment: str) -> str | None:
@@ -68,13 +83,42 @@ def _text(fragment: str) -> str | None:
     return re.sub(r"\s+", " ", html.unescape(fragment)).strip()
 
 
+def _visible(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"(?s)<[^>]+>", " ", fragment))).strip()
+
+
+def _entries(raw: str) -> list[tuple[str, str]] | None:
+    """[(question html, answer html)] of the page's one FAQ list, or None when the page has no FAQ section or two, or
+    its list holds anything but entries."""
+    if len(_FAQ_RE.findall(raw)) != 1:
+        return None
+    opened = _LIST_OPEN_RE.search(raw)
+    if opened is None:
+        return None
+    out, pos = [], opened.end()
+    while (m := _ENTRY_RE.match(raw, pos)) is not None:
+        out.append((m.group("question"), m.group("answer")))
+        pos = m.end()
+    return out if _LIST_CLOSE_RE.match(raw, pos) else None
+
+
 def _resolution(answer: str) -> str | None:
-    """The text of the answer's one-block resolution, "" when the answer has no resolution heading, None when the
-    resolution is not one block (paragraphs per board revision, a list)."""
-    m = _SOLVE_RE.search(answer)
-    if m is None:
+    """The text of the answer's one-block resolution, "" when the answer has no resolution heading, None when it has
+    two, the resolution is not one block (paragraphs per board revision, a list), or a heading other than "Principle"
+    follows it (a note may qualify the steps: never cut off)."""
+    headings = list(_HEADING_RE.finditer(answer))
+    solves = [i for i, h in enumerate(headings) if _SOLVE_TITLE_RE.match(h.group("title"))]
+    if not solves:
         return ""
-    body = _EMPTY_P_RE.sub("", m.group("body")).strip()
+    if len(solves) > 1:
+        return None
+    i = solves[0]
+    end = len(answer)
+    if i + 1 < len(headings):
+        if not _AFTER_TITLE_RE.match(headings[i + 1].group("title")) or len(headings) > i + 2:
+            return None
+        end = headings[i + 1].start()
+    body = _EMPTY_P_RE.sub("", answer[headings[i].end():end]).strip()
     one = _ONE_P_RE.match(body)
     return _text(one.group("inner") if one else body)
 
@@ -87,21 +131,30 @@ def _is_instruction(text: str) -> bool:
             and len(text) <= _STEPS_MAX)
 
 
+def _entry_steps(question: str, answer: str):
+    """The entry's quotable steps; None when it states no procedure; _UNQUOTABLE when it states one in another shape."""
+    q = _visible(question)
+    if _BURNING_QUESTION_RE.search(q):
+        text = _resolution(answer)
+        if text is None:
+            return _UNQUOTABLE
+        if text and _TOPIC_RE.search(text):
+            return text.rstrip(".").rstrip() if not _OTHER_CHIP_RE.search(q) and _is_instruction(text) else _UNQUOTABLE
+    return _UNQUOTABLE if _PROCEDURE_RE.search(q + " " + _visible(answer)) else None
+
+
 def extract_download_mode(raw: str, page_url: str) -> dict | None:
     """{"mode": "manual", "steps": <the one FAQ resolution of a burning error that puts the board in download mode, as
-    written>}; None when the page has no FAQ section or two, or a burning entry resolves with BOOT or reset in another
-    shape, or the FAQ states two different procedures."""
-    if len(_FAQ_RE.findall(raw or "")) != 1:
+    written>}; None when the page has no FAQ list or two, an entry states a way into the mode in another shape, or the
+    FAQ states two different procedures."""
+    entries = _entries(raw or "")
+    if entries is None:
         return None
     found: set[str] = set()
-    for m in _ENTRY_RE.finditer(raw[_FAQ_RE.search(raw).start():]):
-        question = html.unescape(re.sub(r"(?s)<[^>]+>", " ", m.group("question")))
-        if not _BURNING_QUESTION_RE.search(question):
-            continue
-        text = _resolution(m.group("answer"))
-        if text == "" or (text is not None and not _TOPIC_RE.search(text)):
-            continue
-        if text is None or _OTHER_CHIP_RE.search(question) or not _is_instruction(text):
+    for question, answer in entries:
+        steps = _entry_steps(question, answer)
+        if steps is _UNQUOTABLE:
             return None
-        found.add(text.rstrip(".").rstrip())
+        if steps:
+            found.add(steps)
     return {"mode": "manual", "steps": found.pop()} if len(found) == 1 else None

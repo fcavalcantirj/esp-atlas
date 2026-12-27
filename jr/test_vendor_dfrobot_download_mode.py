@@ -51,8 +51,9 @@ def test_the_faq_resolution_is_quoted_whole_as_written(board_id):
 @pytest.mark.parametrize("board_id", sorted(set(WIKI) - set(STEPS)))
 def test_every_other_page_grounds_nothing(board_id):
     # Beetle ESP32-C3: "V1.0.0 please connect pin 9 to GND … V2.0.0 Keep pressing BOOT button first, …" (two
-    # procedures, one per revision: which one is the board's would be a guess). Beetle ESP32-C6, FireBeetle 2 ESP32-E:
-    # their FAQ never speaks of burning. FireBeetle ESP32: no FAQ.
+    # procedures, one per revision: which one is the board's would be a guess). Beetle ESP32-C6: a serial-print entry
+    # only. FireBeetle 2 ESP32-E: an entry about the serial monitor "after uploading the program", answered "Press RST
+    # button to reset and try again." (a reset, no BOOT: not the entry). FireBeetle ESP32: no FAQ.
     assert dfrobot.extract_download_mode(_raw(board_id), WIKI[board_id]) is None
 
 
@@ -102,6 +103,21 @@ def _faq(*entries: str) -> str:
                    "try burning again.")),
     # two FAQ sections: whose is the board's
     _faq(QA.format(BURN, REASON + SOLVE + GOOD)) + _faq(QA.format(BURN, REASON + SOLVE + GOOD)),
+    # a heading after the resolution that may qualify it is never cut off (only "Principle", the why, may follow)
+    _faq(QA.format(BURN, REASON + SOLVE + GOOD + "<p><strong>Note</strong></p><p>On V1.0 boards connect IO0 to GND."
+                   "</p>")),
+    # a second resolution in the same answer
+    _faq(QA.format(BURN, REASON + SOLVE + GOOD + SOLVE + "Connect IO9 to GND, then power on and burn again.")),
+    # another entry states a procedure in another shape: which one is the board's would be a guess
+    _faq(QA.format(BURN, REASON + SOLVE + GOOD), QA.format("Board not detected?", "Hold BOOT while plugging in USB.")),
+    _faq(QA.format(BURN, REASON + SOLVE + GOOD), QA.format("Burning fails again?", "Hold BOOT and press RST.")),
+    _faq(QA.format(BURN, REASON + SOLVE + GOOD), QA.format("Stuck?", "Enter download mode with the BOOT button.")),
+    _faq(QA.format(BURN, REASON + SOLVE + GOOD), QA.format("Stuck?", "Connect pin 9 to GND and power on again.")),
+    # entries the FAQ list does not hold are not its entries; a list in an unexpected shape is read as none
+    _faq(QA.format("Serial port does not print?", "Check USB CDC.")) + "<ul>" + QA.format(BURN, REASON + SOLVE + GOOD)
+    + "</ul>",
+    '<div class="faq"><p>FAQ</p> <ul class="faq-content"><li>other</li>' + QA.format(BURN, REASON + SOLVE + GOOD)
+    + "</ul></div>",
 ])
 def test_anything_but_one_quotable_burning_resolution_is_omitted(raw):
     assert dfrobot.extract_download_mode(raw, WIKI["firebeetle-2-esp32-s3"]) is None
