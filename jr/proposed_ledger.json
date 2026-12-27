@@ -349,11 +349,12 @@
       "timestamp": "2026-12-15T21:01:00.006192+00:00"
     },
     "acom-digimon": {
+      "expired_at": "2026-12-27T05:00:59.706798+00:00",
       "expires": "2026-12-27T05:00:34.450928+00:00",
       "id": "acom-digimon",
       "pr_ref": null,
       "repo": "ultramcu/acom-digimon",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
     },
     "actpaddle": {
@@ -11194,7 +11195,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-27T04:00:59.730472+00:00"
+      "timestamp": "2026-12-27T05:00:59.706798+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -12058,11 +12059,12 @@
       "timestamp": "2026-12-11T19:01:00.639585+00:00"
     },
     "esp32-microros-joystick": {
+      "expired_at": "2026-12-27T05:00:59.706798+00:00",
       "expires": "2026-12-27T05:00:34.450928+00:00",
       "id": "esp32-microros-joystick",
       "pr_ref": null,
       "repo": "nilutpolkashyap/esp32_microros_joystick",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
     },
     "esp32-mini-cpu": {
@@ -29143,11 +29145,12 @@
       "timestamp": "2026-12-19T20:01:00.918455+00:00"
     },
     "m5-espalexa": {
+      "expired_at": "2026-12-27T05:00:59.706798+00:00",
       "expires": "2026-12-27T05:00:34.450928+00:00",
       "id": "m5-espalexa",
       "pr_ref": null,
       "repo": "nabeo114/m5_espalexa",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
     },
     "m5-fire-kids-clock": {
@@ -30100,11 +30103,12 @@
       "timestamp": "2026-12-14T18:00:59.667270+00:00"
     },
     "m5core2mpdcli": {
+      "expired_at": "2026-12-27T05:00:59.706798+00:00",
       "expires": "2026-12-27T05:00:34.450928+00:00",
       "id": "m5core2mpdcli",
       "pr_ref": null,
       "repo": "dheijl/m5core2mpdcli",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
     },
     "m5corehamcat": {
@@ -41281,12 +41285,13 @@
       "timestamp": "2026-12-20T21:00:59.658195+00:00"
     },
     "repo-note:bokunimowakaru/m5s": {
+      "expired_at": "2026-12-27T05:00:59.706798+00:00",
       "expires": "2026-12-27T05:00:34.450928+00:00",
       "id": "repo-note:bokunimowakaru/m5s",
       "pr_ref": null,
       "reason": "stopword_name: 'm5s' names a radio, not a firmware",
       "repo": "bokunimowakaru/m5s",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
     },
     "repo-note:bolaerts/esp32-2432s028": {
@@ -45440,12 +45445,13 @@
       "timestamp": "2026-12-22T13:00:59.973864+00:00"
     },
     "repo-note:hyx0329/axp2101-rs": {
+      "expired_at": "2026-12-27T05:00:59.706798+00:00",
       "expires": "2026-12-27T05:00:34.450928+00:00",
       "id": "repo-note:hyx0329/axp2101-rs",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "hyx0329/axp2101-rs",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
     },
     "repo-note:hyx0329/ft6336-rs": {
@@ -46506,12 +46512,13 @@
       "timestamp": "2026-11-27T11:00:32.872945+00:00"
     },
     "repo-note:k-phi/m5core2blindscontroller": {
+      "expired_at": "2026-12-27T05:00:59.706798+00:00",
       "expires": "2026-12-27T05:00:34.450928+00:00",
       "id": "repo-note:k-phi/m5core2blindscontroller",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "k-phi/m5core2blindscontroller",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
     },
     "repo-note:k4ttitude/kinda": {
@@ -50492,12 +50499,13 @@
       "timestamp": "2026-11-27T23:00:33.239975+00:00"
     },
     "repo-note:orescek/m5stackprojects": {
+      "expired_at": "2026-12-27T05:00:59.706798+00:00",
       "expires": "2026-12-27T05:00:34.450928+00:00",
       "id": "repo-note:orescek/m5stackprojects",
       "pr_ref": null,
       "reason": "already_rejected: 'm5stackprojects' is in the proposed ledger",
       "repo": "orescek/m5stackprojects",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T05:00:34.450928+00:00"
     },
     "repo-note:oshri-almog/esp32c5-wireshark-sniffer": {
@@ -58428,7 +58436,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-27T04:00:59.730472+00:00"
+      "timestamp": "2026-12-27T05:00:59.706798+00:00"
     },
     "securegen": {
       "id": "securegen",
