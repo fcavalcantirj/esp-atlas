@@ -162,19 +162,6 @@
       "timestamp": "2026-12-21T11:01:01.689490+00:00",
       "url": null
     },
-    "adafruit-metro-esp32-s3": {
-      "board": "adafruit-metro-esp32-s3",
-      "expires": "2026-12-27T15:00:59.703052+00:00",
-      "field_reasons": {
-        "dimensions_mm": {
-          "product_page": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-20T15:00:59.703052+00:00",
-      "url": "https://learn.adafruit.com/adafruit-metro-esp32-s3"
-    },
     "adafruit-pycamera-s3": {
       "board": "adafruit-pycamera-s3",
       "expires": "2026-12-28T11:01:01.689490+00:00",
@@ -232,19 +219,6 @@
       },
       "reason": "doc-unreachable",
       "timestamp": "2026-12-27T12:00:59.690183+00:00",
-      "url": null
-    },
-    "adafruit-sparkle-motion-mini": {
-      "board": "adafruit-sparkle-motion-mini",
-      "expires": "2026-12-27T15:00:59.703052+00:00",
-      "field_reasons": {
-        "images": {
-          "product_page": "no_source_page",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-20T15:00:59.703052+00:00",
       "url": null
     },
     "adafruit-sparkle-motion-stick": {
@@ -360,24 +334,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-26T06:01:00.350731+00:00",
       "url": "https://wiki.dfrobot.com/dfr0654"
-    },
-    "firebeetle-2-esp32-s3": {
-      "board": "firebeetle-2-esp32-s3",
-      "expires": "2026-12-27T16:00:59.590603+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        },
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "corroboration_only",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-20T16:00:59.590603+00:00",
-      "url": "https://wiki.dfrobot.com/dfr0975"
     },
     "firebeetle-esp32": {
       "board": "firebeetle-esp32",
@@ -571,15 +527,16 @@
     },
     "lilygo-t-display-s3": {
       "board": "lilygo-t-display-s3",
-      "expires": "2026-12-27T16:00:59.590603+00:00",
+      "expires": "2027-01-03T16:00:59.934979+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
-          "vendor": "doc_unreachable"
+          "vendor": "no_pattern_match",
+          "wiki_page": "no_pattern_match"
         }
       },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-20T16:00:59.590603+00:00",
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-27T16:00:59.934979+00:00",
       "url": "https://lilygo.cc/products/t-display-s3"
     },
     "lilygo-t-display-s3-amoled": {
