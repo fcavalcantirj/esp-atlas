@@ -1,7 +1,7 @@
 {
  "version": 1,
- "date": "2026-12-26",
- "complete": false,
+ "date": "2026-12-27",
+ "complete": true,
  "records": [
   {
    "record": "data/boards/waveshare/waveshare-esp32-s3-rlcd-42/board.md",
@@ -90,11 +90,11 @@
   }
  ],
  "counts": {
-  "urls": 1286,
-  "checked": 1212,
-  "alive": 1186,
+  "urls": 1302,
+  "checked": 1302,
+  "alive": 1283,
   "dead": 2,
-  "inconclusive": 24,
+  "inconclusive": 17,
   "listed": 2,
   "records": 3
  }
