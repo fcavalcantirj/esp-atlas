@@ -7075,14 +7075,14 @@
       "timestamp": "2026-12-05T03:01:01.081098+00:00"
     },
     "coinm5": {
-      "expires": "2026-12-27T15:00:34.482789+00:00",
+      "expires": "2027-01-26T15:00:59.824840+00:00",
       "id": "coinm5",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "layer812/coinm5",
       "repo_id": 1473820400,
       "status": "rejected",
-      "timestamp": "2026-11-27T15:00:34.482789+00:00"
+      "timestamp": "2026-12-27T15:00:59.824840+00:00"
     },
     "columns-m5stick-plus-2": {
       "expires": "2027-01-13T14:00:59.730685+00:00",
@@ -11206,7 +11206,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-27T14:00:59.779593+00:00"
+      "timestamp": "2026-12-27T15:00:59.824840+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -18799,6 +18799,16 @@
       "repo_id": 1448379729,
       "status": "rejected",
       "timestamp": "2026-12-15T02:00:59.845388+00:00"
+    },
+    "km-esphome-dongle": {
+      "expires": "2027-01-26T15:00:59.824840+00:00",
+      "id": "km-esphome-dongle",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "lukadese/km-esphome-dongle",
+      "repo_id": 1511627737,
+      "status": "rejected",
+      "timestamp": "2026-12-27T15:00:59.824840+00:00"
     },
     "kme900-auto-esp32-s2": {
       "expires": "2027-01-04T02:00:34.977276+00:00",
@@ -40030,14 +40040,13 @@
       "timestamp": "2026-12-02T01:00:33.270942+00:00"
     },
     "repo-note:alpzoloto-sudo/inkmod": {
-      "expired_at": "2026-12-19T01:00:59.650418+00:00",
-      "expires": "2026-12-19T01:00:32.121052+00:00",
+      "expires": "2027-01-26T15:00:59.824840+00:00",
       "id": "repo-note:alpzoloto-sudo/inkmod",
       "pr_ref": null,
-      "reason": "no_board_evidence: no catalogued device named",
+      "reason": "evidence_check: named: the source never names esp32-s3-devkitc-1",
       "repo": "alpzoloto-sudo/inkmod",
-      "status": "expired",
-      "timestamp": "2026-11-19T01:00:32.121052+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-27T15:00:59.824840+00:00"
     },
     "repo-note:amenyang/p4-can-universal-v3.35.3": {
       "expires": "2027-01-04T11:00:59.627119+00:00",
@@ -40825,6 +40834,15 @@
       "repo": "b1scuitdev/e07xesp32c5",
       "status": "rejected",
       "timestamp": "2026-12-17T03:01:00.091131+00:00"
+    },
+    "repo-note:b3ddd/nav_companion_aipassport": {
+      "expires": "2027-01-26T15:00:59.824840+00:00",
+      "id": "repo-note:b3ddd/nav_companion_aipassport",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "b3ddd/nav_companion_aipassport",
+      "status": "rejected",
+      "timestamp": "2026-12-27T15:00:59.824840+00:00"
     },
     "repo-note:babanas331/esp32-pentrix": {
       "expires": "2027-01-14T01:00:59.662961+00:00",
@@ -41849,21 +41867,23 @@
       "timestamp": "2026-12-12T12:00:59.780652+00:00"
     },
     "repo-note:cifertech/nrfbox": {
+      "expired_at": "2026-12-27T15:00:59.824840+00:00",
       "expires": "2026-12-27T15:00:34.482789+00:00",
       "id": "repo-note:cifertech/nrfbox",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "cifertech/nrfbox",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "repo-note:cifertech/rf-clown": {
+      "expired_at": "2026-12-27T15:00:59.824840+00:00",
       "expires": "2026-12-27T15:00:34.482789+00:00",
       "id": "repo-note:cifertech/rf-clown",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "cifertech/rf-clown",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "repo-note:cifertech/tamafi": {
@@ -44163,12 +44183,13 @@
       "timestamp": "2026-11-29T19:00:33.961829+00:00"
     },
     "repo-note:fortyseveneffects/arduino_midi_library": {
+      "expired_at": "2026-12-27T15:00:59.824840+00:00",
       "expires": "2026-12-27T15:00:34.482789+00:00",
       "id": "repo-note:fortyseveneffects/arduino_midi_library",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "fortyseveneffects/arduino_midi_library",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "repo-note:frameos/frameos": {
@@ -46339,14 +46360,13 @@
       "timestamp": "2026-12-11T22:00:59.631943+00:00"
     },
     "repo-note:john-odell/esp32-p4-rtl-sdr": {
-      "expired_at": "2026-12-27T03:01:00.039981+00:00",
-      "expires": "2026-12-27T03:00:33.160697+00:00",
+      "expires": "2027-01-26T15:00:59.824840+00:00",
       "id": "repo-note:john-odell/esp32-p4-rtl-sdr",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "john-odell/esp32-p4-rtl-sdr",
-      "status": "expired",
-      "timestamp": "2026-11-27T03:00:33.160697+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-27T15:00:59.824840+00:00"
     },
     "repo-note:john30/ebusd-esp32": {
       "expires": "2027-01-16T15:00:59.637473+00:00",
@@ -47657,14 +47677,13 @@
       "timestamp": "2026-12-15T02:00:59.845388+00:00"
     },
     "repo-note:lauren-alexandra/duet-xteink": {
-      "expired_at": "2026-12-26T01:00:59.791090+00:00",
-      "expires": "2026-12-26T01:00:33.067521+00:00",
+      "expires": "2027-01-26T15:00:59.824840+00:00",
       "id": "repo-note:lauren-alexandra/duet-xteink",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "lauren-alexandra/duet-xteink",
-      "status": "expired",
-      "timestamp": "2026-11-26T01:00:33.067521+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-27T15:00:59.824840+00:00"
     },
     "repo-note:lawrencedev2001/waves-smack-attack": {
       "expires": "2027-01-16T13:00:59.690474+00:00",
@@ -48222,12 +48241,13 @@
       "timestamp": "2026-11-19T04:00:31.893783+00:00"
     },
     "repo-note:lucidvr/lucidgloves": {
+      "expired_at": "2026-12-27T15:00:59.824840+00:00",
       "expires": "2026-12-27T15:00:34.482789+00:00",
       "id": "repo-note:lucidvr/lucidgloves",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "lucidvr/lucidgloves",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "repo-note:luciegantois/socotels63": {
@@ -48258,12 +48278,13 @@
       "timestamp": "2026-12-19T06:01:06.469088+00:00"
     },
     "repo-note:luwudynamics/xgoduck_hardware": {
+      "expired_at": "2026-12-27T15:00:59.824840+00:00",
       "expires": "2026-12-27T15:00:34.482789+00:00",
       "id": "repo-note:luwudynamics/xgoduck_hardware",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "luwudynamics/xgoduck_hardware",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "repo-note:lvgl/lv_esp_idf": {
@@ -49328,14 +49349,13 @@
       "timestamp": "2026-11-28T13:00:33.136329+00:00"
     },
     "repo-note:mkaiser/esp32-can": {
-      "expired_at": "2026-12-26T01:00:59.791090+00:00",
-      "expires": "2026-12-26T01:00:33.067521+00:00",
+      "expires": "2027-01-26T15:00:59.824840+00:00",
       "id": "repo-note:mkaiser/esp32-can",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "mkaiser/esp32-can",
-      "status": "expired",
-      "timestamp": "2026-11-26T01:00:33.067521+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-27T15:00:59.824840+00:00"
     },
     "repo-note:mkdsfm/lumabloom": {
       "expires": "2027-01-13T14:00:59.730685+00:00",
@@ -51253,6 +51273,15 @@
       "status": "rejected",
       "timestamp": "2026-12-01T02:00:34.721518+00:00"
     },
+    "repo-note:pit711/mr60bha2-sdr-firmware": {
+      "expires": "2027-01-26T15:00:59.824840+00:00",
+      "id": "repo-note:pit711/mr60bha2-sdr-firmware",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "pit711/mr60bha2-sdr-firmware",
+      "status": "rejected",
+      "timestamp": "2026-12-27T15:00:59.824840+00:00"
+    },
     "repo-note:plam40/feyree-ev-charger": {
       "expires": "2026-12-31T17:00:33.543494+00:00",
       "id": "repo-note:plam40/feyree-ev-charger",
@@ -51536,12 +51565,13 @@
       "timestamp": "2026-12-20T00:01:04.424137+00:00"
     },
     "repo-note:pschatzmann/arduino-audio-tools": {
+      "expired_at": "2026-12-27T15:00:59.824840+00:00",
       "expires": "2026-12-27T15:00:34.482789+00:00",
       "id": "repo-note:pschatzmann/arduino-audio-tools",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "pschatzmann/arduino-audio-tools",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "repo-note:pschatzmann/esp32-a2dp": {
@@ -53580,14 +53610,13 @@
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sneezegui/sparkminer": {
-      "expired_at": "2026-12-18T01:01:00.991512+00:00",
-      "expires": "2026-12-18T01:00:32.420498+00:00",
+      "expires": "2027-01-26T15:00:59.824840+00:00",
       "id": "repo-note:sneezegui/sparkminer",
       "pr_ref": null,
-      "reason": "no_board_evidence: no catalogued device named",
+      "reason": "evidence_check: named: the source never names esp32-s3-devkitc-1",
       "repo": "sneezegui/sparkminer",
-      "status": "expired",
-      "timestamp": "2026-11-18T01:00:32.420498+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-27T15:00:59.824840+00:00"
     },
     "repo-note:socxin/esp32p4": {
       "expires": "2027-01-21T12:00:59.964998+00:00",
@@ -55278,12 +55307,13 @@
       "timestamp": "2026-12-11T01:00:59.750325+00:00"
     },
     "repo-note:thingpulse/esp8266-oled-ssd1306": {
+      "expired_at": "2026-12-27T15:00:59.824840+00:00",
       "expires": "2026-12-27T15:00:34.482789+00:00",
       "id": "repo-note:thingpulse/esp8266-oled-ssd1306",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "thingpulse/esp8266-oled-ssd1306",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "repo-note:thingsboard/esp32-ota": {
@@ -56208,12 +56238,13 @@
       "timestamp": "2026-12-15T15:00:59.439353+00:00"
     },
     "repo-note:vshymanskyy/tinygsm": {
+      "expired_at": "2026-12-27T15:00:59.824840+00:00",
       "expires": "2026-12-27T15:00:34.482789+00:00",
       "id": "repo-note:vshymanskyy/tinygsm",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "vshymanskyy/tinygsm",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "repo-note:wadadawadada/blackbox_node": {
@@ -58629,7 +58660,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-27T14:00:59.779593+00:00"
+      "timestamp": "2026-12-27T15:00:59.824840+00:00"
     },
     "securegen": {
       "id": "securegen",
@@ -66460,6 +66491,7 @@
     "b0rxx/ens160-aht21": "ens160-aht21",
     "b0z0dcl0wn/signalsweep": "signalsweep",
     "b1scuitdev/e07xesp32c5": "repo-note:b1scuitdev/e07xesp32c5",
+    "b3ddd/nav_companion_aipassport": "repo-note:b3ddd/nav_companion_aipassport",
     "babanas331/esp32-pentrix": "repo-note:babanas331/esp32-pentrix",
     "backwoodsneckbeard/onthespot": "onthespot",
     "bad-antics/nullsec": "repo-note:bad-antics/nullsec",
@@ -69930,6 +69962,7 @@
     "luisllamasbinaburo/esp32-retroamp": "esp32-retroamp",
     "luisllamasbinaburo/esp32-snowglobe": "esp32-snowglobe",
     "luisllamasbinaburo/esp32-tictactoe": "esp32-tictactoe",
+    "lukadese/km-esphome-dongle": "km-esphome-dongle",
     "lukasdurjan/airputer-for-cardputer-adv-cap-lora-1262-": "airputer-for-cardputer-adv-cap-lora-1262",
     "lukastrhan-hub/dino-and-bomb-game": "dino-and-bomb-game",
     "lukastrhan-hub/google-dino-for-m5stickcplus2": "google-dino-for-m5stickcplus2",
@@ -70969,6 +71002,7 @@
     "pirate/led-cube-agent-monitor": "repo-note:pirate/led-cube-agent-monitor",
     "pirsasha/esp32-midea-ac": "repo-note:pirsasha/esp32-midea-ac",
     "piszmog/esp32-calendar": "esp32-calendar",
+    "pit711/mr60bha2-sdr-firmware": "repo-note:pit711/mr60bha2-sdr-firmware",
     "pitiworks/heltec-ai-usage-dashboard": "heltec-ai-usage-dashboard",
     "pitkadev/duma": "duma",
     "pitkadev/pult": "pult",
