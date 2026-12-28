@@ -106,6 +106,8 @@ def test_a_table_stating_the_peripheral_grounds_native(raw):
     _table() + "<p>An FT231X on the USB port.</p>",
     _table() + "<p>USB-Serial converter.</p>",
     _table() + "<p>A UART bridge to the USB-C port.</p>",
+    _table() + "<p>Onboard USB to serial/JTAG converter.</p>",                    # a bridge that also does JTAG
+    _table() + "<p>A USB-to-UART/JTAG adapter.</p>",
     _table(board="ESP32C3 Dev Module"),                                            # no USB Mode menu: a pasted table
     _table(board="ESP32C6 Dev Module"),
     _table(board="ESP32 Dev Module / ESP32S3 Dev Module"),                         # a cell naming two chips
@@ -208,6 +210,17 @@ def test_a_withheld_value_does_not_hold_another_field_sources_page(tmp_path, mon
     assert list(entry["values"]) == ["images"]
     assert entry["values"]["images"]["photo"] == "https://lilygo.cc/cdn/shop/files/t-deck.jpg"
     assert entry["field_reasons"]["usb_serial"]["wiki_page"] == board_backfill.board_corroboration.NEEDS_REVIEW
+
+
+def test_a_withheld_value_keeps_the_page_it_came_from_as_the_entry_url(tmp_path, monkeypatch):
+    # the store page is unreachable and usb_serial is the only field-source field: the entry names the wiki page read
+    _no_toolchain(monkeypatch, {"usb_serial": "ch340"})
+    path = _board(tmp_path, "lilygo-t-deck")
+    monkeypatch.setattr(board_backfill, "_missing_fields", lambda fm, brand=None: ["usb_serial"])
+    entry = board_backfill.backfill_board(path, DATA, _fetch({_url("lilygo-t-deck"): _raw("lilygo-t-deck")}), TODAY,
+                                          write=False)
+    assert entry["reason"] == "needs-review" and entry["needs_review"] == ["usb_serial"]
+    assert entry["url"] == _url("lilygo-t-deck")
 
 
 def test_an_agreeing_toolchain_corroborates_the_field_sourced_value(tmp_path, monkeypatch):
