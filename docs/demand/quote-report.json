@@ -1,19 +1,17 @@
 {
  "version": 1,
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "complete": true,
  "records": [
   {
-   "record": "data/boards/lilygo/lilygo-t-watch-s3/board.md",
-   "id": "lilygo-t-watch-s3",
+   "record": "data/boards/dfrobot/romeo-esp32-s3/board.md",
+   "id": "romeo-esp32-s3",
    "urls": [
-    "https://www.lilygo.cc/products/t-watch-s3",
-    "https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-s3.md",
-    "https://lilygo.cc/products/t-watch-s3",
-    "https://lilygo.cc/cdn/shop/files/watch2020V3_S3_a0c58be7-8f5f-4f20-a1bc-775c1942a7f3_600x600.jpg?v=1685504665"
+    "https://wiki.dfrobot.com/dfr0994",
+    "https://www.dfrobot.com/product-2743.html"
    ],
    "quotes": [
-    "Free: (cross mark)"
+    "OV2640 or OV3660 camera x1 (randomly shipped)"
    ]
   },
   {
@@ -290,14 +288,34 @@
    "quotes": [
     "*GPIO: Port Input Only"
    ]
+  },
+  {
+   "record": "data/boards/waveshare/waveshare-esp32-s3-rlcd-42/board.md",
+   "id": "waveshare-esp32-s3-rlcd-42",
+   "urls": [
+    "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm",
+    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
+    "https://docs.waveshare.com/ESP32-S3-RLCD-4.2",
+    "https://docs.waveshare.com/assets/images/ESP32-S3-RLCD-4.2-IntfIntro-e8c3e55b4a4e70e8df616f3c7682ae6a.webp"
+   ],
+   "quotes": [
+    "RLCD AIoT development board based on ESP32-S3",
+    "Built-in 512KB Static RAM, 384KB ROM, with integrated 16MB Flash and 8MB PSRAM",
+    "4.2inch RLCD, 300 x 400 resolution, features reflective imaging and no backlight required",
+    "black, white",
+    "PCF85063 RTC chip and SHTC3 temperature & humidity sensor",
+    "18650 Lithium Batt holder",
+    "Lithium Batt charging and discharging management circuit",
+    "programmable KEY and BOOT side buttons"
+   ]
   }
  ],
  "counts": {
   "with_quotes": 95,
   "judged": 95,
   "fail": 10,
-  "inconclusive": 10,
-  "pages": 447,
-  "pages_read": 417
+  "inconclusive": 11,
+  "pages": 446,
+  "pages_read": 413
  }
 }

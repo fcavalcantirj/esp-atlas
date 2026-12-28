@@ -1,13 +1,13 @@
 {
  "version": 1,
- "date": "2026-12-26",
+ "date": "2026-12-28",
  "complete": true,
  "records": [
   {
    "vendor": "espressif",
    "field": "dimensions_mm",
-   "missing": 21,
-   "records": 23,
+   "missing": 22,
+   "records": 25,
    "boards": [
     "esp-wrover-kit",
     "esp32-c3-devkitc-02",
@@ -29,6 +29,7 @@
     "esp32-s2-saola-1",
     "esp32-s3-devkitc-1",
     "esp32-s3-devkitm-1",
+    "esp32-s3-usb-otg",
     "esp8684-devkitm-1"
    ],
    "demand_impressions": 0,
@@ -76,7 +77,7 @@
     "m5stick-cplus",
     "m5stick-s3"
    ],
-   "demand_impressions": 41,
+   "demand_impressions": 54,
    "ranks_poorly": 0
   },
   {
@@ -153,7 +154,7 @@
     "m5stick-cplus",
     "m5stick-s3"
    ],
-   "demand_impressions": 41,
+   "demand_impressions": 54,
    "ranks_poorly": 0
   },
   {
@@ -218,7 +219,7 @@
     "adafruit-metro-esp32-s3",
     "adafruit-sparkle-motion-stick"
    ],
-   "demand_impressions": 108,
+   "demand_impressions": 95,
    "ranks_poorly": 1
   },
   {
@@ -292,7 +293,7 @@
     "adafruit-qt-py-esp32",
     "adafruit-qt-py-esp32-c3"
    ],
-   "demand_impressions": 108,
+   "demand_impressions": 95,
    "ranks_poorly": 1
   },
   {
@@ -306,7 +307,7 @@
     "freenove-fnk0104b",
     "freenove-fnk0104s"
    ],
-   "demand_impressions": 0,
+   "demand_impressions": 36,
    "ranks_poorly": 0
   },
   {
@@ -320,7 +321,7 @@
     "freenove-fnk0104b",
     "freenove-fnk0104s"
    ],
-   "demand_impressions": 0,
+   "demand_impressions": 36,
    "ranks_poorly": 0
   },
   {
@@ -389,7 +390,7 @@
     "freenove-fnk0104b",
     "freenove-fnk0104s"
    ],
-   "demand_impressions": 0,
+   "demand_impressions": 36,
    "ranks_poorly": 0
   },
   {
@@ -422,6 +423,6 @@
  "counts": {
   "vendors": 18,
   "gaps": 25,
-  "boards_missing_total": 165
+  "boards_missing_total": 166
  }
 }

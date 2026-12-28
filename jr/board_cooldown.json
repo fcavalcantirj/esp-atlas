@@ -18,28 +18,6 @@
       "timestamp": "2026-12-21T12:00:59.666045+00:00",
       "url": "https://www.adafruit.com/product/5933"
     },
-    "adafruit-feather-esp32-s2": {
-      "board": "adafruit-feather-esp32-s2",
-      "expires": "2026-12-28T09:01:00.812297+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "learn_factory_reset": "no_source_page",
-          "manifest": "field_absent",
-          "vendor": "doc_unreachable"
-        },
-        "getting_started": {
-          "vendor": "doc_unreachable"
-        },
-        "usb_serial": {
-          "boards_txt": "no_pattern_match",
-          "manifest": "no_pattern_match",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-21T09:01:00.812297+00:00",
-      "url": null
-    },
     "adafruit-feather-esp32-s2-reverse-tft": {
       "board": "adafruit-feather-esp32-s2-reverse-tft",
       "expires": "2026-12-28T12:00:59.666045+00:00",
@@ -57,46 +35,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-21T12:00:59.666045+00:00",
       "url": "https://www.adafruit.com/product/5345"
-    },
-    "adafruit-feather-esp32-s2-tft": {
-      "board": "adafruit-feather-esp32-s2-tft",
-      "expires": "2026-12-28T10:00:59.681258+00:00",
-      "field_reasons": {
-        "usb_serial": {
-          "boards_txt": "no_pattern_match",
-          "manifest": "no_pattern_match",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-21T10:00:59.681258+00:00",
-      "url": null
-    },
-    "adafruit-feather-esp32-s3-no-psram": {
-      "board": "adafruit-feather-esp32-s3-no-psram",
-      "expires": "2026-12-28T09:01:00.812297+00:00",
-      "field_reasons": {
-        "dimensions_mm": {
-          "product_page": "field_absent",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-21T09:01:00.812297+00:00",
-      "url": "https://www.adafruit.com/product/5323"
-    },
-    "adafruit-feather-esp32-s3-reverse-tft": {
-      "board": "adafruit-feather-esp32-s3-reverse-tft",
-      "expires": "2026-12-28T10:00:59.681258+00:00",
-      "field_reasons": {
-        "dimensions_mm": {
-          "product_page": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-21T10:00:59.681258+00:00",
-      "url": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather"
     },
     "adafruit-funhouse": {
       "board": "adafruit-funhouse",
@@ -942,6 +880,24 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-21T16:00:59.914631+00:00",
       "url": "https://learn.sparkfun.com/tutorials/micromod-esp32-processor-board-hookup-guide"
+    },
+    "sparkfun-thing-plus-esp32-s2-wroom": {
+      "board": "sparkfun-thing-plus-esp32-s2-wroom",
+      "expires": "2027-01-04T11:00:59.379139+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-28T11:00:59.379139+00:00",
+      "url": "https://learn.sparkfun.com/tutorials/esp32-s2-thing-plus-hookup-guide"
     },
     "sparkfun-thing-plus-esp32-s3": {
       "board": "sparkfun-thing-plus-esp32-s3",
