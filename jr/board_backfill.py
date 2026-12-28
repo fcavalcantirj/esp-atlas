@@ -583,7 +583,9 @@ def backfill_board(path: Path, data_root: Path, fetch, today: str, write: bool =
     sourced = _ground_from_field_sources(fm, brand, missing, extracted, fetch)
     withheld = board_corroboration.judge(sourced["values"], toolchain, corroboration)  # a field source's too (G3)
     if withheld:  # read again without it: a withheld value must not hold another field's page either
-        sourced = _ground_from_field_sources(fm, brand, [f for f in missing if f not in withheld], extracted, fetch)
+        first, sourced = sourced, _ground_from_field_sources(fm, brand, [f for f in missing if f not in withheld],
+                                                             extracted, fetch)
+        sourced["url"], sourced["read"] = sourced["url"] or first["url"], sourced["read"] or first["read"]
         for f in withheld:
             sourced["reasons"].setdefault(FIELD_SOURCES[brand][f].name, {})[f] = board_corroboration.NEEDS_REVIEW
         review += withheld

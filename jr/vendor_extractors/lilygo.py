@@ -158,9 +158,10 @@ _CDC_ON_RE = re.compile(r"Enabled?", re.I)
 _S3_RE = re.compile(r"\bESP32-?S3\b", re.I)
 _CHIP_RE = re.compile(r"\bESP32", re.I)
 # a USB bridge as a page names it: a part (CH34x, CH910x, CP210x, FT23x/FT2232, PL2303) or the kind ("USB to UART",
-# "USB-Serial", "USB2TTL", "UART bridge"); the S3's own "USB-Serial-JTAG" is no bridge
+# "USB-Serial", "USB2TTL", "UART bridge", "USB to serial/JTAG"); the S3's own bare "USB-Serial-JTAG" is no bridge
 _BRIDGE_CHIP_RE = re.compile(r"\b(?:ch34\d\w*|ch910\w*|cp210\w*|ft2?23\w*|pl2303\w*|uart[- ]bridge"
-                             r"|usb[- ]?(?:to[- ]?|2)?(?:uart|serial|ttl)\b(?![-_ /]*jtag))", re.I)
+                             r"|usb[- ]?(?:to[- ]?|2)(?:uart|serial|ttl)"
+                             r"|usb[- ]?(?:uart|serial|ttl)\b(?![-_ /]*jtag))", re.I)
 NATIVE_USB_SERIAL_JTAG = "native-usb-serial-jtag"
 
 
