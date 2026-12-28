@@ -1,12 +1,13 @@
 {
  "calls": 9,
  "errors": 0,
- "fetched": "2026-12-21",
+ "fetched": "2026-12-28",
  "notes": [],
  "ref": "main",
  "repo": "mcuw/ESP32-template",
  "resolved": {
   "boards": [
+   "esp32-s3-box",
    "esp32-s3-devkitc-1",
    "lilygo-t-beam",
    "lilygo-t-deck",
@@ -29,7 +30,6 @@
    "esp32-s3-devkitc-1",
    "esp32-s31-coreboard-1",
    "esp32dev",
-   "esp32s3box",
    "firmware_esp32_c6_n16",
    "firmware_esp32_c6_n16_v0.18.0.factory",
    "firmware_esp32_c6_n4",

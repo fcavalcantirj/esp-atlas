@@ -2343,3 +2343,95 @@
 {"calls": 90, "counts": {}, "paths": 0, "produced": 0, "seconds": 109.6, "stage": "admit_topics", "tick": "2026-12-27T06:00Z", "units": 2}
 {"calls": 90, "counts": {"cooled": 0, "cooling": 77, "filled": 2, "linked": 2, "skipped": 0}, "paths": 4, "produced": 4, "seconds": 109.6, "stage": "backfill", "tick": "2026-12-27T06:00Z", "units": 2}
 {"calls": 90, "counts": {}, "paths": 2, "produced": 0, "seconds": 109.6, "stage": "boardmap", "tick": "2026-12-27T06:00Z", "units": 2}
+{"calls": 86, "counts": {"newly_decided": 11}, "paths": 0, "produced": 0, "seconds": 106.1, "stage": "admit", "tick": "2026-12-27T07:00Z", "units": 2}
+{"calls": 86, "counts": {}, "paths": 0, "produced": 0, "seconds": 106.1, "stage": "admit_topics", "tick": "2026-12-27T07:00Z", "units": 2}
+{"calls": 86, "counts": {"cooled": 0, "cooling": 75, "filled": 2, "linked": 2, "skipped": 0}, "paths": 4, "produced": 4, "seconds": 106.1, "stage": "backfill", "tick": "2026-12-27T07:00Z", "units": 2}
+{"calls": 86, "counts": {}, "paths": 2, "produced": 0, "seconds": 106.1, "stage": "boardmap", "tick": "2026-12-27T07:00Z", "units": 2}
+{"calls": 88, "counts": {"newly_decided": 11}, "paths": 0, "produced": 0, "seconds": 111.7, "stage": "admit", "tick": "2026-12-27T08:00Z", "units": 2}
+{"calls": 88, "counts": {}, "paths": 0, "produced": 0, "seconds": 111.7, "stage": "admit_topics", "tick": "2026-12-27T08:00Z", "units": 2}
+{"calls": 88, "counts": {"cooled": 2, "cooling": 74, "filled": 0, "linked": 2, "skipped": 2}, "paths": 3, "produced": 2, "seconds": 111.7, "stage": "backfill", "tick": "2026-12-27T08:00Z", "units": 2}
+{"calls": 88, "counts": {}, "paths": 2, "produced": 0, "seconds": 111.7, "stage": "boardmap", "tick": "2026-12-27T08:00Z", "units": 2}
+{"calls": 100, "counts": {"newly_decided": 10}, "paths": 0, "produced": 0, "seconds": 107.7, "stage": "admit", "tick": "2026-12-27T09:00Z", "units": 2}
+{"calls": 100, "counts": {}, "paths": 0, "produced": 0, "seconds": 107.7, "stage": "admit_topics", "tick": "2026-12-27T09:00Z", "units": 2}
+{"calls": 100, "counts": {"cooled": 1, "cooling": 75, "filled": 1, "linked": 2, "skipped": 1}, "paths": 4, "produced": 3, "seconds": 107.7, "stage": "backfill", "tick": "2026-12-27T09:00Z", "units": 2}
+{"calls": 100, "counts": {}, "paths": 8, "produced": 5, "seconds": 107.7, "stage": "boardmap", "tick": "2026-12-27T09:00Z", "units": 2}
+{"calls": 83, "counts": {"newly_decided": 11}, "paths": 0, "produced": 0, "seconds": 94.0, "stage": "admit", "tick": "2026-12-27T10:00Z", "units": 2}
+{"calls": 83, "counts": {}, "paths": 0, "produced": 0, "seconds": 94.0, "stage": "admit_topics", "tick": "2026-12-27T10:00Z", "units": 2}
+{"calls": 83, "counts": {"cooled": 0, "cooling": 75, "filled": 2, "linked": 2, "skipped": 0}, "paths": 4, "produced": 4, "seconds": 94.0, "stage": "backfill", "tick": "2026-12-27T10:00Z", "units": 2}
+{"calls": 83, "counts": {}, "paths": 2, "produced": 0, "seconds": 94.0, "stage": "boardmap", "tick": "2026-12-27T10:00Z", "units": 2}
+{"calls": 85, "counts": {"newly_decided": 11}, "paths": 0, "produced": 0, "seconds": 106.7, "stage": "admit", "tick": "2026-12-27T11:00Z", "units": 2}
+{"calls": 85, "counts": {}, "paths": 0, "produced": 0, "seconds": 106.7, "stage": "admit_topics", "tick": "2026-12-27T11:00Z", "units": 2}
+{"calls": 85, "counts": {"cooled": 2, "cooling": 72, "filled": 0, "linked": 2, "skipped": 2}, "paths": 3, "produced": 2, "seconds": 106.7, "stage": "backfill", "tick": "2026-12-27T11:00Z", "units": 2}
+{"calls": 85, "counts": {}, "paths": 2, "produced": 0, "seconds": 106.7, "stage": "boardmap", "tick": "2026-12-27T11:00Z", "units": 2}
+{"calls": 79, "counts": {"newly_decided": 10}, "paths": 0, "produced": 0, "seconds": 94.9, "stage": "admit", "tick": "2026-12-27T12:00Z", "units": 2}
+{"calls": 79, "counts": {}, "paths": 0, "produced": 0, "seconds": 94.9, "stage": "admit_topics", "tick": "2026-12-27T12:00Z", "units": 2}
+{"calls": 79, "counts": {"cooled": 2, "cooling": 74, "filled": 0, "linked": 2, "skipped": 2}, "paths": 3, "produced": 2, "seconds": 94.9, "stage": "backfill", "tick": "2026-12-27T12:00Z", "units": 2}
+{"calls": 79, "counts": {}, "paths": 2, "produced": 0, "seconds": 94.9, "stage": "boardmap", "tick": "2026-12-27T12:00Z", "units": 2}
+{"calls": 101, "counts": {"newly_decided": 1}, "paths": 0, "produced": 0, "seconds": 133.1, "stage": "admit", "tick": "2026-12-27T13:00Z", "units": 2}
+{"calls": 101, "counts": {}, "paths": 0, "produced": 0, "seconds": 133.1, "stage": "admit_topics", "tick": "2026-12-27T13:00Z", "units": 2}
+{"calls": 101, "counts": {"cooled": 0, "cooling": 75, "filled": 2, "linked": 2, "skipped": 0}, "paths": 4, "produced": 4, "seconds": 133.1, "stage": "backfill", "tick": "2026-12-27T13:00Z", "units": 2}
+{"calls": 101, "counts": {}, "paths": 2, "produced": 0, "seconds": 133.1, "stage": "boardmap", "tick": "2026-12-27T13:00Z", "units": 2}
+{"calls": 104, "counts": {"newly_decided": 4}, "paths": 0, "produced": 0, "seconds": 119.9, "stage": "admit", "tick": "2026-12-27T14:00Z", "units": 2}
+{"calls": 104, "counts": {}, "paths": 0, "produced": 0, "seconds": 119.9, "stage": "admit_topics", "tick": "2026-12-27T14:00Z", "units": 2}
+{"calls": 104, "counts": {"cooled": 1, "cooling": 73, "filled": 1, "linked": 2, "skipped": 1}, "paths": 4, "produced": 3, "seconds": 119.9, "stage": "backfill", "tick": "2026-12-27T14:00Z", "units": 2}
+{"calls": 104, "counts": {}, "paths": 2, "produced": 0, "seconds": 119.9, "stage": "boardmap", "tick": "2026-12-27T14:00Z", "units": 2}
+{"calls": 95, "counts": {"newly_decided": 2}, "paths": 0, "produced": 0, "seconds": 136.2, "stage": "admit", "tick": "2026-12-27T15:00Z", "units": 2}
+{"calls": 95, "counts": {}, "paths": 0, "produced": 0, "seconds": 136.2, "stage": "admit_topics", "tick": "2026-12-27T15:00Z", "units": 2}
+{"calls": 95, "counts": {"cooled": 0, "cooling": 72, "filled": 2, "linked": 2, "skipped": 0}, "paths": 4, "produced": 4, "seconds": 136.2, "stage": "backfill", "tick": "2026-12-27T15:00Z", "units": 2}
+{"calls": 95, "counts": {}, "paths": 0, "produced": 0, "seconds": 136.2, "stage": "boardmap", "tick": "2026-12-27T15:00Z", "units": 2}
+{"calls": 70, "counts": {"newly_decided": 1}, "paths": 0, "produced": 0, "seconds": 98.4, "stage": "admit", "tick": "2026-12-27T16:00Z", "units": 2}
+{"calls": 70, "counts": {}, "paths": 0, "produced": 0, "seconds": 98.4, "stage": "admit_topics", "tick": "2026-12-27T16:00Z", "units": 2}
+{"calls": 70, "counts": {"cooled": 1, "cooling": 70, "filled": 1, "linked": 2, "skipped": 1}, "paths": 4, "produced": 3, "seconds": 98.4, "stage": "backfill", "tick": "2026-12-27T16:00Z", "units": 2}
+{"calls": 70, "counts": {}, "paths": 0, "produced": 0, "seconds": 98.4, "stage": "boardmap", "tick": "2026-12-27T16:00Z", "units": 2}
+{"calls": 70, "counts": {"newly_decided": 1}, "paths": 0, "produced": 0, "seconds": 106.0, "stage": "admit", "tick": "2026-12-27T17:00Z", "units": 2}
+{"calls": 70, "counts": {}, "paths": 0, "produced": 0, "seconds": 106.0, "stage": "admit_topics", "tick": "2026-12-27T17:00Z", "units": 2}
+{"calls": 70, "counts": {"cooled": 0, "cooling": 71, "filled": 2, "linked": 2, "skipped": 0}, "paths": 4, "produced": 4, "seconds": 106.0, "stage": "backfill", "tick": "2026-12-27T17:00Z", "units": 2}
+{"calls": 70, "counts": {}, "paths": 0, "produced": 0, "seconds": 106.0, "stage": "boardmap", "tick": "2026-12-27T17:00Z", "units": 2}
+{"calls": 92, "counts": {"newly_decided": 1}, "paths": 0, "produced": 0, "seconds": 132.0, "stage": "admit", "tick": "2026-12-27T18:00Z", "units": 2}
+{"calls": 92, "counts": {}, "paths": 0, "produced": 0, "seconds": 132.0, "stage": "admit_topics", "tick": "2026-12-27T18:00Z", "units": 2}
+{"calls": 92, "counts": {"cooled": 0, "cooling": 71, "filled": 2, "linked": 2, "skipped": 0}, "paths": 4, "produced": 4, "seconds": 132.0, "stage": "backfill", "tick": "2026-12-27T18:00Z", "units": 2}
+{"calls": 92, "counts": {}, "paths": 0, "produced": 0, "seconds": 132.0, "stage": "boardmap", "tick": "2026-12-27T18:00Z", "units": 2}
+{"calls": 64, "counts": {"newly_decided": 0}, "paths": 0, "produced": 0, "seconds": 122.8, "stage": "admit", "tick": "2026-12-27T19:00Z", "units": 2}
+{"calls": 64, "counts": {}, "paths": 0, "produced": 0, "seconds": 122.8, "stage": "admit_topics", "tick": "2026-12-27T19:00Z", "units": 2}
+{"calls": 64, "counts": {"cooled": 2, "cooling": 69, "filled": 0, "linked": 2, "skipped": 2}, "paths": 3, "produced": 2, "seconds": 122.8, "stage": "backfill", "tick": "2026-12-27T19:00Z", "units": 2}
+{"calls": 64, "counts": {}, "paths": 0, "produced": 0, "seconds": 122.8, "stage": "boardmap", "tick": "2026-12-27T19:00Z", "units": 2}
+{"calls": 71, "counts": {"newly_decided": 0}, "paths": 0, "produced": 0, "seconds": 96.5, "stage": "admit", "tick": "2026-12-27T20:00Z", "units": 2}
+{"calls": 71, "counts": {}, "paths": 0, "produced": 0, "seconds": 96.5, "stage": "admit_topics", "tick": "2026-12-27T20:00Z", "units": 2}
+{"calls": 71, "counts": {"cooled": 0, "cooling": 69, "filled": 2, "linked": 2, "skipped": 0}, "paths": 4, "produced": 4, "seconds": 96.5, "stage": "backfill", "tick": "2026-12-27T20:00Z", "units": 2}
+{"calls": 71, "counts": {}, "paths": 3, "produced": 1, "seconds": 96.5, "stage": "boardmap", "tick": "2026-12-27T20:00Z", "units": 2}
+{"calls": 56, "counts": {"newly_decided": 0}, "paths": 0, "produced": 0, "seconds": 82.4, "stage": "admit", "tick": "2026-12-27T21:00Z", "units": 2}
+{"calls": 56, "counts": {}, "paths": 0, "produced": 0, "seconds": 82.4, "stage": "admit_topics", "tick": "2026-12-27T21:00Z", "units": 2}
+{"calls": 56, "counts": {"cooled": 2, "cooling": 67, "filled": 0, "linked": 2, "skipped": 2}, "paths": 3, "produced": 2, "seconds": 82.4, "stage": "backfill", "tick": "2026-12-27T21:00Z", "units": 2}
+{"calls": 56, "counts": {}, "paths": 0, "produced": 0, "seconds": 82.4, "stage": "boardmap", "tick": "2026-12-27T21:00Z", "units": 2}
+{"calls": 58, "counts": {"newly_decided": 1}, "paths": 0, "produced": 0, "seconds": 92.2, "stage": "admit", "tick": "2026-12-27T22:00Z", "units": 2}
+{"calls": 58, "counts": {}, "paths": 0, "produced": 0, "seconds": 92.2, "stage": "admit_topics", "tick": "2026-12-27T22:00Z", "units": 2}
+{"calls": 58, "counts": {"cooled": 1, "cooling": 69, "filled": 1, "linked": 2, "skipped": 1}, "paths": 4, "produced": 3, "seconds": 92.2, "stage": "backfill", "tick": "2026-12-27T22:00Z", "units": 2}
+{"calls": 58, "counts": {}, "paths": 0, "produced": 0, "seconds": 92.2, "stage": "boardmap", "tick": "2026-12-27T22:00Z", "units": 2}
+{"calls": 112, "counts": {"newly_decided": 7}, "paths": 0, "produced": 0, "seconds": 135.3, "stage": "admit", "tick": "2026-12-27T23:00Z", "units": 2}
+{"calls": 112, "counts": {}, "paths": 0, "produced": 0, "seconds": 135.3, "stage": "admit_topics", "tick": "2026-12-27T23:00Z", "units": 2}
+{"calls": 112, "counts": {"cooled": 2, "cooling": 68, "filled": 0, "linked": 2, "skipped": 2}, "paths": 3, "produced": 2, "seconds": 135.3, "stage": "backfill", "tick": "2026-12-27T23:00Z", "units": 2}
+{"calls": 112, "counts": {}, "paths": 6, "produced": 3, "seconds": 135.3, "stage": "boardmap", "tick": "2026-12-27T23:00Z", "units": 2}
+{"calls": 111, "counts": {"newly_decided": 0}, "paths": 0, "produced": 0, "seconds": 134.9, "stage": "admit", "tick": "2026-12-28T00:00Z", "units": 2}
+{"calls": 111, "counts": {}, "paths": 0, "produced": 0, "seconds": 134.9, "stage": "admit_topics", "tick": "2026-12-28T00:00Z", "units": 2}
+{"calls": 111, "counts": {"cooled": 1, "cooling": 68, "filled": 1, "linked": 0, "skipped": 1}, "paths": 2, "produced": 1, "seconds": 134.9, "stage": "backfill", "tick": "2026-12-28T00:00Z", "units": 2}
+{"calls": 111, "counts": {}, "paths": 3, "produced": 1, "seconds": 134.9, "stage": "boardmap", "tick": "2026-12-28T00:00Z", "units": 2}
+{"calls": 115, "counts": {"newly_decided": 2}, "paths": 0, "produced": 0, "seconds": 141.2, "stage": "admit", "tick": "2026-12-28T01:00Z", "units": 2}
+{"calls": 115, "counts": {}, "paths": 0, "produced": 0, "seconds": 141.2, "stage": "admit_topics", "tick": "2026-12-28T01:00Z", "units": 2}
+{"calls": 115, "counts": {"cooled": 0, "cooling": 68, "filled": 2, "linked": 0, "skipped": 0}, "paths": 2, "produced": 2, "seconds": 141.2, "stage": "backfill", "tick": "2026-12-28T01:00Z", "units": 2}
+{"calls": 115, "counts": {}, "paths": 2, "produced": 0, "seconds": 141.2, "stage": "boardmap", "tick": "2026-12-28T01:00Z", "units": 2}
+{"calls": 69, "counts": {"newly_decided": 1}, "paths": 0, "produced": 0, "seconds": 97.4, "stage": "admit", "tick": "2026-12-28T02:00Z", "units": 2}
+{"calls": 69, "counts": {}, "paths": 0, "produced": 0, "seconds": 97.4, "stage": "admit_topics", "tick": "2026-12-28T02:00Z", "units": 2}
+{"calls": 69, "counts": {"cooled": 1, "cooling": 68, "filled": 1, "linked": 0, "skipped": 1}, "paths": 2, "produced": 1, "seconds": 97.4, "stage": "backfill", "tick": "2026-12-28T02:00Z", "units": 2}
+{"calls": 69, "counts": {}, "paths": 2, "produced": 0, "seconds": 97.4, "stage": "boardmap", "tick": "2026-12-28T02:00Z", "units": 2}
+{"calls": 104, "counts": {"newly_decided": 5}, "paths": 0, "produced": 0, "seconds": 141.3, "stage": "admit", "tick": "2026-12-28T03:00Z", "units": 2}
+{"calls": 104, "counts": {}, "paths": 0, "produced": 0, "seconds": 141.3, "stage": "admit_topics", "tick": "2026-12-28T03:00Z", "units": 2}
+{"calls": 104, "counts": {"cooled": 0, "cooling": 68, "filled": 2, "linked": 0, "skipped": 0}, "paths": 2, "produced": 2, "seconds": 141.3, "stage": "backfill", "tick": "2026-12-28T03:00Z", "units": 2}
+{"calls": 104, "counts": {}, "paths": 2, "produced": 0, "seconds": 141.3, "stage": "boardmap", "tick": "2026-12-28T03:00Z", "units": 2}
+{"calls": 103, "counts": {"newly_decided": 0}, "paths": 0, "produced": 0, "seconds": 139.5, "stage": "admit", "tick": "2026-12-28T04:00Z", "units": 2}
+{"calls": 103, "counts": {}, "paths": 0, "produced": 0, "seconds": 139.5, "stage": "admit_topics", "tick": "2026-12-28T04:00Z", "units": 2}
+{"calls": 103, "counts": {"cooled": 1, "cooling": 68, "filled": 1, "linked": 0, "skipped": 1}, "paths": 2, "produced": 1, "seconds": 139.5, "stage": "backfill", "tick": "2026-12-28T04:00Z", "units": 2}
+{"calls": 103, "counts": {}, "paths": 2, "produced": 0, "seconds": 139.5, "stage": "boardmap", "tick": "2026-12-28T04:00Z", "units": 2}
+{"calls": 85, "counts": {"newly_decided": 1}, "paths": 0, "produced": 0, "seconds": 416.8, "stage": "admit", "tick": "2026-12-28T05:00Z", "units": 2}
+{"calls": 85, "counts": {}, "paths": 0, "produced": 0, "seconds": 416.8, "stage": "admit_topics", "tick": "2026-12-28T05:00Z", "units": 2}
+{"calls": 85, "counts": {"cooled": 1, "cooling": 67, "filled": 1, "linked": 0, "skipped": 1}, "paths": 2, "produced": 1, "seconds": 416.8, "stage": "backfill", "tick": "2026-12-28T05:00Z", "units": 2}
+{"calls": 85, "counts": {}, "paths": 2, "produced": 0, "seconds": 416.8, "stage": "boardmap", "tick": "2026-12-28T05:00Z", "units": 2}

@@ -459,6 +459,75 @@
    },
    "closed_on": "2026-12-18"
   },
+  "fix-03813267cd80607f9fc0188e": {
+   "term": "quote fix lilygo-t-beam",
+   "source": "quote_check",
+   "status": "closed",
+   "first_seen": "2026-12-26",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-27",
+     "resolution": "delivered",
+     "work": "fix-03813267cd80607f9fc0188e",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3193",
+     "merge_sha": "4d12052968d4da18a61c70a274d2e074bd41d1d5",
+     "snapshot": "docs/demand/2026-12-27.json"
+    }
+   ],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3193"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/lilygo/lilygo-t-beam/board.md",
+    "id": "lilygo-t-beam",
+    "quotes": [
+     "Free: (cross mark)"
+    ],
+    "urls": [
+     "https://www.lilygo.cc/products/t-beam",
+     "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam/t_beam_hw.md",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/ttgo-t-beam.json",
+     "https://lilygo.cc/products/t-beam",
+     "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/ttgo-t-beam.json",
+     "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/ttgo-t-beam.json"
+    ],
+    "report_date": "2026-12-26"
+   },
+   "validation": {
+    "verified_on": "2026-12-26",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr-demand-executor (claude-code delegate) run fix-03813267cd80607f9fc0188e 2026-12-26",
+    "primary_sources": [
+     "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam/t_beam_hw.md"
+    ],
+    "expected_ids": [
+     "lilygo-t-beam"
+    ],
+    "notes": "The Pins Map table renders the Free column as a cross-mark emoji on every row; the text 'Free: (cross mark)' does not appear on the page. Quote marks dropped, claim kept as description (cite-or-omit); no value changed.",
+    "identity_verified": true,
+    "term_key": "quote fix lilygo t beam"
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3193",
+    "merge_sha": "4d12052968d4da18a61c70a274d2e074bd41d1d5",
+    "merged_at": "2026-12-26T16:35:31Z",
+    "verification_kind": "catalog_quote",
+    "query": "quote fix lilygo-t-beam",
+    "checked_at": "2026-12-27T11:15:58.232296+00:00",
+    "expected_ids": [
+     "lilygo-t-beam"
+    ],
+    "forbidden_ids": [],
+    "source": "quote_check",
+    "record": "data/boards/lilygo/lilygo-t-beam/board.md",
+    "verdict": "PASS"
+   },
+   "closed_on": "2026-12-27"
+  },
   "fix-5ee7c163f47a5fbd24131cd1": {
    "term": "quote fix adafruit-matrixportal-s3",
    "source": "quote_check",
@@ -3604,6 +3673,45 @@
    },
    "closed_on": "2026-12-11"
   },
+  "resolver-de2f03267f0f5a75920b86fe": {
+   "term": "resolver adafruit usb_serial",
+   "source": "gauge_gap",
+   "status": "closed",
+   "first_seen": "2026-12-26",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-26",
+     "resolution": "abandoned",
+     "work": "resolver-de2f03267f0f5a75920b86fe",
+     "reason": "No adafruit page grounds usb_serial for these boards within the schema enum: the 6 ESP32-S2 boards' Learn guides (e.g. https://learn.adafruit.com/adafruit-funhouse, https://learn.adafruit.com/adafruit-magtag, fetched 2026-12-26) state only 'native USB' and a ROM bootloader 'which is a USB serial port', i.e. the S2's USB OTG, which has no usb_serial enum value (schema/board.schema.json; scripts/derive_usb_serial.py leaves esp32-s2 untouched) and is not 'other' (a bridge chip); the 2 ESP32-S3 boards' guides, pinouts, factory-reset and product pages (https://learn.adafruit.com/adafruit-matrixportal-s3, https://www.adafruit.com/product/5778, https://learn.adafruit.com/adafruit-memento-camera-board, https://www.adafruit.com/product/5420) say 'native USB' but never USB-Serial-JTAG or a bridge chip, so at most 2 boards could be filled and only by inference from the chip; the gap needs a schema value for native USB OTG (owner decision), not an extractor"
+    }
+   ],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "adafruit",
+    "field": "usb_serial",
+    "missing": 8,
+    "records": 27,
+    "boards": [
+     "adafruit-feather-esp32-s2",
+     "adafruit-feather-esp32-s2-reverse-tft",
+     "adafruit-feather-esp32-s2-tft",
+     "adafruit-funhouse",
+     "adafruit-magtag",
+     "adafruit-matrixportal-s3",
+     "adafruit-metro-esp32-s2",
+     "adafruit-pycamera-s3"
+    ],
+    "report_date": "2026-12-26"
+   },
+   "outcome": {
+    "status": "abandoned",
+    "reason": "No adafruit page grounds usb_serial for these boards within the schema enum: the 6 ESP32-S2 boards' Learn guides (e.g. https://learn.adafruit.com/adafruit-funhouse, https://learn.adafruit.com/adafruit-magtag, fetched 2026-12-26) state only 'native USB' and a ROM bootloader 'which is a USB serial port', i.e. the S2's USB OTG, which has no usb_serial enum value (schema/board.schema.json; scripts/derive_usb_serial.py leaves esp32-s2 untouched) and is not 'other' (a bridge chip); the 2 ESP32-S3 boards' guides, pinouts, factory-reset and product pages (https://learn.adafruit.com/adafruit-matrixportal-s3, https://www.adafruit.com/product/5778, https://learn.adafruit.com/adafruit-memento-camera-board, https://www.adafruit.com/product/5420) say 'native USB' but never USB-Serial-JTAG or a bridge chip, so at most 2 boards could be filled and only by inference from the chip; the gap needs a schema value for native USB OTG (owner decision), not an extractor"
+   },
+   "closed_on": "2026-12-26"
+  },
   "resolver-e9cb2fbb1640a9f98bc97d1f": {
    "term": "resolver adafruit download_mode",
    "source": "gauge_gap",
@@ -4463,6 +4571,66 @@
    },
    "closed_on": "2026-12-22"
   },
+  "universe-d31aaf2c4916604f24a63c8a": {
+   "term": "Espressif ESP32-S3-Box",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2026-12-26",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3195"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:esp32s3box",
+     "entries": [
+      "pioarduino:esp32s3box"
+     ],
+     "name_hint": "Espressif ESP32-S3-Box",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "Espressif",
+     "brand": "espressif",
+     "page": "https://www.adafruit.com/product/5290",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3box.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-26"
+   },
+   "validation": {
+    "verified_on": "2026-12-26",
+    "forbidden_ids": [
+     "esp32-s3-box-lite",
+     "esp32-s3-box-3",
+     "esp32-s3-box-3b"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr demand executor (coding delegate), run universe-d31aaf2c4916604f24a63c8a 2026-12-26",
+    "primary_sources": [
+     "https://www.espressif.com/en/news/ESP32-S3-BOX",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/README.md",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/hardware_overview/esp32_s3_box/hardware_overview_for_box.md",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/_static/_table/specs_for_box.md",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/_static/_table/ports.md",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/getting_started.md",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/firmware_update.md",
+     "https://github.com/espressif/esp-box/blob/v0.5.0/hardware/esp32_s3_box_v2.5/schematic/SCH_ESP32-S3-BOX_V2.5_20211011.pdf"
+    ],
+    "expected_ids": [
+     "esp32-s3-box"
+    ],
+    "notes": "The original ESP32-S3-BOX (mainboard v2.5, End of Life per the esp-box README), pioarduino board esp32s3box. Siblings kept distinct: ESP32-S3-BOX-Lite (no touch panel, no Dock, own specs_for_lite table and MB v1.1 schematic), ESP32-S3-BOX-3 and ESP32-S3-BOX-3B (the active successor with its own hardware overview and V1.0 schematics). Mainboard schematic shows U4 ESP32-S3-WROOM-1 with USB D-/D+ on GPIO19/GPIO20 (native USB Serial/JTAG).",
+    "identity_verified": true,
+    "term_key": "espressif esp32 s3 box"
+   }
+  },
   "universe-e45664fe17092568c4150771": {
    "term": "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)",
    "source": "board_universe",
@@ -4614,110 +4782,68 @@
    },
    "closed_on": "2026-12-14"
   },
-  "fix-03813267cd80607f9fc0188e": {
-   "term": "quote fix lilygo-t-beam",
+  "fix-00be1fbf1dbbec390887b10e": {
+   "term": "quote fix lilygo-t-watch-s3",
    "source": "quote_check",
    "status": "linked",
-   "first_seen": "2026-12-26",
+   "first_seen": "2026-12-27",
    "history": [],
    "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/3193"
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3227"
    ],
    "snapshot": "docs/demand/quote-report.json",
    "quote": {
-    "record": "data/boards/lilygo/lilygo-t-beam/board.md",
-    "id": "lilygo-t-beam",
+    "record": "data/boards/lilygo/lilygo-t-watch-s3/board.md",
+    "id": "lilygo-t-watch-s3",
     "quotes": [
      "Free: (cross mark)"
     ],
     "urls": [
-     "https://www.lilygo.cc/products/t-beam",
-     "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam/t_beam_hw.md",
-     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
-     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/ttgo-t-beam.json",
-     "https://lilygo.cc/products/t-beam",
-     "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/ttgo-t-beam.json",
-     "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/ttgo-t-beam.json"
+     "https://www.lilygo.cc/products/t-watch-s3",
+     "https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-s3.md",
+     "https://lilygo.cc/products/t-watch-s3",
+     "https://lilygo.cc/cdn/shop/files/watch2020V3_S3_a0c58be7-8f5f-4f20-a1bc-775c1942a7f3_600x600.jpg?v=1685504665"
     ],
-    "report_date": "2026-12-26"
+    "report_date": "2026-12-27"
    },
    "validation": {
-    "verified_on": "2026-12-26",
+    "verified_on": "2026-12-27",
     "forbidden_ids": [],
     "verification_kind": "catalog_quote",
-    "validated_by": "jr-demand-executor (claude-code delegate) run fix-03813267cd80607f9fc0188e 2026-12-26",
+    "validated_by": "demand-work-executor fix-00be1fbf1dbbec390887b10e 2026-12-27",
     "primary_sources": [
-     "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam/t_beam_hw.md"
+     "https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-s3.md"
     ],
     "expected_ids": [
-     "lilygo-t-beam"
+     "lilygo-t-watch-s3"
     ],
-    "notes": "The Pins Map table renders the Free column as a cross-mark emoji on every row; the text 'Free: (cross mark)' does not appear on the page. Quote marks dropped, claim kept as description (cite-or-omit); no value changed.",
+    "notes": "The Pins Map table's Free column shows a cross-mark emoji in every row; the record quoted the composed text \"Free: (cross mark)\", which no cited page holds. Quote marks and the quoted claim removed; the note now describes the column. No value changed (io.gpio_free stays 0).",
     "identity_verified": true,
-    "term_key": "quote fix lilygo t beam"
+    "term_key": "quote fix lilygo t watch s3"
    }
   },
-  "resolver-de2f03267f0f5a75920b86fe": {
-   "term": "resolver adafruit usb_serial",
-   "source": "gauge_gap",
-   "status": "closed",
-   "first_seen": "2026-12-26",
-   "history": [
-    {
-     "event": "closed",
-     "date": "2026-12-26",
-     "resolution": "abandoned",
-     "work": "resolver-de2f03267f0f5a75920b86fe",
-     "reason": "No adafruit page grounds usb_serial for these boards within the schema enum: the 6 ESP32-S2 boards' Learn guides (e.g. https://learn.adafruit.com/adafruit-funhouse, https://learn.adafruit.com/adafruit-magtag, fetched 2026-12-26) state only 'native USB' and a ROM bootloader 'which is a USB serial port', i.e. the S2's USB OTG, which has no usb_serial enum value (schema/board.schema.json; scripts/derive_usb_serial.py leaves esp32-s2 untouched) and is not 'other' (a bridge chip); the 2 ESP32-S3 boards' guides, pinouts, factory-reset and product pages (https://learn.adafruit.com/adafruit-matrixportal-s3, https://www.adafruit.com/product/5778, https://learn.adafruit.com/adafruit-memento-camera-board, https://www.adafruit.com/product/5420) say 'native USB' but never USB-Serial-JTAG or a bridge chip, so at most 2 boards could be filled and only by inference from the chip; the gap needs a schema value for native USB OTG (owner decision), not an extractor"
-    }
-   ],
-   "linked_work": [],
-   "snapshot": "docs/demand/resolver-report.json",
-   "resolver": {
-    "vendor": "adafruit",
-    "field": "usb_serial",
-    "missing": 8,
-    "records": 27,
-    "boards": [
-     "adafruit-feather-esp32-s2",
-     "adafruit-feather-esp32-s2-reverse-tft",
-     "adafruit-feather-esp32-s2-tft",
-     "adafruit-funhouse",
-     "adafruit-magtag",
-     "adafruit-matrixportal-s3",
-     "adafruit-metro-esp32-s2",
-     "adafruit-pycamera-s3"
-    ],
-    "report_date": "2026-12-26"
-   },
-   "outcome": {
-    "status": "abandoned",
-    "reason": "No adafruit page grounds usb_serial for these boards within the schema enum: the 6 ESP32-S2 boards' Learn guides (e.g. https://learn.adafruit.com/adafruit-funhouse, https://learn.adafruit.com/adafruit-magtag, fetched 2026-12-26) state only 'native USB' and a ROM bootloader 'which is a USB serial port', i.e. the S2's USB OTG, which has no usb_serial enum value (schema/board.schema.json; scripts/derive_usb_serial.py leaves esp32-s2 untouched) and is not 'other' (a bridge chip); the 2 ESP32-S3 boards' guides, pinouts, factory-reset and product pages (https://learn.adafruit.com/adafruit-matrixportal-s3, https://www.adafruit.com/product/5778, https://learn.adafruit.com/adafruit-memento-camera-board, https://www.adafruit.com/product/5420) say 'native USB' but never USB-Serial-JTAG or a bridge chip, so at most 2 boards could be filled and only by inference from the chip; the gap needs a schema value for native USB OTG (owner decision), not an extractor"
-   },
-   "closed_on": "2026-12-26"
-  },
-  "universe-d31aaf2c4916604f24a63c8a": {
-   "term": "Espressif ESP32-S3-Box",
+  "universe-30465e7b8c07c9bbda27f6d2": {
+   "term": "Espressif ESP32-S3-USB-OTG",
    "source": "board_universe",
    "status": "linked",
-   "first_seen": "2026-12-26",
+   "first_seen": "2026-12-27",
    "history": [],
    "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/3195"
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3230"
    ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
-     "source_key": "pioarduino:esp32s3box",
+     "source_key": "pioarduino:esp32s3usbotg",
      "entries": [
-      "pioarduino:esp32s3box"
+      "pioarduino:esp32s3usbotg"
      ],
-     "name_hint": "Espressif ESP32-S3-Box",
+     "name_hint": "Espressif ESP32-S3-USB-OTG",
      "chip_hint": "esp32-s3",
      "vendor_hint": "Espressif",
      "brand": "espressif",
-     "page": "https://www.adafruit.com/product/5290",
-     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3box.json"
+     "page": "https://docs.espressif.com/projects/espressif-esp-dev-kits/en/latest/esp32s3/esp32-s3-usb-otg/user_guide.html",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3usbotg.json"
     },
     "generated": "2026-09-07",
     "registry": {
@@ -4727,33 +4853,78 @@
      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
      "fetched": "2026-09-07"
     },
-    "listed_on": "2026-12-26"
+    "listed_on": "2026-12-27"
    },
    "validation": {
-    "verified_on": "2026-12-26",
-    "forbidden_ids": [
-     "esp32-s3-box-lite",
-     "esp32-s3-box-3",
-     "esp32-s3-box-3b"
-    ],
+    "verified_on": "2026-12-27",
+    "forbidden_ids": [],
     "verification_kind": "catalog_part",
-    "validated_by": "jr demand executor (coding delegate), run universe-d31aaf2c4916604f24a63c8a 2026-12-26",
+    "validated_by": "jr-demand-executor (Claude Code delegate) run universe-30465e7b8c07c9bbda27f6d2 2026-12-27",
     "primary_sources": [
-     "https://www.espressif.com/en/news/ESP32-S3-BOX",
-     "https://github.com/espressif/esp-box/blob/v0.5.0/README.md",
-     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/hardware_overview/esp32_s3_box/hardware_overview_for_box.md",
-     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/_static/_table/specs_for_box.md",
-     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/_static/_table/ports.md",
-     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/getting_started.md",
-     "https://github.com/espressif/esp-box/blob/v0.5.0/docs/firmware_update.md",
-     "https://github.com/espressif/esp-box/blob/v0.5.0/hardware/esp32_s3_box_v2.5/schematic/SCH_ESP32-S3-BOX_V2.5_20211011.pdf"
+     "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-usb-otg/user_guide.html",
+     "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3_USB_OTG.pdf",
+     "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf"
     ],
     "expected_ids": [
-     "esp32-s3-box"
+     "esp32-s3-usb-otg"
     ],
-    "notes": "The original ESP32-S3-BOX (mainboard v2.5, End of Life per the esp-box README), pioarduino board esp32s3box. Siblings kept distinct: ESP32-S3-BOX-Lite (no touch panel, no Dock, own specs_for_lite table and MB v1.1 schematic), ESP32-S3-BOX-3 and ESP32-S3-BOX-3B (the active successor with its own hardware overview and V1.0 schematics). Mainboard schematic shows U4 ESP32-S3-WROOM-1 with USB D-/D+ on GPIO19/GPIO20 (native USB Serial/JTAG).",
+    "notes": "Espressif's ESP32-S3-USB-OTG development board: one part number (ordering table: ESP32-S3-USB-OTG, ESP32-S3-MINI-1, 8 MB flash). The kit's ESP32-S3-USB-OTG_SUB subboard only holds the 1.3-inch LCD and is part of this record, not a separate board. No other revision or memory variant is listed, so no sibling id is forbidden. Not in data/boards (searched esp32-s3-usb-otg / esp32s3usbotg / USB-OTG).",
     "identity_verified": true,
-    "term_key": "espressif esp32 s3 box"
+    "term_key": "espressif esp32 s3 usb otg"
+   }
+  },
+  "resolver-ec351679d206ce6166195ecc": {
+   "term": "resolver dfrobot download_mode",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-26",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3228"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "dfrobot",
+    "field": "download_mode",
+    "missing": 7,
+    "records": 7,
+    "boards": [
+     "beetle-esp32-c3",
+     "beetle-esp32-c6",
+     "firebeetle-2-esp32-c6",
+     "firebeetle-2-esp32-e",
+     "firebeetle-2-esp32-s3",
+     "firebeetle-esp32",
+     "romeo-esp32-s3"
+    ],
+    "report_date": "2026-12-26"
+   },
+   "validation": {
+    "verified_on": "2026-12-27",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "jr-demand-executor (coding delegate) run resolver-ec351679d206ce6166195ecc 2026-12-27",
+    "primary_sources": [
+     "https://wiki.dfrobot.com/dfr0868/",
+     "https://wiki.dfrobot.com/dfr1117/",
+     "https://wiki.dfrobot.com/dfr1075/",
+     "https://wiki.dfrobot.com/dfr0654/",
+     "https://wiki.dfrobot.com/dfr0975",
+     "https://wiki.dfrobot.com/dfr0478/",
+     "https://wiki.dfrobot.com/dfr0994"
+    ],
+    "expected_ids": [
+     "beetle-esp32-c3",
+     "beetle-esp32-c6",
+     "firebeetle-2-esp32-c6",
+     "firebeetle-2-esp32-e",
+     "firebeetle-2-esp32-s3",
+     "firebeetle-esp32",
+     "romeo-esp32-s3"
+    ],
+    "notes": "dfrobot x download_mode extractor (jr/vendor_extractors/dfrobot.py) over the wiki page each board cites for '*': quotes the one 'How to solve' resolution of the FAQ burning-error entry when it holds BOOT through a reset and says it is to burn. Grounds 3 of the 7 on the fixtures: firebeetle-2-esp32-c6 (dfr1075), firebeetle-2-esp32-s3 (dfr0975), romeo-esp32-s3 (dfr0994). Omitted, cite-or-omit: beetle-esp32-c3 (dfr0868, one resolution per board revision V1.0.0/V2.0.0), beetle-esp32-c6 (dfr1117) and firebeetle-2-esp32-e (dfr0654) (no burning FAQ entry), firebeetle-esp32 (dfr0478, no FAQ).",
+    "identity_verified": true,
+    "term_key": "resolver dfrobot download mode"
    }
   }
  }

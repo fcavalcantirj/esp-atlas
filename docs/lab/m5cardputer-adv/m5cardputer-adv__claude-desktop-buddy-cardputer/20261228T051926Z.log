@@ -1,0 +1,22 @@
+# esp-atlas lab capture
+# recipe m5cardputer-adv__claude-desktop-buddy-cardputer board m5cardputer-adv serial 70:AF:09:DF:B4:FC
+# asset https://github.com/y88huang/claude-desktop-buddy-cardputer/releases/download/v1.0.0/claude-buddy-cardputer-v1.0.0.bin
+# sha256 f880dc30b6f976db63547ecc1b2fcbe8d48308082f9e9423de9aefaf19d232e2
+# run 20261228T051926Z status boots resets 1 capture 30s
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x403ce237
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+E (273) esp_core_dump_flash: Core dump data check failed:
+Calculated checksum='7bf12880'
+Image checksum='00000000'
+E (276) psram: PSRAM ID read error: 0x00ffffff, PSRAM chip not found or not supported, or wrong PSRAM line mode
+auto detect board:24
+E (1254) esp_littlefs: ./components/esp_littlefs/src/littlefs/lfs.c:1367:error: Corrupted dir pair at {0x0, 0x1}
+
+E (1257) esp_littlefs: mount failed,  (-84)
+E (1259) esp_littlefs: Failed to initialize LittleFS
