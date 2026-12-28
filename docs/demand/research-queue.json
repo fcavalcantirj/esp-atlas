@@ -5068,10 +5068,12 @@
   "fix-5a7934339effed89090b9b25": {
    "term": "quote fix m5atoms3",
    "source": "quote_check",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-28",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3260"
+   ],
    "snapshot": "docs/demand/quote-report.json",
    "quote": {
     "record": "data/boards/m5stack/m5atoms3/board.md",
