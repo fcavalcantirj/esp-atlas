@@ -13285,11 +13285,12 @@
       "timestamp": "2026-12-17T09:01:00.179467+00:00"
     },
     "esp32c5-rf-gadget": {
+      "expired_at": "2026-12-28T21:00:59.840603+00:00",
       "expires": "2026-12-28T21:00:41.619216+00:00",
       "id": "esp32c5-rf-gadget",
       "pr_ref": null,
       "repo": "atul-8/esp32c5-rf-gadget",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "esp32c6-arcade-physics": {
@@ -40367,12 +40368,13 @@
       "timestamp": "2026-12-18T13:00:59.658020+00:00"
     },
     "repo-note:ammarjmahmood/rebot-phone-teleop": {
+      "expired_at": "2026-12-28T21:00:59.840603+00:00",
       "expires": "2026-12-28T21:00:41.619216+00:00",
       "id": "repo-note:ammarjmahmood/rebot-phone-teleop",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ammarjmahmood/rebot-phone-teleop",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:amrithvenkat/gc9a01a_zephyr_driver": {
@@ -47795,12 +47797,13 @@
       "timestamp": "2026-12-28T12:00:59.869079+00:00"
     },
     "repo-note:kiwibryn/seeedlorae5lorawan-netnf": {
+      "expired_at": "2026-12-28T21:00:59.840603+00:00",
       "expires": "2026-12-28T21:00:41.619216+00:00",
       "id": "repo-note:kiwibryn/seeedlorae5lorawan-netnf",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'library'",
       "repo": "kiwibryn/seeedlorae5lorawan-netnf",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:kiwibryn/seeedlorae5lorawan-tinyclr": {
@@ -49993,12 +49996,13 @@
       "timestamp": "2026-12-28T07:01:00.321522+00:00"
     },
     "repo-note:mouseart2025/rebot-arm-skills": {
+      "expired_at": "2026-12-28T21:00:59.840603+00:00",
       "expires": "2026-12-28T21:00:41.619216+00:00",
       "id": "repo-note:mouseart2025/rebot-arm-skills",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "mouseart2025/rebot-arm-skills",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:mozgi512/clientre5": {
@@ -50359,12 +50363,13 @@
       "timestamp": "2026-12-04T22:00:59.976323+00:00"
     },
     "repo-note:nemethhh/xiao-nrf-openthread": {
+      "expired_at": "2026-12-28T21:00:59.840603+00:00",
       "expires": "2026-12-28T21:00:41.619216+00:00",
       "id": "repo-note:nemethhh/xiao-nrf-openthread",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "nemethhh/xiao-nrf-openthread",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:neoforge2/streamdeck-esp": {
@@ -50868,12 +50873,13 @@
       "timestamp": "2026-12-18T23:00:59.637658+00:00"
     },
     "repo-note:nyannkov/electronic-music-box": {
+      "expired_at": "2026-12-28T21:00:59.840603+00:00",
       "expires": "2026-12-28T21:00:41.619216+00:00",
       "id": "repo-note:nyannkov/electronic-music-box",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "nyannkov/electronic-music-box",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:ob-f/openbot": {
@@ -53895,12 +53901,13 @@
       "timestamp": "2026-11-17T06:00:32.296687+00:00"
     },
     "repo-note:silver2row/motorbridge": {
+      "expired_at": "2026-12-28T21:00:59.840603+00:00",
       "expires": "2026-12-28T21:00:41.619216+00:00",
       "id": "repo-note:silver2row/motorbridge",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "silver2row/motorbridge",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:simisimis/blinkmeter": {
@@ -53987,12 +53994,13 @@
       "timestamp": "2026-12-11T20:01:00.373021+00:00"
     },
     "repo-note:siyka-au/kicad": {
+      "expired_at": "2026-12-28T21:00:59.840603+00:00",
       "expires": "2026-12-28T21:00:41.619216+00:00",
       "id": "repo-note:siyka-au/kicad",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'Library'",
       "repo": "siyka-au/kicad",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:skobkin/antenna-stats": {
@@ -55493,12 +55501,13 @@
       "timestamp": "2026-12-17T08:01:00.111928+00:00"
     },
     "repo-note:tannernelson16/garden_sensor": {
+      "expired_at": "2026-12-28T21:00:59.840603+00:00",
       "expires": "2026-12-28T21:00:41.619216+00:00",
       "id": "repo-note:tannernelson16/garden_sensor",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "tannernelson16/garden_sensor",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:tanviteam7466/waves-api-560": {
@@ -55696,12 +55705,13 @@
       "timestamp": "2026-12-12T01:00:59.728739+00:00"
     },
     "repo-note:telepath/grove-case": {
+      "expired_at": "2026-12-28T21:00:59.840603+00:00",
       "expires": "2026-12-28T21:00:41.619216+00:00",
       "id": "repo-note:telepath/grove-case",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "telepath/grove-case",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T21:00:41.619216+00:00"
     },
     "repo-note:th3-priest/vigilance": {
