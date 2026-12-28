@@ -101,9 +101,29 @@ def test_a_table_stating_the_peripheral_grounds_native(raw):
     _table() + "<p>The USB port is wired to a CH9102 USB-to-UART chip.</p>",       # a bridge chip named on the page
     _table() + "<p>Install the CP210x driver.</p>",
     "<p>USB to UART converter on board.</p>" + _table(),
+    _table() + "<p>USB-UART chip: CH341.</p>",                                     # other bridge parts and wordings
+    _table() + "<p>The PL2303 serial adapter.</p>",
+    _table() + "<p>An FT231X on the USB port.</p>",
+    _table() + "<p>USB-Serial converter.</p>",
+    _table() + "<p>A UART bridge to the USB-C port.</p>",
+    _table(board="ESP32C3 Dev Module"),                                            # no USB Mode menu: a pasted table
+    _table(board="ESP32C6 Dev Module"),
+    _table(board="ESP32 Dev Module / ESP32S3 Dev Module"),                         # a cell naming two chips
+    # a th-keyed row contradicting the td-keyed one: two USB Mode rows
+    _table().replace("</tbody>", "<tr><th>USB Mode</th><td>USB-OTG (TinyUSB)</td></tr></tbody>"),
 ])
 def test_anything_but_one_table_stating_the_peripheral_is_omitted(raw):
     assert lilygo.extract_usb_serial(raw, "https://wiki.lilygo.cc/products/x/y/") is None
+
+
+def test_a_th_keyed_table_is_read_like_a_td_keyed_one():
+    raw = _table().replace("<tr><td>", "<tr><th>").replace("</td><td>", "</th><td>")
+    assert lilygo.extract_usb_serial(raw, "https://wiki.lilygo.cc/products/x/y/") == NATIVE
+
+
+def test_the_native_peripheral_by_name_does_not_read_as_a_bridge():
+    raw = _table() + "<p>The USB-Serial-JTAG port of the ESP32-S3.</p>"
+    assert lilygo.extract_usb_serial(raw, "https://wiki.lilygo.cc/products/x/y/") == NATIVE
 
 
 def test_site_chrome_naming_a_driver_does_not_contest_the_table():
@@ -171,6 +191,23 @@ def test_a_toolchain_conflict_withholds_the_field_sourced_value(tmp_path, monkey
     assert "usb_serial" not in (entry.get("values") or {})
     assert entry["needs_review"] == ["usb_serial"]
     assert entry["corroboration"]["usb_serial"]["board_value"] == NATIVE
+
+
+def test_a_withheld_value_does_not_hold_another_field_sources_page(tmp_path, monkeypatch):
+    # the photo's product page is read the same run: a withheld usb_serial must not keep it waiting forever
+    _no_toolchain(monkeypatch, {"usb_serial": "ch340"})
+    path = _board(tmp_path, "lilygo-t-deck")
+    fm, _ = board_backfill.parse_frontmatter(path)
+    fm["images"] = {}
+    store = lilygo.product_page_candidates(fm)
+    assert store
+    pages = {_url("lilygo-t-deck"): _raw("lilygo-t-deck"),
+             store[0]: '<meta property="og:image:secure_url" content="https://lilygo.cc/cdn/shop/files/t-deck.jpg">'}
+    monkeypatch.setattr(board_backfill, "_missing_fields", lambda fm, brand=None: ["usb_serial", "images"])
+    entry = board_backfill.backfill_board(path, DATA, _fetch(pages), TODAY, write=False)
+    assert entry["needs_review"] == ["usb_serial"]
+    assert entry["values"] == {"images": {"photo": "https://lilygo.cc/cdn/shop/files/t-deck.jpg"}}
+    assert entry["field_reasons"]["usb_serial"]["wiki_page"] == board_backfill.board_corroboration.NEEDS_REVIEW
 
 
 def test_an_agreeing_toolchain_corroborates_the_field_sourced_value(tmp_path, monkeypatch):
