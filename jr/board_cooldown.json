@@ -929,24 +929,6 @@
       "timestamp": "2026-12-21T16:00:59.914631+00:00",
       "url": "https://learn.sparkfun.com/tutorials/micromod-esp32-processor-board-hookup-guide"
     },
-    "sparkfun-thing-plus-esp32-s2-wroom": {
-      "board": "sparkfun-thing-plus-esp32-s2-wroom",
-      "expires": "2026-12-28T07:00:59.733670+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "no_pattern_match",
-          "manifest": "no_pattern_match",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-21T07:00:59.733670+00:00",
-      "url": "https://learn.sparkfun.com/tutorials/esp32-s2-thing-plus-hookup-guide"
-    },
     "sparkfun-thing-plus-esp32-s3": {
       "board": "sparkfun-thing-plus-esp32-s3",
       "expires": "2026-12-29T00:01:00.086348+00:00",
@@ -986,6 +968,19 @@
       "timestamp": "2026-12-28T06:01:01.466011+00:00",
       "url": "https://esp32s3.com/nanos3.html"
     },
+    "um-pros3": {
+      "board": "um-pros3",
+      "expires": "2027-01-04T07:01:00.321522+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-28T07:01:00.321522+00:00",
+      "url": "https://esp32s3.com/pros3.html"
+    },
     "um-tinys3": {
       "board": "um-tinys3",
       "expires": "2027-01-03T11:00:59.897214+00:00",
@@ -1016,6 +1011,24 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-27T11:00:59.897214+00:00",
       "url": "https://docs.waveshare.com/ESP32-S3-RLCD-4.2"
+    },
+    "waveshare-esp32-s3-touch-lcd-349": {
+      "board": "waveshare-esp32-s3-touch-lcd-349",
+      "expires": "2027-01-04T07:01:00.321522+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "source_gated"
+        },
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-28T07:01:00.321522+00:00",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49"
     },
     "xiao-esp32c3": {
       "board": "xiao-esp32c3",
