@@ -520,24 +520,6 @@
       "timestamp": "2026-12-27T08:00:59.700853+00:00",
       "url": "https://lilygo.cc/products/t-beam"
     },
-    "lilygo-t-deck": {
-      "board": "lilygo-t-deck",
-      "expires": "2026-12-28T05:00:59.342400+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "doc_unreachable"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-21T05:00:59.342400+00:00",
-      "url": "https://lilygo.cc/products/t-deck"
-    },
     "lilygo-t-display": {
       "board": "lilygo-t-display",
       "expires": "2026-12-28T22:01:00.193053+00:00",
@@ -567,20 +549,21 @@
     },
     "lilygo-t-display-s3-amoled": {
       "board": "lilygo-t-display-s3-amoled",
-      "expires": "2026-12-28T05:00:59.342400+00:00",
+      "expires": "2027-01-04T05:00:59.939783+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
-          "vendor": "doc_unreachable"
+          "vendor": "no_pattern_match",
+          "wiki_page": "no_pattern_match"
         },
         "usb_serial": {
           "boards_txt": "no_board_key",
           "manifest": "no_manifest",
-          "vendor": "doc_unreachable"
+          "vendor": "source_gated"
         }
       },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-21T05:00:59.342400+00:00",
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-28T05:00:59.939783+00:00",
       "url": "https://lilygo.cc/products/t-display-s3-amoled"
     },
     "lilygo-t-embed": {

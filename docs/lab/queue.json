@@ -66,6 +66,32 @@
    "version": "1.0.5"
   },
   {
+   "asset_name": "claude-buddy-cardputer-v1.0.0.bin",
+   "asset_url": "https://github.com/y88huang/claude-desktop-buddy-cardputer/releases/download/v1.0.0/claude-buddy-cardputer-v1.0.0.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "claude-desktop-buddy-cardputer",
+   "offset": "0x0",
+   "queued_at": "2026-12-28T05:00:59Z",
+   "recipe": "m5cardputer-adv__claude-desktop-buddy-cardputer",
+   "release": "v1.0.0",
+   "repo": "y88huang/claude-desktop-buddy-cardputer",
+   "sha256": "f880dc30b6f976db63547ecc1b2fcbe8d48308082f9e9423de9aefaf19d232e2",
+   "version": "v1.0.0"
+  },
+  {
+   "asset_name": "LORA-Tunnel-0.6.2-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin",
+   "asset_url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.2/LORA-Tunnel-0.6.2-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "lora-tunnel",
+   "offset": "0x0",
+   "queued_at": "2026-12-28T05:00:59Z",
+   "recipe": "m5cardputer-adv__lora-tunnel",
+   "release": "v0.6.2",
+   "repo": "valleytechsolutions/LORA-Tunnel",
+   "sha256": "01da272bf1ab08f677e4964acc9a4ec57d0eff62284af967dd8e1a21a306465f",
+   "version": "v0.6.2"
+  },
+  {
    "asset_name": "ask-master-cardputer.bin",
    "asset_url": "https://github.com/mhrsntrk/ask-master/releases/download/v1.4.1/ask-master-cardputer.bin",
    "board": "m5cardputer-adv",
