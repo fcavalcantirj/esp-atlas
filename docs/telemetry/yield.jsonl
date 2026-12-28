@@ -2475,3 +2475,4 @@
 {"calls": 86, "counts": {}, "paths": 0, "produced": 0, "seconds": 127.8, "stage": "admit_topics", "tick": "2026-12-28T15:00Z", "units": 2}
 {"calls": 86, "counts": {"cooled": 0, "cooling": 63, "filled": 2, "linked": 0, "skipped": 0}, "paths": 2, "produced": 2, "seconds": 127.8, "stage": "backfill", "tick": "2026-12-28T15:00Z", "units": 2}
 {"calls": 86, "counts": {}, "paths": 2, "produced": 0, "seconds": 127.8, "stage": "boardmap", "tick": "2026-12-28T15:00Z", "units": 2}
+{"calls": 36, "counts": {"cooled": 2, "cooling": 59, "filled": 0, "linked": 0, "skipped": 2}, "paths": 1, "produced": 0, "seconds": 51.4, "stage": "backfill", "tick": "2026-12-28T17:00Z", "units": 2}
