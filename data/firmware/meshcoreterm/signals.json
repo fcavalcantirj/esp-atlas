@@ -1,7 +1,7 @@
 {
  "calls": 4,
  "errors": 0,
- "fetched": "2026-11-16",
+ "fetched": "2026-12-28",
  "notes": [],
  "ref": "main",
  "repo": "dabeani/meshcoreterm",
@@ -9,6 +9,8 @@
   "boards": [],
   "socs": [],
   "unresolved": [
+   "firmware_cardputeradv",
+   "firmware_cardputeradv-merged",
    "firmware_elecrow35",
    "firmware_elecrow35-merged",
    "firmware_elecrow50",
@@ -25,6 +27,8 @@
    "firmware_tdeckplus-merged",
    "firmware_tdisplayp4",
    "firmware_tdisplayp4-merged",
+   "firmware_wiolr2021",
+   "firmware_wiolr2021-merged",
    "firmware_wiotrackerl2",
    "firmware_wiotrackerl2-merged",
    "firmware_xiaos3wio",
@@ -35,255 +39,303 @@
  "signals": [
   {
    "extra": {
-    "asset": "firmware_elecrow35_v0.9.16-merged.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_cardputeradv_v0.9.17-merged.bin",
+    "release": "v0.9.17"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_cardputeradv-merged",
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_cardputeradv_v0.9.17-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_cardputeradv_v0.9.17.bin",
+    "release": "v0.9.17"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_cardputeradv",
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_cardputeradv_v0.9.17.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_elecrow35_v0.9.17-merged.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_elecrow35-merged",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_elecrow35_v0.9.16-merged.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_elecrow35_v0.9.17-merged.bin"
   },
   {
    "extra": {
-    "asset": "firmware_elecrow35_v0.9.16.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_elecrow35_v0.9.17.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_elecrow35",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_elecrow35_v0.9.16.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_elecrow35_v0.9.17.bin"
   },
   {
    "extra": {
-    "asset": "firmware_elecrow50_v0.9.16-merged.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_elecrow50_v0.9.17-merged.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_elecrow50-merged",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_elecrow50_v0.9.16-merged.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_elecrow50_v0.9.17-merged.bin"
   },
   {
    "extra": {
-    "asset": "firmware_elecrow50_v0.9.16.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_elecrow50_v0.9.17.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_elecrow50",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_elecrow50_v0.9.16.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_elecrow50_v0.9.17.bin"
   },
   {
    "extra": {
-    "asset": "firmware_elecrow7_v0.9.16-merged.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_elecrow7_v0.9.17-merged.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_elecrow7-merged",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_elecrow7_v0.9.16-merged.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_elecrow7_v0.9.17-merged.bin"
   },
   {
    "extra": {
-    "asset": "firmware_elecrow7_v0.9.16.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_elecrow7_v0.9.17.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_elecrow7",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_elecrow7_v0.9.16.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_elecrow7_v0.9.17.bin"
   },
   {
    "extra": {
-    "asset": "firmware_heltecv3_v0.9.16-merged.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_heltecv3_v0.9.17-merged.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_heltecv3-merged",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_heltecv3_v0.9.16-merged.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_heltecv3_v0.9.17-merged.bin"
   },
   {
    "extra": {
-    "asset": "firmware_heltecv3_v0.9.16.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_heltecv3_v0.9.17.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_heltecv3",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_heltecv3_v0.9.16.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_heltecv3_v0.9.17.bin"
   },
   {
    "extra": {
-    "asset": "firmware_heltecv4_v0.9.16-merged.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_heltecv4_v0.9.17-merged.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_heltecv4-merged",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_heltecv4_v0.9.16-merged.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_heltecv4_v0.9.17-merged.bin"
   },
   {
    "extra": {
-    "asset": "firmware_heltecv4_v0.9.16.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_heltecv4_v0.9.17.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_heltecv4",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_heltecv4_v0.9.16.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_heltecv4_v0.9.17.bin"
   },
   {
    "extra": {
-    "asset": "firmware_indicatorpro_v0.9.16-merged.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_indicatorpro_v0.9.17-merged.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_indicatorpro-merged",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_indicatorpro_v0.9.16-merged.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_indicatorpro_v0.9.17-merged.bin"
   },
   {
    "extra": {
-    "asset": "firmware_indicatorpro_v0.9.16.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_indicatorpro_v0.9.17.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_indicatorpro",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_indicatorpro_v0.9.16.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_indicatorpro_v0.9.17.bin"
   },
   {
    "extra": {
-    "asset": "firmware_tdeckplus_v0.9.16-merged.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_tdeckplus_v0.9.17-merged.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_tdeckplus-merged",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_tdeckplus_v0.9.16-merged.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_tdeckplus_v0.9.17-merged.bin"
   },
   {
    "extra": {
-    "asset": "firmware_tdeckplus_v0.9.16.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_tdeckplus_v0.9.17.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_tdeckplus",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_tdeckplus_v0.9.16.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_tdeckplus_v0.9.17.bin"
   },
   {
    "extra": {
-    "asset": "firmware_tdisplayp4_v0.9.16-merged.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_tdisplayp4_v0.9.17-merged.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_tdisplayp4-merged",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_tdisplayp4_v0.9.16-merged.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_tdisplayp4_v0.9.17-merged.bin"
   },
   {
    "extra": {
-    "asset": "firmware_tdisplayp4_v0.9.16.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_tdisplayp4_v0.9.17.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_tdisplayp4",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_tdisplayp4_v0.9.16.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_tdisplayp4_v0.9.17.bin"
   },
   {
    "extra": {
-    "asset": "firmware_wiotrackerl2_v0.9.16-merged.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_wiolr2021_v0.9.17-merged.bin",
+    "release": "v0.9.17"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_wiolr2021-merged",
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_wiolr2021_v0.9.17-merged.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_wiolr2021_v0.9.17.bin",
+    "release": "v0.9.17"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "firmware_wiolr2021",
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_wiolr2021_v0.9.17.bin"
+  },
+  {
+   "extra": {
+    "asset": "firmware_wiotrackerl2_v0.9.17-merged.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_wiotrackerl2-merged",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_wiotrackerl2_v0.9.16-merged.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_wiotrackerl2_v0.9.17-merged.bin"
   },
   {
    "extra": {
-    "asset": "firmware_wiotrackerl2_v0.9.16.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_wiotrackerl2_v0.9.17.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_wiotrackerl2",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_wiotrackerl2_v0.9.16.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_wiotrackerl2_v0.9.17.bin"
   },
   {
    "extra": {
-    "asset": "firmware_xiaos3wio_v0.9.16-merged.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_xiaos3wio_v0.9.17-merged.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_xiaos3wio-merged",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_xiaos3wio_v0.9.16-merged.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_xiaos3wio_v0.9.17-merged.bin"
   },
   {
    "extra": {
-    "asset": "firmware_xiaos3wio_v0.9.16.bin",
-    "release": "v0.9.16"
+    "asset": "firmware_xiaos3wio_v0.9.17.bin",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "firmware_xiaos3wio",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/firmware_xiaos3wio_v0.9.16.bin"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/firmware_xiaos3wio_v0.9.17.bin"
   },
   {
    "extra": {
-    "asset": "rp2040_indicator_v0.9.16.uf2",
-    "release": "v0.9.16"
+    "asset": "rp2040_indicator_v0.9.17.uf2",
+    "release": "v0.9.17"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "rp2040_indicator",
-   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.16/rp2040_indicator_v0.9.16.uf2"
+   "url": "https://github.com/dabeani/meshcoreterm/releases/download/v0.9.17/rp2040_indicator_v0.9.17.uf2"
   }
  ]
 }

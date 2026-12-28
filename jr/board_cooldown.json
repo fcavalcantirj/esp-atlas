@@ -125,20 +125,6 @@
       "timestamp": "2026-12-27T19:01:00.396351+00:00",
       "url": "https://learn.adafruit.com/adafruit-metro-esp32-s3"
     },
-    "adafruit-qt-py-esp32": {
-      "board": "adafruit-qt-py-esp32",
-      "expires": "2026-12-28T19:01:00.277961+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "learn_factory_reset": "no_pattern_match",
-          "manifest": "field_absent",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-21T19:01:00.277961+00:00",
-      "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-pico/factory-reset"
-    },
     "adafruit-sparkle-motion": {
       "board": "adafruit-sparkle-motion",
       "expires": "2027-01-03T12:00:59.690183+00:00",
@@ -164,23 +150,6 @@
       "reason": "doc-unreachable",
       "timestamp": "2026-12-28T00:01:00.138085+00:00",
       "url": null
-    },
-    "adafruit-sparkle-motion-stick": {
-      "board": "adafruit-sparkle-motion-stick",
-      "expires": "2026-12-28T19:01:00.277961+00:00",
-      "field_reasons": {
-        "dimensions_mm": {
-          "product_page": "no_source_page",
-          "vendor": "doc_unreachable"
-        },
-        "images": {
-          "product_page": "no_source_page",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-21T19:01:00.277961+00:00",
-      "url": "https://learn.adafruit.com/adafruit-sparkle-motion-stick"
     },
     "beetle-esp32-c3": {
       "board": "beetle-esp32-c3",
@@ -660,6 +629,20 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-26T18:00:59.828905+00:00",
       "url": "https://docs.m5stack.com/en/core/core2_for_aws"
+    },
+    "m5stack-core2": {
+      "board": "m5stack-core2",
+      "expires": "2027-01-04T19:01:01.748084+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "doc_page": "field_absent",
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-28T19:01:01.748084+00:00",
+      "url": "https://docs.m5stack.com/en/core/core2"
     },
     "m5stack-fire": {
       "board": "m5stack-fire",
