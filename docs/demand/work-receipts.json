@@ -6631,7 +6631,7 @@
    "branch": "jr/research-ddba00d6a7ae3f94",
    "term": "cyd firmware list",
    "phase": "research",
-   "state": "reserved",
+   "state": "abandoned",
    "started_on": "2026-12-28",
    "source": "gsc_query",
    "linked_work": [],
@@ -6653,17 +6653,28 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
+   },
+   "last_attempt_on": "2026-12-28",
+   "resolution": {
+    "status": "abandoned",
+    "reason": "Not catalog content: 'cyd firmware list' is a listing query for firmware that runs on the Cheap Yellow Display (CYD), not one specific board or firmware; the GSC rows (10 impressions, 4 clicks, position 12.3, 2026-11-29..12-26) land on the existing firmware index https://esp-atlas.com/firmware (HTTP 200, checked 2026-12-28), which already lists CYD-targeting firmware (e.g. squachwatch-cyd, https://github.com/skizzophrenic/SquachWatch-CYD). Nothing to author.",
+    "closed_on": "2026-12-28",
+    "evidence": {
+     "settled_by": "jr/work_record.py"
+    }
    }
   },
   {
    "key": "fix-5a7934339effed89090b9b25",
    "branch": "jr/research-fix-5a7934339effed89090b9b25",
    "term": "quote fix m5atoms3",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-28",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3260"
+   ],
    "quote": {
     "record": "data/boards/m5stack/m5atoms3/board.md",
     "id": "m5atoms3",
@@ -6712,7 +6723,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-28",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3260"
   },
   {
    "key": "resolver-35658ca5d89364a53770f01a",

@@ -5064,6 +5064,79 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "cyd firmware list": {
+   "term": "cyd firmware list",
+   "status": "closed",
+   "source": "gsc_query",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-26"
+   },
+   "metrics": {
+    "impressions": 10,
+    "clicks": 4,
+    "position": 12.3
+   },
+   "linked_work": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-28",
+     "resolution": "abandoned",
+     "work": "ddba00d6a7ae3f94",
+     "reason": "Not catalog content: 'cyd firmware list' is a listing query for firmware that runs on the Cheap Yellow Display (CYD), not one specific board or firmware; the GSC rows (10 impressions, 4 clicks, position 12.3, 2026-11-29..12-26) land on the existing firmware index https://esp-atlas.com/firmware (HTTP 200, checked 2026-12-28), which already lists CYD-targeting firmware (e.g. squachwatch-cyd, https://github.com/skizzophrenic/SquachWatch-CYD). Nothing to author."
+    }
+   ],
+   "outcome": {
+    "status": "abandoned",
+    "reason": "Not catalog content: 'cyd firmware list' is a listing query for firmware that runs on the Cheap Yellow Display (CYD), not one specific board or firmware; the GSC rows (10 impressions, 4 clicks, position 12.3, 2026-11-29..12-26) land on the existing firmware index https://esp-atlas.com/firmware (HTTP 200, checked 2026-12-28), which already lists CYD-targeting firmware (e.g. squachwatch-cyd, https://github.com/skizzophrenic/SquachWatch-CYD). Nothing to author."
+   },
+   "closed_on": "2026-12-28",
+   "snapshot": "docs/demand/2026-12-28.json"
+  },
+  "fix-5a7934339effed89090b9b25": {
+   "term": "quote fix m5atoms3",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2026-12-28",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3260"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/m5stack/m5atoms3/board.md",
+    "id": "m5atoms3",
+    "quotes": [
+     "Yellow: G2, White: G1"
+    ],
+    "urls": [
+     "https://docs.m5stack.com/en/core/AtomS3",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/m5stack-atoms3.json",
+     "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/m5stack-atoms3.json",
+     "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/m5stack-atoms3.json"
+    ],
+    "report_date": "2026-12-28"
+   },
+   "validation": {
+    "verified_on": "2026-12-28",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr-demand-executor (Claude Code delegate) run fix-5a7934339effed89090b9b25 2026-12-28",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/AtomS3"
+    ],
+    "expected_ids": [
+     "m5atoms3"
+    ],
+    "notes": "The composed quote \"Yellow: G2, White: G1\" is not on the page; the AtomS3 page renders the HY2.0-4P table as cells. Replaced with the page's own cell text \"HY2.0-4P Black Red Yellow White\" and \"PORT.CUSTOM GND 5V G2 G1\"; check_quotes PASS for all 3 quotes. No value changed.",
+    "identity_verified": true,
+    "term_key": "quote fix m5atoms3"
+   }
   }
  }
 }
