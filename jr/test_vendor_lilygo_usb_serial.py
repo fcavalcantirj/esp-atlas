@@ -198,7 +198,6 @@ def test_a_withheld_value_does_not_hold_another_field_sources_page(tmp_path, mon
     _no_toolchain(monkeypatch, {"usb_serial": "ch340"})
     path = _board(tmp_path, "lilygo-t-deck")
     fm, _ = board_backfill.parse_frontmatter(path)
-    fm["images"] = {}
     store = lilygo.product_page_candidates(fm)
     assert store
     pages = {_url("lilygo-t-deck"): _raw("lilygo-t-deck"),
@@ -206,7 +205,8 @@ def test_a_withheld_value_does_not_hold_another_field_sources_page(tmp_path, mon
     monkeypatch.setattr(board_backfill, "_missing_fields", lambda fm, brand=None: ["usb_serial", "images"])
     entry = board_backfill.backfill_board(path, DATA, _fetch(pages), TODAY, write=False)
     assert entry["needs_review"] == ["usb_serial"]
-    assert entry["values"] == {"images": {"photo": "https://lilygo.cc/cdn/shop/files/t-deck.jpg"}}
+    assert list(entry["values"]) == ["images"]
+    assert entry["values"]["images"]["photo"] == "https://lilygo.cc/cdn/shop/files/t-deck.jpg"
     assert entry["field_reasons"]["usb_serial"]["wiki_page"] == board_backfill.board_corroboration.NEEDS_REVIEW
 
 

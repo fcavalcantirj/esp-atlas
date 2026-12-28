@@ -145,17 +145,22 @@ def extract_download_mode(raw: str, page_url: str) -> dict | None:
 # names "Driver of CH9102" on every product); the wiki page states the port in its Quick Start's one Arduino IDE
 # settings table (`<th>Arduino IDE Setting</th><th>Value</th>`): a "USB Mode" row that is the ESP32-S3's
 # USB-Serial-JTAG peripheral ("Hardware CDC and JTAG", "CDC and JTAG") and a "USB CDC On Boot" row "Enable"/"Enabled"
-# (the console is that port), for a "Board" whose chip has the peripheral. A page that names a USB bridge chip
-# anywhere states no one port.
+# (the console is that port), for a "Board" that is one ESP32-S3 (Arduino-ESP32's USB Mode menu, which the row is, is
+# an S3 board's: a C3/C6 board has none, so such a row under one is a pasted table). A page that names a USB bridge
+# chip anywhere states no one port.
 _SETTINGS_TABLE_RE = re.compile(r"<table\b[^>]*>(?:(?!</table>).)*?<th\b[^>]*>\s*Arduino IDE Setting\s*</th>"
                                 r"(?P<body>(?:(?!</table>).)*)</table>", re.I | re.S)
-_ROW_RE = re.compile(r"<tr\b[^>]*>\s*<td\b[^>]*>(?P<key>(?:(?!</td>).)*)</td>\s*<td\b[^>]*>(?P<value>(?:(?!</td>).)*)"
-                     r"</td>\s*</tr>", re.I | re.S)
+# a row keyed in a <td> or a <th> cell
+_ROW_RE = re.compile(r"<tr\b[^>]*>\s*<(?P<cell>t[dh])\b[^>]*>(?P<key>(?:(?!</t[dh]>).)*)</(?P=cell)>\s*<td\b[^>]*>"
+                     r"(?P<value>(?:(?!</td>).)*)</td>\s*</tr>", re.I | re.S)
 _SERIAL_JTAG_MODE_RE = re.compile(r"(?:Hardware\s+)?CDC\s+and\s+JTAG", re.I)
 _CDC_ON_RE = re.compile(r"Enabled?", re.I)
-# the chips whose USB is (or includes) the USB-Serial-JTAG peripheral; ESP32 has no USB, the S2 only OTG
-_SERIAL_JTAG_CHIP_RE = re.compile(r"\bESP32-?(?:S3|C3|C5|C6|H2|P4)\b", re.I)
-_BRIDGE_CHIP_RE = re.compile(r"\b(?:ch34[03]\w*|ch910\w*|cp210\w*|ft2?232\w*|usb[- ]?to[- ]?(?:uart|serial|ttl))", re.I)
+_S3_RE = re.compile(r"\bESP32-?S3\b", re.I)
+_CHIP_RE = re.compile(r"\bESP32", re.I)
+# a USB bridge as a page names it: a part (CH34x, CH910x, CP210x, FT23x/FT2232, PL2303) or the kind ("USB to UART",
+# "USB-Serial", "USB2TTL", "UART bridge"); the S3's own "USB-Serial-JTAG" is no bridge
+_BRIDGE_CHIP_RE = re.compile(r"\b(?:ch34\d\w*|ch910\w*|cp210\w*|ft2?23\w*|pl2303\w*|uart[- ]bridge"
+                             r"|usb[- ]?(?:to[- ]?|2)?(?:uart|serial|ttl)\b(?![-_ /]*jtag))", re.I)
 NATIVE_USB_SERIAL_JTAG = "native-usb-serial-jtag"
 
 
@@ -167,15 +172,19 @@ def _settings(body: str) -> dict[str, list[str]]:
     return rows
 
 
-def _one(rows: dict[str, list[str]], key: str, pattern: re.Pattern, whole: bool = True) -> bool:
+def _one(rows: dict[str, list[str]], key: str, pattern: re.Pattern) -> bool:
     values = rows.get(key, [])
-    match = pattern.fullmatch if whole else pattern.search
-    return len(values) == 1 and match(values[0]) is not None
+    return len(values) == 1 and pattern.fullmatch(values[0]) is not None
+
+
+def _one_s3_board(rows: dict[str, list[str]]) -> bool:
+    values = rows.get("board", [])
+    return len(values) == 1 and _S3_RE.search(values[0]) is not None and len(_CHIP_RE.findall(values[0])) == 1
 
 
 def extract_usb_serial(raw: str, page_url: str) -> str | None:
     """"native-usb-serial-jtag" when the page's one Arduino IDE settings table sets USB Mode to the USB-Serial-JTAG
-    peripheral and USB CDC On Boot on, for a board whose chip has it; None when the page has no such table or two, a row
+    peripheral and USB CDC On Boot on, for one ESP32-S3 board; None when the page has no such table or two, a row
     is missing, repeated or another value, or the page names a USB bridge chip anywhere (outside its site chrome)."""
     raw = raw or ""
     tables = list(_SETTINGS_TABLE_RE.finditer(raw))
@@ -183,7 +192,7 @@ def extract_usb_serial(raw: str, page_url: str) -> str | None:
         return None
     rows = _settings(tables[0].group("body"))
     if not (_one(rows, "usb mode", _SERIAL_JTAG_MODE_RE) and _one(rows, "usb cdc on boot", _CDC_ON_RE)
-            and _one(rows, "board", _SERIAL_JTAG_CHIP_RE, whole=False)):
+            and _one_s3_board(rows)):
         return None
     if _BRIDGE_CHIP_RE.search(_visible(re.sub(r"(?is)<(script|style|header|nav|footer)\b[^>]*>.*?</\1>", " ", raw))):
         return None
