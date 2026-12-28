@@ -10045,6 +10045,16 @@
       "status": "rejected",
       "timestamp": "2026-12-23T09:00:59.864271+00:00"
     },
+    "esp-effects": {
+      "expires": "2027-01-27T02:01:00.052228+00:00",
+      "id": "esp-effects",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "tuupola/esp_effects",
+      "repo_id": 260837719,
+      "status": "rejected",
+      "timestamp": "2026-12-28T02:01:00.052228+00:00"
+    },
     "esp-etch-a-sketch": {
       "expires": "2027-01-13T08:00:59.938755+00:00",
       "id": "esp-etch-a-sketch",
@@ -11233,7 +11243,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-28T01:00:59.663417+00:00"
+      "timestamp": "2026-12-28T02:01:00.052228+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -17431,11 +17441,12 @@
       "timestamp": "2026-12-05T11:00:59.627119+00:00"
     },
     "hrvflower-esp32": {
+      "expired_at": "2026-12-28T02:01:00.052228+00:00",
       "expires": "2026-12-28T02:00:33.114600+00:00",
       "id": "hrvflower-esp32",
       "pr_ref": null,
       "repo": "tttym35/hrvflower-esp32",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "hsbl-s100-01": {
@@ -29011,11 +29022,12 @@
       "timestamp": "2026-12-23T03:00:59.938972+00:00"
     },
     "m33k-x-flasher": {
+      "expired_at": "2026-12-28T02:01:00.052228+00:00",
       "expires": "2026-12-28T02:00:33.114600+00:00",
       "id": "m33k-x-flasher",
       "pr_ref": null,
       "repo": "m33k-t3ch/m33k-x-flasher",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "m5-amiibolink": {
@@ -41144,12 +41156,13 @@
       "timestamp": "2026-12-12T14:01:07.316868+00:00"
     },
     "repo-note:bertrik/its-g5-receiver": {
+      "expired_at": "2026-12-28T02:01:00.052228+00:00",
       "expires": "2026-12-28T02:00:33.114600+00:00",
       "id": "repo-note:bertrik/its-g5-receiver",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "bertrik/its-g5-receiver",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "repo-note:bettse/seader": {
@@ -41482,12 +41495,13 @@
       "timestamp": "2026-12-02T06:00:33.819500+00:00"
     },
     "repo-note:boslx/esp32-its-tap": {
+      "expired_at": "2026-12-28T02:01:00.052228+00:00",
       "expires": "2026-12-28T02:00:33.114600+00:00",
       "id": "repo-note:boslx/esp32-its-tap",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "boslx/esp32-its-tap",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "repo-note:botanicfields/bf-018": {
@@ -43204,12 +43218,13 @@
       "timestamp": "2026-11-29T11:00:33.348608+00:00"
     },
     "repo-note:dzarda7/esp-flasher-android": {
+      "expired_at": "2026-12-28T02:01:00.052228+00:00",
       "expires": "2026-12-28T02:00:33.114600+00:00",
       "id": "repo-note:dzarda7/esp-flasher-android",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "dzarda7/esp-flasher-android",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "repo-note:dzurikmiroslav/esp32-evse": {
@@ -44696,12 +44711,13 @@
       "timestamp": "2026-12-19T15:00:59.733748+00:00"
     },
     "repo-note:githubapache2/v2xtend": {
+      "expired_at": "2026-12-28T02:01:00.052228+00:00",
       "expires": "2026-12-28T02:00:33.114600+00:00",
       "id": "repo-note:githubapache2/v2xtend",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "githubapache2/v2xtend",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "repo-note:gizano/quakeguard": {
@@ -50781,12 +50797,13 @@
       "timestamp": "2026-12-17T17:00:59.326923+00:00"
     },
     "repo-note:oposum01/wlanscout": {
+      "expired_at": "2026-12-28T02:01:00.052228+00:00",
       "expires": "2026-12-28T02:00:33.114600+00:00",
       "id": "repo-note:oposum01/wlanscout",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "oposum01/wlanscout",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "repo-note:oprema/waveshare-e-ink": {
@@ -50837,12 +50854,13 @@
       "timestamp": "2026-12-23T12:00:59.386295+00:00"
     },
     "repo-note:osptek/devboard-esp32p4c5_module": {
+      "expired_at": "2026-12-28T02:01:00.052228+00:00",
       "expires": "2026-12-28T02:00:33.114600+00:00",
       "id": "repo-note:osptek/devboard-esp32p4c5_module",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "osptek/devboard-esp32p4c5_module",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "repo-note:osptek/esp32-p4c5-core-board": {
@@ -53117,12 +53135,13 @@
       "timestamp": "2026-12-26T15:00:59.685362+00:00"
     },
     "repo-note:sd1471123/esp32c5-sdr-rid-dualboot": {
+      "expired_at": "2026-12-28T02:01:00.052228+00:00",
       "expires": "2026-12-28T02:00:33.114600+00:00",
       "id": "repo-note:sd1471123/esp32c5-sdr-rid-dualboot",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sd1471123/esp32c5-sdr-rid-dualboot",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "repo-note:sdima1357/esp32_usb_soft_host": {
@@ -53779,12 +53798,13 @@
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:sodavk/ssd1312_oled_risc-v_lp-core": {
+      "expired_at": "2026-12-28T02:01:00.052228+00:00",
       "expires": "2026-12-28T02:00:33.114600+00:00",
       "id": "repo-note:sodavk/ssd1312_oled_risc-v_lp-core",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'library'",
       "repo": "sodavk/ssd1312_oled_risc-v_lp-core",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T02:00:33.114600+00:00"
     },
     "repo-note:sofiaferro/freenove-media-kit-skills": {
@@ -58822,7 +58842,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-28T01:00:59.663417+00:00"
+      "timestamp": "2026-12-28T02:01:00.052228+00:00"
     },
     "securegen": {
       "id": "securegen",
@@ -72519,7 +72539,7 @@
     "tutyr2-jpg/bruce-a-c-edition": "bruce-a-c-edition",
     "tuupola/axp192": "repo-note:tuupola/axp192",
     "tuupola/bm8563": "repo-note:tuupola/bm8563",
-    "tuupola/esp_effects": "repo-note:tuupola/esp_effects",
+    "tuupola/esp_effects": "esp-effects",
     "tuupola/hagl": "repo-note:tuupola/hagl",
     "tuupola/hagl_esp_mipi": "repo-note:tuupola/hagl_esp_mipi",
     "tuxphone/cubecellrepeater": "repo-note:tuxphone/cubecellrepeater",
