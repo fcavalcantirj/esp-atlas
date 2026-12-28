@@ -11255,7 +11255,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-28T07:01:00.321522+00:00"
+      "timestamp": "2026-12-28T08:00:59.972146+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -35542,8 +35542,8 @@
       "pr_ref": null,
       "repo": "therealdreg/okhi",
       "repo_id": 838383396,
-      "status": "proposed",
-      "timestamp": "2026-12-28T07:01:00.321522+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-28T08:00:59.972146+00:00"
     },
     "oled-drivr19": {
       "expires": "2027-01-13T08:00:59.938755+00:00",
@@ -58935,7 +58935,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-28T07:01:00.321522+00:00"
+      "timestamp": "2026-12-28T08:00:59.972146+00:00"
     },
     "securegen": {
       "id": "securegen",
