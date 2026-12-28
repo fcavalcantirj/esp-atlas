@@ -6943,6 +6943,14 @@
       "status": "rejected",
       "timestamp": "2026-12-18T18:00:59.766560+00:00"
     },
+    "clawdeck": {
+      "expires": "2027-01-27T23:00:59.993236+00:00",
+      "id": "clawdeck",
+      "pr_ref": null,
+      "repo": "solvely-colin/clawdeck",
+      "status": "seen",
+      "timestamp": "2026-12-28T23:00:59.993236+00:00"
+    },
     "clawdmeter": {
       "id": "clawdmeter",
       "pr_ref": null,
@@ -28752,6 +28760,16 @@
       "status": "rejected",
       "timestamp": "2026-12-20T18:01:00.033874+00:00"
     },
+    "lora-aprs-pager": {
+      "expires": "2027-01-27T23:00:59.993236+00:00",
+      "id": "lora-aprs-pager",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "radiohound/lora-aprs-pager",
+      "repo_id": 1468536954,
+      "status": "rejected",
+      "timestamp": "2026-12-28T23:00:59.993236+00:00"
+    },
     "lora-aprs-tracker": {
       "expires": "2027-01-15T16:00:59.806344+00:00",
       "id": "lora-aprs-tracker",
@@ -40049,12 +40067,13 @@
       "timestamp": "2026-12-26T16:00:59.789782+00:00"
     },
     "repo-note:ajaynaidujami/esp32-s3-touch-lcd-4b": {
+      "expired_at": "2026-12-28T23:00:59.993236+00:00",
       "expires": "2026-12-28T23:00:33.275417+00:00",
       "id": "repo-note:ajaynaidujami/esp32-s3-touch-lcd-4b",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ajaynaidujami/esp32-s3-touch-lcd-4b",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T23:00:33.275417+00:00"
     },
     "repo-note:ajcasagrande/bird-iot-platform": {
@@ -43096,12 +43115,13 @@
       "timestamp": "2026-11-21T09:00:32.125358+00:00"
     },
     "repo-note:dj311/epd-wm": {
+      "expired_at": "2026-12-28T23:00:59.993236+00:00",
       "expires": "2026-12-28T23:00:33.275417+00:00",
       "id": "repo-note:dj311/epd-wm",
       "pr_ref": null,
       "reason": "stopword_name: 'epd-wm' names a radio, not a firmware",
       "repo": "dj311/epd-wm",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T23:00:33.275417+00:00"
     },
     "repo-note:djescalante/mosaico-pocket-es-latam": {
@@ -48311,12 +48331,13 @@
       "timestamp": "2026-12-25T11:00:59.739833+00:00"
     },
     "repo-note:leonrinkel/nrf52-eink-epaper": {
+      "expired_at": "2026-12-28T23:00:59.993236+00:00",
       "expires": "2026-12-28T23:00:33.275417+00:00",
       "id": "repo-note:leonrinkel/nrf52-eink-epaper",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'Library'",
       "repo": "leonrinkel/nrf52-eink-epaper",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T23:00:33.275417+00:00"
     },
     "repo-note:leopardcodeai/chakraa": {
@@ -50448,12 +50469,13 @@
       "timestamp": "2026-12-24T20:00:59.710699+00:00"
     },
     "repo-note:nicell/inklink": {
+      "expired_at": "2026-12-28T23:00:59.993236+00:00",
       "expires": "2026-12-28T23:00:33.275417+00:00",
       "id": "repo-note:nicell/inklink",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "nicell/inklink",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T23:00:33.275417+00:00"
     },
     "repo-note:nickrehm/drehmflight": {
@@ -52647,12 +52669,13 @@
       "timestamp": "2026-11-29T00:00:33.266826+00:00"
     },
     "repo-note:robertmoro/7colorepaperphotoframe": {
+      "expired_at": "2026-12-28T23:00:59.993236+00:00",
       "expires": "2026-12-28T23:00:33.275417+00:00",
       "id": "repo-note:robertmoro/7colorepaperphotoframe",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "robertmoro/7colorepaperphotoframe",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T23:00:33.275417+00:00"
     },
     "repo-note:robinsonlabsltd-ui/faketec-v4.1pcb": {
@@ -53463,12 +53486,13 @@
       "timestamp": "2026-11-29T00:00:33.266826+00:00"
     },
     "repo-note:schreibfaul1/esp32-tft-library-ili9341-hx8347d": {
+      "expired_at": "2026-12-28T23:00:59.993236+00:00",
       "expires": "2026-12-28T23:00:33.275417+00:00",
       "id": "repo-note:schreibfaul1/esp32-tft-library-ili9341-hx8347d",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "schreibfaul1/esp32-tft-library-ili9341-hx8347d",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T23:00:33.275417+00:00"
     },
     "repo-note:scottbez1/splitflap": {
@@ -56903,12 +56927,13 @@
       "timestamp": "2026-12-19T00:00:59.669064+00:00"
     },
     "repo-note:waveshare/pico_code": {
+      "expired_at": "2026-12-28T23:00:59.993236+00:00",
       "expires": "2026-12-28T23:00:33.275417+00:00",
       "id": "repo-note:waveshare/pico_code",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "waveshare/pico_code",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T23:00:33.275417+00:00"
     },
     "repo-note:waveshareteam/codex-meter": {
@@ -71867,6 +71892,7 @@
     "radek-sixi/sixi-tdeck-plus": "sixi-tdeck-plus",
     "radeksixi/sixi-tdeck-plus": "sixi-tdeck-plus",
     "radiodisney/cardputerdict": "cardputerdict",
+    "radiohound/lora-aprs-pager": "lora-aprs-pager",
     "radiolib-org/radiolib-persistence": "radiolib-persistence",
     "raelx/pixel-watch-hr-rebroadcast": "pixel-watch-hr-rebroadcast",
     "rafacm/vinga": "repo-note:rafacm/vinga",
@@ -72457,6 +72483,7 @@
     "solispensa/chocotone": "chocotone",
     "solitary-dev-50/jishi-s3-open-source": "repo-note:solitary-dev-50/jishi-s3-open-source",
     "solizardking/solanarobotics": "solanarobotics",
+    "solvely-colin/clawdeck": "clawdeck",
     "soneill000/temple-shrine-esp32": "temple-shrine-esp32",
     "songxiaohei/esp32s31_board": "repo-note:songxiaohei/esp32s31_board",
     "sonocotta/esp32-audio-dock": "esp32-audio-dock",
