@@ -6727,11 +6727,13 @@
    "key": "resolver-35658ca5d89364a53770f01a",
    "branch": "jr/research-resolver-35658ca5d89364a53770f01a",
    "term": "resolver lilygo usb_serial",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-28",
    "source": "gauge_gap",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3261"
+   ],
    "resolver": {
     "vendor": "lilygo",
     "field": "usb_serial",
@@ -6783,7 +6785,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-12-28"
+   "last_attempt_on": "2026-12-28",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3261"
   }
  ]
 }

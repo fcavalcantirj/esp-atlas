@@ -5100,10 +5100,12 @@
   "resolver-35658ca5d89364a53770f01a": {
    "term": "resolver lilygo usb_serial",
    "source": "gauge_gap",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-28",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3261"
+   ],
    "snapshot": "docs/demand/resolver-report.json",
    "resolver": {
     "vendor": "lilygo",
