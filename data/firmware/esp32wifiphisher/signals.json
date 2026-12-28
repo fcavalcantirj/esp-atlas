@@ -1,7 +1,7 @@
 {
- "calls": 6,
+ "calls": 7,
  "errors": 0,
- "fetched": "2026-12-21",
+ "fetched": "2026-12-28",
  "notes": [],
  "ref": "master",
  "repo": "Alexxdal/ESP32WifiPhisher",
@@ -10,6 +10,7 @@
    "m5cardputer"
   ],
   "socs": [
+   "esp32",
    "esp32-c3",
    "esp32-c5",
    "esp32-c6",
@@ -32,11 +33,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 30,
+   "line": 31,
    "rank": 2,
    "soc": null,
    "token": "esp32dev",
-   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L30"
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L31"
   },
   {
    "extra": {
@@ -44,11 +45,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 37,
+   "line": 40,
    "rank": 2,
    "soc": null,
    "token": "esp32-s2-saola-1",
-   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L37"
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L40"
   },
   {
    "extra": {
@@ -56,11 +57,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 43,
+   "line": 46,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L43"
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L46"
   },
   {
    "extra": {
@@ -68,11 +69,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 49,
+   "line": 52,
    "rank": 2,
    "soc": null,
    "token": "esp32-c3-devkitm-1",
-   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L49"
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L52"
   },
   {
    "extra": {
@@ -80,11 +81,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 57,
+   "line": 62,
    "rank": 2,
    "soc": null,
    "token": "esp32-c5-devkitc-1",
-   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L57"
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L62"
   },
   {
    "extra": {
@@ -92,11 +93,11 @@
     "file": "platformio.ini"
    },
    "kind": "platformio",
-   "line": 64,
+   "line": 71,
    "rank": 2,
    "soc": null,
    "token": "esp32-c6-devkitc-1",
-   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L64"
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L71"
   },
   {
    "extra": {
@@ -107,11 +108,88 @@
     ]
    },
    "kind": "platformio",
-   "line": 71,
+   "line": 80,
    "rank": 2,
    "soc": null,
    "token": "esp32-s3-devkitc-1",
-   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L71"
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L80"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build-and-deploy.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/.github/workflows/build-and-deploy.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build-and-deploy.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32s2",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/.github/workflows/build-and-deploy.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build-and-deploy.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32s3",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/.github/workflows/build-and-deploy.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build-and-deploy.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32c3",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/.github/workflows/build-and-deploy.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build-and-deploy.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32c5",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/.github/workflows/build-and-deploy.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build-and-deploy.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "esp32c6",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/.github/workflows/build-and-deploy.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/build-and-deploy.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "cardputer",
+   "url": "https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/.github/workflows/build-and-deploy.yml"
   }
  ]
 }
