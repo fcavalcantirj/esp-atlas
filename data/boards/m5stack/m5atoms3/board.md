@@ -28,7 +28,8 @@ notes:
   HY2.0-4P expansion port, no onboard battery
 - 'io.gpio_exposed=8 COUNTED (page has no single "IO x N" summary line): bottom header
   states "The bottom reserves 6 GPIO and power pins" listing G5/G6/G7/G8/G38/G39,
-  plus the separate HY2.0-4P expansion port pinout "Yellow: G2, White: G1" -- pad
+  plus the separate HY2.0-4P expansion port, whose pin table reads "HY2.0-4P Black
+  Red Yellow White" over "PORT.CUSTOM GND 5V G2 G1" (Yellow = G2, White = G1) -- pad
   set {1,2,5,6,7,8,38,39} = 8. io.gpio_free=8 DERIVED: subtracting esp32-s3''s soc.reserved_pins
   (strapping {0,3,45,46}, usb_flash_tied {19,20,35,36,37}) -- none of the 8 exposed
   pads fall in either set -- gives 8 - 0 = 8. G38/G39 also carry the onboard MPU6886
