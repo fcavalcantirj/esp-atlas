@@ -11255,7 +11255,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-28T05:00:59.939783+00:00"
+      "timestamp": "2026-12-28T06:01:01.466011+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -26083,21 +26083,22 @@
       "timestamp": "2026-12-14T06:01:01.092176+00:00"
     },
     "launcher-2131731838803505153": {
-      "expires": "2026-12-28T06:01:01.326924+00:00",
+      "expires": "2027-01-04T06:01:01.466011+00:00",
       "id": "launcher-2131731838803505153",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'star raid corep4x vertical user:hebian'",
       "repo": "launcher:2131731838803505153",
       "status": "rejected",
-      "timestamp": "2026-12-21T06:01:01.326924+00:00"
+      "timestamp": "2026-12-28T06:01:01.466011+00:00"
     },
     "launcher-2131920267780681729": {
+      "expired_at": "2026-12-28T06:01:01.466011+00:00",
       "expires": "2026-12-28T06:01:01.326924+00:00",
       "id": "launcher-2131920267780681729",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'tab lin user:bas-ic'",
       "repo": "launcher:2131920267780681729",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-21T06:01:01.326924+00:00"
     },
     "launcher-2132015303096659969": {
@@ -26110,13 +26111,13 @@
       "timestamp": "2026-12-21T09:01:00.812297+00:00"
     },
     "launcher-2132096613844643841": {
-      "expires": "2026-12-28T06:01:01.326924+00:00",
+      "expires": "2027-01-04T06:01:01.466011+00:00",
       "id": "launcher-2132096613844643841",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'internet radio chinese stations user:hebian'",
       "repo": "launcher:2132096613844643841",
       "status": "rejected",
-      "timestamp": "2026-12-21T06:01:01.326924+00:00"
+      "timestamp": "2026-12-28T06:01:01.466011+00:00"
     },
     "launcher-2132166637930278913": {
       "expires": "2027-03-14T06:01:01.092176+00:00",
@@ -44024,6 +44025,15 @@
       "status": "expired",
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
+    "repo-note:fanger1985/fangervision-huskylens2": {
+      "expires": "2027-01-27T06:01:01.466011+00:00",
+      "id": "repo-note:fanger1985/fangervision-huskylens2",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "fanger1985/fangervision-huskylens2",
+      "status": "rejected",
+      "timestamp": "2026-12-28T06:01:01.466011+00:00"
+    },
     "repo-note:farai64/waves-primary-source-expander": {
       "expires": "2027-01-25T12:00:59.665782+00:00",
       "id": "repo-note:farai64/waves-primary-source-expander",
@@ -58915,7 +58925,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-28T05:00:59.939783+00:00"
+      "timestamp": "2026-12-28T06:01:01.466011+00:00"
     },
     "securegen": {
       "id": "securegen",
@@ -67872,6 +67882,7 @@
     "fall88/iframix_local_ichargeguard": "repo-note:fall88/iframix_local_ichargeguard",
     "fancyoung/cardputer-abc": "cardputer-abc",
     "fangbrbr/m5musictab5": "m5musictab5",
+    "fanger1985/fangervision-huskylens2": "repo-note:fanger1985/fangervision-huskylens2",
     "fankp1/api-sensor-node-v2.0.0": "api-sensor-node-v2-0-0",
     "farai64/waves-primary-source-expander": "repo-note:farai64/waves-primary-source-expander",
     "farhadgul06/esp32-c6-sparrow": "repo-note:farhadgul06/esp32-c6-sparrow",
