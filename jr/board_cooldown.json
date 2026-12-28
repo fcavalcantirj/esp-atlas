@@ -234,6 +234,19 @@
       "timestamp": "2026-12-27T12:00:59.690183+00:00",
       "url": null
     },
+    "adafruit-sparkle-motion-mini": {
+      "board": "adafruit-sparkle-motion-mini",
+      "expires": "2027-01-04T00:01:00.138085+00:00",
+      "field_reasons": {
+        "images": {
+          "product_page": "no_source_page",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-28T00:01:00.138085+00:00",
+      "url": null
+    },
     "adafruit-sparkle-motion-stick": {
       "board": "adafruit-sparkle-motion-stick",
       "expires": "2026-12-28T19:01:00.277961+00:00",
@@ -976,19 +989,6 @@
       "timestamp": "2026-12-22T02:01:00.577991+00:00",
       "url": "https://esp32s3.com/feathers3.html"
     },
-    "um-pros3": {
-      "board": "um-pros3",
-      "expires": "2027-01-03T23:00:59.743705+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-27T23:00:59.743705+00:00",
-      "url": "https://esp32s3.com/pros3.html"
-    },
     "um-tinys3": {
       "board": "um-tinys3",
       "expires": "2027-01-03T11:00:59.897214+00:00",
@@ -1019,24 +1019,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-27T11:00:59.897214+00:00",
       "url": "https://docs.waveshare.com/ESP32-S3-RLCD-4.2"
-    },
-    "waveshare-esp32-s3-touch-lcd-349": {
-      "board": "waveshare-esp32-s3-touch-lcd-349",
-      "expires": "2027-01-03T23:00:59.743705+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "source_gated"
-        },
-        "usb_serial": {
-          "boards_txt": "no_board_key",
-          "manifest": "no_manifest",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-27T23:00:59.743705+00:00",
-      "url": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-3.49"
     },
     "xiao-esp32c3": {
       "board": "xiao-esp32c3",

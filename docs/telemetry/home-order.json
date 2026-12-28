@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-21",
+  "generated": "2026-12-28",
   "demand": {
-    "snapshot": "2026-12-20",
+    "snapshot": "2026-12-27",
     "window": {
-      "start": "2026-11-21",
-      "end": "2026-12-18"
+      "start": "2026-11-28",
+      "end": "2026-12-25"
     }
   },
   "stars_from": "runtime",
@@ -13,62 +13,62 @@
     {
       "id": "bruce",
       "source": "search",
-      "value": 2800
+      "value": 3049
     },
     {
       "id": "esp32marauder",
       "source": "search",
-      "value": 1864
+      "value": 1458
     },
     {
       "id": "ruview",
       "source": "stars",
-      "value": 107876
+      "value": 110584
     },
     {
       "id": "flipper-zero-meets-m5stack-cardputer",
       "source": "search",
-      "value": 1391
+      "value": 1275
     },
     {
       "id": "flipper-zero-esp32-adv",
       "source": "search",
-      "value": 1254
+      "value": 766
     },
     {
       "id": "xiaozhi-esp32",
       "source": "stars",
-      "value": 34862
+      "value": 35198
     },
     {
       "id": "nerdminer-v2",
       "source": "search",
-      "value": 703
+      "value": 730
     },
     {
       "id": "esphome",
       "source": "search",
-      "value": 686
+      "value": 661
     },
     {
       "id": "tasmota",
       "source": "stars",
-      "value": 25096
+      "value": 25129
     },
     {
-      "id": "cathack",
+      "id": "meshcore-cardputer-adv",
       "source": "search",
-      "value": 646
+      "value": 578
     },
     {
-      "id": "area512",
+      "id": "launcher",
       "source": "search",
-      "value": 581
+      "value": 572
     },
     {
       "id": "wled",
       "source": "stars",
-      "value": 19283
+      "value": 19355
     }
   ]
 }
