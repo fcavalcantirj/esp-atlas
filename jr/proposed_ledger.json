@@ -8341,13 +8341,13 @@
       "timestamp": "2026-10-09T13:00:11.675780+00:00"
     },
     "darkroomtimer": {
-      "expires": "2026-12-28T21:01:00.295277+00:00",
+      "expires": "2027-01-04T22:00:59.977926+00:00",
       "id": "darkroomtimer",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "cattivole/darkroomtimer",
       "status": "rejected",
-      "timestamp": "2026-12-21T21:01:00.295277+00:00"
+      "timestamp": "2026-12-28T22:00:59.977926+00:00"
     },
     "darksec-pager": {
       "expires": "2027-01-13T20:00:59.691790+00:00",
@@ -41678,12 +41678,13 @@
       "timestamp": "2026-12-25T23:01:01.967293+00:00"
     },
     "repo-note:bonnee/fancontrol": {
+      "expired_at": "2026-12-28T22:00:59.977926+00:00",
       "expires": "2026-12-28T22:00:33.876896+00:00",
       "id": "repo-note:bonnee/fancontrol",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "bonnee/fancontrol",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:borisboc/raspberrypi-adc-dac": {
@@ -46038,12 +46039,13 @@
       "timestamp": "2026-12-22T18:01:03.530562+00:00"
     },
     "repo-note:iainiscreative/awesome-nodebots": {
+      "expired_at": "2026-12-28T22:00:59.977926+00:00",
       "expires": "2026-12-28T22:00:33.876896+00:00",
       "id": "repo-note:iainiscreative/awesome-nodebots",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "iainiscreative/awesome-nodebots",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:iamjond/samsung-smartthings-hub": {
@@ -51435,12 +51437,13 @@
       "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "repo-note:paulvha/scd30": {
+      "expired_at": "2026-12-28T22:00:59.977926+00:00",
       "expires": "2026-12-28T22:00:33.876896+00:00",
       "id": "repo-note:paulvha/scd30",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "paulvha/scd30",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:pbek/usb_hid_autofire": {
@@ -54379,12 +54382,13 @@
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/esp8266_thing": {
+      "expired_at": "2026-12-28T22:00:59.977926+00:00",
       "expires": "2026-12-28T22:00:33.876896+00:00",
       "id": "repo-note:sparkfun/esp8266_thing",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/esp8266_thing",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/github_tutorial": {
@@ -54487,12 +54491,13 @@
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/midi_shield": {
+      "expired_at": "2026-12-28T22:00:59.977926+00:00",
       "expires": "2026-12-28T22:00:33.876896+00:00",
       "id": "repo-note:sparkfun/midi_shield",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/midi_shield",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/mma8452_accelerometer": {
@@ -54676,12 +54681,13 @@
       "timestamp": "2026-12-28T13:01:00.173968+00:00"
     },
     "repo-note:sparkfun/rogue_router": {
+      "expired_at": "2026-12-28T22:00:59.977926+00:00",
       "expires": "2026-12-28T22:00:33.876896+00:00",
       "id": "repo-note:sparkfun/rogue_router",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/rogue_router",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/rotary_encoder_breakout-illuminated": {
@@ -54731,12 +54737,13 @@
       "timestamp": "2026-11-27T22:00:33.236163+00:00"
     },
     "repo-note:sparkfun/sparkfun_as3935_lightning_detector_arduino_library": {
+      "expired_at": "2026-12-28T22:00:59.977926+00:00",
       "expires": "2026-12-28T22:00:33.876896+00:00",
       "id": "repo-note:sparkfun/sparkfun_as3935_lightning_detector_arduino_library",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "sparkfun/sparkfun_as3935_lightning_detector_arduino_library",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/sparkfun_as7265x_arduino_library": {
@@ -54759,12 +54766,13 @@
       "timestamp": "2026-12-12T10:00:59.770152+00:00"
     },
     "repo-note:sparkfun/sparkfun_ateccx08a_arduino_library": {
+      "expired_at": "2026-12-28T22:00:59.977926+00:00",
       "expires": "2026-12-28T22:00:33.876896+00:00",
       "id": "repo-note:sparkfun/sparkfun_ateccx08a_arduino_library",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "sparkfun/sparkfun_ateccx08a_arduino_library",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/sparkfun_autodriver_arduino_library": {
@@ -54795,12 +54803,13 @@
       "timestamp": "2026-12-18T13:00:59.658020+00:00"
     },
     "repo-note:sparkfun/sparkfun_ccs811_arduino_library": {
+      "expired_at": "2026-12-28T22:00:59.977926+00:00",
       "expires": "2026-12-28T22:00:33.876896+00:00",
       "id": "repo-note:sparkfun/sparkfun_ccs811_arduino_library",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "sparkfun/sparkfun_ccs811_arduino_library",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/sparkfun_eagle_settings": {
@@ -54813,12 +54822,13 @@
       "timestamp": "2026-12-18T13:00:59.658020+00:00"
     },
     "repo-note:sparkfun/sparkfun_edge": {
+      "expired_at": "2026-12-28T22:00:59.977926+00:00",
       "expires": "2026-12-28T22:00:33.876896+00:00",
       "id": "repo-note:sparkfun/sparkfun_edge",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/sparkfun_edge",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T22:00:33.876896+00:00"
     },
     "repo-note:sparkfun/sparkfun_edge_bsp": {
