@@ -1,7 +1,7 @@
 {
  "calls": 7,
  "errors": 0,
- "fetched": "2026-12-21",
+ "fetched": "2026-12-28",
  "notes": [],
  "ref": "main",
  "repo": "valleytechsolutions/LORA-Tunnel",
@@ -23,75 +23,75 @@
  "signals": [
   {
    "extra": {
-    "asset": "LORA-Tunnel-0.6.1-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin",
-    "release": "v0.6.1"
+    "asset": "LORA-Tunnel-0.6.2-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin",
+    "release": "v0.6.2"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "Cardputer-ADV-LoRa1262-FACTORY-0x0",
-   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin"
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.2/LORA-Tunnel-0.6.2-Cardputer-ADV-LoRa1262-FACTORY-0x0.bin"
   },
   {
    "extra": {
-    "asset": "LORA-Tunnel-0.6.1-Cardputer-ADV-LoRa1262-LAUNCHER-APP.bin",
-    "release": "v0.6.1"
+    "asset": "LORA-Tunnel-0.6.2-Cardputer-ADV-LoRa1262-LAUNCHER-APP.bin",
+    "release": "v0.6.2"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "Cardputer-ADV-LoRa1262-LAUNCHER-APP",
-   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Cardputer-ADV-LoRa1262-LAUNCHER-APP.bin"
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.2/LORA-Tunnel-0.6.2-Cardputer-ADV-LoRa1262-LAUNCHER-APP.bin"
   },
   {
    "extra": {
-    "asset": "LORA-Tunnel-0.6.1-Heltec-V4-R8-TFT-HIGH-BAND-FACTORY-0x0.bin",
-    "release": "v0.6.1"
+    "asset": "LORA-Tunnel-0.6.2-Heltec-V4-R8-TFT-HIGH-BAND-FACTORY-0x0.bin",
+    "release": "v0.6.2"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "Heltec-V4-R8-TFT-HIGH-BAND-FACTORY-0x0",
-   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Heltec-V4-R8-TFT-HIGH-BAND-FACTORY-0x0.bin"
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.2/LORA-Tunnel-0.6.2-Heltec-V4-R8-TFT-HIGH-BAND-FACTORY-0x0.bin"
   },
   {
    "extra": {
-    "asset": "LORA-Tunnel-0.6.1-Heltec-V4-R8-TFT-HIGH-BAND-LAUNCHER-APP.bin",
-    "release": "v0.6.1"
+    "asset": "LORA-Tunnel-0.6.2-Heltec-V4-R8-TFT-HIGH-BAND-LAUNCHER-APP.bin",
+    "release": "v0.6.2"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "Heltec-V4-R8-TFT-HIGH-BAND-LAUNCHER-APP",
-   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Heltec-V4-R8-TFT-HIGH-BAND-LAUNCHER-APP.bin"
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.2/LORA-Tunnel-0.6.2-Heltec-V4-R8-TFT-HIGH-BAND-LAUNCHER-APP.bin"
   },
   {
    "extra": {
-    "asset": "LORA-Tunnel-0.6.1-Wio-Tracker-L2-Pro-FACTORY-0x0.bin",
-    "release": "v0.6.1"
+    "asset": "LORA-Tunnel-0.6.2-Wio-Tracker-L2-Pro-FACTORY-0x0.bin",
+    "release": "v0.6.2"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "Wio-Tracker-L2-Pro-FACTORY-0x0",
-   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Wio-Tracker-L2-Pro-FACTORY-0x0.bin"
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.2/LORA-Tunnel-0.6.2-Wio-Tracker-L2-Pro-FACTORY-0x0.bin"
   },
   {
    "extra": {
-    "asset": "LORA-Tunnel-0.6.1-Wio-Tracker-L2-Pro-LAUNCHER-APP.bin",
-    "release": "v0.6.1"
+    "asset": "LORA-Tunnel-0.6.2-Wio-Tracker-L2-Pro-LAUNCHER-APP.bin",
+    "release": "v0.6.2"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "Wio-Tracker-L2-Pro-LAUNCHER-APP",
-   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.1/LORA-Tunnel-0.6.1-Wio-Tracker-L2-Pro-LAUNCHER-APP.bin"
+   "url": "https://github.com/valleytechsolutions/LORA-Tunnel/releases/download/v0.6.2/LORA-Tunnel-0.6.2-Wio-Tracker-L2-Pro-LAUNCHER-APP.bin"
   },
   {
    "extra": {
