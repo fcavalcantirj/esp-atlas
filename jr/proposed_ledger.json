@@ -26440,12 +26440,13 @@
       "timestamp": "2026-12-23T03:00:59.938972+00:00"
     },
     "launcher-2135015849033633794": {
+      "expired_at": "2026-12-28T17:01:02.135240+00:00",
       "expires": "2026-12-28T15:00:59.876712+00:00",
       "id": "launcher-2135015849033633794",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'gta leonida 16mb chain user:drdavid'",
       "repo": "launcher:2135015849033633794",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-21T15:00:59.876712+00:00"
     },
     "launcher-2135060867161165826": {

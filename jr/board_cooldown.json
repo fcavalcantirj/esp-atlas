@@ -35,6 +35,19 @@
       "timestamp": "2026-12-28T14:00:59.666971+00:00",
       "url": "https://www.adafruit.com/product/5323"
     },
+    "adafruit-feather-esp32-s3-reverse-tft": {
+      "board": "adafruit-feather-esp32-s3-reverse-tft",
+      "expires": "2027-01-04T17:01:02.135240+00:00",
+      "field_reasons": {
+        "dimensions_mm": {
+          "product_page": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-28T17:01:02.135240+00:00",
+      "url": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather"
+    },
     "adafruit-funhouse": {
       "board": "adafruit-funhouse",
       "expires": "2026-12-31T23:00:59.835415+00:00",
@@ -80,6 +93,24 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-22T04:00:59.730396+00:00",
       "url": "https://learn.adafruit.com/adafruit-matrixportal-s3"
+    },
+    "adafruit-metro-esp32-s2": {
+      "board": "adafruit-metro-esp32-s2",
+      "expires": "2027-01-04T17:01:02.135240+00:00",
+      "field_reasons": {
+        "images": {
+          "product_page": "no_source_page",
+          "vendor": "doc_unreachable"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-28T17:01:02.135240+00:00",
+      "url": null
     },
     "adafruit-metro-esp32-s3": {
       "board": "adafruit-metro-esp32-s3",
@@ -642,34 +673,6 @@
       "timestamp": "2026-12-26T18:00:59.828905+00:00",
       "url": "https://docs.m5stack.com/en/core/core2_for_aws"
     },
-    "m5stack-core2": {
-      "board": "m5stack-core2",
-      "expires": "2026-12-28T15:00:59.876712+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "doc_page": "field_absent",
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-21T15:00:59.876712+00:00",
-      "url": "https://docs.m5stack.com/en/core/core2"
-    },
-    "m5stack-cores3": {
-      "board": "m5stack-cores3",
-      "expires": "2026-12-28T15:00:59.876712+00:00",
-      "field_reasons": {
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "corroboration_only",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-21T15:00:59.876712+00:00",
-      "url": "https://docs.m5stack.com/en/core/CoreS3"
-    },
     "m5stack-fire": {
       "board": "m5stack-fire",
       "expires": "2026-12-28T21:01:00.295277+00:00",
@@ -766,37 +769,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-22T00:01:00.086348+00:00",
       "url": "https://learn.sparkfun.com/tutorials/esp32-thing-hookup-guide"
-    },
-    "sparkfun-iot-redboard-esp32": {
-      "board": "sparkfun-iot-redboard-esp32",
-      "expires": "2026-12-28T16:00:59.914631+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-21T16:00:59.914631+00:00",
-      "url": "https://learn.sparkfun.com/tutorials/iot-redboard-esp32-development-board-hookup-guide"
-    },
-    "sparkfun-micromod-esp32-processor": {
-      "board": "sparkfun-micromod-esp32-processor",
-      "expires": "2026-12-28T16:00:59.914631+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-21T16:00:59.914631+00:00",
-      "url": "https://learn.sparkfun.com/tutorials/micromod-esp32-processor-board-hookup-guide"
     },
     "sparkfun-thing-plus-esp32-s2-wroom": {
       "board": "sparkfun-thing-plus-esp32-s2-wroom",
