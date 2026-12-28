@@ -24,6 +24,7 @@ from vendor_extractors import FIELD_SOURCES, lilygo
 REPO = Path(__file__).resolve().parent.parent
 FIX = REPO / "jr" / "fixtures" / "doc_resolvers" / "lilygo"
 TODAY = "2026-12-28"
+DATA = REPO / "data"   # read only: the T5's soc resolves through its module record
 NATIVE = "native-usb-serial-jtag"
 # each wiki page's settings table: USB Mode "(Hardware) CDC and JTAG", USB CDC On Boot "Enable(d)", an ESP32S3 board
 NATIVE_BOARDS = ("lilygo-t-deck", "lilygo-t-dongle-s3", "lilygo-t5-epaper-s3-pro", "lilygo-t-display-s3-amoled",
@@ -143,7 +144,7 @@ def test_backfill_writes_usb_serial_cited_to_the_wiki_page(tmp_path, monkeypatch
     _no_toolchain(monkeypatch)
     path = _board(tmp_path, board_id)
     url = _url(board_id)
-    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({url: _raw(board_id)}), TODAY)
+    entry = board_backfill.backfill_board(path, DATA, _fetch({url: _raw(board_id)}), TODAY)
     assert "usb_serial" in entry["written"]
     fm, _ = board_backfill.parse_frontmatter(path)
     assert fm["usb_serial"] == NATIVE
@@ -155,7 +156,7 @@ def test_backfill_writes_no_usb_serial_from_the_watch_page(tmp_path, monkeypatch
     _no_toolchain(monkeypatch)
     path = _board(tmp_path, "lilygo-t-watch-s3")
     url = _url("lilygo-t-watch-s3")
-    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({url: _raw("lilygo-t-watch-s3")}), TODAY,
+    entry = board_backfill.backfill_board(path, DATA, _fetch({url: _raw("lilygo-t-watch-s3")}), TODAY,
                                           write=False)
     assert "usb_serial" not in (entry.get("written") or [])
 
@@ -165,7 +166,7 @@ def test_a_toolchain_conflict_withholds_the_field_sourced_value(tmp_path, monkey
     _no_toolchain(monkeypatch, {"usb_serial": "ch340"})
     path = _board(tmp_path, "lilygo-t-deck")
     url = _url("lilygo-t-deck")
-    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({url: _raw("lilygo-t-deck")}), TODAY,
+    entry = board_backfill.backfill_board(path, DATA, _fetch({url: _raw("lilygo-t-deck")}), TODAY,
                                           write=False)
     assert "usb_serial" not in (entry.get("values") or {})
     assert entry["needs_review"] == ["usb_serial"]
@@ -176,7 +177,7 @@ def test_an_agreeing_toolchain_corroborates_the_field_sourced_value(tmp_path, mo
     _no_toolchain(monkeypatch, {"usb_serial": NATIVE})
     path = _board(tmp_path, "lilygo-t-deck")
     url = _url("lilygo-t-deck")
-    entry = board_backfill.backfill_board(path, tmp_path / "data", _fetch({url: _raw("lilygo-t-deck")}), TODAY,
+    entry = board_backfill.backfill_board(path, DATA, _fetch({url: _raw("lilygo-t-deck")}), TODAY,
                                           write=False)
     assert entry["values"]["usb_serial"] == NATIVE
     assert entry["corroboration"]["usb_serial"]["verdict"] == board_backfill.board_corroboration.CORROBORATED

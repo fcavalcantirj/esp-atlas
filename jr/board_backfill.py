@@ -581,6 +581,10 @@ def backfill_board(path: Path, data_root: Path, fetch, today: str, write: bool =
         vendor_reasons[field] = board_corroboration.NEEDS_REVIEW
     # after the review: a usb_serial withheld every run must not keep the field sources waiting forever
     sourced = _ground_from_field_sources(fm, brand, missing, extracted, fetch)
+    for field in board_corroboration.judge(sourced["values"], toolchain, corroboration):  # a field source's too (G3)
+        del sourced["values"][field]
+        sourced["reasons"].setdefault(FIELD_SOURCES[brand][field].name, {})[field] = board_corroboration.NEEDS_REVIEW
+        review.append(field)
     extracted.update(sourced["values"])
     if isinstance(extracted.get("images"), dict) and isinstance(fm.get("images"), dict):
         extracted["images"] = {**fm["images"], **extracted["images"]}   # the photo beside the block's pinout
