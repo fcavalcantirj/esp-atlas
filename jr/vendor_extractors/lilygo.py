@@ -17,8 +17,9 @@ the mode).
 Only the FAQ is read: the Quick Start's upload hint is another wording of the same act, never compared (as the m5stack
 extractor reads only its Download Mode sections). Fixtures: jr/fixtures/doc_resolvers/lilygo/SOURCES.md.
 
-usb_serial (resolver work resolver-35658ca5d89364a53770f01a, 2026-12-28): the same wiki page, its one Arduino IDE settings
-table (see extract_usb_serial); the backfill's toolchain corroboration (G3) judges the value like a vendor doc page's."""
+usb_serial (resolver work resolver-35658ca5d89364a53770f01a, 2026-12-28): the same wiki page, its one Arduino IDE
+settings table (see extract_usb_serial); the backfill's toolchain corroboration (G3) judges the value like a vendor doc
+page's."""
 from __future__ import annotations
 
 import html
@@ -141,10 +142,11 @@ def extract_download_mode(raw: str, page_url: str) -> dict | None:
 
 
 # usb_serial (resolver work resolver-35658ca5d89364a53770f01a, 2026-12-28): the store page cannot ground it (its nav
-# names "Driver of CH9102" on every product); the wiki page states the port in its Quick Start's one Arduino IDE settings
-# table (`<th>Arduino IDE Setting</th><th>Value</th>`): a "USB Mode" row that is the ESP32-S3's USB-Serial-JTAG peripheral
-# ("Hardware CDC and JTAG", "CDC and JTAG") and a "USB CDC On Boot" row "Enable"/"Enabled" (the console is that port), for
-# a "Board" whose chip has the peripheral. A page that names a USB bridge chip anywhere states no one port.
+# names "Driver of CH9102" on every product); the wiki page states the port in its Quick Start's one Arduino IDE
+# settings table (`<th>Arduino IDE Setting</th><th>Value</th>`): a "USB Mode" row that is the ESP32-S3's
+# USB-Serial-JTAG peripheral ("Hardware CDC and JTAG", "CDC and JTAG") and a "USB CDC On Boot" row "Enable"/"Enabled"
+# (the console is that port), for a "Board" whose chip has the peripheral. A page that names a USB bridge chip
+# anywhere states no one port.
 _SETTINGS_TABLE_RE = re.compile(r"<table\b[^>]*>(?:(?!</table>).)*?<th\b[^>]*>\s*Arduino IDE Setting\s*</th>"
                                 r"(?P<body>(?:(?!</table>).)*)</table>", re.I | re.S)
 _ROW_RE = re.compile(r"<tr\b[^>]*>\s*<td\b[^>]*>(?P<key>(?:(?!</td>).)*)</td>\s*<td\b[^>]*>(?P<value>(?:(?!</td>).)*)"

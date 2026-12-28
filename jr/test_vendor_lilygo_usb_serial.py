@@ -1,16 +1,16 @@
 """The lilygo × usb_serial resolver (demand work resolver-35658ca5d89364a53770f01a).
 
 lilygo's store page (the vendor doc page) cannot ground usb_serial: its site-wide nav names "Driver of CH9102" on every
-product (VENDOR_UNGROUNDABLE_FIELDS). The board's page on LILYGO's documentation site (`wiki.lilygo.cc`, the download_mode
-field source) states how its USB port works in one place: the Arduino IDE settings table of its Quick Start (`<th>Arduino
-IDE Setting</th><th>Value</th>`), whose "USB Mode" row is the ESP32-S3's USB-Serial-JTAG peripheral ("Hardware CDC and
-JTAG": T-Deck, T-Dongle-S3, T5 E-Paper S3 Pro; "CDC and JTAG": T-Display-S3-AMOLED, T-Embed) and whose "USB CDC On Boot"
-row is "Enable"/"Enabled" (the serial console is that port). The extractor returns native-usb-serial-jtag only from such a
-table, on a page that names no USB bridge chip; a USB Mode row that is not that peripheral (T-Watch-S3's
-"UART0/Hardware CDC", the Upload Mode's value), a board row naming a chip without it (T-Beam, T-Display: "ESP32 Dev
-Module"), two settings tables or a bridge chip named anywhere ground nothing (cite-or-omit). It is a field source, so the
-backfill reads it after the store page, and the toolchain corroboration (G3) still judges its value.
-Fixtures: jr/fixtures/doc_resolvers/lilygo/ (SOURCES.md)."""
+product (VENDOR_UNGROUNDABLE_FIELDS). The board's page on LILYGO's documentation site (`wiki.lilygo.cc`, the
+download_mode field source) states how its USB port works in one place: the Arduino IDE settings table of its Quick
+Start (`<th>Arduino IDE Setting</th><th>Value</th>`), whose "USB Mode" row is the ESP32-S3's USB-Serial-JTAG peripheral
+("Hardware CDC and JTAG": T-Deck, T-Dongle-S3, T5 E-Paper S3 Pro; "CDC and JTAG": T-Display-S3-AMOLED, T-Embed) and
+whose "USB CDC On Boot" row is "Enable"/"Enabled" (the serial console is that port). The extractor returns
+native-usb-serial-jtag only from such a table, on a page that names no USB bridge chip; a USB Mode row that is not that
+peripheral (T-Watch-S3's "UART0/Hardware CDC", the Upload Mode's value), a board row naming a chip without it (T-Beam,
+T-Display: "ESP32 Dev Module"), two settings tables or a bridge chip named anywhere ground nothing (cite-or-omit). It is
+a field source, so the backfill reads it after the store page, and the toolchain corroboration (G3) still judges its
+value. Fixtures: jr/fixtures/doc_resolvers/lilygo/ (SOURCES.md)."""
 from __future__ import annotations
 
 import shutil
