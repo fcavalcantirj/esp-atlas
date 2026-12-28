@@ -6227,7 +6227,7 @@
    "branch": "jr/research-universe-d31aaf2c4916604f24a63c8a",
    "term": "Espressif ESP32-S3-Box",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-26",
    "source": "board_universe",
    "linked_work": [
@@ -6299,14 +6299,66 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-26",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3195"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3195",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_part postcondition observed",
+    "closed_on": "2026-12-28",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3195",
+     "merge_sha": "93b3133833ae39424b2fa6d50253dcd59157a07d",
+     "merged_at": "2026-12-26T17:20:27Z",
+     "verification_kind": "catalog_part",
+     "query": "Espressif ESP32-S3-Box",
+     "checked_at": "2026-12-28T11:15:58.274216+00:00",
+     "expected_ids": [
+      "esp32-s3-box"
+     ],
+     "forbidden_ids": [
+      "esp32-s3-box-lite",
+      "esp32-s3-box-3",
+      "esp32-s3-box-3b"
+     ],
+     "source": "board_universe",
+     "universe": {
+      "lead": {
+       "source_key": "pioarduino:esp32s3box",
+       "entries": [
+        "pioarduino:esp32s3box"
+       ],
+       "name_hint": "Espressif ESP32-S3-Box",
+       "chip_hint": "esp32-s3",
+       "vendor_hint": "Espressif",
+       "brand": "espressif",
+       "page": "https://www.adafruit.com/product/5290",
+       "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3box.json"
+      },
+      "generated": "2026-09-07",
+      "registry": {
+       "name": "pioarduino boards/*.json",
+       "repo": "pioarduino/platform-espressif32",
+       "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+       "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+       "fetched": "2026-09-07"
+      },
+      "listed_on": "2026-12-26"
+     },
+     "http": 200,
+     "deployment": "718cdd2aab6fb7a6543afcdda6ef40fb1876d877",
+     "ids": [
+      "esp32-s3-box"
+     ],
+     "missing": [],
+     "forbidden_hits": []
+    }
+   }
   },
   {
    "key": "fix-00be1fbf1dbbec390887b10e",
    "branch": "jr/research-fix-00be1fbf1dbbec390887b10e",
    "term": "quote fix lilygo-t-watch-s3",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-27",
    "source": "quote_check",
    "linked_work": [
@@ -6360,7 +6412,27 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-27",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3227"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3227",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_quote postcondition observed",
+    "closed_on": "2026-12-28",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3227",
+     "merge_sha": "3005e89d4df87e3333a8d8fe5e5c0f67b34dd7f8",
+     "merged_at": "2026-12-27T16:35:33Z",
+     "verification_kind": "catalog_quote",
+     "query": "quote fix lilygo-t-watch-s3",
+     "checked_at": "2026-12-28T11:15:58.274216+00:00",
+     "expected_ids": [
+      "lilygo-t-watch-s3"
+     ],
+     "forbidden_ids": [],
+     "source": "quote_check",
+     "record": "data/boards/lilygo/lilygo-t-watch-s3/board.md",
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "resolver-ec351679d206ce6166195ecc",
@@ -6432,7 +6504,7 @@
    "branch": "jr/research-universe-30465e7b8c07c9bbda27f6d2",
    "term": "Espressif ESP32-S3-USB-OTG",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-27",
    "source": "board_universe",
    "linked_work": [
@@ -6504,7 +6576,204 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-27",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3230"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3230",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_part postcondition observed",
+    "closed_on": "2026-12-28",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3230",
+     "merge_sha": "81bdceb0ed4b6dc9a4789ab382ffa885cdb63c6f",
+     "merged_at": "2026-12-27T17:32:15Z",
+     "verification_kind": "catalog_part",
+     "query": "Espressif ESP32-S3-USB-OTG",
+     "checked_at": "2026-12-28T11:15:58.274216+00:00",
+     "expected_ids": [
+      "esp32-s3-usb-otg"
+     ],
+     "forbidden_ids": [],
+     "source": "board_universe",
+     "universe": {
+      "lead": {
+       "source_key": "pioarduino:esp32s3usbotg",
+       "entries": [
+        "pioarduino:esp32s3usbotg"
+       ],
+       "name_hint": "Espressif ESP32-S3-USB-OTG",
+       "chip_hint": "esp32-s3",
+       "vendor_hint": "Espressif",
+       "brand": "espressif",
+       "page": "https://docs.espressif.com/projects/espressif-esp-dev-kits/en/latest/esp32s3/esp32-s3-usb-otg/user_guide.html",
+       "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32s3usbotg.json"
+      },
+      "generated": "2026-09-07",
+      "registry": {
+       "name": "pioarduino boards/*.json",
+       "repo": "pioarduino/platform-espressif32",
+       "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+       "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+       "fetched": "2026-09-07"
+      },
+      "listed_on": "2026-12-27"
+     },
+     "http": 200,
+     "deployment": "718cdd2aab6fb7a6543afcdda6ef40fb1876d877",
+     "ids": [
+      "esp32-s3-usb-otg"
+     ],
+     "missing": [],
+     "forbidden_hits": []
+    }
+   }
+  },
+  {
+   "key": "ddba00d6a7ae3f94",
+   "branch": "jr/research-ddba00d6a7ae3f94",
+   "term": "cyd firmware list",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-28",
+   "source": "gsc_query",
+   "linked_work": [],
+   "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-26"
+   },
+   "metrics": {
+    "impressions": 10,
+    "clicks": 4,
+    "position": 12.3
+   },
+   "provenance": {
+    "snapshot": "docs/demand/2026-12-28.json",
+    "opened_on": "2026-12-28",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "fix-5a7934339effed89090b9b25",
+   "branch": "jr/research-fix-5a7934339effed89090b9b25",
+   "term": "quote fix m5atoms3",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-28",
+   "source": "quote_check",
+   "linked_work": [],
+   "quote": {
+    "record": "data/boards/m5stack/m5atoms3/board.md",
+    "id": "m5atoms3",
+    "quotes": [
+     "Yellow: G2, White: G1"
+    ],
+    "urls": [
+     "https://docs.m5stack.com/en/core/AtomS3",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/m5stack-atoms3.json",
+     "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/m5stack-atoms3.json",
+     "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/m5stack-atoms3.json"
+    ],
+    "report_date": "2026-12-28"
+   },
+   "candidate": {
+    "term": "quote fix m5atoms3",
+    "source": "quote_check",
+    "status": "new",
+    "first_seen": "2026-12-28",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/quote-report.json",
+    "quote": {
+     "record": "data/boards/m5stack/m5atoms3/board.md",
+     "id": "m5atoms3",
+     "quotes": [
+      "Yellow: G2, White: G1"
+     ],
+     "urls": [
+      "https://docs.m5stack.com/en/core/AtomS3",
+      "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+      "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/m5stack-atoms3.json",
+      "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/m5stack-atoms3.json",
+      "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/m5stack-atoms3.json"
+     ],
+     "report_date": "2026-12-28"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/quote-report.json",
+    "opened_on": "2026-12-28",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "resolver-35658ca5d89364a53770f01a",
+   "branch": "jr/research-resolver-35658ca5d89364a53770f01a",
+   "term": "resolver lilygo usb_serial",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-28",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "lilygo",
+    "field": "usb_serial",
+    "missing": 7,
+    "records": 11,
+    "boards": [
+     "lilygo-t-deck",
+     "lilygo-t-display-s3-amoled",
+     "lilygo-t-dongle-s3",
+     "lilygo-t-embed",
+     "lilygo-t-qt-pro",
+     "lilygo-t-watch-s3",
+     "lilygo-t5-epaper-s3-pro"
+    ],
+    "report_date": "2026-12-28"
+   },
+   "candidate": {
+    "term": "resolver lilygo usb_serial",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2026-12-28",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "lilygo",
+     "field": "usb_serial",
+     "missing": 7,
+     "records": 11,
+     "boards": [
+      "lilygo-t-deck",
+      "lilygo-t-display-s3-amoled",
+      "lilygo-t-dongle-s3",
+      "lilygo-t-embed",
+      "lilygo-t-qt-pro",
+      "lilygo-t-watch-s3",
+      "lilygo-t5-epaper-s3-pro"
+     ],
+     "report_date": "2026-12-28"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2026-12-28",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
   }
  ]
 }
