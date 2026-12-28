@@ -11255,7 +11255,7 @@
       "pr_ref": "#3150",
       "repo": "tesa-klebeband/esp32-deauther",
       "status": "proposed",
-      "timestamp": "2026-12-28T06:01:01.466011+00:00"
+      "timestamp": "2026-12-28T07:01:00.321522+00:00"
     },
     "esp32-demoblink": {
       "expires": "2027-01-04T03:01:01.081098+00:00",
@@ -14620,6 +14620,14 @@
       "repo_id": 965382128,
       "status": "rejected",
       "timestamp": "2026-12-05T07:00:59.454413+00:00"
+    },
+    "fancoil-thermostat": {
+      "expires": "2027-01-27T07:01:00.321522+00:00",
+      "id": "fancoil-thermostat",
+      "pr_ref": null,
+      "repo": "warm-energy/fancoil_thermostat",
+      "status": "seen",
+      "timestamp": "2026-12-28T07:01:00.321522+00:00"
     },
     "fancygotchi-cyd-port-flasher": {
       "expires": "2027-01-15T13:00:59.856103+00:00",
@@ -35529,6 +35537,14 @@
       "status": "rejected",
       "timestamp": "2026-12-23T20:01:00.239196+00:00"
     },
+    "okhi": {
+      "id": "okhi",
+      "pr_ref": null,
+      "repo": "therealdreg/okhi",
+      "repo_id": 838383396,
+      "status": "proposed",
+      "timestamp": "2026-12-28T07:01:00.321522+00:00"
+    },
     "oled-drivr19": {
       "expires": "2027-01-13T08:00:59.938755+00:00",
       "id": "oled-drivr19",
@@ -40721,14 +40737,13 @@
       "timestamp": "2026-12-12T07:01:06.592774+00:00"
     },
     "repo-note:arugulax/jinxmesh": {
-      "expired_at": "2026-12-27T16:00:59.934979+00:00",
-      "expires": "2026-12-27T16:00:33.080425+00:00",
+      "expires": "2027-01-27T07:01:00.321522+00:00",
       "id": "repo-note:arugulax/jinxmesh",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "arugulax/jinxmesh",
-      "status": "expired",
-      "timestamp": "2026-11-27T16:00:33.080425+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T07:01:00.321522+00:00"
     },
     "repo-note:asafteirobert/matter-air-purifier": {
       "expires": "2027-01-14T14:00:59.739853+00:00",
@@ -42489,14 +42504,13 @@
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:danielbrownjr/dragonpwr": {
-      "expired_at": "2026-12-27T16:00:59.934979+00:00",
-      "expires": "2026-12-27T16:00:33.080425+00:00",
+      "expires": "2027-01-27T07:01:00.321522+00:00",
       "id": "repo-note:danielbrownjr/dragonpwr",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "danielbrownjr/dragonpwr",
-      "status": "expired",
-      "timestamp": "2026-11-27T16:00:33.080425+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T07:01:00.321522+00:00"
     },
     "repo-note:danielerikrust/ch9121": {
       "expires": "2027-01-01T06:00:33.819500+00:00",
@@ -42806,14 +42820,13 @@
       "timestamp": "2026-12-17T21:01:00.027595+00:00"
     },
     "repo-note:dekiengine/deki-elecrow-boards": {
-      "expired_at": "2026-12-27T16:00:59.934979+00:00",
-      "expires": "2026-12-27T16:00:33.080425+00:00",
+      "expires": "2027-01-27T07:01:00.321522+00:00",
       "id": "repo-note:dekiengine/deki-elecrow-boards",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "dekiengine/deki-elecrow-boards",
-      "status": "expired",
-      "timestamp": "2026-11-27T16:00:33.080425+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T07:01:00.321522+00:00"
     },
     "repo-note:dennis-otto/homedarts-for-autodarts": {
       "expires": "2026-12-31T10:00:33.366228+00:00",
@@ -44016,14 +44029,13 @@
       "timestamp": "2026-12-25T21:00:59.750156+00:00"
     },
     "repo-note:fall88/iframix_local_ichargeguard": {
-      "expired_at": "2026-12-27T16:00:59.934979+00:00",
-      "expires": "2026-12-27T16:00:33.080425+00:00",
+      "expires": "2027-01-27T07:01:00.321522+00:00",
       "id": "repo-note:fall88/iframix_local_ichargeguard",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "fall88/iframix_local_ichargeguard",
-      "status": "expired",
-      "timestamp": "2026-11-27T16:00:33.080425+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T07:01:00.321522+00:00"
     },
     "repo-note:fanger1985/fangervision-huskylens2": {
       "expires": "2027-01-27T06:01:01.466011+00:00",
@@ -46440,14 +46452,13 @@
       "timestamp": "2026-12-24T10:00:59.995718+00:00"
     },
     "repo-note:jister24/esp-sparkbot-chassis": {
-      "expired_at": "2026-12-27T16:00:59.934979+00:00",
-      "expires": "2026-12-27T16:00:33.080425+00:00",
+      "expires": "2027-01-27T07:01:00.321522+00:00",
       "id": "repo-note:jister24/esp-sparkbot-chassis",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "jister24/esp-sparkbot-chassis",
-      "status": "expired",
-      "timestamp": "2026-11-27T16:00:33.080425+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T07:01:00.321522+00:00"
     },
     "repo-note:jls851999/maqueen-studio-3d": {
       "expires": "2027-01-20T07:00:59.733670+00:00",
@@ -49729,14 +49740,13 @@
       "timestamp": "2026-12-25T06:01:00.277836+00:00"
     },
     "repo-note:mostlywithinspec/network-goblin-db1": {
-      "expired_at": "2026-12-27T16:00:59.934979+00:00",
-      "expires": "2026-12-27T16:00:33.080425+00:00",
+      "expires": "2027-01-27T07:01:00.321522+00:00",
       "id": "repo-note:mostlywithinspec/network-goblin-db1",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "mostlywithinspec/network-goblin-db1",
-      "status": "expired",
-      "timestamp": "2026-11-27T16:00:33.080425+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T07:01:00.321522+00:00"
     },
     "repo-note:mouseart2025/rebot-arm-skills": {
       "expires": "2026-12-28T21:00:41.619216+00:00",
@@ -58925,7 +58935,7 @@
       "pr_ref": "#3150",
       "repo": "takmashhido/sectrustkey",
       "status": "proposed",
-      "timestamp": "2026-12-28T06:01:01.466011+00:00"
+      "timestamp": "2026-12-28T07:01:00.321522+00:00"
     },
     "securegen": {
       "id": "securegen",
@@ -61050,6 +61060,16 @@
       "repo": "msm187/stickpet",
       "status": "expired",
       "timestamp": "2026-10-06T17:13:28.519469+00:00"
+    },
+    "sticks": {
+      "expires": "2027-01-27T07:01:00.321522+00:00",
+      "id": "sticks",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "cristiandominguezrl/sticks-",
+      "repo_id": 1513440326,
+      "status": "rejected",
+      "timestamp": "2026-12-28T07:01:00.321522+00:00"
     },
     "sticks3-ai-quota-monitor": {
       "expires": "2026-12-30T03:00:59.938972+00:00",
@@ -67328,6 +67348,7 @@
     "crazycoder/xiao-soil-moisture-esphome": "xiao-soil-moisture-esphome",
     "create1st/esp32-matter-airbase-xiao": "repo-note:create1st/esp32-matter-airbase-xiao",
     "cric-ric": "cric-ric",
+    "cristiandominguezrl/sticks-": "sticks",
     "cristiano-de-magalhaes/paperito": "paperito",
     "cristianonescu/esp32-call-answer": "esp32-call-answer",
     "cristobaltormo/camd": "camd",
@@ -72444,7 +72465,7 @@
     "thenikosteam/nikos": "nikos",
     "theprintbench/clearcue": "clearcue",
     "theqkash/esp32flight": "repo-note:theqkash/esp32flight",
-    "therealdreg/okhi": "repo-note:therealdreg/okhi",
+    "therealdreg/okhi": "okhi",
     "therealfalsereality/aquaponics_pool_kit-atlasscientific": "aquaponics-pool-kit-atlasscientific",
     "therealhaoliu/meshcore": "meshcore",
     "therealhaoliu/meshcore-m5burner-unitc6l": "meshcore-m5burner-unitc6l",
@@ -72809,7 +72830,7 @@
     "wanderingstar/pool_temp": "pool-temp",
     "wangjianlin2026/zhiying-danmu": "repo-note:wangjianlin2026/zhiying-danmu",
     "warko-san/cardputer-remote-cloner": "cardputer-remote-cloner",
-    "warm-energy/fancoil_thermostat": "repo-note:warm-energy/fancoil_thermostat",
+    "warm-energy/fancoil_thermostat": "fancoil-thermostat",
     "warwick320/nova-x": "repo-note:warwick320/nova-x",
     "washishi/m5stack-avatar-mic-nekomimi_led": "m5stack-avatar-mic-nekomimi-led",
     "washishi/simplespectrumanalyzer-atommatrix": "simplespectrumanalyzer-atommatrix",
