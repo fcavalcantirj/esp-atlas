@@ -40719,13 +40719,13 @@
       "timestamp": "2026-12-28T10:00:59.531644+00:00"
     },
     "repo-note:arkhipenko/taskscheduler": {
-      "expires": "2026-12-28T15:00:33.623392+00:00",
+      "expires": "2027-01-27T15:00:59.773604+00:00",
       "id": "repo-note:arkhipenko/taskscheduler",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "arkhipenko/taskscheduler",
       "status": "rejected",
-      "timestamp": "2026-11-28T15:00:33.623392+00:00"
+      "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "repo-note:arkwnet/m5stickclock": {
       "expired_at": "2026-12-19T05:00:59.722644+00:00",
@@ -41247,14 +41247,13 @@
       "timestamp": "2026-12-05T11:00:59.627119+00:00"
     },
     "repo-note:bdring/grbl_esp32": {
-      "expired_at": "2026-12-28T00:01:00.138085+00:00",
-      "expires": "2026-12-28T00:00:33.314981+00:00",
+      "expires": "2027-01-27T15:00:59.773604+00:00",
       "id": "repo-note:bdring/grbl_esp32",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "bdring/grbl_esp32",
-      "status": "expired",
-      "timestamp": "2026-11-28T00:00:33.314981+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "repo-note:beacondb/beacondb": {
       "expires": "2026-12-29T13:00:34.375328+00:00",
@@ -42019,14 +42018,13 @@
       "timestamp": "2026-12-28T09:00:59.883454+00:00"
     },
     "repo-note:cesanta/mjs": {
-      "expired_at": "2026-12-28T00:01:00.138085+00:00",
-      "expires": "2026-12-28T00:00:33.314981+00:00",
+      "expires": "2027-01-27T15:00:59.773604+00:00",
       "id": "repo-note:cesanta/mjs",
       "pr_ref": null,
       "reason": "stopword_name: 'mjs' names a radio, not a firmware",
       "repo": "cesanta/mjs",
-      "status": "expired",
-      "timestamp": "2026-11-28T00:00:33.314981+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "repo-note:cesanta/mongoose-os": {
       "expires": "2027-01-25T13:00:59.842487+00:00",
@@ -42085,14 +42083,13 @@
       "timestamp": "2026-12-20T10:00:59.754586+00:00"
     },
     "repo-note:chenxuuu/sms_forwarding": {
-      "expired_at": "2026-12-28T01:00:59.663417+00:00",
-      "expires": "2026-12-28T01:00:34.210679+00:00",
+      "expires": "2027-01-27T15:00:59.773604+00:00",
       "id": "repo-note:chenxuuu/sms_forwarding",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "chenxuuu/sms_forwarding",
-      "status": "expired",
-      "timestamp": "2026-11-28T01:00:34.210679+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "repo-note:chenzhongxian/ext-dfrobothchosensor": {
       "expires": "2027-01-14T04:00:59.689426+00:00",
@@ -43966,14 +43963,13 @@
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "repo-note:esp-rs/esp-hal": {
-      "expired_at": "2026-12-28T00:01:00.138085+00:00",
-      "expires": "2026-12-28T00:00:33.314981+00:00",
+      "expires": "2027-01-27T15:00:59.773604+00:00",
       "id": "repo-note:esp-rs/esp-hal",
       "pr_ref": null,
       "reason": "stopword_name: 'esp-hal' names a radio, not a firmware",
       "repo": "esp-rs/esp-hal",
-      "status": "expired",
-      "timestamp": "2026-11-28T00:00:33.314981+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "repo-note:esp-rs/esp-idf": {
       "expires": "2026-12-29T03:00:33.845029+00:00",
@@ -45734,14 +45730,13 @@
       "timestamp": "2026-11-30T18:00:34.223775+00:00"
     },
     "repo-note:homespan/homespan": {
-      "expired_at": "2026-12-28T00:01:00.138085+00:00",
-      "expires": "2026-12-28T00:00:33.314981+00:00",
+      "expires": "2027-01-27T15:00:59.773604+00:00",
       "id": "repo-note:homespan/homespan",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "homespan/homespan",
-      "status": "expired",
-      "timestamp": "2026-11-28T00:00:33.314981+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "repo-note:homieiot/homie-esp8266": {
       "expires": "2026-12-30T15:00:36.278843+00:00",
@@ -46555,14 +46550,13 @@
       "timestamp": "2026-12-11T20:01:00.373021+00:00"
     },
     "repo-note:jessechale/halehound-cyd": {
-      "expired_at": "2026-12-28T00:01:00.138085+00:00",
-      "expires": "2026-12-28T00:00:33.314981+00:00",
+      "expires": "2027-01-27T15:00:59.773604+00:00",
       "id": "repo-note:jessechale/halehound-cyd",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "jessechale/halehound-cyd",
-      "status": "expired",
-      "timestamp": "2026-11-28T00:00:33.314981+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "repo-note:jetsharklambo/trmnl-t5s3-firmware": {
       "expired_at": "2026-12-22T07:00:59.845035+00:00",
@@ -46712,12 +46706,13 @@
       "timestamp": "2026-12-05T08:00:59.383858+00:00"
     },
     "repo-note:joe-scotto/scottokeebs": {
+      "expired_at": "2026-12-28T15:00:59.773604+00:00",
       "expires": "2026-12-28T15:00:33.623392+00:00",
       "id": "repo-note:joe-scotto/scottokeebs",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "joe-scotto/scottokeebs",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
     "repo-note:joelbaby/esp32-oled-animated-faces": {
@@ -47695,12 +47690,13 @@
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
     "repo-note:kitesurfer1404/ws2812fx": {
+      "expired_at": "2026-12-28T15:00:59.773604+00:00",
       "expires": "2026-12-28T15:00:33.623392+00:00",
       "id": "repo-note:kitesurfer1404/ws2812fx",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "kitesurfer1404/ws2812fx",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
     "repo-note:kiwibryn/fieldgateway.lora.duinoclientco2": {
@@ -52264,12 +52260,13 @@
       "timestamp": "2026-12-12T07:01:06.592774+00:00"
     },
     "repo-note:rahix/avr-hal": {
+      "expired_at": "2026-12-28T15:00:59.773604+00:00",
       "expires": "2026-12-28T15:00:33.623392+00:00",
       "id": "repo-note:rahix/avr-hal",
       "pr_ref": null,
       "reason": "stopword_name: 'avr-hal' names a radio, not a firmware",
       "repo": "rahix/avr-hal",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
     "repo-note:raihanalfarij/speaker-ai-esp32": {
@@ -53092,14 +53089,13 @@
       "timestamp": "2026-12-22T10:00:59.609185+00:00"
     },
     "repo-note:s60sc/esp32_adblocker": {
-      "expired_at": "2026-12-28T03:00:59.991958+00:00",
-      "expires": "2026-12-28T03:00:33.452622+00:00",
+      "expires": "2027-01-27T15:00:59.773604+00:00",
       "id": "repo-note:s60sc/esp32_adblocker",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "s60sc/esp32_adblocker",
-      "status": "expired",
-      "timestamp": "2026-11-28T03:00:33.452622+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "repo-note:s60sc/espcrashdecoder": {
       "expires": "2027-01-17T18:00:59.766560+00:00",
@@ -53167,12 +53163,13 @@
       "timestamp": "2026-12-26T17:00:59.755826+00:00"
     },
     "repo-note:samdenty/wi-pwn": {
+      "expired_at": "2026-12-28T15:00:59.773604+00:00",
       "expires": "2026-12-28T15:00:33.623392+00:00",
       "id": "repo-note:samdenty/wi-pwn",
       "pr_ref": null,
       "reason": "stopword_name: 'Wi-PWN' names a radio, not a firmware",
       "repo": "samdenty/wi-pwn",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
     "repo-note:sameesunkaria/swift-flipperzero-hello": {
@@ -53354,12 +53351,13 @@
       "timestamp": "2026-12-16T02:01:00.431271+00:00"
     },
     "repo-note:sbrin/lopaka": {
+      "expired_at": "2026-12-28T15:00:59.773604+00:00",
       "expires": "2026-12-28T15:00:33.623392+00:00",
       "id": "repo-note:sbrin/lopaka",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sbrin/lopaka",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
     "repo-note:sbstjn/noduino": {
@@ -53969,14 +53967,13 @@
       "timestamp": "2026-11-28T09:00:39.811039+00:00"
     },
     "repo-note:skythinker616/foc-wheel-legged-robot": {
-      "expired_at": "2026-12-28T00:01:00.138085+00:00",
-      "expires": "2026-12-28T00:00:33.314981+00:00",
+      "expires": "2027-01-27T15:00:59.773604+00:00",
       "id": "repo-note:skythinker616/foc-wheel-legged-robot",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "skythinker616/foc-wheel-legged-robot",
-      "status": "expired",
-      "timestamp": "2026-11-28T00:00:33.314981+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "repo-note:sleeperor/dfrobot-neopixel": {
       "expires": "2027-01-16T05:00:59.558655+00:00",
@@ -55749,14 +55746,13 @@
       "timestamp": "2026-12-02T08:00:33.222451+00:00"
     },
     "repo-note:thelastoutpostworkshop/espconnect": {
-      "expired_at": "2026-12-28T00:01:00.138085+00:00",
-      "expires": "2026-12-28T00:00:33.314981+00:00",
+      "expires": "2027-01-27T15:00:59.773604+00:00",
       "id": "repo-note:thelastoutpostworkshop/espconnect",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "thelastoutpostworkshop/espconnect",
-      "status": "expired",
-      "timestamp": "2026-11-28T00:00:33.314981+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "repo-note:thelastoutpostworkshop/gpio_viewer": {
       "expires": "2026-12-29T00:00:33.266826+00:00",
@@ -56206,12 +56202,13 @@
       "timestamp": "2026-11-30T23:00:33.877260+00:00"
     },
     "repo-note:tttapa/control-surface": {
+      "expired_at": "2026-12-28T15:00:59.773604+00:00",
       "expires": "2026-12-28T15:00:33.623392+00:00",
       "id": "repo-note:tttapa/control-surface",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "tttapa/control-surface",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-28T15:00:33.623392+00:00"
     },
     "repo-note:tuanpmt/esp32-mqtt": {
@@ -58846,13 +58843,13 @@
       "timestamp": "2026-12-23T23:00:59.868699+00:00"
     },
     "sandtimer-for-sticks3": {
-      "expires": "2026-12-28T14:00:59.933765+00:00",
+      "expires": "2027-01-04T15:00:59.773604+00:00",
       "id": "sandtimer-for-sticks3",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "nongxl/sandtimer_for_sticks3",
       "status": "rejected",
-      "timestamp": "2026-12-21T14:00:59.933765+00:00"
+      "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "sang-froid": {
       "expires": "2027-01-10T19:01:00.639585+00:00",
@@ -62118,6 +62115,16 @@
       "repo_id": 1072209546,
       "status": "rejected",
       "timestamp": "2026-12-15T11:00:59.797881+00:00"
+    },
+    "tab5-serial-monitor": {
+      "expires": "2027-01-27T15:00:59.773604+00:00",
+      "id": "tab5-serial-monitor",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "liu-junxi1247/tab5-serial-monitor",
+      "repo_id": 1510322750,
+      "status": "rejected",
+      "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "tab5-split-keyboard": {
       "expires": "2026-12-30T03:00:47.121494+00:00",
@@ -70505,6 +70512,7 @@
     "lishuo4096/esp32s31-bt-audio-dongle": "repo-note:lishuo4096/esp32s31-bt-audio-dongle",
     "litomore/m5-fumoji": "m5-fumoji",
     "littlesound/rizumutimer": "rizumutimer",
+    "liu-junxi1247/tab5-serial-monitor": "tab5-serial-monitor",
     "liu-zhongxian/zongzhu-bot": "repo-note:liu-zhongxian/zongzhu-bot",
     "liuscraft/conference-hosting": "repo-note:liuscraft/conference-hosting",
     "liyongjian5179/m5stack_sticks3_lucky_slots": "m5stack-sticks3-lucky-slots",
