@@ -39971,12 +39971,13 @@
       "timestamp": "2026-12-24T22:00:59.961885+00:00"
     },
     "repo-note:adolanium/hermes-gadget-sdk": {
+      "expired_at": "2026-12-29T03:00:59.937007+00:00",
       "expires": "2026-12-29T03:00:33.845029+00:00",
       "id": "repo-note:adolanium/hermes-gadget-sdk",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "adolanium/hermes-gadget-sdk",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
     },
     "repo-note:adonno/tagreader": {
@@ -41957,12 +41958,13 @@
       "timestamp": "2026-12-18T17:00:59.891357+00:00"
     },
     "repo-note:camm2325/microlink": {
+      "expired_at": "2026-12-29T03:00:59.937007+00:00",
       "expires": "2026-12-29T03:00:33.845029+00:00",
       "id": "repo-note:camm2325/microlink",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "camm2325/microlink",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
     },
     "repo-note:canack/huesmith": {
@@ -44039,12 +44041,13 @@
       "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "repo-note:esp-rs/esp-idf": {
+      "expired_at": "2026-12-29T03:00:59.937007+00:00",
       "expires": "2026-12-29T03:00:33.845029+00:00",
       "id": "repo-note:esp-rs/esp-idf",
       "pr_ref": null,
       "reason": "stopword_name: 'esp-idf' names a radio, not a firmware",
       "repo": "esp-rs/esp-idf",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
     },
     "repo-note:esp-rs/esp-idf-sys": {
@@ -46498,12 +46501,13 @@
       "timestamp": "2026-12-12T03:00:59.650795+00:00"
     },
     "repo-note:jakkra/mars-rover": {
+      "expired_at": "2026-12-29T03:00:59.937007+00:00",
       "expires": "2026-12-29T03:00:33.845029+00:00",
       "id": "repo-note:jakkra/mars-rover",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "jakkra/mars-rover",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
     },
     "repo-note:james-mcshinsky/droid-beacon": {
@@ -47931,12 +47935,13 @@
       "timestamp": "2026-11-22T03:00:33.646310+00:00"
     },
     "repo-note:kodediy/kode-emu": {
+      "expired_at": "2026-12-29T03:00:59.937007+00:00",
       "expires": "2026-12-29T03:00:33.845029+00:00",
       "id": "repo-note:kodediy/kode-emu",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "kodediy/kode-emu",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
     },
     "repo-note:kodediy/kode-sdk": {
@@ -49241,12 +49246,13 @@
       "timestamp": "2026-11-27T19:00:35.650716+00:00"
     },
     "repo-note:masarray/arstack61850": {
+      "expired_at": "2026-12-29T03:00:59.937007+00:00",
       "expires": "2026-12-29T03:00:33.845029+00:00",
       "id": "repo-note:masarray/arstack61850",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "masarray/arstack61850",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
     },
     "repo-note:masdikaaliman/imu_bno055_stm32f4": {
@@ -52383,12 +52389,13 @@
       "timestamp": "2026-12-02T07:00:33.194882+00:00"
     },
     "repo-note:raphaelbs/esp32-cam-ai-thinker": {
+      "expired_at": "2026-12-29T03:00:59.937007+00:00",
       "expires": "2026-12-29T03:00:33.845029+00:00",
       "id": "repo-note:raphaelbs/esp32-cam-ai-thinker",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "raphaelbs/esp32-cam-ai-thinker",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
     },
     "repo-note:ratspeak/ratcom": {
@@ -56391,12 +56398,13 @@
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "repo-note:tuupola/hagl": {
+      "expired_at": "2026-12-29T03:00:59.937007+00:00",
       "expires": "2026-12-29T03:00:33.845029+00:00",
       "id": "repo-note:tuupola/hagl",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'Library'",
       "repo": "tuupola/hagl",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
     },
     "repo-note:tuupola/hagl_esp_mipi": {
@@ -57189,12 +57197,13 @@
       "timestamp": "2026-12-11T05:00:59.770112+00:00"
     },
     "repo-note:windowsair/wireless-esp8266-dap": {
+      "expired_at": "2026-12-29T03:00:59.937007+00:00",
       "expires": "2026-12-29T03:00:33.845029+00:00",
       "id": "repo-note:windowsair/wireless-esp8266-dap",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "windowsair/wireless-esp8266-dap",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T03:00:33.845029+00:00"
     },
     "repo-note:wirebits/c5deauther": {
@@ -61673,6 +61682,16 @@
       "repo_id": 883496697,
       "status": "rejected",
       "timestamp": "2026-12-17T01:01:00.343838+00:00"
+    },
+    "stormmonitor": {
+      "expires": "2027-01-28T03:00:59.937007+00:00",
+      "id": "stormmonitor",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "shivam-hegadi/stormmonitor",
+      "repo_id": 1515971735,
+      "status": "rejected",
+      "timestamp": "2026-12-29T03:00:59.937007+00:00"
     },
     "striker-esp": {
       "expires": "2027-01-14T19:01:00.732287+00:00",
@@ -72362,6 +72381,7 @@
     "shinemoon/m5readpaper": "m5readpaper",
     "shivam-hegadi/daylite-installation-wizard": "daylite-installation-wizard",
     "shivam-hegadi/marketmonitor-web-installer": "marketmonitor-web-installer",
+    "shivam-hegadi/stormmonitor": "stormmonitor",
     "shivamkundan/tricorder-raspberrypi": "repo-note:shivamkundan/tricorder-raspberrypi",
     "shizz828/idkos": "idkos",
     "shlappa1000/c4-stick": "c4-stick",
