@@ -161,6 +161,34 @@
       "timestamp": "2026-12-27T19:01:00.396351+00:00",
       "url": "https://learn.adafruit.com/adafruit-metro-esp32-s3"
     },
+    "adafruit-qt-py-esp32": {
+      "board": "adafruit-qt-py-esp32",
+      "expires": "2027-01-05T00:00:59.858797+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "learn_factory_reset": "no_pattern_match",
+          "manifest": "field_absent",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-29T00:00:59.858797+00:00",
+      "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-pico/factory-reset"
+    },
+    "adafruit-qt-py-esp32-c3": {
+      "board": "adafruit-qt-py-esp32-c3",
+      "expires": "2027-01-05T00:00:59.858797+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "learn_factory_reset": "doc_unreachable",
+          "manifest": "field_absent",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-29T00:00:59.858797+00:00",
+      "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-c3-wifi-dev-board"
+    },
     "adafruit-sparkle-motion": {
       "board": "adafruit-sparkle-motion",
       "expires": "2027-01-03T12:00:59.690183+00:00",
@@ -553,24 +581,6 @@
       "timestamp": "2026-12-27T08:00:59.700853+00:00",
       "url": "https://www.wemos.cc/en/latest/d32/d32_pro.html"
     },
-    "lolin-s2-mini": {
-      "board": "lolin-s2-mini",
-      "expires": "2026-12-28T23:01:00.049175+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        },
-        "usb_serial": {
-          "boards_txt": "no_pattern_match",
-          "manifest": "no_pattern_match",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-21T23:01:00.049175+00:00",
-      "url": "https://www.wemos.cc/en/latest/s2/s2_mini.html"
-    },
     "lolin-s3": {
       "board": "lolin-s3",
       "expires": "2026-12-29T06:01:00.424835+00:00",
@@ -588,19 +598,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-22T06:01:00.424835+00:00",
       "url": "https://www.wemos.cc/en/latest/s3/s3.html"
-    },
-    "lolin-s3-mini": {
-      "board": "lolin-s3-mini",
-      "expires": "2026-12-28T23:01:00.049175+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "field_absent"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-21T23:01:00.049175+00:00",
-      "url": "https://www.wemos.cc/en/latest/s3/s3_mini.html"
     },
     "m5stack-core": {
       "board": "m5stack-core",
