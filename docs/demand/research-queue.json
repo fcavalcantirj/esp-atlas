@@ -5167,10 +5167,12 @@
   "universe-f55f21e87c6918c5670620f2": {
    "term": "Freenove ESP32-S3 WROOM N8R8 (8MB Flash / 8MB PSRAM)",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-29",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3292"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
