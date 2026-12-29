@@ -5163,6 +5163,59 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "universe-f55f21e87c6918c5670620f2": {
+   "term": "Freenove ESP32-S3 WROOM N8R8 (8MB Flash / 8MB PSRAM)",
+   "source": "board_universe",
+   "status": "validated",
+   "first_seen": "2026-12-29",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:freenove-esp32-s3-n8r8",
+     "entries": [
+      "pioarduino:freenove-esp32-s3-n8r8",
+      "pioarduino:freenove_esp32_s3_wroom"
+     ],
+     "name_hint": "Freenove ESP32-S3 WROOM N8R8 (8MB Flash / 8MB PSRAM)",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "Freenove",
+     "brand": "freenove",
+     "page": "https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/freenove-esp32-s3-n8r8.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-29"
+   },
+   "validation": {
+    "verified_on": "2026-12-29",
+    "forbidden_ids": [
+     "freenove-esp32-s3-wroom-n16r8"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor (claude code delegate) run universe-f55f21e87c6918c5670620f2 2026-12-29",
+    "primary_sources": [
+     "https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board",
+     "https://docs.freenove.com/projects/fnk0085/en/latest/",
+     "https://docs.freenove.com/projects/fnk0085/en/latest/fnk0085/codes/C/Preface.html",
+     "https://docs.freenove.com/projects/fnk0085/en/latest/fnk0085/codes/C/35_USB.html"
+    ],
+    "expected_ids": [
+     "freenove-esp32-s3-wroom-n8r8"
+    ],
+    "notes": "Freenove offers two ESP32-S3 WROOM boards (FNK0085 docs Preface): the N8R8 (8MB flash + 8MB PSRAM) with a black PCB, which both pioarduino entries (freenove-esp32-s3-n8r8, freenove_esp32_s3_wroom) name, and the N16R8 with a red PCB that differs only in flash capacity. Only the N8R8 is authored; the N16R8 stays distinct. Not the Freenove ESP32-WROVER (freenove-esp32-wrover) or the ESP32-S3 Display FNK0104 boards already catalogued.",
+    "identity_verified": true,
+    "term_key": "freenove esp32 s3 wroom n8r8 8mb flash 8mb psram"
+   }
   }
  }
 }
