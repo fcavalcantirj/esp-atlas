@@ -1,7 +1,7 @@
 {
  "calls": 8,
  "errors": 0,
- "fetched": "2026-12-22",
+ "fetched": "2026-12-29",
  "notes": [],
  "ref": "main",
  "repo": "jamro/tiny-engineer",
@@ -21,14 +21,14 @@
   {
    "extra": {
     "chipFamily": "ESP32-C3",
-    "release": "v0.3.0"
+    "release": "v0.4.0"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32-c3",
    "token": "Tiny Engineer",
-   "url": "https://github.com/jamro/tiny-engineer/releases/download/v0.3.0/manifest.json"
+   "url": "https://github.com/jamro/tiny-engineer/releases/download/v0.4.0/manifest.json"
   },
   {
    "extra": {
