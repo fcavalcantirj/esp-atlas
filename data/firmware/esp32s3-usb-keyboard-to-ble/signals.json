@@ -1,0 +1,31 @@
+{
+ "calls": 5,
+ "errors": 0,
+ "fetched": "2026-12-29",
+ "notes": [],
+ "ref": "main",
+ "repo": "KoStard/ESP32S3-USB-Keyboard-To-BLE",
+ "resolved": {
+  "boards": [],
+  "socs": [
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "esp32-s3-devkitc-1"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "esp32s3_usb_ble",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 7,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitc-1",
+   "url": "https://github.com/KoStard/ESP32S3-USB-Keyboard-To-BLE/blob/main/platformio.ini#L7"
+  }
+ ]
+}

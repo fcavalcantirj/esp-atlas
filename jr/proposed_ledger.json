@@ -2752,14 +2752,14 @@
       "timestamp": "2026-12-11T04:02:59+00:00"
     },
     "awokxdag": {
-      "expires": "2026-12-29T09:00:33.401688+00:00",
+      "expires": "2027-01-28T09:00:59.757427+00:00",
       "id": "awokxdag",
       "pr_ref": null,
       "reason": "already_catalogued: dagnazty/awokxdag is already in the atlas",
       "repo": "dagnazty/awokxdag",
       "repo_id": 1339111780,
       "status": "rejected",
-      "timestamp": "2026-11-29T09:00:33.401688+00:00"
+      "timestamp": "2026-12-29T09:00:59.757427+00:00"
     },
     "awtrix3": {
       "expires": "2027-01-12T00:00:59.863244+00:00",
@@ -9716,6 +9716,16 @@
       "status": "seen",
       "timestamp": "2026-12-18T06:01:00.214491+00:00"
     },
+    "elecrow-local-ai-camera-assistant": {
+      "expires": "2027-01-28T09:00:59.757427+00:00",
+      "id": "elecrow-local-ai-camera-assistant",
+      "pr_ref": null,
+      "reason": "already_catalogued: lepczynski-cloud/elecrow-local-ai-camera-assistant is already in the atlas",
+      "repo": "lepczynski-cloud/elecrow-local-ai-camera-assistant",
+      "repo_id": 1503359587,
+      "status": "rejected",
+      "timestamp": "2026-12-29T09:00:59.757427+00:00"
+    },
     "electronbot-docs": {
       "expires": "2027-01-17T02:01:01.295405+00:00",
       "id": "electronbot-docs",
@@ -13821,8 +13831,8 @@
       "pr_ref": null,
       "repo": "kostard/esp32s3-usb-keyboard-to-ble",
       "repo_id": 1126420735,
-      "status": "proposed",
-      "timestamp": "2026-12-29T08:01:00.176402+00:00"
+      "status": "merged",
+      "timestamp": "2026-12-29T09:00:59.757427+00:00"
     },
     "esp32s31-espclaw": {
       "expires": "2027-01-13T07:01:01.193880+00:00",
@@ -14459,6 +14469,16 @@
       "repo_id": 1309278027,
       "status": "rejected",
       "timestamp": "2026-12-05T11:00:59.627119+00:00"
+    },
+    "esplay-retro-emulation": {
+      "expires": "2027-01-28T09:00:59.757427+00:00",
+      "id": "esplay-retro-emulation",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "pebri86/esplay-retro-emulation",
+      "repo_id": 176217281,
+      "status": "rejected",
+      "timestamp": "2026-12-29T09:00:59.757427+00:00"
     },
     "espn-cyd-esp32-live-scoreboard": {
       "expires": "2027-01-16T12:00:59.662878+00:00",
@@ -27058,6 +27078,15 @@
       "status": "rejected",
       "timestamp": "2026-12-28T20:00:59.604675+00:00"
     },
+    "launcher-2137827553194971138": {
+      "expires": "2027-01-05T09:00:59.757427+00:00",
+      "id": "launcher-2137827553194971138",
+      "pr_ref": null,
+      "reason": "no_source_repo: 0 matches for 'bmi270 test plane m5shark user:m5shark'",
+      "repo": "launcher:2137827553194971138",
+      "status": "rejected",
+      "timestamp": "2026-12-29T09:00:59.757427+00:00"
+    },
     "launcher-214c554f9da22d70e6837d4db79fc793": {
       "expired_at": "2026-11-12T05:00:55.352053+00:00",
       "expires": "2026-11-12T03:01:00.115486+00:00",
@@ -34360,6 +34389,12 @@
       "timestamp": "2026-12-18T13:00:59.658020+00:00"
     },
     "miniradio": {
+      "aliases": [
+        {
+          "id": "miniradio",
+          "repo": "gnbd/foxclover"
+        }
+      ],
       "expires": "2027-01-10T19:01:00.639585+00:00",
       "id": "miniradio",
       "pr_ref": null,
@@ -36711,14 +36746,14 @@
       "timestamp": "2026-12-11T04:00:59.755781+00:00"
     },
     "oshw-reterminal-sticky": {
-      "expires": "2026-12-29T09:00:33.401688+00:00",
+      "expires": "2027-01-28T09:00:59.757427+00:00",
       "id": "oshw-reterminal-sticky",
       "pr_ref": null,
-      "reason": "below_floor: 1 stars / 1 forks",
+      "reason": "below_floor: 10 stars / 2 forks",
       "repo": "seeed-projects/oshw-reterminal-sticky",
       "repo_id": 1271764644,
       "status": "rejected",
-      "timestamp": "2026-11-29T09:00:33.401688+00:00"
+      "timestamp": "2026-12-29T09:00:59.757427+00:00"
     },
     "ossm-sauce": {
       "expires": "2027-01-11T17:00:59.654026+00:00",
@@ -41418,12 +41453,13 @@
       "timestamp": "2026-12-11T05:00:59.770112+00:00"
     },
     "repo-note:austinmesh/bridger": {
+      "expired_at": "2026-12-29T09:00:59.757427+00:00",
       "expires": "2026-12-29T09:00:33.401688+00:00",
       "id": "repo-note:austinmesh/bridger",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "austinmesh/bridger",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T09:00:33.401688+00:00"
     },
     "repo-note:austinmesh/www": {
@@ -41535,12 +41571,13 @@
       "timestamp": "2026-12-23T07:00:59.756904+00:00"
     },
     "repo-note:azlan-works/icarus": {
+      "expired_at": "2026-12-29T09:00:59.757427+00:00",
       "expires": "2026-12-29T09:00:33.401688+00:00",
       "id": "repo-note:azlan-works/icarus",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "azlan-works/icarus",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T09:00:33.401688+00:00"
     },
     "repo-note:azoninc/doorman": {
@@ -60370,14 +60407,14 @@
           "repo": "radeksixi/sixi-tdeck-plus"
         }
       ],
-      "expires": "2026-12-29T09:00:33.401688+00:00",
+      "expires": "2027-01-28T09:00:59.757427+00:00",
       "id": "sixi-tdeck-plus",
       "pr_ref": null,
-      "reason": "below_floor: 6 stars / 0 forks",
+      "reason": "below_floor: 9 stars / 0 forks",
       "repo": "radek-sixi/sixi-tdeck-plus",
       "repo_id": 1428591541,
       "status": "rejected",
-      "timestamp": "2026-11-29T09:00:33.401688+00:00"
+      "timestamp": "2026-12-29T09:00:59.757427+00:00"
     },
     "sixwatcs": {
       "expires": "2027-01-18T11:00:59.921753+00:00",
@@ -69120,6 +69157,7 @@
     "gmingtian/doudou-os": "doudou-os",
     "gnarzilla/deadmesh": "repo-note:gnarzilla/deadmesh",
     "gnatpat/e-reader": "e-reader",
+    "gnbd/foxclover": "miniradio",
     "gnbd/miniradio": "miniradio",
     "goat-hill/bitclock": "repo-note:goat-hill/bitclock",
     "goatsandmonkeys/monster_mesh": "monster-mesh",
@@ -70907,6 +70945,7 @@
     "launcher:2137358741425262594": "launcher-2137358741425262594",
     "launcher:2137362326963785730": "launcher-2137362326963785730",
     "launcher:2137631023875919873": "launcher-2137631023875919873",
+    "launcher:2137827553194971138": "launcher-2137827553194971138",
     "launcher:214c554f9da22d70e6837d4db79fc793": "launcher-214c554f9da22d70e6837d4db79fc793",
     "launcher:215b511e97a94512db05452db92ba0bf": "launcher-215b511e97a94512db05452db92ba0bf",
     "launcher:2548946a6457aaec0fdb7586e1eec770": "launcher-2548946a6457aaec0fdb7586e1eec770",
@@ -71122,6 +71161,7 @@
     "leotrax3d/freergb": "repo-note:leotrax3d/freergb",
     "lepczynski-cloud/crowpanel-pocket-arcade": "repo-note:lepczynski-cloud/crowpanel-pocket-arcade",
     "lepczynski-cloud/crowpanel_ai_assistant": "crowpanel-ai-assistant",
+    "lepczynski-cloud/elecrow-local-ai-camera-assistant": "elecrow-local-ai-camera-assistant",
     "lepczynski-cloud/m5stack-touch-control-deck": "m5stack-touch-control-deck",
     "lernerc606/spectra6-eink-picture-frame": "spectra6-eink-picture-frame",
     "leshandafo/meatloaf-hardware-clauss": "meatloaf-hardware-clauss",
@@ -72230,6 +72270,7 @@
     "pdxlocations/contact": "repo-note:pdxlocations/contact",
     "pdxlocations/mudp": "repo-note:pdxlocations/mudp",
     "peacepaul1999/web_flasher_esp32_1.0.0": "repo-note:peacepaul1999/web_flasher_esp32_1.0.0",
+    "pebri86/esplay-retro-emulation": "esplay-retro-emulation",
     "pedroassis-git/-esp32-s3-freertos-sensor-dashboard": "esp32-s3-freertos-sensor-dashboard",
     "pedrominatel/m5stack-capsule-tv-b-gone": "m5stack-capsule-tv-b-gone",
     "peff74/esp32-c3_oled": "repo-note:peff74/esp32-c3_oled",
