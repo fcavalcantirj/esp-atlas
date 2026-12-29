@@ -6669,7 +6669,7 @@
    "branch": "jr/research-fix-5a7934339effed89090b9b25",
    "term": "quote fix m5atoms3",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-28",
    "source": "quote_check",
    "linked_work": [
@@ -6725,7 +6725,27 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-28",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3260"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3260",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_quote postcondition observed",
+    "closed_on": "2026-12-29",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3260",
+     "merge_sha": "7686dd6f0bf45fd8205015190fceb2f05aa86209",
+     "merged_at": "2026-12-28T17:10:53Z",
+     "verification_kind": "catalog_quote",
+     "query": "quote fix m5atoms3",
+     "checked_at": "2026-12-29T11:15:58.214423+00:00",
+     "expected_ids": [
+      "m5atoms3"
+     ],
+     "forbidden_ids": [],
+     "source": "quote_check",
+     "record": "data/boards/m5stack/m5atoms3/board.md",
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "resolver-35658ca5d89364a53770f01a",
@@ -6791,6 +6811,138 @@
    },
    "last_attempt_on": "2026-12-28",
    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3261"
+  },
+  {
+   "key": "fix-687b50b56472ef1cd146225b",
+   "branch": "jr/research-fix-687b50b56472ef1cd146225b",
+   "term": "quote fix m5cardputer",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-29",
+   "source": "quote_check",
+   "linked_work": [],
+   "quote": {
+    "record": "data/boards/m5stack/m5cardputer/board.md",
+    "id": "m5cardputer",
+    "quotes": [
+     "1 x HY2.0-4P port for connecting and expanding I2C sensors",
+     "Yellow: G2, White: G1"
+    ],
+    "urls": [
+     "https://docs.m5stack.com/en/core/Cardputer",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt"
+    ],
+    "report_date": "2026-12-29"
+   },
+   "candidate": {
+    "term": "quote fix m5cardputer",
+    "source": "quote_check",
+    "status": "new",
+    "first_seen": "2026-12-29",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/quote-report.json",
+    "quote": {
+     "record": "data/boards/m5stack/m5cardputer/board.md",
+     "id": "m5cardputer",
+     "quotes": [
+      "1 x HY2.0-4P port for connecting and expanding I2C sensors",
+      "Yellow: G2, White: G1"
+     ],
+     "urls": [
+      "https://docs.m5stack.com/en/core/Cardputer",
+      "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt"
+     ],
+     "report_date": "2026-12-29"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/quote-report.json",
+    "opened_on": "2026-12-29",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "universe-f55f21e87c6918c5670620f2",
+   "branch": "jr/research-universe-f55f21e87c6918c5670620f2",
+   "term": "Freenove ESP32-S3 WROOM N8R8 (8MB Flash / 8MB PSRAM)",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2026-12-29",
+   "source": "board_universe",
+   "linked_work": [],
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:freenove-esp32-s3-n8r8",
+     "entries": [
+      "pioarduino:freenove-esp32-s3-n8r8",
+      "pioarduino:freenove_esp32_s3_wroom"
+     ],
+     "name_hint": "Freenove ESP32-S3 WROOM N8R8 (8MB Flash / 8MB PSRAM)",
+     "chip_hint": "esp32-s3",
+     "vendor_hint": "Freenove",
+     "brand": "freenove",
+     "page": "https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/freenove-esp32-s3-n8r8.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-29"
+   },
+   "candidate": {
+    "term": "Freenove ESP32-S3 WROOM N8R8 (8MB Flash / 8MB PSRAM)",
+    "source": "board_universe",
+    "status": "new",
+    "first_seen": "2026-12-29",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "data/board_universe.json",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:freenove-esp32-s3-n8r8",
+      "entries": [
+       "pioarduino:freenove-esp32-s3-n8r8",
+       "pioarduino:freenove_esp32_s3_wroom"
+      ],
+      "name_hint": "Freenove ESP32-S3 WROOM N8R8 (8MB Flash / 8MB PSRAM)",
+      "chip_hint": "esp32-s3",
+      "vendor_hint": "Freenove",
+      "brand": "freenove",
+      "page": "https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/freenove-esp32-s3-n8r8.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-29"
+    }
+   },
+   "provenance": {
+    "snapshot": "data/board_universe.json",
+    "opened_on": "2026-12-29",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
   }
  ]
 }

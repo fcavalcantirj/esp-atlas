@@ -1,6 +1,7 @@
 {
  "version": 1,
  "recipes": {
+  "adafruit-feather-esp32-c6__athlete-intelligence": "2026-12-29",
   "adafruit-feather-esp32-s3-reverse-tft__deskhog": "2026-12-16",
   "adafruit-feather-esp32-s3-reverse-tft__thermterm": "2026-12-23",
   "adafruit-feather-esp32-s3-tft__nightdriverstrip": "2026-11-10",
@@ -53,6 +54,7 @@
   "esp32-s3-devkitc-1__esp32-community": "2026-12-20",
   "esp32-s3-devkitc-1__esp32-s3-adblock": "2026-12-11",
   "esp32-s3-devkitc-1__esp32-template": "2026-12-21",
+  "esp32-s3-devkitc-1__esp32s3-usb-keyboard-to-ble": "2026-12-29",
   "esp32-s3-devkitc-1__esphome": "2026-08-26",
   "esp32-s3-devkitc-1__espuino": "2026-12-14",
   "esp32-s3-devkitc-1__icenav-v3": "2026-11-27",
@@ -69,6 +71,7 @@
   "esp32-s3-devkitc-1__ruview": "2026-09-04",
   "esp32-s3-devkitc-1__sixback": "2026-12-02",
   "esp32-s3-devkitc-1__tinytron": "2026-12-16",
+  "esp32-s3-devkitc-1__wireclaw": "2026-12-29",
   "esp32-s3-devkitc-1__wled": "2026-08-24",
   "esp32-s3-devkitm-1__starmoon": "2026-12-16",
   "esp8684-devkitm-1__okhi": "2026-12-28",
