@@ -7142,13 +7142,12 @@
       "timestamp": "2026-12-14T11:00:59.706061+00:00"
     },
     "cloudsmoker": {
-      "expired_at": "2026-12-28T01:00:59.663417+00:00",
-      "expires": "2026-12-28T01:00:34.210679+00:00",
+      "expires": "2027-01-28T17:01:05.860767+00:00",
       "id": "cloudsmoker",
       "pr_ref": null,
       "repo": "cwgstreet/cloudsmoker",
-      "status": "expired",
-      "timestamp": "2026-11-28T01:00:34.210679+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-29T17:01:05.860767+00:00"
     },
     "cloudy": {
       "expires": "2027-01-04T00:00:56.720639+00:00",
@@ -10982,13 +10981,12 @@
       "timestamp": "2026-12-17T04:00:59.842408+00:00"
     },
     "esp32-auto-water": {
-      "expired_at": "2026-12-28T01:00:59.663417+00:00",
-      "expires": "2026-12-28T01:00:34.210679+00:00",
+      "expires": "2027-01-28T17:01:05.860767+00:00",
       "id": "esp32-auto-water",
       "pr_ref": null,
       "repo": "har-in-air/esp32_auto_water",
-      "status": "expired",
-      "timestamp": "2026-11-28T01:00:34.210679+00:00"
+      "status": "seen",
+      "timestamp": "2026-12-29T17:01:05.860767+00:00"
     },
     "esp32-aws-iot-fleet": {
       "expires": "2027-01-14T06:01:00.281602+00:00",
@@ -15641,6 +15639,16 @@
       "repo": "james-p-d/flipperzeroirplayer",
       "status": "rejected",
       "timestamp": "2026-12-22T16:00:59.739107+00:00"
+    },
+    "floatingbottle": {
+      "expires": "2027-01-28T17:01:05.860767+00:00",
+      "id": "floatingbottle",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "james986wq/floatingbottle",
+      "repo_id": 1516822183,
+      "status": "rejected",
+      "timestamp": "2026-12-29T17:01:05.860767+00:00"
     },
     "floatingbottle-pc-monitor": {
       "expires": "2027-01-14T10:00:59.880959+00:00",
@@ -31334,6 +31342,16 @@
       "status": "merged",
       "timestamp": "2026-11-07T08:00:55.079521+00:00"
     },
+    "m5puter-phone": {
+      "expires": "2027-01-28T17:01:05.860767+00:00",
+      "id": "m5puter-phone",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "stefcoders/m5puter-phone",
+      "repo_id": 1515175843,
+      "status": "rejected",
+      "timestamp": "2026-12-29T17:01:05.860767+00:00"
+    },
     "m5radiocontrol": {
       "expires": "2027-01-21T14:00:59.758374+00:00",
       "id": "m5radiocontrol",
@@ -42139,14 +42157,13 @@
       "timestamp": "2026-12-12T14:01:07.316868+00:00"
     },
     "repo-note:blackhole1/passportsim": {
-      "expired_at": "2026-12-28T01:00:59.663417+00:00",
-      "expires": "2026-12-28T01:00:34.210679+00:00",
+      "expires": "2027-01-28T17:01:05.860767+00:00",
       "id": "repo-note:blackhole1/passportsim",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "blackhole1/passportsim",
-      "status": "expired",
-      "timestamp": "2026-11-28T01:00:34.210679+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-29T17:01:05.860767+00:00"
     },
     "repo-note:blackymas/nspanel_ha_blueprint": {
       "expires": "2027-01-18T01:00:59.650418+00:00",
@@ -46115,6 +46132,15 @@
       "repo": "har-in-air/esp32_imu_baro_gps_vario",
       "status": "rejected",
       "timestamp": "2026-12-11T14:00:59.466795+00:00"
+    },
+    "repo-note:har-in-air/esp32c3_bluetooth_audio_vario": {
+      "expires": "2027-01-28T17:01:05.860767+00:00",
+      "id": "repo-note:har-in-air/esp32c3_bluetooth_audio_vario",
+      "pr_ref": null,
+      "reason": "evidence_check: named: the source never names esp32-c3-devkitm-1",
+      "repo": "har-in-air/esp32c3_bluetooth_audio_vario",
+      "status": "rejected",
+      "timestamp": "2026-12-29T17:01:05.860767+00:00"
     },
     "repo-note:hassio-addons/app-tasmoadmin": {
       "expires": "2027-01-28T02:00:59.673931+00:00",
@@ -51259,6 +51285,15 @@
       "status": "rejected",
       "timestamp": "2026-11-30T11:00:33.466797+00:00"
     },
+    "repo-note:nikomalik/esp32-block": {
+      "expires": "2027-01-28T17:01:05.860767+00:00",
+      "id": "repo-note:nikomalik/esp32-block",
+      "pr_ref": null,
+      "reason": "evidence_check: named: the source never names esp32-c3-devkitm-1",
+      "repo": "nikomalik/esp32-block",
+      "status": "rejected",
+      "timestamp": "2026-12-29T17:01:05.860767+00:00"
+    },
     "repo-note:ninedter/defcon-defense": {
       "expires": "2027-01-17T02:01:01.295405+00:00",
       "id": "repo-note:ninedter/defcon-defense",
@@ -52046,6 +52081,15 @@
       "status": "rejected",
       "timestamp": "2026-12-18T16:01:04.873692+00:00"
     },
+    "repo-note:oxynator/free-shelly-ota": {
+      "expires": "2027-01-28T17:01:05.860767+00:00",
+      "id": "repo-note:oxynator/free-shelly-ota",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "oxynator/free-shelly-ota",
+      "status": "rejected",
+      "timestamp": "2026-12-29T17:01:05.860767+00:00"
+    },
     "repo-note:ozcanjames05/waves-torque": {
       "expires": "2027-01-25T12:00:59.665782+00:00",
       "id": "repo-note:ozcanjames05/waves-torque",
@@ -52534,14 +52578,13 @@
       "timestamp": "2026-12-29T00:00:59.858797+00:00"
     },
     "repo-note:pinscope-dev/pinscope-esp": {
-      "expired_at": "2026-12-29T01:00:59.745582+00:00",
-      "expires": "2026-12-29T01:00:33.476885+00:00",
+      "expires": "2027-01-28T17:01:05.860767+00:00",
       "id": "repo-note:pinscope-dev/pinscope-esp",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "pinscope-dev/pinscope-esp",
-      "status": "expired",
-      "timestamp": "2026-11-29T01:00:33.476885+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-29T17:01:05.860767+00:00"
     },
     "repo-note:pirate/led-cube-agent-monitor": {
       "expired_at": "2026-12-29T10:00:59.775157+00:00",
@@ -55890,14 +55933,13 @@
       "timestamp": "2026-12-19T15:00:59.733748+00:00"
     },
     "repo-note:squawki/esp32-cpu-ram-gauges": {
-      "expired_at": "2026-12-28T01:00:59.663417+00:00",
-      "expires": "2026-12-28T01:00:34.210679+00:00",
+      "expires": "2027-01-28T17:01:05.860767+00:00",
       "id": "repo-note:squawki/esp32-cpu-ram-gauges",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "squawki/esp32-cpu-ram-gauges",
-      "status": "expired",
-      "timestamp": "2026-11-28T01:00:34.210679+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-29T17:01:05.860767+00:00"
     },
     "repo-note:squazaryu/tumocompanion": {
       "expires": "2027-01-17T02:01:01.295405+00:00",
@@ -56818,14 +56860,13 @@
       "timestamp": "2026-11-30T23:00:33.877260+00:00"
     },
     "repo-note:tobleminer/blinkekatze-firmware": {
-      "expired_at": "2026-12-29T01:00:59.745582+00:00",
-      "expires": "2026-12-29T01:00:33.476885+00:00",
+      "expires": "2027-01-28T17:01:05.860767+00:00",
       "id": "repo-note:tobleminer/blinkekatze-firmware",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "tobleminer/blinkekatze-firmware",
-      "status": "expired",
-      "timestamp": "2026-11-29T01:00:33.476885+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-29T17:01:05.860767+00:00"
     },
     "repo-note:todd-herbert/heltec-213r-v2": {
       "expires": "2027-02-20T09:00:33.493208+00:00",
@@ -57796,14 +57837,13 @@
       "timestamp": "2026-12-17T18:01:00.425070+00:00"
     },
     "repo-note:weierruisi/intring": {
-      "expired_at": "2026-12-29T01:00:59.745582+00:00",
-      "expires": "2026-12-29T01:00:33.476885+00:00",
+      "expires": "2027-01-28T17:01:05.860767+00:00",
       "id": "repo-note:weierruisi/intring",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "weierruisi/intring",
-      "status": "expired",
-      "timestamp": "2026-11-29T01:00:33.476885+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-29T17:01:05.860767+00:00"
     },
     "repo-note:weilkss/doit-taro-ui": {
       "expires": "2027-01-11T03:00:59.650795+00:00",
@@ -69586,6 +69626,7 @@
     "haqqscripter/esp_cam_io_parl": "repo-note:haqqscripter/esp_cam_io_parl",
     "har-in-air/esp32_auto_water": "esp32-auto-water",
     "har-in-air/esp32_imu_baro_gps_vario": "repo-note:har-in-air/esp32_imu_baro_gps_vario",
+    "har-in-air/esp32c3_bluetooth_audio_vario": "repo-note:har-in-air/esp32c3_bluetooth_audio_vario",
     "hardcore-gamer/cardputeradv-nas-mp3player": "cardputeradv-nas-mp3player",
     "hardcoreerik/orcdial": "orcdial",
     "hardcoreerik/orcsdr": "orcsdr",
@@ -69908,6 +69949,7 @@
     "james-mcshinsky/droid-beacon": "droid-beacon",
     "james-p-d/flipperzeroirplayer": "flipperzeroirplayer",
     "james-p-d/tonegenerator": "tonegenerator",
+    "james986wq/floatingbottle": "floatingbottle",
     "jamescameronmathews/watermeter_sensor_zigbee": "watermeter-sensor-zigbee",
     "jamesdavid/overhead": "overhead",
     "jamestiotio/delight": "delight",
@@ -72305,6 +72347,7 @@
     "niklasbhv/espindmd": "espindmd",
     "niklasjester/camperui": "camperui",
     "nikodem-dev/bruce-esp32-div-v2": "bruce-esp32-div-v2",
+    "nikomalik/esp32-block": "repo-note:nikomalik/esp32-block",
     "nikoniko78/paperweathermain": "paperweathermain",
     "nikpesu/weatherstation": "weatherstation",
     "nikshepdkotian/intelligent-system-for-smart-parking-and-automatic-billing": "intelligent-system-for-smart-parking-and",
@@ -72525,6 +72568,7 @@
     "oxidezap/whatsapp-rust-esp32": "repo-note:oxidezap/whatsapp-rust-esp32",
     "oxocard/oxocard-firmware": "oxocard-firmware",
     "oxoooox/stackchan-remote-sticks3-joystick2": "stackchan-remote-sticks3-joystick2",
+    "oxynator/free-shelly-ota": "repo-note:oxynator/free-shelly-ota",
     "ozancs/klipper-smart-deck": "klipper-smart-deck",
     "ozcanjames05/waves-torque": "repo-note:ozcanjames05/waves-torque",
     "ozinfl/elecrow-3.5-rgb-tft-squareline-example": "elecrow-3-5-rgb-tft-squareline-example",
@@ -73604,6 +73648,7 @@
     "stasartcode/artcode_esp32_lyrat_platformio_arduino_ok": "artcode-esp32-lyrat-platformio-arduino-o",
     "stdstijn/memento": "memento",
     "stedrow/birdnetgo-m5stack-atom-echo-rtsp-mic": "birdnetgo-m5stack-atom-echo-rtsp-mic",
+    "stefcoders/m5puter-phone": "m5puter-phone",
     "stefe2/kyber_installer": "kyber-installer",
     "stefjow/localproof": "localproof",
     "stego-lab/espflash": "repo-note:stego-lab/espflash",
