@@ -2085,6 +2085,15 @@
       "status": "rejected",
       "timestamp": "2026-12-16T23:00:59.678430+00:00"
     },
+    "athlete-intelligence": {
+      "evidence_url": "https://github.com/imranrizkiputranto/athlete-intelligence",
+      "id": "athlete-intelligence",
+      "pr_ref": null,
+      "repo": "imranrizkiputranto/athlete-intelligence",
+      "repo_id": 1474433031,
+      "status": "proposed",
+      "timestamp": "2026-12-29T12:01:00.032893+00:00"
+    },
     "athletix-data": {
       "expires": "2027-01-04T11:00:59.627119+00:00",
       "id": "athletix-data",
@@ -4312,6 +4321,16 @@
       "repo_id": 1268362196,
       "status": "rejected",
       "timestamp": "2026-12-11T11:00:59.446634+00:00"
+    },
+    "budgie-ai": {
+      "expires": "2027-01-28T12:01:00.032893+00:00",
+      "id": "budgie-ai",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 1 forks",
+      "repo": "nishad2m8/budgie_ai",
+      "repo_id": 1515140210,
+      "status": "rejected",
+      "timestamp": "2026-12-29T12:01:00.032893+00:00"
     },
     "bugc": {
       "expires": "2027-01-22T15:00:59.742416+00:00",
@@ -69619,6 +69638,7 @@
     "implferris/iot-book": "repo-note:implferris/iot-book",
     "impulseadventure/guislice": "repo-note:impulseadventure/guislice",
     "impulseadventure/waveshare_ili9486": "repo-note:impulseadventure/waveshare_ili9486",
+    "imranrizkiputranto/athlete-intelligence": "athlete-intelligence",
     "imshentastic/crumble": "repo-note:imshentastic/crumble",
     "imshox/oxotp": "oxotp",
     "imxnoobx/fstick": "fstick",
@@ -72113,6 +72133,7 @@
     "nimbleterminal/tinybubbles": "tinybubbles",
     "nimish-nirmal/esp32-pinout-ui": "esp32-pinout-ui",
     "ninedter/defcon-defense": "repo-note:ninedter/defcon-defense",
+    "nishad2m8/budgie_ai": "budgie-ai",
     "nishad2m8/cardputer-games": "cardputer-games",
     "nishad2m8/geminiputer": "geminiputer",
     "nishad2m8/pdaputer": "pdaputer",

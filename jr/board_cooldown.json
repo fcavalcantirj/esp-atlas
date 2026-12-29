@@ -879,6 +879,32 @@
       "timestamp": "2026-12-28T11:00:59.379139+00:00",
       "url": "https://learn.sparkfun.com/tutorials/esp32-s2-thing-plus-hookup-guide"
     },
+    "sparkfun-thing-plus-esp32-s3": {
+      "board": "sparkfun-thing-plus-esp32-s3",
+      "expires": "2027-01-05T12:01:00.032893+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-29T12:01:00.032893+00:00",
+      "url": null
+    },
+    "um-feathers3": {
+      "board": "um-feathers3",
+      "expires": "2027-01-05T12:01:00.032893+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "field_absent",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-29T12:01:00.032893+00:00",
+      "url": "https://esp32s3.com/feathers3.html"
+    },
     "um-nanos3": {
       "board": "um-nanos3",
       "expires": "2027-01-04T06:01:01.466011+00:00",
