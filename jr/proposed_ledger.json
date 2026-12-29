@@ -4673,11 +4673,11 @@
     },
     "canairio-firmware": {
       "id": "canairio-firmware",
-      "pr_ref": null,
+      "pr_ref": "#3298",
       "repo": "kike-canaries/canairio_firmware",
       "repo_id": 136413087,
       "status": "merged",
-      "timestamp": "2026-12-29T21:00:59.854408+00:00"
+      "timestamp": "2026-12-29T22:00:59.345067+00:00"
     },
     "candy-bricks": {
       "expired_at": "2026-11-08T01:00:55.198528+00:00",
@@ -40503,7 +40503,7 @@
       "timestamp": "2026-12-11T15:01:00.373909+00:00"
     },
     "repo-note:aadhavr/kip_aerocache": {
-      "expired_at": "2026-12-29T21:00:59.854408+00:00",
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T21:00:33.353524+00:00",
       "id": "repo-note:aadhavr/kip_aerocache",
       "pr_ref": null,
@@ -42317,7 +42317,7 @@
       "timestamp": "2026-12-18T09:01:00.054486+00:00"
     },
     "repo-note:bnicholsonnc/wio-terminal-pihole-monitor": {
-      "expired_at": "2026-12-29T21:00:59.854408+00:00",
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T21:00:33.353524+00:00",
       "id": "repo-note:bnicholsonnc/wio-terminal-pihole-monitor",
       "pr_ref": null,
@@ -43439,7 +43439,7 @@
       "timestamp": "2026-11-28T03:00:33.452622+00:00"
     },
     "repo-note:datadruida/datadruida-dev": {
-      "expired_at": "2026-12-29T21:00:59.854408+00:00",
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T21:00:33.353524+00:00",
       "id": "repo-note:datadruida/datadruida-dev",
       "pr_ref": null,
@@ -45260,7 +45260,7 @@
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:fluddel94/inktavla": {
-      "expired_at": "2026-12-29T21:00:59.854408+00:00",
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T21:00:33.353524+00:00",
       "id": "repo-note:fluddel94/inktavla",
       "pr_ref": null,
@@ -46229,12 +46229,13 @@
       "timestamp": "2026-11-22T09:00:33.493208+00:00"
     },
     "repo-note:hecsall/arduino-midi-footswitch": {
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T22:00:33.377527+00:00",
       "id": "repo-note:hecsall/arduino-midi-footswitch",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "hecsall/arduino-midi-footswitch",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:hector6872/awesome-esp32": {
@@ -49914,7 +49915,7 @@
       "timestamp": "2026-12-19T03:00:59.642440+00:00"
     },
     "repo-note:manzolo/wio-terminal-modern-tls": {
-      "expired_at": "2026-12-29T21:00:59.854408+00:00",
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T21:00:33.353524+00:00",
       "id": "repo-note:manzolo/wio-terminal-modern-tls",
       "pr_ref": null,
@@ -52093,7 +52094,7 @@
       "timestamp": "2026-12-23T12:00:59.386295+00:00"
     },
     "repo-note:osrbot/mfi-qspi-forge": {
-      "expired_at": "2026-12-29T21:00:59.854408+00:00",
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T21:00:33.353524+00:00",
       "id": "repo-note:osrbot/mfi-qspi-forge",
       "pr_ref": null,
@@ -52395,7 +52396,7 @@
       "timestamp": "2026-12-28T09:00:59.883454+00:00"
     },
     "repo-note:perhapslove/loci": {
-      "expired_at": "2026-12-29T21:00:59.854408+00:00",
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T21:00:33.353524+00:00",
       "id": "repo-note:perhapslove/loci",
       "pr_ref": null,
@@ -54461,7 +54462,7 @@
       "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:seeed-projects/recamera-2002-cpp-dev": {
-      "expired_at": "2026-12-29T21:00:59.854408+00:00",
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T21:00:33.353524+00:00",
       "id": "repo-note:seeed-projects/recamera-2002-cpp-dev",
       "pr_ref": null,
@@ -54812,7 +54813,7 @@
       "timestamp": "2026-12-26T15:00:59.685362+00:00"
     },
     "repo-note:simonroedig/rememory": {
-      "expired_at": "2026-12-29T21:00:59.854408+00:00",
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T21:00:33.353524+00:00",
       "id": "repo-note:simonroedig/rememory",
       "pr_ref": null,
@@ -55024,12 +55025,13 @@
       "timestamp": "2026-12-18T09:01:00.054486+00:00"
     },
     "repo-note:smittytone/ht16k33-python": {
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T22:00:33.377527+00:00",
       "id": "repo-note:smittytone/ht16k33-python",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "smittytone/ht16k33-python",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sneezegui/sparkminer": {
@@ -55225,12 +55227,13 @@
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sparkfun/bmptoarray": {
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T22:00:33.377527+00:00",
       "id": "repo-note:sparkfun/bmptoarray",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/bmptoarray",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sparkfun/cherry_mx_switch_breakout": {
@@ -55423,12 +55426,13 @@
       "timestamp": "2026-12-26T11:01:00.135339+00:00"
     },
     "repo-note:sparkfun/openlcd": {
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T22:00:33.377527+00:00",
       "id": "repo-note:sparkfun/openlcd",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/openlcd",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sparkfun/pi_servo_hat": {
@@ -55441,12 +55445,13 @@
       "timestamp": "2026-12-05T06:01:00.015391+00:00"
     },
     "repo-note:sparkfun/qwiic_9dof_imu_icm20948_py": {
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T22:00:33.377527+00:00",
       "id": "repo-note:sparkfun/qwiic_9dof_imu_icm20948_py",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/qwiic_9dof_imu_icm20948_py",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sparkfun/qwiic_gps-rtk2": {
@@ -55468,12 +55473,13 @@
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/qwiic_imu_bno080": {
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T22:00:33.377527+00:00",
       "id": "repo-note:sparkfun/qwiic_imu_bno080",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/qwiic_imu_bno080",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sparkfun/qwiic_ir_array_mlx90640": {
@@ -55513,12 +55519,13 @@
       "timestamp": "2026-12-28T13:01:00.173968+00:00"
     },
     "repo-note:sparkfun/qwiic_spectral_sensor_as7265x": {
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T22:00:33.377527+00:00",
       "id": "repo-note:sparkfun/qwiic_spectral_sensor_as7265x",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/qwiic_spectral_sensor_as7265x",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sparkfun/qwiic_spectral_sensor_as726x": {
@@ -55899,21 +55906,23 @@
       "timestamp": "2026-12-05T06:01:00.015391+00:00"
     },
     "repo-note:sparkfun/sunnybuddy": {
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T22:00:33.377527+00:00",
       "id": "repo-note:sparkfun/sunnybuddy",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/sunnybuddy",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sparkfun/thermal_printer": {
+      "expired_at": "2026-12-29T22:00:59.345067+00:00",
       "expires": "2026-12-29T22:00:33.377527+00:00",
       "id": "repo-note:sparkfun/thermal_printer",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'Demo'",
       "repo": "sparkfun/thermal_printer",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sparkfun/usb-c-breakout": {
