@@ -130,6 +130,20 @@
       "timestamp": "2026-12-29T04:00:59.752478+00:00",
       "url": null
     },
+    "adafruit-matrixportal-s3": {
+      "board": "adafruit-matrixportal-s3",
+      "expires": "2027-01-05T13:00:59.669497+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-29T13:00:59.669497+00:00",
+      "url": "https://learn.adafruit.com/adafruit-matrixportal-s3"
+    },
     "adafruit-metro-esp32-s2": {
       "board": "adafruit-metro-esp32-s2",
       "expires": "2027-01-04T17:01:02.135240+00:00",
@@ -160,6 +174,24 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-27T19:01:00.396351+00:00",
       "url": "https://learn.adafruit.com/adafruit-metro-esp32-s3"
+    },
+    "adafruit-pycamera-s3": {
+      "board": "adafruit-pycamera-s3",
+      "expires": "2027-01-05T13:00:59.669497+00:00",
+      "field_reasons": {
+        "images": {
+          "product_page": "no_pattern_match",
+          "vendor": "no_pattern_match"
+        },
+        "usb_serial": {
+          "boards_txt": "no_pattern_match",
+          "manifest": "no_pattern_match",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-29T13:00:59.669497+00:00",
+      "url": "https://learn.adafruit.com/adafruit-memento-camera-board"
     },
     "adafruit-qt-py-esp32": {
       "board": "adafruit-qt-py-esp32",

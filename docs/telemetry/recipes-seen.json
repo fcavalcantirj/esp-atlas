@@ -1,6 +1,7 @@
 {
  "version": 1,
  "recipes": {
+  "adafruit-feather-esp32-c6__athlete-intelligence": "2026-12-29",
   "adafruit-feather-esp32-s3-reverse-tft__deskhog": "2026-12-16",
   "adafruit-feather-esp32-s3-reverse-tft__thermterm": "2026-12-23",
   "adafruit-feather-esp32-s3-tft__nightdriverstrip": "2026-11-10",
