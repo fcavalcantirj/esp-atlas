@@ -313,6 +313,20 @@
       "timestamp": "2026-12-26T06:01:00.350731+00:00",
       "url": "https://wiki.dfrobot.com/dfr0654"
     },
+    "firebeetle-esp32": {
+      "board": "firebeetle-esp32",
+      "expires": "2027-01-05T01:00:59.745582+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent",
+          "wiki_page": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2026-12-29T01:00:59.745582+00:00",
+      "url": "https://wiki.dfrobot.com/dfr0478"
+    },
     "freenove-esp32-wrover": {
       "board": "freenove-esp32-wrover",
       "expires": "2027-01-02T08:00:59.788064+00:00",
@@ -739,24 +753,6 @@
       "timestamp": "2026-12-24T03:01:04.823758+00:00",
       "url": null
     },
-    "sparkfun-esp32-thing": {
-      "board": "sparkfun-esp32-thing",
-      "expires": "2026-12-29T00:01:00.086348+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        },
-        "usb_serial": {
-          "boards_txt": "field_absent",
-          "manifest": "field_absent",
-          "vendor": "no_pattern_match"
-        }
-      },
-      "reason": "nothing-groundable",
-      "timestamp": "2026-12-22T00:01:00.086348+00:00",
-      "url": "https://learn.sparkfun.com/tutorials/esp32-thing-hookup-guide"
-    },
     "sparkfun-thing-plus-esp32-s2-wroom": {
       "board": "sparkfun-thing-plus-esp32-s2-wroom",
       "expires": "2027-01-04T11:00:59.379139+00:00",
@@ -774,19 +770,6 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-28T11:00:59.379139+00:00",
       "url": "https://learn.sparkfun.com/tutorials/esp32-s2-thing-plus-hookup-guide"
-    },
-    "sparkfun-thing-plus-esp32-s3": {
-      "board": "sparkfun-thing-plus-esp32-s3",
-      "expires": "2026-12-29T00:01:00.086348+00:00",
-      "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "doc_unreachable"
-        }
-      },
-      "reason": "doc-unreachable",
-      "timestamp": "2026-12-22T00:01:00.086348+00:00",
-      "url": null
     },
     "um-feathers3": {
       "board": "um-feathers3",
