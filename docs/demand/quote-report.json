@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "complete": true,
  "records": [
   {
@@ -12,20 +12,6 @@
    ],
    "quotes": [
     "OV2640 or OV3660 camera x1 (randomly shipped)"
-   ]
-  },
-  {
-   "record": "data/boards/m5stack/m5atoms3/board.md",
-   "id": "m5atoms3",
-   "urls": [
-    "https://docs.m5stack.com/en/core/AtomS3",
-    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
-    "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/m5stack-atoms3.json",
-    "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/m5stack-atoms3.json",
-    "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/m5stack-atoms3.json"
-   ],
-   "quotes": [
-    "Yellow: G2, White: G1"
    ]
   },
   {
@@ -288,34 +274,14 @@
    "quotes": [
     "*GPIO: Port Input Only"
    ]
-  },
-  {
-   "record": "data/boards/waveshare/waveshare-esp32-s3-rlcd-42/board.md",
-   "id": "waveshare-esp32-s3-rlcd-42",
-   "urls": [
-    "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1",
-    "https://docs.waveshare.com/ESP32-S3-RLCD-4.2",
-    "https://docs.waveshare.com/assets/images/ESP32-S3-RLCD-4.2-IntfIntro-e8c3e55b4a4e70e8df616f3c7682ae6a.webp"
-   ],
-   "quotes": [
-    "RLCD AIoT development board based on ESP32-S3",
-    "Built-in 512KB Static RAM, 384KB ROM, with integrated 16MB Flash and 8MB PSRAM",
-    "4.2inch RLCD, 300 x 400 resolution, features reflective imaging and no backlight required",
-    "black, white",
-    "PCF85063 RTC chip and SHTC3 temperature & humidity sensor",
-    "18650 Lithium Batt holder",
-    "Lithium Batt charging and discharging management circuit",
-    "programmable KEY and BOOT side buttons"
-   ]
   }
  ],
  "counts": {
   "with_quotes": 95,
   "judged": 95,
-  "fail": 10,
-  "inconclusive": 11,
+  "fail": 9,
+  "inconclusive": 10,
   "pages": 446,
-  "pages_read": 413
+  "pages_read": 414
  }
 }
