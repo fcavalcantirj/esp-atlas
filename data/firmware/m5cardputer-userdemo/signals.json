@@ -1,7 +1,7 @@
 {
  "calls": 5,
  "errors": 0,
- "fetched": "2026-12-22",
+ "fetched": "2026-12-29",
  "notes": [],
  "ref": "main",
  "repo": "m5stack/M5Cardputer-UserDemo",
@@ -15,15 +15,15 @@
  "signals": [
   {
    "extra": {
-    "asset": "K132-Adv-Cardputer-Adv-UserDemo-V0.3_0x0.bin",
-    "release": "ADV-V0.3"
+    "asset": "K132-Adv-Cardputer-Adv-UserDemo-V0.4_0x0.bin",
+    "release": "ADV-V0.4"
    },
    "kind": "asset",
    "line": null,
    "rank": 1,
    "soc": null,
    "token": "K132-Adv-Cardputer-Adv-UserDemo_0x0",
-   "url": "https://github.com/m5stack/M5Cardputer-UserDemo/releases/download/ADV-V0.3/K132-Adv-Cardputer-Adv-UserDemo-V0.3_0x0.bin"
+   "url": "https://github.com/m5stack/M5Cardputer-UserDemo/releases/download/ADV-V0.4/K132-Adv-Cardputer-Adv-UserDemo-V0.4_0x0.bin"
   }
  ]
 }
