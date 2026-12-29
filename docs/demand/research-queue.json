@@ -5167,10 +5167,12 @@
   "fix-687b50b56472ef1cd146225b": {
    "term": "quote fix m5cardputer",
    "source": "quote_check",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-29",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3291"
+   ],
    "snapshot": "docs/demand/quote-report.json",
    "quote": {
     "record": "data/boards/m5stack/m5cardputer/board.md",
