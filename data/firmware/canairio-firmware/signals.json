@@ -1,0 +1,336 @@
+{
+ "calls": 9,
+ "errors": 0,
+ "fetched": "2026-12-29",
+ "notes": [],
+ "ref": "master",
+ "repo": "kike-canaries/canairio_firmware",
+ "resolved": {
+  "boards": [
+   "lolin-c3-mini",
+   "lolin-s2-mini",
+   "xiao-esp32c3",
+   "xiao-esp32c6",
+   "xiao-esp32s3"
+  ],
+  "socs": [
+   "esp32-c3",
+   "esp32-s2",
+   "esp32-s3"
+  ],
+  "unresolved": [
+   "esp32-c3-devkitm-1",
+   "esp32-s2-saola-1",
+   "esp32-s3-devkitm-1",
+   "esp32dev",
+   "heltec_wifi_kit_32",
+   "lilygo_t7s3",
+   "lolin32",
+   "ttgo-lora32-v1",
+   "ttgo-t-oi-plus",
+   "ttgo-t7-v14-mini32"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "env": "TTGO_T7",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 83,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-t7-v14-mini32",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L83"
+  },
+  {
+   "extra": {
+    "env": "WEMOSOLED",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 87,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin32",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L87"
+  },
+  {
+   "extra": {
+    "env": "HELTEC",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 92,
+   "rank": 2,
+   "soc": null,
+   "token": "heltec_wifi_kit_32",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L92"
+  },
+  {
+   "extra": {
+    "env": "TTGO_TQ",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 69,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L69"
+  },
+  {
+   "extra": {
+    "env": "ESP32DEVKIT",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 69,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L69"
+  },
+  {
+   "extra": {
+    "env": "ESP32PICOD4",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 69,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L69"
+  },
+  {
+   "extra": {
+    "env": "ESP32WOKWI",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 69,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L69"
+  },
+  {
+   "extra": {
+    "env": "M5ATOM",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 113,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L113"
+  },
+  {
+   "extra": {
+    "env": "M5PICOD4",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 69,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L69"
+  },
+  {
+   "extra": {
+    "env": "M5STICKCPLUS",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 128,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L128"
+  },
+  {
+   "extra": {
+    "env": "TTGO_TDISPLAY",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 128,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32dev",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L128"
+  },
+  {
+   "extra": {
+    "env": "ESP32C3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 158,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L158"
+  },
+  {
+   "extra": {
+    "env": "ESP32C3OIPLUS",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 178,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-t-oi-plus",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L178"
+  },
+  {
+   "extra": {
+    "env": "ESP32C3LOLIN",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 182,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_c3_mini",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L182"
+  },
+  {
+   "extra": {
+    "env": "ESP32C3SEEDX",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 195,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32c3",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L195"
+  },
+  {
+   "extra": {
+    "env": "AG_OPENAIR",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 158,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-c3-devkitm-1",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L158"
+  },
+  {
+   "extra": {
+    "env": "ESP32S2LOLIN",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 222,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_s2_mini",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L222"
+  },
+  {
+   "extra": {
+    "env": "ESP32S2SAOLA",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 230,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s2-saola-1",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L230"
+  },
+  {
+   "extra": {
+    "env": "ESP32S3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 245,
+   "rank": 2,
+   "soc": null,
+   "token": "esp32-s3-devkitm-1",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L245"
+  },
+  {
+   "extra": {
+    "env": "XIAO_S3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 250,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32s3",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L250"
+  },
+  {
+   "extra": {
+    "env": "TTGO_T7S3",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 260,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo_t7s3",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L260"
+  },
+  {
+   "extra": {
+    "env": "TTGO_T7S3_DEBUG",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 271,
+   "rank": 2,
+   "soc": null,
+   "token": "lilygo_t7s3",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L271"
+  },
+  {
+   "extra": {
+    "env": "ESP32C3LOLIN_DEBUG",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 282,
+   "rank": 2,
+   "soc": null,
+   "token": "lolin_c3_mini",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L282"
+  },
+  {
+   "extra": {
+    "env": "XIAO_C6",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 308,
+   "rank": 2,
+   "soc": null,
+   "token": "seeed_xiao_esp32c6",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L308"
+  },
+  {
+   "extra": {
+    "env": "LORADEVKIT",
+    "file": "platformio.ini"
+   },
+   "kind": "platformio",
+   "line": 321,
+   "rank": 2,
+   "soc": null,
+   "token": "ttgo-lora32-v1",
+   "url": "https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L321"
+  }
+ ]
+}

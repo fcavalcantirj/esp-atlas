@@ -19,6 +19,8 @@ popularity:
   as_of: '2026-12-29'
 socs:
 - esp32-c3
+- esp32-s2
+- esp32-s3
 sources:
 - field: '*'
   url: https://github.com/kike-canaries/canairio_firmware
@@ -43,6 +45,12 @@ sources:
   verified: '2026-12-29'
 - field: popularity.editorial_home_as_of
   url: https://canair.io
+  verified: '2026-12-29'
+- field: socs
+  url: https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L230
+  verified: '2026-12-29'
+- field: socs
+  url: https://github.com/kike-canaries/canairio_firmware/blob/master/platformio.ini#L245
   verified: '2026-12-29'
 ---
 
