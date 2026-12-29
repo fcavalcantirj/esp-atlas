@@ -34,8 +34,9 @@ notes:
   emitter, microSD slot, 120mAh internal battery plus 1400mAh base battery; physical
   USB connector type not specified on the official page (omitted) — page lists "USB
   OTG, USB Serial/JTAG" (native ESP32-S3 USB, no separate bridge chip)
-- 'io.gpio_exposed=2 COUNTED: the only user-accessible header is "1 x HY2.0-4P port
-  for connecting and expanding I2C sensors", pinout "Yellow: G2, White: G1" = {1,2}.
+- 'io.gpio_exposed=2 COUNTED: the only user-accessible header is the "HY2.0-4P port
+  for connecting and expanding I2C sensors"; the page''s HY2.0-4P pinout table maps
+  Yellow to G2 and White to G1 (Black GND, Red 5V) = {1,2}.
   Every other pin on the page (mic G46/G43, microSD G12/G14/G40/G39, display G38/G33/G34/G35/G36/G37,
   keyboard matrix G3-G15, speaker/IR G41/G42/G43/G44, boot button G0) is hard-wired
   to an onboard peripheral, not header-exposed. io.gpio_free=2 DERIVED: subtracting
