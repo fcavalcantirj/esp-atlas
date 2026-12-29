@@ -6812,11 +6812,13 @@
    "key": "fix-687b50b56472ef1cd146225b",
    "branch": "jr/research-fix-687b50b56472ef1cd146225b",
    "term": "quote fix m5cardputer",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-29",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3291"
+   ],
    "quote": {
     "record": "data/boards/m5stack/m5cardputer/board.md",
     "id": "m5cardputer",
@@ -6861,7 +6863,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-29",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3291"
   },
   {
    "key": "universe-f55f21e87c6918c5670620f2",
