@@ -5382,13 +5382,14 @@
       "timestamp": "2026-12-15T01:00:59.662961+00:00"
     },
     "cardputer-classicalsde": {
-      "expires": "2026-12-29T15:00:59.892509+00:00",
+      "expires": "2027-01-28T16:00:59.733778+00:00",
       "id": "cardputer-classicalsde",
       "pr_ref": null,
-      "reason": "repo_unresolved: gh: No server is currently available to service your request. Sorry about that. ",
+      "reason": "below_floor: 2 stars / 0 forks",
       "repo": "rooneypinto/cardputer-classicalsde",
+      "repo_id": 1506964555,
       "status": "rejected",
-      "timestamp": "2026-12-22T15:00:59.892509+00:00"
+      "timestamp": "2026-12-29T16:00:59.733778+00:00"
     },
     "cardputer-codex-companion": {
       "expires": "2027-01-14T21:01:00.006192+00:00",
@@ -40557,14 +40558,13 @@
       "timestamp": "2026-12-24T22:00:59.961885+00:00"
     },
     "repo-note:adolanium/hermes-gadget-sdk": {
-      "expired_at": "2026-12-29T03:00:59.937007+00:00",
-      "expires": "2026-12-29T03:00:33.845029+00:00",
+      "expires": "2027-01-28T16:00:59.733778+00:00",
       "id": "repo-note:adolanium/hermes-gadget-sdk",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "adolanium/hermes-gadget-sdk",
-      "status": "expired",
-      "timestamp": "2026-11-29T03:00:33.845029+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-29T16:00:59.733778+00:00"
     },
     "repo-note:adonno/tagreader": {
       "expires": "2027-01-18T01:00:59.650418+00:00",
@@ -42214,14 +42214,13 @@
       "timestamp": "2026-12-19T05:00:59.722644+00:00"
     },
     "repo-note:blueandi/pixelix": {
-      "expired_at": "2026-12-29T04:00:59.752478+00:00",
-      "expires": "2026-12-29T04:00:33.498795+00:00",
+      "expires": "2027-01-28T16:00:59.733778+00:00",
       "id": "repo-note:blueandi/pixelix",
       "pr_ref": null,
       "reason": "ambiguous_board: names lilygo-t-display, lilygo-t-display-s3",
       "repo": "blueandi/pixelix",
-      "status": "expired",
-      "timestamp": "2026-11-29T04:00:33.498795+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-29T16:00:59.733778+00:00"
     },
     "repo-note:blueokanna/hexwallet": {
       "expired_at": "2026-12-28T03:00:59.991958+00:00",
@@ -42555,14 +42554,13 @@
       "timestamp": "2026-12-18T17:00:59.891357+00:00"
     },
     "repo-note:camm2325/microlink": {
-      "expired_at": "2026-12-29T03:00:59.937007+00:00",
-      "expires": "2026-12-29T03:00:33.845029+00:00",
+      "expires": "2027-01-28T16:00:59.733778+00:00",
       "id": "repo-note:camm2325/microlink",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "camm2325/microlink",
-      "status": "expired",
-      "timestamp": "2026-11-29T03:00:33.845029+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-29T16:00:59.733778+00:00"
     },
     "repo-note:canack/huesmith": {
       "expires": "2026-12-31T02:00:34.721518+00:00",
@@ -52463,14 +52461,13 @@
       "timestamp": "2026-11-19T07:00:32.950177+00:00"
     },
     "repo-note:pikastech/pikapython": {
-      "expired_at": "2026-12-29T00:00:59.858797+00:00",
-      "expires": "2026-12-29T00:00:33.266826+00:00",
+      "expires": "2027-01-28T16:00:59.733778+00:00",
       "id": "repo-note:pikastech/pikapython",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "pikastech/pikapython",
-      "status": "expired",
-      "timestamp": "2026-11-29T00:00:33.266826+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-29T16:00:59.733778+00:00"
     },
     "repo-note:pilotak/eth-io": {
       "expired_at": "2026-12-29T11:00:59.780142+00:00",
@@ -53413,14 +53410,13 @@
       "timestamp": "2026-12-18T23:00:59.637658+00:00"
     },
     "repo-note:rmk-rs/rmk": {
-      "expired_at": "2026-12-29T00:00:59.858797+00:00",
-      "expires": "2026-12-29T00:00:33.266826+00:00",
+      "expires": "2027-01-28T16:00:59.733778+00:00",
       "id": "repo-note:rmk-rs/rmk",
       "pr_ref": null,
       "reason": "stopword_name: 'rmk' names a radio, not a firmware",
       "repo": "rmk-rs/rmk",
-      "status": "expired",
-      "timestamp": "2026-11-29T00:00:33.266826+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-29T16:00:59.733778+00:00"
     },
     "repo-note:robertmoro/7colorepaperphotoframe": {
       "expired_at": "2026-12-28T23:00:59.993236+00:00",
@@ -56577,14 +56573,13 @@
       "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "repo-note:thelastoutpostworkshop/gpio_viewer": {
-      "expired_at": "2026-12-29T00:00:59.858797+00:00",
-      "expires": "2026-12-29T00:00:33.266826+00:00",
+      "expires": "2027-01-28T16:00:59.733778+00:00",
       "id": "repo-note:thelastoutpostworkshop/gpio_viewer",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "thelastoutpostworkshop/gpio_viewer",
-      "status": "expired",
-      "timestamp": "2026-11-29T00:00:33.266826+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-29T16:00:59.733778+00:00"
     },
     "repo-note:theminer203/m5mp3": {
       "expires": "2027-01-13T20:00:59.691790+00:00",
