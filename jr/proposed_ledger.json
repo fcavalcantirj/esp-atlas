@@ -1357,6 +1357,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T12:00:59.661357+00:00"
     },
+    "all-seeing-eye": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "all-seeing-eye",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "cjtrowbridge/all-seeing-eye",
+      "repo_id": 1130537507,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
+    },
     "alles": {
       "expires": "2027-01-10T12:00:59.908621+00:00",
       "id": "alles",
@@ -4098,6 +4108,16 @@
       "repo_id": 1448649594,
       "status": "rejected",
       "timestamp": "2026-12-24T07:00:59.821589+00:00"
+    },
+    "bruce-esp32-div-v2": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "bruce-esp32-div-v2",
+      "pr_ref": null,
+      "reason": "below_floor: 19 stars / 1 forks",
+      "repo": "nikodem-dev/bruce-esp32-div-v2",
+      "repo_id": 1318553250,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
     },
     "bruce-firmware-wdgwars": {
       "expired_at": "2026-11-08T00:00:55.177876+00:00",
@@ -9058,6 +9078,16 @@
       "status": "rejected",
       "timestamp": "2026-12-15T11:00:59.797881+00:00"
     },
+    "diy-fido-key": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "diy-fido-key",
+      "pr_ref": null,
+      "reason": "chip_family_mismatch: repo names ['esp32-s3'], but board 'esp32-c3-devkitm-1' is esp32-c3",
+      "repo": "4noha/diy-fido-key",
+      "repo_id": 1430028010,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
+    },
     "diy-tidbyt": {
       "expires": "2027-01-04T02:00:34.977276+00:00",
       "id": "diy-tidbyt",
@@ -10571,6 +10601,16 @@
       "status": "rejected",
       "timestamp": "2026-12-12T17:00:59.654026+00:00"
     },
+    "esp-usbip-bridge": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "esp-usbip-bridge",
+      "pr_ref": null,
+      "reason": "below_floor: 14 stars / 5 forks",
+      "repo": "adafruit/esp-usbip-bridge",
+      "repo_id": 1207223228,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
+    },
     "esp-va-sdk": {
       "expires": "2027-01-19T17:01:00.353030+00:00",
       "id": "esp-va-sdk",
@@ -11405,6 +11445,16 @@
       "repo": "luisllamasbinaburo/esp32-deusexmachina",
       "status": "seen",
       "timestamp": "2026-12-05T13:00:59.783335+00:00"
+    },
+    "esp32-display-panel": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "esp32-display-panel",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "esp-arduino-libs/esp32_display_panel",
+      "repo_id": 693973046,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
     },
     "esp32-display-reader": {
       "expires": "2027-01-15T08:00:59.609747+00:00",
@@ -12296,6 +12346,16 @@
       "status": "seen",
       "timestamp": "2026-12-11T16:00:59.462641+00:00"
     },
+    "esp32-mqtt-keyboard": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "esp32-mqtt-keyboard",
+      "pr_ref": null,
+      "reason": "below_floor: 15 stars / 4 forks",
+      "repo": "omote-community/esp32-mqtt-keyboard",
+      "repo_id": 742513470,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
+    },
     "esp32-mqtt-node": {
       "expires": "2027-01-13T13:01:00.163032+00:00",
       "id": "esp32-mqtt-node",
@@ -12628,13 +12688,14 @@
       "timestamp": "2026-12-17T05:00:59.558655+00:00"
     },
     "esp32-rust-multi-target-template": {
-      "expired_at": "2026-12-27T18:00:59.744683+00:00",
-      "expires": "2026-12-27T18:00:33.572951+00:00",
+      "expires": "2027-01-28T08:01:00.176402+00:00",
       "id": "esp32-rust-multi-target-template",
       "pr_ref": null,
+      "reason": "below_floor: 16 stars / 3 forks",
       "repo": "georgik/esp32-rust-multi-target-template",
-      "status": "expired",
-      "timestamp": "2026-11-27T18:00:33.572951+00:00"
+      "repo_id": 584417932,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
     },
     "esp32-s2-arduino-shape-devkit": {
       "expires": "2027-01-19T03:00:59.747200+00:00",
@@ -12744,6 +12805,16 @@
       "repo_id": 1418461537,
       "status": "rejected",
       "timestamp": "2026-12-12T09:00:59.697452+00:00"
+    },
+    "esp32-s3-otg-kb-io": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "esp32-s3-otg-kb-io",
+      "pr_ref": null,
+      "reason": "below_floor: 12 stars / 3 forks",
+      "repo": "techrelief/esp32-s3-otg-kb-io",
+      "repo_id": 744205228,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
     },
     "esp32-s3-rlcd-4-2": {
       "expires": "2027-01-11T18:01:00.177086+00:00",
@@ -13146,6 +13217,16 @@
       "repo_id": 372043226,
       "status": "rejected",
       "timestamp": "2026-12-05T00:00:56.720639+00:00"
+    },
+    "esp32-usb-print-server": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "esp32-usb-print-server",
+      "pr_ref": null,
+      "reason": "below_floor: 12 stars / 1 forks",
+      "repo": "forchen86/esp32-usb-print-server",
+      "repo_id": 1454809111,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
     },
     "esp32-usb-stick": {
       "expires": "2027-01-15T00:00:59.663304+00:00",
@@ -13733,6 +13814,15 @@
       "repo_id": 1194297294,
       "status": "rejected",
       "timestamp": "2026-12-16T06:01:00.129125+00:00"
+    },
+    "esp32s3-usb-keyboard-to-ble": {
+      "evidence_url": "https://github.com/KoStard/ESP32S3-USB-Keyboard-To-BLE",
+      "id": "esp32s3-usb-keyboard-to-ble",
+      "pr_ref": null,
+      "repo": "kostard/esp32s3-usb-keyboard-to-ble",
+      "repo_id": 1126420735,
+      "status": "proposed",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
     },
     "esp32s31-espclaw": {
       "expires": "2027-01-13T07:01:01.193880+00:00",
@@ -14507,6 +14597,16 @@
       "repo_id": 925580054,
       "status": "rejected",
       "timestamp": "2026-12-17T08:01:00.111928+00:00"
+    },
+    "espusbhost": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "espusbhost",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "tanakamasayuki/espusbhost",
+      "repo_id": 583890559,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
     },
     "espwebdownloader": {
       "expires": "2027-01-04T02:00:34.977276+00:00",
@@ -39033,6 +39133,16 @@
       "status": "rejected",
       "timestamp": "2026-12-05T09:00:59.824021+00:00"
     },
+    "pwnstick-lua": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "pwnstick-lua",
+      "pr_ref": null,
+      "reason": "below_floor: 12 stars / 1 forks",
+      "repo": "rilshrink/pwnstick-lua",
+      "repo_id": 723590001,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
+    },
     "pxd2-github-io": {
       "expires": "2027-01-11T10:00:59.770152+00:00",
       "id": "pxd2-github-io",
@@ -44416,6 +44526,15 @@
       "status": "rejected",
       "timestamp": "2026-12-28T19:01:01.748084+00:00"
     },
+    "repo-note:etere-ai/etere-diy": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "repo-note:etere-ai/etere-diy",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "etere-ai/etere-diy",
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
+    },
     "repo-note:evert-arias/easybutton": {
       "expired_at": "2026-12-29T04:00:59.752478+00:00",
       "expires": "2026-12-29T04:00:33.498795+00:00",
@@ -45288,6 +45407,15 @@
       "repo": "gioblu/pjon",
       "status": "rejected",
       "timestamp": "2026-12-19T15:00:59.733748+00:00"
+    },
+    "repo-note:giovi321/smalltv-mod": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "repo-note:giovi321/smalltv-mod",
+      "pr_ref": null,
+      "reason": "evidence_check: named: the source never names esp8684-devkitm-1",
+      "repo": "giovi321/smalltv-mod",
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
     },
     "repo-note:githubapache2/v2xtend": {
       "expired_at": "2026-12-28T02:01:00.052228+00:00",
@@ -59057,6 +59185,16 @@
       "status": "rejected",
       "timestamp": "2026-12-29T07:00:59.787149+00:00"
     },
+    "rustzx-esp32": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "rustzx-esp32",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "georgik/rustzx-esp32",
+      "repo_id": 426669776,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
+    },
     "ruview": {
       "id": "ruview",
       "pr_ref": null,
@@ -59613,6 +59751,16 @@
       "repo_id": 1023083895,
       "status": "merged",
       "timestamp": "2026-12-17T23:00:59.462952+00:00"
+    },
+    "securekey": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "securekey",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "shubhjaiswal408/securekey",
+      "repo_id": 1268143363,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
     },
     "seed-phrase-checker": {
       "expired_at": "2026-11-07T08:00:55.079521+00:00",
@@ -66576,6 +66724,16 @@
       "status": "rejected",
       "timestamp": "2026-12-05T02:00:34.977276+00:00"
     },
+    "yd-esp32-s3": {
+      "expires": "2027-01-28T08:01:00.176402+00:00",
+      "id": "yd-esp32-s3",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "vcc-gnd/yd-esp32-s3",
+      "repo_id": 594774634,
+      "status": "rejected",
+      "timestamp": "2026-12-29T08:01:00.176402+00:00"
+    },
     "yolo-watchdog": {
       "expires": "2027-01-14T03:01:00.177904+00:00",
       "id": "yolo-watchdog",
@@ -67066,6 +67224,7 @@
     "4hoenix0/frequencygencardputer": "frequencygencardputer",
     "4n6jones-commits/cardputerrokuremote": "cardputerrokuremote",
     "4ngel2769/iot.esp32-temperature-sensor": "iot-esp32-temperature-sensor",
+    "4noha/diy-fido-key": "diy-fido-key",
     "50watt/daum-ble": "daum-ble",
     "5c00byd00/scooby-deck": "scooby-deck",
     "5hubh4m/homespan-thermostat": "homespan-thermostat",
@@ -67166,6 +67325,7 @@
     "adafruit/adafruit_marquee": "adafruit-marquee",
     "adafruit/awesome-feather": "awesome-feather",
     "adafruit/circuitpython": "circuitpython",
+    "adafruit/esp-usbip-bridge": "esp-usbip-bridge",
     "adafruit/prettypins": "prettypins",
     "adafruit/protomq": "protomq",
     "adafruit/wreath-of-khan-2025": "wreath-of-khan-2025",
@@ -67947,6 +68107,7 @@
     "ciniml/serial_wifi_logger": "serial-wifi-logger",
     "circuitsetup/expandable-6-channel-esp32-energy-meter": "expandable-6-channel-esp32-energy-meter",
     "cis-c0/rfsentinel": "rfsentinel",
+    "cjtrowbridge/all-seeing-eye": "all-seeing-eye",
     "clackups/draftling": "draftling",
     "clarkehackworth/dailydesktopdisplaycalendar_inkplate": "dailydesktopdisplaycalendar-inkplate",
     "clarktms/kid-phone": "kid-phone",
@@ -68585,6 +68746,7 @@
     "erwantesti23/operating-system-cardputer": "operating-system-cardputer",
     "erwantesti23/operating-system-code": "operating-system-code",
     "esl/c3card": "c3card",
+    "esp-arduino-libs/esp32_display_panel": "esp32-display-panel",
     "esp-cpp/espp": "espp",
     "esp-rs/book": "repo-note:esp-rs/book",
     "esp-rs/embuild": "repo-note:esp-rs/embuild",
@@ -68636,6 +68798,7 @@
     "estherjk/led-speech-edison": "led-speech-edison",
     "esthermathirapilly-create/guardcap-smart-safety-helmet": "guardcap-smart-safety-helmet",
     "eswarreddyboyi/heart-rate-analyzer": "heart-rate-analyzer",
+    "etere-ai/etere-diy": "repo-note:etere-ai/etere-diy",
     "evert-arias/easybutton": "repo-note:evert-arias/easybutton",
     "everyday3d/esp32-cyd-survival-wiki": "esp32-cyd-survival-wiki",
     "evil-project-team/esp32-c5-j4ck3d": "repo-note:evil-project-team/esp32-c5-j4ck3d",
@@ -68776,6 +68939,7 @@
     "forbes-automotive/speedpulser": "speedpulser",
     "forbes-automotive/speedpulserpro": "speedpulserpro",
     "forbes-automotive/usb2ip": "usb2ip",
+    "forchen86/esp32-usb-print-server": "esp32-usb-print-server",
     "forged-in-feathers-technology/observore": "observore",
     "formulahendry/vscode-iot-utility": "repo-note:formulahendry/vscode-iot-utility",
     "forshaws/cardputer-ntfy": "cardputer-ntfy",
@@ -68914,6 +69078,7 @@
     "georgik/esp32-rust-multi-target-template": "esp32-rust-multi-target-template",
     "georgik/esp32-sdl3-example": "esp32-sdl3-example",
     "georgik/esp32-sdl3-swift-example": "repo-note:georgik/esp32-sdl3-swift-example",
+    "georgik/rustzx-esp32": "rustzx-esp32",
     "gepd/deviot": "repo-note:gepd/deviot",
     "getroastlink/roastlink-ui": "roastlink-ui",
     "gever/ts_boxbot": "ts-boxbot",
@@ -68931,6 +69096,7 @@
     "gilsondev/tokenpulse": "tokenpulse",
     "gin66/fastaccelstepper": "repo-note:gin66/fastaccelstepper",
     "gioblu/pjon": "repo-note:gioblu/pjon",
+    "giovi321/smalltv-mod": "repo-note:giovi321/smalltv-mod",
     "girs1982/cardputer-cc1101-manufactured-": "cardputer-cc1101-manufactured",
     "girs1982/cardputeradv-cc1101-manufactured": "cardputeradv-cc1101-manufactured",
     "girs1982/ganstawificyberpunker": "ganstawificyberpunker",
@@ -69837,6 +70003,7 @@
     "korpijeesus/spotify-diy-thing": "spotify-diy-thing",
     "korrie71/meshwatch": "meshwatch",
     "kostadinosk/crawlbot": "crawlbot",
+    "kostard/esp32s3-usb-keyboard-to-ble": "esp32s3-usb-keyboard-to-ble",
     "kotobuki/io-framework-for-xr": "io-framework-for-xr",
     "kotobuki/meganemouse": "meganemouse",
     "kpetremann/mqtt-exporter": "repo-note:kpetremann/mqtt-exporter",
@@ -71775,6 +71942,7 @@
     "nikk-0712/aquamilk-detect": "aquamilk-detect",
     "niklasbhv/espindmd": "espindmd",
     "niklasjester/camperui": "camperui",
+    "nikodem-dev/bruce-esp32-div-v2": "bruce-esp32-div-v2",
     "nikoniko78/paperweathermain": "paperweathermain",
     "nikpesu/weatherstation": "weatherstation",
     "nikshepdkotian/intelligent-system-for-smart-parking-and-automatic-billing": "intelligent-system-for-smart-parking-and",
@@ -71919,6 +72087,7 @@
     "olxtsyganchuk/module-6.1-lesson-60-rtos-leds": "module-6-1-lesson-60-rtos-leds",
     "omeranha/espkeyboard": "repo-note:omeranha/espkeyboard",
     "omiya-bonsai/m5core2-vbt20-timer": "repo-note:omiya-bonsai/m5core2-vbt20-timer",
+    "omote-community/esp32-mqtt-keyboard": "esp32-mqtt-keyboard",
     "omote-community/omote-firmware": "repo-note:omote-community/omote-firmware",
     "omreps/esp32dash": "repo-note:omreps/esp32dash",
     "omriharel/deej": "repo-note:omriharel/deej",
@@ -72419,6 +72588,7 @@
     "rikerzhu/papercolor-assistant.git": "papercolor-assistant",
     "rikerzhu/stackchan-corep4x-demo": "stackchan-corep4x-demo",
     "rikodev/litescope": "repo-note:rikodev/litescope",
+    "rilshrink/pwnstick-lua": "pwnstick-lua",
     "riltonf/inkplate2-trainplate": "inkplate2-trainplate",
     "rin-ofumi/wisun_arduino": "wisun-arduino",
     "rinc-robotisamerica/awesome-dynamixel": "awesome-dynamixel",
@@ -72754,6 +72924,7 @@
     "shreedharagowda8266/intelligent-system-for-smart-parking-and-automatic-billing": "intelligent-system-for-smart-parking-and",
     "shreya046/adafruit-metro-esp32-s2": "adafruit-metro-esp32-s2",
     "shreyadk24/intelligent-system-for-smart-parking-and-automatic-billing": "intelligent-system-for-smart-parking-and",
+    "shubhjaiswal408/securekey": "securekey",
     "shulcn/torus-bot": "torus-bot",
     "siara-cc/esp32-idf-sqlite3": "repo-note:siara-cc/esp32-idf-sqlite3",
     "siberbaba/siberbaba": "repo-note:siberbaba/siberbaba",
@@ -73161,6 +73332,7 @@
     "takosatou/atoms3_lifegame": "atoms3-lifegame",
     "taligentx/dsckeybusinterface": "repo-note:taligentx/dsckeybusinterface",
     "tamaygz/esp-rollaball-derby": "esp-rollaball-derby",
+    "tanakamasayuki/espusbhost": "espusbhost",
     "tandev282/webflashmochinav": "webflashmochinav",
     "tangeai/mosaico-idea-xiaotai": "repo-note:tangeai/mosaico-idea-xiaotai",
     "tangeai/xiaotai": "xiaotai",
@@ -73208,6 +73380,7 @@
     "technolarp/technolarp.github.io": "technolarp-github-io",
     "technotitans/titanled": "titanled",
     "technyon/nuki_hub": "nuki-hub",
+    "techrelief/esp32-s3-otg-kb-io": "esp32-s3-otg-kb-io",
     "tecsmith/sr01-keyboard-pcb": "sr01-keyboard-pcb",
     "tee6/esp32-h2-matter-button": "repo-note:tee6/esp32-h2-matter-button",
     "teetotum-rs/firmware": "repo-note:teetotum-rs/firmware",
@@ -73563,6 +73736,7 @@
     "vasmarfas/universal-ambient-light": "repo-note:vasmarfas/universal-ambient-light",
     "vbart/meshcoretel-firmware": "repo-note:vbart/meshcoretel-firmware",
     "vc1235-ui/vibe-cardputer": "vibe-cardputer",
+    "vcc-gnd/yd-esp32-s3": "yd-esp32-s3",
     "vcxzvfe/codex-pet-bridge": "repo-note:vcxzvfe/codex-pet-bridge",
     "vdomos/esp32-h2-zigbee-device": "esp32-h2-zigbee-device",
     "vdx-research/helios-engineering-model": "repo-note:vdx-research/helios-engineering-model",
