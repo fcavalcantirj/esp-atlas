@@ -144,3 +144,32 @@ def extract_usb_serial(raw: str) -> str | None:
     if len(named) != 1 or _bridges(_visible(raw)) != named:
         return None
     return _BRIDGE_VALUES.get(named.pop())
+
+
+# a size as the page writes it: two or three numbers, "x" or "×" between, in millimetres ("54.0 × 54.0 × 17.0 mm")
+_NUM = r"(\d+(?:\.\d+)?)"
+_SIZE = rf"{_NUM}\s*[x×]\s*{_NUM}(?:\s*[x×]\s*{_NUM})?\s*mm"
+# the spec table's "Product Size" row, its one value cell holding one size and nothing else (a cell naming two sizes,
+# or a comparison row of several products, is no one board's size)
+_SIZE_ROW_RE = re.compile(rf"<tr>\s*<td>\s*Product Size\s*</td>\s*<td>\s*{_SIZE}\s*</td>\s*</tr>", re.I)
+# the prose some pages add: "The product size is 24.0 x 24.0 x 13.0mm, …"
+_SIZE_PROSE_RE = re.compile(rf"\bproduct size is\s+{_SIZE}\b", re.I)
+_SIZE_MENTION_RE = re.compile(r"\bproduct size\b", re.I)
+
+
+def dimensions_page_candidates(fm: dict) -> list[str]:
+    """The one docs.m5stack.com page the board record cites for the whole record (or its dimensions_mm), or []."""
+    return cited_page(fm, _DOC_PAGE_RE, fields=("*", "dimensions_mm"))
+
+
+def extract_dimensions_mm(raw: str, page_url: str) -> list[float] | None:
+    """[length, width(, height)] in mm as the page's "Product Size" states them; None when any "product size" the page
+    mentions is not one size in millimetres (a cell naming two, a comparison row, inches, no unit) or the page states two
+    different sizes (then which one is the board's would be a guess). "Package Size" is the box: never read."""
+    page = re.sub(r"(?is)<(script|style|header|nav|footer)\b[^>]*>.*?</\1>", " ", raw or "")
+    text = re.sub(r"\s+", " ", _visible(page))
+    stated = [m.groups() for m in _SIZE_ROW_RE.finditer(page)] + [m.groups() for m in _SIZE_PROSE_RE.finditer(text)]
+    if not stated or len(stated) != len(_SIZE_MENTION_RE.findall(text)):
+        return None
+    found = {tuple(float(n) for n in g if n is not None) for g in stated}
+    return list(found.pop()) if len(found) == 1 else None
