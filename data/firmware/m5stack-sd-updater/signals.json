@@ -1,12 +1,13 @@
 {
  "calls": 8,
  "errors": 0,
- "fetched": "2026-12-23",
+ "fetched": "2026-12-30",
  "notes": [],
  "ref": "master",
  "repo": "tobozo/M5Stack-SD-Updater",
  "resolved": {
   "boards": [
+   "esp32-s3-box",
    "m5atom-lite",
    "m5stack-core2",
    "m5stack-cores3",
@@ -51,7 +52,6 @@
    "SdFat,M5GFX,M5Unified",
    "SdFat-test",
    "SdFatUpdater.ino",
-   "esp32s3box",
    "m5stack-core-esp32",
    "odroid_esp32"
   ]
