@@ -34,7 +34,7 @@ notes:
   80dB buzzer, 1.25mm-2P battery connector with onboard charging circuit (battery
   sold separately), PORT.A/PORT.B GPIO expansion
 - 'io.gpio_free=4 DERIVED, not quoted (SPEC-io-power.md §5.3). Vendor pinmap page
-  states the two HY2.0-4P ports: "PORT.A | G13 | G15", "PORT.B | G2 | G1" -- 4 pads
+  states the two HY2.0-4P ports: "PORT.A GND 5V G13 G15", "PORT.B GND 5V G2 G1" -- 4 pads
   total (13, 15, 1, 2), none shared with the I2C/RTC/buzzer/encoder/display/touch
   pins the same page lists elsewhere. Subtracting esp32-s3''s soc.reserved_pins that
   are exposed on those 4 -- none of strapping {0,3,45,46} or usb_flash_tied {19,20,35,36,37}

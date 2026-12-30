@@ -6968,11 +6968,13 @@
    "key": "fix-0670b20bd8f3318dd20c14e7",
    "branch": "jr/research-fix-0670b20bd8f3318dd20c14e7",
    "term": "quote fix m5dial",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-30",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3323"
+   ],
    "quote": {
     "record": "data/boards/m5stack/m5dial/board.md",
     "id": "m5dial",
@@ -7017,7 +7019,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-30",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3323"
   },
   {
    "key": "resolver-a33ba4d618af789b189390cc",
