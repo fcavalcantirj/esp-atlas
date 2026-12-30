@@ -186,7 +186,17 @@ def _board(tmp_path: Path, board_id: str) -> Path:
     path = tmp_path / "data" / "boards" / "lilygo" / board_id / "board.md"
     path.parent.mkdir(parents=True)
     shutil.copy(REPO / "data" / "boards" / "lilygo" / board_id / "board.md", path)
+    _without(path, "download_mode")    # the backfill fills it on the real board: the copy is the board before that
     return path
+
+
+def _without(path: Path, field: str) -> None:
+    """The board as it was before `field` was grounded: the field and its `sources[]` rows removed, the rest kept."""
+    fm, body = board_backfill.parse_frontmatter(path)
+    fm.pop(field, None)
+    fm["sources"] = [s for s in fm.get("sources") or [] if s.get("field") != field]
+    front = yaml.safe_dump(fm, sort_keys=False, default_flow_style=False, allow_unicode=True).strip()
+    path.write_text(f"---\n{front}\n---\n\n{(body or '').strip()}\n", encoding="utf-8")
 
 
 def test_the_board_a_test_copies_lacks_the_field_even_once_the_catalog_holds_it(tmp_path, monkeypatch):
