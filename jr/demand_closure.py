@@ -221,7 +221,6 @@ def _catalog_part_receipt(candidate: dict, validation: dict, pr: dict, *, fetch,
             "forbidden_prior": prior}, ""
 
 
-_RECORD_FILES = ("chip.md", "module.md", "board.md")      # data/socs/<id>/, data/modules/<id>/, data/boards/<brand>/<id>/
 
 
 def _held_before(git, merge_sha, ids: list) -> list:
@@ -232,9 +231,19 @@ def _held_before(git, merge_sha, ids: list) -> list:
     listed = git("ls-tree", "-r", "--name-only", f"{merge_sha}^1", "--", "data/socs", "data/modules", "data/boards")
     if getattr(listed, "returncode", 1) != 0:
         return []
-    held = {parts[-2] for line in (getattr(listed, "stdout", "") or "").splitlines()
-            for parts in [line.strip().split("/")] if len(parts) >= 4 and parts[-1] in _RECORD_FILES}
+    held = {_record_id(line.strip()) for line in (getattr(listed, "stdout", "") or "").splitlines()}
     return [i for i in ids if i in held]
+
+
+def _record_id(path: str) -> str | None:
+    """The part id of a catalog record path, exactly as the catalog loads it (esp_atlas_core.frontmatter
+    DATA_PATTERNS): data/socs/<id>/chip.md, data/modules/<id>/module.md, data/boards/<brand>/<id>/board.md; else None."""
+    parts = path.split("/")
+    if len(parts) == 4 and parts[0] == "data" and (parts[1], parts[3]) in (("socs", "chip.md"), ("modules", "module.md")):
+        return parts[2]
+    if len(parts) == 5 and parts[0] == "data" and parts[1] == "boards" and parts[4] == "board.md":
+        return parts[3]
+    return None
 
 
 def _live_search_receipt(candidate: dict, pr: dict, *, fetch, git, now: datetime) -> tuple[dict | None, str]:

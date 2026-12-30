@@ -194,6 +194,27 @@ def test_a_forbidden_part_the_catalog_held_before_the_merge_is_not_a_sibling():
     assert rw.verify_resolution(candidate(), PR, receipt, NEXT_DAY).status == "delivered"
 
 
+@pytest.mark.parametrize("path", [
+    "data/boards/freenove/examples/freenove-fnk0104a/board.md",     # nested below a brand folder: not a record
+    "data/boards/freenove-fnk0104a/board.md",                      # no brand folder
+    "data/modules/freenove-fnk0104a/board.md",                     # a board file where a module record lives
+    "docs/boards/freenove/freenove-fnk0104a/board.md",             # outside data/
+])
+def test_a_path_that_is_not_the_catalog_record_never_counts_as_held_before(path):
+    fetch = Getter(parts={"freenove-fnk0104a": (200, part_body("freenove-fnk0104a"))})
+    receipt, why = demand_closure.observe(candidate(), PR, {}, mined_revision=None, git=git_holding(path),
+                                          now=NEXT_NOW, fetch=fetch)
+    assert why == "" and receipt["forbidden_prior"] == [] and receipt["forbidden_hits"] == ["freenove-fnk0104a"]
+    assert rw.verify_resolution(candidate(), PR, receipt, NEXT_DAY).status == "pending"
+
+
+@pytest.mark.parametrize("path, part_id", [("data/socs/esp32-c5/chip.md", "esp32-c5"),
+                                           ("data/modules/esp32-wroom-32e/module.md", "esp32-wroom-32e"),
+                                           ("data/boards/doit/esp32-doit-devkit-v1/board.md", "esp32-doit-devkit-v1")])
+def test_each_catalog_record_path_names_its_part(path, part_id):
+    assert demand_closure._record_id(path) == part_id
+
+
 def test_a_forbidden_part_new_since_the_merge_is_still_a_sibling():
     git = git_holding("data/boards/freenove/freenove-fnk0104s/board.md")      # only the expected board held before
     fetch = Getter(parts={"freenove-fnk0104a": (200, part_body("freenove-fnk0104a"))})
