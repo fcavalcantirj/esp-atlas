@@ -41068,12 +41068,13 @@
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
     "repo-note:alexlynd/esp8266-warshipping": {
+      "expired_at": "2026-12-30T13:00:59.709614+00:00",
       "expires": "2026-12-30T13:00:33.727910+00:00",
       "id": "repo-note:alexlynd/esp8266-warshipping",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "alexlynd/esp8266-warshipping",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:alexsantini10/rilevazioni-temperatura-multisistema": {
@@ -42669,12 +42670,13 @@
       "timestamp": "2026-11-29T11:00:33.348608+00:00"
     },
     "repo-note:buybitart/cyclepatrol": {
+      "expired_at": "2026-12-30T13:00:59.709614+00:00",
       "expires": "2026-12-30T13:00:33.727910+00:00",
       "id": "repo-note:buybitart/cyclepatrol",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "buybitart/cyclepatrol",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:bve/openosc": {
@@ -43654,12 +43656,13 @@
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
     "repo-note:datapartyjs/rfparty-xyz": {
+      "expired_at": "2026-12-30T13:00:59.709614+00:00",
       "expires": "2026-12-30T13:00:33.727910+00:00",
       "id": "repo-note:datapartyjs/rfparty-xyz",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "datapartyjs/rfparty-xyz",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:datasith/ai_demos_esp32": {
@@ -43879,12 +43882,13 @@
       "timestamp": "2026-12-24T21:00:59.754900+00:00"
     },
     "repo-note:designer2k2/warpi": {
+      "expired_at": "2026-12-30T13:00:59.709614+00:00",
       "expires": "2026-12-30T13:00:33.727910+00:00",
       "id": "repo-note:designer2k2/warpi",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "designer2k2/warpi",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:designer2k2/xmas-tree": {
@@ -43897,12 +43901,13 @@
       "timestamp": "2026-12-05T09:00:59.824021+00:00"
     },
     "repo-note:devkitty-io/wardriver": {
+      "expired_at": "2026-12-30T13:00:59.709614+00:00",
       "expires": "2026-12-30T13:00:33.727910+00:00",
       "id": "repo-note:devkitty-io/wardriver",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "devkitty-io/wardriver",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:devmicrocore/fos": {
@@ -44421,12 +44426,13 @@
       "timestamp": "2026-12-11T06:00:59.870547+00:00"
     },
     "repo-note:ecoapm/wifisurveyor": {
+      "expired_at": "2026-12-30T13:00:59.709614+00:00",
       "expires": "2026-12-30T13:00:33.727910+00:00",
       "id": "repo-note:ecoapm/wifisurveyor",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ecoapm/wifisurveyor",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:ecoframes-inclusia/inclusia-hub-firmware": {
@@ -52646,12 +52652,13 @@
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:ph4r05/kismet-deauth-wpa2-handshake-plugin": {
+      "expired_at": "2026-12-30T13:00:59.709614+00:00",
       "expires": "2026-12-30T13:00:33.727910+00:00",
       "id": "repo-note:ph4r05/kismet-deauth-wpa2-handshake-plugin",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ph4r05/kismet-deauth-wpa2-handshake-plugin",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:pham-tuan-binh/radio-llm": {
@@ -53572,12 +53579,13 @@
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "repo-note:reynico/arduino-wardriving": {
+      "expired_at": "2026-12-30T13:00:59.709614+00:00",
       "expires": "2026-12-30T13:00:33.727910+00:00",
       "id": "repo-note:reynico/arduino-wardriving",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "reynico/arduino-wardriving",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:rhaidiz/dribble": {
@@ -58851,12 +58859,13 @@
       "timestamp": "2026-12-30T07:01:01.162660+00:00"
     },
     "repo-note:znerox/wifimap": {
+      "expired_at": "2026-12-30T13:00:59.709614+00:00",
       "expires": "2026-12-30T13:00:33.727910+00:00",
       "id": "repo-note:znerox/wifimap",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "znerox/wifimap",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:zocs/eink-quick-flasher": {
