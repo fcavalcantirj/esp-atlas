@@ -40688,12 +40688,13 @@
       "timestamp": "2026-12-01T00:00:37.608937+00:00"
     },
     "repo-note:agharsallah/esp-labs-web": {
+      "expired_at": "2026-12-30T00:00:59.738511+00:00",
       "expires": "2026-12-30T00:00:33.581986+00:00",
       "id": "repo-note:agharsallah/esp-labs-web",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "agharsallah/esp-labs-web",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "repo-note:agittins/bermuda": {
@@ -44090,12 +44091,13 @@
       "timestamp": "2026-12-11T12:00:59.908621+00:00"
     },
     "repo-note:ducalex/retro-go": {
+      "expired_at": "2026-12-30T00:00:59.738511+00:00",
       "expires": "2026-12-30T00:00:33.581986+00:00",
       "id": "repo-note:ducalex/retro-go",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ducalex/retro-go",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "repo-note:dudanov/iot-uni-dongle": {
@@ -44820,12 +44822,13 @@
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "repo-note:espresense/espresense": {
+      "expired_at": "2026-12-30T00:00:59.738511+00:00",
       "expires": "2026-12-30T00:00:33.581986+00:00",
       "id": "repo-note:espresense/espresense",
       "pr_ref": null,
       "reason": "ambiguous_board: names m5atom-lite, m5stick-cplus",
       "repo": "espresense/espresense",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "repo-note:espwortuhr/multilayout-esp-wordclock": {
@@ -46853,12 +46856,13 @@
       "timestamp": "2026-12-19T03:00:59.642440+00:00"
     },
     "repo-note:iandchasse/silkscreen-pcb": {
+      "expired_at": "2026-12-30T00:00:59.738511+00:00",
       "expires": "2026-12-30T00:00:33.581986+00:00",
       "id": "repo-note:iandchasse/silkscreen-pcb",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "iandchasse/silkscreen-pcb",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "repo-note:idontexistvx/pokeuds-gift": {
@@ -54537,12 +54541,13 @@
       "timestamp": "2026-12-27T23:00:59.743705+00:00"
     },
     "repo-note:sepfy/libpeer": {
+      "expired_at": "2026-12-30T00:00:59.738511+00:00",
       "expires": "2026-12-30T00:00:33.581986+00:00",
       "id": "repo-note:sepfy/libpeer",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'Library'",
       "repo": "sepfy/libpeer",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "repo-note:sereinme/hugo.site": {
@@ -56974,12 +56979,13 @@
       "timestamp": "2026-11-17T09:00:32.446822+00:00"
     },
     "repo-note:toitlang/toit": {
+      "expired_at": "2026-12-30T00:00:59.738511+00:00",
       "expires": "2026-12-30T00:00:33.581986+00:00",
       "id": "repo-note:toitlang/toit",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "toitlang/toit",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T00:00:33.581986+00:00"
     },
     "repo-note:tom-23/tasmomanager": {
