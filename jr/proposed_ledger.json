@@ -9971,11 +9971,12 @@
       "timestamp": "2026-12-19T18:00:59.853643+00:00"
     },
     "env-sensor": {
+      "expired_at": "2026-12-30T05:01:00.045095+00:00",
       "expires": "2026-12-30T05:00:34.074263+00:00",
       "id": "env-sensor",
       "pr_ref": null,
       "repo": "remainez/env-sensor",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "envenomator-github-io": {
@@ -18076,11 +18077,12 @@
       "timestamp": "2026-12-14T22:01:00.308389+00:00"
     },
     "huealarm": {
+      "expired_at": "2026-12-30T05:01:00.045095+00:00",
       "expires": "2026-12-30T05:00:34.074263+00:00",
       "id": "huealarm",
       "pr_ref": null,
       "repo": "ard-pri/huealarm",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "hw-dc26-badge": {
@@ -31598,11 +31600,12 @@
       "timestamp": "2026-12-15T09:00:59.987585+00:00"
     },
     "m5stack-co2cheacker": {
+      "expired_at": "2026-12-30T05:01:00.045095+00:00",
       "expires": "2026-12-30T05:00:34.074263+00:00",
       "id": "m5stack-co2cheacker",
       "pr_ref": null,
       "repo": "yukiwith526/m5stack_co2cheacker",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "m5stack-core-uart-buddy": {
@@ -46810,21 +46813,23 @@
       "timestamp": "2026-12-27T19:01:00.396351+00:00"
     },
     "repo-note:hyx0329/ft6336-rs": {
+      "expired_at": "2026-12-30T05:01:00.045095+00:00",
       "expires": "2026-12-30T05:00:34.074263+00:00",
       "id": "repo-note:hyx0329/ft6336-rs",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "hyx0329/ft6336-rs",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "repo-note:hyx0329/ina3221-rs": {
+      "expired_at": "2026-12-30T05:01:00.045095+00:00",
       "expires": "2026-12-30T05:00:34.074263+00:00",
       "id": "repo-note:hyx0329/ina3221-rs",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "hyx0329/ina3221-rs",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "repo-note:hyx0329/mpu6886-rs": {
@@ -46837,12 +46842,13 @@
       "timestamp": "2026-12-28T20:00:59.604675+00:00"
     },
     "repo-note:hyx0329/pcf8563-rs": {
+      "expired_at": "2026-12-30T05:01:00.045095+00:00",
       "expires": "2026-12-30T05:00:34.074263+00:00",
       "id": "repo-note:hyx0329/pcf8563-rs",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "hyx0329/pcf8563-rs",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "repo-note:i-am-engineer/ht-hd01-v2-original-firmware": {
@@ -52331,12 +52337,13 @@
       "timestamp": "2026-12-12T06:01:00.383006+00:00"
     },
     "repo-note:paulschulze1337/m5stack-device-tests": {
+      "expired_at": "2026-12-30T05:01:00.045095+00:00",
       "expires": "2026-12-30T05:00:34.074263+00:00",
       "id": "repo-note:paulschulze1337/m5stack-device-tests",
       "pr_ref": null,
       "reason": "ambiguous_board: names m5stack-core2, m5stick-c",
       "repo": "paulschulze1337/m5stack-device-tests",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "repo-note:paulvha/scd30": {
@@ -64288,11 +64295,12 @@
       "timestamp": "2026-12-16T23:00:59.678430+00:00"
     },
     "tinkertuner": {
+      "expired_at": "2026-12-30T05:01:00.045095+00:00",
       "expires": "2026-12-30T05:00:34.074263+00:00",
       "id": "tinkertuner",
       "pr_ref": null,
       "repo": "matthias-bs/tinkertuner",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "tiny-engineer": {
@@ -65599,11 +65607,12 @@
       "timestamp": "2026-12-15T15:00:59.439353+00:00"
     },
     "vruksh-aiot": {
+      "expired_at": "2026-12-30T05:01:00.045095+00:00",
       "expires": "2026-12-30T05:00:34.074263+00:00",
       "id": "vruksh-aiot",
       "pr_ref": null,
       "repo": "heet434/vruksh.aiot",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-30T05:00:34.074263+00:00"
     },
     "w-midi": {
