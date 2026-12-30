@@ -43,3 +43,7 @@ noted. Never edit their content.
 The 2026-12-20 fixtures `m5stack-core.html` (54.0 × 54.0 × 17.0 mm), `m5stick-c.html` (48.2 x 25.5 x 13.7mm) and
 `m5stick-cplus.html` (48.0 x 24.0 x 13.5mm) state the same spec row. `m5atoms3.html` is a negative too: its prose says
 "The product size is 24.0 x 24.0 x 13.0mm" and its spec row 24.0 x 24.0 x 12.9mm.
+
+`m5stack-fire.board.md` is the catalog record `data/boards/m5stack/m5stack-fire/board.md` frozen as on this branch at
+22748a3d (before any dimensions backfill), the input of the backfill tests: once the tick fills the live record's size it
+would be `complete` and test nothing.

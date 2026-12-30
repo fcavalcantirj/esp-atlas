@@ -744,7 +744,8 @@ def test_m5stack_core2_grounds_getting_started_usb_serial_and_images(tmp_path):
     # 2026-11-26: the page states "USB Chip CP2104/CH9102F (two chip versions ...)" and "Actual shipments
     # include CP2104 and CH9102F chip versions": two chips for one product is ambiguous, so usb_serial is OMITTED
     assert set(entry["written"]) == {"getting_started"}
-    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images"}
+    # dimensions_mm and images: m5stack field sources (the doc page the board cites) the record cites none of → OMITTED
+    assert set(entry["omitted"]) == {"download_mode", "usb_serial", "images", "dimensions_mm"}
     assert entry["partial"] is True
 
     fm, _ = bb.parse_frontmatter(path)
@@ -789,7 +790,7 @@ def test_m5stack_stick_s3_grounds_getting_started_photo_and_manual_download_mode
 
     assert entry["status"] == "backfilled"
     assert entry["written"] == ["download_mode", "getting_started"]
-    assert set(entry["omitted"]) == {"usb_serial", "images"}
+    assert set(entry["omitted"]) == {"usb_serial", "images", "dimensions_mm"}
     fm, _ = bb.parse_frontmatter(path)
     assert fm["getting_started"] == url
     assert "usb_serial" not in fm

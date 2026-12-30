@@ -65,6 +65,7 @@ ROW = "<table><tbody><tr><td>Product Size</td> <td>{}</td></tr></tbody></table>"
     "<tr><td>Product Size</td> <td>54.0 x 54.0mm</td> <td>48.0 x 24.0mm</td></tr>",  # a comparison row
     ROW.format("54.0 x 54.0 x 17.0mm") + ROW.format("48.0 x 24.0 x 13.5mm"),       # two rows, two sizes
     ROW.format("54.0 x 54.0 x 17.0mm") + "<p>See the product size chart.</p>",     # a mention that states no size
+    "<nav><p>The product size is 10.0 x 10.0mm</p></nav><p>A board.</p>",          # site chrome is not the page
 ])
 def test_anything_but_one_stated_product_size_is_omitted(raw):
     assert m5stack.extract_dimensions_mm(raw, "https://docs.m5stack.com/en/core/x") is None
@@ -73,6 +74,15 @@ def test_anything_but_one_stated_product_size_is_omitted(raw):
 def test_the_same_size_stated_twice_is_one_size():
     raw = ROW.format("24.0 x 24.0 x 9.5mm") + "<p>The product size is 24.0 x 24.0 x 9.5mm, small.</p>"
     assert m5stack.extract_dimensions_mm(raw, "https://docs.m5stack.com/en/core/x") == [24.0, 24.0, 9.5]
+
+
+@pytest.mark.parametrize("raw", [
+    ROW.format("54.0 &times; 54.0 &times; 17.0&nbsp;mm"),                         # entities are the text they show
+    '<tr><th>Product Size</th> <td style="x">54.0 x 54.0 x 17.0mm</td></tr>',     # a header cell, an attribute
+    "<p>The product size is 54.0 x 54.0 x 17.0mm.</p>",                           # prose alone
+])
+def test_the_size_is_read_however_the_page_marks_it_up(raw):
+    assert m5stack.extract_dimensions_mm(raw, "https://x") == [54.0, 54.0, 17.0]
 
 
 def test_a_two_dimension_size_keeps_two_values():
@@ -104,9 +114,10 @@ def _fetch(pages: dict):
 
 
 def _board(tmp_path: Path, board_id: str = "m5stack-fire") -> Path:
+    # the record frozen before any size backfill (SOURCES.md): the live one is complete once the tick fills it
     path = tmp_path / "data" / "boards" / "m5stack" / board_id / "board.md"
     path.parent.mkdir(parents=True)
-    shutil.copy(REPO / "data" / "boards" / "m5stack" / board_id / "board.md", path)
+    shutil.copy(FIX / f"{board_id}.board.md", path)
     return path
 
 
