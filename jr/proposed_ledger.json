@@ -42182,12 +42182,13 @@
       "timestamp": "2026-12-28T14:00:59.666971+00:00"
     },
     "repo-note:bitenginetech/bitengine-hub-firmware": {
+      "expired_at": "2026-12-30T02:00:59.996426+00:00",
       "expires": "2026-12-30T02:00:33.462947+00:00",
       "id": "repo-note:bitenginetech/bitengine-hub-firmware",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "bitenginetech/bitengine-hub-firmware",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:bitenginetech/bitengine-hub-hardware": {
@@ -44257,12 +44258,13 @@
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:eberhart441/shadowcast": {
+      "expired_at": "2026-12-30T02:00:59.996426+00:00",
       "expires": "2026-12-30T02:00:33.462947+00:00",
       "id": "repo-note:eberhart441/shadowcast",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "eberhart441/shadowcast",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:echo-devim/esp32-alarm-guard": {
@@ -45331,21 +45333,23 @@
       "timestamp": "2026-12-23T06:01:00.244449+00:00"
     },
     "repo-note:foonerd/evo-esp32": {
+      "expired_at": "2026-12-30T02:00:59.996426+00:00",
       "expires": "2026-12-30T02:00:33.462947+00:00",
       "id": "repo-note:foonerd/evo-esp32",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "foonerd/evo-esp32",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:foonerd/volumio-esp-companion": {
+      "expired_at": "2026-12-30T02:00:59.996426+00:00",
       "expires": "2026-12-30T02:00:33.462947+00:00",
       "id": "repo-note:foonerd/volumio-esp-companion",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "foonerd/volumio-esp-companion",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:forbes-automotive/openhaldex-c6": {
@@ -45998,12 +46002,13 @@
       "timestamp": "2026-11-17T15:00:33.111992+00:00"
     },
     "repo-note:gurvinny/spectre": {
+      "expired_at": "2026-12-30T02:00:59.996426+00:00",
       "expires": "2026-12-30T02:00:33.462947+00:00",
       "id": "repo-note:gurvinny/spectre",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "gurvinny/spectre",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:gusmend571/waves-morphoder": {
@@ -49752,12 +49757,13 @@
       "timestamp": "2026-12-17T23:00:59.462952+00:00"
     },
     "repo-note:m33k-t3ch/m33k-x-source": {
+      "expired_at": "2026-12-30T02:00:59.996426+00:00",
       "expires": "2026-12-30T02:00:33.462947+00:00",
       "id": "repo-note:m33k-t3ch/m33k-x-source",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "m33k-t3ch/m33k-x-source",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:m5ez/m5ez": {
@@ -52464,12 +52470,13 @@
       "timestamp": "2026-11-25T10:00:33.219895+00:00"
     },
     "repo-note:pgodlews/ihandclaw": {
+      "expired_at": "2026-12-30T02:00:59.996426+00:00",
       "expires": "2026-12-30T02:00:33.462947+00:00",
       "id": "repo-note:pgodlews/ihandclaw",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "pgodlews/ihandclaw",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:ph4r05/kismet-deauth-wpa2-handshake-plugin": {
@@ -52922,12 +52929,13 @@
       "timestamp": "2026-12-15T17:00:59.992471+00:00"
     },
     "repo-note:probablytheguy/dronk": {
+      "expired_at": "2026-12-30T02:00:59.996426+00:00",
       "expires": "2026-12-30T02:00:33.462947+00:00",
       "id": "repo-note:probablytheguy/dronk",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "probablytheguy/dronk",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:profi-max/jc8012p4a1_bsp_esp32p4": {
@@ -55071,12 +55079,13 @@
       "timestamp": "2026-12-22T12:00:59.964998+00:00"
     },
     "repo-note:sodavk/ssd1306_oled_risc-v_lp-core": {
+      "expired_at": "2026-12-30T02:00:59.996426+00:00",
       "expires": "2026-12-30T02:00:33.462947+00:00",
       "id": "repo-note:sodavk/ssd1306_oled_risc-v_lp-core",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: GitHub topics match ['esp-idf-component']",
       "repo": "sodavk/ssd1306_oled_risc-v_lp-core",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:sodavk/ssd1312_oled_risc-v_lp-core": {
@@ -58051,12 +58060,13 @@
       "timestamp": "2026-12-29T19:01:00.364451+00:00"
     },
     "repo-note:wirebits/c5deauther": {
+      "expired_at": "2026-12-30T02:00:59.996426+00:00",
       "expires": "2026-12-30T02:00:33.462947+00:00",
       "id": "repo-note:wirebits/c5deauther",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "wirebits/c5deauther",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T02:00:33.462947+00:00"
     },
     "repo-note:wisdoverse/itoy-ota-mogu": {
