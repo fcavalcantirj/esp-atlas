@@ -9343,6 +9343,16 @@
       "status": "rejected",
       "timestamp": "2026-12-15T07:01:00.119569+00:00"
     },
+    "doorking-esp32": {
+      "expires": "2027-01-29T08:01:00.109323+00:00",
+      "id": "doorking-esp32",
+      "pr_ref": null,
+      "reason": "below_floor: 2 stars / 0 forks",
+      "repo": "grantmd/doorking-esp32",
+      "repo_id": 1208051645,
+      "status": "rejected",
+      "timestamp": "2026-12-30T08:01:00.109323+00:00"
+    },
     "dory": {
       "expires": "2027-01-11T17:00:59.654026+00:00",
       "id": "dory",
@@ -26755,12 +26765,13 @@
       "timestamp": "2026-12-16T18:01:00.158235+00:00"
     },
     "launcher-2133094668567965697": {
+      "expired_at": "2026-12-30T08:01:00.109323+00:00",
       "expires": "2026-12-30T08:00:59.771782+00:00",
       "id": "launcher-2133094668567965697",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stackchan contra all levels user:hebian'",
       "repo": "launcher:2133094668567965697",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-23T08:00:59.771782+00:00"
     },
     "launcher-2133386911514226689": {
@@ -35876,11 +35887,12 @@
       "timestamp": "2026-12-15T13:00:59.676055+00:00"
     },
     "nina-pocket-companion": {
+      "expired_at": "2026-12-30T08:01:00.109323+00:00",
       "expires": "2026-12-30T08:00:33.470417+00:00",
       "id": "nina-pocket-companion",
       "pr_ref": null,
       "repo": "lindekai/nina_pocket_companion",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-30T08:00:33.470417+00:00"
     },
     "nir-eye-cam": {
@@ -69735,7 +69747,7 @@
     "gpsx-lab/open-pcb-routing-benchmarks": "open-pcb-routing-benchmarks",
     "gpsx-lab/traceforge": "traceforge",
     "graf17/gasflaschenwaage": "gasflaschenwaage",
-    "grantmd/doorking-esp32": "repo-note:grantmd/doorking-esp32",
+    "grantmd/doorking-esp32": "doorking-esp32",
     "grayhatguy/rtnode-heltecv4": "rtnode-heltecv4",
     "graysonreid2011/esp-now-chat-firmware": "esp-now-chat-firmware",
     "graysonreid2011/stock-trading-simulator-cardputer-adv": "stock-trading-simulator-cardputer-adv",
