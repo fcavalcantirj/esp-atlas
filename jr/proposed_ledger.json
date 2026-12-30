@@ -26974,12 +26974,13 @@
       "timestamp": "2026-12-22T22:00:59.721166+00:00"
     },
     "launcher-2135645879854075906": {
+      "expired_at": "2026-12-30T10:00:59.878183+00:00",
       "expires": "2026-12-30T09:00:59.864271+00:00",
       "id": "launcher-2135645879854075906",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'unit cams3 5mp user user:m5stack'",
       "repo": "launcher:2135645879854075906",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-23T09:00:59.864271+00:00"
     },
     "launcher-2135692536314499074": {
@@ -40440,12 +40441,13 @@
       "timestamp": "2026-12-29T20:00:59.869322+00:00"
     },
     "repo-note:0xjmux/iot_leddriver_hw": {
+      "expired_at": "2026-12-30T10:00:59.878183+00:00",
       "expires": "2026-12-30T10:00:33.509802+00:00",
       "id": "repo-note:0xjmux/iot_leddriver_hw",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'Driver'",
       "repo": "0xjmux/iot_leddriver_hw",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:0xnura/badusb_payloadbuilder": {
@@ -40552,12 +40554,13 @@
       "timestamp": "2026-12-18T16:01:04.873692+00:00"
     },
     "repo-note:62fixolab/printer-tools-app": {
+      "expired_at": "2026-12-30T10:00:59.878183+00:00",
       "expires": "2026-12-30T10:00:33.509802+00:00",
       "id": "repo-note:62fixolab/printer-tools-app",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "62fixolab/printer-tools-app",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:7wp81x/nrsuite-android": {
@@ -41773,12 +41776,13 @@
       "timestamp": "2026-11-18T04:00:31.917403+00:00"
     },
     "repo-note:aurelienchartier29-netizen/tuxrgb": {
+      "expired_at": "2026-12-30T10:00:59.878183+00:00",
       "expires": "2026-12-30T10:00:33.509802+00:00",
       "id": "repo-note:aurelienchartier29-netizen/tuxrgb",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "aurelienchartier29-netizen/tuxrgb",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:aurevoir0216/unveil-panel": {
@@ -42029,12 +42033,13 @@
       "timestamp": "2026-11-17T07:00:32.097367+00:00"
     },
     "repo-note:bax137/klipper-leds": {
+      "expired_at": "2026-12-30T10:00:59.878183+00:00",
       "expires": "2026-12-30T10:00:33.509802+00:00",
       "id": "repo-note:bax137/klipper-leds",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "bax137/klipper-leds",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:bblanchon/arduinojson": {
@@ -48236,12 +48241,13 @@
       "timestamp": "2026-12-11T06:00:59.870547+00:00"
     },
     "repo-note:kfox/c64cast": {
+      "expired_at": "2026-12-30T10:00:59.878183+00:00",
       "expires": "2026-12-30T10:00:33.509802+00:00",
       "id": "repo-note:kfox/c64cast",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "kfox/c64cast",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:kgray44/arduino-egg-incubator": {
@@ -50052,12 +50058,13 @@
       "timestamp": "2026-12-15T12:00:59.742309+00:00"
     },
     "repo-note:marcellieb/musicsync": {
+      "expired_at": "2026-12-30T10:00:59.878183+00:00",
       "expires": "2026-12-30T10:00:33.509802+00:00",
       "id": "repo-note:marcellieb/musicsync",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "marcellieb/musicsync",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:marekwo/mc-webui": {
@@ -54340,12 +54347,13 @@
       "timestamp": "2026-12-14T07:01:01.193880+00:00"
     },
     "repo-note:sascha432/esp8266-kfc-fw": {
+      "expired_at": "2026-12-30T10:00:59.878183+00:00",
       "expires": "2026-12-30T10:00:33.509802+00:00",
       "id": "repo-note:sascha432/esp8266-kfc-fw",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sascha432/esp8266-kfc-fw",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:satsdisco/meshngr": {
@@ -54580,12 +54588,13 @@
       "timestamp": "2026-12-11T11:00:59.446634+00:00"
     },
     "repo-note:sebedard-creator/ambiplex": {
+      "expired_at": "2026-12-30T10:00:59.878183+00:00",
       "expires": "2026-12-30T10:00:33.509802+00:00",
       "id": "repo-note:sebedard-creator/ambiplex",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sebedard-creator/ambiplex",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:seeed-projects/recamera-2002-cpp-dev": {
@@ -56248,12 +56257,13 @@
       "timestamp": "2026-12-29T01:00:59.745582+00:00"
     },
     "repo-note:stanleyondrus/ledboxv3": {
+      "expired_at": "2026-12-30T10:00:59.878183+00:00",
       "expires": "2026-12-30T10:00:33.509802+00:00",
       "id": "repo-note:stanleyondrus/ledboxv3",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "stanleyondrus/ledboxv3",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:stanleyondrus/reterminalem": {
@@ -57611,12 +57621,13 @@
       "timestamp": "2026-12-23T17:01:00.120618+00:00"
     },
     "repo-note:vandalon/ultimatrix": {
+      "expired_at": "2026-12-30T10:00:59.878183+00:00",
       "expires": "2026-12-30T10:00:33.509802+00:00",
       "id": "repo-note:vandalon/ultimatrix",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "vandalon/ultimatrix",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T10:00:33.509802+00:00"
     },
     "repo-note:vansamaevo/xiaoyin-esp32-s3": {
