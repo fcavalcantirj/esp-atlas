@@ -1,8 +1,8 @@
 # esp-atlas lab capture
 # recipe m5cardputer-adv__m5stack-cardputer-sparks board m5cardputer-adv serial 70:AF:09:DF:B4:FC
-# asset https://github.com/KyleBing/m5stack-cardputer-sparks/releases/download/v1.14/sparks-v1.14-merged.bin
-# sha256 ee7d96ccb4276563954a4e68ab737388ca323db0177ecf9aab0b4b2e038d7486
-# run 20261210T235428Z status broken resets 24 capture 30s
+# asset https://github.com/KyleBing/m5stack-cardputer-sparks/releases/download/v1.15/sparks-v1.15-merged.bin
+# sha256 04e33e76e23163fcdd0f6611f333b97bb5479fe468ec6e0dd1ea5db226b7bea8
+# run 20261230T053623Z status broken resets 24 capture 30s
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
 Saved PC:0x400454d5
 SPIWP:0xee
