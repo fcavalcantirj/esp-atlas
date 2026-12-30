@@ -25819,12 +25819,13 @@
       "timestamp": "2026-12-26T09:01:00.087091+00:00"
     },
     "launcher-2126057730358423554": {
+      "expired_at": "2026-12-29T23:01:00.032018+00:00",
       "expires": "2026-12-29T23:00:33.334914+00:00",
       "id": "launcher-2126057730358423554",
       "pr_ref": null,
       "reason": "resolved: ADdevx/AD-Arcade-M5StickCPlus2",
       "repo": "launcher:2126057730358423554",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "launcher-2126149494289248258": {
@@ -31964,12 +31965,13 @@
       "timestamp": "2026-12-14T17:00:59.757632+00:00"
     },
     "m5stackchan": {
+      "expired_at": "2026-12-29T23:01:00.032018+00:00",
       "expires": "2026-12-29T22:00:59.721166+00:00",
       "id": "m5stackchan",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "m5stack/m5stackchan",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-22T22:00:59.721166+00:00"
     },
     "m5stacklogger": {
@@ -32089,12 +32091,13 @@
       "timestamp": "2026-12-15T21:01:00.006192+00:00"
     },
     "m5stick-nemo": {
+      "expired_at": "2026-12-29T23:01:00.032018+00:00",
       "expires": "2026-12-29T22:00:59.721166+00:00",
       "id": "m5stick-nemo",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "n0xa/m5stick-nemo.git",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-22T22:00:59.721166+00:00"
     },
     "m5stick-shark": {
@@ -47710,12 +47713,13 @@
       "timestamp": "2026-12-17T20:00:59.733648+00:00"
     },
     "repo-note:jordanzhaod/atlas-single-can-firmware": {
+      "expired_at": "2026-12-29T23:01:00.032018+00:00",
       "expires": "2026-12-29T23:00:33.334914+00:00",
       "id": "repo-note:jordanzhaod/atlas-single-can-firmware",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "jordanzhaod/atlas-single-can-firmware",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "repo-note:joseba-rodriguez/elver-humanoid": {
@@ -49376,12 +49380,13 @@
       "timestamp": "2026-11-29T10:00:33.431659+00:00"
     },
     "repo-note:loiccoyle/tinyticker": {
+      "expired_at": "2026-12-29T23:01:00.032018+00:00",
       "expires": "2026-12-29T23:00:33.334914+00:00",
       "id": "repo-note:loiccoyle/tinyticker",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "loiccoyle/tinyticker",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "repo-note:loiseaucreatif/datacrow": {
@@ -53130,12 +53135,13 @@
       "timestamp": "2026-12-18T04:00:59.659875+00:00"
     },
     "repo-note:quietsystems5171/waves-renaissance-bass": {
+      "expired_at": "2026-12-29T23:01:00.032018+00:00",
       "expires": "2026-12-29T23:00:33.334914+00:00",
       "id": "repo-note:quietsystems5171/waves-renaissance-bass",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "quietsystems5171/waves-renaissance-bass",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "repo-note:quixotesystems/nostrastic": {
@@ -53374,12 +53380,13 @@
       "timestamp": "2026-12-17T21:01:00.027595+00:00"
     },
     "repo-note:reyesdiego89/waves-cobalt-saphira": {
+      "expired_at": "2026-12-29T23:01:00.032018+00:00",
       "expires": "2026-12-29T23:00:33.334914+00:00",
       "id": "repo-note:reyesdiego89/waves-cobalt-saphira",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "reyesdiego89/waves-cobalt-saphira",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "repo-note:reynico/arduino-wardriving": {
@@ -53483,12 +53490,13 @@
       "timestamp": "2026-12-29T01:00:59.745582+00:00"
     },
     "repo-note:riverblack639/waves-cla-76": {
+      "expired_at": "2026-12-29T23:01:00.032018+00:00",
       "expires": "2026-12-29T23:00:33.334914+00:00",
       "id": "repo-note:riverblack639/waves-cla-76",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "riverblack639/waves-cla-76",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "repo-note:rjwats/esp8266-react": {
@@ -54148,12 +54156,13 @@
       "timestamp": "2026-12-11T13:00:59.839258+00:00"
     },
     "repo-note:sand-whit3-loop/waves-torque": {
+      "expired_at": "2026-12-29T23:01:00.032018+00:00",
       "expires": "2026-12-29T23:00:33.334914+00:00",
       "id": "repo-note:sand-whit3-loop/waves-torque",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sand-whit3-loop/waves-torque",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "repo-note:sandfoxy/claudeonbruce": {
@@ -56918,12 +56927,13 @@
       "timestamp": "2026-12-25T23:01:01.967293+00:00"
     },
     "repo-note:tobenna36/waves-abbey-road": {
+      "expired_at": "2026-12-29T23:01:00.032018+00:00",
       "expires": "2026-12-29T23:00:33.334914+00:00",
       "id": "repo-note:tobenna36/waves-abbey-road",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "tobenna36/waves-abbey-road",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "repo-note:tobiasvandyk/wolfson-wm8960-arduino-teensy-driver": {
@@ -57075,12 +57085,13 @@
       "timestamp": "2026-12-22T12:00:59.964998+00:00"
     },
     "repo-note:treewhiterepo/waves-renaissance-bundle": {
+      "expired_at": "2026-12-29T23:01:00.032018+00:00",
       "expires": "2026-12-29T23:00:33.334914+00:00",
       "id": "repo-note:treewhiterepo/waves-renaissance-bundle",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "treewhiterepo/waves-renaissance-bundle",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-29T23:00:33.334914+00:00"
     },
     "repo-note:trevtron/crowview-cyberdeck": {
