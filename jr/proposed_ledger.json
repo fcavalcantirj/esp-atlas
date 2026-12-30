@@ -55486,12 +55486,13 @@
       "timestamp": "2026-12-05T06:01:00.015391+00:00"
     },
     "repo-note:sparkfun/easy_driver": {
+      "expired_at": "2026-12-30T22:00:59.719617+00:00",
       "expires": "2026-12-30T22:00:34.028492+00:00",
       "id": "repo-note:sparkfun/easy_driver",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "sparkfun/easy_driver",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/esp8266_thing": {
@@ -55594,12 +55595,13 @@
       "timestamp": "2026-12-11T09:00:59.428201+00:00"
     },
     "repo-note:sparkfun/midi-ble-adapter": {
+      "expired_at": "2026-12-30T22:00:59.719617+00:00",
       "expires": "2026-12-30T22:00:34.028492+00:00",
       "id": "repo-note:sparkfun/midi-ble-adapter",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/midi-ble-adapter",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/midi_shield": {
@@ -55621,12 +55623,13 @@
       "timestamp": "2026-12-28T13:01:00.173968+00:00"
     },
     "repo-note:sparkfun/motor_driver-dual_tb6612fng": {
+      "expired_at": "2026-12-30T22:00:59.719617+00:00",
       "expires": "2026-12-30T22:00:34.028492+00:00",
       "id": "repo-note:sparkfun/motor_driver-dual_tb6612fng",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "sparkfun/motor_driver-dual_tb6612fng",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/mp3_player_shield": {
@@ -55639,12 +55642,13 @@
       "timestamp": "2026-12-02T05:00:33.262862+00:00"
     },
     "repo-note:sparkfun/nrf52840_breakout_mdbt50q": {
+      "expired_at": "2026-12-30T22:00:59.719617+00:00",
       "expires": "2026-12-30T22:00:34.028492+00:00",
       "id": "repo-note:sparkfun/nrf52840_breakout_mdbt50q",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/nrf52840_breakout_mdbt50q",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/obd-ii_uart": {
@@ -55695,12 +55699,13 @@
       "timestamp": "2026-12-28T13:01:00.173968+00:00"
     },
     "repo-note:sparkfun/qwiic_i2c_py": {
+      "expired_at": "2026-12-30T22:00:59.719617+00:00",
       "expires": "2026-12-30T22:00:34.028492+00:00",
       "id": "repo-note:sparkfun/qwiic_i2c_py",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/qwiic_i2c_py",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/qwiic_imu_bno080": {
@@ -55760,12 +55765,13 @@
       "timestamp": "2026-11-29T22:00:33.377527+00:00"
     },
     "repo-note:sparkfun/qwiic_spectral_sensor_as726x": {
+      "expired_at": "2026-12-30T22:00:59.719617+00:00",
       "expires": "2026-12-30T22:00:34.028492+00:00",
       "id": "repo-note:sparkfun/qwiic_spectral_sensor_as726x",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sparkfun/qwiic_spectral_sensor_as726x",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/qwiic_ublox_gps_py": {
@@ -55899,12 +55905,13 @@
       "timestamp": "2026-12-12T10:00:59.770152+00:00"
     },
     "repo-note:sparkfun/sparkfun_bio_sensor_hub_library": {
+      "expired_at": "2026-12-30T22:00:59.719617+00:00",
       "expires": "2026-12-30T22:00:34.028492+00:00",
       "id": "repo-note:sparkfun/sparkfun_bio_sensor_hub_library",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "sparkfun/sparkfun_bio_sensor_hub_library",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/sparkfun_can-bus_arduino_library": {
@@ -56119,12 +56126,13 @@
       "timestamp": "2026-11-25T22:00:33.430398+00:00"
     },
     "repo-note:sparkfun/sparkfundmx": {
+      "expired_at": "2026-12-30T22:00:59.719617+00:00",
       "expires": "2026-12-30T22:00:34.028492+00:00",
       "id": "repo-note:sparkfun/sparkfundmx",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "sparkfun/sparkfundmx",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T22:00:34.028492+00:00"
     },
     "repo-note:sparkfun/speed_trap": {
