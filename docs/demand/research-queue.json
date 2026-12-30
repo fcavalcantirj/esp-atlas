@@ -5228,6 +5228,43 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
+  },
+  "fix-0670b20bd8f3318dd20c14e7": {
+   "term": "quote fix m5dial",
+   "source": "quote_check",
+   "status": "validated",
+   "first_seen": "2026-12-30",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/m5stack/m5dial/board.md",
+    "id": "m5dial",
+    "quotes": [
+     "PORT.A | G13 | G15",
+     "PORT.B | G2 | G1"
+    ],
+    "urls": [
+     "https://docs.m5stack.com/en/core/M5Dial",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt"
+    ],
+    "report_date": "2026-12-30"
+   },
+   "validation": {
+    "verified_on": "2026-12-30",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr-demand-executor/fix-0670b20bd8f3318dd20c14e7-2026-12-30",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/M5Dial"
+    ],
+    "expected_ids": [
+     "m5dial"
+    ],
+    "notes": "The M5Dial pinmap table renders as cells; the page text reads 'PORT.A GND 5V G13 G15' and 'PORT.B GND 5V G2 G1'. The quotes now copy that text instead of a pipe-separated row. No value changed.",
+    "identity_verified": true,
+    "term_key": "quote fix m5dial"
+   }
   }
  }
 }
