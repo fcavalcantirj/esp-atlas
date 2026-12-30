@@ -1,10 +1,10 @@
 # esp-atlas lab capture
 # recipe m5cardputer-adv__m5-crystal board m5cardputer-adv serial 70:AF:09:DF:B4:FC
-# asset https://github.com/Dlazder/m5_crystal_firmware/releases/download/v.1.4.1/crystal_firmware_cardputer-adv_v1.4.1.bin
-# sha256 1d3e457b3c8d20a002a97237c165f35c9d71696f382bcf3a13c09ba0e846700f
-# run 20261223T052213Z status broken resets 22 capture 30s
+# asset https://github.com/Dlazder/m5_crystal_firmware/releases/download/v1.4.2/crystal_firmware_cardputer-adv_v1.4.2.bin
+# sha256 b435fa98d72d255d6a491df61c05d797bcd3347f3fb8820ecf8e6f8e87cb61ae
+# run 20261230T053249Z status broken resets 22 capture 30s
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x403ce23a
+Saved PC:0x400451e6
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -12,7 +12,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -20,7 +20,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -28,7 +28,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -36,7 +36,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -44,7 +44,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -52,7 +52,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -60,7 +60,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -68,7 +68,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -76,7 +76,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -84,7 +84,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -92,7 +92,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -100,7 +100,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -108,7 +108,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -116,7 +116,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -124,7 +124,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -132,7 +132,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -140,7 +140,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -148,7 +148,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -156,7 +156,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -164,7 +164,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -172,7 +172,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -182,7 +182,7 @@ entry 0x403c98d0
 
 # --- capture ---
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x403ce215
+Saved PC:0x400450f2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -190,7 +190,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -198,7 +198,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -206,7 +206,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -214,7 +214,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -222,7 +222,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -230,7 +230,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -238,7 +238,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -246,7 +246,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -254,7 +254,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -262,7 +262,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -270,7 +270,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -278,7 +278,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -286,7 +286,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -294,7 +294,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -302,7 +302,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -310,7 +310,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -318,7 +318,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -326,7 +326,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -334,7 +334,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -342,7 +342,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc
@@ -350,7 +350,7 @@ load:0x403c9700,len:0xbd8
 load:0x403cc700,len:0x2a0c
 entry 0x403c98d0
 rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
-Saved PC:0x42178dd6
+Saved PC:0x4217adb2
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce3808,len:0x4bc

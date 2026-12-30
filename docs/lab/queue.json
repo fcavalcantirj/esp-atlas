@@ -40,6 +40,19 @@
    "version": "1.9.1"
   },
   {
+   "asset_name": "crystal_firmware_cardputer-adv_v1.4.2.bin",
+   "asset_url": "https://github.com/Dlazder/m5_crystal_firmware/releases/download/v1.4.2/crystal_firmware_cardputer-adv_v1.4.2.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "m5-crystal",
+   "offset": "0x0",
+   "queued_at": "2026-12-30T05:01:00Z",
+   "recipe": "m5cardputer-adv__m5-crystal",
+   "release": "v1.4.2",
+   "repo": "Dlazder/m5_crystal_firmware",
+   "sha256": "b435fa98d72d255d6a491df61c05d797bcd3347f3fb8820ecf8e6f8e87cb61ae",
+   "version": "v1.4.2"
+  },
+  {
    "asset_name": "Microgroove.bin",
    "asset_url": "https://github.com/matoslav/MicroGroove/releases/download/v1.0.0/Microgroove.bin",
    "board": "m5cardputer-adv",
@@ -51,6 +64,19 @@
    "repo": "matoslav/MicroGroove",
    "sha256": "7af9d85006bbaaf75d79679d5ab865cc13623b24856e893f1270ec8fa2ae6d14",
    "version": "v1.0.0"
+  },
+  {
+   "asset_name": "sparks-v1.15-merged.bin",
+   "asset_url": "https://github.com/KyleBing/m5stack-cardputer-sparks/releases/download/v1.15/sparks-v1.15-merged.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "m5stack-cardputer-sparks",
+   "offset": "0x0",
+   "queued_at": "2026-12-30T05:01:00Z",
+   "recipe": "m5cardputer-adv__m5stack-cardputer-sparks",
+   "release": "v1.15",
+   "repo": "KyleBing/m5stack-cardputer-sparks",
+   "sha256": "04e33e76e23163fcdd0f6611f333b97bb5479fe468ec6e0dd1ea5db226b7bea8",
+   "version": "v1.15"
   },
   {
    "asset_name": "gpsmap_1.0.5.bin",
