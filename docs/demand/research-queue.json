@@ -5267,6 +5267,61 @@
     "identity_verified": true,
     "term_key": "quote fix m5dial"
    }
+  },
+  "resolver-a33ba4d618af789b189390cc": {
+   "term": "resolver m5stack dimensions_mm",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-28",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3324"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "m5stack",
+    "field": "dimensions_mm",
+    "missing": 7,
+    "records": 20,
+    "boards": [
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3-se",
+     "m5stack-fire",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "report_date": "2026-12-28"
+   },
+   "validation": {
+    "verified_on": "2026-12-30",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "dasbrow-coder demand executor, run resolver-a33ba4d618af789b189390cc 2026-12-30",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/fire",
+     "https://docs.m5stack.com/en/core/core2_for_aws",
+     "https://docs.m5stack.com/en/products/sku/K128-SE",
+     "https://docs.m5stack.com/en/core/StickS3",
+     "https://docs.m5stack.com/en/core/basic",
+     "https://docs.m5stack.com/en/core/m5stickc",
+     "https://docs.m5stack.com/en/core/m5stickc_plus",
+     "https://docs.m5stack.com/en/core/CoreS3"
+    ],
+    "expected_ids": [
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3-se",
+     "m5stack-fire",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "notes": "m5stack x dimensions_mm field source: reads the 'Product Size' spec row (never 'Package Size', the box) of the docs.m5stack.com page each board cites for '*'. Omits on a cell naming two sizes (CoreS3: set vs main unit), a comparison row, inches, no unit, or disagreeing statements (AtomS3 prose 13.0mm vs row 12.9mm). Fixture dry-run: core, core-aws, cores3-se, fire, stick-s3 ground on the first run; stick-c and stick-cplus ground usb_serial first and their size on a later run (one cited document per board per run).",
+    "identity_verified": true,
+    "term_key": "resolver m5stack dimensions mm"
+   }
   }
  }
 }
