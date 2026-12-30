@@ -5232,10 +5232,12 @@
   "resolver-a33ba4d618af789b189390cc": {
    "term": "resolver m5stack dimensions_mm",
    "source": "gauge_gap",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-28",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3324"
+   ],
    "snapshot": "docs/demand/resolver-report.json",
    "resolver": {
     "vendor": "m5stack",

@@ -7023,11 +7023,13 @@
    "key": "resolver-a33ba4d618af789b189390cc",
    "branch": "jr/research-resolver-a33ba4d618af789b189390cc",
    "term": "resolver m5stack dimensions_mm",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-30",
    "source": "gauge_gap",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3324"
+   ],
    "resolver": {
     "vendor": "m5stack",
     "field": "dimensions_mm",
@@ -7079,7 +7081,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-12-30"
+   "last_attempt_on": "2026-12-30",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3324"
   }
  ]
 }
