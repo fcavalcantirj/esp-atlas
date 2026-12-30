@@ -5767,13 +5767,14 @@
       "timestamp": "2026-12-14T14:00:59.730685+00:00"
     },
     "cardputer-s8n-synth": {
+      "expired_at": "2026-12-30T03:00:59.743889+00:00",
       "expires": "2026-12-30T03:00:47.121494+00:00",
       "id": "cardputer-s8n-synth",
       "pr_ref": null,
       "reason": "below_floor: 5 stars / 0 forks",
       "repo": "h3llawts/cardputer-s8n-synth",
       "repo_id": 1388160622,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "cardputer-sf2-player": {
@@ -38490,13 +38491,14 @@
       "timestamp": "2026-12-17T19:01:00.676350+00:00"
     },
     "pocketchat": {
+      "expired_at": "2026-12-30T03:00:59.743889+00:00",
       "expires": "2026-12-30T03:00:47.121494+00:00",
       "id": "pocketchat",
       "pr_ref": null,
       "reason": "below_floor: 1 stars / 0 forks",
       "repo": "jacobikson/pocketchat",
       "repo_id": 1476098817,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "pocketlab-sticks3": {
@@ -44148,12 +44150,13 @@
       "timestamp": "2026-12-12T13:00:59.650490+00:00"
     },
     "repo-note:duruofu/esp32-guide": {
+      "expired_at": "2026-12-30T03:00:59.743889+00:00",
       "expires": "2026-12-30T03:00:47.121494+00:00",
       "id": "repo-note:duruofu/esp32-guide",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "duruofu/esp32-guide",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "repo-note:dvucinozd/pajoniiir": {
@@ -45169,12 +45172,13 @@
       "timestamp": "2026-12-12T06:01:00.383006+00:00"
     },
     "repo-note:fishwaldo/esp_ghota": {
+      "expired_at": "2026-12-30T03:00:59.743889+00:00",
       "expires": "2026-12-30T03:00:47.121494+00:00",
       "id": "repo-note:fishwaldo/esp_ghota",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "fishwaldo/esp_ghota",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "repo-note:fl4p/daplink-s3": {
@@ -47283,12 +47287,13 @@
       "timestamp": "2026-11-18T08:00:31.492566+00:00"
     },
     "repo-note:jandelgado/jled": {
+      "expired_at": "2026-12-30T03:00:59.743889+00:00",
       "expires": "2026-12-30T03:00:47.121494+00:00",
       "id": "repo-note:jandelgado/jled",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "jandelgado/jled",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "repo-note:jaqvil/t-displ_js8_mon": {
@@ -47659,12 +47664,13 @@
       "timestamp": "2026-12-18T04:00:59.659875+00:00"
     },
     "repo-note:joltwallet/esp_littlefs": {
+      "expired_at": "2026-12-30T03:00:59.743889+00:00",
       "expires": "2026-12-30T03:00:47.121494+00:00",
       "id": "repo-note:joltwallet/esp_littlefs",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "joltwallet/esp_littlefs",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "repo-note:jon4hz/fztea": {
@@ -50634,12 +50640,13 @@
       "timestamp": "2026-12-28T03:00:59.991958+00:00"
     },
     "repo-note:mirrexagon/nixpkgs-esp-dev": {
+      "expired_at": "2026-12-30T03:00:59.743889+00:00",
       "expires": "2026-12-30T03:00:47.121494+00:00",
       "id": "repo-note:mirrexagon/nixpkgs-esp-dev",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "mirrexagon/nixpkgs-esp-dev",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "repo-note:mirza-am/automatic_speech_door_sensor_simple": {
@@ -51545,21 +51552,23 @@
       "timestamp": "2026-12-14T16:00:59.732032+00:00"
     },
     "repo-note:nopnop2002/esp-idf-ssd1306": {
+      "expired_at": "2026-12-30T03:00:59.743889+00:00",
       "expires": "2026-12-30T03:00:47.121494+00:00",
       "id": "repo-note:nopnop2002/esp-idf-ssd1306",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'Driver'",
       "repo": "nopnop2002/esp-idf-ssd1306",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "repo-note:nopnop2002/esp-idf-st7789": {
+      "expired_at": "2026-12-30T03:00:59.743889+00:00",
       "expires": "2026-12-30T03:00:47.121494+00:00",
       "id": "repo-note:nopnop2002/esp-idf-st7789",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'Driver'",
       "repo": "nopnop2002/esp-idf-st7789",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "repo-note:nopnop2002/esp-idf-sx126x": {
@@ -58626,12 +58635,13 @@
       "timestamp": "2026-12-26T01:00:59.791090+00:00"
     },
     "repo-note:zhiliangma/easyio-lib-for-esp32": {
+      "expired_at": "2026-12-30T03:00:59.743889+00:00",
       "expires": "2026-12-30T03:00:47.121494+00:00",
       "id": "repo-note:zhiliangma/easyio-lib-for-esp32",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'driver'",
       "repo": "zhiliangma/easyio-lib-for-esp32",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "repo-note:zhujisheng/audio-reactive-led-strip": {
@@ -63211,13 +63221,14 @@
       "timestamp": "2026-12-28T15:00:59.773604+00:00"
     },
     "tab5-split-keyboard": {
+      "expired_at": "2026-12-30T03:00:59.743889+00:00",
       "expires": "2026-12-30T03:00:47.121494+00:00",
       "id": "tab5-split-keyboard",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "hhoozzii/tab5-split-keyboard",
       "repo_id": 1466162038,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T03:00:47.121494+00:00"
     },
     "tab5-ssh-client": {
