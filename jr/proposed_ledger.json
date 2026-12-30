@@ -15690,11 +15690,12 @@
       "timestamp": "2026-11-18T13:00:31.999065+00:00"
     },
     "flipperzero-wavehound": {
+      "expired_at": "2026-12-30T18:00:59.995287+00:00",
       "expires": "2026-12-30T18:00:34.223775+00:00",
       "id": "flipperzero-wavehound",
       "pr_ref": null,
       "repo": "matkier/flipperzero-wavehound",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-11-30T18:00:34.223775+00:00"
     },
     "flipperzeroirplayer": {
@@ -42808,12 +42809,13 @@
       "timestamp": "2026-12-27T18:00:59.744683+00:00"
     },
     "repo-note:caseywebb/mayfly": {
+      "expired_at": "2026-12-30T18:00:59.995287+00:00",
       "expires": "2026-12-30T18:00:34.223775+00:00",
       "id": "repo-note:caseywebb/mayfly",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "caseywebb/mayfly",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T18:00:34.223775+00:00"
     },
     "repo-note:castdragon-hub/squachwatch-cyd": {
@@ -46538,12 +46540,13 @@
       "timestamp": "2026-12-18T18:00:59.766560+00:00"
     },
     "repo-note:hggh/window-handle-sensor": {
+      "expired_at": "2026-12-30T18:00:59.995287+00:00",
       "expires": "2026-12-30T18:00:34.223775+00:00",
       "id": "repo-note:hggh/window-handle-sensor",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "hggh/window-handle-sensor",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T18:00:34.223775+00:00"
     },
     "repo-note:high-lab-api1993/waves-abbey-road-rs-124": {
@@ -46704,12 +46707,13 @@
       "timestamp": "2026-11-28T03:00:33.452622+00:00"
     },
     "repo-note:homeaccessorykid/lcm4esp32": {
+      "expired_at": "2026-12-30T18:00:59.995287+00:00",
       "expires": "2026-12-30T18:00:34.223775+00:00",
       "id": "repo-note:homeaccessorykid/lcm4esp32",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "homeaccessorykid/lcm4esp32",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T18:00:34.223775+00:00"
     },
     "repo-note:homespan/homespan": {
@@ -47356,12 +47360,13 @@
       "timestamp": "2026-12-05T02:00:34.977276+00:00"
     },
     "repo-note:ixy05/homespan-garage": {
+      "expired_at": "2026-12-30T18:00:59.995287+00:00",
       "expires": "2026-12-30T18:00:34.223775+00:00",
       "id": "repo-note:ixy05/homespan-garage",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ixy05/homespan-garage",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T18:00:34.223775+00:00"
     },
     "repo-note:iz0kew/weatherstation2meshtastic": {
