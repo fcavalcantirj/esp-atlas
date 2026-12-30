@@ -47810,12 +47810,13 @@
       "timestamp": "2026-12-27T09:00:59.772128+00:00"
     },
     "repo-note:juemian-deng/engram": {
+      "expired_at": "2026-12-30T01:01:00.128809+00:00",
       "expires": "2026-12-30T01:00:33.273603+00:00",
       "id": "repo-note:juemian-deng/engram",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "juemian-deng/engram",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T01:00:33.273603+00:00"
     },
     "repo-note:juliannojungle/gc9a01-overlay": {
@@ -50452,12 +50453,13 @@
       "timestamp": "2026-12-11T00:00:59.863436+00:00"
     },
     "repo-note:miaokingsoft/touchbot-esp32": {
+      "expired_at": "2026-12-30T01:01:00.128809+00:00",
       "expires": "2026-12-30T01:00:33.273603+00:00",
       "id": "repo-note:miaokingsoft/touchbot-esp32",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "miaokingsoft/touchbot-esp32",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T01:00:33.273603+00:00"
     },
     "repo-note:michael-angerer/esp32_ble_ota": {
@@ -53158,12 +53160,13 @@
       "timestamp": "2026-12-27T23:00:59.743705+00:00"
     },
     "repo-note:qyhhhh/bleremotebrideg": {
+      "expired_at": "2026-12-30T01:01:00.128809+00:00",
       "expires": "2026-12-30T01:00:33.273603+00:00",
       "id": "repo-note:qyhhhh/bleremotebrideg",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "qyhhhh/bleremotebrideg",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T01:00:33.273603+00:00"
     },
     "repo-note:raamvz/esp32-coder": {
@@ -54579,12 +54582,13 @@
       "timestamp": "2026-11-14T17:00:55.342931+00:00"
     },
     "repo-note:serialx/eink-qemu": {
+      "expired_at": "2026-12-30T01:01:00.128809+00:00",
       "expires": "2026-12-30T01:00:33.273603+00:00",
       "id": "repo-note:serialx/eink-qemu",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "serialx/eink-qemu",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-11-30T01:00:33.273603+00:00"
     },
     "repo-note:sethleedy/auto-besside-capturer": {
