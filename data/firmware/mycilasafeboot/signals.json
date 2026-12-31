@@ -1,7 +1,7 @@
 {
  "calls": 6,
  "errors": 0,
- "fetched": "2026-12-24",
+ "fetched": "2026-12-31",
  "notes": [],
  "ref": "main",
  "repo": "mathieucarbou/MycilaSafeBoot",
@@ -10,10 +10,13 @@
    "esp32-c3-devkitc-02",
    "esp32-c6-devkitc-1",
    "esp32-s2-saola-1",
+   "esp32-s3-box",
    "esp32-s3-devkitc-1",
    "lolin-s2-mini"
   ],
-  "socs": [],
+  "socs": [
+   "esp32-s3"
+  ],
   "unresolved": [
    "denky_d4",
    "esp32-gateway",
