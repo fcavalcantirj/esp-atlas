@@ -33,8 +33,8 @@ notes:
 - GC0308 camera, dual mic (ES7210), 1W speaker (AW88298), BMI270 IMU, BMM150 mag,
   BM8563 RTC, AXP2101 PMIC, 500mAh battery
 - 'io.gpio_free=6 DERIVED, not quoted (SPEC-io-power.md §5.3). Vendor pinmap page
-  states the three HY2.0-4P ports: "PORT.A | G2 | G1", "PORT.B | G9 | G8", "PORT.C
-  | G17 | G18" -- 6 pads total (1, 2, 8, 9, 17, 18), none shared with the camera/LCD/SD/touch/mic/RTC/IMU
+  states the three HY2.0-4P ports: "PORT.A GND 5V G2 G1", "PORT.B GND 5V G9 G8",
+  "PORT.C GND 5V G17 G18" -- 6 pads total (1, 2, 8, 9, 17, 18), none shared with the camera/LCD/SD/touch/mic/RTC/IMU
   pins the same page lists elsewhere. Subtracting esp32-s3''s soc.reserved_pins that
   are exposed on those 6 -- none of strapping {0,3,45,46} or usb_flash_tied {19,20,35,36,37}
   match -- leaves all 6 free: 6 - 0 = 6. The 40-pin M-Bus header is excluded from
