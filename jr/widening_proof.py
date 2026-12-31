@@ -7,15 +7,17 @@ or a workflow file can never merge by itself (#3250 #3251 #3264 #3312 #3316), so
 gate accepts (plan 2026-12-31-jr-e3-widening):
 
   each candidate (chip, page) is the record writers.merge_socs would write, judged by the gate's own chip_widening on a
-  throwaway git repo holding (the record now, the candidate), every chip's best page before any chip's second; the
-  first page the gate accepts proves its chip, and the proven chips are judged once more together. A chip no page
-  proves is not written: its signal stays in signals.json.
+  throwaway git repo holding (the record now, the candidate), best page first; the first page the gate accepts
+  proves its chip, and two or more proven chips are judged once more together. Every page is examined (no cap that
+  would file an unexamined page as refused): a page that is not a line of the own repo is refused before any read,
+  and the guard's reads are kept for the firmware's check (`_once`), so each further page costs one PlatformIO run,
+  no upstream call. A chip no page proves is not written: its signal stays in signals.json.
 
 Anything the gate cannot read (Unreadable: a fetch failure, no PlatformIO; a transport error or garbled answer; the
 tick budget) widens nothing this tick, fail closed: the next tick tries again. A tree the guard refuses to read
 whole (a symlink, a truncated tree) is the guard's verdict, not a read failure: nothing widened, the signal kept,
 and the firmware waits for its next FRESH_DAYS turn rather than being re-picked every tick. Every read goes through
-the caller's `api` / `raw_bytes`, so the tick charges each call.
+the caller's `api` / `raw_bytes`, so the tick charges each call it makes.
 """
 from __future__ import annotations
 
@@ -28,8 +30,6 @@ from typing import NamedTuple
 
 import writers
 from budget import BudgetExceeded
-
-MAX_CHECKS = 8        # gate runs per firmware per tick: each may fetch the build config and run PlatformIO
 
 _SCRIPTS = str(Path(__file__).resolve().parent.parent / "scripts")
 
@@ -91,31 +91,38 @@ class Proof(NamedTuple):
     unreadable: bool          # the gate could not read upstream (or the budget ran out): retry next tick
 
 
+def _once(read):
+    """`read`, each answer kept for one firmware's check: the guard reads the same tree and files at one pinned commit
+    for every page it judges. A failed read is not kept: it raises, and the check stops."""
+    seen: dict = {}
+
+    def kept(key):
+        if key not in seen:
+            seen[key] = read(key)
+        return seen[key]
+    return kept
+
+
 def _first_accepted(candidates: dict[str, list[str]], refusal) -> tuple[dict, dict]:
-    """({chip: the first page the gate accepts}, {chip: why none did}), at most MAX_CHECKS gate runs, every chip's
-    best page before any chip's second: a chip with many unprovable pages never starves the others."""
+    """({chip: the first page the gate accepts}, {chip: why its best page was refused}), every page examined."""
     proven: dict[str, str] = {}
     unproven = {chip: "no citable signal" for chip, pages in candidates.items() if not pages}
-    checks = 0
-    for rank in range(max(map(len, candidates.values()), default=0)):
-        for chip in sorted(c for c, pages in candidates.items() if c not in proven and rank < len(pages)):
-            if checks >= MAX_CHECKS:
-                unproven.setdefault(chip, f"{MAX_CHECKS} pages checked this tick")
-                continue
-            checks += 1
-            why = refusal([chip], [candidates[chip][rank]])
+    for chip in sorted(candidates):
+        for page in candidates[chip]:
+            why = refusal([chip], [page])
             if why is None:
-                proven[chip] = candidates[chip][rank]
-            else:
-                unproven.setdefault(chip, why)
+                proven[chip] = page
+                break
+            unproven.setdefault(chip, why)
     return proven, unproven
 
 
 def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog: dict, api,
              raw_bytes) -> Proof:
     """The widening of `fmd` the receipt guard accepts, from `candidates` ({added chip: the pages that may prove it,
-    best first}); at most MAX_CHECKS gate runs. A record merge_socs refuses raises RecordRefused (a ValueError)."""
+    best first}), every page examined. A record merge_socs refuses raises RecordRefused (a ValueError)."""
     files: dict = {}      # the guard's per-run cache: one metadata read and one commit per run
+    api, raw_bytes = _once(api), _once(raw_bytes)
     chips, urls, unproven = [], [], {}
     every = ",".join(sorted(candidates))
     try:
@@ -130,7 +137,7 @@ def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog
 
             proven, unproven = _first_accepted(candidates, refusal)
             chips, urls = sorted(proven), [proven[c] for c in sorted(proven)]
-            why = refusal(chips, urls) if chips else None
+            why = refusal(chips, urls) if len(chips) > 1 else None   # one chip: its own check was the verdict
     except RecordRefused:
         raise
     except BudgetExceeded as e:
