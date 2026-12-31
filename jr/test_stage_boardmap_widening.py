@@ -518,3 +518,29 @@ def test_a_degraded_read_that_never_rechecks_the_pending_chip_keeps_its_retry_ma
     assert (root / FMD).read_text() == with_s3
     assert json.loads(sig.read_text()) == marked                         # the pending C6 was never re-checked
     assert sb.select_firmware(root, 1, NOW) == ["seed"]
+
+
+def test_a_derivation_that_spends_the_whole_cap_leaves_no_call_for_the_readme(root, platformio, monkeypatch):
+    """max_calls 30, all of it spent by derive: the README read goes through the same cap, so it is not made (no 31st
+    call), and with the cap spent nothing is widened this tick."""
+    real = sb.derive.derive
+
+    def greedy(owner_repo, *, api, raw, max_calls, today):
+        d = real(owner_repo, api=api, raw=raw, max_calls=max_calls, today=today)
+        for _ in range(max_calls - d["calls"]):
+            api("repos/o/seed")
+        return {**d, "calls": max_calls}
+    monkeypatch.setattr(sb.derive, "derive", greedy)
+    api, raw, raw_bytes = upstream(pio=PIO)
+    reads = []
+
+    def counted(fn):
+        def call(x):
+            reads.append(x)
+            return fn(x)
+        return call
+    r = sb.map_one("seed", root=root, api=counted(api), raw=counted(raw), raw_bytes=counted(raw_bytes), today=TODAY,
+                   max_calls=30)
+    assert len(reads) == 30 and "repos/o/seed/readme" not in reads, reads[30:]
+    _unedited(root, r)
+    assert any("call cap" in n for n in r["notes"]), r["notes"]
