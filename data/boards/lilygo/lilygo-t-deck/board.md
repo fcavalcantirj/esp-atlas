@@ -35,6 +35,10 @@ getting_started: https://lilygo.cc/products/t-deck
 images:
   photo: https://lilygo.cc/cdn/shop/files/LILYGO-T-DECK_2_7fbd52e8-0aea-466e-8407-dee4aca5b381.jpg
   pinout: https://lilygo.cc/cdn/shop/files/LILYGO-T-DECK_6_600x600.jpg
+download_mode:
+  mode: manual
+  steps: Hold the trackball center button (BOOT), then insert USB, then click Upload.
+    After completion, press RST to exit download mode
 sources:
 - field: '*'
   url: https://www.lilygo.cc/products/t-deck
@@ -54,6 +58,9 @@ sources:
 - field: images.pinout
   url: https://lilygo.cc/cdn/shop/files/LILYGO-T-DECK_6_600x600.jpg
   verified: '2026-09-30'
+- field: download_mode
+  url: https://wiki.lilygo.cc/products/t-deck-series/t-deck/
+  verified: '2026-12-31'
 ---
 
 # T-Deck
