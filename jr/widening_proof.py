@@ -21,6 +21,8 @@ the caller's `api` / `raw_bytes`, so the tick charges each call it makes.
 """
 from __future__ import annotations
 
+import contextlib
+import os
 import shutil
 import subprocess
 import sys
@@ -50,6 +52,28 @@ class RecordRefused(ValueError):
     """merge_socs refuses the record itself (not a list, ...): any other ValueError is a garbled upstream answer."""
 
 
+def _scratch_env() -> dict[str, str]:
+    """The environment for a git call on the throwaway repo: no GIT_* variable of the caller (GIT_DIR, GIT_WORK_TREE,
+    GIT_INDEX_FILE, GIT_CONFIG_*, ... would point `add -A` / `commit` at the caller's checkout), no global or system
+    config (a template dir, a hook path)."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    return {**env, "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
+
+
+@contextlib.contextmanager
+def _scratch_process_env():
+    """The process environment as _scratch_env() while the receipt guard runs its own git on the throwaway repo
+    (it inherits os.environ): restored afterwards, whatever happens."""
+    saved = dict(os.environ)
+    os.environ.clear()
+    os.environ.update(_scratch_env())
+    try:
+        yield
+    finally:
+        os.environ.clear()
+        os.environ.update(saved)
+
+
 class _Scratch:
     """A throwaway git repo: the record as it is now at `base`, each candidate one commit on top of it."""
 
@@ -63,8 +87,8 @@ class _Scratch:
 
     def _git(self, *args: str) -> str:
         p = subprocess.run(["git", "-c", "user.name=jr", "-c", "user.email=jr@localhost", "-c", "commit.gpgsign=false",
-                            "-c", "core.hooksPath=/dev/null", *args], cwd=self.repo, capture_output=True, text=True,
-                           timeout=60)
+                            "-c", "core.hooksPath=/dev/null", *args], cwd=self.repo, env=_scratch_env(),
+                           capture_output=True, text=True, timeout=60)
         if p.returncode != 0:
             raise RuntimeError(f"scratch git {args[0]}: {p.stderr.strip()[:200]}")
         return p.stdout
@@ -131,8 +155,10 @@ def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog
             scratch = _Scratch(Path(tmp), fmd)
 
             def refusal(cs: list[str], us: list[str]) -> str | None:
-                ok, why = rg.chip_widening(scratch.repo, scratch.base, scratch.candidate(cs, us, today), scratch.rel,
-                                           catalog=catalog, files=files, api=api, raw_bytes=raw_bytes)
+                head = scratch.candidate(cs, us, today)
+                with _scratch_process_env():
+                    ok, why = rg.chip_widening(scratch.repo, scratch.base, head, scratch.rel, catalog=catalog,
+                                               files=files, api=api, raw_bytes=raw_bytes)
                 return None if ok is not None else why
 
             proven, unproven = _first_accepted(candidates, refusal)
