@@ -67,13 +67,19 @@ def _scratch_env() -> dict[str, str]:
     return {**env, "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
 
 
+REPO_SELECTION = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+                  "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_COMMON_DIR", "GIT_NAMESPACE", "GIT_CEILING_DIRECTORIES",
+                  "GIT_DISCOVERY_ACROSS_FILESYSTEM", "GIT_PREFIX")
+
+
 @contextlib.contextmanager
 def _scratch_process_env():
-    """The process environment as _scratch_env() while the receipt guard runs its own git on the throwaway repo
-    (it inherits os.environ): restored afterwards, whatever happens."""
+    """The process environment without the caller's git repo-selection variables (REPO_SELECTION) while the receipt
+    guard runs its own git on the throwaway repo (it inherits os.environ); PATH, tokens and the rest are kept.
+    Restored afterwards, whatever happens."""
     saved = dict(os.environ)
-    os.environ.clear()
-    os.environ.update(_scratch_env())
+    for name in REPO_SELECTION:
+        os.environ.pop(name, None)
     try:
         yield
     finally:
