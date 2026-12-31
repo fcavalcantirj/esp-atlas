@@ -447,3 +447,22 @@ def test_a_retried_widening_on_fresh_signals_is_selected_again_despite_fresh_day
                                                     ({"CI": "true"}, True, None)])
 def test_without_platformio_only_a_host_with_no_ci_variable_skips_and_ci_fails(environ, have, verdict):
     assert _platformio_verdict(environ, have) == verdict
+
+
+def test_a_degraded_read_that_keeps_the_old_signals_drops_a_stale_retry_mark(root, platformio):
+    """The widening a retry mark waited for succeeds, but some endpoint fails and fewer boards resolve, so the old
+    signals.json is kept: kept without the mark, or the firmware would skip FRESH_DAYS every tick for nothing."""
+    api, raw, raw_bytes = upstream(pio=PIO)
+    sig = root / "data/firmware/seed/signals.json"
+    sig.write_text(json.dumps({"fetched": TODAY, "errors": 0, "signals": [{"kind": "pio", "token": "x", "rank": 1}],
+                               "resolved": {"boards": ["m5cardputer", "m5nanoc6"]}, sb.WIDENING_RETRY: TODAY}))
+
+    def degraded(path):
+        if path.startswith("repos/o/seed/releases"):
+            raise RuntimeError("HTTP 503")
+        return api(path)
+    r = sb.map_one("seed", root=root, api=degraded, raw=raw, raw_bytes=raw_bytes, today=TODAY)
+    assert r["socs_added"] == ["esp32-c6"] and any(n.startswith("degraded read") for n in r["notes"]), r["notes"]
+    kept = json.loads(sig.read_text())
+    assert kept["resolved"]["boards"] == ["m5cardputer", "m5nanoc6"] and sb.WIDENING_RETRY not in kept
+    assert sb.select_firmware(root, 1, NOW) == []
