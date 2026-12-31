@@ -363,6 +363,30 @@ def test_the_callers_git_environment_never_reaches_the_scratch_repo(root, tmp_pa
     assert (proof.chips, proof.urls, proof.unreadable) == (["esp32-c6"], [PIO_LINE], False), proof.notes
 
 
+def test_the_guard_keeps_the_callers_path_and_auth_while_the_scratch_env_holds(root, tmp_path, platformio,
+                                                                              monkeypatch):
+    """Only the git repo-selection variables are dropped for the guard: git found only through the caller's PATH,
+    and the caller's token, still reach the guard's run, so a valid PlatformIO line still widens."""
+    import widening_proof
+    bindir, nowhere = tmp_path / "bin", tmp_path / "nowhere"
+    bindir.mkdir()
+    nowhere.mkdir()
+    (bindir / "git").symlink_to(shutil.which("git"))
+    monkeypatch.setattr(os, "defpath", str(nowhere))                  # git is not on the default search path
+    monkeypatch.setenv("PATH", str(bindir))
+    monkeypatch.setenv("GITHUB_TOKEN", "caller-token")
+    api, _, raw_bytes = upstream(pio=PIO)
+    tokens = []
+
+    def authed(path):
+        tokens.append(os.environ.get("GITHUB_TOKEN"))
+        return api(path)
+    proof = widening_proof.provable(root / FMD, {"esp32-c6": [PIO_LINE]}, TODAY,
+                                    catalog=board_alias.atlas_boards(root), api=authed, raw_bytes=raw_bytes)
+    assert (proof.chips, proof.urls, proof.unreadable) == (["esp32-c6"], [PIO_LINE], False), proof.notes
+    assert tokens and set(tokens) == {"caller-token"}
+
+
 @pytest.mark.parametrize("spare", [0, 1], ids=["cap-spent-before-the-check", "cap-spent-mid-check"])
 def test_the_widening_check_is_held_to_the_firmwares_call_cap(root, platformio, monkeypatch, spare):
     """map_one's max_calls caps every read made for one firmware, the widening check's included: with the cap spent
