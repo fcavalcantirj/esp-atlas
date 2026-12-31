@@ -157,8 +157,8 @@ def _soc_proof_urls(soc: str, res: dict, refused: set[str], board_soc) -> list[s
 
 class _CallCap:
     """Every read map_one makes for one firmware, against its max_calls: derive stops itself at its share
-    (`counted`), the socs widening check is refused any read past the cap (`capped`: widening_proof.CallCapSpent,
-    nothing widened, retried at the next FRESH_DAYS turn)."""
+    (`counted`), the README and the socs widening check are refused any read past the cap (`capped`:
+    widening_proof.CallCapSpent; no README, nothing widened, retried at the next FRESH_DAYS turn)."""
 
     def __init__(self, max_calls: int):
         self.max_calls, self.n = max_calls, 0
@@ -188,7 +188,7 @@ def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False
     every read made for this firmware: derive's (at most DERIVE_CALLS of them), the README's and the widening
     check's (_CallCap)."""
     calls = _CallCap(max_calls)
-    proof_api, proof_bytes = calls.capped(api), calls.capped(raw_bytes or widening_proof.default_raw_bytes)
+    capped_api, capped_bytes = calls.capped(api), calls.capped(raw_bytes or widening_proof.default_raw_bytes)
     api, raw = calls.counted(api), calls.counted(raw)
     fmd = root / "data" / "firmware" / fid / "firmware.md"
     fm = tools._frontmatter(fmd)
@@ -217,9 +217,9 @@ def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False
         if picks:
             out["notes"].append(f"retraction deferred: {len(picks)} recipe(s), {retract_limit} left this tick")
         picks = []
-    evidence = cap.evidence(owner_repo, cap.readme(owner_repo)) if res["boards"] else None
-    prove = lambda cands: widening_proof.provable(fmd, cands, today, catalog=catalog, api=proof_api,  # noqa: E731
-                                                  raw_bytes=proof_bytes)
+    evidence = cap.evidence(owner_repo, cap.readme(owner_repo, api=capped_api)) if res["boards"] else None
+    prove = lambda cands: widening_proof.provable(fmd, cands, today, catalog=catalog, api=capped_api,  # noqa: E731
+                                                  raw_bytes=capped_bytes)
     if dry_run:
         out["would_retract"] = [p["recipe"] for p in picks]
         return _would_map(out, fid, fm, res, root=root, board_soc=board_soc, fmd=fmd, sig_path=sig_path, old=old,

@@ -240,10 +240,11 @@ class Capture:
         self.raw_answers[url] = out
         return out
 
-    def readme(self, owner_repo: str) -> str:
+    def readme(self, owner_repo: str, api=None) -> str:
+        """The README through `api` (default: derive's own); any failure, a spent call cap included, reads as none."""
         import base64
         try:
-            doc = self._api(f"repos/{owner_repo}/readme")
+            doc = (api or self._api)(f"repos/{owner_repo}/readme")
             return base64.b64decode(doc.get("content") or "").decode("utf-8", "ignore") if isinstance(doc, dict) else ""
         except Exception:  # noqa: BLE001 — no README is evidence of nothing, never an error
             return ""
