@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -54,6 +55,10 @@ BIN_HOSTS = frozenset({"github.com", "objects.githubusercontent.com", "release-a
 SCHEMA = REPO / "schema" / "recipe.schema.json"
 CAPTURE_SEPARATOR = verdict.CAPTURE_SEPARATOR
 HEADER_LINES = 5                  # jr/lab/run.py `_write`: the lab's fixed lines before any capture
+# each of those lines, as `_write` prints it: only lines that are all of these are dropped before the re-judgment
+HEADER = tuple(re.compile(rx) for rx in (r"# esp-atlas lab capture", r"# recipe \S+ board \S+ serial \S+",
+                                         r"# asset \S+", r"# sha256 [0-9a-f]{64}",
+                                         r"# run \S+ status \S+ resets \d+ capture \d+s"))
 STATUS_OF = {verdict.BOOTS: "boots", verdict.BROKEN_SIGNAL: "broken"}
 COMPOSED_LINE = "# composed parking {url} sha256 {sha} slot {slot:#x} size {size:#x} composed_sha256 {composed}"
 
@@ -213,6 +218,8 @@ def verify_tested(head: dict, *, boards: dict, fetch) -> dict:
             or f"# sha256 {t['sha256']}" not in header:
         return {"id": rid, "result": FAIL, "problems": ["log: it does not name this recipe, board and sha256"]}
     sections = [s.split("\n") for s in log.split(CAPTURE_SEPARATOR)]
+    if len(sections[0]) < HEADER_LINES or not all(rx.fullmatch(ln) for rx, ln in zip(HEADER, sections[0])):
+        return {"id": rid, "result": FAIL, "problems": [f"log: its first {HEADER_LINES} lines are not the lab's header"]}
     first = sections[0][HEADER_LINES:]
     if composed_line is not None:
         if first[:1] != [composed_line]:

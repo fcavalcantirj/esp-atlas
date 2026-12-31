@@ -8,7 +8,8 @@
   inconclusive   anything else (silence, a panic without a loop, too little output, a required marker missing).
 
 `boots` means booted, never "works". A capture jr/lab/run.py capped declares the `rst:` lines it cut on one line
-(`cut_line`, right after its truncation marker); `judge` counts them, so a capped capture's resets are the board's.
+(`cut_line`, right after its truncation marker); `judge` counts them, so a capped capture's resets are the board's,
+and never counts the marker or that line as app output.
 
 A composed Launcher app (SPEC-coverage-verification.md, amendment 2026-12-14) may take the USB port over and print
 nothing on the lab's serial port. For it, when the capture alone is inconclusive and shows no panic, the USB lines the
@@ -33,6 +34,9 @@ IMAGE_ERRORS = ("invalid magic byte", "No bootable app", "is not bootable", "Che
                 "invalid header")
 MIN_APP_CHARS = 16
 CUT_RESETS = re.compile(r"(?m)^\[rst: lines cut by the lab: (\d+)\]$")
+TRUNCATED = "\n[truncated by the lab]\n"
+# the lab's own lines in a capped capture (its marker and its cut count): never the app's output after the bootloader
+LAB_CUT = re.compile(re.escape(TRUNCATED) + r"(?:\[rst: lines cut by the lab: \d+\](?:\n|\Z))?")
 
 
 def cut_line(n: int) -> str:
@@ -51,7 +55,7 @@ def judge(text: str, *, boot_marker: str | None = None, require_marker: bool = F
     if panics:
         return {"verdict": INCONCLUSIVE, "resets": resets, "reasons": [f"panic: {p}" for p in panics]}
     entries = list(ENTRY.finditer(text))
-    after = text[entries[-1].end():].strip() if entries else ""
+    after = LAB_CUT.sub("", text[entries[-1].end():]).strip() if entries else ""
     marker_seen = bool(boot_marker) and boot_marker in after
     if require_marker and not marker_seen:
         return {"verdict": INCONCLUSIVE, "resets": resets, "reasons": [f"boot marker {boot_marker!r} not seen"]}

@@ -203,8 +203,8 @@ refused `app_only` for that reason. This section says how the lab tests them wit
   its parking image") has its parking image written back by the stranded canary: the reset ladder, the flash, the
   capture. The canary does this only after the backup and parking-image checks pass, then judges the canary as usual.
   It flashes at most once an hour per board (`restore_tried` in the runner's state, stamped when the restore is
-  tried and rounded up to the second),
-  which bounds flash wear at a 15-minute pass. A board stranded for any other reason keeps the reset-and-capture
+  tried, renewed as the parking flash starts and once it returns, and rounded up to the second, so the hour counts
+  from the last write), which bounds flash wear at a 15-minute pass. A board stranded for any other reason keeps the reset-and-capture
   canary and is never flashed by it.
 - **Residue, stated plainly.** An app that disables the USB-Serial/JTAG and ignores the touch needs a person. Espressif
   says download mode then needs GPIO0 low plus a reset. The Cardputer-ADV brings out neither G0 nor EN on a header: power

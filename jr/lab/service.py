@@ -109,8 +109,9 @@ def canary_ok(lab, state: dict | None = None, *, now=None, save=None) -> bool:
     download mode for that flash to reach it, and the nudge says how. `now` is a datetime or a clock (a callable
     returning one), read when the restore is tried: the hour counts from the flash, not from the pass that led to
     it, and its stamp is rounded up to the second, never down, so the next try is never sooner than RESTORE_EVERY.
-    `save` writes the state to disk: the try is saved before the flash, so a restart mid-flash cannot flash the
-    board again within the hour."""
+    The stamp is renewed as the parking flash starts and once it returns (the ladder before it may take a while), so
+    the hour counts from the last write. `save` writes the state to disk: the try is saved before the ladder and at
+    each renewal, so a restart mid-flash cannot flash the board again within the hour."""
     serial = lab.b["serial"]
     if not lab.fx.backup_ok(serial, lab.b["backup_sha256"]):
         return False
@@ -122,17 +123,23 @@ def canary_ok(lab, state: dict | None = None, *, now=None, save=None) -> bool:
     at = now() if callable(now) else now
     if at is not None and UNRESTORED in str((st.get("stranded_why") or {}).get(serial) or "") and (
             tried is None or at - datetime.fromisoformat(tried.replace("Z", "+00:00")) >= RESTORE_EVERY):
-        stamp = at.replace(microsecond=0) + (timedelta(seconds=1) if at.microsecond else timedelta(0))
-        st.setdefault("restore_tried", {})[serial] = stamp.strftime("%Y-%m-%dT%H:%M:%SZ")
-        if save is not None:
-            save()
+
+        def reserve(at=None):
+            at = at or (now() if callable(now) else now)
+            stamp = (at.replace(microsecond=0) + (timedelta(seconds=1) if at.microsecond else timedelta(0))
+                     ).strftime("%Y-%m-%dT%H:%M:%SZ")
+            if st.get("restore_tried", {}).get(serial) != stamp:
+                st.setdefault("restore_tried", {})[serial] = stamp
+                if save is not None:
+                    save()
+        reserve(at)
         lab.work.mkdir(parents=True, exist_ok=True)
         tmp = Path(tempfile.mkdtemp(prefix="lab-restore-", dir=lab.work))
         try:
             path = tmp / "parking.bin"
             path.write_bytes(park)
             del park
-            ok, _why = lab._canary(*lab._restore(path))
+            ok, _why = lab._canary(*lab._restore(path, reserve))
         finally:
             shutil.rmtree(tmp, ignore_errors=True)                  # never keep a .bin
         return bool(ok)

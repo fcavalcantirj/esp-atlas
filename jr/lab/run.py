@@ -64,14 +64,16 @@ LOG_CAP = 64 * 1024
 # The log is published in a public repo: a value a firmware prints under a secret-looking key is replaced before it
 # is written (Bruce 1.17 dumps its config at boot, factory passwords included). Names (ssid) are kept.
 SECRET_KEY = r"(?:pwd|pass|passwd|password|psk|secret|token|apikey|api_key|key)"
-# A value ends at its line's end: a quote left open never swallows the console lines after it.
-_REDACT = (re.compile(rf'("[A-Za-z0-9_]*{SECRET_KEY}"\s*:\s*")([^"\n]*)("|$)', re.I | re.M),
+# A quoted value ends at its closing quote, on whatever line (a firmware may wrap it), which is left in place: a quote
+# left open ends at the next quote, so the key that quote opens is redacted too. The lines it swallows keep what the
+# verdict reads (`_redacted`).
+_REDACT = (re.compile(rf'("[A-Za-z0-9_]*{SECRET_KEY}"\s*:\s*")([^"]*)', re.I),
            re.compile(rf'(\b[A-Za-z0-9_]*{SECRET_KEY}\s*=\s*)(\S+)', re.I),
            # unquoted `Password: value` / `PSK: value`: the rest of the line (a value may hold spaces)
            re.compile(rf'(\b[A-Za-z0-9_]*{SECRET_KEY}[ \t]*:[ \t]*)([^\s][^\n]*)', re.I),
            re.compile(r'(WIFI:[^\n]*?\bP:)([^;\n]*)(;|$)', re.M))
 VERDICT_WORDS = verdict.PANIC + verdict.IMAGE_ERRORS
-TRUNCATED = b"\n[truncated by the lab]\n"
+TRUNCATED = verdict.TRUNCATED.encode()
 # Two captures and the header always fit LOG_CAP: 5 fixed lines, the `# composed` line and two usb blocks of at most
 # 120 s (boards.py's capture_seconds cap) at one ~36-byte line a second stay under 12 KiB.
 CAPTURE_CAP = 26 * 1024
@@ -99,11 +101,16 @@ class Fetch:
 def _redacted(m: re.Match) -> str:
     """A secret's value replaced, but every panic or image error that starts inside it kept verbatim: the verdict reads
     them, and a panic redacted away would let the USB rule call a crash `boots`. A word the value's end cuts is kept
-    last, so it joins the rest of itself after the match."""
+    last, so it joins the rest of itself after the match. A value spanning lines keeps, each on its own line, the
+    `rst:0x…` and bootloader `entry 0x…` lines it holds (hex only): the reset count and the last entry stay the
+    board's."""
     start, end = m.start(2), m.end(2)
-    found = sorted((i, w) for w in VERDICT_WORDS for i in [m.string.find(w, start)] if start <= i < end)
-    words = "".join(" " + m.string[i:min(i + len(w), end)] for i, w in found)
-    return m.group(1) + "[redacted]" + words + ((m.group(3) or "") if (m.lastindex or 0) >= 3 else "")
+    found = sorted((i, " " + m.string[i:min(i + len(w), end)]) for w in VERDICT_WORDS
+                   for i in [m.string.find(w, start)] if start <= i < end)
+    lines = [(x.start(), f"\n{x.group(0).rstrip()}\n") for rx in (verdict.RST, verdict.ENTRY)
+             for x in rx.finditer(m.string, start, end + 1) if x.start() < end]     # + 1: the quote ends its line
+    return m.group(1) + "[redacted]" + "".join(t for _i, t in sorted(found + lines)) + \
+        ((m.group(3) or "") if (m.lastindex or 0) >= 3 else "")
 
 
 def redact(text: str) -> str:
@@ -205,8 +212,13 @@ class Lab:
                 return self.fx.capture(self.port, self.b["capture_seconds"], self.b["baud"]), ""
         return None, f"reset: the board did not come back after {' -> '.join(self.b['reset_ladder'])}"
 
-    def _flash_and_capture(self, path: Path) -> tuple[str | None, str]:
+    def _flash_and_capture(self, path: Path, reserve=None) -> tuple[str | None, str]:
+        """`reserve` (service.canary_ok's hourly restore) is called as the flash starts and once it returns."""
+        if reserve:
+            reserve()
         rc, out = self.fx.flash(self.port, "0x0", str(path))
+        if reserve:
+            reserve()
         if rc != 0:
             return None, f"flash: esptool exit {rc}: {str(out).strip()[-160:]}"
         if not self.fx.port_present(self.port):
@@ -223,12 +235,12 @@ class Lab:
         text, samples = self.fx.capture_app(self.b["serial"], self.b["capture_seconds"], self.b["baud"])
         return text, verdict.usb_block(before, samples, every=USB_SAMPLE_SECONDS, window=self.b["capture_seconds"]), ""
 
-    def _restore(self, path: Path) -> tuple[str | None, str]:
+    def _restore(self, path: Path, reserve=None) -> tuple[str | None, str]:
         """Parking back. A board whose by-id port is gone (an app took the USB over) walks its reset ladder first."""
         ladder = self.b["reset_ladder"]
         if not self.fx.port_present(self.port) and not any(self.fx.reset(self.port, how) for how in ladder):
             return None, f"restore: the board's port did not come back after {' -> '.join(self.b['reset_ladder'])}"
-        return self._flash_and_capture(path)
+        return self._flash_and_capture(path, reserve)
 
     def _canary(self, text: str | None, why: str = "") -> tuple[bool, str]:
         """(the parking image booted, why not): the step that failed, named."""
@@ -352,6 +364,17 @@ class Lab:
                   "as_of": datetime.now(timezone.utc).date().isoformat(), **(extra or {})}
         (d / "result.json").write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         return result
+
+
+def _read_by(s, end: float) -> bytes:
+    """One serial read that returns by `end` (monotonic): its timeout is cut to what is left of the window, so bytes the
+    board sends after the window are never read into it."""
+    left = end - time.monotonic()
+    if left <= 0:
+        return b""
+    if s.timeout is None or s.timeout > left:
+        s.timeout = left
+    return s.read(4096)
 
 
 class RealEffects:
@@ -491,7 +514,7 @@ class RealEffects:
                     time.sleep(CAPTURE_POLL)
                     continue
             try:
-                buf += s.read(4096)
+                buf += _read_by(s, start + seconds)
             except Exception:  # noqa: BLE001 — it re-enumerated: reopen by serial
                 try:
                     s.close()
@@ -520,7 +543,7 @@ class RealEffects:
                 s.open()
                 try:
                     while time.monotonic() < end:
-                        buf += s.read(4096)
+                        buf += _read_by(s, end)
                 finally:
                     s.close()
             except Exception:  # noqa: BLE001 — USB-serial-JTAG re-enumerates on reset: reopen until the window ends

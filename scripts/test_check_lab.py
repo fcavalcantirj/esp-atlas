@@ -361,3 +361,11 @@ def test_a_usb_block_short_of_its_declared_count_never_swallows_the_panic_after_
     log = composed_log(usb=TAKEOVER[:-1], capture=panic + CLEAN)
     r = c_check(table={APP_URL: APP, PARK_URL: PARK, C_LOG: log})
     assert r["result"] == check_lab.FAIL and "panic" in " ".join(r["problems"]), r
+
+
+def test_a_log_whose_first_five_lines_are_not_the_labs_header_never_loses_a_console_line():
+    """#2827's sixth review: the `# run` line missing, the panic as the fifth line, a clean boot after it."""
+    panic = "Guru Meditation Error: Core  1 panic'ed (LoadProhibited). Exception was unhandled.\n"
+    no_run = "".join(ln + "\n" for ln in log_text().split("\n")[:4]) + panic + CLEAN
+    r = check(table={ASSET: IMAGE, LOGURL: no_run})
+    assert r["result"] == check_lab.FAIL and "header" in " ".join(r["problems"]), r

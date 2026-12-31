@@ -16,7 +16,9 @@ only images for the chip are app images goes through the same steps 2-4 over tho
 range request per feed); parking_unreadable and no_parking_slot refuse it until the next feed. Composed items come after
 every merged item.
 A (recipe, sha256) with a lab result on main, or equal to the recipe's own `tested.sha256`, is done and not queued; a
-newer release queues the recipe again. An unchanged release reuses the previous decision (no probe). Queue order:
+newer release queues the recipe again. An unchanged release reuses the previous decision (no probe); a refusal only
+while the board's opt-in is the one it was decided with (a reusable refusal row carries `compose_apps: true` when it
+was). Queue order:
 the first screen's demand order when given, then GitHub stars, then the recipe id.
 """
 from __future__ import annotations
@@ -117,7 +119,10 @@ def build_queue(*, recipes: list, boards: dict, repos: dict, stars: dict, result
         tag = rel["tag_name"]
         old = prev_items.get(r["id"])
         old_why = prev_refused.get(r["id"], {}).get("reason")
-        reusable_refusal = old_why not in TRANSIENT and not (old_why == "app_only" and board.get("compose_apps") is True)
+        opted = board.get("compose_apps") is True
+        # a refusal is the answer of pick() under the opt-in it was decided with (app_only without it, a reason over
+        # the app images with it): reused only while that opt-in stands
+        reusable_refusal = old_why not in TRANSIENT and prev_refused.get(r["id"], {}).get("compose_apps", False) is opted
         if old and old.get("release") == tag and (not old.get("compose") or still_composable(board, old)):
             item, why = {**old, "version": tag}, None                  # an item queued before `version` existed
         elif prev_refused.get(r["id"], {}).get("release") == tag and reusable_refusal:
@@ -131,7 +136,8 @@ def build_queue(*, recipes: list, boards: dict, repos: dict, stars: dict, result
                 "version": tag,                                        # jr/lab/run.py writes it into the result
                 **({"compose": asset["compose"]} if asset.get("compose") else {})}
         if item is None:
-            refused.append({"recipe": r["id"], "release": tag, "reason": why})
+            mark = {"compose_apps": True} if opted and why not in TRANSIENT else {}       # a transient one is never reused
+            refused.append({"recipe": r["id"], "release": tag, "reason": why, **mark})
             continue
         tested = r.get("tested") or {}
         if (r["id"], item["sha256"]) in results or tested.get("sha256") == item["sha256"]:
