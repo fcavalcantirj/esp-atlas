@@ -45,6 +45,7 @@ platformio_definitions:
 - id: m5stack-atom
   platform_package: https://github.com/pioarduino/platform-espressif32/releases/download/61.04.00/platform-espressif32.zip
   manifest_digest: 1b725ad594afe6aabded3997506954095cf883e66f78530bf0bdd1a277815971
+usb_serial: other
 sources:
 - field: '*'
   url: https://docs.m5stack.com/en/core/ATOM%20Lite
@@ -76,6 +77,9 @@ sources:
 - field: platformio_definitions
   url: https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/m5stack-atom.json
   verified: '2026-12-18'
+- field: usb_serial
+  url: https://docs.m5stack.com/en/core/ATOM%20Lite
+  verified: '2026-12-31'
 ---
 
 # Atom-Lite
