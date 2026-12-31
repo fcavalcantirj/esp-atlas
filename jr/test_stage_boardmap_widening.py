@@ -490,3 +490,30 @@ def test_a_degraded_read_that_keeps_the_old_signals_drops_a_stale_retry_mark(roo
     kept = json.loads(sig.read_text())
     assert kept["resolved"]["boards"] == ["m5cardputer", "m5nanoc6"] and sb.WIDENING_RETRY not in kept
     assert sb.select_firmware(root, 1, NOW) == []
+
+
+def test_a_degraded_read_that_never_rechecks_the_pending_chip_keeps_its_retry_mark(root, platformio):
+    """S3 already listed, C6 waiting for its widening check: a degraded read whose build-file fetch fails never sees
+    C6 again (only the S3 release signal reads), so the mark C6 waits on survives and the selector still picks it."""
+    api, raw, raw_bytes = upstream(pio=PIO, asset="seed_m5stack-cardputer.bin")
+    with_s3 = FW.replace("- esp32\n", "- esp32\n- esp32-s3\n", 1)
+    (root / FMD).write_text(with_s3.replace("- esp32-s3\n", "- esp32-s3\n- esp32-c6\n", 1))   # signals written
+    sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=raw_bytes, today=TODAY)
+    (root / FMD).write_text(with_s3)
+
+    def down(url):
+        raise rg.Unreadable(f"{url}: HTTP 503")
+    sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=down, today=TODAY)
+    sig = root / "data/firmware/seed/signals.json"
+    marked = json.loads(sig.read_text())
+    assert marked.get(sb.WIDENING_RETRY) and sb.select_firmware(root, 1, NOW) == ["seed"]
+
+    def no_build_file(url):
+        if url.endswith("platformio.ini"):
+            raise RuntimeError("HTTP 503")
+        return raw(url)
+    r = sb.map_one("seed", root=root, api=api, raw=no_build_file, raw_bytes=raw_bytes, today=TODAY)
+    assert r["socs_added"] == [] and any(n.startswith("degraded read") for n in r["notes"]), r["notes"]
+    assert (root / FMD).read_text() == with_s3
+    assert json.loads(sig.read_text()) == marked                         # the pending C6 was never re-checked
+    assert sb.select_firmware(root, 1, NOW) == ["seed"]
