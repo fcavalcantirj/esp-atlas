@@ -1,5 +1,5 @@
 """jr/stage_boardmap.py — a `socs` widening is written only when the receipt guard's own chip_widening accepts it
-(docs: /home/browbot/notes/plans/2026-12-31-jr-e3-widening.md). A widening cited by a release page, a manifest JSON
+(plan 2026-12-31-jr-e3-widening). A widening cited by a release page, a manifest JSON
 or a workflow file can never pass E3, so the record is not edited and the signal stays in signals.json; a mixed
 widening writes the provable chips only; an unreadable upstream widens nothing this tick. Tmp trees, fake upstream."""
 from __future__ import annotations
@@ -286,8 +286,35 @@ def test_a_malformed_upstream_answer_in_the_check_is_retried_not_refused(root, p
 def test_one_chip_with_many_unprovable_pages_does_not_starve_another_chip(root, platformio):
     import widening_proof
     api, _, raw_bytes = upstream(pio=PIO)
-    pages = [f"https://github.com/o/seed/releases/tag/v{i}" for i in range(widening_proof.MAX_CHECKS)]
+    pages = [f"https://github.com/o/seed/releases/tag/v{i}" for i in range(12)]
     proof = widening_proof.provable(root / FMD, {"esp32-c3": pages, "esp32-c6": [PIO_LINE]}, TODAY,
                                     catalog=board_alias.atlas_boards(root), api=api, raw_bytes=raw_bytes)
     assert (proof.chips, proof.urls, proof.unreadable) == (["esp32-c6"], [PIO_LINE], False)
     assert any("esp32-c3" in n for n in proof.notes), proof.notes
+
+
+def test_a_valid_line_after_many_rejected_pages_still_proves_its_chip(root, platformio):
+    import widening_proof
+    api, _, raw_bytes = upstream(pio=PIO)
+    pages = [f"https://github.com/o/seed/releases/tag/v{i}" for i in range(12)] + [PIO_LINE]   # the 13th page
+    proof = widening_proof.provable(root / FMD, {"esp32-c6": pages}, TODAY, catalog=board_alias.atlas_boards(root),
+                                    api=api, raw_bytes=raw_bytes)
+    assert (proof.chips, proof.urls, proof.notes, proof.unreadable) == (["esp32-c6"], [PIO_LINE], [], False)
+
+
+def test_one_proven_chip_is_judged_once_and_each_upstream_file_read_once(root, platformio, monkeypatch):
+    import widening_proof
+    api, _, raw_bytes = upstream(pio=PIO)
+    runs, reads = [], []
+    judge = rg.chip_widening
+    monkeypatch.setattr(rg, "chip_widening", lambda *a, **k: runs.append(a) or judge(*a, **k))
+
+    def counted(url):
+        reads.append(url)
+        return raw_bytes(url)
+    not_a_board_line = PIO_LINE.replace("#L6", "#L5")                 # `platform = ...`: the gate reads it, refuses
+    proof = widening_proof.provable(root / FMD, {"esp32-c3": [RELEASE_PAGE], "esp32-c6": [not_a_board_line, PIO_LINE]},
+                                    TODAY, catalog=board_alias.atlas_boards(root), api=api, raw_bytes=counted)
+    assert (proof.chips, proof.urls) == (["esp32-c6"], [PIO_LINE])
+    assert len(runs) == 3                                                # c3's page, c6's two pages: no fourth recheck
+    assert reads == [f"https://raw.githubusercontent.com/o/seed/{SHA}/platformio.ini"]   # two PlatformIO runs, one read
