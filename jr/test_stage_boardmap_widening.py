@@ -365,8 +365,8 @@ def test_the_callers_git_environment_never_reaches_the_scratch_repo(root, tmp_pa
 @pytest.mark.parametrize("spare", [0, 1], ids=["cap-spent-before-the-check", "cap-spent-mid-check"])
 def test_the_widening_check_is_held_to_the_firmwares_call_cap(root, platformio, monkeypatch, spare):
     """map_one's max_calls caps every read made for one firmware, the widening check's included: with the cap spent
-    (before the check, or after its first read) the check makes no further read, the record is not edited, and the
-    firmware is retried next tick."""
+    (before the check, or after its first read) the check makes no further read and the record is not edited. The
+    same repo spends the same cap next tick, so the firmware is retried at its next FRESH_DAYS turn, not every tick."""
     import widening_proof
     api, raw, raw_bytes = upstream(pio=PIO)
     reads, at_check = [], []
@@ -387,7 +387,29 @@ def test_the_widening_check_is_held_to_the_firmwares_call_cap(root, platformio, 
     r = sb.map_one("seed", root=root, api=counted(api), raw=counted(raw), raw_bytes=counted(raw_bytes), today=TODAY,
                    max_calls=before + spare)
     assert len(reads) == before + spare, reads
-    _retried(root, r, "call cap")
+    _unedited(root, r)
+    assert any("call cap" in n and "next FRESH_DAYS turn" in n for n in r["notes"]), r["notes"]
+    sig = json.loads((root / "data/firmware/seed/signals.json").read_text())
+    assert sb.WIDENING_RETRY not in sig
+    assert sb.select_firmware(root, 1, datetime(2027, 1, 1, tzinfo=timezone.utc)) == []
+    assert sb.select_firmware(root, 1, datetime(2027, 1, 7, 12, tzinfo=timezone.utc)) == ["seed"]
+
+
+def test_a_derivation_that_spends_its_whole_share_still_leaves_the_widening_check_its_reads(root, platformio,
+                                                                                          monkeypatch):
+    """A big repo spends every call of derive's share (meshtastic, bruce, ... note "call budget exhausted at 30"):
+    the firmware's cap still holds the README and the widening check on top of it."""
+    real = sb.derive.derive
+
+    def greedy(owner_repo, *, api, raw, max_calls, today):
+        d = real(owner_repo, api=api, raw=raw, max_calls=max_calls, today=today)
+        for _ in range(max_calls - d["calls"]):
+            api("repos/o/seed")
+        return {**d, "calls": max_calls}
+    monkeypatch.setattr(sb.derive, "derive", greedy)
+    r = map_seed(root, upstream(pio=PIO))
+    assert r["calls"] == sb.DERIVE_CALLS < sb.CALLS_PER_FIRMWARE
+    assert r["socs_added"] == ["esp32-c6"], r["notes"]
 
 
 def test_a_retried_widening_on_fresh_signals_is_selected_again_despite_fresh_days(root, platformio):
