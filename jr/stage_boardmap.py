@@ -54,9 +54,10 @@ from budget import BudgetExceeded
 
 DEFAULT_BUDGET = 3
 FRESH_DAYS = 7
-CALLS_PER_FIRMWARE = 35          # derive's max_calls (30) + headroom; the tick budget must afford it
+DERIVE_CALLS = 30                # derive's share of one firmware's calls
+CALLS_PER_FIRMWARE = 35          # one firmware's cap: derive's share + README + widening check; the tick must afford it
 SECONDS_PER_FIRMWARE = 60.0      # a derivation's worst case; the tick budget must afford it
-WIDENING_RETRY = "widening_retry"   # signals.json: the day a socs widening could not be checked; selected despite FRESH_DAYS
+WIDENING_RETRY = "widening_retry"   # signals.json: the day a widening could not be checked; selected despite FRESH_DAYS
 
 _GH = re.compile(r"^https?://github\.com/([^/\s]+)/([^/\s#?]+)")
 
@@ -155,9 +156,9 @@ def _soc_proof_urls(soc: str, res: dict, refused: set[str], board_soc) -> list[s
 
 
 class _CallCap:
-    """Every read map_one makes for one firmware, against its max_calls: derive stops itself at the cap (`counted`),
-    the socs widening check is refused any read past it (`capped`: widening_proof.CallCapSpent, nothing widened this
-    tick, retried next tick)."""
+    """Every read map_one makes for one firmware, against its max_calls: derive stops itself at its share
+    (`counted`), the socs widening check is refused any read past the cap (`capped`: widening_proof.CallCapSpent,
+    nothing widened, retried at the next FRESH_DAYS turn)."""
 
     def __init__(self, max_calls: int):
         self.max_calls, self.n = max_calls, 0
@@ -178,13 +179,14 @@ class _CallCap:
 
 
 def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False,
-            max_calls: int = 30, retract_limit: int = 0, head=lambda: None, raw_bytes=None) -> dict:
+            max_calls: int = CALLS_PER_FIRMWARE, retract_limit: int = 0, head=lambda: None, raw_bytes=None) -> dict:
     """Derive → resolve (against `root`'s boards) → write recipes → widen socs → persist signals
     for one firmware. Returns {"paths": [...], "written": [...], "existing": [...], "refused": [...],
     "socs_added": [...], "signals": n, "unresolved": n, "calls": n, "errors": n, "notes": [...]}
     plus "failed": True when the read hit unavailable endpoints and saw nothing (nothing persisted).
     `raw_bytes` is the receipt guard's byte reader for the socs widening check (jr/widening_proof). `max_calls` caps
-    every read made for this firmware: derive's, the README's and the widening check's (_CallCap)."""
+    every read made for this firmware: derive's (at most DERIVE_CALLS of them), the README's and the widening
+    check's (_CallCap)."""
     calls = _CallCap(max_calls)
     proof_api, proof_bytes = calls.capped(api), calls.capped(raw_bytes or widening_proof.default_raw_bytes)
     api, raw = calls.counted(api), calls.counted(raw)
@@ -193,7 +195,7 @@ def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False
     owner_repo = owner_repo_of(fm.get("url", ""))
     board_soc = lambda b: tools.board_soc(b, repo=root)  # noqa: E731
     cap = autoreview.Capture(api, raw)            # the evidence gate reads what derive read (§7)
-    d = derive.derive(owner_repo, api=cap.api, raw=cap.raw, max_calls=max_calls, today=today)
+    d = derive.derive(owner_repo, api=cap.api, raw=cap.raw, max_calls=min(max_calls, DERIVE_CALLS), today=today)
     catalog = board_alias.atlas_boards(root)
     res = derive.resolve(d, boards=catalog)
     kinds: dict = {}

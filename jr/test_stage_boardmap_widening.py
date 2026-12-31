@@ -334,7 +334,7 @@ def test_one_proven_chip_is_judged_once_and_each_upstream_file_read_once(root, p
 
 def test_the_callers_git_environment_never_reaches_the_scratch_repo(root, tmp_path, platformio, monkeypatch):
     """GIT_DIR / GIT_WORK_TREE / GIT_INDEX_FILE exported by the caller (a hook, a worktree script) must not point the
-    throwaway repo's `add -A` / `commit` at the caller's checkout: its HEAD, index and files stay exactly as they were."""
+    throwaway repo's `add -A` / `commit` at the caller's checkout: its HEAD, index and files stay as they were."""
     import widening_proof
     caller = tmp_path / "caller"
     caller.mkdir()
@@ -347,14 +347,15 @@ def test_the_callers_git_environment_never_reaches_the_scratch_repo(root, tmp_pa
 
     def state():
         return [subprocess.run(["git", *a], cwd=caller, capture_output=True, text=True).stdout
-                for a in (["rev-parse", "HEAD"], ["ls-files", "-s"], ["status", "--porcelain"], ["log", "--all", "--oneline"])]
+                for a in (["rev-parse", "HEAD"], ["ls-files", "-s"], ["status", "--porcelain"],
+                          ["log", "--all", "--oneline"])]
     before = state()
     monkeypatch.setenv("GIT_DIR", str(caller / ".git"))
     monkeypatch.setenv("GIT_WORK_TREE", str(caller))
     monkeypatch.setenv("GIT_INDEX_FILE", str(caller / ".git" / "index"))
     api, _, raw_bytes = upstream(pio=PIO)
-    proof = widening_proof.provable(root / FMD, {"esp32-c6": [PIO_LINE]}, TODAY, catalog=board_alias.atlas_boards(root),
-                                    api=api, raw_bytes=raw_bytes)
+    proof = widening_proof.provable(root / FMD, {"esp32-c6": [PIO_LINE]}, TODAY,
+                                    catalog=board_alias.atlas_boards(root), api=api, raw_bytes=raw_bytes)
     monkeypatch.delenv("GIT_DIR")
     monkeypatch.delenv("GIT_WORK_TREE")
     monkeypatch.delenv("GIT_INDEX_FILE")

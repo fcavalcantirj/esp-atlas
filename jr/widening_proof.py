@@ -18,7 +18,7 @@ tick budget) widens nothing this tick, fail closed: the next tick tries again. A
 whole (a symlink, a truncated tree) is the guard's verdict, not a read failure: nothing widened, the signal kept,
 and the firmware waits for its next FRESH_DAYS turn rather than being re-picked every tick. Every read goes through
 the caller's `api` / `raw_bytes`, so the tick charges each call it makes, and the firmware's own call cap holds it
-(CallCapSpent: fail closed, retried next tick).
+(CallCapSpent: fail closed, nothing widened, retried at the next FRESH_DAYS turn like a refused tree).
 """
 from __future__ import annotations
 
@@ -51,7 +51,8 @@ def default_raw_bytes(url: str) -> bytes | None:
 
 class CallCapSpent(BudgetExceeded):
     """The firmware's own call cap (stage_boardmap.map_one's max_calls) is spent: the read is not made, the check
-    stops, nothing is widened this tick and the next tick tries again."""
+    stops and nothing is widened. Not a transient failure: the same repo spends the same cap next tick, so the
+    firmware waits for its next FRESH_DAYS turn rather than being re-picked every tick."""
 
 
 class RecordRefused(ValueError):
@@ -173,8 +174,8 @@ def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog
     except RecordRefused:
         raise
     except CallCapSpent as e:
-        return Proof([], [], [f"socs not widened (+{every}): the firmware's call cap is spent, retried next tick ({e})"],
-                     True)
+        return Proof([], [], [f"socs not widened (+{every}): the firmware's call cap is spent, retried at its next "
+                              f"FRESH_DAYS turn ({e})"], False)
     except BudgetExceeded as e:
         return Proof([], [], [f"socs not widened (+{every}): tick budget ran out, retried next tick ({e})"], True)
     except Exception as e:  # noqa: BLE001 — Unreadable, an import or transport error: no verdict, no widening
