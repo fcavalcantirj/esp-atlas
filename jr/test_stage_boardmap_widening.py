@@ -1,0 +1,215 @@
+"""jr/stage_boardmap.py — a `socs` widening is written only when the receipt guard's own chip_widening accepts it
+(docs: /home/browbot/notes/plans/2026-12-31-jr-e3-widening.md). A widening cited by a release page, a manifest JSON
+or a workflow file can never pass E3, so the record is not edited and the signal stays in signals.json; a mixed
+widening writes the provable chips only; an unreadable upstream widens nothing this tick. Tmp trees, fake upstream."""
+from __future__ import annotations
+
+import base64
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+import board_alias
+import stage_boardmap as sb
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+import receipt_guard as rg  # noqa: E402
+
+SHA = "c" * 40
+TODAY = "2026-12-31"
+FMD = "data/firmware/seed/firmware.md"
+FW = """\
+---
+id: seed
+type: firmware
+name: Seed
+url: https://github.com/o/seed
+category: multi
+socs:
+- esp32
+sources:
+- field: '*'
+  url: https://github.com/o/seed
+  verified: '2026-12-01'
+---
+
+Body.
+"""
+PIO = "[platformio]\ndefault_envs = nanoc6\n\n[env:nanoc6]\nplatform = espressif32\nboard = m5stack-nanoc6\n"
+PIO_LINE = "https://github.com/o/seed/blob/main/platformio.ini#L6"
+WORKFLOW = "jobs:\n  build:\n    strategy:\n      matrix:\n        board: [m5stack-nanoc6]\n"
+DESCRIPTION = "Seed firmware for the M5Stack NanoC6 and the M5Stack Cardputer"
+RELEASE_PAGE = "https://github.com/o/seed/releases/tag/v1"
+MANIFEST_URL = "https://github.com/o/seed/releases/download/v1/manifest.json"
+
+
+def upstream(pio=None, asset=None, manifest=None, workflow=None):
+    """(api, raw, raw_bytes) of a fake o/seed: derive's reads at `main`, the guard's at the commit `main` names."""
+    files = {}
+    if pio is not None:
+        files["platformio.ini"] = pio
+    if workflow is not None:
+        files[".github/workflows/build.yml"] = workflow
+    tree = {"truncated": False, "tree": [{"path": p, "type": "blob", "mode": "100644", "sha": "b" * 40}
+                                         for p in [*files, "README.md"]]}
+    assets = ([{"name": asset, "browser_download_url": f"https://github.com/o/seed/releases/download/v1/{asset}"}]
+              if asset else [])
+    if manifest is not None:
+        assets.append({"name": "manifest.json", "size": 200, "browser_download_url": MANIFEST_URL})
+
+    def api(path):
+        if path == "repos/o/seed":
+            return {"default_branch": "main", "id": 7, "full_name": "o/seed", "description": DESCRIPTION}
+        if path == "repos/o/seed/readme":
+            return {"content": base64.b64encode(DESCRIPTION.encode()).decode()}
+        if path == "repos/o/seed/commits/main":
+            return {"sha": SHA}
+        if path.startswith(("repos/o/seed/git/trees/main", f"repos/o/seed/git/trees/{SHA}")):
+            return tree
+        if path.startswith("repos/o/seed/releases"):
+            rel = {"tag_name": "v1", "assets": assets}
+            return rel if path.endswith("/latest") else [rel]
+        raise RuntimeError("404 " + path)
+
+    def raw(url):
+        if url == MANIFEST_URL and manifest is not None:
+            return json.dumps(manifest)
+        for ref in ("main", SHA):
+            prefix = f"https://raw.githubusercontent.com/o/seed/{ref}/"
+            if url.startswith(prefix):
+                return files.get(url[len(prefix):])
+        return None
+
+    def raw_bytes(url):
+        text = raw(url)
+        return None if text is None else text.encode("utf-8")
+    return api, raw, raw_bytes
+
+
+@pytest.fixture
+def root(tmp_path):
+    shutil.copytree(REPO / "data" / "boards", tmp_path / "data" / "boards")
+    shutil.copytree(REPO / "data" / "modules", tmp_path / "data" / "modules")
+    (tmp_path / "data" / "firmware" / "seed").mkdir(parents=True)
+    (tmp_path / FMD).write_text(FW)
+    (tmp_path / "data" / "recipes").mkdir()
+    return tmp_path
+
+
+@pytest.fixture
+def platformio():
+    """The guard reads a cited line with the pinned PlatformIO (jr/requirements-claims.txt): CI installs it; a host
+    without it (and no `CI`) skips the cases that need a verdict, like scripts/test_receipt_guard.py."""
+    if importlib.util.find_spec("platformio") is None and "CI" not in os.environ:
+        pytest.skip("PlatformIO 6.2.0 (jr/requirements-claims.txt) is not installed on this host; CI installs it")
+
+
+def map_seed(root, up, dry_run=False):
+    api, raw, raw_bytes = up
+    return sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=raw_bytes, today=TODAY, dry_run=dry_run)
+
+
+def _git(repo, *args):
+    p = subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, timeout=60)
+    assert p.returncode == 0, (args, p.stderr)
+
+
+def gate_accepts(root, tmp_path, up):
+    """The receipt guard's own E3 exception, run on (the record before, the record Jr wrote): its receipt lines."""
+    repo = tmp_path / "gate"
+    (repo / "data/firmware/seed").mkdir(parents=True)
+    _git(repo, "init", "-q", "-b", "main")
+    for text in (FW, (root / FMD).read_text()):
+        (repo / FMD).write_text(text)
+        _git(repo, "add", "-A")
+        _git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x")
+    api, _, raw_bytes = up
+    lines, why = rg.chip_widening(repo, "HEAD~1", "HEAD", FMD, catalog=board_alias.atlas_boards(root), files={},
+                                  api=api, raw_bytes=raw_bytes)
+    assert lines, why
+    return lines
+
+
+def _socs_rows(root):
+    import yaml
+    fm = yaml.safe_load((root / FMD).read_text().split("---\n")[1])
+    return fm["socs"], [s["url"] for s in fm["sources"] if s["field"] == "socs"]
+
+
+def _unedited(root, r):
+    assert (root / FMD).read_text() == FW
+    assert r["socs_added"] == [] and FMD not in r["paths"]
+    assert any(n.startswith("socs not widened") for n in r["notes"]), r["notes"]
+
+
+def test_a_release_asset_only_widening_does_not_edit_the_firmware_record(root):
+    r = map_seed(root, upstream(asset="seed_m5stack-cardputer.bin"))
+    assert "m5cardputer__seed" in r["written"]                          # the recipe is still written
+    _unedited(root, r)
+    sig = json.loads((root / "data/firmware/seed/signals.json").read_text())
+    assert "m5cardputer" in sig["resolved"]["boards"]                    # the signal stays in the bookkeeping
+    assert any(s["kind"] == "asset" for s in sig["signals"])
+
+
+@pytest.mark.parametrize("up", [
+    {"manifest": {"name": "M5Stack Cardputer", "builds": [{"chipFamily": "ESP32-S3", "parts": []}]}},
+    {"workflow": WORKFLOW},
+], ids=["manifest-only", "workflow-only"])
+def test_a_manifest_or_workflow_only_widening_does_not_edit_the_firmware_record(root, up):
+    r = map_seed(root, upstream(**up))
+    assert r["signals"] >= 1 and (r["written"] or r["existing"])
+    _unedited(root, r)
+    assert (root / "data/firmware/seed/signals.json").exists()
+
+
+def test_a_platformio_line_widening_is_written_and_the_gate_accepts_it(root, tmp_path, platformio):
+    up = upstream(pio=PIO)
+    r = map_seed(root, up)
+    assert r["socs_added"] == ["esp32-c6"] and FMD in r["paths"]
+    assert _socs_rows(root) == (["esp32", "esp32-c6"], [PIO_LINE])
+    assert any("esp32-c6 verified live" in ln for ln in gate_accepts(root, tmp_path, up))
+
+
+def test_a_mixed_widening_writes_only_the_provable_chip_and_the_gate_accepts_it(root, tmp_path, platformio):
+    up = upstream(pio=PIO, asset="seed_m5stack-cardputer.bin")         # c6: a build-file line; s3: a release asset
+    r = map_seed(root, up)
+    assert {"m5nanoc6__seed", "m5cardputer__seed"} <= set(r["written"])
+    assert r["socs_added"] == ["esp32-c6"]
+    assert _socs_rows(root) == (["esp32", "esp32-c6"], [PIO_LINE])
+    assert any(n.startswith("socs not widened") and "esp32-s3" in n for n in r["notes"]), r["notes"]
+    gate_accepts(root, tmp_path, up)
+
+
+def test_a_dry_run_reports_the_same_widening_the_write_makes(root, platformio):
+    r = map_seed(root, upstream(pio=PIO, asset="seed_m5stack-cardputer.bin"), dry_run=True)
+    socs = [w for w in r["would_write_paths"] if w["field"] == "socs"]
+    assert socs == [{"path": FMD, "field": "socs", "value": ["esp32-c6"]}]
+    assert (root / FMD).read_text() == FW
+
+
+def test_an_unreadable_upstream_widens_nothing_this_tick(root):
+    api, raw, _ = upstream(pio=PIO)
+
+    def down(url):
+        raise rg.Unreadable(f"{url}: HTTP 503")
+    r = sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=down, today=TODAY)
+    _unedited(root, r)
+    assert "m5nanoc6__seed" in r["written"] and "data/firmware/seed/signals.json" in r["paths"]
+
+
+def test_a_symlinked_upstream_tree_widens_nothing(root, platformio):
+    api, raw, raw_bytes = upstream(pio=PIO)
+
+    def linked(path):
+        doc = api(path)
+        if f"/git/trees/{SHA}" in path:
+            doc = {**doc, "tree": [*doc["tree"], {"path": "lib", "type": "blob", "mode": "120000", "sha": "d" * 40}]}
+        return doc
+    _unedited(root, sb.map_one("seed", root=root, api=linked, raw=raw, raw_bytes=raw_bytes, today=TODAY))
