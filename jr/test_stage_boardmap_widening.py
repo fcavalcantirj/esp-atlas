@@ -270,3 +270,14 @@ def test_a_record_merge_socs_refuses_is_reported_and_left_untouched(root, dry_ru
     r = map_seed(root, upstream(pio=PIO), dry_run=dry_run)
     assert (root / FMD).read_text() == odd and r["socs_added"] == []
     assert any(n.startswith("socs not widened: ") and "socs is not a list" in n for n in r["notes"]), r["notes"]
+
+
+def test_a_malformed_upstream_answer_in_the_check_is_retried_not_refused(root, platformio):
+    api, raw, raw_bytes = upstream(pio=PIO)
+
+    def garbled(path):
+        if f"/git/trees/{SHA}" in path:                                  # the guard's read, not derive's
+            raise json.JSONDecodeError("Expecting value", "", 0)          # a ValueError, unlike merge_socs' refusal
+        return api(path)
+    _retried(root, sb.map_one("seed", root=root, api=garbled, raw=raw, raw_bytes=raw_bytes, today=TODAY),
+             "upstream unreadable")

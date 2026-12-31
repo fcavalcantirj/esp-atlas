@@ -43,6 +43,10 @@ def default_raw_bytes(url: str) -> bytes | None:
     return _guard().default_raw_bytes(url)
 
 
+class RecordRefused(ValueError):
+    """merge_socs refuses the record itself (not a list, ...): any other ValueError is a garbled upstream answer."""
+
+
 class _Scratch:
     """A throwaway git repo: the record as it is now at `base`, each candidate one commit on top of it."""
 
@@ -70,7 +74,10 @@ class _Scratch:
     def candidate(self, chips: list[str], urls: list[str], today: str) -> str:
         """The commit holding what merge_socs writes for (chips, urls) on the record as it is now."""
         shutil.copyfile(self.fmd, self.repo / self.rel)
-        writers.merge_socs(self.repo / self.rel, chips, urls, today)
+        try:
+            writers.merge_socs(self.repo / self.rel, chips, urls, today)
+        except ValueError as e:
+            raise RecordRefused(str(e)) from e
         return self._commit()
 
 
@@ -84,7 +91,7 @@ class Proof(NamedTuple):
 def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog: dict, api,
              raw_bytes) -> Proof:
     """The widening of `fmd` the receipt guard accepts, from `candidates` ({added chip: the pages that may prove it,
-    best first}); at most MAX_CHECKS gate runs. A record merge_socs refuses raises ValueError, as merge_socs does."""
+    best first}); at most MAX_CHECKS gate runs. A record merge_socs refuses raises RecordRefused (a ValueError)."""
     files: dict = {}      # the guard's per-run cache: one metadata read and one commit per run
     chips, urls, unproven, checks = [], [], {}, 0
     every = ",".join(sorted(candidates))
@@ -113,7 +120,7 @@ def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog
                         break
                     unproven.setdefault(chip, why)
             why = refusal(chips, urls) if chips else None
-    except ValueError:
+    except RecordRefused:
         raise
     except BudgetExceeded as e:
         return Proof([], [], [f"socs not widened (+{every}): tick budget ran out, retried next tick ({e})"], True)
