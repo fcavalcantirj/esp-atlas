@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { API_BASE } from "@/lib/api";
-import { firstFlashNotes, resolveDownloadMode, type BootBoard } from "@/lib/troubleshooter";
+import { firstFlashNotes, resolveDownloadMode, usbDriverHint, type BootBoard } from "@/lib/troubleshooter";
 
 // Shown below a Web Serial connect error on /debug (VerifyBoard's "Read my
-// board" and the serial monitor both mount it): a short, numbered path back to
+// board" and the serial monitor both mount it) and on the flash rail when the
+// port picker closes empty (FlashAction): a short, numbered path back to
 // a working connection instead of a dead-end error. Step 2's button sequence is
 // board-specific and cited — resolveDownloadMode (unit-tested) decides what to
 // show; this component only renders it and re-invokes the caller's own connect.
@@ -21,9 +22,16 @@ interface ConnectTroubleshooterProps {
   defaultBoardId?: string;
   /** Re-invokes the caller's existing connect handler — no connect logic is duplicated here. */
   onRetry: () => void;
+  /** The caller's own words for what went wrong (the flash rail names the empty port picker). */
+  heading?: string;
 }
 
-export default function ConnectTroubleshooter({ bootBoards = [], defaultBoardId, onRetry }: ConnectTroubleshooterProps) {
+export default function ConnectTroubleshooter({
+  bootBoards = [],
+  defaultBoardId,
+  onRetry,
+  heading = "Couldn’t connect? Walk through this",
+}: ConnectTroubleshooterProps) {
   const [boards, setBoards] = useState<BootBoard[]>(bootBoards);
   // Null means the visitor has not chosen a value yet. An explicit empty
   // selection keeps "Generic ESP32" even if a default board arrives later.
@@ -47,11 +55,14 @@ export default function ConnectTroubleshooter({ bootBoards = [], defaultBoardId,
 
   return (
     <section className="verify-troubleshooter" aria-label="Connection troubleshooter">
-      <h4 className="verify-troubleshooter-heading">Couldn’t connect? Walk through this</h4>
+      <h4 className="verify-troubleshooter-heading">{heading}</h4>
       <ol className="verify-troubleshooter-steps">
         <li>
-          Use a <strong>data</strong> USB-C cable, not a power-only one — charge-only cables have no data lines, so the board never
+          Use a <strong>data</strong> USB cable, not a power-only one — charge-only cables have no data lines, so the board never
           shows up in the port picker.
+        </li>
+        <li>
+          Check the <strong>USB driver</strong>. {usbDriverHint(selected)}
         </li>
         <li>
           Put the board in <strong>download / flash mode</strong>.
@@ -89,6 +100,11 @@ export default function ConnectTroubleshooter({ bootBoards = [], defaultBoardId,
         <li>
           Close any other serial app — Arduino IDE, or an <span className="mono">esp-idf</span> monitor — that may be holding the port
           open. Only one program can own a serial port at a time.
+        </li>
+        <li>
+          On <strong>Linux</strong>, your user needs serial access: add it to the <span className="mono">dialout</span> group (
+          <span className="mono">uucp</span> on Arch) with <span className="mono">sudo usermod -aG dialout $USER</span>, then log out
+          and back in.
         </li>
       </ol>
       <button type="button" className="btn btn--sm" onClick={onRetry}>

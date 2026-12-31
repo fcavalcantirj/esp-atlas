@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { downloadModeView, firstFlashNotes, GENERIC_DOWNLOAD_STEPS, resolveDownloadMode, type BootBoard } from "./troubleshooter.ts";
+import { downloadModeView, firstFlashNotes, GENERIC_DOWNLOAD_STEPS, resolveDownloadMode, usbDriverHint, type BootBoard } from "./troubleshooter.ts";
 
 // The real GET /api/boards/boot record for esp32-c5-devkitc-1 (see its
 // board.md frontmatter) — the board the /debug troubleshooter prefills.
@@ -87,4 +87,28 @@ test("no board, no field, an empty list and blank entries all yield []", () => {
 test("notes are trimmed, never re-worded", () => {
   const b: BootBoard = { id: "x", name: "X", download_mode: { mode: "auto" }, first_flash_notes: ["  fit the J5 jumper  "] };
   assert.deepEqual(firstFlashNotes(b), ["fit the J5 jumper"]);
+});
+
+// The driver step (plans/2026-12-31-flash-noport): named from the board's own `usb_serial`, generic otherwise.
+// No vendor driver page is cited on any board record yet, so the hint names the vendor and links nothing.
+test("a WCH or Silicon Labs bridge names its own driver", () => {
+  const board = (usb_serial: string): BootBoard => ({ id: "b", name: "B", download_mode: { mode: "auto" }, usb_serial });
+  assert.match(usbDriverHint(board("ch340")), /CH340.*WCH/);
+  assert.match(usbDriverHint(board("ch9102")), /CH9102.*WCH/);
+  assert.match(usbDriverHint(board("cp2102")), /CP2102.*Silicon Labs.*CP210x/);
+  assert.match(usbDriverHint(board("cp2102n")), /CP2102N.*Silicon Labs.*CP210x/);
+});
+
+test("a native-USB board needs no bridge driver", () => {
+  assert.match(usbDriverHint(C5), /built-in USB/);
+  assert.doesNotMatch(usbDriverHint(C5), /CH340|CP210x/);
+});
+
+test("no board, or an unnamed bridge, gets the generic CH340 / CP210x line", () => {
+  const generic = usbDriverHint(null);
+  assert.match(generic, /CH340/);
+  assert.match(generic, /CP210x/);
+  for (const usb_serial of ["usb-uart-bridge-unspecified", "other", null]) {
+    assert.equal(usbDriverHint({ id: "b", name: "B", download_mode: { mode: "auto" }, usb_serial }), generic, String(usb_serial));
+  }
 });
