@@ -376,3 +376,30 @@ def test_the_widening_check_is_held_to_the_firmwares_call_cap(root, platformio, 
                    max_calls=before + spare)
     assert len(reads) == before + spare, reads
     _retried(root, r, "call cap")
+
+
+def test_a_retried_widening_on_fresh_signals_is_selected_again_despite_fresh_days(root, platformio):
+    """Signals fetched today and every board already a recipe: FRESH_DAYS would hide the firmware. A forced run
+    (--firmware) whose widening check cannot read the cited file records the retry, the next automatic selection
+    picks the firmware anyway, and the widening that then succeeds clears the retry."""
+    api, raw, raw_bytes = upstream(pio=PIO)
+    (root / FMD).write_text(FW.replace("- esp32\n", "- esp32\n- esp32-c6\n", 1))   # nothing to widen: signals written
+    sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=raw_bytes, today=TODAY)
+    (root / FMD).write_text(FW)
+    sig = root / "data/firmware/seed/signals.json"
+    assert sig.exists() and (root / "data/recipes/m5nanoc6__seed/recipe.md").exists()
+    assert sb.select_firmware(root, 1, NOW) == []                       # fresh, nothing missing: skipped
+
+    def down(url):
+        raise rg.Unreadable(f"{url}: HTTP 503")
+    b = Budget(clock=lambda: 0.0)
+    gh = b.wrap(lambda *a: SimpleNamespace(returncode=0, stdout=json.dumps(api(a[1]))))
+    ctx = tick.TickContext(root=root, ledger_path=root / "jr" / "proposed_ledger.json", now=NOW, gh=gh,
+                           git=lambda *a: None, budget=b, dry_run=False, env={})
+    res = sb.run(ctx, budget=1, raw=raw, raw_bytes=down, only=["seed"])
+    assert "upstream unreadable" in res.summary and (root / FMD).read_text() == FW
+    assert sb.select_firmware(root, 1, NOW) == ["seed"]                  # the retry outranks FRESH_DAYS
+
+    r = sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=raw_bytes, today=TODAY)
+    assert r["socs_added"] == ["esp32-c6"]
+    assert sb.select_firmware(root, 1, NOW) == []                       # widened: the retry is cleared
