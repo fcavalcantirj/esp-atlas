@@ -1,0 +1,42 @@
+{
+ "calls": 4,
+ "errors": 0,
+ "fetched": "2026-12-31",
+ "notes": [],
+ "ref": "main",
+ "repo": "chinderdelis/ghostesp-m5stack-sticks3",
+ "resolved": {
+  "boards": [],
+  "socs": [],
+  "unresolved": [
+   "Ghost_ESP_IDF_FULL",
+   "ota_data_initial"
+  ]
+ },
+ "signals": [
+  {
+   "extra": {
+    "asset": "Ghost_ESP_IDF_FULL.bin",
+    "release": "v2.2.3-pre4+sticks3.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "Ghost_ESP_IDF_FULL",
+   "url": "https://github.com/chinderdelis/ghostesp-m5stack-sticks3/releases/download/v2.2.3-pre4%2Bsticks3.1/Ghost_ESP_IDF_FULL.bin"
+  },
+  {
+   "extra": {
+    "asset": "ota_data_initial.bin",
+    "release": "v2.2.3-pre4+sticks3.1"
+   },
+   "kind": "asset",
+   "line": null,
+   "rank": 1,
+   "soc": null,
+   "token": "ota_data_initial",
+   "url": "https://github.com/chinderdelis/ghostesp-m5stack-sticks3/releases/download/v2.2.3-pre4%2Bsticks3.1/ota_data_initial.bin"
+  }
+ ]
+}
