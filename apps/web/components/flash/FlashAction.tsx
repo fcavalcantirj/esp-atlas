@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import HelpTip from "@/components/HelpTip";
+import ConnectTroubleshooter from "@/components/verify/ConnectTroubleshooter";
 import TrackedLink from "@/components/TrackedLink";
 import LabTestedBadge from "@/components/LabTestedBadge";
 import TrustTierBadge from "@/components/TrustTierBadge";
@@ -15,6 +16,7 @@ import { flashMethodLabel } from "@/lib/format";
 import { hostOf } from "@/lib/analytics";
 import { downloadModeView, type DownloadMode } from "@/lib/troubleshooter";
 import { dialogStep, elapsedBucket, flashOutcome, isInstallDialogFor } from "@/lib/flash-outcome";
+import { flashHelpHeading, flashHelpTrigger, preConnectChecklist, type FlashHelpTrigger } from "@/lib/flash-help";
 
 // The Flash Wizard's per-recipe action (SPEC-wizard "The Flash Wizard" + P2b).
 // Opening the panel decides the rail: the manifest URL is preflighted and only a
@@ -25,6 +27,9 @@ import { dialogStep, elapsedBucket, flashOutcome, isInstallDialogFor } from "@/l
 // emits no click, so the tool's connect() cannot run until the human agrees.
 // A recipe recorded as broken gets no rail at all — no preflight, no button, no
 // terminal command, no flasher handoff — only its cited explanation (lib/flash-rail).
+// Around the port picker (lib/flash-help): a calm checklist above the button, and when the attempt ends before
+// anything is written (no_port / not_started) the /debug ConnectTroubleshooter inline, whose Try again re-clicks
+// the same connect button.
 
 const DISCLAIMER =
   "esp-atlas asserts this board↔firmware link at the shown trust tier — it does not guarantee your specific unit or the current firmware version. Flashing can erase keys/config and can brick the device. At your own risk.";
@@ -105,6 +110,8 @@ export default function FlashAction({
 }: FlashActionProps) {
   const [preflight, setPreflight] = useState<FlashPhase>({ kind: "closed" });
   const [consent, setConsent] = useState(false);
+  const [help, setHelp] = useState<FlashHelpTrigger | null>(null);
+  const connectButton = useRef<HTMLButtonElement>(null);
   const consentId = useId();
   const detailsRef = useRef<HTMLDetailsElement>(null);
   // Each open() gets a generation; a result from a superseded run is dropped.
@@ -177,6 +184,12 @@ export default function FlashAction({
     setPreflight({ kind: "handoff", reason: handoffReason(recipe, handoff, failure) });
   }
 
+  // Try again re-clicks the rail's own connect button, so esp-web-tools' connect() runs exactly as the first time.
+  function retryConnect() {
+    track("flash_retry", { recipe_id: recipe.id });
+    connectButton.current?.click();
+  }
+
   // The flash's real outcome (lib/flash-outcome): esp-web-tools' dialog closes with a bubbling `closed`
   // event and still holds its last flash state. Listen only while this recipe's rail is ready, and only for
   // the dialog opened on this recipe's manifest.
@@ -184,6 +197,11 @@ export default function FlashAction({
   const readyManifest = phase.kind === "ready" ? phase.manifestUrl : null;   // the vetted content, never the raw state
   useEffect(() => {
     if (!readyManifest) return;
+    const showHelp = (trigger: FlashHelpTrigger | null) => {
+      if (!trigger) return;
+      setHelp(trigger);
+      track("flash_help_shown", { recipe_id: recipe.id, trigger });
+    };
     const onClosed = (event: Event) => {
       const el = event.target as Parameters<typeof isInstallDialogFor>[0];
       if (!isInstallDialogFor(el, readyManifest)) return;
@@ -194,6 +212,7 @@ export default function FlashAction({
         recipe_id: recipe.id, method, result: outcome.result, stage: outcome.stage, chip: outcome.chip,
         elapsed: started === null ? undefined : elapsedBucket(Date.now() - started),
       });
+      showHelp(flashHelpTrigger(outcome.result));
     };
     // The steps between the click and a closed dialog (lib/flash-outcome dialogStep): the install dialog opening
     // (a port was picked and opened), or the "no port selected" dialog (the picker was cancelled; connect() then
@@ -210,6 +229,8 @@ export default function FlashAction({
               recipe_id: recipe.id, method, result: "no_port", stage: "port_picker",
               elapsed: started === null ? undefined : elapsedBucket(Date.now() - started),
             });
+            (node as ChildNode).remove(); // the inline recovery panel replaces esp-web-tools' bare dialog
+            showHelp("no_port");
           }
         }
       }
@@ -239,6 +260,7 @@ export default function FlashAction({
           generation.current++; // drop any preflight still in flight
           setPreflight({ kind: "closed" });
           setConsent(false);
+          setHelp(null);
         }
       }}
     >
@@ -321,6 +343,19 @@ export default function FlashAction({
                 {phase.manifest.new_install_prompt_erase ? " — you are asked before any full-chip erase" : ""}.
               </li>
             </ul>
+            <ul className="flash-preconnect" aria-label="Before you connect">
+              {preConnectChecklist(downloadMode, usbConnector).map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <details className="flash-preconnect-why">
+              <summary>Why?</summary>
+              <p className="muted flash-hint">
+                Many USB cables only carry power, so the board never appears in the port picker. Only one program can hold
+                a serial port at a time, so an open Arduino IDE or serial monitor keeps the flasher out.
+              </p>
+              {!dmView.isGeneric && dmView.note && <p className="muted flash-hint">{dmView.note}</p>}
+            </details>
             <label className="checkbox-label">
               <input
                 type="checkbox"
@@ -336,6 +371,7 @@ export default function FlashAction({
             </label>
             <esp-web-install-button manifest={phase.manifestUrl}>
               <button
+                ref={connectButton}
                 slot="activate"
                 type="button"
                 className="btn btn--primary btn--flash"
@@ -343,6 +379,7 @@ export default function FlashAction({
                 aria-describedby={consentId}
                 onClick={() => {
                   connectedAt.current = Date.now();
+                  setHelp(null);
                   track("flash_connect", { recipe_id: recipe.id });
                 }}
               >
@@ -353,13 +390,11 @@ export default function FlashAction({
               </span>
               <span slot="not-allowed" className="flash-slot-note">Web Serial only works on HTTPS pages (or localhost).</span>
             </esp-web-install-button>
-            <p className="muted flash-hint">
-              Plug the board in over USB{usbText} and pick its port.{" "}
-              {dmView.isGeneric
-                ? "The flasher resets the chip itself; hold BOOT while connecting only if it fails to enter download mode."
-                : dmView.steps}
-            </p>
-            {!dmView.isGeneric && dmView.note && <p className="muted flash-hint">{dmView.note}</p>}
+            {help && (
+              <div className="flash-recovery">
+                <ConnectTroubleshooter heading={flashHelpHeading(help)} defaultBoardId={recipe.board} onRetry={retryConnect} />
+              </div>
+            )}
             {phase.terminal && (
               <p className="muted flash-hint flash-fallback">
                 If the flasher stops at <span className="mono">Unexpected CHIP magic value</span>, your silicon revision is newer than the
