@@ -42002,12 +42002,13 @@
       "timestamp": "2026-12-02T01:00:33.270942+00:00"
     },
     "repo-note:avrdudes/avrdude": {
+      "expired_at": "2026-12-31T21:00:59.736088+00:00",
       "expires": "2026-12-31T21:00:33.295955+00:00",
       "id": "repo-note:avrdudes/avrdude",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "avrdudes/avrdude",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T21:00:33.295955+00:00"
     },
     "repo-note:awawa-dev/hyperhdr": {
@@ -44858,12 +44859,13 @@
       "timestamp": "2026-12-01T11:00:33.268916+00:00"
     },
     "repo-note:enjoyneering/dfplayer": {
+      "expired_at": "2026-12-31T21:00:59.736088+00:00",
       "expires": "2026-12-31T21:00:33.295955+00:00",
       "id": "repo-note:enjoyneering/dfplayer",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "enjoyneering/dfplayer",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T21:00:33.295955+00:00"
     },
     "repo-note:eno0419/ai-passport-study-pet": {
@@ -53222,12 +53224,13 @@
       "timestamp": "2026-12-02T07:00:33.194882+00:00"
     },
     "repo-note:powerbroker2/dfplayermini_fast": {
+      "expired_at": "2026-12-31T21:00:59.736088+00:00",
       "expires": "2026-12-31T21:00:33.295955+00:00",
       "id": "repo-note:powerbroker2/dfplayermini_fast",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "powerbroker2/dfplayermini_fast",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T21:00:33.295955+00:00"
     },
     "repo-note:prakashio945/waves-renaissance-bass": {
@@ -55035,12 +55038,13 @@
       "timestamp": "2026-12-13T01:00:59.765323+00:00"
     },
     "repo-note:shivamkundan/tricorder-raspberrypi": {
+      "expired_at": "2026-12-31T21:00:59.736088+00:00",
       "expires": "2026-12-31T21:00:33.295955+00:00",
       "id": "repo-note:shivamkundan/tricorder-raspberrypi",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "shivamkundan/tricorder-raspberrypi",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T21:00:33.295955+00:00"
     },
     "repo-note:shlkofthera/scarab-osd": {
@@ -56508,12 +56512,13 @@
       "timestamp": "2026-12-11T02:01:00.063308+00:00"
     },
     "repo-note:sshahryiar/pic-microcontroller-projects": {
+      "expired_at": "2026-12-31T21:00:59.736088+00:00",
       "expires": "2026-12-31T21:00:33.295955+00:00",
       "id": "repo-note:sshahryiar/pic-microcontroller-projects",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "sshahryiar/pic-microcontroller-projects",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T21:00:33.295955+00:00"
     },
     "repo-note:sshahryiar/raspberry-pi-pico-series": {
