@@ -27045,12 +27045,13 @@
       "timestamp": "2026-12-24T03:01:04.823758+00:00"
     },
     "launcher-2135970159485685762": {
+      "expired_at": "2026-12-31T10:00:59.806051+00:00",
       "expires": "2026-12-31T09:00:59.871787+00:00",
       "id": "launcher-2135970159485685762",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'aeris home air quality user:cuilingji'",
       "repo": "launcher:2135970159485685762",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-24T09:00:59.871787+00:00"
     },
     "launcher-2136047234603192322": {
@@ -41430,12 +41431,13 @@
       "timestamp": "2026-11-27T04:00:33.280906+00:00"
     },
     "repo-note:anjinmeili/matrixprism": {
+      "expired_at": "2026-12-31T10:00:59.806051+00:00",
       "expires": "2026-12-31T10:00:33.366228+00:00",
       "id": "repo-note:anjinmeili/matrixprism",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "anjinmeili/matrixprism",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T10:00:33.366228+00:00"
     },
     "repo-note:ankitaggarwal011/piscope": {
@@ -43297,12 +43299,13 @@
       "timestamp": "2026-12-18T17:00:59.891357+00:00"
     },
     "repo-note:coral/ddp": {
+      "expired_at": "2026-12-31T10:00:59.806051+00:00",
       "expires": "2026-12-31T10:00:33.366228+00:00",
       "id": "repo-note:coral/ddp",
       "pr_ref": null,
       "reason": "stopword_name: 'ddp' names a radio, not a firmware",
       "repo": "coral/ddp",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T10:00:33.366228+00:00"
     },
     "repo-note:correia-jpv/fucking-awesome-flipperzero": {
@@ -43899,12 +43902,13 @@
       "timestamp": "2026-12-29T15:00:59.691542+00:00"
     },
     "repo-note:dennis-otto/homedarts-for-autodarts": {
+      "expired_at": "2026-12-31T10:00:59.806051+00:00",
       "expires": "2026-12-31T10:00:33.366228+00:00",
       "id": "repo-note:dennis-otto/homedarts-for-autodarts",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "dennis-otto/homedarts-for-autodarts",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T10:00:33.366228+00:00"
     },
     "repo-note:dephia31/dpreader31": {
@@ -44554,12 +44558,13 @@
       "timestamp": "2026-12-16T08:00:59.609747+00:00"
     },
     "repo-note:effelle/chimerafx": {
+      "expired_at": "2026-12-31T10:00:59.806051+00:00",
       "expires": "2026-12-31T10:00:33.366228+00:00",
       "id": "repo-note:effelle/chimerafx",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "effelle/chimerafx",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T10:00:33.366228+00:00"
     },
     "repo-note:eggfly/stickwatch": {
@@ -48142,12 +48147,13 @@
       "timestamp": "2026-12-12T06:01:00.383006+00:00"
     },
     "repo-note:kabifff/highbridge": {
+      "expired_at": "2026-12-31T10:00:59.806051+00:00",
       "expires": "2026-12-31T10:00:33.366228+00:00",
       "id": "repo-note:kabifff/highbridge",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "kabifff/highbridge",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T10:00:33.366228+00:00"
     },
     "repo-note:kaboom748/esp-analogpicture": {
@@ -56277,12 +56283,13 @@
       "timestamp": "2026-12-29T04:00:59.752478+00:00"
     },
     "repo-note:spiro-c/ledfxdocker-virtual": {
+      "expired_at": "2026-12-31T10:00:59.806051+00:00",
       "expires": "2026-12-31T10:00:33.366228+00:00",
       "id": "repo-note:spiro-c/ledfxdocker-virtual",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "spiro-c/ledfxdocker-virtual",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T10:00:33.366228+00:00"
     },
     "repo-note:spooks4576/ghost_esp": {
@@ -57144,12 +57151,13 @@
       "timestamp": "2026-12-22T04:00:59.730396+00:00"
     },
     "repo-note:timrogers/wld": {
+      "expired_at": "2026-12-31T10:00:59.806051+00:00",
       "expires": "2026-12-31T10:00:33.366228+00:00",
       "id": "repo-note:timrogers/wld",
       "pr_ref": null,
       "reason": "stopword_name: 'wld' names a radio, not a firmware",
       "repo": "timrogers/wld",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T10:00:33.366228+00:00"
     },
     "repo-note:tinygo-org/bluetooth": {
