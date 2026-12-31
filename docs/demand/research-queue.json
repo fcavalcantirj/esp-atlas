@@ -5389,6 +5389,60 @@
     "identity_verified": true,
     "term_key": "quote fix m5stack cores3"
    }
+  },
+  "universe-ed5e9c36ef1dde94a9c33d2e": {
+   "term": "Heltec WiFi Kit 32",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2026-12-31",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3363"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:heltec_wifi_kit_32",
+     "entries": [
+      "pioarduino:heltec_wifi_kit_32"
+     ],
+     "name_hint": "Heltec WiFi Kit 32",
+     "chip_hint": "esp32",
+     "vendor_hint": "Heltec Automation",
+     "brand": "heltec",
+     "page": "http://www.heltec.cn/project/wifi-kit-32/?lang=en",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_kit_32.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2026-12-31"
+   },
+   "validation": {
+    "verified_on": "2026-12-31",
+    "forbidden_ids": [
+     "heltec-wifi-kit-32-v2"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr demand work executor (DasBrowCoder delegate), run universe-ed5e9c36ef1dde94a9c33d2e 2026-12-31",
+    "primary_sources": [
+     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V1.PDF",
+     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI%20Kit%2032_pinoutDiagram_V1.pdf",
+     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V2.pdf",
+     "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_kit_32.json"
+    ],
+    "expected_ids": [
+     "heltec-wifi-kit-32"
+    ],
+    "notes": "The pioarduino entry heltec_wifi_kit_32 (mcu esp32, 4MB) is the original WiFi Kit 32 (V1): the registry carries separate _v2 and _V3 entries. Heltec's V1 schematic (dated 2018/3/19) shows a bare ESP32 with a W25Q32FVSS flash, a CP2102 bridge, an MCP73831 charger and a 0.96 inch OLED; the V2 schematic (2019/9/25) shows W25Q64 flash and a TP4054 charger, a distinct sibling kept out. The V3 (ESP32-S3) is already catalogued as heltec-wifi-kit-32-v3. The legacy product page http://www.heltec.cn/project/wifi-kit-32/ now redirects to the V3 page, so only the V1 schematic and pinout PDFs on Heltec's resource host are cited.",
+    "identity_verified": true,
+    "term_key": "heltec wifi kit 32"
+   }
   }
  }
 }
