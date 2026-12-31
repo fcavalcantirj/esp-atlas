@@ -11,12 +11,16 @@ import os
 import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 import board_alias
 import stage_boardmap as sb
+import tick
+from budget import Budget, BudgetExceeded
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
@@ -24,6 +28,7 @@ import receipt_guard as rg  # noqa: E402
 
 SHA = "c" * 40
 TODAY = "2026-12-31"
+NOW = datetime(2026, 12, 31, 12, 0, tzinfo=timezone.utc)
 FMD = "data/firmware/seed/firmware.md"
 FW = """\
 ---
@@ -194,14 +199,55 @@ def test_a_dry_run_reports_the_same_widening_the_write_makes(root, platformio):
     assert (root / FMD).read_text() == FW
 
 
-def test_an_unreadable_upstream_widens_nothing_this_tick(root):
+def _retried(root, r, why):
+    """No widening, and no fresh signals.json: the selector's FRESH_DAYS skip must not hide the firmware."""
+    _unedited(root, r)
+    assert any(why in n and "retried next tick" in n for n in r["notes"]), r["notes"]
+    assert "signals not refreshed: the socs widening is retried next tick" in r["notes"]
+    assert not (root / "data/firmware/seed/signals.json").exists() and "m5nanoc6__seed" in r["written"]
+    assert sb.select_firmware(root, 1, datetime(2027, 1, 1, tzinfo=timezone.utc)) == ["seed"]
+
+
+def test_an_unreadable_cited_file_widens_nothing_this_tick(root, platformio):
     api, raw, _ = upstream(pio=PIO)
+    reads = []
 
     def down(url):
+        reads.append(url)
         raise rg.Unreadable(f"{url}: HTTP 503")
-    r = sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=down, today=TODAY)
-    _unedited(root, r)
-    assert "m5nanoc6__seed" in r["written"] and "data/firmware/seed/signals.json" in r["paths"]
+    _retried(root, sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=down, today=TODAY), "upstream unreadable")
+    assert reads                                                         # the guard reached the cited file
+
+
+def test_a_host_without_platformio_widens_nothing_this_tick(root, monkeypatch):
+    monkeypatch.setattr(rg, "importlib", SimpleNamespace(util=SimpleNamespace(find_spec=lambda name: None)))
+    _retried(root, map_seed(root, upstream(pio=PIO)), "PlatformIO is not installed")
+
+
+def test_a_budget_that_runs_out_mid_check_widens_nothing_this_tick(root, platformio):
+    api, raw, _ = upstream(pio=PIO)
+
+    def spent(url):
+        raise BudgetExceeded("call budget exhausted (raw)")
+    _retried(root, sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=spent, today=TODAY), "tick budget ran out")
+
+
+def test_the_stage_charges_every_read_of_the_widening_check(root, platformio):
+    api, raw, raw_bytes = upstream(pio=PIO)
+    n = {"api": 0, "raw": 0, "bytes": 0}
+
+    def counted(key, fn):
+        def call(*a):
+            n[key] += 1
+            return fn(*a)
+        return call
+    b = Budget(clock=lambda: 0.0)
+    gh = b.wrap(lambda *a: SimpleNamespace(returncode=0, stdout=json.dumps(counted("api", api)(a[1]))))
+    ctx = tick.TickContext(root=root, ledger_path=root / "jr" / "proposed_ledger.json", now=NOW, gh=gh,
+                           git=lambda *a: None, budget=b, dry_run=False, env={})
+    res = sb.run(ctx, budget=1, raw=counted("raw", raw), raw_bytes=counted("bytes", raw_bytes), only=["seed"])
+    assert "socs +esp32-c6" in res.summary and FMD in res.paths
+    assert n["bytes"] >= 1 and b.calls == n["api"] + n["raw"] + n["bytes"]
 
 
 def test_a_symlinked_upstream_tree_widens_nothing(root, platformio):
@@ -212,4 +258,15 @@ def test_a_symlinked_upstream_tree_widens_nothing(root, platformio):
         if f"/git/trees/{SHA}" in path:
             doc = {**doc, "tree": [*doc["tree"], {"path": "lib", "type": "blob", "mode": "120000", "sha": "d" * 40}]}
         return doc
-    _unedited(root, sb.map_one("seed", root=root, api=linked, raw=raw, raw_bytes=raw_bytes, today=TODAY))
+    r = sb.map_one("seed", root=root, api=linked, raw=raw, raw_bytes=raw_bytes, today=TODAY)
+    _unedited(root, r)
+    assert any("symlink in the tree" in n for n in r["notes"]), r["notes"]
+
+
+@pytest.mark.parametrize("dry_run", [False, True], ids=["write", "dry-run"])
+def test_a_record_merge_socs_refuses_is_reported_and_left_untouched(root, dry_run):
+    odd = FW.replace("socs:\n- esp32\n", "socs: esp32\n")             # not a list: merge_socs will not touch it
+    (root / FMD).write_text(odd)
+    r = map_seed(root, upstream(pio=PIO), dry_run=dry_run)
+    assert (root / FMD).read_text() == odd and r["socs_added"] == []
+    assert any(n.startswith("socs not widened: ") and "socs is not a list" in n for n in r["notes"]), r["notes"]

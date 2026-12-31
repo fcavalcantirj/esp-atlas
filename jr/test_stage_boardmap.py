@@ -157,15 +157,11 @@ def test_select_firmware_treats_failed_signals_as_unmeasured(root):
     r = sb.map_one("marauder", root=root, api=fake_api, raw=fake_raw, today="2026-09-07")
     assert {"m5cardputer__marauder", "m5stick-cplus2__marauder", "m5nanoc6__marauder"} <= set(r["written"])
     assert r["existing"] == [] and r["refused"] == [] and r["unresolved"] > 0 and r["signals"] == 26 and r["errors"] == 0
-    assert "data/firmware/marauder/signals.json" in r["paths"] and "data/firmware/marauder/firmware.md" in r["paths"]
-    assert "esp32-s3" in r["socs_added"] and "esp32-c6" in r["socs_added"]
-    fw = (root / "data/firmware/marauder/firmware.md").read_text()
-    assert "- esp32-s3" in fw and "- esp32-c6" in fw and fw.endswith("Body.\n")
-    import yaml
-    fm = yaml.safe_load(fw.split("\n---\n")[0].split("---\n", 1)[1])
-    soc_sources = [s for s in fm["sources"] if s["field"] == "socs"]
-    assert soc_sources == [{"field": "socs", "url": RELEASE_PAGE, "verified": "2026-09-07"}]   # the page that lists every proving asset
-    assert not any(".bin" in s["url"] for s in fm["sources"])
+    assert "data/firmware/marauder/signals.json" in r["paths"] and "data/firmware/marauder/firmware.md" not in r["paths"]
+    # only a release page proves the S3/C6 boards: the receipt guard's E3 can never accept that row, so the
+    # record is not widened (plan 2026-12-31-jr-e3-widening); the chips stay in signals.json
+    assert r["socs_added"] == [] and (root / "data/firmware/marauder/firmware.md").read_text() == FW
+    assert any(n.startswith("socs not widened (+") and "esp32-s3" in n and "receipt guard" in n for n in r["notes"])
     sig = json.loads((root / "data/firmware/marauder/signals.json").read_text())
     assert sig["repo"] == "justcallmekoko/ESP32Marauder" and sig["fetched"] == "2026-09-07" and sig["errors"] == 0
     assert "m5cardputer" in sig["resolved"]["boards"] and sig["calls"] >= 3
@@ -193,9 +189,8 @@ def test_map_one_dry_run_writes_nothing_but_reports(root):
     paths = {w["path"] for w in r["would_write_paths"]}
     assert "data/recipes/m5cardputer__marauder/recipe.md" in paths
     assert "data/firmware/marauder/signals.json" in paths
-    socs = [w for w in r["would_write_paths"] if w["field"] == "socs"]   # the same widening a real map_one makes
-    assert socs and socs[0]["path"] == "data/firmware/marauder/firmware.md"
-    assert {"esp32-s3", "esp32-c6"} <= set(socs[0]["value"])
+    socs = [w for w in r["would_write_paths"] if w["field"] == "socs"]   # the same (no) widening a real map_one makes
+    assert socs == []                                                     # a release page only: E3 never accepts it
     assert not (root / "data/firmware/marauder/signals.json").exists()
     assert not list((root / "data/recipes").iterdir())
 
