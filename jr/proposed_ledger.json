@@ -43266,12 +43266,13 @@
       "timestamp": "2026-12-18T05:00:59.743702+00:00"
     },
     "repo-note:climate-resource/pydoit-nb": {
+      "expired_at": "2026-12-31T22:00:59.735264+00:00",
       "expires": "2026-12-31T22:00:32.993650+00:00",
       "id": "repo-note:climate-resource/pydoit-nb",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'Library'",
       "repo": "climate-resource/pydoit-nb",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T22:00:32.993650+00:00"
     },
     "repo-note:clusterzx/winled": {
@@ -44232,12 +44233,13 @@
       "timestamp": "2026-12-28T00:01:00.138085+00:00"
     },
     "repo-note:doitintl/dci-cli": {
+      "expired_at": "2026-12-31T22:00:59.735264+00:00",
       "expires": "2026-12-31T22:00:32.993650+00:00",
       "id": "repo-note:doitintl/dci-cli",
       "pr_ref": null,
       "reason": "stopword_name: 'dci-cli' names a radio, not a firmware",
       "repo": "doitintl/dci-cli",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T22:00:32.993650+00:00"
     },
     "repo-note:doitintl/terraform-azure-doit": {
@@ -44259,12 +44261,13 @@
       "timestamp": "2026-12-18T06:01:00.214491+00:00"
     },
     "repo-note:doitintl/terraform-provider-doit": {
+      "expired_at": "2026-12-31T22:00:59.735264+00:00",
       "expires": "2026-12-31T22:00:32.993650+00:00",
       "id": "repo-note:doitintl/terraform-provider-doit",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "doitintl/terraform-provider-doit",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T22:00:32.993650+00:00"
     },
     "repo-note:domi04151309/homeapp": {
@@ -47975,12 +47978,13 @@
       "timestamp": "2026-12-17T15:00:59.637473+00:00"
     },
     "repo-note:johnmontero/python-doit-boilerplate": {
+      "expired_at": "2026-12-31T22:00:59.735264+00:00",
       "expires": "2026-12-31T22:00:32.993650+00:00",
       "id": "repo-note:johnmontero/python-doit-boilerplate",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "johnmontero/python-doit-boilerplate",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T22:00:32.993650+00:00"
     },
     "repo-note:johz-chen/mcp-bridge": {
@@ -49219,12 +49223,13 @@
       "timestamp": "2026-12-29T15:00:59.691542+00:00"
     },
     "repo-note:kyleking/calcipy_template": {
+      "expired_at": "2026-12-31T22:00:59.735264+00:00",
       "expires": "2026-12-31T22:00:32.993650+00:00",
       "id": "repo-note:kyleking/calcipy_template",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "kyleking/calcipy_template",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T22:00:32.993650+00:00"
     },
     "repo-note:kylemanna/sniffer": {
@@ -53289,12 +53294,13 @@
       "timestamp": "2026-12-28T04:01:00.205649+00:00"
     },
     "repo-note:prepas-mpi/prepas-mp2i.fr": {
+      "expired_at": "2026-12-31T22:00:59.735264+00:00",
       "expires": "2026-12-31T22:00:32.993650+00:00",
       "id": "repo-note:prepas-mpi/prepas-mp2i.fr",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "prepas-mpi/prepas-mp2i.fr",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T22:00:32.993650+00:00"
     },
     "repo-note:presetslrdev/jc3636w518-driver": {
@@ -54453,21 +54459,23 @@
       "timestamp": "2026-12-04T22:00:59.976323+00:00"
     },
     "repo-note:saimn/doit-redis": {
+      "expired_at": "2026-12-31T22:00:59.735264+00:00",
       "expires": "2026-12-31T22:00:32.993650+00:00",
       "id": "repo-note:saimn/doit-redis",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "saimn/doit-redis",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T22:00:32.993650+00:00"
     },
     "repo-note:saimn/doit-report": {
+      "expired_at": "2026-12-31T22:00:59.735264+00:00",
       "expires": "2026-12-31T22:00:32.993650+00:00",
       "id": "repo-note:saimn/doit-report",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "saimn/doit-report",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T22:00:32.993650+00:00"
     },
     "repo-note:saitekez/remotedeck-app": {
@@ -55371,12 +55379,13 @@
       "timestamp": "2026-12-29T11:00:59.780142+00:00"
     },
     "repo-note:smarie/python-doit-api": {
+      "expired_at": "2026-12-31T22:00:59.735264+00:00",
       "expires": "2026-12-31T22:00:32.993650+00:00",
       "id": "repo-note:smarie/python-doit-api",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "smarie/python-doit-api",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T22:00:32.993650+00:00"
     },
     "repo-note:smartarduino/esp32-s31-devkit": {
