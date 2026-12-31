@@ -626,6 +626,71 @@
    },
    "closed_on": "2026-12-27"
   },
+  "fix-0670b20bd8f3318dd20c14e7": {
+   "term": "quote fix m5dial",
+   "source": "quote_check",
+   "status": "closed",
+   "first_seen": "2026-12-30",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2026-12-31",
+     "resolution": "delivered",
+     "work": "fix-0670b20bd8f3318dd20c14e7",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3323",
+     "merge_sha": "9d4852fc914eed1da20cfe65ee682d70fa3c1a2e",
+     "snapshot": "docs/demand/2026-12-31.json"
+    }
+   ],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3323"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/m5stack/m5dial/board.md",
+    "id": "m5dial",
+    "quotes": [
+     "PORT.A | G13 | G15",
+     "PORT.B | G2 | G1"
+    ],
+    "urls": [
+     "https://docs.m5stack.com/en/core/M5Dial",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt"
+    ],
+    "report_date": "2026-12-30"
+   },
+   "validation": {
+    "verified_on": "2026-12-30",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr-demand-executor/fix-0670b20bd8f3318dd20c14e7-2026-12-30",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/M5Dial"
+    ],
+    "expected_ids": [
+     "m5dial"
+    ],
+    "notes": "The M5Dial pinmap table renders as cells; the page text reads 'PORT.A GND 5V G13 G15' and 'PORT.B GND 5V G2 G1'. The quotes now copy that text instead of a pipe-separated row. No value changed.",
+    "identity_verified": true,
+    "term_key": "quote fix m5dial"
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3323",
+    "merge_sha": "9d4852fc914eed1da20cfe65ee682d70fa3c1a2e",
+    "merged_at": "2026-12-30T16:38:49Z",
+    "verification_kind": "catalog_quote",
+    "query": "quote fix m5dial",
+    "checked_at": "2026-12-31T11:15:58.197800+00:00",
+    "expected_ids": [
+     "m5dial"
+    ],
+    "forbidden_ids": [],
+    "source": "quote_check",
+    "record": "data/boards/m5stack/m5dial/board.md",
+    "verdict": "PASS"
+   },
+   "closed_on": "2026-12-31"
+  },
   "fix-5a7934339effed89090b9b25": {
    "term": "quote fix m5atoms3",
    "source": "quote_check",
@@ -3699,6 +3764,61 @@
    },
    "closed_on": "2026-12-06"
   },
+  "resolver-a33ba4d618af789b189390cc": {
+   "term": "resolver m5stack dimensions_mm",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-28",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3324"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "m5stack",
+    "field": "dimensions_mm",
+    "missing": 7,
+    "records": 20,
+    "boards": [
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3-se",
+     "m5stack-fire",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "report_date": "2026-12-28"
+   },
+   "validation": {
+    "verified_on": "2026-12-30",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "dasbrow-coder demand executor, run resolver-a33ba4d618af789b189390cc 2026-12-30",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/fire",
+     "https://docs.m5stack.com/en/core/core2_for_aws",
+     "https://docs.m5stack.com/en/products/sku/K128-SE",
+     "https://docs.m5stack.com/en/core/StickS3",
+     "https://docs.m5stack.com/en/core/basic",
+     "https://docs.m5stack.com/en/core/m5stickc",
+     "https://docs.m5stack.com/en/core/m5stickc_plus",
+     "https://docs.m5stack.com/en/core/CoreS3"
+    ],
+    "expected_ids": [
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3-se",
+     "m5stack-fire",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "notes": "m5stack x dimensions_mm field source: reads the 'Product Size' spec row (never 'Package Size', the box) of the docs.m5stack.com page each board cites for '*'. Omits on a cell naming two sizes (CoreS3: set vs main unit), a comparison row, inches, no unit, or disagreeing statements (AtomS3 prose 13.0mm vs row 12.9mm). Fixture dry-run: core, core-aws, cores3-se, fire, stick-s3 ground on the first run; stick-c and stick-cplus ground usb_serial first and their size on a later run (one cited document per board per run).",
+    "identity_verified": true,
+    "term_key": "resolver m5stack dimensions mm"
+   }
+  },
   "resolver-b7dbcf64741062388fc3713b": {
    "term": "resolver adafruit form_factor",
    "source": "gauge_gap",
@@ -5228,100 +5348,6 @@
     "reason": "already catalogued as adafruit-feather-esp32-s2: the registry entry featheresp32-s2.json (pioarduino@32f6bf4) builds variant adafruit_feather_esp32s2 with hwid 0x239A:0x80EB, the same variant/PID as arduino-esp32 boards.txt 'Adafruit Feather ESP32-S2' and the id the catalog record already lists; its url https://www.adafruit.com/product/4769 is a registry mislink to Unexpected Maker's 'FeatherS2 - ESP32-S2 Feather Development Board' (discontinued), a different board"
    },
    "closed_on": "2026-12-14"
-  },
-  "fix-0670b20bd8f3318dd20c14e7": {
-   "term": "quote fix m5dial",
-   "source": "quote_check",
-   "status": "linked",
-   "first_seen": "2026-12-30",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/3323"
-   ],
-   "snapshot": "docs/demand/quote-report.json",
-   "quote": {
-    "record": "data/boards/m5stack/m5dial/board.md",
-    "id": "m5dial",
-    "quotes": [
-     "PORT.A | G13 | G15",
-     "PORT.B | G2 | G1"
-    ],
-    "urls": [
-     "https://docs.m5stack.com/en/core/M5Dial",
-     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt"
-    ],
-    "report_date": "2026-12-30"
-   },
-   "validation": {
-    "verified_on": "2026-12-30",
-    "forbidden_ids": [],
-    "verification_kind": "catalog_quote",
-    "validated_by": "jr-demand-executor/fix-0670b20bd8f3318dd20c14e7-2026-12-30",
-    "primary_sources": [
-     "https://docs.m5stack.com/en/core/M5Dial"
-    ],
-    "expected_ids": [
-     "m5dial"
-    ],
-    "notes": "The M5Dial pinmap table renders as cells; the page text reads 'PORT.A GND 5V G13 G15' and 'PORT.B GND 5V G2 G1'. The quotes now copy that text instead of a pipe-separated row. No value changed.",
-    "identity_verified": true,
-    "term_key": "quote fix m5dial"
-   }
-  },
-  "resolver-a33ba4d618af789b189390cc": {
-   "term": "resolver m5stack dimensions_mm",
-   "source": "gauge_gap",
-   "status": "linked",
-   "first_seen": "2026-12-28",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/3324"
-   ],
-   "snapshot": "docs/demand/resolver-report.json",
-   "resolver": {
-    "vendor": "m5stack",
-    "field": "dimensions_mm",
-    "missing": 7,
-    "records": 20,
-    "boards": [
-     "m5stack-core",
-     "m5stack-core-aws",
-     "m5stack-cores3-se",
-     "m5stack-fire",
-     "m5stick-c",
-     "m5stick-cplus",
-     "m5stick-s3"
-    ],
-    "report_date": "2026-12-28"
-   },
-   "validation": {
-    "verified_on": "2026-12-30",
-    "forbidden_ids": [],
-    "verification_kind": "resolver_live",
-    "validated_by": "dasbrow-coder demand executor, run resolver-a33ba4d618af789b189390cc 2026-12-30",
-    "primary_sources": [
-     "https://docs.m5stack.com/en/core/fire",
-     "https://docs.m5stack.com/en/core/core2_for_aws",
-     "https://docs.m5stack.com/en/products/sku/K128-SE",
-     "https://docs.m5stack.com/en/core/StickS3",
-     "https://docs.m5stack.com/en/core/basic",
-     "https://docs.m5stack.com/en/core/m5stickc",
-     "https://docs.m5stack.com/en/core/m5stickc_plus",
-     "https://docs.m5stack.com/en/core/CoreS3"
-    ],
-    "expected_ids": [
-     "m5stack-core",
-     "m5stack-core-aws",
-     "m5stack-cores3-se",
-     "m5stack-fire",
-     "m5stick-c",
-     "m5stick-cplus",
-     "m5stick-s3"
-    ],
-    "notes": "m5stack x dimensions_mm field source: reads the 'Product Size' spec row (never 'Package Size', the box) of the docs.m5stack.com page each board cites for '*'. Omits on a cell naming two sizes (CoreS3: set vs main unit), a comparison row, inches, no unit, or disagreeing statements (AtomS3 prose 13.0mm vs row 12.9mm). Fixture dry-run: core, core-aws, cores3-se, fire, stick-s3 ground on the first run; stick-c and stick-cplus ground usb_serial first and their size on a later run (one cited document per board per run).",
-    "identity_verified": true,
-    "term_key": "resolver m5stack dimensions mm"
-   }
   }
  }
 }
