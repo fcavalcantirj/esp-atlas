@@ -63910,11 +63910,12 @@
       "timestamp": "2026-11-11T08:00:55.170556+00:00"
     },
     "tdisplay-hub": {
+      "expired_at": "2026-12-31T08:01:00.175582+00:00",
       "expires": "2026-12-31T08:00:33.309187+00:00",
       "id": "tdisplay-hub",
       "pr_ref": null,
       "repo": "f1devbin/tdisplay-hub",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-12-01T08:00:33.309187+00:00"
     },
     "tdisplay-menu": {
