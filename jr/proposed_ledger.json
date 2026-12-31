@@ -31987,11 +31987,12 @@
       "timestamp": "2026-12-15T02:00:59.845388+00:00"
     },
     "m5stack-stock": {
+      "expired_at": "2026-12-31T05:01:02.542676+00:00",
       "expires": "2026-12-31T05:00:33.982121+00:00",
       "id": "m5stack-stock",
       "pr_ref": null,
       "repo": "8loser/m5stack-stock",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-12-01T05:00:33.982121+00:00"
     },
     "m5stack-tab5-aio-box": {
@@ -32044,11 +32045,12 @@
       "timestamp": "2026-12-15T11:00:59.797881+00:00"
     },
     "m5stack-time-counter": {
+      "expired_at": "2026-12-31T05:01:02.542676+00:00",
       "expires": "2026-12-31T05:00:33.982121+00:00",
       "id": "m5stack-time-counter",
       "pr_ref": null,
       "repo": "tmr930/m5stack-time-counter",
-      "status": "seen",
+      "status": "expired",
       "timestamp": "2026-12-01T05:00:33.982121+00:00"
     },
     "m5stack-touch-control-deck": {
@@ -52120,12 +52122,13 @@
       "timestamp": "2026-12-05T02:00:34.977276+00:00"
     },
     "repo-note:omiya-bonsai/m5core2-vbt20-timer": {
+      "expired_at": "2026-12-31T05:01:02.542676+00:00",
       "expires": "2026-12-31T05:00:33.982121+00:00",
       "id": "repo-note:omiya-bonsai/m5core2-vbt20-timer",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'library'",
       "repo": "omiya-bonsai/m5core2-vbt20-timer",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T05:00:33.982121+00:00"
     },
     "repo-note:omote-community/omote-firmware": {
