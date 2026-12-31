@@ -348,3 +348,31 @@ def test_the_callers_git_environment_never_reaches_the_scratch_repo(root, tmp_pa
     monkeypatch.delenv("GIT_INDEX_FILE")
     assert state() == before
     assert (proof.chips, proof.urls, proof.unreadable) == (["esp32-c6"], [PIO_LINE], False), proof.notes
+
+
+@pytest.mark.parametrize("spare", [0, 1], ids=["cap-spent-before-the-check", "cap-spent-mid-check"])
+def test_the_widening_check_is_held_to_the_firmwares_call_cap(root, platformio, monkeypatch, spare):
+    """map_one's max_calls caps every read made for one firmware, the widening check's included: with the cap spent
+    (before the check, or after its first read) the check makes no further read, the record is not edited, and the
+    firmware is retried next tick."""
+    import widening_proof
+    api, raw, raw_bytes = upstream(pio=PIO)
+    reads, at_check = [], []
+
+    def counted(fn):
+        def call(x):
+            reads.append(x)
+            return fn(x)
+        return call
+    prove = widening_proof.provable
+    monkeypatch.setattr(widening_proof, "provable", lambda *a, **k: at_check.append(len(reads)) or prove(*a, **k))
+    sb.map_one("seed", root=root, api=counted(api), raw=counted(raw), raw_bytes=counted(raw_bytes), today=TODAY,
+               dry_run=True)
+    before = at_check[0]
+    assert len(reads) > before                                            # uncapped, the check does read upstream
+    (root / "data/firmware/seed/signals.json").unlink(missing_ok=True)
+    reads.clear()
+    r = sb.map_one("seed", root=root, api=counted(api), raw=counted(raw), raw_bytes=counted(raw_bytes), today=TODAY,
+                   max_calls=before + spare)
+    assert len(reads) == before + spare, reads
+    _retried(root, r, "call cap")
