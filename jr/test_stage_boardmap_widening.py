@@ -405,3 +405,10 @@ def test_a_retried_widening_on_fresh_signals_is_selected_again_despite_fresh_day
     r = sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=raw_bytes, today=TODAY)
     assert r["socs_added"] == ["esp32-c6"]
     assert sb.select_firmware(root, 1, NOW) == []                       # widened: the retry is cleared
+
+
+@pytest.mark.parametrize("environ, have, verdict", [({}, False, "skip"), ({"CI": ""}, False, "fail"),
+                                                    ({"CI": "true"}, False, "fail"), ({}, True, None),
+                                                    ({"CI": "true"}, True, None)])
+def test_without_platformio_only_a_host_with_no_ci_variable_skips_and_ci_fails(environ, have, verdict):
+    assert _platformio_verdict(environ, have) == verdict
