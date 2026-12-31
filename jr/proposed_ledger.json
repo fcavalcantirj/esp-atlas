@@ -12365,6 +12365,16 @@
       "status": "rejected",
       "timestamp": "2026-12-15T21:01:00.006192+00:00"
     },
+    "esp32-matrix-clock": {
+      "expires": "2027-01-30T13:01:04.457667+00:00",
+      "id": "esp32-matrix-clock",
+      "pr_ref": null,
+      "reason": "below_floor: 1 stars / 0 forks",
+      "repo": "danielunderwood/esp32-matrix-clock",
+      "repo_id": 427090498,
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
+    },
     "esp32-matter-light": {
       "expires": "2027-01-11T15:01:02.865565+00:00",
       "id": "esp32-matter-light",
@@ -39463,6 +39473,16 @@
       "status": "rejected",
       "timestamp": "2026-12-20T05:00:59.740107+00:00"
     },
+    "pulp-os": {
+      "expires": "2027-01-30T14:01:02.339825+00:00",
+      "id": "pulp-os",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "hansmrtn/pulp-os",
+      "repo_id": 1163098645,
+      "status": "rejected",
+      "timestamp": "2026-12-31T14:01:02.339825+00:00"
+    },
     "pulsar-adafruit-funhouse": {
       "expires": "2027-01-18T12:00:59.678944+00:00",
       "id": "pulsar-adafruit-funhouse",
@@ -40788,14 +40808,13 @@
       "timestamp": "2026-12-05T03:01:01.081098+00:00"
     },
     "repo-note:abobija/esp-smartconfig-dart": {
-      "expired_at": "2026-12-29T19:01:00.364451+00:00",
-      "expires": "2026-12-29T19:00:33.961829+00:00",
+      "expires": "2027-01-30T13:01:04.457667+00:00",
       "id": "repo-note:abobija/esp-smartconfig-dart",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "abobija/esp-smartconfig-dart",
-      "status": "expired",
-      "timestamp": "2026-11-29T19:00:33.961829+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
     },
     "repo-note:ace-trump-tech/mindpaw": {
       "expires": "2027-01-18T15:00:59.733748+00:00",
@@ -41561,14 +41580,13 @@
       "timestamp": "2026-12-26T12:00:59.665782+00:00"
     },
     "repo-note:arashsm79/ofmon": {
-      "expired_at": "2026-12-29T19:01:00.364451+00:00",
-      "expires": "2026-12-29T19:00:33.961829+00:00",
+      "expires": "2027-01-30T13:01:04.457667+00:00",
       "id": "repo-note:arashsm79/ofmon",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "arashsm79/ofmon",
-      "status": "expired",
-      "timestamp": "2026-11-29T19:00:33.961829+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
     },
     "repo-note:arduino-irremote/arduino-irremote": {
       "expired_at": "2026-12-18T16:01:04.873692+00:00",
@@ -41639,14 +41657,13 @@
       "timestamp": "2026-11-24T07:00:33.225443+00:00"
     },
     "repo-note:arkhipenko/dictionary": {
-      "expired_at": "2026-12-29T19:01:00.364451+00:00",
-      "expires": "2026-12-29T19:00:33.961829+00:00",
+      "expires": "2027-01-30T13:01:04.457667+00:00",
       "id": "repo-note:arkhipenko/dictionary",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "arkhipenko/dictionary",
-      "status": "expired",
-      "timestamp": "2026-11-29T19:00:33.961829+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
     },
     "repo-note:arkhipenko/esp32-cam-mjpeg": {
       "expires": "2027-01-25T08:00:59.788064+00:00",
@@ -41750,14 +41767,13 @@
       "timestamp": "2026-12-17T19:01:00.676350+00:00"
     },
     "repo-note:artkeller/esp32features": {
-      "expired_at": "2026-12-29T19:01:00.364451+00:00",
-      "expires": "2026-12-29T19:00:33.961829+00:00",
+      "expires": "2027-01-30T13:01:04.457667+00:00",
       "id": "repo-note:artkeller/esp32features",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "artkeller/esp32features",
-      "status": "expired",
-      "timestamp": "2026-11-29T19:00:33.961829+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
     },
     "repo-note:artoriusrex91/spiderbot": {
       "expires": "2027-01-11T07:01:06.592774+00:00",
@@ -44889,14 +44905,13 @@
       "timestamp": "2026-11-29T19:00:33.961829+00:00"
     },
     "repo-note:ericjohnson00456-afk/xiaoling-esp32": {
-      "expired_at": "2026-12-30T14:00:59.899376+00:00",
-      "expires": "2026-12-30T14:00:33.724007+00:00",
+      "expires": "2027-01-30T13:01:04.457667+00:00",
       "id": "repo-note:ericjohnson00456-afk/xiaoling-esp32",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ericjohnson00456-afk/xiaoling-esp32",
-      "status": "expired",
-      "timestamp": "2026-11-30T14:00:33.724007+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
     },
     "repo-note:eried/flipperzero-mayhem": {
       "expired_at": "2026-12-17T13:00:59.690474+00:00",
@@ -45634,14 +45649,13 @@
       "timestamp": "2026-12-02T08:00:33.222451+00:00"
     },
     "repo-note:formulahendry/vscode-iot-utility": {
-      "expired_at": "2026-12-29T19:01:00.364451+00:00",
-      "expires": "2026-12-29T19:00:33.961829+00:00",
+      "expires": "2027-01-30T13:01:04.457667+00:00",
       "id": "repo-note:formulahendry/vscode-iot-utility",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "formulahendry/vscode-iot-utility",
-      "status": "expired",
-      "timestamp": "2026-11-29T19:00:33.961829+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
     },
     "repo-note:forrest404/unidex": {
       "expires": "2027-01-28T15:00:59.691542+00:00",
@@ -46398,14 +46412,13 @@
       "timestamp": "2026-11-29T11:00:33.348608+00:00"
     },
     "repo-note:hamzayslmn/esp-ps5": {
-      "expired_at": "2026-12-29T19:01:00.364451+00:00",
-      "expires": "2026-12-29T19:00:33.961829+00:00",
+      "expires": "2027-01-30T13:01:04.457667+00:00",
       "id": "repo-note:hamzayslmn/esp-ps5",
       "pr_ref": null,
       "reason": "stopword_name: 'esp-ps5' names a radio, not a firmware",
       "repo": "hamzayslmn/esp-ps5",
-      "status": "expired",
-      "timestamp": "2026-11-29T19:00:33.961829+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
     },
     "repo-note:hans-rickardt/alarmo-larm-panel-using-thread-network": {
       "expires": "2027-01-11T14:01:07.316868+00:00",
@@ -49345,14 +49358,13 @@
       "timestamp": "2026-12-17T17:00:59.326923+00:00"
     },
     "repo-note:ldab/esp32_ftpclient": {
-      "expired_at": "2026-12-29T19:01:00.364451+00:00",
-      "expires": "2026-12-29T19:00:33.961829+00:00",
+      "expires": "2027-01-30T13:01:04.457667+00:00",
       "id": "repo-note:ldab/esp32_ftpclient",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "ldab/esp32_ftpclient",
-      "status": "expired",
-      "timestamp": "2026-11-29T19:00:33.961829+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
     },
     "repo-note:ldchenzee/p4can-pureedition": {
       "expires": "2027-01-13T16:00:59.732032+00:00",
@@ -57146,6 +57158,15 @@
       "status": "rejected",
       "timestamp": "2026-12-11T01:00:59.750325+00:00"
     },
+    "repo-note:thingboot/thingboot-device-esp-idf-sdk": {
+      "expires": "2027-01-30T13:01:04.457667+00:00",
+      "id": "repo-note:thingboot/thingboot-device-esp-idf-sdk",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "thingboot/thingboot-device-esp-idf-sdk",
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
+    },
     "repo-note:thingpulse/esp8266-oled-ssd1306": {
       "expires": "2027-01-27T05:00:59.939783+00:00",
       "id": "repo-note:thingpulse/esp8266-oled-ssd1306",
@@ -57754,14 +57775,13 @@
       "timestamp": "2026-12-26T16:00:59.789782+00:00"
     },
     "repo-note:ultrawidelock/ultrawidelock": {
-      "expired_at": "2026-12-29T19:01:00.364451+00:00",
-      "expires": "2026-12-29T19:00:33.961829+00:00",
+      "expires": "2027-01-30T13:01:04.457667+00:00",
       "id": "repo-note:ultrawidelock/ultrawidelock",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ultrawidelock/ultrawidelock",
-      "status": "expired",
-      "timestamp": "2026-11-29T19:00:33.961829+00:00"
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
     },
     "repo-note:umair-as/esp-openthread-rcp-rgb": {
       "expires": "2027-01-01T09:00:33.260463+00:00",
@@ -59486,6 +59506,16 @@
       "repo_id": 1186588586,
       "status": "rejected",
       "timestamp": "2026-12-14T20:00:59.691790+00:00"
+    },
+    "rhizome": {
+      "expires": "2027-01-30T13:01:04.457667+00:00",
+      "id": "rhizome",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "grayhatguy/rhizome",
+      "repo_id": 1510877173,
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
     },
     "rick-roll-hotspot-esp32": {
       "expires": "2027-01-11T16:00:59.636599+00:00",
@@ -67040,6 +67070,16 @@
       "status": "rejected",
       "timestamp": "2026-12-16T03:00:59.786583+00:00"
     },
+    "wled-flasher": {
+      "expires": "2027-01-30T13:01:04.457667+00:00",
+      "id": "wled-flasher",
+      "pr_ref": null,
+      "reason": "below_floor: 0 stars / 0 forks",
+      "repo": "jasonsomers/wled-flasher",
+      "repo_id": 1256346648,
+      "status": "rejected",
+      "timestamp": "2026-12-31T13:01:04.457667+00:00"
+    },
     "wled-touch-remote": {
       "expires": "2027-01-20T07:00:59.733670+00:00",
       "id": "wled-touch-remote",
@@ -69291,6 +69331,7 @@
     "danielcharrua/satoffee": "satoffee",
     "danielerikrust/ch9121": "repo-note:danielerikrust/ch9121",
     "danielerikrust/lcd-20x4-feed": "repo-note:danielerikrust/lcd-20x4-feed",
+    "danielunderwood/esp32-matrix-clock": "esp32-matrix-clock",
     "daniloc/thermterm": "thermterm",
     "danimal-johnson/feather-departures": "feather-departures",
     "danpeig/esp32energymonitor": "repo-note:danpeig/esp32energymonitor",
@@ -70072,6 +70113,7 @@
     "gpsx-lab/traceforge": "traceforge",
     "graf17/gasflaschenwaage": "gasflaschenwaage",
     "grantmd/doorking-esp32": "doorking-esp32",
+    "grayhatguy/rhizome": "rhizome",
     "grayhatguy/rtnode-heltecv4": "rtnode-heltecv4",
     "graysonreid2011/esp-now-chat-firmware": "esp-now-chat-firmware",
     "graysonreid2011/stock-trading-simulator-cardputer-adv": "stock-trading-simulator-cardputer-adv",
@@ -70167,6 +70209,7 @@
     "hans-rickardt/alarmo-larm-panel-using-thread-network": "repo-note:hans-rickardt/alarmo-larm-panel-using-thread-network",
     "hansgao0422/deskclock-cardputer": "deskclock-cardputer",
     "hanshuoshi/mcu-memory-ipc-benchmark": "repo-note:hanshuoshi/mcu-memory-ipc-benchmark",
+    "hansmrtn/pulp-os": "pulp-os",
     "haohaozi328-arch/miot-ble-sdk": "repo-note:haohaozi328-arch/miot-ble-sdk",
     "happy83/m5watch": "m5watch",
     "happydamon/eighthday-ai-companion": "repo-note:happydamon/eighthday-ai-companion",
@@ -70525,6 +70568,7 @@
     "jason2866/esp_flasher": "repo-note:jason2866/esp_flasher",
     "jason2866/tasmota-specials": "tasmota-specials",
     "jasonharrell/lilygo-higrow-sensor-v1": "repo-note:jasonharrell/lilygo-higrow-sensor-v1",
+    "jasonsomers/wled-flasher": "wled-flasher",
     "jasonthane/minimap": "minimap",
     "jaunchun/cardsh": "cardsh",
     "javaderg/doit": "repo-note:javaderg/doit",
@@ -74455,6 +74499,7 @@
     "thewizwikii/thewizwikii.github.io": "thewizwikii-github-io",
     "thewookery/poi-studio": "poi-studio",
     "thieu-b55/esp32-audiokit-webradio-webinterface": "esp32-audiokit-webradio-webinterface",
+    "thingboot/thingboot-device-esp-idf-sdk": "repo-note:thingboot/thingboot-device-esp-idf-sdk",
     "thinger-io/arduino-library": "arduino-library",
     "thingpulse/esp8266-oled-ssd1306": "repo-note:thingpulse/esp8266-oled-ssd1306",
     "thingsboard/esp32-ota": "repo-note:thingsboard/esp32-ota",
