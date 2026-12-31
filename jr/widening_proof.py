@@ -126,6 +126,7 @@ class Proof(NamedTuple):
     urls: list[str]           # the page proving each
     notes: list[str]          # every chip left out, and why
     unreadable: bool          # the gate could not read upstream (or the budget ran out): retry next tick
+    judged: tuple = ()        # the chips the gate gave a verdict (proved or refused), a page of theirs read
 
 
 def _once(read):
@@ -177,6 +178,7 @@ def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog
             proven, unproven = _first_accepted(candidates, refusal)
             chips, urls = sorted(proven), [proven[c] for c in sorted(proven)]
             why = refusal(chips, urls) if len(chips) > 1 else None   # one chip: its own check was the verdict
+            judged = tuple(sorted(chip for chip, pages in candidates.items() if pages))
     except RecordRefused:
         raise
     except CallCapSpent as e:
@@ -189,6 +191,6 @@ def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog
                               f"({type(e).__name__}: {str(e)[:120]})"], True)
     if why is not None:
         return Proof([], [], [f"socs not widened (+{every}): the receipt guard refuses them together ({why[:160]})"],
-                     False)
+                     False, judged)
     return Proof(chips, urls, [f"socs not widened (+{chip}): no cited page the receipt guard accepts ({why[:160]})"
-                               for chip, why in sorted(unproven.items()) if chip not in chips], False)
+                               for chip, why in sorted(unproven.items()) if chip not in chips], False, judged)

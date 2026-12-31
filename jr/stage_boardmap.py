@@ -57,7 +57,7 @@ FRESH_DAYS = 7
 DERIVE_CALLS = 30                # derive's share of one firmware's calls
 CALLS_PER_FIRMWARE = 35          # one firmware's cap: derive's share + README + widening check; the tick must afford it
 SECONDS_PER_FIRMWARE = 60.0      # a derivation's worst case; the tick budget must afford it
-WIDENING_RETRY = "widening_retry"   # signals.json: the day a widening could not be checked; selected despite FRESH_DAYS
+WIDENING_RETRY = "widening_retry"   # signals.json: {day, chips} a widening could not check; picked despite FRESH_DAYS
 
 _GH = re.compile(r"^https?://github\.com/([^/\s]+)/([^/\s#?]+)")
 
@@ -236,9 +236,9 @@ def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False
     out.update(written=w["written"], existing=w["existing"], refused=w["refused"])
     out["paths"] += w["paths"]
     # socs: widen by the added chips the receipt guard accepts, one build-file line each
-    retry = False
+    retry, rechecked = [], []
     try:
-        chips, urls, retry = _widening(fm, w["socs"], w["refused"], res, board_soc, prove, out["notes"])
+        chips, urls, retry, rechecked = _widening(fm, w["socs"], w["refused"], res, board_soc, prove, out["notes"])
         if chips and writers.merge_socs(fmd, chips, urls, today):
             out["socs_added"] = chips
             out["paths"].append(str(fmd.relative_to(root)))
@@ -249,11 +249,11 @@ def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False
     new_boards = set(res["boards"])
     if retry:      # a fresh signals.json would hide the firmware from the selector for FRESH_DAYS
         out["notes"].append("signals not refreshed: the socs widening is retried next tick")
-        doc = _retry_marked(old, today)
+        doc = _retry_marked(old, today, retry)
     elif _keeps_old_signals(out["errors"], old, new_boards):
         out["notes"].append(f"degraded read ({out['errors']} unavailable endpoint(s), "
                             f"{len(old_boards)} -> {len(new_boards)} boards): previous signals kept")
-        doc = _retry_unmarked(old)
+        doc = _retry_unmarked(old, rechecked)
     else:
         doc = {**d, "resolved": {"boards": sorted(new_boards), "socs": sorted(res["socs"]),
                                  "unresolved": sorted({s["token"] for s in res["unresolved"]})}}
@@ -264,20 +264,21 @@ def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False
 
 
 def _widening(fm: dict, socs: list, refused_pairs: list, res: dict, board_soc, prove,
-              notes: list) -> tuple[list, list, bool]:
-    """(the chips to add, one proving page each, retry next tick): of the chips the firmware would gain, those the
-    receipt guard accepts (`prove`, jr/widening_proof.provable). Why the rest is left out goes to `notes`."""
+              notes: list) -> tuple[list, list, list, list]:
+    """(the chips to add, one proving page each, the chips retried next tick, the chips the gate gave a verdict):
+    of the chips the firmware would gain, those the receipt guard accepts (`prove`, jr/widening_proof.provable).
+    Why the rest is left out goes to `notes`."""
     new_socs = sorted(set(socs) - set(fm.get("socs") or []))
     if not new_socs:
-        return [], [], False
+        return [], [], [], []
     refused = {b for b, _ in refused_pairs}
     cands = {soc: _soc_proof_urls(soc, res, refused, board_soc) for soc in new_socs}
     if not any(cands.values()):
         notes.append(f"socs not widened (+{','.join(new_socs)}): no citable signal")
-        return [], [], False
+        return [], [], [], []
     proof = prove(cands)
     notes += proof.notes
-    return proof.chips, proof.urls, proof.unreadable
+    return proof.chips, proof.urls, (sorted(cands) if proof.unreadable else []), list(proof.judged)
 
 
 def _would_map(out: dict, fid: str, fm: dict, res: dict, *, root: Path, board_soc, fmd: Path,
@@ -289,17 +290,17 @@ def _would_map(out: dict, fid: str, fm: dict, res: dict, *, root: Path, board_so
     out.update(existing=plan["existing"], refused=plan["refused"])
     out["would_write"] = [rid for rid, *_ in plan["new"]]
     writes = [{"path": f"data/recipes/{rid}/recipe.md", "field": "*", "value": rid} for rid in out["would_write"]]
-    chips, retry = [], False
+    chips, retry, rechecked = [], [], []
     try:
-        chips, _, retry = _widening(fm, plan["socs"], plan["refused"], res, board_soc, prove, out["notes"])
+        chips, _, retry, rechecked = _widening(fm, plan["socs"], plan["refused"], res, board_soc, prove, out["notes"])
     except ValueError as e:
         out["notes"].append(f"socs not widened: {str(e)[:160]}")
     if chips:
         writes.append({"path": str(fmd.relative_to(root)), "field": "socs", "value": chips})
     if retry:
-        rewrites_signals = _retry_marked(old, today) is not None
+        rewrites_signals = _retry_marked(old, today, retry) is not None
     elif _keeps_old_signals(out["errors"], old, res["boards"]):
-        rewrites_signals = _retry_unmarked(old) is not None
+        rewrites_signals = _retry_unmarked(old, rechecked) is not None
     else:
         rewrites_signals = True
     if rewrites_signals:
@@ -308,20 +309,33 @@ def _would_map(out: dict, fid: str, fm: dict, res: dict, *, root: Path, board_so
     return out
 
 
-def _retry_marked(old: dict | None, today: str) -> dict | None:
-    """The persisted signals, unchanged but for the retry mark the selector honours despite FRESH_DAYS, when a socs
-    widening is retried; None when there is nothing to mark (no signals.json: unmeasured, selected anyway) or the
-    mark is already there."""
-    if old is None or old.get(WIDENING_RETRY) == today:
+def _pending(old: dict) -> set[str]:
+    """The chips a retry mark waits for (a mark naming none waits for nothing)."""
+    mark = old.get(WIDENING_RETRY)
+    return set(mark.get("chips") or []) if isinstance(mark, dict) else set()
+
+
+def _retry_marked(old: dict | None, today: str, chips: list) -> dict | None:
+    """The persisted signals, unchanged but for the retry mark the selector honours despite FRESH_DAYS, when the socs
+    widening of `chips` is retried (added to the chips already waiting); None when there is nothing to mark (no
+    signals.json: unmeasured, selected anyway) or the mark is already there."""
+    if old is None:
         return None
-    return {**old, WIDENING_RETRY: today}
+    mark = {"day": today, "chips": sorted(_pending(old) | set(chips))}
+    return None if old.get(WIDENING_RETRY) == mark else {**old, WIDENING_RETRY: mark}
 
 
-def _retry_unmarked(old: dict) -> dict | None:
-    """The kept signals without a retry mark whose widening is no longer pending; None when there is none to drop."""
+def _retry_unmarked(old: dict, rechecked: list) -> dict | None:
+    """The kept signals with the `rechecked` chips (proved or refused this tick) no longer waiting; the mark is dropped
+    when no chip waits any more. None when nothing changes: a chip still waiting was not re-checked."""
     if WIDENING_RETRY not in old:
         return None
-    return {k: v for k, v in old.items() if k != WIDENING_RETRY}
+    pending = _pending(old)
+    waiting = pending - set(rechecked)
+    if waiting == pending and pending:
+        return None
+    rest = {k: v for k, v in old.items() if k != WIDENING_RETRY}
+    return {**rest, WIDENING_RETRY: {**old[WIDENING_RETRY], "chips": sorted(waiting)}} if waiting else rest
 
 
 def _keeps_old_signals(errors: int, old: dict | None, new_boards) -> bool:

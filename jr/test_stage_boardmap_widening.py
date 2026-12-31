@@ -479,7 +479,8 @@ def test_a_degraded_read_that_keeps_the_old_signals_drops_a_stale_retry_mark(roo
     api, raw, raw_bytes = upstream(pio=PIO)
     sig = root / "data/firmware/seed/signals.json"
     sig.write_text(json.dumps({"fetched": TODAY, "errors": 0, "signals": [{"kind": "pio", "token": "x", "rank": 1}],
-                               "resolved": {"boards": ["m5cardputer", "m5nanoc6"]}, sb.WIDENING_RETRY: TODAY}))
+                               "resolved": {"boards": ["m5cardputer", "m5nanoc6"]},
+                               sb.WIDENING_RETRY: {"day": TODAY, "chips": ["esp32-c6"]}}))
 
     def degraded(path):
         if path.startswith("repos/o/seed/releases"):
