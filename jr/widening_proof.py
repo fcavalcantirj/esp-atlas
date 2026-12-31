@@ -7,12 +7,15 @@ or a workflow file can never merge by itself (#3250 #3251 #3264 #3312 #3316), so
 gate accepts (plan 2026-12-31-jr-e3-widening):
 
   each candidate (chip, page) is the record writers.merge_socs would write, judged by the gate's own chip_widening on a
-  throwaway git repo holding (the record now, the candidate); the first page the gate accepts proves its chip, and the
-  proven chips are judged once more together. A chip no page proves is not written: its signal stays in signals.json.
+  throwaway git repo holding (the record now, the candidate), every chip's best page before any chip's second; the
+  first page the gate accepts proves its chip, and the proven chips are judged once more together. A chip no page
+  proves is not written: its signal stays in signals.json.
 
-Anything the gate cannot read (Unreadable: a symlink tree, a fetch failure, no PlatformIO; a transport error; the
-tick budget) widens nothing this tick, fail closed: the next tick tries again. Every read goes through the caller's
-`api` / `raw_bytes`, so the tick charges each call.
+Anything the gate cannot read (Unreadable: a fetch failure, no PlatformIO; a transport error or garbled answer; the
+tick budget) widens nothing this tick, fail closed: the next tick tries again. A tree the guard refuses to read
+whole (a symlink, a truncated tree) is the guard's verdict, not a read failure: nothing widened, the signal kept,
+and the firmware waits for its next FRESH_DAYS turn rather than being re-picked every tick. Every read goes through
+the caller's `api` / `raw_bytes`, so the tick charges each call.
 """
 from __future__ import annotations
 
@@ -88,12 +91,32 @@ class Proof(NamedTuple):
     unreadable: bool          # the gate could not read upstream (or the budget ran out): retry next tick
 
 
+def _first_accepted(candidates: dict[str, list[str]], refusal) -> tuple[dict, dict]:
+    """({chip: the first page the gate accepts}, {chip: why none did}), at most MAX_CHECKS gate runs, every chip's
+    best page before any chip's second: a chip with many unprovable pages never starves the others."""
+    proven: dict[str, str] = {}
+    unproven = {chip: "no citable signal" for chip, pages in candidates.items() if not pages}
+    checks = 0
+    for rank in range(max(map(len, candidates.values()), default=0)):
+        for chip in sorted(c for c, pages in candidates.items() if c not in proven and rank < len(pages)):
+            if checks >= MAX_CHECKS:
+                unproven.setdefault(chip, f"{MAX_CHECKS} pages checked this tick")
+                continue
+            checks += 1
+            why = refusal([chip], [candidates[chip][rank]])
+            if why is None:
+                proven[chip] = candidates[chip][rank]
+            else:
+                unproven.setdefault(chip, why)
+    return proven, unproven
+
+
 def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog: dict, api,
              raw_bytes) -> Proof:
     """The widening of `fmd` the receipt guard accepts, from `candidates` ({added chip: the pages that may prove it,
     best first}); at most MAX_CHECKS gate runs. A record merge_socs refuses raises RecordRefused (a ValueError)."""
     files: dict = {}      # the guard's per-run cache: one metadata read and one commit per run
-    chips, urls, unproven, checks = [], [], {}, 0
+    chips, urls, unproven = [], [], {}
     every = ",".join(sorted(candidates))
     try:
         rg = _guard()
@@ -105,20 +128,8 @@ def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog
                                            catalog=catalog, files=files, api=api, raw_bytes=raw_bytes)
                 return None if ok is not None else why
 
-            for chip in sorted(candidates):
-                if not candidates[chip]:
-                    unproven[chip] = "no citable signal"
-                for url in candidates[chip]:
-                    if checks >= MAX_CHECKS:
-                        unproven.setdefault(chip, f"{MAX_CHECKS} pages checked this tick")
-                        break
-                    checks += 1
-                    why = refusal([chip], [url])
-                    if why is None:
-                        chips.append(chip)
-                        urls.append(url)
-                        break
-                    unproven.setdefault(chip, why)
+            proven, unproven = _first_accepted(candidates, refusal)
+            chips, urls = sorted(proven), [proven[c] for c in sorted(proven)]
             why = refusal(chips, urls) if chips else None
     except RecordRefused:
         raise

@@ -281,3 +281,13 @@ def test_a_malformed_upstream_answer_in_the_check_is_retried_not_refused(root, p
         return api(path)
     _retried(root, sb.map_one("seed", root=root, api=garbled, raw=raw, raw_bytes=raw_bytes, today=TODAY),
              "upstream unreadable")
+
+
+def test_one_chip_with_many_unprovable_pages_does_not_starve_another_chip(root, platformio):
+    import widening_proof
+    api, _, raw_bytes = upstream(pio=PIO)
+    pages = [f"https://github.com/o/seed/releases/tag/v{i}" for i in range(widening_proof.MAX_CHECKS)]
+    proof = widening_proof.provable(root / FMD, {"esp32-c3": pages, "esp32-c6": [PIO_LINE]}, TODAY,
+                                    catalog=board_alias.atlas_boards(root), api=api, raw_bytes=raw_bytes)
+    assert (proof.chips, proof.urls, proof.unreadable) == (["esp32-c6"], [PIO_LINE], False)
+    assert any("esp32-c3" in n for n in proof.notes), proof.notes
