@@ -796,13 +796,14 @@
       "timestamp": "2026-11-07T08:00:55.079521+00:00"
     },
     "advcapmod": {
+      "expired_at": "2026-12-31T07:01:00.641255+00:00",
       "expires": "2026-12-31T07:00:46.873470+00:00",
       "id": "advcapmod",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "fengzeest-cpu/advcapmod",
       "repo_id": 1477674402,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T07:00:46.873470+00:00"
     },
     "adversary": {
