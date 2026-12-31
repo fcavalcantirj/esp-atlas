@@ -318,3 +318,33 @@ def test_one_proven_chip_is_judged_once_and_each_upstream_file_read_once(root, p
     assert (proof.chips, proof.urls) == (["esp32-c6"], [PIO_LINE])
     assert len(runs) == 3                                                # c3's page, c6's two pages: no fourth recheck
     assert reads == [f"https://raw.githubusercontent.com/o/seed/{SHA}/platformio.ini"]   # two PlatformIO runs, one read
+
+
+def test_the_callers_git_environment_never_reaches_the_scratch_repo(root, tmp_path, platformio, monkeypatch):
+    """GIT_DIR / GIT_WORK_TREE / GIT_INDEX_FILE exported by the caller (a hook, a worktree script) must not point the
+    throwaway repo's `add -A` / `commit` at the caller's checkout: its HEAD, index and files stay exactly as they were."""
+    import widening_proof
+    caller = tmp_path / "caller"
+    caller.mkdir()
+    _git(caller, "init", "-q")
+    (caller / "tracked.txt").write_text("v1\n")
+    _git(caller, "add", "-A")
+    _git(caller, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x")
+    (caller / "tracked.txt").write_text("dirty, unstaged\n")
+    (caller / "untracked.txt").write_text("not mine to stage\n")
+
+    def state():
+        return [subprocess.run(["git", *a], cwd=caller, capture_output=True, text=True).stdout
+                for a in (["rev-parse", "HEAD"], ["ls-files", "-s"], ["status", "--porcelain"], ["log", "--all", "--oneline"])]
+    before = state()
+    monkeypatch.setenv("GIT_DIR", str(caller / ".git"))
+    monkeypatch.setenv("GIT_WORK_TREE", str(caller))
+    monkeypatch.setenv("GIT_INDEX_FILE", str(caller / ".git" / "index"))
+    api, _, raw_bytes = upstream(pio=PIO)
+    proof = widening_proof.provable(root / FMD, {"esp32-c6": [PIO_LINE]}, TODAY, catalog=board_alias.atlas_boards(root),
+                                    api=api, raw_bytes=raw_bytes)
+    monkeypatch.delenv("GIT_DIR")
+    monkeypatch.delenv("GIT_WORK_TREE")
+    monkeypatch.delenv("GIT_INDEX_FILE")
+    assert state() == before
+    assert (proof.chips, proof.urls, proof.unreadable) == (["esp32-c6"], [PIO_LINE], False), proof.notes
