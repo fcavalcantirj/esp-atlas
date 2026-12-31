@@ -6,7 +6,8 @@ firmware: read what its repo declares (jr/derive), resolve each signal to a cata
 citations (jr/writers), widen the firmware's `socs` by the added chips the receipt guard's own
 E3 check accepts — one `field: socs` row per chip, a build-file line PlatformIO resolves
 (jr/widening_proof; a chip only a release page, manifest or workflow names stays in
-signals.json, the record untouched; an unreadable upstream widens nothing this tick) — and
+signals.json, the record untouched; an unreadable upstream widens nothing this tick and marks
+signals.json `widening_retry`, which the selector honours despite fresh_days) — and
 persist the raw signals next to the record as `data/firmware/<id>/signals.json` so the G1
 audit can run offline in CI.
 
@@ -55,6 +56,7 @@ DEFAULT_BUDGET = 3
 FRESH_DAYS = 7
 CALLS_PER_FIRMWARE = 35          # derive's max_calls (30) + headroom; the tick budget must afford it
 SECONDS_PER_FIRMWARE = 60.0      # a derivation's worst case; the tick budget must afford it
+WIDENING_RETRY = "widening_retry"   # signals.json: the day a socs widening could not be checked; selected despite FRESH_DAYS
 
 _GH = re.compile(r"^https?://github\.com/([^/\s]+)/([^/\s#?]+)")
 
@@ -101,7 +103,8 @@ def select_firmware(root: Path, budget: int, now: datetime, fresh_days: int = FR
     """Most under-mapped first: (-missing, recipe count, -signals age, id), where missing is
     the resolved boards that still lack a recipe: the persisted ones plus the persisted signals
     re-resolved against today's catalog (zero calls), so a board catalogued after the fetch counts.
-    Skips GitHub-less records and records whose signals were fetched < fresh_days ago."""
+    Skips GitHub-less records and records whose signals were fetched < fresh_days ago, unless a socs widening
+    of theirs is waiting for a retry (WIDENING_RETRY: the check could not read upstream)."""
     catalog = board_alias.atlas_boards(root)
     cands = []
     for fmd in sorted((root / "data" / "firmware").glob("*/firmware.md")):
@@ -111,7 +114,7 @@ def select_firmware(root: Path, budget: int, now: datetime, fresh_days: int = FR
             continue
         doc = _measured_signals(fmd.parent / "signals.json")
         age = _doc_age(doc, now)
-        if age is not None and age < fresh_days:
+        if age is not None and age < fresh_days and not doc.get(WIDENING_RETRY):
             continue
         n_recipes = len(list((root / "data" / "recipes").glob(f"*__{fid}")))
         boards = set(((doc or {}).get("resolved") or {}).get("boards") or [])
@@ -218,7 +221,7 @@ def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False
     if dry_run:
         out["would_retract"] = [p["recipe"] for p in picks]
         return _would_map(out, fid, fm, res, root=root, board_soc=board_soc, fmd=fmd, sig_path=sig_path, old=old,
-                          evidence=evidence, catalog=catalog, prove=prove)
+                          evidence=evidence, catalog=catalog, prove=prove, today=today)
     if picks:
         base = head()
         if self_correct.valid_base(base):
@@ -244,6 +247,11 @@ def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False
     new_boards = set(res["boards"])
     if retry:      # a fresh signals.json would hide the firmware from the selector for FRESH_DAYS
         out["notes"].append("signals not refreshed: the socs widening is retried next tick")
+        marked = _retry_marked(old, today)
+        if marked is not None:
+            sig_path.write_text(json.dumps(marked, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
+                                encoding="utf-8")
+            out["paths"].append(str(sig_path.relative_to(root)))
     elif _keeps_old_signals(out["errors"], old, new_boards):
         out["notes"].append(f"degraded read ({out['errors']} unavailable endpoint(s), "
                             f"{len(old_boards)} -> {len(new_boards)} boards): previous signals kept")
@@ -273,7 +281,8 @@ def _widening(fm: dict, socs: list, refused_pairs: list, res: dict, board_soc, p
 
 
 def _would_map(out: dict, fid: str, fm: dict, res: dict, *, root: Path, board_soc, fmd: Path,
-               sig_path: Path, old, evidence: dict | None = None, catalog: dict | None = None, prove) -> dict:
+               sig_path: Path, old, evidence: dict | None = None, catalog: dict | None = None, prove,
+               today: str) -> dict:
     """Dry-run: what map_one would write — new recipes, the socs widening, signals.json — as
     out["would_write"] (recipe ids) and out["would_write_paths"] ({"path", "field", "value"})."""
     plan = writers.plan_recipes(fid, res, root=root, board_soc=board_soc, evidence=evidence, catalog=catalog)
@@ -287,10 +296,21 @@ def _would_map(out: dict, fid: str, fm: dict, res: dict, *, root: Path, board_so
         out["notes"].append(f"socs not widened: {str(e)[:160]}")
     if chips:
         writes.append({"path": str(fmd.relative_to(root)), "field": "socs", "value": chips})
-    if not retry and not _keeps_old_signals(out["errors"], old, res["boards"]):
+    rewrites_signals = (_retry_marked(old, today) is not None if retry
+                        else not _keeps_old_signals(out["errors"], old, res["boards"]))
+    if rewrites_signals:
         writes.append({"path": str(sig_path.relative_to(root)), "field": "*", "value": None})
     out["would_write_paths"] = writes
     return out
+
+
+def _retry_marked(old: dict | None, today: str) -> dict | None:
+    """The persisted signals, unchanged but for the retry mark the selector honours despite FRESH_DAYS, when a socs
+    widening is retried; None when there is nothing to mark (no signals.json: unmeasured, selected anyway) or the
+    mark is already there."""
+    if old is None or old.get(WIDENING_RETRY) == today:
+        return None
+    return {**old, WIDENING_RETRY: today}
 
 
 def _keeps_old_signals(errors: int, old: dict | None, new_boards) -> bool:

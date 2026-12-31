@@ -392,6 +392,8 @@ def test_a_retried_widening_on_fresh_signals_is_selected_again_despite_fresh_day
 
     def down(url):
         raise rg.Unreadable(f"{url}: HTTP 503")
+    dry = sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=down, today=TODAY, dry_run=True)
+    assert {"path": "data/firmware/seed/signals.json", "field": "*", "value": None} in dry["would_write_paths"]
     b = Budget(clock=lambda: 0.0)
     gh = b.wrap(lambda *a: SimpleNamespace(returncode=0, stdout=json.dumps(api(a[1]))))
     ctx = tick.TickContext(root=root, ledger_path=root / "jr" / "proposed_ledger.json", now=NOW, gh=gh,
