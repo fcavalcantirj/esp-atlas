@@ -175,7 +175,7 @@ def git_holding(*paths, rc=0):
     def git(*args):
         if args[:1] == ("ls-tree",):
             base.calls.append(args)
-            return Proc(returncode=rc, stdout="".join(f"{p}\n" for p in paths) if rc == 0 else "")
+            return Proc(returncode=rc, stdout="".join(f"{p}\0" for p in paths) if rc == 0 else "")
         return base(*args)
 
     git.calls = base.calls
@@ -190,7 +190,8 @@ def test_a_forbidden_part_the_catalog_held_before_the_merge_is_not_a_sibling():
                                           fetch=fetch)
     assert why == "" and receipt["forbidden_prior"] == ["freenove-fnk0104a"] and receipt["forbidden_hits"] == []
     assert parts_url("freenove-fnk0104a") not in fetch.calls and parts_url("freenove-fnk0104b") in fetch.calls
-    assert ("ls-tree", "-r", "--name-only", f"{MERGE_SHA}^1", "--", "data/socs", "data/modules", "data/boards") in git.calls
+    assert ("ls-tree", "-r", "--name-only", "-z", f"{MERGE_SHA}^1", "--", "data/socs", "data/modules",
+            "data/boards") in git.calls
     assert rw.verify_resolution(candidate(), PR, receipt, NEXT_DAY).status == "delivered"
 
 
@@ -199,6 +200,8 @@ def test_a_forbidden_part_the_catalog_held_before_the_merge_is_not_a_sibling():
     "data/boards/freenove-fnk0104a/board.md",                      # no brand folder
     "data/modules/freenove-fnk0104a/board.md",                     # a board file where a module record lives
     "docs/boards/freenove/freenove-fnk0104a/board.md",             # outside data/
+    "data/boards/freenove/freenove-fnk0104a/board.md ",            # a trailing blank: another file, never stripped
+    " data/boards/freenove/freenove-fnk0104a/board.md",            # a leading blank
 ])
 def test_a_path_that_is_not_the_catalog_record_never_counts_as_held_before(path):
     fetch = Getter(parts={"freenove-fnk0104a": (200, part_body("freenove-fnk0104a"))})
@@ -213,6 +216,14 @@ def test_a_path_that_is_not_the_catalog_record_never_counts_as_held_before(path)
                                            ("data/boards/doit/esp32-doit-devkit-v1/board.md", "esp32-doit-devkit-v1")])
 def test_each_catalog_record_path_names_its_part(path, part_id):
     assert demand_closure._record_id(path) == part_id
+
+
+def test_a_record_under_a_brand_folder_git_would_quote_is_held_before():
+    # with -z git prints the path literally: no core.quotePath quotes or octal escapes around a non-ASCII name
+    git = git_holding("data/boards/w\u00fcrth/freenove-fnk0104a/board.md")
+    fetch = Getter(parts={"freenove-fnk0104a": (200, part_body("freenove-fnk0104a"))})
+    receipt, why = demand_closure.observe(candidate(), PR, {}, mined_revision=None, git=git, now=NEXT_NOW, fetch=fetch)
+    assert why == "" and receipt["forbidden_prior"] == ["freenove-fnk0104a"] and receipt["forbidden_hits"] == []
 
 
 def test_a_forbidden_part_new_since_the_merge_is_still_a_sibling():

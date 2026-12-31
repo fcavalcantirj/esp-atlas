@@ -228,10 +228,11 @@ def _held_before(git, merge_sha, ids: list) -> list:
     forbidden sibling (SPEC-demand-work-consumer.md, 2026-12-30). [] when there is no merge sha or git cannot list it."""
     if not ids or not rw._text(merge_sha):
         return []
-    listed = git("ls-tree", "-r", "--name-only", f"{merge_sha}^1", "--", "data/socs", "data/modules", "data/boards")
+    # -z: every path literal and NUL-terminated (no core.quotePath quoting, no line-end or blank to strip)
+    listed = git("ls-tree", "-r", "--name-only", "-z", f"{merge_sha}^1", "--", "data/socs", "data/modules", "data/boards")
     if getattr(listed, "returncode", 1) != 0:
         return []
-    held = {_record_id(line.strip()) for line in (getattr(listed, "stdout", "") or "").splitlines()}
+    held = {_record_id(path) for path in (getattr(listed, "stdout", "") or "").split("\0")}
     return [i for i in ids if i in held]
 
 
