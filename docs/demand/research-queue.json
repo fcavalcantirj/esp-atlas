@@ -5352,10 +5352,12 @@
   "fix-fc073d6186ff761e094b37d0": {
    "term": "quote fix m5stack-cores3",
    "source": "quote_check",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-31",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3359"
+   ],
    "snapshot": "docs/demand/quote-report.json",
    "quote": {
     "record": "data/boards/m5stack/m5stack-cores3/board.md",
