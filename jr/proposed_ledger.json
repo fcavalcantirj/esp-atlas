@@ -15863,13 +15863,14 @@
       "timestamp": "2026-12-16T20:00:59.900798+00:00"
     },
     "fotometro-m5": {
+      "expired_at": "2026-12-31T04:01:01.564843+00:00",
       "expires": "2026-12-31T04:00:33.814241+00:00",
       "id": "fotometro-m5",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "romulofer/fotometro-m5",
       "repo_id": 1478165403,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T04:00:33.814241+00:00"
     },
     "fox-hunt-for-m5sticks3": {
@@ -27013,30 +27014,33 @@
       "timestamp": "2026-12-30T11:00:59.765013+00:00"
     },
     "launcher-2135692536314499074": {
+      "expired_at": "2026-12-31T04:01:01.564843+00:00",
       "expires": "2026-12-31T03:01:04.823758+00:00",
       "id": "launcher-2135692536314499074",
       "pr_ref": null,
       "reason": "no_source_repo: 5 matches for 'evil user:7h30th3r0n3'",
       "repo": "launcher:2135692536314499074",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-24T03:01:04.823758+00:00"
     },
     "launcher-2135699649472401409": {
+      "expired_at": "2026-12-31T04:01:01.564843+00:00",
       "expires": "2026-12-31T03:01:04.823758+00:00",
       "id": "launcher-2135699649472401409",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'm5quakeglobe stopwatch user:elephas'",
       "repo": "launcher:2135699649472401409",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-24T03:01:04.823758+00:00"
     },
     "launcher-2135761616530739201": {
+      "expired_at": "2026-12-31T04:01:01.564843+00:00",
       "expires": "2026-12-31T03:01:04.823758+00:00",
       "id": "launcher-2135761616530739201",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for '2009 missing lover user:drdavid'",
       "repo": "launcher:2135761616530739201",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-24T03:01:04.823758+00:00"
     },
     "launcher-2135970159485685762": {
@@ -42719,12 +42723,13 @@
       "timestamp": "2026-11-30T13:00:33.727910+00:00"
     },
     "repo-note:bve/openosc": {
+      "expired_at": "2026-12-31T04:01:01.564843+00:00",
       "expires": "2026-12-31T04:00:33.814241+00:00",
       "id": "repo-note:bve/openosc",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "bve/openosc",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T04:00:33.814241+00:00"
     },
     "repo-note:byjaps/esp32-max35-tv": {
@@ -44203,12 +44208,13 @@
       "timestamp": "2026-12-19T06:01:06.469088+00:00"
     },
     "repo-note:doudar/smartspin2k": {
+      "expired_at": "2026-12-31T04:01:01.564843+00:00",
       "expires": "2026-12-31T04:00:33.814241+00:00",
       "id": "repo-note:doudar/smartspin2k",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "doudar/smartspin2k",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T04:00:33.814241+00:00"
     },
     "repo-note:dougcalobrisi/m0601-rs": {
@@ -50203,12 +50209,13 @@
       "timestamp": "2026-12-17T23:00:59.462952+00:00"
     },
     "repo-note:marlinfirmware/autobuildmarlin": {
+      "expired_at": "2026-12-31T04:01:01.564843+00:00",
       "expires": "2026-12-31T04:00:33.814241+00:00",
       "id": "repo-note:marlinfirmware/autobuildmarlin",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "marlinfirmware/autobuildmarlin",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T04:00:33.814241+00:00"
     },
     "repo-note:marlinfirmware/marlin": {
@@ -53012,12 +53019,13 @@
       "timestamp": "2026-12-17T04:00:59.842408+00:00"
     },
     "repo-note:platformio/platformio-docs": {
+      "expired_at": "2026-12-31T04:01:01.564843+00:00",
       "expires": "2026-12-31T04:00:33.814241+00:00",
       "id": "repo-note:platformio/platformio-docs",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "platformio/platformio-docs",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T04:00:33.814241+00:00"
     },
     "repo-note:platformio/platformio-vscode-ide": {
@@ -55126,12 +55134,13 @@
       "timestamp": "2026-11-19T15:00:33.556715+00:00"
     },
     "repo-note:sinricpro/esp8266-esp32-sdk": {
+      "expired_at": "2026-12-31T04:01:01.564843+00:00",
       "expires": "2026-12-31T04:00:33.814241+00:00",
       "id": "repo-note:sinricpro/esp8266-esp32-sdk",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "sinricpro/esp8266-esp32-sdk",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T04:00:33.814241+00:00"
     },
     "repo-note:sipeed/platform-gd32v": {
