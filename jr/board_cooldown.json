@@ -522,6 +522,18 @@
       "timestamp": "2026-12-27T08:00:59.700853+00:00",
       "url": "https://lilygo.cc/products/t-beam"
     },
+    "lilygo-t-beam-supreme": {
+      "board": "lilygo-t-beam-supreme",
+      "expires": "2027-01-07T22:00:59.735264+00:00",
+      "field_reasons": {
+        "getting_started": {
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2026-12-31T22:00:59.735264+00:00",
+      "url": null
+    },
     "lilygo-t-deck": {
       "board": "lilygo-t-deck",
       "expires": "2027-01-07T18:01:01.205019+00:00",
