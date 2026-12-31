@@ -41102,12 +41102,13 @@
       "timestamp": "2026-12-28T04:01:00.205649+00:00"
     },
     "repo-note:alesgenova/film-memo": {
+      "expired_at": "2026-12-31T20:00:59.978688+00:00",
       "expires": "2026-12-31T20:00:33.524669+00:00",
       "id": "repo-note:alesgenova/film-memo",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "alesgenova/film-memo",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:alex-omk/zb_airwick": {
@@ -41714,12 +41715,13 @@
       "timestamp": "2026-11-29T14:00:34.255012+00:00"
     },
     "repo-note:armccoy/macropad-rp2040-hotkeys": {
+      "expired_at": "2026-12-31T20:00:59.978688+00:00",
       "expires": "2026-12-31T20:00:33.524669+00:00",
       "id": "repo-note:armccoy/macropad-rp2040-hotkeys",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "armccoy/macropad-rp2040-hotkeys",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:arn-c0de/ad8232-emg": {
@@ -43631,12 +43633,13 @@
       "timestamp": "2026-12-19T06:01:06.469088+00:00"
     },
     "repo-note:danesparza/halloweenfire": {
+      "expired_at": "2026-12-31T20:00:59.978688+00:00",
       "expires": "2026-12-31T20:00:33.524669+00:00",
       "id": "repo-note:danesparza/halloweenfire",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "danesparza/halloweenfire",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:danielbrownjr/dragonpwr": {
@@ -44534,12 +44537,13 @@
       "timestamp": "2026-12-18T09:01:00.054486+00:00"
     },
     "repo-note:eat-sleep-code/camera.zero": {
+      "expired_at": "2026-12-31T20:00:59.978688+00:00",
       "expires": "2026-12-31T20:00:33.524669+00:00",
       "id": "repo-note:eat-sleep-code/camera.zero",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "eat-sleep-code/camera.zero",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:eberhart441/shadowcast": {
@@ -45552,12 +45556,13 @@
       "timestamp": "2026-12-26T01:00:59.791090+00:00"
     },
     "repo-note:flock4h/neoducky": {
+      "expired_at": "2026-12-31T20:00:59.978688+00:00",
       "expires": "2026-12-31T20:00:33.524669+00:00",
       "id": "repo-note:flock4h/neoducky",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "flock4h/neoducky",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:fluddel94/inktavla": {
@@ -45922,12 +45927,13 @@
       "timestamp": "2026-12-29T05:01:00.111416+00:00"
     },
     "repo-note:gdsports/usbkbdble": {
+      "expired_at": "2026-12-31T20:00:59.978688+00:00",
       "expires": "2026-12-31T20:00:33.524669+00:00",
       "id": "repo-note:gdsports/usbkbdble",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "gdsports/usbkbdble",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:geerlingguy/pico-w-garage-door-sensor": {
@@ -46097,12 +46103,13 @@
       "timestamp": "2026-12-24T18:00:59.783080+00:00"
     },
     "repo-note:glydrfreak/vspeed-vario": {
+      "expired_at": "2026-12-31T20:00:59.978688+00:00",
       "expires": "2026-12-31T20:00:33.524669+00:00",
       "id": "repo-note:glydrfreak/vspeed-vario",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "glydrfreak/vspeed-vario",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:gnarzilla/deadmesh": {
@@ -50582,12 +50589,13 @@
       "timestamp": "2026-12-28T04:01:00.205649+00:00"
     },
     "repo-note:mchilli/macropad": {
+      "expired_at": "2026-12-31T20:00:59.978688+00:00",
       "expires": "2026-12-31T20:00:33.524669+00:00",
       "id": "repo-note:mchilli/macropad",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "mchilli/macropad",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:mcore1976/cc1101-tool": {
@@ -53158,12 +53166,13 @@
       "timestamp": "2026-12-29T00:00:59.858797+00:00"
     },
     "repo-note:poemusica/rpi-matrix-gif": {
+      "expired_at": "2026-12-31T20:00:59.978688+00:00",
       "expires": "2026-12-31T20:00:33.524669+00:00",
       "id": "repo-note:poemusica/rpi-matrix-gif",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "poemusica/rpi-matrix-gif",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:pokorino/basiliskii-esp32-s31": {
@@ -53176,12 +53185,13 @@
       "timestamp": "2026-12-05T02:00:34.977276+00:00"
     },
     "repo-note:polymurph/max31865": {
+      "expired_at": "2026-12-31T20:00:59.978688+00:00",
       "expires": "2026-12-31T20:00:33.524669+00:00",
       "id": "repo-note:polymurph/max31865",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: GitHub topics match ['driver']",
       "repo": "polymurph/max31865",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T20:00:33.524669+00:00"
     },
     "repo-note:pooky-s/cyberdeck-keypad": {
