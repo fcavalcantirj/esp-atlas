@@ -249,18 +249,16 @@ def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False
     new_boards = set(res["boards"])
     if retry:      # a fresh signals.json would hide the firmware from the selector for FRESH_DAYS
         out["notes"].append("signals not refreshed: the socs widening is retried next tick")
-        marked = _retry_marked(old, today)
-        if marked is not None:
-            sig_path.write_text(json.dumps(marked, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
-                                encoding="utf-8")
-            out["paths"].append(str(sig_path.relative_to(root)))
+        doc = _retry_marked(old, today)
     elif _keeps_old_signals(out["errors"], old, new_boards):
         out["notes"].append(f"degraded read ({out['errors']} unavailable endpoint(s), "
                             f"{len(old_boards)} -> {len(new_boards)} boards): previous signals kept")
+        doc = _retry_unmarked(old)
     else:
-        payload = {**d, "resolved": {"boards": sorted(new_boards), "socs": sorted(res["socs"]),
-                                     "unresolved": sorted({s["token"] for s in res["unresolved"]})}}
-        sig_path.write_text(json.dumps(payload, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+        doc = {**d, "resolved": {"boards": sorted(new_boards), "socs": sorted(res["socs"]),
+                                 "unresolved": sorted({s["token"] for s in res["unresolved"]})}}
+    if doc is not None:
+        sig_path.write_text(json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
         out["paths"].append(str(sig_path.relative_to(root)))
     return out
 
@@ -298,8 +296,12 @@ def _would_map(out: dict, fid: str, fm: dict, res: dict, *, root: Path, board_so
         out["notes"].append(f"socs not widened: {str(e)[:160]}")
     if chips:
         writes.append({"path": str(fmd.relative_to(root)), "field": "socs", "value": chips})
-    rewrites_signals = (_retry_marked(old, today) is not None if retry
-                        else not _keeps_old_signals(out["errors"], old, res["boards"]))
+    if retry:
+        rewrites_signals = _retry_marked(old, today) is not None
+    elif _keeps_old_signals(out["errors"], old, res["boards"]):
+        rewrites_signals = _retry_unmarked(old) is not None
+    else:
+        rewrites_signals = True
     if rewrites_signals:
         writes.append({"path": str(sig_path.relative_to(root)), "field": "*", "value": None})
     out["would_write_paths"] = writes
@@ -313,6 +315,13 @@ def _retry_marked(old: dict | None, today: str) -> dict | None:
     if old is None or old.get(WIDENING_RETRY) == today:
         return None
     return {**old, WIDENING_RETRY: today}
+
+
+def _retry_unmarked(old: dict) -> dict | None:
+    """The kept signals without a retry mark whose widening is no longer pending; None when there is none to drop."""
+    if WIDENING_RETRY not in old:
+        return None
+    return {k: v for k, v in old.items() if k != WIDENING_RETRY}
 
 
 def _keeps_old_signals(errors: int, old: dict | None, new_boards) -> bool:
