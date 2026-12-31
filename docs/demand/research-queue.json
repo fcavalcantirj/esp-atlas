@@ -5393,10 +5393,12 @@
   "universe-ed5e9c36ef1dde94a9c33d2e": {
    "term": "Heltec WiFi Kit 32",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2026-12-31",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3363"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
