@@ -291,7 +291,9 @@ def seeed_doc_candidates(board_id: str, soc: str) -> list[str]:
 # yields [] (→ skipped doc-unreachable, never a guessed URL). Grounding on these Sphinx-style
 # doc pages: getting_started grounds for all 6 (the resolved 200 page IS the link); usb_serial
 # grounds only where the page NAMES the bridge (d32 / d32_pro → ch340; the other four name none
-# → omitted); download_mode and images are not stated (extractors return None → omitted). `soc`
+# → omitted); download_mode and images are not stated (extractors return None → omitted; the
+# lolin field sources ground them: download_mode from the Arduino tutorial the page names,
+# jr/vendor_extractors/lolin.py). `soc`
 # is accepted for a uniform resolver signature but unused: lolin's slug derives from the board
 # id alone.
 LOLIN_DOC_BASE = "https://www.wemos.cc/en/latest"

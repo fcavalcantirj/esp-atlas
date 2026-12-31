@@ -43,6 +43,8 @@ FIELD_SOURCES: dict[str, dict[str, FieldSource]] = {
         "images": FieldSource("product_page", lilygo.product_page_candidates, lilygo.extract_photo, html=True),
     },
     "lolin": {
+        "download_mode": FieldSource("doc_page", lolin.doc_page_candidates, lolin.extract_download_mode, html=True,
+                                     locate=lolin.located_tutorial),
         "images": FieldSource("doc_page", lolin.doc_page_candidates, lolin.extract_photo, html=True),
     },
     "m5stack": {
