@@ -7171,11 +7171,13 @@
    "key": "resolver-42dd75d4a3026e60c4b17fae",
    "branch": "jr/research-resolver-42dd75d4a3026e60c4b17fae",
    "term": "resolver lolin download_mode",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-31",
    "source": "gauge_gap",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3360"
+   ],
    "resolver": {
     "vendor": "lolin",
     "field": "download_mode",
@@ -7225,7 +7227,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2026-12-31"
+   "last_attempt_on": "2026-12-31",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3360"
   },
   {
    "key": "universe-ed5e9c36ef1dde94a9c33d2e",
