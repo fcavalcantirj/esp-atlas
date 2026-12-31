@@ -78,3 +78,21 @@ export function downloadModeView(dm: DownloadMode | null | undefined): DownloadM
 export function resolveDownloadMode(board: BootBoard | null | undefined): DownloadModeView {
   return downloadModeView(board?.download_mode);
 }
+
+const GENERIC_DRIVER_HINT =
+  "Most boards use a CH340 or CP210x USB-serial chip: if the port never appears, install its driver (WCH for CH340, Silicon Labs for CP210x). Boards on the chip's built-in USB need none.";
+
+// Keyed by the board's `usb_serial` (GET /api/boards/boot). No board record cites a vendor driver page yet, so
+// the hint names the vendor's driver rather than linking one.
+const DRIVER_HINTS: Record<string, string> = {
+  ch340: "This board's USB-serial chip is a WCH CH340: if the port never appears, install WCH's CH340 driver.",
+  ch9102: "This board's USB-serial chip is a WCH CH9102: if the port never appears, install WCH's driver for it.",
+  cp2102: "This board's USB-serial chip is a Silicon Labs CP2102: if the port never appears, install Silicon Labs' CP210x driver.",
+  cp2102n: "This board's USB-serial chip is a Silicon Labs CP2102N: if the port never appears, install Silicon Labs' CP210x driver.",
+  "native-usb-serial-jtag": "This board connects through the chip's built-in USB, so it needs no USB-serial driver.",
+};
+
+/** The troubleshooter's driver step for the selected board: its own bridge's driver, or the generic line. */
+export function usbDriverHint(board: BootBoard | null | undefined): string {
+  return DRIVER_HINTS[board?.usb_serial ?? ""] ?? GENERIC_DRIVER_HINT;
+}

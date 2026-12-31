@@ -39473,6 +39473,16 @@
       "status": "rejected",
       "timestamp": "2026-12-20T05:00:59.740107+00:00"
     },
+    "pulp-os": {
+      "expires": "2027-01-30T14:01:02.339825+00:00",
+      "id": "pulp-os",
+      "pr_ref": null,
+      "reason": "no_board_evidence: no catalogued device named",
+      "repo": "hansmrtn/pulp-os",
+      "repo_id": 1163098645,
+      "status": "rejected",
+      "timestamp": "2026-12-31T14:01:02.339825+00:00"
+    },
     "pulsar-adafruit-funhouse": {
       "expires": "2027-01-18T12:00:59.678944+00:00",
       "id": "pulsar-adafruit-funhouse",
@@ -70199,6 +70209,7 @@
     "hans-rickardt/alarmo-larm-panel-using-thread-network": "repo-note:hans-rickardt/alarmo-larm-panel-using-thread-network",
     "hansgao0422/deskclock-cardputer": "deskclock-cardputer",
     "hanshuoshi/mcu-memory-ipc-benchmark": "repo-note:hanshuoshi/mcu-memory-ipc-benchmark",
+    "hansmrtn/pulp-os": "pulp-os",
     "haohaozi328-arch/miot-ble-sdk": "repo-note:haohaozi328-arch/miot-ble-sdk",
     "happy83/m5watch": "m5watch",
     "happydamon/eighthday-ai-companion": "repo-note:happydamon/eighthday-ai-companion",

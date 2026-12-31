@@ -36,6 +36,9 @@ createServer((req, res) => {
     : path === "/recipes" && url.searchParams.get("firmware") === flashRecipe.firmware ? { results: [flashRecipe] }
     : path === `/manifest/${flashRecipe.id}.json` ? flashManifest
     : path === "/buy/fixture-board" ? buyFixtureBoard
+    // GET /boards/boot feeds the connect troubleshooter's board picker (/debug and the flash rail's recovery panel).
+    : path === "/boards/boot" ? [{ id: "fixture-board", name: "Fixture board", usb_serial: "ch340",
+                                   download_mode: { mode: "manual", steps: "Hold FIXTURE-BOOT, tap RESET, then release FIXTURE-BOOT" } }]
     : path.startsWith("/buy/") ? { board: path.split("/").pop(), entries: [] }
     : path === "/status" ? { status: "operational" } : { results: [] };
   res.end(JSON.stringify(payload ?? {}));
