@@ -17,7 +17,8 @@ Anything the gate cannot read (Unreadable: a fetch failure, no PlatformIO; a tra
 tick budget) widens nothing this tick, fail closed: the next tick tries again. A tree the guard refuses to read
 whole (a symlink, a truncated tree) is the guard's verdict, not a read failure: nothing widened, the signal kept,
 and the firmware waits for its next FRESH_DAYS turn rather than being re-picked every tick. Every read goes through
-the caller's `api` / `raw_bytes`, so the tick charges each call it makes.
+the caller's `api` / `raw_bytes`, so the tick charges each call it makes, and the firmware's own call cap holds it
+(CallCapSpent: fail closed, retried next tick).
 """
 from __future__ import annotations
 
@@ -46,6 +47,11 @@ def _guard():
 def default_raw_bytes(url: str) -> bytes | None:
     """The guard's own byte reader: the cited files exactly as PlatformIO will read them in CI."""
     return _guard().default_raw_bytes(url)
+
+
+class CallCapSpent(BudgetExceeded):
+    """The firmware's own call cap (stage_boardmap.map_one's max_calls) is spent: the read is not made, the check
+    stops, nothing is widened this tick and the next tick tries again."""
 
 
 class RecordRefused(ValueError):
@@ -166,6 +172,9 @@ def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog
             why = refusal(chips, urls) if len(chips) > 1 else None   # one chip: its own check was the verdict
     except RecordRefused:
         raise
+    except CallCapSpent as e:
+        return Proof([], [], [f"socs not widened (+{every}): the firmware's call cap is spent, retried next tick ({e})"],
+                     True)
     except BudgetExceeded as e:
         return Proof([], [], [f"socs not widened (+{every}): tick budget ran out, retried next tick ({e})"], True)
     except Exception as e:  # noqa: BLE001 — Unreadable, an import or transport error: no verdict, no widening

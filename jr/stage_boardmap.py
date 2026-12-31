@@ -151,14 +151,40 @@ def _soc_proof_urls(soc: str, res: dict, refused: set[str], board_soc) -> list[s
     return list(dict.fromkeys(u for u in map(writers.evidence_url, ordered) if u))
 
 
+class _CallCap:
+    """Every read map_one makes for one firmware, against its max_calls: derive stops itself at the cap (`counted`),
+    the socs widening check is refused any read past it (`capped`: widening_proof.CallCapSpent, nothing widened this
+    tick, retried next tick)."""
+
+    def __init__(self, max_calls: int):
+        self.max_calls, self.n = max_calls, 0
+
+    def counted(self, fn):
+        def call(*args):
+            self.n += 1
+            return fn(*args)
+        return call
+
+    def capped(self, fn):
+        def call(*args):
+            if self.n >= self.max_calls:
+                raise widening_proof.CallCapSpent(f"{self.n} of max_calls {self.max_calls} used")
+            self.n += 1
+            return fn(*args)
+        return call
+
+
 def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False,
             max_calls: int = 30, retract_limit: int = 0, head=lambda: None, raw_bytes=None) -> dict:
     """Derive → resolve (against `root`'s boards) → write recipes → widen socs → persist signals
     for one firmware. Returns {"paths": [...], "written": [...], "existing": [...], "refused": [...],
     "socs_added": [...], "signals": n, "unresolved": n, "calls": n, "errors": n, "notes": [...]}
     plus "failed": True when the read hit unavailable endpoints and saw nothing (nothing persisted).
-    `raw_bytes` is the receipt guard's byte reader for the socs widening check (jr/widening_proof)."""
-    raw_bytes = raw_bytes or widening_proof.default_raw_bytes
+    `raw_bytes` is the receipt guard's byte reader for the socs widening check (jr/widening_proof). `max_calls` caps
+    every read made for this firmware: derive's, the README's and the widening check's (_CallCap)."""
+    calls = _CallCap(max_calls)
+    proof_api, proof_bytes = calls.capped(api), calls.capped(raw_bytes or widening_proof.default_raw_bytes)
+    api, raw = calls.counted(api), calls.counted(raw)
     fmd = root / "data" / "firmware" / fid / "firmware.md"
     fm = tools._frontmatter(fmd)
     owner_repo = owner_repo_of(fm.get("url", ""))
@@ -187,8 +213,8 @@ def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False
             out["notes"].append(f"retraction deferred: {len(picks)} recipe(s), {retract_limit} left this tick")
         picks = []
     evidence = cap.evidence(owner_repo, cap.readme(owner_repo)) if res["boards"] else None
-    prove = lambda cands: widening_proof.provable(fmd, cands, today, catalog=catalog, api=api,  # noqa: E731
-                                                  raw_bytes=raw_bytes)
+    prove = lambda cands: widening_proof.provable(fmd, cands, today, catalog=catalog, api=proof_api,  # noqa: E731
+                                                  raw_bytes=proof_bytes)
     if dry_run:
         out["would_retract"] = [p["recipe"] for p in picks]
         return _would_map(out, fid, fm, res, root=root, board_soc=board_soc, fmd=fmd, sig_path=sig_path, old=old,
