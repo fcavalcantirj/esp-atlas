@@ -108,12 +108,24 @@ def root(tmp_path):
     return tmp_path
 
 
+def _platformio_verdict(environ, have_platformio: bool) -> str | None:
+    """Without PlatformIO: "skip" on a host with no `CI` variable at all, "fail" under CI (`CI=` is CI, like
+    scripts/test_receipt_guard.py), so the success path against the real gate can never pass CI as a skip."""
+    if have_platformio:
+        return None
+    return "fail" if "CI" in environ else "skip"
+
+
 @pytest.fixture
 def platformio():
-    """The guard reads a cited line with the pinned PlatformIO (jr/requirements-claims.txt): CI installs it; a host
-    without it (and no `CI`) skips the cases that need a verdict, like scripts/test_receipt_guard.py."""
-    if importlib.util.find_spec("platformio") is None and "CI" not in os.environ:
-        pytest.skip("PlatformIO 6.2.0 (jr/requirements-claims.txt) is not installed on this host; CI installs it")
+    """The guard reads a cited line with the pinned PlatformIO (jr/requirements-claims.txt): CI installs it and runs
+    every case (a missing install fails there); a host without it and no `CI` skips the cases that need a verdict."""
+    verdict = _platformio_verdict(os.environ, importlib.util.find_spec("platformio") is not None)
+    why = "PlatformIO 6.2.0 (jr/requirements-claims.txt) is not installed on this host"
+    if verdict == "fail":
+        pytest.fail(f"{why}, and CI must install it: the widening success path would go unexercised")
+    if verdict == "skip":
+        pytest.skip(f"{why}; CI installs it")
 
 
 def map_seed(root, up, dry_run=False):
