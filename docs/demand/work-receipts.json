@@ -7112,11 +7112,13 @@
    "key": "fix-fc073d6186ff761e094b37d0",
    "branch": "jr/research-fix-fc073d6186ff761e094b37d0",
    "term": "quote fix m5stack-cores3",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2026-12-31",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3359"
+   ],
    "quote": {
     "record": "data/boards/m5stack/m5stack-cores3/board.md",
     "id": "m5stack-cores3",
@@ -7165,7 +7167,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2026-12-31",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3359"
   },
   {
    "key": "resolver-42dd75d4a3026e60c4b17fae",
