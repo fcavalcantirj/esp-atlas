@@ -40813,12 +40813,13 @@
       "timestamp": "2026-12-11T03:01:00.129707+00:00"
     },
     "repo-note:agamrossen/volanti": {
+      "expired_at": "2026-12-31T00:01:00.118176+00:00",
       "expires": "2026-12-31T00:00:37.608937+00:00",
       "id": "repo-note:agamrossen/volanti",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "agamrossen/volanti",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T00:00:37.608937+00:00"
     },
     "repo-note:agharsallah/esp-labs-web": {
@@ -41235,12 +41236,13 @@
       "timestamp": "2026-12-22T13:00:59.973864+00:00"
     },
     "repo-note:andrisgauracs/whistle-esp32": {
+      "expired_at": "2026-12-31T00:01:00.118176+00:00",
       "expires": "2026-12-31T00:00:37.608937+00:00",
       "id": "repo-note:andrisgauracs/whistle-esp32",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "andrisgauracs/whistle-esp32",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T00:00:37.608937+00:00"
     },
     "repo-note:androidcrypto/esp32_c6_zigbee_coordinator": {
@@ -43115,12 +43117,13 @@
       "timestamp": "2026-12-28T05:00:59.939783+00:00"
     },
     "repo-note:cifertech/tamafi": {
+      "expired_at": "2026-12-31T00:01:00.118176+00:00",
       "expires": "2026-12-31T00:00:37.608937+00:00",
       "id": "repo-note:cifertech/tamafi",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "cifertech/tamafi",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T00:00:37.608937+00:00"
     },
     "repo-note:cifertech/wardriver3000": {
@@ -57807,12 +57810,13 @@
       "timestamp": "2026-12-22T18:01:03.530562+00:00"
     },
     "repo-note:vectorgrp/xcplite": {
+      "expired_at": "2026-12-31T00:01:00.118176+00:00",
       "expires": "2026-12-31T00:00:37.608937+00:00",
       "id": "repo-note:vectorgrp/xcplite",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "vectorgrp/xcplite",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-01T00:00:37.608937+00:00"
     },
     "repo-note:vectorlime/yoradio-rs": {
