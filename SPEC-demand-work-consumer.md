@@ -592,10 +592,18 @@ it itself (`jr/demand_closure.py`, called from `demand_broker.reserve`):
   response's own `revision` must equal the deployment's, binding the part reads to one deployment),
   then `/api/status` again. The receipt is exactly `kind` (`catalog_part`), `http` (200),
   `deployment`, `ids` (the expected ids present), `missing`, `forbidden_hits`, `query` (the
-  candidate's term), `checked_at`, `merge_sha`, `contains_merge`. Any other status, a timeout,
+  candidate's term), `checked_at`, `merge_sha`, `contains_merge`, `forbidden_prior`. Any other status, a timeout,
   unreadable JSON, a changed or mismatched revision builds no receipt (pending, nothing written). A
   missing expected id or a present forbidden id is pending by the judge's exact rule. A
   `catalog_search` receipt never satisfies `catalog_part` work, nor the reverse.
+  **A forbidden part the catalog already held is not a sibling (2026-12-30).** A `forbidden_ids` entry with a record
+  at the merge's first parent (`data/socs/<id>/chip.md`, `data/modules/<id>/module.md` or
+  `data/boards/<brand>/<id>/board.md`, one `git ls-tree` of that revision) was in the catalog before the work, so the
+  work did not create it. It is listed in `forbidden_prior`, is not read, and is never a forbidden hit. A listing git
+  cannot give, or a receipt without a merge sha, skips nothing. Measured 2026-12-30: `universe-47d63a3eb068a9f5db9d85df`
+  (DOIT ESPduino-32, #2885 merged 2026-12-16) forbade `esp32-doit-devkit-v1`, catalogued since 2026-11-30, and had
+  been pending as "live catalog also serves forbidden sibling parts" every day since the merge, holding one of the
+  universe class's live slots.
 - `research_work.verify_resolution` is the only judge and is not weakened by the broker.
 - `delivered`: the queue candidate becomes `closed` with `outcome` = the verification evidence,
   `closed_on`, and one appended `history` entry (`event: closed`, carrying any earlier `outcome`

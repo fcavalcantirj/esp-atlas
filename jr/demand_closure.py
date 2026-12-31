@@ -204,10 +204,11 @@ def _catalog_part_receipt(candidate: dict, validation: dict, pr: dict, *, fetch,
     forbidden = list(rw._forbidden_ids(validation) or [])
     if not expected or not rw._text(candidate.get("term")):
         return None, "catalog_part live check: no readable expected ids"
+    prior = _held_before(git, pr.get("merge_sha"), forbidden)
     try:
         revision = _deployed_revision(fetch)
         present = [i for i in expected if _part_present(fetch, i)]
-        hits = [i for i in forbidden if _part_present(fetch, i)]
+        hits = [i for i in forbidden if i not in prior and _part_present(fetch, i)]
         present = [i for i in present if i in _search_ids(fetch, i, revision)]
         if _deployed_revision(fetch) != revision:
             raise _Unread("deployed revision changed during the live check")
@@ -216,7 +217,34 @@ def _catalog_part_receipt(candidate: dict, validation: dict, pr: dict, *, fetch,
     return {"kind": rw.KIND_CATALOG_PART, "http": 200, "deployment": revision, "ids": present,
             "missing": [i for i in expected if i not in present], "forbidden_hits": hits,
             "query": candidate["term"], "checked_at": now.astimezone(timezone.utc).isoformat(),
-            "merge_sha": pr.get("merge_sha"), "contains_merge": contains_merge(git, pr.get("merge_sha"), revision)}, ""
+            "merge_sha": pr.get("merge_sha"), "contains_merge": contains_merge(git, pr.get("merge_sha"), revision),
+            "forbidden_prior": prior}, ""
+
+
+
+
+def _held_before(git, merge_sha, ids: list) -> list:
+    """The `ids` the catalog already held at the merge's first parent: the work did not create them, so none is a
+    forbidden sibling (SPEC-demand-work-consumer.md, 2026-12-30). [] when there is no merge sha or git cannot list it."""
+    if not ids or not rw._text(merge_sha):
+        return []
+    # -z: every path literal and NUL-terminated (no core.quotePath quoting, no line-end or blank to strip)
+    listed = git("ls-tree", "-r", "--name-only", "-z", f"{merge_sha}^1", "--", "data/socs", "data/modules", "data/boards")
+    if getattr(listed, "returncode", 1) != 0:
+        return []
+    held = {_record_id(path) for path in (getattr(listed, "stdout", "") or "").split("\0")}
+    return [i for i in ids if i in held]
+
+
+def _record_id(path: str) -> str | None:
+    """The part id of a catalog record path, exactly as the catalog loads it (esp_atlas_core.frontmatter
+    DATA_PATTERNS): data/socs/<id>/chip.md, data/modules/<id>/module.md, data/boards/<brand>/<id>/board.md; else None."""
+    parts = path.split("/")
+    if len(parts) == 4 and parts[0] == "data" and (parts[1], parts[3]) in (("socs", "chip.md"), ("modules", "module.md")):
+        return parts[2]
+    if len(parts) == 5 and parts[0] == "data" and parts[1] == "boards" and parts[4] == "board.md":
+        return parts[3]
+    return None
 
 
 def _live_search_receipt(candidate: dict, pr: dict, *, fetch, git, now: datetime) -> tuple[dict | None, str]:

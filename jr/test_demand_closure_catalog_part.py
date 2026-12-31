@@ -26,11 +26,12 @@ from test_demand_broker import SLUG
 from test_demand_closure import (KEY, MERGE_SHA, NEXT_DAY, NEXT_NOW, PR_URL, QUEUE, RECEIPTS, SNAP,
                                  demand_dir, doc, fnk, gh_for, git_for, own_receipt, queue_bytes)
 from test_demand_closure_live_search import DEPLOYED, STATUS_URL, status_body
+from test_demand_run import Proc
 
 EXPECTED = ["freenove-fnk0104s"]
 FORBIDDEN = ["freenove-fnk0104a", "freenove-fnk0104b"]
 RECEIPT_FIELDS = {"kind", "http", "deployment", "ids", "missing", "forbidden_hits", "query", "checked_at",
-                  "merge_sha", "contains_merge"}
+                  "merge_sha", "contains_merge", "forbidden_prior"}
 
 
 def parts_url(part_id):
@@ -165,6 +166,89 @@ def test_a_forbidden_sibling_now_present_stays_pending(tmp_path):
     d = catalog_part_dir(tmp_path)
     out = live_reserve(d, Getter(parts={"freenove-fnk0104a": (200, part_body("freenove-fnk0104a"))}))
     assert out.closed == "" and "forbidden" in out.reason and "freenove-fnk0104a" in out.reason
+
+
+def git_holding(*paths, rc=0):
+    """git_for, plus `ls-tree` of the merge's first parent answering `paths` (the catalog before the work)."""
+    base = git_for()
+
+    def git(*args):
+        if args[:1] == ("ls-tree",):
+            base.calls.append(args)
+            return Proc(returncode=rc, stdout="".join(f"{p}\0" for p in paths) if rc == 0 else "")
+        return base(*args)
+
+    git.calls = base.calls
+    return git
+
+
+def test_a_forbidden_part_the_catalog_held_before_the_merge_is_not_a_sibling():
+    held = "data/boards/freenove/freenove-fnk0104a/board.md"
+    git = git_holding("data/boards/freenove/freenove-fnk0104s/other.txt", held, "data/modules/esp32-wroom-32e/module.md")
+    fetch = Getter(parts={"freenove-fnk0104a": (200, part_body("freenove-fnk0104a"))})
+    receipt, why = demand_closure.observe(candidate(), PR, {}, mined_revision=None, git=git, now=NEXT_NOW,
+                                          fetch=fetch)
+    assert why == "" and receipt["forbidden_prior"] == ["freenove-fnk0104a"] and receipt["forbidden_hits"] == []
+    assert parts_url("freenove-fnk0104a") not in fetch.calls and parts_url("freenove-fnk0104b") in fetch.calls
+    assert ("ls-tree", "-r", "--name-only", "-z", f"{MERGE_SHA}^1", "--", "data/socs", "data/modules",
+            "data/boards") in git.calls
+    assert rw.verify_resolution(candidate(), PR, receipt, NEXT_DAY).status == "delivered"
+
+
+@pytest.mark.parametrize("path", [
+    "data/boards/freenove/examples/freenove-fnk0104a/board.md",     # nested below a brand folder: not a record
+    "data/boards/freenove-fnk0104a/board.md",                      # no brand folder
+    "data/modules/freenove-fnk0104a/board.md",                     # a board file where a module record lives
+    "docs/boards/freenove/freenove-fnk0104a/board.md",             # outside data/
+    "data/boards/freenove/freenove-fnk0104a/board.md ",            # a trailing blank: another file, never stripped
+    " data/boards/freenove/freenove-fnk0104a/board.md",            # a leading blank
+])
+def test_a_path_that_is_not_the_catalog_record_never_counts_as_held_before(path):
+    fetch = Getter(parts={"freenove-fnk0104a": (200, part_body("freenove-fnk0104a"))})
+    receipt, why = demand_closure.observe(candidate(), PR, {}, mined_revision=None, git=git_holding(path),
+                                          now=NEXT_NOW, fetch=fetch)
+    assert why == "" and receipt["forbidden_prior"] == [] and receipt["forbidden_hits"] == ["freenove-fnk0104a"]
+    assert rw.verify_resolution(candidate(), PR, receipt, NEXT_DAY).status == "pending"
+
+
+@pytest.mark.parametrize("path, part_id", [("data/socs/esp32-c5/chip.md", "esp32-c5"),
+                                           ("data/modules/esp32-wroom-32e/module.md", "esp32-wroom-32e"),
+                                           ("data/boards/doit/esp32-doit-devkit-v1/board.md", "esp32-doit-devkit-v1")])
+def test_each_catalog_record_path_names_its_part(path, part_id):
+    assert demand_closure._record_id(path) == part_id
+
+
+def test_a_record_under_a_brand_folder_git_would_quote_is_held_before():
+    # with -z git prints the path literally: no core.quotePath quotes or octal escapes around a non-ASCII name
+    git = git_holding("data/boards/w\u00fcrth/freenove-fnk0104a/board.md")
+    fetch = Getter(parts={"freenove-fnk0104a": (200, part_body("freenove-fnk0104a"))})
+    receipt, why = demand_closure.observe(candidate(), PR, {}, mined_revision=None, git=git, now=NEXT_NOW, fetch=fetch)
+    assert why == "" and receipt["forbidden_prior"] == ["freenove-fnk0104a"] and receipt["forbidden_hits"] == []
+
+
+def test_a_forbidden_part_new_since_the_merge_is_still_a_sibling():
+    git = git_holding("data/boards/freenove/freenove-fnk0104s/board.md")      # only the expected board held before
+    fetch = Getter(parts={"freenove-fnk0104a": (200, part_body("freenove-fnk0104a"))})
+    receipt, why = demand_closure.observe(candidate(), PR, {}, mined_revision=None, git=git, now=NEXT_NOW,
+                                          fetch=fetch)
+    assert why == "" and receipt["forbidden_prior"] == [] and receipt["forbidden_hits"] == ["freenove-fnk0104a"]
+    assert rw.verify_resolution(candidate(), PR, receipt, NEXT_DAY).status == "pending"
+
+
+def test_a_listing_git_cannot_give_skips_no_forbidden_part():
+    fetch = Getter(parts={"freenove-fnk0104a": (200, part_body("freenove-fnk0104a"))})
+    receipt, why = demand_closure.observe(candidate(), PR, {}, mined_revision=None, git=git_holding(rc=128),
+                                          now=NEXT_NOW, fetch=fetch)
+    assert why == "" and receipt["forbidden_prior"] == [] and receipt["forbidden_hits"] == ["freenove-fnk0104a"]
+
+
+def test_a_receipt_without_a_merge_sha_skips_no_forbidden_part():
+    git = git_holding("data/boards/freenove/freenove-fnk0104a/board.md")
+    fetch = Getter(parts={"freenove-fnk0104a": (200, part_body("freenove-fnk0104a"))})
+    receipt, why = demand_closure.observe(candidate(), {**PR, "merge_sha": None}, {}, mined_revision=None, git=git,
+                                          now=NEXT_NOW, fetch=fetch)
+    assert receipt is None or (receipt["forbidden_prior"] == [] and receipt["forbidden_hits"] == ["freenove-fnk0104a"])
+    assert not any(c[:1] == ("ls-tree",) for c in git.calls)
 
 
 def test_a_part_body_naming_another_id_is_missing_not_present():
