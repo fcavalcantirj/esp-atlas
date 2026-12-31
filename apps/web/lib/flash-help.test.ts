@@ -37,7 +37,8 @@ test("a board's cited download_mode replaces the generic BOOT line", () => {
   const steps = "Hold down Boot, then press Reset, then release Boot to enter Firmware Download mode";
   const lines = preConnectChecklist({ mode: "manual", steps, note: "Use the UART port." }, null);
   assert.equal(lines.length, 3);
-  assert.ok(lines[2].endsWith(steps), lines[2]);
+  // The board's cited note (e.g. which of two USB ports) is a plug-in instruction: it stays on the line, not behind Why?.
+  assert.ok(lines[2].endsWith(`${steps} Use the UART port.`), lines[2]);
   assert.ok(!lines[2].includes(GENERIC_DOWNLOAD_STEPS));
   assert.doesNotMatch(lines[2], /hold BOOT while connecting/);
 });
@@ -71,7 +72,11 @@ test("Try again fires flash_retry and clicks the same Connect and flash button",
   assert.ok(at > 0);
   const body = flashAction.slice(at, flashAction.indexOf("\n  }\n", at));
   assert.match(body, /track\("flash_retry", \{ recipe_id: recipe\.id \}\)/);
-  assert.match(body, /connectButton\.current\?\.click\(\)/);
+  // Consent unchecked: the button is disabled, so a click would do nothing yet count a retry — send them to consent.
+  assert.match(body, /if \(!button \|\| button\.disabled\) \{\s+consentInput\.current\?\.focus\(\);\s+return;\s+\}/);
+  assert.ok(body.indexOf("button.disabled") < body.indexOf('track("flash_retry"'), "no flash_retry for a click that cannot connect");
+  // Focus moves to the button before the panel holding Try again unmounts.
+  assert.match(body, /button\.focus\(\);\s+button\.click\(\);/);
   assert.match(flashAction, /ref=\{connectButton\}\s+slot="activate"/);
 });
 
@@ -83,6 +88,13 @@ test("the pre-connect checklist renders above the Connect and flash button", () 
   const list = flashAction.indexOf('className="flash-preconnect"');
   assert.ok(list > ready && list < button, "the checklist sits on the ready rail, above the button");
   assert.match(flashAction, /<summary>Why\?<\/summary>/);
+  assert.doesNotMatch(flashAction, /dmView\.note && <p className="muted flash-hint">\{dmView\.note\}<\/p>\}\s+<\/details>/);
+});
+
+test("closing the drawer forgets a pending connect, so a later picker cancel is not this recipe's", () => {
+  const close = flashAction.indexOf('setPreflight({ kind: "closed" });');
+  assert.ok(close > 0);
+  assert.match(flashAction.slice(close, close + 200), /connectedAt\.current = null;/);
 });
 
 test("ConnectTroubleshooter takes the caller's heading and walks cable, driver, download mode, port busy, dialout", () => {

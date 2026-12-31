@@ -21,7 +21,7 @@ export function flashHelpHeading(trigger: FlashHelpTrigger): string {
 }
 
 /** Three short lines above "Connect and flash": data cable, other serial apps, then the board's plug-in hint —
- * its cited download_mode when known, otherwise the generic BOOT line. */
+ * its cited download_mode (and its note, e.g. which of two USB ports) when known, otherwise the generic BOOT line. */
 export function preConnectChecklist(downloadMode: DownloadMode | null | undefined, usbConnector: string | null | undefined): string[] {
   const dm = downloadModeView(downloadMode);
   const usb = usbConnector ? ` (${usbConnector.toUpperCase()})` : "";
@@ -31,6 +31,6 @@ export function preConnectChecklist(downloadMode: DownloadMode | null | undefine
     "Close Arduino IDE / other serial monitors.",
     dm.isGeneric
       ? `${plugIn} The flasher resets the chip itself; hold BOOT while connecting only if it fails to enter download mode.`
-      : `${plugIn} ${dm.steps}`,
+      : [plugIn, dm.steps, dm.note].filter(Boolean).join(" "),
   ];
 }

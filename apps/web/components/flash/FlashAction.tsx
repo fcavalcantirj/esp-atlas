@@ -112,6 +112,7 @@ export default function FlashAction({
   const [consent, setConsent] = useState(false);
   const [help, setHelp] = useState<FlashHelpTrigger | null>(null);
   const connectButton = useRef<HTMLButtonElement>(null);
+  const consentInput = useRef<HTMLInputElement>(null);
   const consentId = useId();
   const detailsRef = useRef<HTMLDetailsElement>(null);
   // Each open() gets a generation; a result from a superseded run is dropped.
@@ -186,8 +187,14 @@ export default function FlashAction({
 
   // Try again re-clicks the rail's own connect button, so esp-web-tools' connect() runs exactly as the first time.
   function retryConnect() {
+    const button = connectButton.current;
+    if (!button || button.disabled) {
+      consentInput.current?.focus();
+      return;
+    }
     track("flash_retry", { recipe_id: recipe.id });
-    connectButton.current?.click();
+    button.focus();
+    button.click();
   }
 
   // The flash's real outcome (lib/flash-outcome): esp-web-tools' dialog closes with a bubbling `closed`
@@ -261,6 +268,7 @@ export default function FlashAction({
           setPreflight({ kind: "closed" });
           setConsent(false);
           setHelp(null);
+          connectedAt.current = null;
         }
       }}
     >
@@ -354,10 +362,10 @@ export default function FlashAction({
                 Many USB cables only carry power, so the board never appears in the port picker. Only one program can hold
                 a serial port at a time, so an open Arduino IDE or serial monitor keeps the flasher out.
               </p>
-              {!dmView.isGeneric && dmView.note && <p className="muted flash-hint">{dmView.note}</p>}
             </details>
             <label className="checkbox-label">
               <input
+                ref={consentInput}
                 type="checkbox"
                 checked={consent}
                 onChange={(e) => {
