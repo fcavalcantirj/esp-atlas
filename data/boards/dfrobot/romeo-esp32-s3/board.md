@@ -17,15 +17,23 @@ extras:
 io:
   gpio_exposed: 27
 notes:
-- 'Module: the product page states the board "incorporates the ESP32-S3-WROOM-1U-N16R8 module, which boasts a built-in 16MB Flash and 8MB PSRAM"'
-- 'Motor driver: "A four-channel 2.5A high-current H-bridge motor driver", "Supporting both PH/EN control mode and PWM control mode" (PMODE jumper selects the mode)'
-- 'Power inputs per the wiki spec table: Type-C 5V, VIN 7-24V (MCU system power), VM 5-24V (motor power); JP1 jumper shares one supply between controller and motor'
-- 'Camera: DVP camera interface onboard; the shipping list reads "OV2640 or OV3660 camera x1 (randomly shipped)"'
+- 'Module: the product page states the board "incorporates the ESP32-S3-WROOM-1U-N16R8
+  module, which boasts a built-in 16MB Flash and 8MB PSRAM"'
+- 'Motor driver: "A four-channel 2.5A high-current H-bridge motor driver", "Supporting
+  both PH/EN control mode and PWM control mode" (PMODE jumper selects the mode)'
+- 'Power inputs per the wiki spec table: Type-C 5V, VIN 7-24V (MCU system power),
+  VM 5-24V (motor power); JP1 jumper shares one supply between controller and motor'
+- 'Camera: DVP camera interface onboard; the shipping list reads "OV2640 or OV3660
+  camera x1 (randomly shipped)"'
 - 'io.gpio_exposed=27 QUOTED: product page states "Digital I/O x27"'
-- 'Dimensions omitted: the vendor spec states "25.4x60mm/2.95x3.54”", whose metric and inch figures disagree'
+- 'Dimensions omitted: the vendor spec states "25.4x60mm/2.95x3.54”", whose metric
+  and inch figures disagree'
 getting_started: https://wiki.dfrobot.com/dfr0994
 images:
   photo: https://dfimg.dfrobot.com/enshop/DFR0994/DFR0994_Main_01_1200x630.jpg.webp
+download_mode:
+  mode: manual
+  steps: Press Boot, press RST and release both, then try burning again
 sources:
 - field: '*'
   url: https://wiki.dfrobot.com/dfr0994
@@ -42,6 +50,9 @@ sources:
 - field: images
   url: https://wiki.dfrobot.com/dfr0994
   verified: '2026-12-16'
+- field: download_mode
+  url: https://wiki.dfrobot.com/dfr0994
+  verified: '2026-12-31'
 ---
 
 # DFRobot Romeo ESP32-S3

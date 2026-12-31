@@ -41,6 +41,9 @@ getting_started: https://wiki.dfrobot.com/dfr0975
 images:
   pinout: https://dfimg.dfrobot.com/nobody/wiki/0aa4e609926355484ad0cab49548d2f3_0x0.jpg.webp
   photo: https://dfimg.dfrobot.com/enshop/image/data/DFR0975/DFR0975_261030%20(1)_1200x630.jpg.webp
+download_mode:
+  mode: manual
+  steps: Press Boot, press RST and release both, then try burning again
 sources:
 - field: '*'
   url: https://wiki.dfrobot.com/dfr0975
@@ -60,6 +63,9 @@ sources:
 - field: images
   url: https://wiki.dfrobot.com/dfr0975
   verified: '2026-12-05'
+- field: download_mode
+  url: https://wiki.dfrobot.com/dfr0975
+  verified: '2026-12-31'
 ---
 
 # DFRobot FireBeetle 2 ESP32-S3
