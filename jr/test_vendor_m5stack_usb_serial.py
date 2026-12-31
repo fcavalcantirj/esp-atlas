@@ -15,6 +15,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+import yaml
 
 import board_backfill
 from vendor_extractors import VENDOR_DOC_EXTRACTORS, m5stack
@@ -102,7 +103,33 @@ def _board(tmp_path: Path, board_id: str) -> Path:
     path = tmp_path / "data" / "boards" / "m5stack" / board_id / "board.md"
     path.parent.mkdir(parents=True)
     shutil.copy(REPO / "data" / "boards" / "m5stack" / board_id / "board.md", path)
+    _without(path, "usb_serial")    # the backfill fills it on the real board: the copy is the board before that
     return path
+
+
+def _without(path: Path, field: str) -> None:
+    """The board as it was before `field` was grounded: the field and its `sources[]` rows removed, the rest kept."""
+    fm, body = board_backfill.parse_frontmatter(path)
+    fm.pop(field, None)
+    fm["sources"] = [s for s in fm.get("sources") or [] if s.get("field") != field]
+    front = yaml.safe_dump(fm, sort_keys=False, default_flow_style=False, allow_unicode=True).strip()
+    path.write_text(f"---\n{front}\n---\n\n{(body or '').strip()}\n", encoding="utf-8")
+
+
+def test_the_board_a_test_copies_lacks_the_field_even_once_the_catalog_holds_it(tmp_path, monkeypatch):
+    # the backfill PR itself fills the field on the real board: a copy that still holds it fails that very PR's tests
+    board_id = FTDI_BOARDS[0]
+    filled = tmp_path / "repo" / "data" / "boards" / "m5stack" / board_id / "board.md"
+    filled.parent.mkdir(parents=True)
+    fm, body = board_backfill.parse_frontmatter(REPO / "data" / "boards" / "m5stack" / board_id / "board.md")
+    fm["usb_serial"] = "other"
+    fm["sources"] = [*(fm.get("sources") or []), {"field": "usb_serial", "url": "https://example.invalid/", "verified": TODAY}]
+    front = yaml.safe_dump(fm, sort_keys=False, default_flow_style=False, allow_unicode=True).strip()
+    filled.write_text(f"---\n{front}\n---\n\n{(body or '').strip()}\n", encoding="utf-8")
+    monkeypatch.setitem(globals(), "REPO", tmp_path / "repo")
+    copied, _ = board_backfill.parse_frontmatter(_board(tmp_path / "copy", board_id))
+    assert "usb_serial" not in copied
+    assert [s for s in copied.get("sources") or [] if s.get("field") == "usb_serial"] == []
 
 
 def _fetch(pages: dict):

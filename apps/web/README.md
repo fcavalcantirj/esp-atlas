@@ -94,6 +94,7 @@ Events:
 | `newsletter_cta_click` | `part_id?, surface (board\|firmware)` — the top CTA that jumps to the form (SPEC-monetization.md §4) |
 | `newsletter_shown`, `newsletter_signup`, `newsletter_confirmed` | `part_id?, surface (board\|firmware)` · `part_id, surface` · `part_id` — SPEC-monetization.md §4; never the address |
 | `firmware_search` | `has_query, filters (how many), sort, result_count` — once per searched or filtered `/firmware` list shown; never the words typed |
+| `flash_help_shown`, `flash_retry` | `recipe_id, trigger (no_port\|not_started)` · `recipe_id` — the flash rail's inline connect troubleshooter after the port picker closed empty or the dialog closed unstarted, and its Try again (plans/2026-12-31-flash-noport) |
 | `api_error`, `not_found` | `endpoint, status` · `path` |
 | `atlas_lens_select`, `atlas_inspect`, `atlas_recipe_inspect`, `atlas_handoff`, `atlas_search`, `atlas_lookup`, `atlas_error` | `lens` · `record_id, record_type, lens` · `recipe_id, tier, lens` · `record_id, record_type` · `q_length` · `lens, q_length, result_count, outcome` · `stage, outcome, lens` |
 
@@ -119,7 +120,7 @@ dimensions):** `band, brand, budget, direction, endpoint, field, filters, form, 
 ieee802154, link_type, needs, open, origin, panel, part_id, part_ids, part_type, path, preset, protocol, q,
 radio, relation, removed_key, soc_ref, status, theme, to_id, type, usb_native`. **Collected but not yet
 registered, so unreportable** (register these, event scope): `reason, recipe_id, method, outcome, surface,
-kind, chip, overall, identified_by, lens, sort, example, internal, result` (47 of GA4's 50 slots;
+kind, chip, overall, identified_by, lens, sort, example, internal, result, trigger` (48 of GA4's 50 slots;
 `attempt_id` stays unregistered on purpose). Key events should be `outbound_click`, `result_click`,
 `flash_connect`, `flash_outcome`, `verify_result`; event-data retention 14 months.
 
