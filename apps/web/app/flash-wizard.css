@@ -234,6 +234,32 @@
   font-size: var(--t-xs);
 }
 
+/* Before connecting (plans/2026-12-31-flash-noport): three calm lines above the button, details behind "Why?". */
+.flash-preconnect {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: var(--t-sm);
+  line-height: var(--lead-snug);
+}
+
+.flash-preconnect li {
+  margin: 0.15rem 0;
+}
+
+.flash-preconnect-why summary {
+  cursor: pointer;
+  font-size: var(--t-xs);
+}
+
+.flash-preconnect-why p {
+  margin-top: 0.3rem;
+}
+
+/* After a no_port / not_started outcome: the shared ConnectTroubleshooter, inline on the rail. */
+.flash-recovery {
+  margin-top: 0.25rem;
+}
+
 /* A broken recipe: its cited explanation and docs stand where the rail would be. */
 .flash-broken {
   display: flex;

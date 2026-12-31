@@ -1,0 +1,15 @@
+{
+ "as_of": "2026-12-31",
+ "asset_url": "https://github.com/urtubia/miniacid/releases/download/v0.0.9/miniacid_esp32fw-0_0_9.bin",
+ "board": "m5cardputer-adv",
+ "board_serial": "70:AF:09:DF:B4:FC",
+ "capture_seconds": 30,
+ "log": "20261231T053006Z.log",
+ "offset": "0x0",
+ "recipe": "m5cardputer-adv__miniacid",
+ "resets": 1,
+ "run": "20261231T053006Z",
+ "sha256": "f0932574cc967aa00af8d3d403aa10f417002e7dbc572e63afd619045128dd00",
+ "status": "boots",
+ "version": "v0.0.9"
+}

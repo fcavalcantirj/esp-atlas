@@ -58,6 +58,10 @@ export type EventName =
   | "flash_connect"
   | "flash_outcome"
   | "flash_dialog"
+  // Port-picker recovery (plans/2026-12-31-flash-noport): the inline troubleshooter shown after a no_port /
+  // not_started outcome, and its Try again re-running the same connect.
+  | "flash_help_shown"
+  | "flash_retry"
   // Above-the-fold board-page CTA that jumps to #board-firmware (see BoardFlashCta) --
   // distinct from flash_open (fired per-recipe by FlashAction further down the page).
   | "board_flash_cta_click"

@@ -181,6 +181,11 @@ boards in `candidate.resolver.boards` are missing the field). Make the extractor
 3. **RED test.** Write `jr/test_vendor_<vendor>_<field>.py`: for each fixture, the value the extractor must
    return, copied from the page (the manual-download steps sentence, the bridge chip, the dimensions as the
    page states them, …), and one page that does NOT state the field returning None. Run it: it must fail.
+   A test that copies a board from `data/boards/` first removes the field it tests, and that field's
+   `sources[]` rows, from its copy (or freezes the board under
+   `jr/fixtures/doc_resolvers/<vendor>/<board-id>.board.md`, as the adafruit tests do). The backfill fills that
+   field on the real board, and a test that needs the catalog to lack it fails on the backfill's own PR, which
+   then never merges.
 4. **The extractor.** Implement it in `jr/vendor_extractors/<vendor>.py` (create the package if absent) as a
    pure function over the page text, register it for that vendor and field where `jr/board_backfill.py`
    dispatches per brand (`_extract_for` / the per-brand tables), and add the field to the fields the backfill

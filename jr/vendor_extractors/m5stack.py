@@ -19,7 +19,14 @@ usb_serial (resolver work resolver-4159ba53d429e79a2ec02bf0, 2026-12-20): the sa
 in its "USB Driver" section (`<h3 id="usb-driver" …>USB Driver</h3>`), by the driver to install: "manually installing the
 FTDI VCP driver" (Atom-Lite, StickC, StickC-Plus), "CP34X drivers (for CH9102)" (StickC-Plus2). The one driver family the
 section names is the bridge; a section naming two ("Two driver-chip versions … CP2104 … CH9102": Basic, Fire), a family
-the schema enum has no value for (CP2104, CH552), or a page naming another bridge anywhere else states no one bridge."""
+the schema enum has no value for (CP2104, CH552), or a page naming another bridge anywhere else states no one bridge.
+
+dimensions_mm (resolver work resolver-a33ba4d618af789b189390cc, 2026-12-30): the same docs page states the board's size
+in one row of its spec table, `<tr><td>Product Size</td> <td>54.0 x 54.0 x 28.6mm</td></tr>` (Basic: "54.0 × 54.0 × 17.0
+mm"), and some pages again in prose ("The product size is 24.0 x 24.0 x 13.0mm"). "Package Size" is the box, never read.
+Every "product size" the page mentions must state one size in millimetres, and all the same: a cell naming two (CoreS3's
+"Whole set (CoreS3+DinBase)" and "Main unit (CoreS3)"), a comparison row, or a prose size that differs from the row
+(AtomS3: 13.0mm high, its row 12.9mm) states no one size."""
 from __future__ import annotations
 
 import html
@@ -123,10 +130,17 @@ _BRIDGE_VALUES = {"ftdi": "other", "ch9102": "ch9102", "ch340": "ch340", "ch343"
                   "cp2102": "cp2102"}
 
 
+_CHROME_RE = re.compile(r"(?is)<(script|style|header|nav|footer)\b[^>]*>.*?</\1>")
+
+
+def _unchromed(raw: str) -> str:
+    """The page's markup without scripts, styles or site chrome (header, nav, footer)."""
+    return _CHROME_RE.sub(" ", raw or "")
+
+
 def _visible(raw: str) -> str:
     """The page's text as a reader sees it: no scripts, styles or site chrome (header, nav, footer)."""
-    raw = re.sub(r"(?is)<(script|style|header|nav|footer)\b[^>]*>.*?</\1>", " ", raw or "")
-    return html.unescape(re.sub(r"(?s)<[^>]+>", " ", raw))
+    return html.unescape(re.sub(r"(?s)<[^>]+>", " ", _unchromed(raw)))
 
 
 def _bridges(text: str) -> set:
@@ -144,3 +158,34 @@ def extract_usb_serial(raw: str) -> str | None:
     if len(named) != 1 or _bridges(_visible(raw)) != named:
         return None
     return _BRIDGE_VALUES.get(named.pop())
+
+
+# a size as the page writes it: two or three numbers, "x" or "×" between, in millimetres ("54.0 × 54.0 × 17.0 mm")
+_NUM = r"(\d+(?:\.\d+)?)"
+_SIZE = rf"{_NUM}\s*[x×]\s*{_NUM}(?:\s*[x×]\s*{_NUM})?\s*mm"
+# the spec table's "Product Size" row and its one value cell (a comparison row of several products is no one board's)
+_SIZE_ROW_RE = re.compile(r"<tr\b[^>]*>\s*<t[hd]\b[^>]*>\s*Product Size\s*</t[hd]>\s*<td\b[^>]*>(?P<cell>[^<]*)</td>"
+                          r"\s*</tr>", re.I)
+# the cell holds one size and nothing else (a cell naming two sizes is no one board's size)
+_SIZE_CELL_RE = re.compile(rf"\s*{_SIZE}\s*")
+# the prose some pages add: "The product size is 24.0 x 24.0 x 13.0mm, …"
+_SIZE_PROSE_RE = re.compile(rf"\bproduct size is\s+{_SIZE}\b", re.I)
+_SIZE_MENTION_RE = re.compile(r"\bproduct size\b", re.I)
+
+
+def dimensions_page_candidates(fm: dict) -> list[str]:
+    """The one docs.m5stack.com page the board record cites for the whole record (or its dimensions_mm), or []."""
+    return cited_page(fm, _DOC_PAGE_RE, fields=("*", "dimensions_mm"))
+
+
+def extract_dimensions_mm(raw: str, page_url: str) -> list[float] | None:
+    """[length, width(, height)] in mm as the page's "Product Size" states them; None when any "product size" the page
+    mentions is not one size in millimetres (a cell naming two, a comparison row, inches, no unit) or the page states two
+    different sizes (then which one is the board's would be a guess). "Package Size" is the box: never read."""
+    cells = [_SIZE_CELL_RE.fullmatch(html.unescape(m.group("cell"))) for m in _SIZE_ROW_RE.finditer(_unchromed(raw))]
+    text = re.sub(r"\s+", " ", _visible(raw))
+    stated = [c.groups() for c in cells if c] + [m.groups() for m in _SIZE_PROSE_RE.finditer(text)]
+    if not stated or len(stated) != len(_SIZE_MENTION_RE.findall(text)):
+        return None
+    found = {tuple(float(n) for n in g if n is not None) for g in stated}
+    return list(found.pop()) if len(found) == 1 else None

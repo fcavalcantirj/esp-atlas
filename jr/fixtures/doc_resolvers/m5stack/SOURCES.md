@@ -25,3 +25,25 @@ Fetched 2026-12-20 the same way (plain GET, the backfill's own User-Agent) for d
 
 The 2026-12-16 fixtures above serve as negatives too: `m5atoms3.html` has no "USB Driver" section, and
 `m5stick-cplus2.html` names CH9102 in its section and another product's CH552 in its comparison table.
+
+## dimensions_mm resolver
+
+Fetched 2026-12-30 the same way (plain GET following redirects, the backfill's own User-Agent) for demand work
+`resolver-a33ba4d618af789b189390cc`. Each URL is the one the board record cites for `*`; the page it redirects to is
+noted. Never edit their content.
+
+| Fixture | URL (redirects to) | What it states |
+| --- | --- | --- |
+| `m5stack-fire.html` | https://docs.m5stack.com/en/core/fire (`/en/core/Fire`) | spec row "Product Size" 54.0 x 54.0 x 28.6mm |
+| `m5stack-core-aws.html` | https://docs.m5stack.com/en/core/core2_for_aws (`/en/core/Core2_for_AWS`) | spec row "Product Size" 54.0 x 54.0 x 23.5mm |
+| `m5stack-cores3-se.html` | https://docs.m5stack.com/en/products/sku/K128-SE (`/en/core/CoreS3-SE`) | spec row "Product Size" 54.0 x 54.0 x 16.5mm |
+| `m5stick-s3.html` | https://docs.m5stack.com/en/core/StickS3 | spec row "Product Size" 48.0 x 24.0 x 15.0mm |
+| `m5stack-cores3.html` | https://docs.m5stack.com/en/core/CoreS3 | a "Product Size" cell naming two sizes, "Whole set (CoreS3+DinBase)" and "Main unit (CoreS3)" (the negative) |
+
+The 2026-12-20 fixtures `m5stack-core.html` (54.0 × 54.0 × 17.0 mm), `m5stick-c.html` (48.2 x 25.5 x 13.7mm) and
+`m5stick-cplus.html` (48.0 x 24.0 x 13.5mm) state the same spec row. `m5atoms3.html` is a negative too: its prose says
+"The product size is 24.0 x 24.0 x 13.0mm" and its spec row 24.0 x 24.0 x 12.9mm.
+
+`m5stack-fire.board.md` is the catalog record `data/boards/m5stack/m5stack-fire/board.md` frozen as on this branch at
+22748a3d (before any dimensions backfill), the input of the backfill tests: once the tick fills the live record's size it
+would be `complete` and test nothing.
