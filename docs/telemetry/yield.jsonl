@@ -2667,3 +2667,4 @@
 {"calls": 36, "counts": {"cooled": 2, "cooling": 79, "filled": 0, "linked": 0, "skipped": 2}, "paths": 1, "produced": 0, "seconds": 53.3, "stage": "backfill", "tick": "2027-01-01T03:00Z", "units": 2}
 {"calls": 36, "counts": {"cooled": 2, "cooling": 81, "filled": 0, "linked": 0, "skipped": 2}, "paths": 1, "produced": 0, "seconds": 55.9, "stage": "backfill", "tick": "2027-01-01T04:00Z", "units": 2}
 {"calls": 34, "counts": {"cooled": 1, "cooling": 83, "filled": 0, "linked": 0, "skipped": 1}, "paths": 1, "produced": 0, "seconds": 339.8, "stage": "backfill", "tick": "2027-01-01T05:00Z", "units": 2}
+{"calls": 31, "counts": {"cooled": 0, "cooling": 84, "filled": 0, "linked": 0, "skipped": 0}, "paths": 0, "produced": 0, "seconds": 50.0, "stage": "backfill", "tick": "2027-01-01T06:00Z", "units": 2}
