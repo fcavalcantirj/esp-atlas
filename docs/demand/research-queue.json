@@ -5628,10 +5628,12 @@
   "fix-f01546d38493de336d573f6d": {
    "term": "quote fix m5stack-papers3",
    "source": "quote_check",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2027-01-01",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3396"
+   ],
    "snapshot": "docs/demand/quote-report.json",
    "quote": {
     "record": "data/boards/m5stack/m5stack-papers3/board.md",
