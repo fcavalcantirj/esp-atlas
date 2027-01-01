@@ -3207,12 +3207,13 @@
       "timestamp": "2026-12-12T15:01:02.865565+00:00"
     },
     "berejhunt": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "berejhunt",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "berej/berejhunt",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "better-wled": {
@@ -20371,12 +20372,13 @@
       "timestamp": "2026-12-25T07:00:59.859314+00:00"
     },
     "launcher-1897200000000000179": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "launcher-1897200000000000179",
       "pr_ref": null,
       "reason": "no_source_repo: no searchable name tokens or owner",
       "repo": "launcher:1897200000000000179",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-1897200000000000191": {
@@ -20823,12 +20825,13 @@
       "timestamp": "2026-12-26T03:00:59.724686+00:00"
     },
     "launcher-1897200000000000501": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "launcher-1897200000000000501",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bruce release user:ambushmacroz'",
       "repo": "launcher:1897200000000000501",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-1897200000000000516": {
@@ -21715,12 +21718,13 @@
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "launcher-1897200000000001166": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "launcher-1897200000000001166",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'calc from string user:vladtheraven'",
       "repo": "launcher:1897200000000001166",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-1897200000000001167": {
@@ -21969,12 +21973,13 @@
       "timestamp": "2026-12-26T15:00:59.685362+00:00"
     },
     "launcher-1897200000000001289": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "launcher-1897200000000001289",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'ffg bruce remix11 user:sl1ght'",
       "repo": "launcher:1897200000000001289",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-1897200000000001301": {
@@ -22071,12 +22076,13 @@
       "timestamp": "2026-11-27T13:00:33.764787+00:00"
     },
     "launcher-1897200000000001382": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "launcher-1897200000000001382",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'dinmeter userdemo user:m5stack'",
       "repo": "launcher:1897200000000001382",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-1897200000000001385": {
@@ -22152,12 +22158,13 @@
       "timestamp": "2026-12-27T06:00:59.914342+00:00"
     },
     "launcher-1897200000000001416": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "launcher-1897200000000001416",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'rain chamber user:andjiang'",
       "repo": "launcher:1897200000000001416",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-1897200000000001418": {
@@ -22335,12 +22342,13 @@
       "timestamp": "2026-11-27T14:00:33.464823+00:00"
     },
     "launcher-1897200000000001549": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "launcher-1897200000000001549",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'booklet film reading user:hookby'",
       "repo": "launcher:1897200000000001549",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-1897200000000001550": {
@@ -22947,12 +22955,13 @@
       "timestamp": "2026-11-29T17:00:33.723744+00:00"
     },
     "launcher-1897200000000001973": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "launcher-1897200000000001973",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'timercam client user:peien'",
       "repo": "launcher:1897200000000001973",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-1897200000000001983": {
@@ -23986,12 +23995,13 @@
       "timestamp": "2026-12-26T06:01:00.350731+00:00"
     },
     "launcher-1897200000000002837": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "launcher-1897200000000002837",
       "pr_ref": null,
       "reason": "no_source_repo: no searchable name tokens or owner",
       "repo": "launcher:1897200000000002837",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-1897200000000002838": {
@@ -24656,12 +24666,13 @@
       "timestamp": "2026-11-27T03:00:33.160697+00:00"
     },
     "launcher-1897200000000003383": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "launcher-1897200000000003383",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'echo speaker test user:kur1k0'",
       "repo": "launcher:1897200000000003383",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-1897200000000003412": {
@@ -25608,12 +25619,13 @@
       "timestamp": "2026-12-26T11:01:00.135339+00:00"
     },
     "launcher-2120803704707416066": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "launcher-2120803704707416066",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stackchan servo test user:kur1k0'",
       "repo": "launcher:2120803704707416066",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-2121127992329453569": {
@@ -27288,12 +27300,13 @@
       "timestamp": "2026-12-25T12:00:59.674937+00:00"
     },
     "launcher-2136407250501799937": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "launcher-2136407250501799937",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'unit 4encodermotor driver updater user:m5stack'",
       "repo": "launcher:2136407250501799937",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-2136407505540648961": {
@@ -30417,12 +30430,13 @@
       "timestamp": "2026-12-15T11:00:59.797881+00:00"
     },
     "m5-stick-s3-edc-mouse": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "m5-stick-s3-edc-mouse",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "kaounasnik/m5-stick-s3-edc-mouse.git",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "m5-stickc-motion-face": {
@@ -32744,12 +32758,13 @@
       "timestamp": "2026-12-24T16:00:59.595864+00:00"
     },
     "m5stickradio": {
+      "expired_at": "2027-01-01T14:00:59.661866+00:00",
       "expires": "2027-01-01T13:01:00.396354+00:00",
       "id": "m5stickradio",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "arturockpk/m5stickradio.git",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "m5sticks3-gps-gnss-monitor": {
