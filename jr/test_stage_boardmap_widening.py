@@ -544,3 +544,106 @@ def test_a_derivation_that_spends_the_whole_cap_leaves_no_call_for_the_readme(ro
     assert len(reads) == 30 and "repos/o/seed/readme" not in reads, reads[30:]
     _unedited(root, r)
     assert any("call cap" in n for n in r["notes"]), r["notes"]
+
+
+def test_a_first_mapping_whose_widening_is_unreadable_persists_its_signals_with_the_retry_mark(root):
+    """No signals.json yet: derive reads a Cardputer release asset and a NanoC6 build-file line, the recipes are
+    written, and the guard's byte read answers HTTP 503. The signals that did read are persisted for the offline
+    audit, carrying the retry mark, so the selector still picks the firmware on the next tick despite FRESH_DAYS."""
+    api, raw, _ = upstream(pio=PIO, asset="seed_m5stack-cardputer.bin")
+
+    def down(url):
+        raise rg.Unreadable(f"{url}: HTTP 503")
+    r = sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=down, today=TODAY)
+    assert {"m5nanoc6__seed", "m5cardputer__seed"} <= set(r["written"])
+    _unedited(root, r)
+    sig = json.loads((root / "data/firmware/seed/signals.json").read_text())
+    assert any(s["kind"] == "asset" for s in sig["signals"])              # the Cardputer release signal is kept
+    assert sig["resolved"]["boards"] == ["m5cardputer", "m5nanoc6"]
+    assert sig[sb.WIDENING_RETRY] == {"day": TODAY, "chips": ["esp32-c6", "esp32-s3"]}
+    assert sb.select_firmware(root, 1, NOW) == ["seed"]
+
+
+def test_a_degraded_read_with_the_same_boards_keeps_the_mark_of_a_chip_it_never_rechecked(root):
+    """Saved signals list only the Cardputer, with C6 waiting for its widening check. On the retry the build-file
+    fetch fails while the Cardputer release still reads: the board set is unchanged, so fresh signals are written,
+    but C6 received no verdict, so its mark survives on them and the selector still picks the firmware."""
+    with_s3 = FW.replace("- esp32\n", "- esp32\n- esp32-s3\n", 1)
+    (root / FMD).write_text(with_s3)
+    first = upstream(asset="seed_m5stack-cardputer.bin")                # the Cardputer alone: nothing to widen
+    sb.map_one("seed", root=root, api=first[0], raw=first[1], raw_bytes=first[2], today="2026-12-20")
+    sig = root / "data/firmware/seed/signals.json"
+    saved = json.loads(sig.read_text())
+    assert saved["resolved"]["boards"] == ["m5cardputer"]
+    sig.write_text(json.dumps({**saved, sb.WIDENING_RETRY: {"day": "2026-12-20", "chips": ["esp32-c6"]}}))
+    api, raw, raw_bytes = upstream(pio=PIO, asset="seed_m5stack-cardputer.bin")   # later, the NanoC6 appears
+
+    def no_build_file(url):
+        if url.endswith("platformio.ini"):
+            raise RuntimeError("HTTP 503")
+        return raw(url)
+    r = sb.map_one("seed", root=root, api=api, raw=no_build_file, raw_bytes=raw_bytes, today=TODAY)
+    assert r["errors"] and r["socs_added"] == [] and (root / FMD).read_text() == with_s3
+    doc = json.loads(sig.read_text())
+    assert doc["fetched"] == TODAY and doc["resolved"]["boards"] == ["m5cardputer"]
+    assert doc[sb.WIDENING_RETRY] == {"day": "2026-12-20", "chips": ["esp32-c6"]}
+    assert sb.select_firmware(root, 1, NOW) == ["seed"]
+
+
+def test_a_complete_read_that_no_longer_names_a_pending_chip_drops_its_mark(root):
+    """The same saved state, read in full: no endpoint fails and upstream no longer names the NanoC6, so nothing is
+    left to retry and the firmware waits for its FRESH_DAYS turn."""
+    with_s3 = FW.replace("- esp32\n", "- esp32\n- esp32-s3\n", 1)
+    (root / FMD).write_text(with_s3)
+    api, raw, raw_bytes = upstream(asset="seed_m5stack-cardputer.bin")
+    sig = root / "data/firmware/seed/signals.json"
+    sig.write_text(json.dumps({"fetched": "2026-12-20", "errors": 0, "signals": [],
+                               "resolved": {"boards": ["m5cardputer"]},
+                               sb.WIDENING_RETRY: {"day": "2026-12-20", "chips": ["esp32-c6"]}}))
+    r = sb.map_one("seed", root=root, api=api, raw=raw, raw_bytes=raw_bytes, today=TODAY)
+    assert r["errors"] == 0
+    assert sb.WIDENING_RETRY not in json.loads(sig.read_text())
+    assert sb.select_firmware(root, 1, NOW) == []
+
+
+def test_the_candidate_loop_stops_at_the_ticks_time_between_guard_evaluations(root, monkeypatch):
+    """Guard evaluations after the first read cached upstream files, so no budget wrapper sees them: the tick's
+    clock is checked before each one. The first evaluation spends the tick's time, the second is never made, and
+    nothing is widened this tick."""
+    import widening_proof
+    runs = []
+
+    def judge(*a, **k):
+        runs.append(a)
+        return None, "not a board line"
+    monkeypatch.setattr(rg, "chip_widening", judge)
+
+    def check_time():
+        if runs:
+            raise BudgetExceeded("time budget exhausted after 361s (widening check)")
+    api, _, raw_bytes = upstream(pio=PIO)
+    proof = widening_proof.provable(root / FMD, {"esp32-c3": [RELEASE_PAGE], "esp32-c6": [PIO_LINE]}, TODAY,
+                                    catalog=board_alias.atlas_boards(root), api=api, raw_bytes=raw_bytes,
+                                    check_time=check_time)
+    assert len(runs) == 1
+    assert (proof.chips, proof.unreadable) == ([], True)
+    assert any("tick budget ran out" in n for n in proof.notes), proof.notes
+
+
+def test_the_stage_checks_the_ticks_clock_before_each_guard_evaluation(root, monkeypatch):
+    clock = [0.0]
+    runs = []
+
+    def judge(*a, **k):
+        runs.append(a)
+        clock[0] = 1000.0                                                # one PlatformIO run spends the tick's time
+        return None, "not a board line"
+    monkeypatch.setattr(rg, "chip_widening", judge)
+    api, raw, raw_bytes = upstream(pio=PIO, asset="seed_m5stack-cardputer.bin")
+    b = Budget(clock=lambda: clock[0])
+    gh = b.wrap(lambda *a: SimpleNamespace(returncode=0, stdout=json.dumps(api(a[1]))))
+    ctx = tick.TickContext(root=root, ledger_path=root / "jr" / "proposed_ledger.json", now=NOW, gh=gh,
+                           git=lambda *a: None, budget=b, dry_run=False, env={})
+    res = sb.run(ctx, budget=1, raw=raw, raw_bytes=raw_bytes, only=["seed"])
+    assert len(runs) == 1, runs                                          # c6 judged, s3 never
+    assert "tick budget ran out" in res.summary and FMD not in res.paths
