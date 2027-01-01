@@ -18268,12 +18268,13 @@
       "timestamp": "2026-11-06T11:00:54.918343+00:00"
     },
     "iching-xiaozhi-card": {
+      "expired_at": "2027-01-01T17:00:59.917735+00:00",
       "expires": "2027-01-01T17:00:59.628530+00:00",
       "id": "iching-xiaozhi-card",
       "pr_ref": null,
       "reason": "repo_unresolved: gh: Not Found (HTTP 404)\ngh: This API operation needs the \"repo\" scope. To reque",
       "repo": "gywan94/iching-xiaozhi-card.git",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T17:00:59.628530+00:00"
     },
     "iconiux-termovisor-hw-mlx90640-project": {
@@ -20577,12 +20578,13 @@
       "timestamp": "2026-12-26T14:00:59.873486+00:00"
     },
     "launcher-1897200000000000319": {
+      "expired_at": "2027-01-01T17:00:59.917735+00:00",
       "expires": "2027-01-01T17:00:59.628530+00:00",
       "id": "launcher-1897200000000000319",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'circuitpython stamps3 user:stellasfun'",
       "repo": "launcher:1897200000000000319",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T17:00:59.628530+00:00"
     },
     "launcher-1897200000000000320": {
@@ -22452,12 +22454,13 @@
       "timestamp": "2026-12-25T20:00:59.843423+00:00"
     },
     "launcher-1897200000000001608": {
+      "expired_at": "2027-01-01T17:00:59.917735+00:00",
       "expires": "2027-01-01T17:00:59.628530+00:00",
       "id": "launcher-1897200000000001608",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'module13 pps user:m5stack'",
       "repo": "launcher:1897200000000001608",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T17:00:59.628530+00:00"
     },
     "launcher-1897200000000001636": {
@@ -22597,12 +22600,13 @@
       "timestamp": "2026-11-22T21:00:33.278006+00:00"
     },
     "launcher-1897200000000001728": {
+      "expired_at": "2027-01-01T17:00:59.917735+00:00",
       "expires": "2027-01-01T17:00:59.628530+00:00",
       "id": "launcher-1897200000000001728",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'm5stacktab5musicboxen user:ayama'",
       "repo": "launcher:1897200000000001728",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T17:00:59.628530+00:00"
     },
     "launcher-1897200000000001729": {
@@ -23211,12 +23215,13 @@
       "timestamp": "2026-12-25T10:00:59.558491+00:00"
     },
     "launcher-1897200000000002185": {
+      "expired_at": "2027-01-01T17:00:59.917735+00:00",
       "expires": "2027-01-01T17:00:59.628530+00:00",
       "id": "launcher-1897200000000002185",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'meshtastic fire lora868 user:sukoshi'",
       "repo": "launcher:1897200000000002185",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T17:00:59.628530+00:00"
     },
     "launcher-1897200000000002189": {
@@ -24225,12 +24230,13 @@
       "timestamp": "2026-12-26T09:01:00.087091+00:00"
     },
     "launcher-1897200000000003012": {
+      "expired_at": "2027-01-01T17:00:59.917735+00:00",
       "expires": "2027-01-01T17:00:59.628530+00:00",
       "id": "launcher-1897200000000003012",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'ntrip client user:mikesutton'",
       "repo": "launcher:1897200000000003012",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T17:00:59.628530+00:00"
     },
     "launcher-1897200000000003034": {
@@ -24455,12 +24461,13 @@
       "timestamp": "2026-12-25T01:00:59.641209+00:00"
     },
     "launcher-1897200000000003176": {
+      "expired_at": "2027-01-01T17:00:59.917735+00:00",
       "expires": "2027-01-01T17:00:59.628530+00:00",
       "id": "launcher-1897200000000003176",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'unit miniscales weighti2c calibration user:chzj'",
       "repo": "launcher:1897200000000003176",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T17:00:59.628530+00:00"
     },
     "launcher-1897200000000003178": {
@@ -24723,12 +24730,13 @@
       "timestamp": "2026-11-27T06:00:33.568785+00:00"
     },
     "launcher-1897200000000003417": {
+      "expired_at": "2027-01-01T17:00:59.917735+00:00",
       "expires": "2027-01-01T17:00:59.628530+00:00",
       "id": "launcher-1897200000000003417",
       "pr_ref": null,
       "reason": "no_source_repo: 2 matches for 'stack chan bit user:akita11'",
       "repo": "launcher:1897200000000003417",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T17:00:59.628530+00:00"
     },
     "launcher-1897200000000003419": {
@@ -25662,12 +25670,13 @@
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "launcher-2121294395242135554": {
+      "expired_at": "2027-01-01T17:00:59.917735+00:00",
       "expires": "2027-01-01T17:00:59.628530+00:00",
       "id": "launcher-2121294395242135554",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'backrooms marble backroom user:wesboy'",
       "repo": "launcher:2121294395242135554",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T17:00:59.628530+00:00"
     },
     "launcher-2121566698689478657": {
@@ -25689,12 +25698,13 @@
       "timestamp": "2026-11-25T09:00:33.578012+00:00"
     },
     "launcher-2121871437058752513": {
+      "expired_at": "2027-01-01T17:00:59.917735+00:00",
       "expires": "2027-01-01T17:00:59.628530+00:00",
       "id": "launcher-2121871437058752513",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'evil m5tab5 user:7h30th3r0n3'",
       "repo": "launcher:2121871437058752513",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T17:00:59.628530+00:00"
     },
     "launcher-2121974375890501633": {
@@ -26770,12 +26780,13 @@
       "timestamp": "2026-12-25T08:00:59.503266+00:00"
     },
     "launcher-2131175725104791553": {
+      "expired_at": "2027-01-01T17:00:59.917735+00:00",
       "expires": "2027-01-01T17:00:59.628530+00:00",
       "id": "launcher-2131175725104791553",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'neon tetris pixel user:hebian'",
       "repo": "launcher:2131175725104791553",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T17:00:59.628530+00:00"
     },
     "launcher-2131185960301264897": {
