@@ -18,7 +18,9 @@ tick budget) widens nothing this tick, fail closed: the next tick tries again. A
 whole (a symlink, a truncated tree) is the guard's verdict, not a read failure: nothing widened, the signal kept,
 and the firmware waits for its next FRESH_DAYS turn rather than being re-picked every tick. Every read goes through
 the caller's `api` / `raw_bytes`, so the tick charges each call it makes, and the firmware's own call cap holds it
-(CallCapSpent: fail closed, nothing widened, retried at the next FRESH_DAYS turn like a refused tree).
+(CallCapSpent: fail closed, nothing widened, retried at the next FRESH_DAYS turn like a refused tree). A guard
+evaluation after the first reads only kept answers, which no budget wrapper sees, so the caller's `check_time` (the
+tick's clock) is asked before each one: a spent tick stops the check like a spent call budget.
 """
 from __future__ import annotations
 
@@ -156,9 +158,10 @@ def _first_accepted(candidates: dict[str, list[str]], refusal) -> tuple[dict, di
 
 
 def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog: dict, api,
-             raw_bytes) -> Proof:
+             raw_bytes, check_time=lambda: None) -> Proof:
     """The widening of `fmd` the receipt guard accepts, from `candidates` ({added chip: the pages that may prove it,
-    best first}), every page examined. A record merge_socs refuses raises RecordRefused (a ValueError)."""
+    best first}), every page examined. `check_time` is called before each guard evaluation and raises BudgetExceeded
+    once the tick's time is spent. A record merge_socs refuses raises RecordRefused (a ValueError)."""
     files: dict = {}      # the guard's per-run cache: one metadata read and one commit per run
     api, raw_bytes = _once(api), _once(raw_bytes)
     chips, urls, unproven = [], [], {}
@@ -169,6 +172,7 @@ def provable(fmd: Path, candidates: dict[str, list[str]], today: str, *, catalog
             scratch = _Scratch(Path(tmp), fmd)
 
             def refusal(cs: list[str], us: list[str]) -> str | None:
+                check_time()
                 head = scratch.candidate(cs, us, today)
                 with _scratch_process_env():
                     ok, why = rg.chip_widening(scratch.repo, scratch.base, head, scratch.rel, catalog=catalog,

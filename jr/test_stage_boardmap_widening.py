@@ -212,11 +212,13 @@ def test_a_dry_run_reports_the_same_widening_the_write_makes(root, platformio):
 
 
 def _retried(root, r, why):
-    """No widening, and no fresh signals.json: the selector's FRESH_DAYS skip must not hide the firmware."""
+    """No widening, and the fresh signals.json carries the retry mark: the selector's FRESH_DAYS skip must not hide
+    the firmware, and the signals that did read stay in the bookkeeping."""
     _unedited(root, r)
     assert any(why in n and "retried next tick" in n for n in r["notes"]), r["notes"]
-    assert "signals not refreshed: the socs widening is retried next tick" in r["notes"]
-    assert not (root / "data/firmware/seed/signals.json").exists() and "m5nanoc6__seed" in r["written"]
+    assert "signals marked for retry: the socs widening is retried next tick" in r["notes"]
+    sig = json.loads((root / "data/firmware/seed/signals.json").read_text())
+    assert sig[sb.WIDENING_RETRY] == {"day": TODAY, "chips": ["esp32-c6"]} and "m5nanoc6__seed" in r["written"]
     assert sb.select_firmware(root, 1, datetime(2027, 1, 1, tzinfo=timezone.utc)) == ["seed"]
 
 
