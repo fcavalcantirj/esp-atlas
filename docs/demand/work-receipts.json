@@ -7470,11 +7470,13 @@
    "key": "fix-f01546d38493de336d573f6d",
    "branch": "jr/research-fix-f01546d38493de336d573f6d",
    "term": "quote fix m5stack-papers3",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2027-01-01",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3396"
+   ],
    "quote": {
     "record": "data/boards/m5stack/m5stack-papers3/board.md",
     "id": "m5stack-papers3",
@@ -7519,7 +7521,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2027-01-01",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3396"
   },
   {
    "key": "universe-c7628c06e94abbba9ac3b5de",
