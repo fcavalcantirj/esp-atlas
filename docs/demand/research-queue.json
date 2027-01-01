@@ -5625,6 +5625,45 @@
    },
    "closed_on": "2027-01-01"
   },
+  "fix-f01546d38493de336d573f6d": {
+   "term": "quote fix m5stack-papers3",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2027-01-01",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3396"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/m5stack/m5stack-papers3/board.md",
+    "id": "m5stack-papers3",
+    "quotes": [
+     "ESP32-S3R8 @ Xtensa 32-bit LX7 dual-core processor, clock frequency 240MHz",
+     "4.7 touch e-ink screen (full screen) @EPD_ED047TC1 Resolution: 960x540 pixels 16-level grayscale display"
+    ],
+    "urls": [
+     "https://docs.m5stack.com/en/core/papers3",
+     "https://github.com/clackups/draftling/releases/tag/v1.0.1"
+    ],
+    "report_date": "2027-01-01"
+   },
+   "validation": {
+    "verified_on": "2027-01-01",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr-demand-executor fix-f01546d38493de336d573f6d 2027-01-01",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/papers3"
+    ],
+    "expected_ids": [
+     "m5stack-papers3"
+    ],
+    "notes": "Hygiene: the official PaperS3 page now reads 'ESP32-S3R8@Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz' and '4.7\" touch e-ink screen (full screen) @ET047TC1 Resolution: 960x540 pixels 16-level grayscale display' (pin map EPD_ET047TC1). Both quotes re-copied from the page; the display value's panel name follows the page (ED047TC1 -> ET047TC1). check_quotes: 7/7 PASS.",
+    "identity_verified": true,
+    "term_key": "quote fix m5stack papers3"
+   }
+  },
   "resolver-42dd75d4a3026e60c4b17fae": {
    "term": "resolver lolin download_mode",
    "source": "gauge_gap",
