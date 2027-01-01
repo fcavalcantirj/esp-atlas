@@ -21250,12 +21250,13 @@
       "timestamp": "2026-12-26T16:00:59.789782+00:00"
     },
     "launcher-1897200000000000856": {
+      "expired_at": "2027-01-01T21:00:59.810282+00:00",
       "expires": "2027-01-01T21:00:59.750156+00:00",
       "id": "launcher-1897200000000000856",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'quantumwonder user:andjiang'",
       "repo": "launcher:1897200000000000856",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T21:00:59.750156+00:00"
     },
     "launcher-1897200000000000859": {
@@ -21437,12 +21438,13 @@
       "timestamp": "2026-12-25T19:01:00.738148+00:00"
     },
     "launcher-1897200000000000994": {
+      "expired_at": "2027-01-01T21:00:59.810282+00:00",
       "expires": "2027-01-01T21:00:59.750156+00:00",
       "id": "launcher-1897200000000000994",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'paperv1 reading secondary screen user:angry40'",
       "repo": "launcher:1897200000000000994",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T21:00:59.750156+00:00"
     },
     "launcher-1897200000000000999": {
@@ -21773,12 +21775,13 @@
       "timestamp": "2026-11-27T15:00:34.482789+00:00"
     },
     "launcher-1897200000000001182": {
+      "expired_at": "2027-01-01T21:00:59.810282+00:00",
       "expires": "2027-01-01T21:00:59.750156+00:00",
       "id": "launcher-1897200000000001182",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bing daily pictorial user:piaoxuebingfeng'",
       "repo": "launcher:1897200000000001182",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T21:00:59.750156+00:00"
     },
     "launcher-1897200000000001183": {
@@ -22896,12 +22899,13 @@
       "timestamp": "2026-12-26T07:00:59.609406+00:00"
     },
     "launcher-1897200000000001885": {
+      "expired_at": "2027-01-01T21:00:59.810282+00:00",
       "expires": "2027-01-01T21:00:59.750156+00:00",
       "id": "launcher-1897200000000001885",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'tof geiger user:andjiang'",
       "repo": "launcher:1897200000000001885",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T21:00:59.750156+00:00"
     },
     "launcher-1897200000000001886": {
@@ -23044,12 +23048,13 @@
       "timestamp": "2026-12-25T15:00:59.595464+00:00"
     },
     "launcher-1897200000000002020": {
+      "expired_at": "2027-01-01T21:00:59.810282+00:00",
       "expires": "2027-01-01T21:00:59.750156+00:00",
       "id": "launcher-1897200000000002020",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'stickdoodlev1 user:waiwindy'",
       "repo": "launcher:1897200000000002020",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T21:00:59.750156+00:00"
     },
     "launcher-1897200000000002028": {
@@ -23592,12 +23597,13 @@
       "timestamp": "2026-12-25T23:01:01.967293+00:00"
     },
     "launcher-1897200000000002470": {
+      "expired_at": "2027-01-01T21:00:59.810282+00:00",
       "expires": "2027-01-01T21:00:59.750156+00:00",
       "id": "launcher-1897200000000002470",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'galaxy collision user:andjiang'",
       "repo": "launcher:1897200000000002470",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T21:00:59.750156+00:00"
     },
     "launcher-1897200000000002476": {
@@ -23640,12 +23646,13 @@
       "timestamp": "2026-12-25T10:00:59.558491+00:00"
     },
     "launcher-1897200000000002538": {
+      "expired_at": "2027-01-01T21:00:59.810282+00:00",
       "expires": "2027-01-01T21:00:59.750156+00:00",
       "id": "launcher-1897200000000002538",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'seven coffee beans user:oya'",
       "repo": "launcher:1897200000000002538",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T21:00:59.750156+00:00"
     },
     "launcher-1897200000000002541": {
@@ -24333,12 +24340,13 @@
       "timestamp": "2026-12-25T02:00:59.631550+00:00"
     },
     "launcher-1897200000000003071": {
+      "expired_at": "2027-01-01T21:00:59.810282+00:00",
       "expires": "2027-01-01T21:00:59.750156+00:00",
       "id": "launcher-1897200000000003071",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'relativity toys user:andjiang'",
       "repo": "launcher:1897200000000003071",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T21:00:59.750156+00:00"
     },
     "launcher-1897200000000003076": {
@@ -24547,12 +24555,13 @@
       "timestamp": "2026-12-26T11:01:00.135339+00:00"
     },
     "launcher-1897200000000003223": {
+      "expired_at": "2027-01-01T21:00:59.810282+00:00",
       "expires": "2027-01-01T21:00:59.750156+00:00",
       "id": "launcher-1897200000000003223",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'powerhub userdemo user:m5stack'",
       "repo": "launcher:1897200000000003223",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T21:00:59.750156+00:00"
     },
     "launcher-1897200000000003227": {
@@ -26306,12 +26315,13 @@
       "timestamp": "2026-12-26T06:01:00.350731+00:00"
     },
     "launcher-2127664159162937345": {
+      "expired_at": "2027-01-01T21:00:59.810282+00:00",
       "expires": "2027-01-01T21:00:59.750156+00:00",
       "id": "launcher-2127664159162937345",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'pm2 air quality kit user:m5stack'",
       "repo": "launcher:2127664159162937345",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T21:00:59.750156+00:00"
     },
     "launcher-2127664416529625089": {
