@@ -5628,10 +5628,12 @@
   "universe-c7628c06e94abbba9ac3b5de": {
    "term": "Heltec WiFi Kit 32 (V2)",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2027-01-01",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3397"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
