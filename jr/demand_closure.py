@@ -83,8 +83,15 @@ def read_pr(gh, url: str) -> dict | None:
 
 
 def contains_merge(git, merge_sha, revision) -> bool:
-    """True only when git says the merge is an ancestor of the mined revision; unknown is False."""
+    """True only when git says the merge is an ancestor of the revision; unknown is False. A full revision git answers
+    neither yes (0) nor no (1) about, one this clone does not hold yet (a main commit deployed after the run's fetch),
+    is fetched once by its sha and asked again (SPEC-demand-work-consumer.md, 2026-12-31)."""
     if git is None or not all(isinstance(s, str) and _SHA_RE.fullmatch(s) for s in (merge_sha, revision)):
+        return False
+    answer = getattr(git("merge-base", "--is-ancestor", merge_sha, revision), "returncode", 1)
+    if answer in (0, 1) or not _REVISION_RE.fullmatch(revision):
+        return answer == 0
+    if getattr(git("fetch", "-q", "--no-tags", "origin", revision), "returncode", 1) != 0:
         return False
     return getattr(git("merge-base", "--is-ancestor", merge_sha, revision), "returncode", 1) == 0
 
