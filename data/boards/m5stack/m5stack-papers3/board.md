@@ -9,7 +9,7 @@ aka:
 soc: esp32-s3
 flash_mb: 16
 psram_mb: 8
-display: 4.7in 960x540 e-ink EPD_ED047TC1 (16-level grayscale, touch)
+display: 4.7in 960x540 e-ink EPD_ET047TC1 (16-level grayscale, touch)
 power:
   battery_connector: true
   charging: true
@@ -20,11 +20,11 @@ dimensions_mm:
 extras:
 - sd-card
 notes:
-- 'Official page: "ESP32-S3R8 @ Xtensa 32-bit LX7 dual-core processor, clock frequency
+- 'Official page: "ESP32-S3R8@Xtensa® 32-bit LX7 dual-core processor, clock frequency
   240MHz", "16MB" flash, "8MB Octal" PSRAM (bare chip with in-package PSRAM, no WROOM
   module -> soc)'
-- 'Display: "4.7 touch e-ink screen (full screen) @EPD_ED047TC1 Resolution: 960x540
-  pixels 16-level grayscale display"'
+- 'Display: 4.7-inch "touch e-ink screen (full screen) @ET047TC1 Resolution: 960x540
+  pixels 16-level grayscale display" (pin map names the panel "EPD_ET047TC1")'
 - 'Battery: "3.7V@1800mAh lithium battery" on a "HY1.25-2P" battery interface; charging
   "DC 5V@331.5mA"; ports: "HC1.25-4PLT (3v3 + GND + 2 x GPIO) peripheral interface",
   microSD; one physical button (power/reset/download)'
