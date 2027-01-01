@@ -1235,6 +1235,73 @@
    },
    "closed_on": "2026-12-13"
   },
+  "fix-fc073d6186ff761e094b37d0": {
+   "term": "quote fix m5stack-cores3",
+   "source": "quote_check",
+   "status": "closed",
+   "first_seen": "2026-12-31",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2027-01-01",
+     "resolution": "delivered",
+     "work": "fix-fc073d6186ff761e094b37d0",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3359",
+     "merge_sha": "d4435a611a77db7a19fe8bf4254b7afe3dccfc81",
+     "snapshot": "docs/demand/2027-01-01.json"
+    }
+   ],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3359"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/m5stack/m5stack-cores3/board.md",
+    "id": "m5stack-cores3",
+    "quotes": [
+     "PORT.A | G2 | G1",
+     "PORT.B | G9 | G8",
+     "PORT.C | G17 | G18"
+    ],
+    "urls": [
+     "https://docs.m5stack.com/en/core/CoreS3",
+     "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/m5stack-cores3.json",
+     "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/m5stack-cores3.json"
+    ],
+    "report_date": "2026-12-31"
+   },
+   "validation": {
+    "verified_on": "2026-12-31",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "demand-work-executor jr/research-fix-fc073d6186ff761e094b37d0 2026-12-31",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/CoreS3"
+    ],
+    "expected_ids": [
+     "m5stack-cores3"
+    ],
+    "notes": "The CoreS3 page's HY2.0-4P port table renders each row as cells PORT.x | GND | 5V | Gy | Gz; the note now quotes the row text as the page writes it ('PORT.A GND 5V G2 G1', 'PORT.B GND 5V G9 G8', 'PORT.C GND 5V G17 G18'). scripts/check_quotes.py: 3/3 PASS.",
+    "identity_verified": true,
+    "term_key": "quote fix m5stack cores3"
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3359",
+    "merge_sha": "d4435a611a77db7a19fe8bf4254b7afe3dccfc81",
+    "merged_at": "2026-12-31T16:32:49Z",
+    "verification_kind": "catalog_quote",
+    "query": "quote fix m5stack-cores3",
+    "checked_at": "2027-01-01T11:15:58.238715+00:00",
+    "expected_ids": [
+     "m5stack-cores3"
+    ],
+    "forbidden_ids": [],
+    "source": "quote_check",
+    "record": "data/boards/m5stack/m5stack-cores3/board.md",
+    "verdict": "PASS"
+   },
+   "closed_on": "2027-01-01"
+  },
   "fnk0104s": {
    "term": "fnk0104s",
    "first_seen": "2026-11-03",
@@ -3525,9 +3592,19 @@
   "resolver-4d1f466517db913ef570a8db": {
    "term": "resolver lilygo download_mode",
    "source": "gauge_gap",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-24",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2027-01-01",
+     "resolution": "delivered",
+     "work": "resolver-4d1f466517db913ef570a8db",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3131",
+     "merge_sha": "ceac3c7713156db85fa4ed08fc066fa816665ccc",
+     "snapshot": "docs/demand/2027-01-01.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/3131"
    ],
@@ -3580,7 +3657,39 @@
     "notes": "lilygo x download_mode: the store page (lilygo.cc/products) never states download mode; the board's wiki.lilygo.cc page states it as one Q./A. entry of its FAQ section, quoted whole. Live 2026-12-24 the extractor grounds lilygo-t-beam-supreme, lilygo-t-deck, lilygo-t-dongle-s3; the other wiki pages state no quotable FAQ answer (T-Display-S3: a bullet list) and lilygo-t-qt-pro has no wiki page (404), so they are omitted.",
     "identity_verified": true,
     "term_key": "resolver lilygo download mode"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3131",
+    "merge_sha": "ceac3c7713156db85fa4ed08fc066fa816665ccc",
+    "merged_at": "2026-12-24T17:45:49Z",
+    "verification_kind": "resolver_live",
+    "query": "resolver lilygo download_mode",
+    "checked_at": "2027-01-01T11:15:58.238715+00:00",
+    "expected_ids": [
+     "lilygo-t-beam",
+     "lilygo-t-beam-supreme",
+     "lilygo-t-deck",
+     "lilygo-t-display",
+     "lilygo-t-display-s3",
+     "lilygo-t-display-s3-amoled",
+     "lilygo-t-dongle-s3",
+     "lilygo-t-embed",
+     "lilygo-t-qt-pro",
+     "lilygo-t-watch-s3",
+     "lilygo-t5-epaper-s3-pro"
+    ],
+    "forbidden_ids": [],
+    "source": "gauge_gap",
+    "vendor": "lilygo",
+    "field": "download_mode",
+    "gained": [
+     "lilygo-t-beam-supreme",
+     "lilygo-t-deck",
+     "lilygo-t-dongle-s3"
+    ],
+    "verdict": "PASS"
+   },
+   "closed_on": "2027-01-01"
   },
   "resolver-906d1e69dc72ee70e4abcd8b": {
    "term": "resolver espressif dimensions_mm",
@@ -4646,9 +4755,19 @@
   "universe-47d63a3eb068a9f5db9d85df": {
    "term": "DOIT ESPduino32",
    "source": "board_universe",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-15",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2027-01-01",
+     "resolution": "delivered",
+     "work": "universe-47d63a3eb068a9f5db9d85df",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2885",
+     "merge_sha": "d71e3b4f154646bcda47f9ffb5df4d735177d34c",
+     "deployment": "7897b38c22e34c3b1b3e67d6eb12ce14f7ba20f3"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/2885"
    ],
@@ -4696,7 +4815,54 @@
     "notes": "DOIT (Shenzhen Doctors of Intelligence & Technology, www.doit.am; wiki.doit.am redirects to the SmartArduino/SZDOITWiKi GitHub wiki) ESPDUINO-32: an ESP32 board compatible with Arduino shields, 66x53x13.5 mm, 5-12 V DC jack, CH340C bridge with auto download. Distinct from DOIT's ESP8266 ESPDuino (doit-espduino, not authored here) and from the DOIT ESP32 DEVKIT V1 (esp32-doit-devkit-v1, already catalogued, a different board). Flash size is not stated by any DOIT page and is omitted.",
     "identity_verified": true,
     "term_key": "doit espduino32"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2885",
+    "merge_sha": "d71e3b4f154646bcda47f9ffb5df4d735177d34c",
+    "merged_at": "2026-12-16T17:34:25Z",
+    "verification_kind": "catalog_part",
+    "query": "DOIT ESPduino32",
+    "checked_at": "2027-01-01T11:15:58.238715+00:00",
+    "expected_ids": [
+     "doit-espduino-32"
+    ],
+    "forbidden_ids": [
+     "doit-espduino",
+     "esp32-doit-devkit-v1"
+    ],
+    "source": "board_universe",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:esp32doit-espduino",
+      "entries": [
+       "pioarduino:esp32doit-espduino"
+      ],
+      "name_hint": "DOIT ESPduino32",
+      "chip_hint": "esp32",
+      "vendor_hint": "DOIT",
+      "brand": "doit",
+      "page": "http://www.doit.am/",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32doit-espduino.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-15"
+    },
+    "http": 200,
+    "deployment": "7897b38c22e34c3b1b3e67d6eb12ce14f7ba20f3",
+    "ids": [
+     "doit-espduino-32"
+    ],
+    "missing": [],
+    "forbidden_hits": []
+   },
+   "closed_on": "2027-01-01"
   },
   "universe-63c8e9ab6de4f4a4dee4aa8f": {
    "term": "Espressif ESP32-S2-Kaluga-1 Kit",
@@ -5349,53 +5515,22 @@
    },
    "closed_on": "2026-12-14"
   },
-  "fix-fc073d6186ff761e094b37d0": {
-   "term": "quote fix m5stack-cores3",
-   "source": "quote_check",
-   "status": "linked",
-   "first_seen": "2026-12-31",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/3359"
-   ],
-   "snapshot": "docs/demand/quote-report.json",
-   "quote": {
-    "record": "data/boards/m5stack/m5stack-cores3/board.md",
-    "id": "m5stack-cores3",
-    "quotes": [
-     "PORT.A | G2 | G1",
-     "PORT.B | G9 | G8",
-     "PORT.C | G17 | G18"
-    ],
-    "urls": [
-     "https://docs.m5stack.com/en/core/CoreS3",
-     "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/m5stack-cores3.json",
-     "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/m5stack-cores3.json"
-    ],
-    "report_date": "2026-12-31"
-   },
-   "validation": {
-    "verified_on": "2026-12-31",
-    "forbidden_ids": [],
-    "verification_kind": "catalog_quote",
-    "validated_by": "demand-work-executor jr/research-fix-fc073d6186ff761e094b37d0 2026-12-31",
-    "primary_sources": [
-     "https://docs.m5stack.com/en/core/CoreS3"
-    ],
-    "expected_ids": [
-     "m5stack-cores3"
-    ],
-    "notes": "The CoreS3 page's HY2.0-4P port table renders each row as cells PORT.x | GND | 5V | Gy | Gz; the note now quotes the row text as the page writes it ('PORT.A GND 5V G2 G1', 'PORT.B GND 5V G9 G8', 'PORT.C GND 5V G17 G18'). scripts/check_quotes.py: 3/3 PASS.",
-    "identity_verified": true,
-    "term_key": "quote fix m5stack cores3"
-   }
-  },
   "universe-ed5e9c36ef1dde94a9c33d2e": {
    "term": "Heltec WiFi Kit 32",
    "source": "board_universe",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-31",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2027-01-01",
+     "resolution": "delivered",
+     "work": "universe-ed5e9c36ef1dde94a9c33d2e",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3363",
+     "merge_sha": "9f020dffb1ec09e907ae49037f40b2a14720ca05",
+     "deployment": "7897b38c22e34c3b1b3e67d6eb12ce14f7ba20f3"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/3363"
    ],
@@ -5442,7 +5577,53 @@
     "notes": "The pioarduino entry heltec_wifi_kit_32 (mcu esp32, 4MB) is the original WiFi Kit 32 (V1): the registry carries separate _v2 and _V3 entries. Heltec's V1 schematic (dated 2018/3/19) shows a bare ESP32 with a W25Q32FVSS flash, a CP2102 bridge, an MCP73831 charger and a 0.96 inch OLED; the V2 schematic (2019/9/25) shows W25Q64 flash and a TP4054 charger, a distinct sibling kept out. The V3 (ESP32-S3) is already catalogued as heltec-wifi-kit-32-v3. The legacy product page http://www.heltec.cn/project/wifi-kit-32/ now redirects to the V3 page, so only the V1 schematic and pinout PDFs on Heltec's resource host are cited.",
     "identity_verified": true,
     "term_key": "heltec wifi kit 32"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3363",
+    "merge_sha": "9f020dffb1ec09e907ae49037f40b2a14720ca05",
+    "merged_at": "2026-12-31T17:36:59Z",
+    "verification_kind": "catalog_part",
+    "query": "Heltec WiFi Kit 32",
+    "checked_at": "2027-01-01T11:15:58.238715+00:00",
+    "expected_ids": [
+     "heltec-wifi-kit-32"
+    ],
+    "forbidden_ids": [
+     "heltec-wifi-kit-32-v2"
+    ],
+    "source": "board_universe",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:heltec_wifi_kit_32",
+      "entries": [
+       "pioarduino:heltec_wifi_kit_32"
+      ],
+      "name_hint": "Heltec WiFi Kit 32",
+      "chip_hint": "esp32",
+      "vendor_hint": "Heltec Automation",
+      "brand": "heltec",
+      "page": "http://www.heltec.cn/project/wifi-kit-32/?lang=en",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_kit_32.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2026-12-31"
+    },
+    "http": 200,
+    "deployment": "7897b38c22e34c3b1b3e67d6eb12ce14f7ba20f3",
+    "ids": [
+     "heltec-wifi-kit-32"
+    ],
+    "missing": [],
+    "forbidden_hits": []
+   },
+   "closed_on": "2027-01-01"
   }
  }
 }
