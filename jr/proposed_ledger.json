@@ -41262,12 +41262,13 @@
       "timestamp": "2026-12-12T23:00:59.644176+00:00"
     },
     "repo-note:alexferrari88/esp32-h2-ld2410-zigbee": {
+      "expired_at": "2027-01-01T09:00:59.682811+00:00",
       "expires": "2027-01-01T09:00:33.260463+00:00",
       "id": "repo-note:alexferrari88/esp32-h2-ld2410-zigbee",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "alexferrari88/esp32-h2-ld2410-zigbee",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:alexkid77/esp32_quake2": {
@@ -43820,12 +43821,13 @@
       "timestamp": "2026-12-26T01:00:59.791090+00:00"
     },
     "repo-note:darrencocco/abominable-zigbee-esp32": {
+      "expired_at": "2027-01-01T09:00:59.682811+00:00",
       "expires": "2027-01-01T09:00:33.260463+00:00",
       "id": "repo-note:darrencocco/abominable-zigbee-esp32",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "darrencocco/abominable-zigbee-esp32",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:darthaffe/rgb.net": {
@@ -43940,12 +43942,13 @@
       "timestamp": "2026-12-15T02:00:59.845388+00:00"
     },
     "repo-note:david-eipi/esp32-zigbee-light": {
+      "expired_at": "2027-01-01T09:00:59.682811+00:00",
       "expires": "2027-01-01T09:00:33.260463+00:00",
       "id": "repo-note:david-eipi/esp32-zigbee-light",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "david-eipi/esp32-zigbee-light",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:david-eipi/esp32-zigbee-shade": {
@@ -47406,12 +47409,13 @@
       "timestamp": "2026-12-26T12:00:59.665782+00:00"
     },
     "repo-note:ilia-ae/zignode": {
+      "expired_at": "2027-01-01T09:00:59.682811+00:00",
       "expires": "2027-01-01T09:00:33.260463+00:00",
       "id": "repo-note:ilia-ae/zignode",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "ilia-ae/zignode",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:imejpul/henleyiot": {
@@ -53530,12 +53534,13 @@
       "timestamp": "2026-12-19T15:00:59.733748+00:00"
     },
     "repo-note:pschatzmann/esp32transceiverieee802_15_4": {
+      "expired_at": "2027-01-01T09:00:59.682811+00:00",
       "expires": "2027-01-01T09:00:33.260463+00:00",
       "id": "repo-note:pschatzmann/esp32transceiverieee802_15_4",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "pschatzmann/esp32transceiverieee802_15_4",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:pubnub/pubnub-mqtt-gate-esp32-iot": {
@@ -53705,12 +53710,13 @@
       "timestamp": "2026-11-30T01:00:33.273603+00:00"
     },
     "repo-note:raamvz/esp32-coder": {
+      "expired_at": "2027-01-01T09:00:59.682811+00:00",
       "expires": "2027-01-01T09:00:33.260463+00:00",
       "id": "repo-note:raamvz/esp32-coder",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: matched keyword 'library'",
       "repo": "raamvz/esp32-coder",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:rafacm/vinga": {
@@ -53954,12 +53960,13 @@
       "timestamp": "2026-11-29T13:00:34.375328+00:00"
     },
     "repo-note:rhlavienka/esp32h2_zigbee_dual_thermometer": {
+      "expired_at": "2027-01-01T09:00:59.682811+00:00",
       "expires": "2027-01-01T09:00:33.260463+00:00",
       "id": "repo-note:rhlavienka/esp32h2_zigbee_dual_thermometer",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "rhlavienka/esp32h2_zigbee_dual_thermometer",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:ricardoquesada/bluepad32": {
@@ -54212,12 +54219,13 @@
       "timestamp": "2026-11-17T20:00:31.733970+00:00"
     },
     "repo-note:romlisrl/esp32h2gascounter": {
+      "expired_at": "2027-01-01T09:00:59.682811+00:00",
       "expires": "2027-01-01T09:00:33.260463+00:00",
       "id": "repo-note:romlisrl/esp32h2gascounter",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "romlisrl/esp32h2gascounter",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:rompass/openc6-bios": {
@@ -54849,12 +54857,13 @@
       "timestamp": "2026-11-30T15:00:36.278843+00:00"
     },
     "repo-note:scavenrage/esp32-h2-custom-zigbee": {
+      "expired_at": "2027-01-01T09:00:59.682811+00:00",
       "expires": "2027-01-01T09:00:33.260463+00:00",
       "id": "repo-note:scavenrage/esp32-h2-custom-zigbee",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "scavenrage/esp32-h2-custom-zigbee",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:scavenrage/pcie-pc-power-control-esp32-h2": {
@@ -57983,12 +57992,13 @@
       "timestamp": "2026-12-31T13:01:04.457667+00:00"
     },
     "repo-note:umair-as/esp-openthread-rcp-rgb": {
+      "expired_at": "2027-01-01T09:00:59.682811+00:00",
       "expires": "2027-01-01T09:00:33.260463+00:00",
       "id": "repo-note:umair-as/esp-openthread-rcp-rgb",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "umair-as/esp-openthread-rcp-rgb",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T09:00:33.260463+00:00"
     },
     "repo-note:unclerus/esp-idf-lib": {
