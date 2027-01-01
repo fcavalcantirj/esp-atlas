@@ -4370,7 +4370,7 @@
    "branch": "jr/research-universe-47d63a3eb068a9f5db9d85df",
    "term": "DOIT ESPduino32",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-15",
    "source": "board_universe",
    "linked_work": [
@@ -4442,7 +4442,58 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-16",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2885"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2885",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_part postcondition observed",
+    "closed_on": "2027-01-01",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2885",
+     "merge_sha": "d71e3b4f154646bcda47f9ffb5df4d735177d34c",
+     "merged_at": "2026-12-16T17:34:25Z",
+     "verification_kind": "catalog_part",
+     "query": "DOIT ESPduino32",
+     "checked_at": "2027-01-01T11:15:58.238715+00:00",
+     "expected_ids": [
+      "doit-espduino-32"
+     ],
+     "forbidden_ids": [
+      "doit-espduino",
+      "esp32-doit-devkit-v1"
+     ],
+     "source": "board_universe",
+     "universe": {
+      "lead": {
+       "source_key": "pioarduino:esp32doit-espduino",
+       "entries": [
+        "pioarduino:esp32doit-espduino"
+       ],
+       "name_hint": "DOIT ESPduino32",
+       "chip_hint": "esp32",
+       "vendor_hint": "DOIT",
+       "brand": "doit",
+       "page": "http://www.doit.am/",
+       "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/esp32doit-espduino.json"
+      },
+      "generated": "2026-09-07",
+      "registry": {
+       "name": "pioarduino boards/*.json",
+       "repo": "pioarduino/platform-espressif32",
+       "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+       "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+       "fetched": "2026-09-07"
+      },
+      "listed_on": "2026-12-15"
+     },
+     "http": 200,
+     "deployment": "7897b38c22e34c3b1b3e67d6eb12ce14f7ba20f3",
+     "ids": [
+      "doit-espduino-32"
+     ],
+     "missing": [],
+     "forbidden_hits": []
+    }
+   }
   },
   {
    "key": "resolver-bd89e838b9e40c067108c5df",
@@ -5656,7 +5707,7 @@
    "branch": "jr/research-resolver-4d1f466517db913ef570a8db",
    "term": "resolver lilygo download_mode",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-24",
    "source": "gauge_gap",
    "linked_work": [
@@ -5722,7 +5773,43 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-24",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3131"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3131",
+   "resolution": {
+    "status": "delivered",
+    "reason": "resolver_live postcondition observed",
+    "closed_on": "2027-01-01",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3131",
+     "merge_sha": "ceac3c7713156db85fa4ed08fc066fa816665ccc",
+     "merged_at": "2026-12-24T17:45:49Z",
+     "verification_kind": "resolver_live",
+     "query": "resolver lilygo download_mode",
+     "checked_at": "2027-01-01T11:15:58.238715+00:00",
+     "expected_ids": [
+      "lilygo-t-beam",
+      "lilygo-t-beam-supreme",
+      "lilygo-t-deck",
+      "lilygo-t-display",
+      "lilygo-t-display-s3",
+      "lilygo-t-display-s3-amoled",
+      "lilygo-t-dongle-s3",
+      "lilygo-t-embed",
+      "lilygo-t-qt-pro",
+      "lilygo-t-watch-s3",
+      "lilygo-t5-epaper-s3-pro"
+     ],
+     "forbidden_ids": [],
+     "source": "gauge_gap",
+     "vendor": "lilygo",
+     "field": "download_mode",
+     "gained": [
+      "lilygo-t-beam-supreme",
+      "lilygo-t-deck",
+      "lilygo-t-dongle-s3"
+     ],
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "universe-302a1625e9d95f3d2744754d",
@@ -7113,7 +7200,7 @@
    "branch": "jr/research-fix-fc073d6186ff761e094b37d0",
    "term": "quote fix m5stack-cores3",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-31",
    "source": "quote_check",
    "linked_work": [
@@ -7169,7 +7256,27 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-31",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3359"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3359",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_quote postcondition observed",
+    "closed_on": "2027-01-01",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3359",
+     "merge_sha": "d4435a611a77db7a19fe8bf4254b7afe3dccfc81",
+     "merged_at": "2026-12-31T16:32:49Z",
+     "verification_kind": "catalog_quote",
+     "query": "quote fix m5stack-cores3",
+     "checked_at": "2027-01-01T11:15:58.238715+00:00",
+     "expected_ids": [
+      "m5stack-cores3"
+     ],
+     "forbidden_ids": [],
+     "source": "quote_check",
+     "record": "data/boards/m5stack/m5stack-cores3/board.md",
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "resolver-42dd75d4a3026e60c4b17fae",
@@ -7235,7 +7342,7 @@
    "branch": "jr/research-universe-ed5e9c36ef1dde94a9c33d2e",
    "term": "Heltec WiFi Kit 32",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-31",
    "source": "board_universe",
    "linked_work": [
@@ -7307,7 +7414,187 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-31",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3363"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3363",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_part postcondition observed",
+    "closed_on": "2027-01-01",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3363",
+     "merge_sha": "9f020dffb1ec09e907ae49037f40b2a14720ca05",
+     "merged_at": "2026-12-31T17:36:59Z",
+     "verification_kind": "catalog_part",
+     "query": "Heltec WiFi Kit 32",
+     "checked_at": "2027-01-01T11:15:58.238715+00:00",
+     "expected_ids": [
+      "heltec-wifi-kit-32"
+     ],
+     "forbidden_ids": [
+      "heltec-wifi-kit-32-v2"
+     ],
+     "source": "board_universe",
+     "universe": {
+      "lead": {
+       "source_key": "pioarduino:heltec_wifi_kit_32",
+       "entries": [
+        "pioarduino:heltec_wifi_kit_32"
+       ],
+       "name_hint": "Heltec WiFi Kit 32",
+       "chip_hint": "esp32",
+       "vendor_hint": "Heltec Automation",
+       "brand": "heltec",
+       "page": "http://www.heltec.cn/project/wifi-kit-32/?lang=en",
+       "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_kit_32.json"
+      },
+      "generated": "2026-09-07",
+      "registry": {
+       "name": "pioarduino boards/*.json",
+       "repo": "pioarduino/platform-espressif32",
+       "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+       "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+       "fetched": "2026-09-07"
+      },
+      "listed_on": "2026-12-31"
+     },
+     "http": 200,
+     "deployment": "7897b38c22e34c3b1b3e67d6eb12ce14f7ba20f3",
+     "ids": [
+      "heltec-wifi-kit-32"
+     ],
+     "missing": [],
+     "forbidden_hits": []
+    }
+   }
+  },
+  {
+   "key": "fix-f01546d38493de336d573f6d",
+   "branch": "jr/research-fix-f01546d38493de336d573f6d",
+   "term": "quote fix m5stack-papers3",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2027-01-01",
+   "source": "quote_check",
+   "linked_work": [],
+   "quote": {
+    "record": "data/boards/m5stack/m5stack-papers3/board.md",
+    "id": "m5stack-papers3",
+    "quotes": [
+     "ESP32-S3R8 @ Xtensa 32-bit LX7 dual-core processor, clock frequency 240MHz",
+     "4.7 touch e-ink screen (full screen) @EPD_ED047TC1 Resolution: 960x540 pixels 16-level grayscale display"
+    ],
+    "urls": [
+     "https://docs.m5stack.com/en/core/papers3",
+     "https://github.com/clackups/draftling/releases/tag/v1.0.1"
+    ],
+    "report_date": "2027-01-01"
+   },
+   "candidate": {
+    "term": "quote fix m5stack-papers3",
+    "source": "quote_check",
+    "status": "new",
+    "first_seen": "2027-01-01",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/quote-report.json",
+    "quote": {
+     "record": "data/boards/m5stack/m5stack-papers3/board.md",
+     "id": "m5stack-papers3",
+     "quotes": [
+      "ESP32-S3R8 @ Xtensa 32-bit LX7 dual-core processor, clock frequency 240MHz",
+      "4.7 touch e-ink screen (full screen) @EPD_ED047TC1 Resolution: 960x540 pixels 16-level grayscale display"
+     ],
+     "urls": [
+      "https://docs.m5stack.com/en/core/papers3",
+      "https://github.com/clackups/draftling/releases/tag/v1.0.1"
+     ],
+     "report_date": "2027-01-01"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/quote-report.json",
+    "opened_on": "2027-01-01",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "universe-c7628c06e94abbba9ac3b5de",
+   "branch": "jr/research-universe-c7628c06e94abbba9ac3b5de",
+   "term": "Heltec WiFi Kit 32 (V2)",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2027-01-01",
+   "source": "board_universe",
+   "linked_work": [],
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:heltec_wifi_kit_32_v2",
+     "entries": [
+      "pioarduino:heltec_wifi_kit_32_v2"
+     ],
+     "name_hint": "Heltec WiFi Kit 32 (V2)",
+     "chip_hint": "esp32",
+     "vendor_hint": "Heltec Automation",
+     "brand": "heltec",
+     "page": "http://www.heltec.cn/project/wifi-kit-32/?lang=en",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_kit_32_v2.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2027-01-01"
+   },
+   "candidate": {
+    "term": "Heltec WiFi Kit 32 (V2)",
+    "source": "board_universe",
+    "status": "new",
+    "first_seen": "2027-01-01",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "data/board_universe.json",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:heltec_wifi_kit_32_v2",
+      "entries": [
+       "pioarduino:heltec_wifi_kit_32_v2"
+      ],
+      "name_hint": "Heltec WiFi Kit 32 (V2)",
+      "chip_hint": "esp32",
+      "vendor_hint": "Heltec Automation",
+      "brand": "heltec",
+      "page": "http://www.heltec.cn/project/wifi-kit-32/?lang=en",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_kit_32_v2.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2027-01-01"
+    }
+   },
+   "provenance": {
+    "snapshot": "data/board_universe.json",
+    "opened_on": "2027-01-01",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
   }
  ]
 }
