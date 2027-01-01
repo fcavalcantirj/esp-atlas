@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-28",
+ "date": "2027-01-01",
  "complete": true,
  "records": [
   {
@@ -36,51 +36,6 @@
    "ranks_poorly": 0
   },
   {
-   "vendor": "m5stack",
-   "field": "download_mode",
-   "missing": 13,
-   "records": 20,
-   "boards": [
-    "m5atom-lite",
-    "m5atoms3",
-    "m5atoms3-lite",
-    "m5cardputer",
-    "m5nanoc6",
-    "m5stack-core",
-    "m5stack-core-aws",
-    "m5stack-core2",
-    "m5stack-fire",
-    "m5stamp-c3",
-    "m5stick-c",
-    "m5stick-cplus",
-    "m5stick-cplus2"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
-  },
-  {
-   "vendor": "m5stack",
-   "field": "usb_serial",
-   "missing": 12,
-   "records": 20,
-   "boards": [
-    "m5atom-lite",
-    "m5atoms3",
-    "m5atoms3-lite",
-    "m5nanoc6",
-    "m5stack-core",
-    "m5stack-core-aws",
-    "m5stack-cores3",
-    "m5stack-fire",
-    "m5stamp-s3",
-    "m5stick-c",
-    "m5stick-cplus",
-    "m5stick-s3"
-   ],
-   "demand_impressions": 54,
-   "ranks_poorly": 0
-  },
-  {
    "vendor": "lilygo",
    "field": "dimensions_mm",
    "missing": 11,
@@ -102,22 +57,39 @@
    "ranks_poorly": 0
   },
   {
-   "vendor": "lilygo",
-   "field": "download_mode",
-   "missing": 11,
-   "records": 11,
+   "vendor": "m5stack",
+   "field": "usb_serial",
+   "missing": 9,
+   "records": 20,
    "boards": [
-    "lilygo-t-beam",
-    "lilygo-t-beam-supreme",
-    "lilygo-t-deck",
-    "lilygo-t-display",
-    "lilygo-t-display-s3",
-    "lilygo-t-display-s3-amoled",
-    "lilygo-t-dongle-s3",
-    "lilygo-t-embed",
-    "lilygo-t-qt-pro",
-    "lilygo-t-watch-s3",
-    "lilygo-t5-epaper-s3-pro"
+    "m5atoms3",
+    "m5atoms3-lite",
+    "m5nanoc6",
+    "m5stack-core",
+    "m5stack-core-aws",
+    "m5stack-cores3",
+    "m5stack-fire",
+    "m5stamp-s3",
+    "m5stick-s3"
+   ],
+   "demand_impressions": 60,
+   "ranks_poorly": 0
+  },
+  {
+   "vendor": "m5stack",
+   "field": "download_mode",
+   "missing": 9,
+   "records": 20,
+   "boards": [
+    "m5atom-lite",
+    "m5stack-core",
+    "m5stack-core-aws",
+    "m5stack-core2",
+    "m5stack-fire",
+    "m5stamp-c3",
+    "m5stick-c",
+    "m5stick-cplus",
+    "m5stick-cplus2"
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
@@ -141,35 +113,19 @@
    "ranks_poorly": 0
   },
   {
-   "vendor": "m5stack",
-   "field": "dimensions_mm",
-   "missing": 7,
-   "records": 20,
-   "boards": [
-    "m5stack-core",
-    "m5stack-core-aws",
-    "m5stack-cores3-se",
-    "m5stack-fire",
-    "m5stick-c",
-    "m5stick-cplus",
-    "m5stick-s3"
-   ],
-   "demand_impressions": 54,
-   "ranks_poorly": 0
-  },
-  {
-   "vendor": "dfrobot",
+   "vendor": "lilygo",
    "field": "download_mode",
-   "missing": 7,
-   "records": 7,
+   "missing": 8,
+   "records": 11,
    "boards": [
-    "beetle-esp32-c3",
-    "beetle-esp32-c6",
-    "firebeetle-2-esp32-c6",
-    "firebeetle-2-esp32-e",
-    "firebeetle-2-esp32-s3",
-    "firebeetle-esp32",
-    "romeo-esp32-s3"
+    "lilygo-t-beam",
+    "lilygo-t-display",
+    "lilygo-t-display-s3",
+    "lilygo-t-display-s3-amoled",
+    "lilygo-t-embed",
+    "lilygo-t-qt-pro",
+    "lilygo-t-watch-s3",
+    "lilygo-t5-epaper-s3-pro"
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
@@ -187,6 +143,22 @@
     "lilygo-t-qt-pro",
     "lilygo-t-watch-s3",
     "lilygo-t5-epaper-s3-pro"
+   ],
+   "demand_impressions": 0,
+   "ranks_poorly": 0
+  },
+  {
+   "vendor": "heltec",
+   "field": "download_mode",
+   "missing": 6,
+   "records": 7,
+   "boards": [
+    "heltec-wifi-kit-32",
+    "heltec-wifi-kit-32-v3",
+    "heltec-wifi-lora-32-v3",
+    "heltec-wireless-paper",
+    "heltec-wireless-stick-v3",
+    "heltec-wireless-tracker"
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
@@ -219,8 +191,23 @@
     "adafruit-metro-esp32-s3",
     "adafruit-sparkle-motion-stick"
    ],
-   "demand_impressions": 95,
+   "demand_impressions": 72,
    "ranks_poorly": 1
+  },
+  {
+   "vendor": "dfrobot",
+   "field": "download_mode",
+   "missing": 5,
+   "records": 7,
+   "boards": [
+    "beetle-esp32-c3",
+    "beetle-esp32-c6",
+    "firebeetle-2-esp32-c6",
+    "firebeetle-2-esp32-e",
+    "firebeetle-esp32"
+   ],
+   "demand_impressions": 0,
+   "ranks_poorly": 0
   },
   {
    "vendor": "dfrobot",
@@ -233,21 +220,6 @@
     "firebeetle-2-esp32-c6",
     "firebeetle-2-esp32-s3",
     "romeo-esp32-s3"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
-  },
-  {
-   "vendor": "heltec",
-   "field": "download_mode",
-   "missing": 5,
-   "records": 6,
-   "boards": [
-    "heltec-wifi-kit-32-v3",
-    "heltec-wifi-lora-32-v3",
-    "heltec-wireless-paper",
-    "heltec-wireless-stick-v3",
-    "heltec-wireless-tracker"
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
@@ -293,7 +265,7 @@
     "adafruit-qt-py-esp32",
     "adafruit-qt-py-esp32-c3"
    ],
-   "demand_impressions": 95,
+   "demand_impressions": 72,
    "ranks_poorly": 1
   },
   {
@@ -307,7 +279,7 @@
     "freenove-fnk0104b",
     "freenove-fnk0104s"
    ],
-   "demand_impressions": 36,
+   "demand_impressions": 68,
    "ranks_poorly": 0
   },
   {
@@ -321,7 +293,21 @@
     "freenove-fnk0104b",
     "freenove-fnk0104s"
    ],
-   "demand_impressions": 36,
+   "demand_impressions": 68,
+   "ranks_poorly": 0
+  },
+  {
+   "vendor": "m5stack",
+   "field": "dimensions_mm",
+   "missing": 4,
+   "records": 20,
+   "boards": [
+    "m5stack-core",
+    "m5stack-core-aws",
+    "m5stack-fire",
+    "m5stick-s3"
+   ],
+   "demand_impressions": 60,
    "ranks_poorly": 0
   },
   {
@@ -390,7 +376,7 @@
     "freenove-fnk0104b",
     "freenove-fnk0104s"
    ],
-   "demand_impressions": 36,
+   "demand_impressions": 68,
    "ranks_poorly": 0
   },
   {
@@ -423,6 +409,6 @@
  "counts": {
   "vendors": 18,
   "gaps": 25,
-  "boards_missing_total": 166
+  "boards_missing_total": 152
  }
 }

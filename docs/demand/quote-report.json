@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "complete": true,
  "records": [
   {
@@ -12,20 +12,6 @@
    ],
    "quotes": [
     "OV2640 or OV3660 camera x1 (randomly shipped)"
-   ]
-  },
-  {
-   "record": "data/boards/m5stack/m5stack-cores3/board.md",
-   "id": "m5stack-cores3",
-   "urls": [
-    "https://docs.m5stack.com/en/core/CoreS3",
-    "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/m5stack-cores3.json",
-    "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/m5stack-cores3.json"
-   ],
-   "quotes": [
-    "PORT.A | G2 | G1",
-    "PORT.B | G9 | G8",
-    "PORT.C | G17 | G18"
    ]
   },
   {
@@ -214,6 +200,20 @@
    ]
   },
   {
+   "record": "data/boards/heltec/heltec-wifi-kit-32/board.md",
+   "id": "heltec-wifi-kit-32",
+   "urls": [
+    "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V1.PDF",
+    "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI%20Kit%2032_pinoutDiagram_V1.pdf",
+    "https://docs.heltec.org/en/node/esp32/wifi_kit_32/index.html"
+   ],
+   "quotes": [
+    "ESP32 & 0.96 Inch OLED display",
+    "Charging circuit",
+    "GPIOs are 3.3V tolerant only"
+   ]
+  },
+  {
    "record": "data/boards/heltec/heltec-wifi-lora-32-v4/board.md",
    "id": "heltec-wifi-lora-32-v4",
    "urls": [
@@ -243,7 +243,8 @@
     "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam_supreme/t_beam_supreme_hw.md",
     "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T-Beam-S3-Supreme/T-Beam-S3-Core.pdf",
     "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T-Beam-S3-Supreme/T-Beam-S3-Supreme-V3.1.pdf",
-    "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam_supreme/t_beam_supreme_144_hw.md"
+    "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam_supreme/t_beam_supreme_144_hw.md",
+    "https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/"
    ],
    "quotes": [
     "ESP32-S3FN8 Dual-core LX7 microprocessor",
@@ -341,11 +342,11 @@
   }
  ],
  "counts": {
-  "with_quotes": 95,
-  "judged": 95,
-  "fail": 7,
-  "inconclusive": 16,
-  "pages": 446,
-  "pages_read": 404
+  "with_quotes": 96,
+  "judged": 96,
+  "fail": 6,
+  "inconclusive": 17,
+  "pages": 450,
+  "pages_read": 406
  }
 }
