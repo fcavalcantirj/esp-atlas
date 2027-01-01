@@ -40763,12 +40763,13 @@
       "timestamp": "2026-11-29T21:00:33.353524+00:00"
     },
     "repo-note:aalarchiv/labelsis": {
+      "expired_at": "2027-01-01T00:00:59.680458+00:00",
       "expires": "2027-01-01T00:00:33.327109+00:00",
       "id": "repo-note:aalarchiv/labelsis",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "aalarchiv/labelsis",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T00:00:33.327109+00:00"
     },
     "repo-note:aattila/relay8": {
@@ -44317,12 +44318,13 @@
       "timestamp": "2026-12-12T02:00:59.882040+00:00"
     },
     "repo-note:douglashalse/spook-station": {
+      "expired_at": "2027-01-01T00:00:59.680458+00:00",
       "expires": "2027-01-01T00:00:33.327109+00:00",
       "id": "repo-note:douglashalse/spook-station",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "douglashalse/spook-station",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T00:00:33.327109+00:00"
     },
     "repo-note:douglaszuqueto/esp32-arduino-component": {
@@ -44420,12 +44422,13 @@
       "timestamp": "2026-11-28T13:00:33.136329+00:00"
     },
     "repo-note:dunknowcoding/roboservo": {
+      "expired_at": "2027-01-01T00:00:59.680458+00:00",
       "expires": "2027-01-01T00:00:33.327109+00:00",
       "id": "repo-note:dunknowcoding/roboservo",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: repo root has an Arduino/PlatformIO library.properties or library.json manifest",
       "repo": "dunknowcoding/roboservo",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T00:00:33.327109+00:00"
     },
     "repo-note:duramson/ritto-esp": {
@@ -50422,12 +50425,13 @@
       "timestamp": "2026-12-12T02:00:59.882040+00:00"
     },
     "repo-note:mateuszsury/mycelium": {
+      "expired_at": "2027-01-01T00:00:59.680458+00:00",
       "expires": "2027-01-01T00:00:33.327109+00:00",
       "id": "repo-note:mateuszsury/mycelium",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "mateuszsury/mycelium",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T00:00:33.327109+00:00"
     },
     "repo-note:matheus-garbelini/esp32_firmware_patching_framework": {
@@ -50642,12 +50646,13 @@
       "timestamp": "2026-12-14T14:00:59.730685+00:00"
     },
     "repo-note:mcuw/esp32-tdisplay-amoled": {
+      "expired_at": "2027-01-01T00:00:59.680458+00:00",
       "expires": "2027-01-01T00:00:33.327109+00:00",
       "id": "repo-note:mcuw/esp32-tdisplay-amoled",
       "pr_ref": null,
       "reason": "ambiguous_board: names lilygo-t-display-s3, lilygo-t-display-s3-amoled",
       "repo": "mcuw/esp32-tdisplay-amoled",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T00:00:33.327109+00:00"
     },
     "repo-note:mcuw/esp32-thread-br": {
@@ -56870,12 +56875,13 @@
       "timestamp": "2026-12-11T01:00:59.750325+00:00"
     },
     "repo-note:tarikbc/flytrap": {
+      "expired_at": "2027-01-01T00:00:59.680458+00:00",
       "expires": "2027-01-01T00:00:33.327109+00:00",
       "id": "repo-note:tarikbc/flytrap",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "tarikbc/flytrap",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T00:00:33.327109+00:00"
     },
     "repo-note:tasmoadmin/tasmoadmin": {
