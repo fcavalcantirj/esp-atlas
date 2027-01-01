@@ -20448,12 +20448,13 @@
       "timestamp": "2026-11-21T19:01:00.686047+00:00"
     },
     "launcher-1897200000000000221": {
+      "expired_at": "2027-01-01T18:00:59.953481+00:00",
       "expires": "2027-01-01T18:00:59.767467+00:00",
       "id": "launcher-1897200000000000221",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'circuitpython user:panzerpanda'",
       "repo": "launcher:1897200000000000221",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T18:00:59.767467+00:00"
     },
     "launcher-1897200000000000230": {
@@ -21412,12 +21413,13 @@
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "launcher-1897200000000000984": {
+      "expired_at": "2027-01-01T18:00:59.953481+00:00",
       "expires": "2027-01-01T18:00:59.767467+00:00",
       "id": "launcher-1897200000000000984",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'three body problem user:andjiang'",
       "repo": "launcher:1897200000000000984",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T18:00:59.767467+00:00"
     },
     "launcher-1897200000000000990": {
@@ -21466,12 +21468,13 @@
       "timestamp": "2026-11-25T20:00:33.782794+00:00"
     },
     "launcher-1897200000000001007": {
+      "expired_at": "2027-01-01T18:00:59.953481+00:00",
       "expires": "2027-01-01T18:00:59.767467+00:00",
       "id": "launcher-1897200000000001007",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'echo pyramid audio user:m5stack'",
       "repo": "launcher:1897200000000001007",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T18:00:59.767467+00:00"
     },
     "launcher-1897200000000001008": {
@@ -21736,12 +21739,13 @@
       "timestamp": "2026-12-25T13:01:00.396354+00:00"
     },
     "launcher-1897200000000001167": {
+      "expired_at": "2027-01-01T18:00:59.953481+00:00",
       "expires": "2027-01-01T18:00:59.767467+00:00",
       "id": "launcher-1897200000000001167",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'blynk universal user:peien'",
       "repo": "launcher:1897200000000001167",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T18:00:59.767467+00:00"
     },
     "launcher-1897200000000001171": {
@@ -23897,12 +23901,13 @@
       "timestamp": "2026-12-25T10:00:59.558491+00:00"
     },
     "launcher-1897200000000002756": {
+      "expired_at": "2027-01-01T18:00:59.953481+00:00",
       "expires": "2027-01-01T18:00:59.767467+00:00",
       "id": "launcher-1897200000000002756",
       "pr_ref": null,
       "reason": "no_source_repo: 2 matches for 'factory test user:m5stack'",
       "repo": "launcher:1897200000000002756",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T18:00:59.767467+00:00"
     },
     "launcher-1897200000000002761": {
@@ -24432,12 +24437,13 @@
       "timestamp": "2026-12-26T12:00:59.665782+00:00"
     },
     "launcher-1897200000000003148": {
+      "expired_at": "2027-01-01T18:00:59.953481+00:00",
       "expires": "2027-01-01T18:00:59.767467+00:00",
       "id": "launcher-1897200000000003148",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'module13 pps user:m5stack'",
       "repo": "launcher:1897200000000003148",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T18:00:59.767467+00:00"
     },
     "launcher-1897200000000003153": {
@@ -25139,12 +25145,13 @@
       "timestamp": "2026-12-25T12:00:59.674937+00:00"
     },
     "launcher-2106114352131481602": {
+      "expired_at": "2027-01-01T18:00:59.953481+00:00",
       "expires": "2027-01-01T18:00:59.767467+00:00",
       "id": "launcher-2106114352131481602",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'brucepilot user:sancakpilot'",
       "repo": "launcher:2106114352131481602",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T18:00:59.767467+00:00"
     },
     "launcher-2106741755300159489": {
@@ -25175,12 +25182,13 @@
       "timestamp": "2026-11-24T09:00:33.074536+00:00"
     },
     "launcher-2106812332383805442": {
+      "expired_at": "2027-01-01T18:00:59.953481+00:00",
       "expires": "2027-01-01T18:00:59.767467+00:00",
       "id": "launcher-2106812332383805442",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'brucepilot user:sancakpilot'",
       "repo": "launcher:2106812332383805442",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T18:00:59.767467+00:00"
     },
     "launcher-2107297970677751810": {
@@ -25717,12 +25725,13 @@
       "timestamp": "2026-11-25T21:00:33.420028+00:00"
     },
     "launcher-2122139606327443458": {
+      "expired_at": "2027-01-01T18:00:59.953481+00:00",
       "expires": "2027-01-01T18:00:59.767467+00:00",
       "id": "launcher-2122139606327443458",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'cap cc1101 test user:kur1k0'",
       "repo": "launcher:2122139606327443458",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T18:00:59.767467+00:00"
     },
     "launcher-2122191762896142337": {
@@ -26197,12 +26206,13 @@
       "timestamp": "2026-12-26T12:00:59.665782+00:00"
     },
     "launcher-2127295342490464258": {
+      "expired_at": "2027-01-01T18:00:59.953481+00:00",
       "expires": "2027-01-01T18:00:59.767467+00:00",
       "id": "launcher-2127295342490464258",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'cardputerscope pocket audio oscilloscope user:hebian'",
       "repo": "launcher:2127295342490464258",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-25T18:00:59.767467+00:00"
     },
     "launcher-2127314076978425858": {
