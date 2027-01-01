@@ -604,6 +604,17 @@ it itself (`jr/demand_closure.py`, called from `demand_broker.reserve`):
   (DOIT ESPduino-32, #2885 merged 2026-12-16) forbade `esp32-doit-devkit-v1`, catalogued since 2026-11-30, and had
   been pending as "live catalog also serves forbidden sibling parts" every day since the merge, holding one of the
   universe class's live slots.
+- **A deployed revision the run's clone does not hold yet is fetched once (2026-12-31).** `contains_merge` asks
+  `git merge-base --is-ancestor <merge> <revision>` in the runner's clone, which `demand_run` fetched at the run's
+  start. A main commit merged and deployed after that fetch is a revision git does not know, and it answers neither
+  yes (0) nor no (1) but an error. Then, and only for a full 40-hex revision, `contains_merge` runs one
+  `git fetch -q --no-tags origin <revision>` (the commit and its ancestry; no ref moves, only `FETCH_HEAD`) and asks
+  again. Its answer is the second answer. A failed fetch, a short revision, or a second answer other than 0 stays
+  false, as before. The fetch never runs on a yes or a no. Measured 2026-12-31: the run fetched main at 11:15Z,
+  the hourly tick PR merged at 11:20:04Z and was live at 11:20:43Z, and the universe pass read that deployment.
+  `universe-47d63a3eb068a9f5db9d85df` stayed pending with "receipt does not observe a revision containing this
+  merge" although its merge (2026-12-16) is an ancestor. The 11:00 tick PR merged after 11:15Z on 4 of the 8 days
+  from Dec 24 to Dec 31.
 - `research_work.verify_resolution` is the only judge and is not weakened by the broker.
 - `delivered`: the queue candidate becomes `closed` with `outcome` = the verification evidence,
   `closed_on`, and one appended `history` entry (`event: closed`, carrying any earlier `outcome`

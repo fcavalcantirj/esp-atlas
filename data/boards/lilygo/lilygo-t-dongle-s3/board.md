@@ -28,6 +28,11 @@ getting_started: https://lilygo.cc/products/t-dongle-s3
 images:
   photo: https://lilygo.cc/cdn/shop/files/T-Dongle-LILYGO_2.jpg
   pinout: https://wiki.lilygo.cc/products/t-dongle-series/t-dongle-s3/index/image/t-dongle-s3-pinout.jpg
+download_mode:
+  mode: manual
+  steps: Hold the BOOT button while plugging the T-Dongle-S3 into the computer USB
+    port to enter download mode. After flashing, unplug and power it again. Do not
+    hold BOOT while powering on for normal startup
 sources:
 - field: '*'
   url: https://www.lilygo.cc/products/t-dongle-s3
@@ -47,6 +52,9 @@ sources:
 - field: images.pinout
   url: https://wiki.lilygo.cc/products/t-dongle-series/t-dongle-s3/index/image/t-dongle-s3-pinout.jpg
   verified: '2026-09-30'
+- field: download_mode
+  url: https://wiki.lilygo.cc/products/t-dongle-series/t-dongle-s3/
+  verified: '2026-12-31'
 ---
 
 # T-Dongle-S3

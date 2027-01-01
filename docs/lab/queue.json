@@ -1,19 +1,6 @@
 {
  "items": [
   {
-   "asset_name": "miniacid_esp32fw-0_0_9.bin",
-   "asset_url": "https://github.com/urtubia/miniacid/releases/download/v0.0.9/miniacid_esp32fw-0_0_9.bin",
-   "board": "m5cardputer-adv",
-   "firmware": "miniacid",
-   "offset": "0x0",
-   "queued_at": "2026-12-31T05:01:02Z",
-   "recipe": "m5cardputer-adv__miniacid",
-   "release": "v0.0.9",
-   "repo": "urtubia/miniacid",
-   "sha256": "f0932574cc967aa00af8d3d403aa10f417002e7dbc572e63afd619045128dd00",
-   "version": "v0.0.9"
-  },
-  {
    "asset_name": "AdvanceOSv1.5.4.bin",
    "asset_url": "https://github.com/bomberman30/AdvanceOS-for-cardputer/releases/download/AdvanceOSv1.5.4/AdvanceOSv1.5.4.bin",
    "board": "m5cardputer-adv",
@@ -53,6 +40,19 @@
    "version": "v1.0.0"
   },
   {
+   "asset_name": "meshtastic-adv-cardputer-adv-merged.bin",
+   "asset_url": "https://github.com/anton-vinogradov/meshtastic-adv/releases/download/v1.2.0/meshtastic-adv-cardputer-adv-merged.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "meshtastic-adv",
+   "offset": "0x0",
+   "queued_at": "2027-01-01T05:00:59Z",
+   "recipe": "m5cardputer-adv__meshtastic-adv",
+   "release": "v1.2.0",
+   "repo": "anton-vinogradov/meshtastic-adv",
+   "sha256": "905745b17a58a115b5cb540676fd6b4300650166d1dd65ca2bd04670d912c1af",
+   "version": "v1.2.0"
+  },
+  {
    "asset_name": "gpsmap_1.0.5.bin",
    "asset_url": "https://github.com/lunarc3/CardputerGPSMap/releases/download/1.0.5/gpsmap_1.0.5.bin",
    "board": "m5cardputer-adv",
@@ -79,6 +79,19 @@
    "version": "v0.6.2"
   },
   {
+   "asset_name": "M5-Cardputer-Adv_factory.bin",
+   "asset_url": "https://github.com/HenrysCat/NerdMiner-Modded/releases/download/v1.6.3/M5-Cardputer-Adv_factory.bin",
+   "board": "m5cardputer-adv",
+   "firmware": "nerdminer-modded",
+   "offset": "0x0",
+   "queued_at": "2027-01-01T05:00:59Z",
+   "recipe": "m5cardputer-adv__nerdminer-modded",
+   "release": "v1.6.3",
+   "repo": "HenrysCat/NerdMiner-Modded",
+   "sha256": "0c7e61d1ab67e5ebe53dd96b634bd7a3db2efe5c6013cd65cd59f6774c7acde5",
+   "version": "v1.6.3"
+  },
+  {
    "asset_name": "ask-master-cardputer.bin",
    "asset_url": "https://github.com/mhrsntrk/ask-master/releases/download/v1.4.1/ask-master-cardputer.bin",
    "board": "m5cardputer-adv",
@@ -93,6 +106,11 @@
   }
  ],
  "refused": [
+  {
+   "reason": "no_asset",
+   "recipe": "esp32-doit-devkit-v1__helloesp",
+   "release": "v1.3"
+  },
   {
    "reason": "app_only",
    "recipe": "m5cardputer-adv__bitmap16dx",

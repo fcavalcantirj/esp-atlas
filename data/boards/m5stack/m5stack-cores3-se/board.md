@@ -13,6 +13,10 @@ download_mode:
 getting_started: https://docs.m5stack.com/en/products/sku/K128-SE
 images:
   photo: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/M5CORES3%20SE/4.webp
+dimensions_mm:
+- 54.0
+- 54.0
+- 16.5
 sources:
 - field: '*'
   url: https://docs.m5stack.com/en/products/sku/K128-SE
@@ -29,6 +33,9 @@ sources:
 - field: images
   url: https://docs.m5stack.com/en/products/sku/K128-SE
   verified: '2026-12-06'
+- field: dimensions_mm
+  url: https://docs.m5stack.com/en/products/sku/K128-SE
+  verified: '2027-01-01'
 ---
 
 # CoreS3 SE
