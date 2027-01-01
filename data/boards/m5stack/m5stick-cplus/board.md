@@ -10,6 +10,10 @@ getting_started: https://docs.m5stack.com/en/core/m5stickc_plus
 images:
   photo: https://static-cdn.m5stack.com/resource/docs/products/core/m5stickc_plus/m5stickc_plus_01.webp
 usb_serial: other
+dimensions_mm:
+- 48.0
+- 24.0
+- 13.5
 sources:
 - field: '*'
   url: https://docs.m5stack.com/en/core/m5stickc_plus
@@ -26,6 +30,9 @@ sources:
 - field: usb_serial
   url: https://docs.m5stack.com/en/core/m5stickc_plus
   verified: '2026-12-31'
+- field: dimensions_mm
+  url: https://docs.m5stack.com/en/core/m5stickc_plus
+  verified: '2027-01-01'
 ---
 
 # StickC-Plus

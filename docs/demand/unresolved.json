@@ -19,13 +19,13 @@
     "pages": 7,
     "source": "outcomes-2026-12-27.json"
    },
-   "impressions": 59,
+   "impressions": 60,
    "clicks": 2,
-   "ctr": 0.0339,
+   "ctr": 0.0333,
    "position": 10.8,
    "events": null,
    "zero_result": null,
-   "weight": 61.56,
+   "weight": 62.64,
    "trends_interest": null,
    "resolved": {
     "board": "m5stick-s3",
@@ -38,7 +38,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/parts/m5stick-s3",
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "term": "esp32 firmware",
@@ -58,13 +58,13 @@
     "pages": 7,
     "source": "outcomes-2026-12-27.json"
    },
-   "impressions": 27,
+   "impressions": 28,
    "clicks": 2,
-   "ctr": 0.0741,
-   "position": 17.5,
+   "ctr": 0.0714,
+   "position": 17.7,
    "events": null,
    "zero_result": null,
-   "weight": 43.75,
+   "weight": 46.02,
    "trends_interest": null,
    "resolved": {
     "board": null,
@@ -77,7 +77,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "term": "teamnerdminer@getalby.com",
@@ -97,19 +97,19 @@
     "pages": 7,
     "source": "outcomes-2026-12-27.json"
    },
-   "impressions": 50,
+   "impressions": 46,
    "clicks": 1,
-   "ctr": 0.02,
-   "position": 7.4,
+   "ctr": 0.0217,
+   "position": 7.3,
    "events": null,
    "zero_result": null,
-   "weight": 36.26,
+   "weight": 32.85,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/nerdminer-v2",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "term": "esp32 firmware list",
@@ -129,13 +129,13 @@
     "pages": 7,
     "source": "outcomes-2026-12-27.json"
    },
-   "impressions": 42,
+   "impressions": 46,
    "clicks": 3,
-   "ctr": 0.0714,
-   "position": 7.6,
+   "ctr": 0.0652,
+   "position": 7.5,
    "events": null,
    "zero_result": null,
-   "weight": 29.64,
+   "weight": 32.25,
    "trends_interest": null,
    "resolved": {
     "board": null,
@@ -148,7 +148,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware",
    "first_seen": "2026-12-06",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "term": "esp32 firmwares",
@@ -168,13 +168,13 @@
     "pages": 7,
     "source": "outcomes-2026-12-27.json"
    },
-   "impressions": 14,
+   "impressions": 15,
    "clicks": null,
    "ctr": 0.0,
-   "position": 13.4,
+   "position": 13.2,
    "events": null,
    "zero_result": null,
-   "weight": 18.76,
+   "weight": 19.8,
    "trends_interest": null,
    "resolved": {
     "board": null,
@@ -187,7 +187,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "term": "keeloq_mfcodes",
@@ -219,7 +219,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/flipper-zero-esp32-adv",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "term": "\ub2e4\ub9c8\uace0\uce58 \ud38c\uc6e8\uc5b4 \ud30c\uc77c",
@@ -239,19 +239,19 @@
     "pages": 7,
     "source": "outcomes-2026-12-27.json"
    },
-   "impressions": 12,
+   "impressions": 11,
    "clicks": 1,
-   "ctr": 0.0833,
-   "position": 14.4,
+   "ctr": 0.0909,
+   "position": 15.0,
    "events": null,
    "zero_result": null,
-   "weight": 15.84,
+   "weight": 15.0,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/tamaputer",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "term": "brucedevices/firmware",
@@ -283,7 +283,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/bruce",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "term": "esp 32 s31",
@@ -315,7 +315,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/parts/esp32-s31",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "term": "cyd firmware list",
@@ -335,19 +335,19 @@
     "pages": 7,
     "source": "outcomes-2026-12-27.json"
    },
-   "impressions": 11,
+   "impressions": 12,
    "clicks": 4,
-   "ctr": 0.3636,
-   "position": 13.5,
+   "ctr": 0.3333,
+   "position": 13.2,
    "events": null,
    "zero_result": null,
-   "weight": 9.45,
+   "weight": 10.56,
    "trends_interest": null,
    "resolved": null,
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "term": "esp32 groovebox",
@@ -386,7 +386,7 @@
    "gap": "UNRESOLVED",
    "landing_page": "https://esp-atlas.com/firmware/microgroove",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   }
  ]
 }
