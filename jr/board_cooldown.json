@@ -425,6 +425,19 @@
       "timestamp": "2026-12-29T19:01:00.364451+00:00",
       "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
     },
+    "heltec-wifi-kit-32": {
+      "board": "heltec-wifi-kit-32",
+      "expires": "2027-01-08T01:01:01.196794+00:00",
+      "field_reasons": {
+        "download_mode": {
+          "manifest": "no_manifest",
+          "vendor": "field_absent"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2027-01-01T01:01:01.196794+00:00",
+      "url": "https://docs.heltec.org/en/node/esp32/wifi_kit_32/index.html"
+    },
     "heltec-wifi-kit-32-v3": {
       "board": "heltec-wifi-kit-32-v3",
       "expires": "2027-01-05T03:00:59.937007+00:00",
@@ -928,6 +941,20 @@
       "reason": "nothing-groundable",
       "timestamp": "2026-12-26T19:01:01.875813+00:00",
       "url": "https://docs.m5stack.com/en/core/StickS3"
+    },
+    "romeo-esp32-s3": {
+      "board": "romeo-esp32-s3",
+      "expires": "2027-01-08T01:01:01.196794+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "no_board_key",
+          "manifest": "no_manifest",
+          "vendor": "doc_unreachable"
+        }
+      },
+      "reason": "doc-unreachable",
+      "timestamp": "2027-01-01T01:01:01.196794+00:00",
+      "url": null
     },
     "sparkfun-esp32-thing": {
       "board": "sparkfun-esp32-thing",
