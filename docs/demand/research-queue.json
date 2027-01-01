@@ -5624,6 +5624,38 @@
     "forbidden_hits": []
    },
    "closed_on": "2027-01-01"
+  },
+  "universe-c7628c06e94abbba9ac3b5de": {
+   "term": "Heltec WiFi Kit 32 (V2)",
+   "source": "board_universe",
+   "status": "new",
+   "first_seen": "2027-01-01",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:heltec_wifi_kit_32_v2",
+     "entries": [
+      "pioarduino:heltec_wifi_kit_32_v2"
+     ],
+     "name_hint": "Heltec WiFi Kit 32 (V2)",
+     "chip_hint": "esp32",
+     "vendor_hint": "Heltec Automation",
+     "brand": "heltec",
+     "page": "http://www.heltec.cn/project/wifi-kit-32/?lang=en",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_kit_32_v2.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2027-01-01"
+   }
   }
  }
 }
