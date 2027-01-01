@@ -42735,12 +42735,13 @@
       "timestamp": "2026-12-29T14:00:59.902558+00:00"
     },
     "repo-note:borisboc/raspberrypi-adc-dac": {
+      "expired_at": "2027-01-01T06:01:00.099639+00:00",
       "expires": "2027-01-01T06:00:33.819500+00:00",
       "id": "repo-note:borisboc/raspberrypi-adc-dac",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "borisboc/raspberrypi-adc-dac",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T06:00:33.819500+00:00"
     },
     "repo-note:boslx/esp32-its-tap": {
@@ -43725,12 +43726,13 @@
       "timestamp": "2026-12-28T07:01:00.321522+00:00"
     },
     "repo-note:danielerikrust/ch9121": {
+      "expired_at": "2027-01-01T06:01:00.099639+00:00",
       "expires": "2027-01-01T06:00:33.819500+00:00",
       "id": "repo-note:danielerikrust/ch9121",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "danielerikrust/ch9121",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T06:00:33.819500+00:00"
     },
     "repo-note:danielerikrust/lcd-20x4-feed": {
@@ -48193,12 +48195,13 @@
       "timestamp": "2026-12-26T15:00:59.685362+00:00"
     },
     "repo-note:jstudner/jcorp-nomad": {
+      "expired_at": "2027-01-01T06:01:00.099639+00:00",
       "expires": "2027-01-01T06:00:33.819500+00:00",
       "id": "repo-note:jstudner/jcorp-nomad",
       "pr_ref": null,
       "reason": "no_board_evidence: no catalogued device named",
       "repo": "jstudner/jcorp-nomad",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T06:00:33.819500+00:00"
     },
     "repo-note:jtenniswood/espframe": {
