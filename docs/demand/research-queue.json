@@ -5624,6 +5624,28 @@
     "forbidden_hits": []
    },
    "closed_on": "2027-01-01"
+  },
+  "fix-f01546d38493de336d573f6d": {
+   "term": "quote fix m5stack-papers3",
+   "source": "quote_check",
+   "status": "new",
+   "first_seen": "2027-01-01",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/m5stack/m5stack-papers3/board.md",
+    "id": "m5stack-papers3",
+    "quotes": [
+     "ESP32-S3R8 @ Xtensa 32-bit LX7 dual-core processor, clock frequency 240MHz",
+     "4.7 touch e-ink screen (full screen) @EPD_ED047TC1 Resolution: 960x540 pixels 16-level grayscale display"
+    ],
+    "urls": [
+     "https://docs.m5stack.com/en/core/papers3",
+     "https://github.com/clackups/draftling/releases/tag/v1.0.1"
+    ],
+    "report_date": "2027-01-01"
+   }
   }
  }
 }
