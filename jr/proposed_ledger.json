@@ -15428,13 +15428,14 @@
       "timestamp": "2026-12-29T07:00:59.787149+00:00"
     },
     "flame-sticks3": {
+      "expired_at": "2027-01-01T03:00:59.829082+00:00",
       "expires": "2027-01-01T03:00:33.362490+00:00",
       "id": "flame-sticks3",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "nongxl/flame_sticks3",
       "repo_id": 1479033557,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T03:00:33.362490+00:00"
     },
     "flappy-for-m5stickc-plus2": {
@@ -54435,12 +54436,13 @@
       "timestamp": "2026-11-17T21:00:31.805157+00:00"
     },
     "repo-note:s-iwaki-d/esp32drop": {
+      "expired_at": "2027-01-01T03:00:59.829082+00:00",
       "expires": "2027-01-01T03:00:33.362490+00:00",
       "id": "repo-note:s-iwaki-d/esp32drop",
       "pr_ref": null,
       "reason": "library_or_demo_not_firmware: GitHub topics match ['arduino-library']",
       "repo": "s-iwaki-d/esp32drop",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T03:00:33.362490+00:00"
     },
     "repo-note:s60sc/esp32-cam_mjpeg2sd": {
@@ -63708,13 +63710,14 @@
       "timestamp": "2026-12-15T16:00:59.743621+00:00"
     },
     "tab5-overpass": {
+      "expired_at": "2027-01-01T03:00:59.829082+00:00",
       "expires": "2027-01-01T03:00:33.362490+00:00",
       "id": "tab5-overpass",
       "pr_ref": null,
       "reason": "below_floor: 0 stars / 0 forks",
       "repo": "craigdianesmith-glitch/tab5-overpass",
       "repo_id": 1474657316,
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-02T03:00:33.362490+00:00"
     },
     "tab5-pc": {
