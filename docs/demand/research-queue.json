@@ -5663,6 +5663,60 @@
     "identity_verified": true,
     "term_key": "quote fix m5stack papers3"
    }
+  },
+  "universe-c7628c06e94abbba9ac3b5de": {
+   "term": "Heltec WiFi Kit 32 (V2)",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2027-01-01",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3397"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:heltec_wifi_kit_32_v2",
+     "entries": [
+      "pioarduino:heltec_wifi_kit_32_v2"
+     ],
+     "name_hint": "Heltec WiFi Kit 32 (V2)",
+     "chip_hint": "esp32",
+     "vendor_hint": "Heltec Automation",
+     "brand": "heltec",
+     "page": "http://www.heltec.cn/project/wifi-kit-32/?lang=en",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_kit_32_v2.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2027-01-01"
+   },
+   "validation": {
+    "verified_on": "2027-01-01",
+    "forbidden_ids": [
+     "heltec-wifi-kit-32-v2-1"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor run universe-c7628c06e94abbba9ac3b5de 2027-01-01",
+    "primary_sources": [
+     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V2.pdf",
+     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_pinoutDiagram_V2.pdf",
+     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V1.PDF",
+     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V2.1.PDF"
+    ],
+    "expected_ids": [
+     "heltec-wifi-kit-32-v2"
+    ],
+    "notes": "V2 per Heltec's V2 schematic (source file WIFI_Kit_32(V2), 2019/9/25): ESP32 + external W25Q64 flash, CP2102, TP4054, OLED. V1 (W25Q32FVSS, MCP73831) is already catalogued as heltec-wifi-kit-32; V2.1 has its own Heltec schematic (WIFI_Kit_32(V2.1)) and stays distinct; V3 (ESP32-S3) is heltec-wifi-kit-32-v3. heltec.org/project/wifi-kit-32 now serves the V3, so only the hosted V2 schematic and pinout are cited.",
+    "identity_verified": true,
+    "term_key": "heltec wifi kit 32 v2"
+   }
   }
  }
 }
