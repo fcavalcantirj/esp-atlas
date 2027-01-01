@@ -362,6 +362,20 @@
       "timestamp": "2026-12-26T06:01:00.350731+00:00",
       "url": "https://wiki.dfrobot.com/dfr0654"
     },
+    "firebeetle-2-esp32-s3": {
+      "board": "firebeetle-2-esp32-s3",
+      "expires": "2027-01-08T05:00:59.744633+00:00",
+      "field_reasons": {
+        "usb_serial": {
+          "boards_txt": "field_absent",
+          "manifest": "corroboration_only",
+          "vendor": "no_pattern_match"
+        }
+      },
+      "reason": "nothing-groundable",
+      "timestamp": "2027-01-01T05:00:59.744633+00:00",
+      "url": "https://wiki.dfrobot.com/dfr0975"
+    },
     "firebeetle-esp32": {
       "board": "firebeetle-esp32",
       "expires": "2027-01-05T01:00:59.745582+00:00",
