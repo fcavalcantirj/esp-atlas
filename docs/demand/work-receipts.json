@@ -7533,11 +7533,13 @@
    "key": "universe-c7628c06e94abbba9ac3b5de",
    "branch": "jr/research-universe-c7628c06e94abbba9ac3b5de",
    "term": "Heltec WiFi Kit 32 (V2)",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2027-01-01",
    "source": "board_universe",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3397"
+   ],
    "universe": {
     "lead": {
      "source_key": "pioarduino:heltec_wifi_kit_32_v2",
@@ -7602,7 +7604,9 @@
      "prs": []
     },
     "reserved_by": "jr/demand_run.py"
-   }
+   },
+   "last_attempt_on": "2027-01-01",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3397"
   }
  ]
 }
