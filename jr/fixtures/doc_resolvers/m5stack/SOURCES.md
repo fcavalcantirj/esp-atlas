@@ -58,10 +58,11 @@ Never edit their content.
 | Fixture | URL | What it states |
 | --- | --- | --- |
 | `m5stack-core.uiflow2.html` | https://docs.m5stack.com/en/uiflow2/m5core/program | "Connect the device to the computer with a USB cable. After the device powers on, plug in the USB port to enter download mode." |
-| `m5stack-core2.uiflow2.html` | https://docs.m5stack.com/en/uiflow2/m5core2/program | the same sentences, for Core2 (the guide Core2 for AWS names as its own too) |
+| `m5stack-core2.uiflow2.html` | https://docs.m5stack.com/en/uiflow2/m5core2/program | the same sentences, for Core2 (Core2 for AWS names it as its own too, but it is titled "Core2": the negative for the product check) |
 | `m5stack-fire.uiflow2.html` | https://docs.m5stack.com/en/uiflow2/m5fire/program | "Enter download mode: connect the device to the computer with a USB cable." |
 | `m5atom-lite.uiflow2.html` | https://docs.m5stack.com/en/uiflow2/atomlite/program | "After the device powers on, plugging in the USB port will automatically enter download mode." |
 | `m5stick-c.uiflow2.html` | https://docs.m5stack.com/en/uiflow2/m5stickc/program | its flashing step never names download mode (the negative) |
+| `m5stick-cplus2.uiflow2.html` | https://docs.m5stack.com/en/uiflow2/m5stickcplus2/program | its flashing step never names download mode (the negative) |
 | `m5stack-core2.html` | https://docs.m5stack.com/en/core/core2 | the Core2 docs page: no "Download Mode" section, names "Core2 UiFlow2 Quick Start" |
 | `m5stamp-c3.html` | https://docs.m5stack.com/en/core/Stamp_C3 | the Stamp-C3 docs page: no "Download Mode" section and no UiFlow2 Quick Start (the negative) |
 

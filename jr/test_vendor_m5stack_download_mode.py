@@ -13,7 +13,10 @@ The UiFlow2 guide (demand work resolver-0f6c35d9ecc08abc3cfa897e, 2027-01-02): a
 (Basic, Core2, Fire, Atom-Lite, the Sticks) names its own "<Product> UiFlow2 Quick Start" guide, and that guide's
 flashing step states how the device enters download mode ("Connect the device to the computer with a USB cable. After
 the device powers on, plug in the USB port to enter download mode."; Atom-Lite: "... will automatically enter download
-mode."). The backfill reads the docs page the board cites, then the guide it names; the guide is the page cited."""
+mode."). Entering it by plugging in the cable, no button pressed, is `auto` (the schema's "just click flash"); a step that
+presses or holds a button is `manual`, quoted. The guide must be the board's own: its title names the product the docs
+page titles (Core2 for AWS names the Core2 guide, titled "Core2": omitted). The backfill reads the docs page the board
+cites, then the guide it names; the guide is the page cited."""
 from __future__ import annotations
 
 import shutil
@@ -198,21 +201,19 @@ def test_backfill_writes_nothing_for_download_mode_from_a_page_that_states_none(
 # ─── the UiFlow2 guide the docs page names (demand work resolver-0f6c35d9ecc08abc3cfa897e) ────────────────────────
 
 GUIDE = "https://docs.m5stack.com/en/uiflow2/{}/program"
-PLUG_STEPS = ("Connect the device to the computer with a USB cable. After the device powers on, plug in the USB port to "
-              "enter download mode")
-# board -> (the docs page it cites, the guide that page names, its fixture, what the guide states)
+# board -> (the docs page it cites, the guide that page names, its fixture); each guide states the device enters download
+# mode once the USB cable is plugged in ("... plug in the USB port to enter download mode", "Enter download mode: connect
+# the device to the computer with a USB cable", Atom-Lite "... will automatically enter download mode"): auto
 GUIDES = {
-    "m5stack-core": ("https://docs.m5stack.com/en/core/basic", GUIDE.format("m5core"), "m5stack-core",
-                     {"mode": "manual", "steps": PLUG_STEPS}),
-    "m5stack-core2": ("https://docs.m5stack.com/en/core/core2", GUIDE.format("m5core2"), "m5stack-core2",
-                      {"mode": "manual", "steps": PLUG_STEPS}),
-    # its docs page names the Core2 guide as "Core2 for AWS UiFlow2 Quick Start": the maker's own word that it is its guide
-    "m5stack-core-aws": ("https://docs.m5stack.com/en/core/core2_for_aws", GUIDE.format("m5core2"), "m5stack-core2",
-                         {"mode": "manual", "steps": PLUG_STEPS}),
-    "m5stack-fire": ("https://docs.m5stack.com/en/core/fire", GUIDE.format("m5fire"), "m5stack-fire",
-                     {"mode": "manual", "steps": "Enter download mode: connect the device to the computer with a USB cable"}),
-    "m5atom-lite": ("https://docs.m5stack.com/en/core/ATOM%20Lite", GUIDE.format("atomlite"), "m5atom-lite",
-                    {"mode": "auto"}),
+    "m5stack-core": ("https://docs.m5stack.com/en/core/basic", GUIDE.format("m5core"), "m5stack-core"),
+    "m5stack-core2": ("https://docs.m5stack.com/en/core/core2", GUIDE.format("m5core2"), "m5stack-core2"),
+    "m5stack-fire": ("https://docs.m5stack.com/en/core/fire", GUIDE.format("m5fire"), "m5stack-fire"),
+    "m5atom-lite": ("https://docs.m5stack.com/en/core/ATOM%20Lite", GUIDE.format("atomlite"), "m5atom-lite"),
+}
+AWS = "https://docs.m5stack.com/en/core/core2_for_aws"
+STICKS = {  # board -> (docs page, the guide it names): guides whose flashing step never names download mode
+    "m5stick-c": ("https://docs.m5stack.com/en/core/m5stickc", GUIDE.format("m5stickc")),
+    "m5stick-cplus2": ("https://docs.m5stack.com/en/core/M5StickC%20PLUS2", GUIDE.format("m5stickcplus2")),
 }
 
 
@@ -220,20 +221,34 @@ def _guide(name: str) -> str:
     return (FIX / f"{name}.uiflow2.html").read_text(encoding="utf-8")
 
 
-@pytest.mark.parametrize("board_id", sorted({v[2] for v in GUIDES.values()}))
-def test_the_guide_states_how_the_device_enters_download_mode(board_id):
-    _, guide, fixture, value = next(v for v in GUIDES.values() if v[2] == board_id)
-    assert m5stack.extract_download_mode(_guide(fixture), guide) == value
-
-
-def test_a_guide_whose_flashing_step_never_names_download_mode_grounds_nothing():
-    assert m5stack.extract_download_mode(_guide("m5stick-c"), GUIDE.format("m5stickc")) is None
-
-
 @pytest.mark.parametrize("board_id", sorted(GUIDES))
+def test_the_guide_states_the_device_enters_download_mode_on_plugging_in(board_id):
+    _, guide, fixture = GUIDES[board_id]
+    assert m5stack.extract_download_mode(_guide(fixture), guide) == {"mode": "auto"}
+
+
+@pytest.mark.parametrize("board_id", sorted(STICKS))
+def test_a_guide_whose_flashing_step_never_names_download_mode_grounds_nothing(board_id):
+    assert m5stack.extract_download_mode(_guide(board_id), STICKS[board_id][1]) is None
+
+
+@pytest.mark.parametrize("board_id", sorted(GUIDES) + sorted(STICKS))
 def test_the_docs_page_names_its_own_uiflow2_guide(board_id):
-    docs, guide, _, _ = GUIDES[board_id]
+    docs, guide = (GUIDES.get(board_id) or STICKS[board_id])[:2]
     assert m5stack.located_download_mode_page(_raw(board_id), docs) == guide
+
+
+@pytest.mark.parametrize("board_id", sorted(GUIDES) + sorted(STICKS))
+def test_the_guide_a_docs_page_names_is_its_products(board_id):
+    fixture = GUIDES[board_id][2] if board_id in GUIDES else board_id
+    assert m5stack.same_guide_product(_raw(board_id), _guide(fixture))
+
+
+def test_a_guide_titled_for_another_product_is_not_the_boards():
+    # Core2 for AWS names the Core2 guide as its "Core2 for AWS UiFlow2 Quick Start"; the guide is titled "Core2"
+    assert m5stack.located_download_mode_page(_raw("m5stack-core-aws"), AWS) == GUIDE.format("m5core2")
+    assert not m5stack.same_guide_product(_raw("m5stack-core-aws"), _guide("m5stack-core2"))
+    assert not m5stack.same_guide_product(_raw("m5stack-core"), "<h1>Basic UiFlow2 Quick Start</h1>")  # no product title
 
 
 def test_a_docs_page_with_its_own_download_mode_section_is_its_own_page():
@@ -267,11 +282,16 @@ def _guide_page(step: str, name: str = "Basic", firmware: str = "Basic") -> str:
 
 
 PLUG = "Connect the device with a USB cable. After the device powers on, plug in the USB port to enter download mode."
+HOLD = "Set the switch to OFF. Press and hold the G0 button while connecting the USB cable to enter download mode."
 
 
-def test_the_guide_step_is_quoted_from_its_start_through_the_download_mode_sentence():
-    raw = _guide_page(PLUG + " When M5Burner displays <code>Found New Device</code>, the connection is successful.")
-    assert m5stack.extract_download_mode(raw, GUIDE.format("m5core")) == {"mode": "manual", "steps": PLUG.rstrip(".")}
+def test_a_button_held_is_a_manual_entry_quoted_from_the_steps_start_through_the_download_mode_sentence():
+    raw = _guide_page(HOLD + " When M5Burner displays <code>Found New Device</code>, the connection is successful.")
+    assert m5stack.extract_download_mode(raw, GUIDE.format("m5core")) == {"mode": "manual", "steps": HOLD.rstrip(".")}
+
+
+def test_plugging_in_the_cable_alone_is_an_auto_entry():
+    assert m5stack.extract_download_mode(_guide_page(PLUG), GUIDE.format("m5core")) == {"mode": "auto"}
 
 
 @pytest.mark.parametrize("raw", [
@@ -285,6 +305,7 @@ def test_the_guide_step_is_quoted_from_its_start_through_the_download_mode_sente
     _guide_page("The device stays in download mode."),                      # no entry stated
     _guide_page("After the device powers on, it will enter download mode."),  # no action, not automatic: whose act?
     _guide_page(PLUG).replace("Flash UiFlow2 Firmware", "Run Code"),          # no flashing step
+    _guide_page("Connect the cable to enter download mode. <ul><li>Then wait.</li></ul>"),  # a nested list: cut, not read
 ])
 def test_anything_but_one_stated_entry_in_the_guides_flashing_step_is_omitted(raw):
     assert m5stack.extract_download_mode(raw, GUIDE.format("m5core")) is None
@@ -295,26 +316,33 @@ def test_the_guide_reading_applies_to_a_guide_url_only():
     assert m5stack.extract_download_mode(_guide_page(PLUG), "https://docs.m5stack.com/en/core/basic") is None
 
 
-def test_the_field_source_locates_the_guide():
-    assert FIELD_SOURCES["m5stack"]["download_mode"].locate is m5stack.located_download_mode_page
+def test_the_field_source_locates_the_guide_and_checks_its_product():
+    src = FIELD_SOURCES["m5stack"]["download_mode"]
+    assert src.locate is m5stack.located_download_mode_page
+    assert src.same_product is m5stack.same_guide_product
 
 
 @pytest.mark.parametrize("board_id", sorted(GUIDES))
 def test_backfill_writes_download_mode_cited_to_the_guide(tmp_path, board_id):
-    docs, guide, fixture, value = GUIDES[board_id]
+    docs, guide, fixture = GUIDES[board_id]
     path = _board(tmp_path, board_id)
     fetch = _fetch({docs: _raw(board_id), guide: _guide(fixture)})
     entry = board_backfill.backfill_board(path, tmp_path / "data", fetch, TODAY)
     assert "download_mode" in entry["written"]
     fm, _ = board_backfill.parse_frontmatter(path)
-    assert fm["download_mode"] == value
+    assert fm["download_mode"] == {"mode": "auto"}
     assert [s for s in fm["sources"] if s["field"] == "download_mode"] == [
         {"field": "download_mode", "url": guide, "verified": TODAY}]
 
 
-def test_backfill_writes_nothing_from_a_guide_that_states_no_download_mode(tmp_path):
-    path = _board(tmp_path, "m5stick-c")
-    docs = "https://docs.m5stack.com/en/core/m5stickc"
-    fetch = _fetch({docs: _raw("m5stick-c"), GUIDE.format("m5stickc"): _guide("m5stick-c")})
-    entry = board_backfill.backfill_board(path, tmp_path / "data", fetch, TODAY, write=False)
+@pytest.mark.parametrize("board_id", sorted(STICKS) + ["m5stack-core-aws"])
+def test_backfill_writes_nothing_from_a_guide_that_states_none_or_is_another_products(tmp_path, board_id):
+    docs, guide = STICKS.get(board_id) or (AWS, GUIDE.format("m5core2"))
+    fixture = "m5stack-core2" if board_id == "m5stack-core-aws" else board_id
+    read = []
+    pages = {docs: _raw(board_id), guide: _guide(fixture)}
+    path = _board(tmp_path, board_id)
+    entry = board_backfill.backfill_board(path, tmp_path / "data", lambda u: read.append(u) or _fetch(pages)(u), TODAY,
+                                          write=False)
+    assert guide in read                              # the guide was read: it states nothing for this board
     assert "download_mode" not in (entry.get("written") or [])
