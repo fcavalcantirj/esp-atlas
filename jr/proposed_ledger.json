@@ -20744,12 +20744,13 @@
       "timestamp": "2026-12-26T03:00:59.724686+00:00"
     },
     "launcher-1897200000000000395": {
+      "expired_at": "2027-01-02T14:00:59.357895+00:00",
       "expires": "2027-01-02T13:00:59.842487+00:00",
       "id": "launcher-1897200000000000395",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'echos3r xiaozhi voice assistant user:m5stack'",
       "repo": "launcher:1897200000000000395",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "launcher-1897200000000000404": {
@@ -20942,12 +20943,13 @@
       "timestamp": "2027-01-02T01:00:59.758462+00:00"
     },
     "launcher-1897200000000000523": {
+      "expired_at": "2027-01-02T14:00:59.357895+00:00",
       "expires": "2027-01-02T13:00:59.842487+00:00",
       "id": "launcher-1897200000000000523",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'm5launcher indepentend data partitions user:irmel'",
       "repo": "launcher:1897200000000000523",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "launcher-1897200000000000542": {
@@ -21495,12 +21497,13 @@
       "timestamp": "2026-11-22T03:00:33.646310+00:00"
     },
     "launcher-1897200000000000980": {
+      "expired_at": "2027-01-02T14:00:59.357895+00:00",
       "expires": "2027-01-02T13:00:59.842487+00:00",
       "id": "launcher-1897200000000000980",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'maze labyrinth user:coreymillia'",
       "repo": "launcher:1897200000000000980",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "launcher-1897200000000000984": {
@@ -22321,12 +22324,13 @@
       "timestamp": "2026-12-25T22:00:59.892238+00:00"
     },
     "launcher-1897200000000001445": {
+      "expired_at": "2027-01-02T14:00:59.357895+00:00",
       "expires": "2027-01-02T13:00:59.842487+00:00",
       "id": "launcher-1897200000000001445",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'inux user:jjugs'",
       "repo": "launcher:1897200000000001445",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "launcher-1897200000000001446": {
@@ -23171,12 +23175,13 @@
       "timestamp": "2026-11-22T06:00:34.928059+00:00"
     },
     "launcher-1897200000000002033": {
+      "expired_at": "2027-01-02T14:00:59.357895+00:00",
       "expires": "2027-01-02T13:00:59.842487+00:00",
       "id": "launcher-1897200000000002033",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 papercolor user:m5stack'",
       "repo": "launcher:1897200000000002033",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "launcher-1897200000000002035": {
@@ -23217,12 +23222,13 @@
       "timestamp": "2026-12-26T06:01:00.350731+00:00"
     },
     "launcher-1897200000000002063": {
+      "expired_at": "2027-01-02T14:00:59.357895+00:00",
       "expires": "2027-01-02T13:00:59.842487+00:00",
       "id": "launcher-1897200000000002063",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'epub reader usb disk user:erikbotta'",
       "repo": "launcher:1897200000000002063",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "launcher-1897200000000002066": {
@@ -23657,12 +23663,13 @@
       "timestamp": "2026-11-21T05:00:32.251837+00:00"
     },
     "launcher-1897200000000002447": {
+      "expired_at": "2027-01-02T14:00:59.357895+00:00",
       "expires": "2027-01-02T13:00:59.842487+00:00",
       "id": "launcher-1897200000000002447",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'timercam client user:peien'",
       "repo": "launcher:1897200000000002447",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "launcher-1897200000000002456": {
@@ -24204,12 +24211,13 @@
       "timestamp": "2026-11-21T04:00:32.449949+00:00"
     },
     "launcher-1897200000000002881": {
+      "expired_at": "2027-01-02T14:00:59.357895+00:00",
       "expires": "2027-01-02T13:00:59.842487+00:00",
       "id": "launcher-1897200000000002881",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'minesweeper user:ah2005na'",
       "repo": "launcher:1897200000000002881",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "launcher-1897200000000002890": {
@@ -25060,21 +25068,23 @@
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "launcher-2095418985687408641": {
+      "expired_at": "2027-01-02T14:00:59.357895+00:00",
       "expires": "2027-01-02T13:00:59.842487+00:00",
       "id": "launcher-2095418985687408641",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'faces gamepad3 updater user:m5stack'",
       "repo": "launcher:2095418985687408641",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "launcher-2095420693247287297": {
+      "expired_at": "2027-01-02T14:00:59.357895+00:00",
       "expires": "2027-01-02T13:00:59.842487+00:00",
       "id": "launcher-2095420693247287297",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'faces gamepad3 updater user:m5stack'",
       "repo": "launcher:2095420693247287297",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "launcher-2095691882913476609": {
