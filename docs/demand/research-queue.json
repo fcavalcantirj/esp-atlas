@@ -1166,6 +1166,71 @@
    },
    "closed_on": "2026-12-17"
   },
+  "fix-f01546d38493de336d573f6d": {
+   "term": "quote fix m5stack-papers3",
+   "source": "quote_check",
+   "status": "closed",
+   "first_seen": "2027-01-01",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2027-01-02",
+     "resolution": "delivered",
+     "work": "fix-f01546d38493de336d573f6d",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3396",
+     "merge_sha": "652cda49feb47b5ae96d5386bea78560434668a1",
+     "snapshot": "docs/demand/2027-01-02.json"
+    }
+   ],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3396"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/m5stack/m5stack-papers3/board.md",
+    "id": "m5stack-papers3",
+    "quotes": [
+     "ESP32-S3R8 @ Xtensa 32-bit LX7 dual-core processor, clock frequency 240MHz",
+     "4.7 touch e-ink screen (full screen) @EPD_ED047TC1 Resolution: 960x540 pixels 16-level grayscale display"
+    ],
+    "urls": [
+     "https://docs.m5stack.com/en/core/papers3",
+     "https://github.com/clackups/draftling/releases/tag/v1.0.1"
+    ],
+    "report_date": "2027-01-01"
+   },
+   "validation": {
+    "verified_on": "2027-01-01",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr-demand-executor fix-f01546d38493de336d573f6d 2027-01-01",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/papers3"
+    ],
+    "expected_ids": [
+     "m5stack-papers3"
+    ],
+    "notes": "Hygiene: the official PaperS3 page now reads 'ESP32-S3R8@Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz' and '4.7\" touch e-ink screen (full screen) @ET047TC1 Resolution: 960x540 pixels 16-level grayscale display' (pin map EPD_ET047TC1). Both quotes re-copied from the page; the display value's panel name follows the page (ED047TC1 -> ET047TC1). check_quotes: 7/7 PASS.",
+    "identity_verified": true,
+    "term_key": "quote fix m5stack papers3"
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3396",
+    "merge_sha": "652cda49feb47b5ae96d5386bea78560434668a1",
+    "merged_at": "2027-01-01T16:34:31Z",
+    "verification_kind": "catalog_quote",
+    "query": "quote fix m5stack-papers3",
+    "checked_at": "2027-01-02T11:15:58.193801+00:00",
+    "expected_ids": [
+     "m5stack-papers3"
+    ],
+    "forbidden_ids": [],
+    "source": "quote_check",
+    "record": "data/boards/m5stack/m5stack-papers3/board.md",
+    "verdict": "PASS"
+   },
+   "closed_on": "2027-01-02"
+  },
   "fix-f980089da0041561e9522636": {
    "term": "quote fix adafruit-feather-esp32-c6",
    "source": "quote_check",
@@ -3531,9 +3596,19 @@
   "resolver-4159ba53d429e79a2ec02bf0": {
    "term": "resolver m5stack usb_serial",
    "source": "gauge_gap",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-20",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2027-01-02",
+     "resolution": "delivered",
+     "work": "resolver-4159ba53d429e79a2ec02bf0",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3010",
+     "merge_sha": "336f14aec57bab55c4f9bcc9cfd8d27e3c36c0fd",
+     "snapshot": "docs/demand/2027-01-02.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/3010"
    ],
@@ -3587,7 +3662,40 @@
     "notes": "m5stack x usb_serial: the docs page's one 'USB Driver' section names the driver to install; its one driver family is the bridge (FTDI -> other, CH9102 -> ch9102, ...). Dry run 2026-12-20 against the live pages: m5atom-lite, m5stick-c, m5stick-cplus ground 'other' (FTDI VCP driver), cited to their docs pages, toolchain uncorroborated (no conflict). Omitted by design: m5stack-core / m5stack-fire / m5stack-core-aws (two driver-chip versions CP2104 and CH9102), m5nanoc6 / m5stack-cores3 (state only CDC support, not Serial/JTAG), m5atoms3 / m5atoms3-lite / m5stamp-s3 / m5stick-s3 (no USB Driver section).",
     "identity_verified": true,
     "term_key": "resolver m5stack usb serial"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3010",
+    "merge_sha": "336f14aec57bab55c4f9bcc9cfd8d27e3c36c0fd",
+    "merged_at": "2026-12-20T17:57:22Z",
+    "verification_kind": "resolver_live",
+    "query": "resolver m5stack usb_serial",
+    "checked_at": "2027-01-02T11:15:58.193801+00:00",
+    "expected_ids": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3",
+     "m5stack-fire",
+     "m5stamp-s3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "forbidden_ids": [],
+    "source": "gauge_gap",
+    "vendor": "m5stack",
+    "field": "usb_serial",
+    "gained": [
+     "m5atom-lite",
+     "m5stick-c",
+     "m5stick-cplus"
+    ],
+    "verdict": "PASS"
+   },
+   "closed_on": "2027-01-02"
   },
   "resolver-4d1f466517db913ef570a8db": {
    "term": "resolver lilygo download_mode",
@@ -3876,9 +3984,19 @@
   "resolver-a33ba4d618af789b189390cc": {
    "term": "resolver m5stack dimensions_mm",
    "source": "gauge_gap",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-28",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2027-01-02",
+     "resolution": "delivered",
+     "work": "resolver-a33ba4d618af789b189390cc",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3324",
+     "merge_sha": "955633cdb3c88c01cc204aad86d566e336213553",
+     "snapshot": "docs/demand/2027-01-02.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/3324"
    ],
@@ -3926,7 +4044,35 @@
     "notes": "m5stack x dimensions_mm field source: reads the 'Product Size' spec row (never 'Package Size', the box) of the docs.m5stack.com page each board cites for '*'. Omits on a cell naming two sizes (CoreS3: set vs main unit), a comparison row, inches, no unit, or disagreeing statements (AtomS3 prose 13.0mm vs row 12.9mm). Fixture dry-run: core, core-aws, cores3-se, fire, stick-s3 ground on the first run; stick-c and stick-cplus ground usb_serial first and their size on a later run (one cited document per board per run).",
     "identity_verified": true,
     "term_key": "resolver m5stack dimensions mm"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3324",
+    "merge_sha": "955633cdb3c88c01cc204aad86d566e336213553",
+    "merged_at": "2026-12-30T17:40:25Z",
+    "verification_kind": "resolver_live",
+    "query": "resolver m5stack dimensions_mm",
+    "checked_at": "2027-01-02T11:15:58.193801+00:00",
+    "expected_ids": [
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-cores3-se",
+     "m5stack-fire",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-s3"
+    ],
+    "forbidden_ids": [],
+    "source": "gauge_gap",
+    "vendor": "m5stack",
+    "field": "dimensions_mm",
+    "gained": [
+     "m5stack-cores3-se",
+     "m5stick-c",
+     "m5stick-cplus"
+    ],
+    "verdict": "PASS"
+   },
+   "closed_on": "2027-01-02"
   },
   "resolver-b7dbcf64741062388fc3713b": {
    "term": "resolver adafruit form_factor",
@@ -3965,9 +4111,19 @@
   "resolver-bd89e838b9e40c067108c5df": {
    "term": "resolver m5stack download_mode",
    "source": "gauge_gap",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-15",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2027-01-02",
+     "resolution": "delivered",
+     "work": "resolver-bd89e838b9e40c067108c5df",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2886",
+     "merge_sha": "500e9a200e2f5bef41138855c3df87c5ea311ff8",
+     "snapshot": "docs/demand/2027-01-02.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/2886"
    ],
@@ -4024,7 +4180,42 @@
     "notes": "New m5stack download_mode field source quotes the docs page's one 'Download Mode' section (tip box or h3 form) whole. Dry run against the pages served 2026-12-16: m5atoms3, m5atoms3-lite, m5cardputer, m5nanoc6 fill; the other nine pages state no download mode and stay omitted (cite-or-omit).",
     "identity_verified": true,
     "term_key": "resolver m5stack download mode"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2886",
+    "merge_sha": "500e9a200e2f5bef41138855c3df87c5ea311ff8",
+    "merged_at": "2026-12-16T18:38:18Z",
+    "verification_kind": "resolver_live",
+    "query": "resolver m5stack download_mode",
+    "checked_at": "2027-01-02T11:15:58.193801+00:00",
+    "expected_ids": [
+     "m5atom-lite",
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5cardputer",
+     "m5nanoc6",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-core2",
+     "m5stack-fire",
+     "m5stamp-c3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-cplus2"
+    ],
+    "forbidden_ids": [],
+    "source": "gauge_gap",
+    "vendor": "m5stack",
+    "field": "download_mode",
+    "gained": [
+     "m5atoms3",
+     "m5atoms3-lite",
+     "m5cardputer",
+     "m5nanoc6"
+    ],
+    "verdict": "PASS"
+   },
+   "closed_on": "2027-01-02"
   },
   "resolver-cccfbf4d131803d86b892949": {
    "term": "resolver adafruit dimensions_mm",
@@ -4209,9 +4400,19 @@
   "resolver-ec351679d206ce6166195ecc": {
    "term": "resolver dfrobot download_mode",
    "source": "gauge_gap",
-   "status": "linked",
+   "status": "closed",
    "first_seen": "2026-12-26",
-   "history": [],
+   "history": [
+    {
+     "event": "closed",
+     "date": "2027-01-02",
+     "resolution": "delivered",
+     "work": "resolver-ec351679d206ce6166195ecc",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3228",
+     "merge_sha": "9906318733788204af1298255aceeb6c47ec7607",
+     "snapshot": "docs/demand/2027-01-02.json"
+    }
+   ],
    "linked_work": [
     "https://github.com/fcavalcantirj/esp-atlas/pull/3228"
    ],
@@ -4258,7 +4459,35 @@
     "notes": "dfrobot x download_mode extractor (jr/vendor_extractors/dfrobot.py) over the wiki page each board cites for '*': quotes the one 'How to solve' resolution of the FAQ burning-error entry when it holds BOOT through a reset and says it is to burn. Grounds 3 of the 7 on the fixtures: firebeetle-2-esp32-c6 (dfr1075), firebeetle-2-esp32-s3 (dfr0975), romeo-esp32-s3 (dfr0994). Omitted, cite-or-omit: beetle-esp32-c3 (dfr0868, one resolution per board revision V1.0.0/V2.0.0), beetle-esp32-c6 (dfr1117) and firebeetle-2-esp32-e (dfr0654) (no burning FAQ entry), firebeetle-esp32 (dfr0478, no FAQ).",
     "identity_verified": true,
     "term_key": "resolver dfrobot download mode"
-   }
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3228",
+    "merge_sha": "9906318733788204af1298255aceeb6c47ec7607",
+    "merged_at": "2026-12-27T18:38:16Z",
+    "verification_kind": "resolver_live",
+    "query": "resolver dfrobot download_mode",
+    "checked_at": "2027-01-02T11:15:58.193801+00:00",
+    "expected_ids": [
+     "beetle-esp32-c3",
+     "beetle-esp32-c6",
+     "firebeetle-2-esp32-c6",
+     "firebeetle-2-esp32-e",
+     "firebeetle-2-esp32-s3",
+     "firebeetle-esp32",
+     "romeo-esp32-s3"
+    ],
+    "forbidden_ids": [],
+    "source": "gauge_gap",
+    "vendor": "dfrobot",
+    "field": "download_mode",
+    "gained": [
+     "firebeetle-2-esp32-c6",
+     "firebeetle-2-esp32-s3",
+     "romeo-esp32-s3"
+    ],
+    "verdict": "PASS"
+   },
+   "closed_on": "2027-01-02"
   },
   "teamnerdminer getalby com": {
    "term": "teamnerdminer@getalby.com",
@@ -5091,6 +5320,116 @@
    },
    "closed_on": "2026-12-24"
   },
+  "universe-c7628c06e94abbba9ac3b5de": {
+   "term": "Heltec WiFi Kit 32 (V2)",
+   "source": "board_universe",
+   "status": "closed",
+   "first_seen": "2027-01-01",
+   "history": [
+    {
+     "event": "closed",
+     "date": "2027-01-02",
+     "resolution": "delivered",
+     "work": "universe-c7628c06e94abbba9ac3b5de",
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3397",
+     "merge_sha": "a36c3a20fb71851cfe5c14507946e96da19b4afc",
+     "deployment": "59ef52cf59a598b6d6e01958f566b7278a3d239e"
+    }
+   ],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3397"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:heltec_wifi_kit_32_v2",
+     "entries": [
+      "pioarduino:heltec_wifi_kit_32_v2"
+     ],
+     "name_hint": "Heltec WiFi Kit 32 (V2)",
+     "chip_hint": "esp32",
+     "vendor_hint": "Heltec Automation",
+     "brand": "heltec",
+     "page": "http://www.heltec.cn/project/wifi-kit-32/?lang=en",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_kit_32_v2.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2027-01-01"
+   },
+   "validation": {
+    "verified_on": "2027-01-01",
+    "forbidden_ids": [
+     "heltec-wifi-kit-32-v2-1"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "jr-demand-executor run universe-c7628c06e94abbba9ac3b5de 2027-01-01",
+    "primary_sources": [
+     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V2.pdf",
+     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_pinoutDiagram_V2.pdf",
+     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V1.PDF",
+     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V2.1.PDF"
+    ],
+    "expected_ids": [
+     "heltec-wifi-kit-32-v2"
+    ],
+    "notes": "V2 per Heltec's V2 schematic (source file WIFI_Kit_32(V2), 2019/9/25): ESP32 + external W25Q64 flash, CP2102, TP4054, OLED. V1 (W25Q32FVSS, MCP73831) is already catalogued as heltec-wifi-kit-32; V2.1 has its own Heltec schematic (WIFI_Kit_32(V2.1)) and stays distinct; V3 (ESP32-S3) is heltec-wifi-kit-32-v3. heltec.org/project/wifi-kit-32 now serves the V3, so only the hosted V2 schematic and pinout are cited.",
+    "identity_verified": true,
+    "term_key": "heltec wifi kit 32 v2"
+   },
+   "outcome": {
+    "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3397",
+    "merge_sha": "a36c3a20fb71851cfe5c14507946e96da19b4afc",
+    "merged_at": "2027-01-01T17:02:25Z",
+    "verification_kind": "catalog_part",
+    "query": "Heltec WiFi Kit 32 (V2)",
+    "checked_at": "2027-01-02T11:15:58.193801+00:00",
+    "expected_ids": [
+     "heltec-wifi-kit-32-v2"
+    ],
+    "forbidden_ids": [
+     "heltec-wifi-kit-32-v2-1"
+    ],
+    "source": "board_universe",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:heltec_wifi_kit_32_v2",
+      "entries": [
+       "pioarduino:heltec_wifi_kit_32_v2"
+      ],
+      "name_hint": "Heltec WiFi Kit 32 (V2)",
+      "chip_hint": "esp32",
+      "vendor_hint": "Heltec Automation",
+      "brand": "heltec",
+      "page": "http://www.heltec.cn/project/wifi-kit-32/?lang=en",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_kit_32_v2.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2027-01-01"
+    },
+    "http": 200,
+    "deployment": "59ef52cf59a598b6d6e01958f566b7278a3d239e",
+    "ids": [
+     "heltec-wifi-kit-32-v2"
+    ],
+    "missing": [],
+    "forbidden_hits": []
+   },
+   "closed_on": "2027-01-02"
+  },
   "universe-cc27644eefcc367f73a44763": {
    "term": "Arduino Nesso-N1",
    "source": "board_universe",
@@ -5624,99 +5963,6 @@
     "forbidden_hits": []
    },
    "closed_on": "2027-01-01"
-  },
-  "fix-f01546d38493de336d573f6d": {
-   "term": "quote fix m5stack-papers3",
-   "source": "quote_check",
-   "status": "linked",
-   "first_seen": "2027-01-01",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/3396"
-   ],
-   "snapshot": "docs/demand/quote-report.json",
-   "quote": {
-    "record": "data/boards/m5stack/m5stack-papers3/board.md",
-    "id": "m5stack-papers3",
-    "quotes": [
-     "ESP32-S3R8 @ Xtensa 32-bit LX7 dual-core processor, clock frequency 240MHz",
-     "4.7 touch e-ink screen (full screen) @EPD_ED047TC1 Resolution: 960x540 pixels 16-level grayscale display"
-    ],
-    "urls": [
-     "https://docs.m5stack.com/en/core/papers3",
-     "https://github.com/clackups/draftling/releases/tag/v1.0.1"
-    ],
-    "report_date": "2027-01-01"
-   },
-   "validation": {
-    "verified_on": "2027-01-01",
-    "forbidden_ids": [],
-    "verification_kind": "catalog_quote",
-    "validated_by": "jr-demand-executor fix-f01546d38493de336d573f6d 2027-01-01",
-    "primary_sources": [
-     "https://docs.m5stack.com/en/core/papers3"
-    ],
-    "expected_ids": [
-     "m5stack-papers3"
-    ],
-    "notes": "Hygiene: the official PaperS3 page now reads 'ESP32-S3R8@Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz' and '4.7\" touch e-ink screen (full screen) @ET047TC1 Resolution: 960x540 pixels 16-level grayscale display' (pin map EPD_ET047TC1). Both quotes re-copied from the page; the display value's panel name follows the page (ED047TC1 -> ET047TC1). check_quotes: 7/7 PASS.",
-    "identity_verified": true,
-    "term_key": "quote fix m5stack papers3"
-   }
-  },
-  "universe-c7628c06e94abbba9ac3b5de": {
-   "term": "Heltec WiFi Kit 32 (V2)",
-   "source": "board_universe",
-   "status": "linked",
-   "first_seen": "2027-01-01",
-   "history": [],
-   "linked_work": [
-    "https://github.com/fcavalcantirj/esp-atlas/pull/3397"
-   ],
-   "snapshot": "data/board_universe.json",
-   "universe": {
-    "lead": {
-     "source_key": "pioarduino:heltec_wifi_kit_32_v2",
-     "entries": [
-      "pioarduino:heltec_wifi_kit_32_v2"
-     ],
-     "name_hint": "Heltec WiFi Kit 32 (V2)",
-     "chip_hint": "esp32",
-     "vendor_hint": "Heltec Automation",
-     "brand": "heltec",
-     "page": "http://www.heltec.cn/project/wifi-kit-32/?lang=en",
-     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_kit_32_v2.json"
-    },
-    "generated": "2026-09-07",
-    "registry": {
-     "name": "pioarduino boards/*.json",
-     "repo": "pioarduino/platform-espressif32",
-     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
-     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
-     "fetched": "2026-09-07"
-    },
-    "listed_on": "2027-01-01"
-   },
-   "validation": {
-    "verified_on": "2027-01-01",
-    "forbidden_ids": [
-     "heltec-wifi-kit-32-v2-1"
-    ],
-    "verification_kind": "catalog_part",
-    "validated_by": "jr-demand-executor run universe-c7628c06e94abbba9ac3b5de 2027-01-01",
-    "primary_sources": [
-     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V2.pdf",
-     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_pinoutDiagram_V2.pdf",
-     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V1.PDF",
-     "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V2.1.PDF"
-    ],
-    "expected_ids": [
-     "heltec-wifi-kit-32-v2"
-    ],
-    "notes": "V2 per Heltec's V2 schematic (source file WIFI_Kit_32(V2), 2019/9/25): ESP32 + external W25Q64 flash, CP2102, TP4054, OLED. V1 (W25Q32FVSS, MCP73831) is already catalogued as heltec-wifi-kit-32; V2.1 has its own Heltec schematic (WIFI_Kit_32(V2.1)) and stays distinct; V3 (ESP32-S3) is heltec-wifi-kit-32-v3. heltec.org/project/wifi-kit-32 now serves the V3, so only the hosted V2 schematic and pinout are cited.",
-    "identity_verified": true,
-    "term_key": "heltec wifi kit 32 v2"
-   }
   },
   "resolver-35658ca5d89364a53770f01a": {
    "term": "resolver lilygo usb_serial",

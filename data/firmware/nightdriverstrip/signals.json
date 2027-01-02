@@ -1,7 +1,7 @@
 {
  "calls": 8,
  "errors": 0,
- "fetched": "2026-12-23",
+ "fetched": "2027-01-01",
  "notes": [],
  "ref": "main",
  "repo": "PlummersSoftwareLLC/NightDriverStrip",
@@ -9,6 +9,8 @@
   "boards": [
    "adafruit-feather-esp32-s3-tft",
    "esp32-s3-devkitc-1",
+   "heltec-wifi-kit-32",
+   "heltec-wifi-kit-32-v2",
    "heltec-wifi-kit-32-v3",
    "heltec-wifi-lora-32-v3",
    "lolin-d32-pro",
@@ -23,8 +25,6 @@
    "esp-wrover-kit",
    "esp32-s3-devkitc-1",
    "esp32dev",
-   "heltec_wifi_kit_32",
-   "heltec_wifi_kit_32_v2",
    "lilygo-t-amoled",
    "m5stack-tab5-p4",
    "tinypico"
