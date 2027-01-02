@@ -32,6 +32,7 @@ notes:
   GPIO19 LoRa_MISO, GPIO27 LoRa_MOSI, GPIO14 LoRa_RST, GPIO26 LoRa_DIO0, GPIO33 LoRa
   DIO1, GPIO32 LoRa DIO2)
 - usb_serial derived from usb.bridge (cp2102)
+getting_started: https://docs.heltec.org/en/node/esp32/wifi_lora_32/index.html
 sources:
 - field: '*'
   url: https://resource.heltec.cn/download/WiFi_LoRa_32/V1/WIFI_LoRa_32(868-915version)Schematic_diagram.PDF
@@ -62,6 +63,9 @@ sources:
   verified: '2027-01-02'
 - field: notes
   url: https://resource.heltec.cn/download/WiFi_LoRa_32/WIFI_LoRa_32_V1.pdf
+  verified: '2027-01-02'
+- field: getting_started
+  url: https://docs.heltec.org/en/node/esp32/wifi_lora_32/index.html
   verified: '2027-01-02'
 ---
 
