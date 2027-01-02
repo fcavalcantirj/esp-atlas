@@ -31,9 +31,9 @@ notes:
 - ESP32-PICO-V3-02; 8 MB flash, 2 MB Quad PSRAM
 - MPU6886 3-axis accel + 3-axis gyro, SPM1423 mic, BM8563 RTC, passive buzzer, IR
   emitter, 200mAh@3.7V internal battery
-- 'io.gpio_exposed=6 COUNTED: page states "External Pins: G0, G25/G26, G36, G32, G33"
-  = {0,25,26,32,33,36}; the HY2.0-4P Grove port reuses the same G32/G33 pads ("Yellow:
-  G32, White: G33"), no new pins added. Buttons (G35/G37/G39), display (G5/G12/G13/G14/G15/G27),
+- 'io.gpio_exposed=6 COUNTED: page states "External Pins G0, G26, G36/G25, G32, G33"
+  = {0,25,26,32,33,36}; the HY2.0-4P Grove port reuses the same G32/G33 pads ("PORT.CUSTOM
+  GND 5V G32 G33"), no new pins added. Buttons (G35/G37/G39), display (G5/G12/G13/G14/G15/G27),
   mic DATA (G34), IR (G19), buzzer (G2), and power-hold (G4) are all internal, not
   in the External Pins list. io.gpio_free=4 DERIVED: subtracting esp32''s soc.reserved_pins
   that land in the exposed set -- G0 is strapping, G36 is input_only -- gives 6 -
