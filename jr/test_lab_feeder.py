@@ -182,8 +182,9 @@ def test_an_inconclusive_release_is_not_cached_and_the_next_feed_probes_it_again
 
 
 class _Resp:
-    def __init__(self, url, body):
-        self.url, self.body = url, body
+    def __init__(self, url, body, *, content_range=None):
+        self.url, self.body, self.status = url, body, 206
+        self.headers = {"Content-Range": content_range} if content_range else {}
 
     def __enter__(self):
         return self
@@ -203,7 +204,7 @@ def test_a_failed_partition_table_read_is_unreadable_not_an_app_image(monkeypatc
 
     def urlopen(req, timeout):
         if req.headers["Range"].startswith("bytes=0-"):
-            return _Resp(req.full_url, head)
+            return _Resp(req.full_url, head, content_range="bytes 0-15/4194304")
         raise OSError("timed out")
     monkeypatch.setattr(feeder.urllib.request, "urlopen", urlopen)
     assert feeder.probe_http(ADV_BIN) == ("unreadable", None)

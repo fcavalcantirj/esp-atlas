@@ -55,3 +55,32 @@ def test_tested_may_not_carry_extra_keys():
     doc = fm()
     doc["tested"] = {**doc["tested"], "works": True}
     assert errors(doc)
+
+
+# --- Launcher apps (amendment 2026-12-14): a composed result names the parking image it was installed with ---------
+PARK_URL = "https://github.com/bmorcelli/Launcher/releases/download/2.8.0/Launcher-m5stack-cardputer.bin"
+
+
+def composed():
+    doc = fm()
+    doc["tested"] = {**doc["tested"], "offset": "0x10000", "installed_with": {"url": PARK_URL, "sha256": "4" * 64}}
+    doc["sources"] = doc["sources"] + [{"field": "tested.installed_with.url", "url": PARK_URL, "verified": "2026-12-15"}]
+    return doc
+
+
+def test_a_composed_tested_with_its_installed_with_source_is_valid():
+    assert errors(composed()) == []
+
+
+def test_installed_with_without_the_source_row_citing_that_url_is_refused():
+    doc = composed()
+    doc["sources"] = [s for s in doc["sources"] if s.get("field") != "tested.installed_with.url"]
+    assert any("tested.installed_with.url" in e for e in errors(doc))
+
+
+@pytest.mark.parametrize("iw", [{"url": PARK_URL}, {"url": "http://x/p.bin", "sha256": "4" * 64},
+                                {"url": PARK_URL, "sha256": "ABC"}, {"url": PARK_URL, "sha256": "4" * 64, "x": 1}])
+def test_a_bad_installed_with_is_refused(iw):
+    doc = composed()
+    doc["tested"]["installed_with"] = iw
+    assert errors(doc)

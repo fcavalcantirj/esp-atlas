@@ -4,6 +4,11 @@ Each entry: the USB serial the OS shows, the catalog board id (its board.md must
 flash size, the by-id port name (resolved under the serial directory the runner passes, never a path in the repo),
 the sha256 of the one-time full flash backup kept on the runner, the parking image (allowlisted https URL, sha256,
 offset 0x0, the boot marker its canary waits for), the reset ladder, the baud rate and the capture length.
+
+`compose_apps: true` (optional) lets the lab test app-only releases composed into the parking image's app slot
+(SPEC-coverage-verification.md, amendment 2026-12-14): a person's consent to the strand risk on that board. An entry
+that opts in must list `touch_1200` in its reset ladder, the rung that brings the board back after an app takes its
+USB port over.
 """
 from __future__ import annotations
 
@@ -55,6 +60,10 @@ def _check(e: dict) -> None:
         raise ValueError("parking url is not on an allowlisted host")
     if not e.get("reset_ladder") or any(s not in LADDER for s in e["reset_ladder"]):
         raise ValueError(f"reset_ladder steps must come from {LADDER}")
+    if not isinstance(e.get("compose_apps", False), bool):
+        raise ValueError("compose_apps must be true or false")
+    if e.get("compose_apps") and "touch_1200" not in e["reset_ladder"]:
+        raise ValueError("compose_apps needs touch_1200 in the reset ladder (the recovery after an app's USB takeover)")
     if not isinstance(e.get("baud"), int) or not isinstance(e.get("capture_seconds"), int) \
             or not 5 <= e["capture_seconds"] <= 120:
         raise ValueError("baud must be an integer and capture_seconds 5..120")

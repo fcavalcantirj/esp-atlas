@@ -99,7 +99,9 @@ def test_the_real_boot_loop_log_is_truncated_to_the_cap(tmp_path):
     rig = Rig(tmp_path, [REAL_LAUNCHER, REAL_LOOP, REAL_LAUNCHER, REAL_LOOP, REAL_LAUNCHER])
     res = lab(tmp_path, rig).run_item(ITEM, run_id="loop")
     log = next((tmp_path / "out").rglob("loop.log")).read_bytes()
-    assert res["verdict"] == "broken" and len(log) <= run.LOG_CAP and log.endswith(run.TRUNCATED)
+    assert res["verdict"] == "broken" and len(log) <= run.LOG_CAP and run.TRUNCATED in log
+    kept = run.evidence(REAL_LOOP)                   # the second capture, capped: it ends the log, with its cut count
+    assert log.endswith(kept.encode()) and verdict.judge(kept)["resets"] == 705
 
 
 def test_secrets_a_firmware_prints_are_redacted_before_the_log_is_written(tmp_path):

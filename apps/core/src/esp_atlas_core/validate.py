@@ -177,7 +177,8 @@ def _check_recipe_part_sources(fm):
 
 def _check_tested_cited(fm):
     """Cite-or-omit for the hardware lab's `tested` fact (jr/lab, 2026-11-30): `tested.asset_url` and `tested.log_url`
-    each need a sources[] row with that field whose url IS that value (check_sources_live.py then proves both live)."""
+    each need a sources[] row with that field whose url IS that value (check_sources_live.py then proves both live), and
+    so does a Launcher app's `tested.installed_with.url` (2026-12-14)."""
     tested = fm.get("tested")
     if not isinstance(tested, dict):
         return []
@@ -191,6 +192,11 @@ def _check_tested_cited(fm):
         if tested.get(key) not in cited.get(field, set()):
             errors.append(f"{field} has no source citing that url (add a sources[] entry with field '{field}' and "
                           f"url {tested.get(key)!r})")
+    # a Launcher app's parking image (amendment 2026-12-14): `tested.installed_with.url`, the same rule
+    installed = tested.get("installed_with")
+    if isinstance(installed, dict) and installed.get("url") not in cited.get("tested.installed_with.url", set()):
+        errors.append("tested.installed_with.url has no source citing that url (add a sources[] entry with field "
+                      f"'tested.installed_with.url' and url {installed.get('url')!r})")
     return errors
 
 

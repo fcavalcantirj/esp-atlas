@@ -41,6 +41,16 @@ test("no badge without both cited sources whose url IS the fact's url", () => {
   assert.equal(labBadge({ ...recipe, sources: [sources[0], { ...sources[1], url: "https://x" }] }, "B"), null);
 });
 
+test("no badge for a composed result: a Launcher app the lab tested inside its parking image", () => {
+  // SPEC-coverage-verification.md, amendment 2026-12-14: its boot may be decided by the app's own USB device, not by
+  // "the lab's own serial capture" the label names. The fact stays in the data and the API; the copy is the owner's.
+  const PARK = "https://github.com/bmorcelli/Launcher/releases/download/2.8.0/Launcher-m5stack-cardputer.bin";
+  const composed = { ...tested, offset: "0x10000", installed_with: { url: PARK, sha256: "4".repeat(64) } };
+  const cited = [...sources, { field: "tested.installed_with.url", url: PARK, verified: "2026-12-15" }];
+  assert.equal(labBadge({ ...recipe, tested: composed, sources: cited }, "M5Stack Cardputer-Adv"), null);
+  assert.ok(labBadge({ ...recipe, tested: { ...tested, installed_with: null } }, "M5Stack Cardputer-Adv"));
+});
+
 test("no badge when the log is not an immutable raw url in this repository", () => {
   const bad = "https://example.com/log";
   assert.equal(labBadge({ ...recipe, tested: { ...tested, log_url: bad },

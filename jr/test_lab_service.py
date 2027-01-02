@@ -71,13 +71,15 @@ def test_a_broken_result_writes_tested_and_no_flash_path():
     """2026-12-10: #2389/#2392 carried a release-bin rail beside `tested.status: broken`; the site blocks installs on the
     recipe's `status` only. A broken result now adds `tested` and its two sources rows, never a rail, and main's own
     check_lab passes the head."""
-    broken = {**RESULT, "status": "broken", "resets": 24}
+    broken = {**RESULT, "status": "broken", "resets": 705}                       # the loop log's first capture
     log_url = publish.log_url("a" * 40, broken)
     head = publish.apply_tested(BASE, broken, log_url)
     assert "status: 'broken'" in head and "bin_url" not in head and "flash.bin_url" not in head
     assert head.count("- field: tested.") == 2 and "flash:\n  method: release-bin\n" in head       # the base's flash block untouched
     loop = (JR / "fixtures" / "lab" / "cardputer-adv-corrupted-bootloop.log").read_text()
-    log = log_text().replace("status boots resets 1", "status broken resets 24").replace(CLEAN, loop)
+    # the runner's shape for broken: the first capture, then the second flash's that reproduced it
+    log = log_text().replace("status boots resets 1", "status broken resets 705").replace(
+        CLEAN, loop + check_lab.CAPTURE_SEPARATOR + loop)
     r = check_lab.check_recipe(BASE, head, boards=BOARDS, fetch=lambda url: {ASSET: IMAGE, log_url: log.encode()}[url])
     assert r["result"] == check_lab.PASS, r
 
@@ -392,7 +394,7 @@ def test_one_pass_marks_a_published_result_so_the_next_pass_moves_on(tmp_path, m
             ran.append(item["recipe"])
             return {"verdict": "boots", "result": {"recipe": item["recipe"]}}
     monkeypatch.setattr(run, "Lab", FakeLab)
-    monkeypatch.setattr(run, "RealEffects", lambda env, chip: None)
+    monkeypatch.setattr(run, "RealEffects", lambda env, chip, serial=None: None)
     monkeypatch.setattr(publish, "publish", lambda *a, **k: "https://github.com/o/r/pull/1")
     (tmp_path / "work").mkdir()
     st = _fresh()

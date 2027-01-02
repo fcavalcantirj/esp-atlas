@@ -542,9 +542,18 @@ class RecipeClaim(BaseModel):
     platformio_version: str
 
 
+class RecipeInstalledWith(BaseModel):
+    """The parking image a composed result was tested inside (`tested.installed_with`; SPEC-coverage-verification.md,
+    amendment 2026-12-14): the app was flashed as `parking[0:offset] + app` at 0x0."""
+
+    url: str
+    sha256: str
+
+
 class RecipeTested(BaseModel):
     """The hardware lab's cited fact (jr/lab, schema/recipe.schema.json `tested`): this exact release asset booted
-    (`boots`) or boot-looped (`broken`) on the listed board `board_serial`; `log_url` is the immutable capture."""
+    (`boots`) or boot-looped (`broken`) on the listed board `board_serial`; `log_url` is the immutable capture.
+    `installed_with` names the parking image of a composed result, None for a merged one."""
 
     status: str
     via: str
@@ -557,6 +566,7 @@ class RecipeTested(BaseModel):
     log_url: str
     capture_seconds: int
     resets: int
+    installed_with: Optional[RecipeInstalledWith] = None
 
 
 class RecipeRecord(BaseModel):
