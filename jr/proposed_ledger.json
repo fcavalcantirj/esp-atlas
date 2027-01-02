@@ -21320,12 +21320,13 @@
       "timestamp": "2026-12-25T21:00:59.750156+00:00"
     },
     "launcher-1897200000000000859": {
+      "expired_at": "2027-01-02T09:00:59.663730+00:00",
       "expires": "2027-01-02T08:00:59.788064+00:00",
       "id": "launcher-1897200000000000859",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'bitcoin ticker user:kwindapp'",
       "repo": "launcher:1897200000000000859",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "launcher-1897200000000000875": {
@@ -21790,12 +21791,13 @@
       "timestamp": "2026-11-20T12:00:31.870191+00:00"
     },
     "launcher-1897200000000001165": {
+      "expired_at": "2027-01-02T09:00:59.663730+00:00",
       "expires": "2027-01-02T08:00:59.788064+00:00",
       "id": "launcher-1897200000000001165",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'roverc joyc control master user:m5stack'",
       "repo": "launcher:1897200000000001165",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "launcher-1897200000000001166": {
@@ -22145,12 +22147,13 @@
       "timestamp": "2026-11-27T08:00:32.923383+00:00"
     },
     "launcher-1897200000000001375": {
+      "expired_at": "2027-01-02T09:00:59.663730+00:00",
       "expires": "2027-01-02T08:00:59.788064+00:00",
       "id": "launcher-1897200000000001375",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'epub reader user:juicecultus'",
       "repo": "launcher:1897200000000001375",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "launcher-1897200000000001379": {
@@ -22304,12 +22307,13 @@
       "timestamp": "2026-12-26T13:00:59.842487+00:00"
     },
     "launcher-1897200000000001446": {
+      "expired_at": "2027-01-02T09:00:59.663730+00:00",
       "expires": "2027-01-02T08:00:59.788064+00:00",
       "id": "launcher-1897200000000001446",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'ink case reversiothellogame user:gywan94'",
       "repo": "launcher:1897200000000001446",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "launcher-1897200000000001457": {
@@ -23560,12 +23564,13 @@
       "timestamp": "2026-12-25T16:00:59.689330+00:00"
     },
     "launcher-1897200000000002392": {
+      "expired_at": "2027-01-02T09:00:59.663730+00:00",
       "expires": "2027-01-02T08:00:59.788064+00:00",
       "id": "launcher-1897200000000002392",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'portal hack crack user:teapot174'",
       "repo": "launcher:1897200000000002392",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "launcher-1897200000000002393": {
@@ -23851,21 +23856,23 @@
       "timestamp": "2026-12-25T12:00:59.674937+00:00"
     },
     "launcher-1897200000000002638": {
+      "expired_at": "2027-01-02T09:00:59.663730+00:00",
       "expires": "2027-01-02T08:00:59.788064+00:00",
       "id": "launcher-1897200000000002638",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'uiflow2 nesso user:m5stack'",
       "repo": "launcher:1897200000000002638",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "launcher-1897200000000002655": {
+      "expired_at": "2027-01-02T09:00:59.663730+00:00",
       "expires": "2027-01-02T08:00:59.788064+00:00",
       "id": "launcher-1897200000000002655",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'matrix factory test user:m5stack'",
       "repo": "launcher:1897200000000002655",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "launcher-1897200000000002658": {
@@ -24280,12 +24287,13 @@
       "timestamp": "2026-11-27T16:00:33.080425+00:00"
     },
     "launcher-1897200000000002955": {
+      "expired_at": "2027-01-02T09:00:59.663730+00:00",
       "expires": "2027-01-02T08:00:59.788064+00:00",
       "id": "launcher-1897200000000002955",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'nemo stickcplus2 user:paulwcc'",
       "repo": "launcher:1897200000000002955",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "launcher-1897200000000002960": {
@@ -24656,12 +24664,13 @@
       "timestamp": "2026-12-26T10:00:59.996180+00:00"
     },
     "launcher-1897200000000003230": {
+      "expired_at": "2027-01-02T09:00:59.663730+00:00",
       "expires": "2027-01-02T08:00:59.788064+00:00",
       "id": "launcher-1897200000000003230",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'oraculo user:gabrielwlucio'",
       "repo": "launcher:1897200000000003230",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "launcher-1897200000000003237": {
@@ -25010,12 +25019,13 @@
       "timestamp": "2026-12-27T10:00:59.336526+00:00"
     },
     "launcher-2093887722088083458": {
+      "expired_at": "2027-01-02T09:00:59.663730+00:00",
       "expires": "2027-01-02T08:00:59.788064+00:00",
       "id": "launcher-2093887722088083458",
       "pr_ref": null,
       "reason": "no_source_repo: 0 matches for 'm5mmo idle multiplayer rpg user:pagan'",
       "repo": "launcher:2093887722088083458",
-      "status": "rejected",
+      "status": "expired",
       "timestamp": "2026-12-26T08:00:59.788064+00:00"
     },
     "launcher-2095418985687408641": {
