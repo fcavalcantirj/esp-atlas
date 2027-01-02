@@ -1,7 +1,7 @@
 {
  "calls": 30,
  "errors": 0,
- "fetched": "2026-12-25",
+ "fetched": "2027-01-02",
  "notes": [
   "extra_configs matched more than 40 files; kept the 40 naming an ESP32 family first",
   "call budget exhausted while expanding extra_configs",
@@ -29,6 +29,7 @@
   ],
   "unresolved": [
    "CDEBYTE_EoRa-S3",
+   "axiometa-genesis-mini",
    "chatter2",
    "elecrow-adv-24-28-tft",
    "elecrow-adv-35-tft",
@@ -37,6 +38,8 @@
    "hackaday-communicator",
    "heltec-hru-3601",
    "heltec-ht62-esp32c3-sx1262",
+   "heltec-rc32",
+   "heltec-rcc6",
    "heltec-v3",
    "heltec-v4",
    "heltec-v4-r8-oled",
@@ -60,6 +63,12 @@
    "m5stack-core-esp32",
    "m5stack-coreink",
    "m5stack-unitc6l",
+   "m5stack_solar_node",
+   "makerfabs_nomad_terminal",
+   "makerfabs_nomad_terminal-tft",
+   "meshnology_w10",
+   "meshnology_w12",
+   "meshnology_w15",
    "meshtastic-diy-v1",
    "mini-epaper-s3",
    "mini-epaper-s3-inkhud",
@@ -77,21 +86,30 @@
    "seeed-sensecap-indicator",
    "seeed-sensecap-indicator-tft",
    "seeed-xiao-s3",
+   "seeed_meshpager_x2",
+   "seeed_wio_tracker_L2-tft",
    "station-g1",
    "station-g2",
    "station-g3",
    "t-beam-1w",
+   "t-beam-bpf",
+   "t-connect-pro",
    "t-deck-pro",
-   "t-deck-pro-v1_1",
+   "t-deck-pro-inkhud",
    "t-deck-tft",
    "t-eth-elite",
+   "t-watch-ultra",
    "t5s3-epaper-v1",
    "t5s3-epaper-v2",
+   "t5s3_epaper_inkhud",
    "tbeam-s3-core",
    "thinknode_g3",
    "thinknode_m2",
    "thinknode_m5",
+   "thinknode_m5-inkhud",
    "thinknode_m7",
+   "thinknode_m9",
+   "thinknode_m9-tft",
    "tlora-c6",
    "tlora-pager",
    "tlora-t3s3-epaper",
@@ -109,927 +127,1143 @@
  "signals": [
   {
    "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "t-deck-pro-v1_1",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "station-g3",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "thinknode_m2",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "t-watch-s3",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "CDEBYTE_EoRa-S3",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "t5s3-epaper-v1",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "t5s3-epaper-v2",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "m5stack-cardputer-adv",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "picomputer-s3",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "picomputer-s3-tft",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-v4",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-v4-tft",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-vision-master-e290",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-vision-master-e290-inkhud",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-wsl-v3",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "unphone",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "thinknode_m7",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-vision-master-t190",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-wireless-paper",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-wireless-paper-inkhud",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "tlora-pager",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "t-beam-1w",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "m5stack-cores3",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-vision-master-e213",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-vision-master-e213-inkhud",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-v3",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "seeed-xiao-s3",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec_sensor_hub",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "tlora-t3s3-epaper",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "tlora-t3s3-epaper-inkhud",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-wireless-tracker",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "seeed-sensecap-indicator",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "seeed-sensecap-indicator-tft",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "t-eth-elite",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "mini-epaper-s3",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "mini-epaper-s3-inkhud",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "t-deck-pro",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-v4-r8-oled",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-v4-r8-tft",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "tbeam-s3-core",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "tlora-t3s3-v1",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec_capsule_sensor_v3",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "heltec-wireless-tracker-v2",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "tracksenger",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "tracksenger-lcd",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "tracksenger-oled",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "station-g2",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "rak3312",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "rak_wismesh_tap_v2",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "rak_wismesh_tap_v2-tft",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "thinknode_m5",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "thinknode_g3",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "elecrow-adv-24-28-tft",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "elecrow-adv-35-tft",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "elecrow-adv1-43-50-70-tft",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "hackaday-communicator",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "t-deck",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32s3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-s3",
-   "token": "t-deck-tft",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32c3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-c3",
-   "token": "heltec-hru-3601",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32c3",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-c3",
-   "token": "heltec-ht62-esp32c3-sx1262",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32c6",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-c6",
-   "token": "m5stack-unitc6l",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32c6",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32-c6",
-   "token": "tlora-c6",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
     "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32",
-   "token": "nano-g1",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32",
-   "token": "m5stack-core",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32",
-   "token": "radiomaster_900_bandit",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32",
-   "token": "station-g1",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32",
-   "token": "tlora-v3-3-0-tcxo",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32",
-   "token": "chatter2",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
+    "release": "v2.8.4.f14ced3"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
    "token": "tlora-v2-1-1_6",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
   },
   {
    "extra": {
     "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
+    "release": "v2.8.4.f14ced3"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
-   "token": "rak11200",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
+   "token": "nano-g1",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
   },
   {
    "extra": {
     "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32",
-   "token": "tbeam",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32",
-   "token": "m5stack-coreink",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32",
-   "token": "nano-g1-explorer",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
-   },
-   "kind": "manifest",
-   "line": null,
-   "rank": 1,
-   "soc": "esp32",
-   "token": "radiomaster_900_bandit_nano",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
-  },
-  {
-   "extra": {
-    "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
+    "release": "v2.8.4.f14ced3"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
    "token": "radiomaster_900_bandit_micro",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
   },
   {
    "extra": {
     "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
+    "release": "v2.8.4.f14ced3"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
-   "token": "meshtastic-diy-v1",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
+   "token": "m5stack-core",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
   },
   {
    "extra": {
     "platform": "esp32",
-    "release": "v2.7.26.54e0d8d"
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "station-g1",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "chatter2",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "m5stack-coreink",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "radiomaster_900_bandit_nano",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "tbeam",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "radiomaster_900_bandit",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "rak11200",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "nano-g1-explorer",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "tlora-v3-3-0-tcxo",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "meshnology_w10",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-vision-master-e290",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-vision-master-e290-inkhud",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec_sensor_hub",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec_capsule_sensor_v3",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t-watch-s3",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "thinknode_m7",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "picomputer-s3",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "picomputer-s3-tft",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "tlora-t3s3-epaper",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "tlora-t3s3-epaper-inkhud",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "thinknode_m5",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "thinknode_m5-inkhud",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "tlora-pager",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "CDEBYTE_EoRa-S3",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "meshnology_w15",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "elecrow-adv-24-28-tft",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "elecrow-adv-35-tft",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "elecrow-adv1-43-50-70-tft",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "seeed-sensecap-indicator",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "seeed-sensecap-indicator-tft",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t5s3_epaper_inkhud",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t5s3-epaper-v1",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t5s3-epaper-v2",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "hackaday-communicator",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t-beam-bpf",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "mini-epaper-s3",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "mini-epaper-s3-inkhud",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t-eth-elite",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "thinknode_m9",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "thinknode_m9-tft",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-v3",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "makerfabs_nomad_terminal",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "makerfabs_nomad_terminal-tft",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t-watch-ultra",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-wireless-tracker",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "thinknode_m2",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-wireless-tracker-v2",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t-deck",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t-deck-tft",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "seeed_wio_tracker_L2-tft",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "seeed-xiao-s3",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "tlora-t3s3-v1",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "station-g3",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "thinknode_g3",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "unphone",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t-deck-pro",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t-deck-pro-inkhud",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "m5stack-cores3",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "rak_wismesh_tap_v2",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "rak_wismesh_tap_v2-tft",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "tbeam-s3-core",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "axiometa-genesis-mini",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-rc32",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-wireless-paper",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-wireless-paper-inkhud",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t-connect-pro",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-v4-r8-oled",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-v4-r8-tft",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "meshnology_w12",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "seeed_meshpager_x2",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "tracksenger",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "tracksenger-lcd",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "tracksenger-oled",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-vision-master-t190",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "m5stack_solar_node",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "t-beam-1w",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "m5stack-cardputer-adv",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "rak3312",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-v4",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-v4-tft",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-vision-master-e213",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-vision-master-e213-inkhud",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "station-g2",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32s3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-s3",
+   "token": "heltec-wsl-v3",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32c3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-c3",
+   "token": "heltec-hru-3601",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32c3",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-c3",
+   "token": "heltec-ht62-esp32c3-sx1262",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32c6",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-c6",
+   "token": "tlora-c6",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32c6",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-c6",
+   "token": "heltec-rcc6",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32c6",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32-c6",
+   "token": "m5stack-unitc6l",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32",
+    "release": "v2.8.4.f14ced3"
    },
    "kind": "manifest",
    "line": null,
    "rank": 1,
    "soc": "esp32",
    "token": "hydra",
-   "url": "https://github.com/meshtastic/firmware/releases/download/v2.7.26.54e0d8d/firmware-2.7.26.54e0d8d.json"
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
+  },
+  {
+   "extra": {
+    "platform": "esp32",
+    "release": "v2.8.4.f14ced3"
+   },
+   "kind": "manifest",
+   "line": null,
+   "rank": 1,
+   "soc": "esp32",
+   "token": "meshtastic-diy-v1",
+   "url": "https://github.com/meshtastic/firmware/releases/download/v2.8.4.f14ced3/firmware-2.8.4.f14ced3.json"
   },
   {
    "extra": {
