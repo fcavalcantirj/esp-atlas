@@ -17,6 +17,7 @@ popularity:
   editorial_home_as_of: '2026-12-01'
   as_of: '2026-12-01'
 socs:
+- esp32
 - esp32-c3
 - esp32-c5
 - esp32-c6
@@ -59,6 +60,9 @@ sources:
 - field: socs
   url: https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/platformio.ini#L37
   verified: '2026-12-01'
+- field: socs
+  url: https://github.com/Alexxdal/ESP32WifiPhisher/blob/master/.github/workflows/build-and-deploy.yml
+  verified: '2026-12-31'
 ---
 
 Headless Wireless Penetration Testing on ESP32
