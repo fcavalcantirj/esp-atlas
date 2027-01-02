@@ -6003,6 +6003,62 @@
     "term_key": "quote fix m5stick cplus2"
    }
   },
+  "universe-0c0e343595aa012c676a3bb8": {
+   "term": "Heltec WiFi LoRa 32",
+   "source": "board_universe",
+   "status": "linked",
+   "first_seen": "2027-01-02",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3427"
+   ],
+   "snapshot": "data/board_universe.json",
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:heltec_wifi_lora_32",
+     "entries": [
+      "pioarduino:heltec_wifi_lora_32"
+     ],
+     "name_hint": "Heltec WiFi LoRa 32",
+     "chip_hint": "esp32",
+     "vendor_hint": "Heltec Automation",
+     "brand": "heltec",
+     "page": "http://www.heltec.cn",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_lora_32.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2027-01-02"
+   },
+   "validation": {
+    "verified_on": "2027-01-02",
+    "forbidden_ids": [
+     "heltec-wifi-lora-32-v2",
+     "heltec-wifi-lora-32-v2-1"
+    ],
+    "verification_kind": "catalog_part",
+    "validated_by": "demand-executor jr/research-universe-0c0e343595aa012c676a3bb8 2027-01-02",
+    "primary_sources": [
+     "https://resource.heltec.cn/download/WiFi_LoRa_32/V1/WIFI_LoRa_32(868-915version)Schematic_diagram.PDF",
+     "https://resource.heltec.cn/download/WiFi_LoRa_32/V1/WIFI_LoRa_32(433_470-510%20version)Schematic_diagram.PDF",
+     "https://resource.heltec.cn/download/WiFi_LoRa_32/WIFI_LoRa_32_V1.pdf",
+     "https://docs.heltec.org/en/node/esp32/wifi_lora_32/hardware_update_log.html",
+     "https://docs.heltec.org/en/node/esp32/wifi_lora_32/index.html"
+    ],
+    "expected_ids": [
+     "heltec-wifi-lora-32"
+    ],
+    "notes": "pioarduino heltec_wifi_lora_32 is the original V1 (the registry carries heltec_wifi_lora_32_V2 and _V3 separately). Heltec's hardware update log: V1 'First release', 2017-6-1; V2 moved 4MB to 8MB flash and 26MHz to 40MHz crystal; V2.1 changed the RF switch. V1 schematics: ESP32 + W25Q32FVSS, CP2102, MCP73831 charger, SX1276 (868-915) or SX1278 (433/470-510). V3 (ESP32-S3) and V4 are already catalogued as heltec-wifi-lora-32-v3 / -v4 and stay untouched.",
+    "identity_verified": true,
+    "term_key": "heltec wifi lora 32"
+   }
+  },
   "resolver-42dd75d4a3026e60c4b17fae": {
    "term": "resolver lolin download_mode",
    "source": "gauge_gap",
