@@ -17,6 +17,7 @@ import drain
 import stage_admit
 import tick
 import tools
+import widening_proof
 
 FROZEN_CATALOG = Path(__file__).resolve().parent / "fixtures" / "catalog" / "boards-2026-12-16.json"
 
@@ -68,8 +69,10 @@ def _no_live_device_evidence(monkeypatch):
     evidence check (jr/device_evidence.py) passes by default so the gates a drain test targets stay
     the only ones that bite; tests of that gate inject `evidence=` or patch it themselves. The
     gate's GET of a release asset is offline the same way, and so is the demand closure's live
-    catalog search (demand_closure.default_fetch, the daily run's default getter)."""
+    catalog search (demand_closure.default_fetch, the daily run's default getter), and so is the
+    boardmap stage's socs widening check (widening_proof.default_raw_bytes: no verdict, no widening)."""
     monkeypatch.setattr(demand_closure, "_urlopen", _offline)
+    monkeypatch.setattr(widening_proof, "default_raw_bytes", _offline)
     monkeypatch.setattr(derive, "default_api", _offline)
     monkeypatch.setattr(derive, "default_raw", _offline)
     monkeypatch.setattr(device_evidence, "default_fetch", _offline)

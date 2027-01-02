@@ -3,9 +3,14 @@
 Phase 4 (PLAN §4 "G1 backfill runs as Track B units, most under-mapped first"). One unit = one
 firmware: read what its repo declares (jr/derive), resolve each signal to a catalogued board
 (jr/board_alias, against the tree being written), write the missing recipes with their
-citations (jr/writers), widen the firmware's `socs` to the cited union — one `field: socs`
-source per page that proves an added chip — and persist the raw signals next to the record as
-`data/firmware/<id>/signals.json` so the G1 audit can run offline in CI.
+citations (jr/writers), widen the firmware's `socs` by the added chips the receipt guard's own
+E3 check accepts — one `field: socs` row per chip, a build-file line PlatformIO resolves
+(jr/widening_proof; a chip only a release page, manifest or workflow names stays in
+signals.json, the record untouched; an unreadable upstream widens nothing this tick and marks
+signals.json `widening_retry`, which the selector honours despite fresh_days; a chip waiting on that mark keeps it
+until the gate gives it a verdict or a complete read no longer names it) — and
+persist the raw signals next to the record as `data/firmware/<id>/signals.json` so the G1
+audit can run offline in CI.
 
 Selection is deterministic: a measured under-map first (persisted signals whose declared
 boards still lack recipes), then fewest recipes, then oldest signals, then id; a firmware whose
@@ -44,13 +49,16 @@ import pending_prs
 import review_routing
 import self_correct
 import tools
+import widening_proof
 import writers
 from budget import BudgetExceeded
 
 DEFAULT_BUDGET = 3
 FRESH_DAYS = 7
-CALLS_PER_FIRMWARE = 35          # derive's max_calls (30) + headroom; the tick budget must afford it
+DERIVE_CALLS = 30                # derive's share of one firmware's calls
+CALLS_PER_FIRMWARE = 35          # one firmware's cap: derive's share + README + widening check; the tick must afford it
 SECONDS_PER_FIRMWARE = 60.0      # a derivation's worst case; the tick budget must afford it
+WIDENING_RETRY = "widening_retry"   # signals.json: {day, chips} a widening could not check; picked despite FRESH_DAYS
 
 _GH = re.compile(r"^https?://github\.com/([^/\s]+)/([^/\s#?]+)")
 
@@ -97,7 +105,8 @@ def select_firmware(root: Path, budget: int, now: datetime, fresh_days: int = FR
     """Most under-mapped first: (-missing, recipe count, -signals age, id), where missing is
     the resolved boards that still lack a recipe: the persisted ones plus the persisted signals
     re-resolved against today's catalog (zero calls), so a board catalogued after the fetch counts.
-    Skips GitHub-less records and records whose signals were fetched < fresh_days ago."""
+    Skips GitHub-less records and records whose signals were fetched < fresh_days ago, unless a socs widening
+    of theirs is waiting for a retry (WIDENING_RETRY: the check could not read upstream)."""
     catalog = board_alias.atlas_boards(root)
     cands = []
     for fmd in sorted((root / "data" / "firmware").glob("*/firmware.md")):
@@ -107,7 +116,7 @@ def select_firmware(root: Path, budget: int, now: datetime, fresh_days: int = FR
             continue
         doc = _measured_signals(fmd.parent / "signals.json")
         age = _doc_age(doc, now)
-        if age is not None and age < fresh_days:
+        if age is not None and age < fresh_days and not doc.get(WIDENING_RETRY):
             continue
         n_recipes = len(list((root / "data" / "recipes").glob(f"*__{fid}")))
         boards = set(((doc or {}).get("resolved") or {}).get("boards") or [])
@@ -139,29 +148,57 @@ def refusal_kind(why: str) -> str:
 
 
 def _soc_proof_urls(soc: str, res: dict, refused: set[str], board_soc) -> list[str]:
-    """The pages that prove `soc`: the best signal of every accepted board with that chip, plus
-    the best chip-only signal for it. Distinct, in rank order."""
-    urls = []
-    for b, sigs in res["boards"].items():
-        if b not in refused and board_soc(b) == soc:
-            urls.append(writers.evidence_url(writers._best(sigs)))
-    if res["socs"].get(soc):
-        urls.append(writers.evidence_url(writers._best(res["socs"][soc])))
-    return list(dict.fromkeys(u for u in urls if u))
+    """The pages that may prove `soc`: every signal of every accepted board with that chip, then
+    every chip-only signal for it. Distinct, best rank first (the receipt guard picks among them)."""
+    sigs = [s for b, ss in res["boards"].items() if b not in refused and board_soc(b) == soc for s in ss]
+    sigs += res["socs"].get(soc) or []
+    ordered = sorted(sigs, key=lambda s: (s["rank"], s["token"]))
+    return list(dict.fromkeys(u for u in map(writers.evidence_url, ordered) if u))
+
+
+class _CallCap:
+    """Every read map_one makes for one firmware, against its max_calls: derive stops itself at its share
+    (`counted`), the README and the socs widening check are refused any read past the cap (`capped`:
+    widening_proof.CallCapSpent; no README, nothing widened, retried at the next FRESH_DAYS turn)."""
+
+    def __init__(self, max_calls: int):
+        self.max_calls, self.n = max_calls, 0
+
+    def counted(self, fn):
+        def call(*args):
+            self.n += 1
+            return fn(*args)
+        return call
+
+    def capped(self, fn):
+        def call(*args):
+            if self.n >= self.max_calls:
+                raise widening_proof.CallCapSpent(f"{self.n} of max_calls {self.max_calls} used")
+            self.n += 1
+            return fn(*args)
+        return call
 
 
 def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False,
-            max_calls: int = 30, retract_limit: int = 0, head=lambda: None) -> dict:
+            max_calls: int = CALLS_PER_FIRMWARE, retract_limit: int = 0, head=lambda: None, raw_bytes=None,
+            check_time=lambda: None) -> dict:
     """Derive → resolve (against `root`'s boards) → write recipes → widen socs → persist signals
     for one firmware. Returns {"paths": [...], "written": [...], "existing": [...], "refused": [...],
     "socs_added": [...], "signals": n, "unresolved": n, "calls": n, "errors": n, "notes": [...]}
-    plus "failed": True when the read hit unavailable endpoints and saw nothing (nothing persisted)."""
+    plus "failed": True when the read hit unavailable endpoints and saw nothing (nothing persisted).
+    `raw_bytes` is the receipt guard's byte reader for the socs widening check (jr/widening_proof). `max_calls` caps
+    every read made for this firmware: derive's (at most DERIVE_CALLS of them), the README's and the widening
+    check's (_CallCap). `check_time` raises BudgetExceeded once the tick's time is spent: the widening check asks it
+    before each guard evaluation."""
+    calls = _CallCap(max_calls)
+    capped_api, capped_bytes = calls.capped(api), calls.capped(raw_bytes or widening_proof.default_raw_bytes)
+    api, raw = calls.counted(api), calls.counted(raw)
     fmd = root / "data" / "firmware" / fid / "firmware.md"
     fm = tools._frontmatter(fmd)
     owner_repo = owner_repo_of(fm.get("url", ""))
     board_soc = lambda b: tools.board_soc(b, repo=root)  # noqa: E731
     cap = autoreview.Capture(api, raw)            # the evidence gate reads what derive read (§7)
-    d = derive.derive(owner_repo, api=cap.api, raw=cap.raw, max_calls=max_calls, today=today)
+    d = derive.derive(owner_repo, api=cap.api, raw=cap.raw, max_calls=min(max_calls, DERIVE_CALLS), today=today)
     catalog = board_alias.atlas_boards(root)
     res = derive.resolve(d, boards=catalog)
     kinds: dict = {}
@@ -183,11 +220,13 @@ def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False
         if picks:
             out["notes"].append(f"retraction deferred: {len(picks)} recipe(s), {retract_limit} left this tick")
         picks = []
-    evidence = cap.evidence(owner_repo, cap.readme(owner_repo)) if res["boards"] else None
+    evidence = cap.evidence(owner_repo, cap.readme(owner_repo, api=capped_api)) if res["boards"] else None
+    prove = lambda cands: widening_proof.provable(fmd, cands, today, catalog=catalog, api=capped_api,  # noqa: E731
+                                                  raw_bytes=capped_bytes, check_time=check_time)
     if dry_run:
         out["would_retract"] = [p["recipe"] for p in picks]
         return _would_map(out, fid, fm, res, root=root, board_soc=board_soc, fmd=fmd, sig_path=sig_path, old=old,
-                          evidence=evidence, catalog=catalog)
+                          evidence=evidence, catalog=catalog, prove=prove, today=today, d=d)
     if picks:
         base = head()
         if self_correct.valid_base(base):
@@ -199,57 +238,100 @@ def map_one(fid: str, *, root: Path, api, raw, today: str, dry_run: bool = False
                               evidence=evidence, catalog=catalog)
     out.update(written=w["written"], existing=w["existing"], refused=w["refused"])
     out["paths"] += w["paths"]
-    # socs: widen to the cited union, one source per page that proves an added chip
-    new_socs, urls = _socs_to_widen(fm, w["socs"], w["refused"], res, board_soc)
-    if new_socs:
-        if not urls:
-            out["notes"].append(f"socs not widened (+{','.join(new_socs)}): no citable signal")
-        else:
-            try:
-                if writers.merge_socs(fmd, new_socs, urls, today):
-                    out["socs_added"] = new_socs
-                    out["paths"].append(str(fmd.relative_to(root)))
-            except ValueError as e:
-                out["notes"].append(f"socs not widened: {str(e)[:160]}")
+    # socs: widen by the added chips the receipt guard accepts, one build-file line each
+    retry, rechecked = [], []
+    try:
+        chips, urls, retry, rechecked = _widening(fm, w["socs"], w["refused"], res, board_soc, prove, out["notes"])
+        if chips and writers.merge_socs(fmd, chips, urls, today):
+            out["socs_added"] = chips
+            out["paths"].append(str(fmd.relative_to(root)))
+    except ValueError as e:
+        out["notes"].append(f"socs not widened: {str(e)[:160]}")
     # signals.json: the evidence the G1 audit reads offline
-    old_boards = set(((old or {}).get("resolved") or {}).get("boards") or [])
-    new_boards = set(res["boards"])
-    if _keeps_old_signals(out["errors"], old, new_boards):
+    doc, kept = _signals_json(d, res, old, fm, today, retry, rechecked)
+    if retry:      # without the mark, fresh signals would hide the firmware from the selector for FRESH_DAYS
+        out["notes"].append("signals marked for retry: the socs widening is retried next tick")
+    if kept:
+        old_boards = set(((old or {}).get("resolved") or {}).get("boards") or [])
         out["notes"].append(f"degraded read ({out['errors']} unavailable endpoint(s), "
-                            f"{len(old_boards)} -> {len(new_boards)} boards): previous signals kept")
-    else:
-        payload = {**d, "resolved": {"boards": sorted(new_boards), "socs": sorted(res["socs"]),
-                                     "unresolved": sorted({s["token"] for s in res["unresolved"]})}}
-        sig_path.write_text(json.dumps(payload, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+                            f"{len(old_boards)} -> {len(res['boards'])} boards): previous signals kept")
+    if doc is not None:
+        sig_path.write_text(json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
         out["paths"].append(str(sig_path.relative_to(root)))
     return out
 
 
-def _socs_to_widen(fm: dict, socs: list, refused_pairs: list, res: dict, board_soc) -> tuple[list, list]:
-    """(the chips the firmware would gain, the pages that prove them) — empty urls: not citable."""
+def _widening(fm: dict, socs: list, refused_pairs: list, res: dict, board_soc, prove,
+              notes: list) -> tuple[list, list, list, list]:
+    """(the chips to add, one proving page each, the chips retried next tick, the chips the gate gave a verdict):
+    of the chips the firmware would gain, those the receipt guard accepts (`prove`, jr/widening_proof.provable).
+    Why the rest is left out goes to `notes`."""
     new_socs = sorted(set(socs) - set(fm.get("socs") or []))
+    if not new_socs:
+        return [], [], [], []
     refused = {b for b, _ in refused_pairs}
-    urls: list[str] = []
-    for soc in new_socs:
-        urls += _soc_proof_urls(soc, res, refused, board_soc)
-    return new_socs, list(dict.fromkeys(urls))
+    cands = {soc: _soc_proof_urls(soc, res, refused, board_soc) for soc in new_socs}
+    if not any(cands.values()):
+        notes.append(f"socs not widened (+{','.join(new_socs)}): no citable signal")
+        return [], [], [], []
+    proof = prove(cands)
+    notes += proof.notes
+    return proof.chips, proof.urls, (sorted(cands) if proof.unreadable else []), list(proof.judged)
 
 
 def _would_map(out: dict, fid: str, fm: dict, res: dict, *, root: Path, board_soc, fmd: Path,
-               sig_path: Path, old, evidence: dict | None = None, catalog: dict | None = None) -> dict:
+               sig_path: Path, old, evidence: dict | None = None, catalog: dict | None = None, prove,
+               today: str, d: dict) -> dict:
     """Dry-run: what map_one would write — new recipes, the socs widening, signals.json — as
     out["would_write"] (recipe ids) and out["would_write_paths"] ({"path", "field", "value"})."""
     plan = writers.plan_recipes(fid, res, root=root, board_soc=board_soc, evidence=evidence, catalog=catalog)
     out.update(existing=plan["existing"], refused=plan["refused"])
     out["would_write"] = [rid for rid, *_ in plan["new"]]
     writes = [{"path": f"data/recipes/{rid}/recipe.md", "field": "*", "value": rid} for rid in out["would_write"]]
-    new_socs, urls = _socs_to_widen(fm, plan["socs"], plan["refused"], res, board_soc)
-    if new_socs and urls:
-        writes.append({"path": str(fmd.relative_to(root)), "field": "socs", "value": new_socs})
-    if not _keeps_old_signals(out["errors"], old, res["boards"]):
+    chips, retry, rechecked = [], [], []
+    try:
+        chips, _, retry, rechecked = _widening(fm, plan["socs"], plan["refused"], res, board_soc, prove, out["notes"])
+    except ValueError as e:
+        out["notes"].append(f"socs not widened: {str(e)[:160]}")
+    if chips:
+        writes.append({"path": str(fmd.relative_to(root)), "field": "socs", "value": chips})
+    if _signals_json(d, res, old, fm, today, retry, rechecked)[0] is not None:
         writes.append({"path": str(sig_path.relative_to(root)), "field": "*", "value": None})
     out["would_write_paths"] = writes
     return out
+
+
+def _pending(old: dict) -> set[str]:
+    """The chips a retry mark waits for (a mark naming none waits for nothing)."""
+    mark = old.get(WIDENING_RETRY)
+    return set(mark.get("chips") or []) if isinstance(mark, dict) else set()
+
+
+def _signals_json(d: dict, res: dict, old: dict | None, fm: dict, today: str, retry: list,
+                  rechecked: list) -> tuple[dict | None, bool]:
+    """(the signals.json to write, whether the old one is kept): the fresh read, or the old file when a degraded read
+    resolved fewer boards (_keeps_old_signals), carrying the retry mark the selector honours despite FRESH_DAYS for
+    the `retry` chips (dated today) and for the chips the old mark still waits on (_waiting, their old date); no mark
+    when no chip waits. The document is None when the file on disk would not change."""
+    kept = _keeps_old_signals(int(d.get("errors") or 0), old, res["boards"])
+    base = old if kept else {**d, "resolved": {"boards": sorted(res["boards"]), "socs": sorted(res["socs"]),
+                                               "unresolved": sorted({s["token"] for s in res["unresolved"]})}}
+    doc = {k: v for k, v in base.items() if k != WIDENING_RETRY}
+    chips = sorted(set(retry) | _waiting(old, int(d.get("errors") or 0), rechecked, fm.get("socs") or []))
+    if chips:
+        mark = (old or {}).get(WIDENING_RETRY)
+        day = mark.get("day") if not retry and isinstance(mark, dict) and mark.get("day") else today
+        doc[WIDENING_RETRY] = {"day": day, "chips": chips}
+    return (None if doc == old else doc), kept
+
+
+def _waiting(old: dict | None, errors: int, rechecked: list, listed: list) -> set[str]:
+    """The chips the old retry mark waits on that this read gave no verdict and the record does not list yet: kept only
+    after a degraded read (an endpoint failed, so the chip's signal may be the one hidden); a complete read that no
+    longer names a chip ends its wait."""
+    if not old or not errors:
+        return set()
+    return _pending(old) - set(rechecked) - set(listed)
 
 
 def _keeps_old_signals(errors: int, old: dict | None, new_boards) -> bool:
@@ -259,7 +341,7 @@ def _keeps_old_signals(errors: int, old: dict | None, new_boards) -> bool:
 
 
 def run(ctx, budget: int = DEFAULT_BUDGET, api=None, raw=None, fresh_days: int = FRESH_DAYS,
-        only: list[str] | None = None):
+        only: list[str] | None = None, raw_bytes=None):
     """The Track B stage for jr/tick.py: returns a tick.StageResult. `only` (the CLI's
     --firmware) names the firmware to map, in order, ignoring the selector and its freshness
     skip — the manual lane's way to point at a known under-mapped repo."""
@@ -268,6 +350,7 @@ def run(ctx, budget: int = DEFAULT_BUDGET, api=None, raw=None, fresh_days: int =
     today = now.strftime("%Y-%m-%d")
     api = api or (lambda path: json.loads(ctx.gh("api", path).stdout))    # ctx.gh is budget-wrapped
     raw = ctx.budget.wrap(raw or derive.default_raw, "raw")
+    raw_bytes = ctx.budget.wrap(raw_bytes or widening_proof.default_raw_bytes, "raw")   # the widening check's reads
     led = memory.load(ctx.ledger_path)   # read-only: the open-PR skip reads the hydrated ledger (tick.hydrate_open_pr_ledger)
     pending = pending_prs.of(ctx)
     paths, lines, admitted, rejects, needs_human, items, would_write = [], [], 0, {}, False, [], []
@@ -326,7 +409,8 @@ def run(ctx, budget: int = DEFAULT_BUDGET, api=None, raw=None, fresh_days: int =
             break
         try:
             r = map_one(fid, root=ctx.root, api=api, raw=raw, today=today, dry_run=ctx.dry_run,
-                        retract_limit=retract_left, head=base_commit)
+                        retract_limit=retract_left, head=base_commit, raw_bytes=raw_bytes,
+                        check_time=lambda: ctx.budget.charge(0, "widening check"))    # raises once the time is spent
         except BudgetExceeded as e:
             lines.append(f"stopped during {fid}: {e}")          # derive is read-only: nothing half-written
             break
@@ -349,7 +433,8 @@ def run(ctx, budget: int = DEFAULT_BUDGET, api=None, raw=None, fresh_days: int =
         refused = [(board, refusal_kind(why)) for board, why in r["refused"]]
         for _, kind in refused:
             reject(kind)
-        extra = "".join(f"; {n}" for n in r["notes"] if n.startswith(("socs not widened", "degraded read", "retraction deferred")))
+        extra = "".join(f"; {n}" for n in r["notes"] if n.startswith(("socs not widened", "signals marked for retry",
+                                                                         "degraded read", "retraction deferred")))
         if refused:
             extra += "; refused " + ", ".join(f"{board} ({kind})" for board, kind in refused)
         if r["retracted"]:
