@@ -6006,10 +6006,12 @@
   "resolver-0f6c35d9ecc08abc3cfa897e": {
    "term": "resolver m5stack download_mode",
    "source": "gauge_gap",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2027-01-02",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3426"
+   ],
    "snapshot": "docs/demand/resolver-report.json",
    "resolver": {
     "vendor": "m5stack",
