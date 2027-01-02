@@ -6058,6 +6058,62 @@
     "identity_verified": true,
     "term_key": "heltec wifi lora 32"
    }
+  },
+  "resolver-42dd75d4a3026e60c4b17fae": {
+   "term": "resolver lolin download_mode",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-28",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3360"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "lolin",
+    "field": "download_mode",
+    "missing": 6,
+    "records": 6,
+    "boards": [
+     "lolin-c3-mini",
+     "lolin-d32",
+     "lolin-d32-pro",
+     "lolin-s2-mini",
+     "lolin-s3",
+     "lolin-s3-mini"
+    ],
+    "report_date": "2026-12-28"
+   },
+   "validation": {
+    "verified_on": "2026-12-31",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "dasbrowcoder demand executor, run resolver-42dd75d4a3026e60c4b17fae 2026-12-31",
+    "primary_sources": [
+     "https://www.wemos.cc/en/latest/c3/c3_mini.html",
+     "https://www.wemos.cc/en/latest/d32/d32.html",
+     "https://www.wemos.cc/en/latest/d32/d32_pro.html",
+     "https://www.wemos.cc/en/latest/s2/s2_mini.html",
+     "https://www.wemos.cc/en/latest/s3/s3.html",
+     "https://www.wemos.cc/en/latest/s3/s3_mini.html",
+     "https://www.wemos.cc/en/latest/tutorials/c3/get_started_with_arduino_c3.html",
+     "https://www.wemos.cc/en/latest/tutorials/s2/get_started_with_arduino_s2.html",
+     "https://www.wemos.cc/en/latest/tutorials/d32/get_started_with_arduino_d32.html",
+     "https://www.wemos.cc/en/latest/tutorials/s3/get_started_with_arduino_s3.html",
+     "https://www.wemos.cc/en/latest/tutorials/c3/get_started_with_circuitpython_c3.html"
+    ],
+    "expected_ids": [
+     "lolin-c3-mini",
+     "lolin-d32",
+     "lolin-d32-pro",
+     "lolin-s2-mini",
+     "lolin-s3",
+     "lolin-s3-mini"
+    ],
+    "notes": "lolin x download_mode field source: reads the wemos.cc board page the record cites, follows its one 'Get started with Arduino [<series> series]' tutorial link, quotes the one 'Make <series> boards into Device Firmware Upgrade (DFU) mode.' item and its hold/reset/release steps. Grounds lolin-c3-mini (Button 9) and lolin-s2-mini (Button 0). The D32 and S3 Arduino tutorials state no way into the mode, so lolin-d32, lolin-d32-pro, lolin-s3, lolin-s3-mini stay omitted (cite-or-omit): expect 2 of 6 filled.",
+    "identity_verified": true,
+    "term_key": "resolver lolin download mode"
+   }
   }
  }
 }
