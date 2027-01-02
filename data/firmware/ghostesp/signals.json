@@ -1,7 +1,7 @@
 {
  "calls": 7,
  "errors": 0,
- "fetched": "2026-12-23",
+ "fetched": "2027-01-02",
  "notes": [],
  "ref": "Development-deki",
  "repo": "GhostESP-Revival/GhostESP",
@@ -30,6 +30,8 @@
    "ACE S3",
    "ACE_C5.zip",
    "ACE_S3.zip",
+   "Arduino Nesso N1",
+   "Arduino_Nesso_N1.zip",
    "Awok V5",
    "AwokMini",
    "AwokMini.zip",
@@ -79,8 +81,10 @@
    "CrowPanel_Advanced_P4_7_9_10.1inch_v1.1.zip",
    "Crowtech_LCD",
    "Crowtech_LCD.zip",
+   "ESP32-C3 SuperMini OLED",
    "ESP32-S3-Cardputer",
    "ESP32-S3-Cardputer.zip",
+   "ESP32C3_SuperMini_OLED.zip",
    "Elecrow CrowPanel 1.28-inch Rotary",
    "FeberisPro",
    "FeberisPro.zip",
@@ -198,6 +202,7 @@
    "configs/sdkconfig.default.esp32c6",
    "configs/sdkconfig.default.esp32s2",
    "configs/sdkconfig.default.esp32s3",
+   "configs/sdkconfig.esp32c3_supermini_oled",
    "configs/sdkconfig.feberispro",
    "configs/sdkconfig.flipper.jcmk_gps",
    "configs/sdkconfig.freenove_fnk0104b",
@@ -211,6 +216,7 @@
    "configs/sdkconfig.marauderv4",
    "configs/sdkconfig.marauderv6",
    "configs/sdkconfig.minion",
+   "configs/sdkconfig.nesso_n1",
    "configs/sdkconfig.poltergeist",
    "configs/sdkconfig.somethingsomething",
    "configs/sdkconfig.somethingsomething2",
@@ -1508,6 +1514,39 @@
    "line": null,
    "rank": 3,
    "soc": null,
+   "token": "Arduino Nesso N1",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "configs/sdkconfig.nesso_n1",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "Arduino_Nesso_N1.zip",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
    "token": "CrowPanel Advance 2.4-inch",
    "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
   },
@@ -1806,6 +1845,39 @@
    "rank": 3,
    "soc": null,
    "token": "GhostLink_P1_Core.zip",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "ESP32-C3 SuperMini OLED",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "configs/sdkconfig.esp32c3_supermini_oled",
+   "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
+  },
+  {
+   "extra": {
+    "workflow": ".github/workflows/compile_all.yml"
+   },
+   "kind": "ci",
+   "line": null,
+   "rank": 3,
+   "soc": null,
+   "token": "ESP32C3_SuperMini_OLED.zip",
    "url": "https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/.github/workflows/compile_all.yml"
   },
   {
