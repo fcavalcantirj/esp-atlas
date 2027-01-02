@@ -5967,10 +5967,12 @@
   "fix-b002c353d8563af170a3ac78": {
    "term": "quote fix m5stick-cplus2",
    "source": "quote_check",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2027-01-02",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3424"
+   ],
    "snapshot": "docs/demand/quote-report.json",
    "quote": {
     "record": "data/boards/m5stack/m5stick-cplus2/board.md",

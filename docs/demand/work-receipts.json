@@ -7818,11 +7818,13 @@
    "key": "fix-b002c353d8563af170a3ac78",
    "branch": "jr/research-fix-b002c353d8563af170a3ac78",
    "term": "quote fix m5stick-cplus2",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2027-01-02",
    "source": "quote_check",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3424"
+   ],
    "quote": {
     "record": "data/boards/m5stack/m5stick-cplus2/board.md",
     "id": "m5stick-cplus2",
@@ -7868,7 +7870,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2027-01-02"
+   "last_attempt_on": "2027-01-02",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3424"
   },
   {
    "key": "resolver-0f6c35d9ecc08abc3cfa897e",
