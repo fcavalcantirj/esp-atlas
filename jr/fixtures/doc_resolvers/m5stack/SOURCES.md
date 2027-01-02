@@ -47,3 +47,24 @@ The 2026-12-20 fixtures `m5stack-core.html` (54.0 × 54.0 × 17.0 mm), `m5stick-
 `m5stack-fire.board.md` is the catalog record `data/boards/m5stack/m5stack-fire/board.md` frozen as on this branch at
 22748a3d (before any dimensions backfill), the input of the backfill tests: once the tick fills the live record's size it
 would be `complete` and test nothing.
+
+## download_mode from the UiFlow2 Quick Start guide
+
+Fetched 2027-01-02 the same way (plain GET, the backfill's own User-Agent) for demand work
+`resolver-0f6c35d9ecc08abc3cfa897e`. The docs pages of these boards have no "Download Mode" section; each names its own
+"<Product> UiFlow2 Quick Start" guide, whose "Flash UiFlow2 Firmware" step states how the device enters download mode.
+Never edit their content.
+
+| Fixture | URL | What it states |
+| --- | --- | --- |
+| `m5stack-core.uiflow2.html` | https://docs.m5stack.com/en/uiflow2/m5core/program | "Connect the device to the computer with a USB cable. After the device powers on, plug in the USB port to enter download mode." |
+| `m5stack-core2.uiflow2.html` | https://docs.m5stack.com/en/uiflow2/m5core2/program | the same sentences, for Core2 (the guide Core2 for AWS names as its own too) |
+| `m5stack-fire.uiflow2.html` | https://docs.m5stack.com/en/uiflow2/m5fire/program | "Enter download mode: connect the device to the computer with a USB cable." |
+| `m5atom-lite.uiflow2.html` | https://docs.m5stack.com/en/uiflow2/atomlite/program | "After the device powers on, plugging in the USB port will automatically enter download mode." |
+| `m5stick-c.uiflow2.html` | https://docs.m5stack.com/en/uiflow2/m5stickc/program | its flashing step never names download mode (the negative) |
+| `m5stack-core2.html` | https://docs.m5stack.com/en/core/core2 | the Core2 docs page: no "Download Mode" section, names "Core2 UiFlow2 Quick Start" |
+| `m5stamp-c3.html` | https://docs.m5stack.com/en/core/Stamp_C3 | the Stamp-C3 docs page: no "Download Mode" section and no UiFlow2 Quick Start (the negative) |
+
+The 2026-12 docs-page fixtures `m5stack-core.html`, `m5stack-core-aws.html`, `m5stack-fire.html`, `m5atom-lite.html` and
+`m5stick-c.html` name their guides the same way ("Basic UiFlow2 Quick Start", "Core2 for AWS UiFlow2 Quick Start" → the
+Core2 guide, "Fire UiFlow2 Quick Start", "Atom-Lite UiFlow2 Quick Start", "StickC UiFlow2 Quick Start").
