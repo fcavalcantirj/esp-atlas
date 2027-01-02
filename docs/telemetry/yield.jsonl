@@ -2711,3 +2711,4 @@
 {"calls": 99, "counts": {}, "paths": 0, "produced": 0, "seconds": 123.2, "stage": "admit_topics", "tick": "2027-01-02T10:00Z", "units": 2}
 {"calls": 99, "counts": {"cooled": 0, "cooling": 85, "filled": 0, "linked": 0, "skipped": 0}, "paths": 0, "produced": 0, "seconds": 123.2, "stage": "backfill", "tick": "2027-01-02T10:00Z", "units": 2}
 {"calls": 99, "counts": {}, "paths": 7, "produced": 4, "seconds": 123.2, "stage": "boardmap", "tick": "2027-01-02T10:00Z", "units": 2}
+{"calls": 37, "counts": {"cooled": 0, "cooling": 85, "filled": 0, "linked": 0, "skipped": 0}, "paths": 0, "produced": 0, "seconds": 35.8, "stage": "backfill", "tick": "2027-01-02T11:00Z", "units": 2}
