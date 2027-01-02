@@ -41,6 +41,7 @@ FIELD_SOURCES: dict[str, dict[str, FieldSource]] = {
     "lilygo": {
         "download_mode": FieldSource("wiki_page", lilygo.wiki_page_candidates, lilygo.extract_download_mode, html=True),
         "images": FieldSource("product_page", lilygo.product_page_candidates, lilygo.extract_photo, html=True),
+        "usb_serial": FieldSource("wiki_page", lilygo.wiki_page_candidates, lilygo.extract_usb_serial, html=True),
     },
     "lolin": {
         "images": FieldSource("doc_page", lolin.doc_page_candidates, lolin.extract_photo, html=True),

@@ -15,7 +15,11 @@ to exit download mode") are part of it. A FAQ that speaks of download mode or BO
 omitted: T-Display-S3 (a bold line over a bullet list: it cannot be quoted whole), T-Beam (BOOT steps that never name
 the mode).
 Only the FAQ is read: the Quick Start's upload hint is another wording of the same act, never compared (as the m5stack
-extractor reads only its Download Mode sections). Fixtures: jr/fixtures/doc_resolvers/lilygo/SOURCES.md."""
+extractor reads only its Download Mode sections). Fixtures: jr/fixtures/doc_resolvers/lilygo/SOURCES.md.
+
+usb_serial (resolver work resolver-35658ca5d89364a53770f01a, 2026-12-28): the same wiki page, its one Arduino IDE
+settings table (see extract_usb_serial); the backfill's toolchain corroboration (G3) judges the value like a vendor doc
+page's."""
 from __future__ import annotations
 
 import html
@@ -135,3 +139,62 @@ def extract_download_mode(raw: str, page_url: str) -> dict | None:
     if _TOPIC_RE.search(_visible(_ENTRY_RE.sub(" ", body))):
         return None  # the FAQ speaks of it where no one entry can be quoted whole
     return {"mode": "manual", "steps": found.pop()} if len(found) == 1 else None
+
+
+# usb_serial (resolver work resolver-35658ca5d89364a53770f01a, 2026-12-28): the store page cannot ground it (its nav
+# names "Driver of CH9102" on every product); the wiki page states the port in its Quick Start's one Arduino IDE
+# settings table (`<th>Arduino IDE Setting</th><th>Value</th>`): a "USB Mode" row that is the ESP32-S3's
+# USB-Serial-JTAG peripheral ("Hardware CDC and JTAG", "CDC and JTAG") and a "USB CDC On Boot" row "Enable"/"Enabled"
+# (the console is that port), for a "Board" that is one ESP32-S3 (Arduino-ESP32's USB Mode menu, which the row is, is
+# an S3 board's: a C3/C6 board has none, so such a row under one is a pasted table). A page that names a USB bridge
+# chip anywhere states no one port.
+_SETTINGS_TABLE_RE = re.compile(r"<table\b[^>]*>(?:(?!</table>).)*?<th\b[^>]*>\s*Arduino IDE Setting\s*</th>"
+                                r"(?P<body>(?:(?!</table>).)*)</table>", re.I | re.S)
+# a row keyed in a <td> or a <th> cell
+_ROW_RE = re.compile(r"<tr\b[^>]*>\s*<(?P<cell>t[dh])\b[^>]*>(?P<key>(?:(?!</t[dh]>).)*)</(?P=cell)>\s*<td\b[^>]*>"
+                     r"(?P<value>(?:(?!</td>).)*)</td>\s*</tr>", re.I | re.S)
+_SERIAL_JTAG_MODE_RE = re.compile(r"(?:Hardware\s+)?CDC\s+and\s+JTAG", re.I)
+_CDC_ON_RE = re.compile(r"Enabled?", re.I)
+_S3_RE = re.compile(r"\bESP32-?S3\b", re.I)
+_CHIP_RE = re.compile(r"\bESP32", re.I)
+# a USB bridge as a page names it: a part (CH34x, CH910x, CP210x, FT23x/FT2232, PL2303) or the kind ("USB to UART",
+# "USB-Serial", "USB2TTL", "UART bridge", "USB to serial/JTAG"); the S3's own bare "USB-Serial-JTAG" is no bridge
+_BRIDGE_CHIP_RE = re.compile(r"\b(?:ch34\d\w*|ch910\w*|cp210\w*|ft2?23\w*|pl2303\w*|uart[- ]bridge"
+                             r"|usb[- ]?(?:to[- ]?|2)(?:uart|serial|ttl)"
+                             r"|usb[- ]?(?:uart|serial|ttl)\b(?![-_ /]*jtag))", re.I)
+NATIVE_USB_SERIAL_JTAG = "native-usb-serial-jtag"
+
+
+def _settings(body: str) -> dict[str, list[str]]:
+    rows: dict[str, list[str]] = {}
+    for row in _ROW_RE.finditer(body):
+        key = re.sub(r"\s+", " ", _visible(row.group("key"))).strip()
+        rows.setdefault(key.lower(), []).append(re.sub(r"\s+", " ", _visible(row.group("value"))).strip())
+    return rows
+
+
+def _one(rows: dict[str, list[str]], key: str, pattern: re.Pattern) -> bool:
+    values = rows.get(key, [])
+    return len(values) == 1 and pattern.fullmatch(values[0]) is not None
+
+
+def _one_s3_board(rows: dict[str, list[str]]) -> bool:
+    values = rows.get("board", [])
+    return len(values) == 1 and _S3_RE.search(values[0]) is not None and len(_CHIP_RE.findall(values[0])) == 1
+
+
+def extract_usb_serial(raw: str, page_url: str) -> str | None:
+    """"native-usb-serial-jtag" when the page's one Arduino IDE settings table sets USB Mode to the USB-Serial-JTAG
+    peripheral and USB CDC On Boot on, for one ESP32-S3 board; None when the page has no such table or two, a row
+    is missing, repeated or another value, or the page names a USB bridge chip anywhere (outside its site chrome)."""
+    raw = raw or ""
+    tables = list(_SETTINGS_TABLE_RE.finditer(raw))
+    if len(tables) != 1:
+        return None
+    rows = _settings(tables[0].group("body"))
+    if not (_one(rows, "usb mode", _SERIAL_JTAG_MODE_RE) and _one(rows, "usb cdc on boot", _CDC_ON_RE)
+            and _one_s3_board(rows)):
+        return None
+    if _BRIDGE_CHIP_RE.search(_visible(re.sub(r"(?is)<(script|style|header|nav|footer)\b[^>]*>.*?</\1>", " ", raw))):
+        return None
+    return NATIVE_USB_SERIAL_JTAG

@@ -6058,6 +6058,59 @@
     "identity_verified": true,
     "term_key": "heltec wifi lora 32"
    }
+  },
+  "resolver-35658ca5d89364a53770f01a": {
+   "term": "resolver lilygo usb_serial",
+   "source": "gauge_gap",
+   "status": "linked",
+   "first_seen": "2026-12-28",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3261"
+   ],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "lilygo",
+    "field": "usb_serial",
+    "missing": 7,
+    "records": 11,
+    "boards": [
+     "lilygo-t-deck",
+     "lilygo-t-display-s3-amoled",
+     "lilygo-t-dongle-s3",
+     "lilygo-t-embed",
+     "lilygo-t-qt-pro",
+     "lilygo-t-watch-s3",
+     "lilygo-t5-epaper-s3-pro"
+    ],
+    "report_date": "2026-12-28"
+   },
+   "validation": {
+    "verified_on": "2026-12-28",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "dasbrow-coder demand executor, run resolver-35658ca5d89364a53770f01a 2026-12-28",
+    "primary_sources": [
+     "https://wiki.lilygo.cc/products/t-deck-series/t-deck/",
+     "https://wiki.lilygo.cc/products/t-dongle-series/t-dongle-s3/",
+     "https://wiki.lilygo.cc/products/t5-series/t5-e-paper-s3-pro/",
+     "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled/",
+     "https://wiki.lilygo.cc/products/t-embed-series/t-embed/",
+     "https://wiki.lilygo.cc/products/t-watch-series/t-watch-s3/"
+    ],
+    "expected_ids": [
+     "lilygo-t-deck",
+     "lilygo-t-display-s3-amoled",
+     "lilygo-t-dongle-s3",
+     "lilygo-t-embed",
+     "lilygo-t-qt-pro",
+     "lilygo-t-watch-s3",
+     "lilygo-t5-epaper-s3-pro"
+    ],
+    "notes": "lilygo.extract_usb_serial reads the wiki page's one Arduino IDE settings table: USB Mode '(Hardware) CDC and JTAG' + USB CDC On Boot 'Enable(d)' + an ESP32S3 board, no bridge chip named -> native-usb-serial-jtag. Live dry run 2026-12-28: T-Deck, T-Display-S3-AMOLED, T-Dongle-S3, T-Embed, T5 E-Paper S3 Pro ground it (5 of 7, gate re-derivation PASS); T-Watch-S3's table misstates USB Mode as 'UART0/Hardware CDC' and T-QT Pro has no wiki page (404): both omitted.",
+    "identity_verified": true,
+    "term_key": "resolver lilygo usb serial"
+   }
   }
  }
 }

@@ -239,6 +239,24 @@ def test_one_agreeing_and_one_conflicting_toolchain_still_needs_review(tmp_path,
 
 # ── download_mode is never inferred from the chip ─────────────────────────────
 
+def test_judge_rules_on_a_value_found_after_the_first_assessment():
+    # a vendor field source (read after the vendor doc page) is judged like the doc page: its verdict replaces the
+    # corroboration_only one, and a conflict is withheld
+    toolchain = {"manifest": {"url": "https://example.invalid/m.json", "values": {"usb_serial": "ch340"},
+                              "reasons": {}}}
+    assessment = bc.assess({}, toolchain)
+    assert assessment["usb_serial"]["verdict"] == bc.CORROBORATION_ONLY
+    assert bc.judge({"usb_serial": "native-usb-serial-jtag"}, toolchain, assessment) == ["usb_serial"]
+    assert assessment["usb_serial"]["verdict"] == bc.NEEDS_REVIEW
+    assert assessment["usb_serial"]["board_value"] == "native-usb-serial-jtag"
+    agreeing = bc.assess({}, toolchain)
+    assert bc.judge({"usb_serial": "ch340"}, toolchain, agreeing) == []
+    assert agreeing["usb_serial"]["verdict"] == bc.CORROBORATED
+    untouched = bc.assess({}, toolchain)
+    assert bc.judge({"download_mode": {"mode": "manual"}}, toolchain, untouched) == []  # only usb_serial is judged
+    assert untouched == bc.assess({}, toolchain)
+
+
 def test_download_mode_is_never_set_from_a_native_usb_chip_alone(tmp_path, monkeypatch):
     path = _setup(tmp_path, monkeypatch, "fixture-native", soc="esp32-s3",
                   pio_id="fixture_native", ard_key="fixture_native_s3")

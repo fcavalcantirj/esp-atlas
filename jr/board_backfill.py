@@ -581,6 +581,14 @@ def backfill_board(path: Path, data_root: Path, fetch, today: str, write: bool =
         vendor_reasons[field] = board_corroboration.NEEDS_REVIEW
     # after the review: a usb_serial withheld every run must not keep the field sources waiting forever
     sourced = _ground_from_field_sources(fm, brand, missing, extracted, fetch)
+    withheld = board_corroboration.judge(sourced["values"], toolchain, corroboration)  # a field source's too (G3)
+    if withheld:  # read again without it: a withheld value must not hold another field's page either
+        first, sourced = sourced, _ground_from_field_sources(fm, brand, [f for f in missing if f not in withheld],
+                                                             extracted, fetch)
+        sourced["url"], sourced["read"] = sourced["url"] or first["url"], sourced["read"] or first["read"]
+        for f in withheld:
+            sourced["reasons"].setdefault(FIELD_SOURCES[brand][f].name, {})[f] = board_corroboration.NEEDS_REVIEW
+        review += withheld
     extracted.update(sourced["values"])
     if isinstance(extracted.get("images"), dict) and isinstance(fm.get("images"), dict):
         extracted["images"] = {**fm["images"], **extracted["images"]}   # the photo beside the block's pinout

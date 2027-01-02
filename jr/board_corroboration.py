@@ -85,6 +85,16 @@ def needs_review(assessment: dict) -> list[str]:
     return [f for f, a in assessment.items() if a["verdict"] == NEEDS_REVIEW]
 
 
+def judge(values: dict, toolchain: dict, assessment: dict) -> list[str]:
+    """Judge board-specific values found after `assessment` (a vendor field source's, read later in the run) the same
+    way: each one's verdict replaces the assessment's, and the fields to withhold are returned."""
+    if not any(f in values for f in CORROBORATED_FIELDS):
+        return []
+    late = {f: a for f, a in assess(values, toolchain).items() if f in values}
+    assessment.update(late)
+    return [f for f in needs_review(late) if f in values]
+
+
 def source_reasons(toolchain: dict, assessment: dict) -> dict:
     """{source: {field: reason}}: a source that stated a value reports its verdict, one that did
     not keeps its own skip reason (no_manifest, field_absent, ...)."""

@@ -193,6 +193,7 @@ def adafruit_doc_candidates(board_id: str, soc: str) -> list[str]:
 # nav link, so the shared usb_serial extractor false-positives to ch9102 off site chrome, not
 # the product's real bridge. download_mode and images are not stated on the product pages
 # (extractors return None). So lilygo grounds getting_started only — an honest 0→1 per board.
+# Its field sources (jr/vendor_extractors/lilygo.py) read the wiki page: download_mode and usb_serial ground there.
 LILYGO_DOC_PATHS: dict[str, str] = {
     "lilygo-t-beam": "t-beam",
     "lilygo-t-deck": "t-deck",
