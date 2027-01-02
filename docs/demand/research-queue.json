@@ -5963,6 +5963,62 @@
     "forbidden_hits": []
    },
    "closed_on": "2027-01-01"
+  },
+  "resolver-0f6c35d9ecc08abc3cfa897e": {
+   "term": "resolver m5stack download_mode",
+   "source": "gauge_gap",
+   "status": "validated",
+   "first_seen": "2027-01-02",
+   "history": [],
+   "linked_work": [],
+   "snapshot": "docs/demand/resolver-report.json",
+   "resolver": {
+    "vendor": "m5stack",
+    "field": "download_mode",
+    "missing": 9,
+    "records": 20,
+    "boards": [
+     "m5atom-lite",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-core2",
+     "m5stack-fire",
+     "m5stamp-c3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-cplus2"
+    ],
+    "report_date": "2027-01-02"
+   },
+   "validation": {
+    "verified_on": "2027-01-02",
+    "forbidden_ids": [],
+    "verification_kind": "resolver_live",
+    "validated_by": "jr-demand-executor resolver-0f6c35d9ecc08abc3cfa897e 2027-01-02",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/uiflow2/m5core/program",
+     "https://docs.m5stack.com/en/uiflow2/m5core2/program",
+     "https://docs.m5stack.com/en/uiflow2/m5fire/program",
+     "https://docs.m5stack.com/en/uiflow2/atomlite/program",
+     "https://docs.m5stack.com/en/uiflow2/m5stickc/program",
+     "https://docs.m5stack.com/en/core/core2",
+     "https://docs.m5stack.com/en/core/Stamp_C3"
+    ],
+    "expected_ids": [
+     "m5atom-lite",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-core2",
+     "m5stack-fire",
+     "m5stamp-c3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-cplus2"
+    ],
+    "notes": "m5stack docs pages of these boards have no Download Mode section; each names its own '<Product> UiFlow2 Quick Start' guide whose flashing step states the entry. The extractor reads that guide (located from the cited docs page). A read-only run on temp copies against the live pages on 2027-01-02 grounded 5 of 9: m5atom-lite auto; m5stack-core, m5stack-core2, m5stack-core-aws (its docs page names the Core2 guide as 'Core2 for AWS UiFlow2 Quick Start'), m5stack-fire manual. StickC/StickC-Plus/StickC-Plus2 guides never name download mode and Stamp-C3 names no UiFlow2 guide: they omit (cite-or-omit).",
+    "identity_verified": true,
+    "term_key": "resolver m5stack download mode"
+   }
   }
  }
 }
