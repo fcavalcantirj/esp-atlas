@@ -498,7 +498,7 @@
     },
     "heltec-wifi-lora-32-v3": {
       "board": "heltec-wifi-lora-32-v3",
-      "expires": "2027-01-02T11:01:00.135339+00:00",
+      "expires": "2027-01-09T12:01:00.254309+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -506,7 +506,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-26T11:01:00.135339+00:00",
+      "timestamp": "2027-01-02T12:01:00.254309+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wifi_lora_32/index.html"
     },
     "heltec-wireless-paper": {
@@ -524,7 +524,7 @@
     },
     "heltec-wireless-stick-v3": {
       "board": "heltec-wireless-stick-v3",
-      "expires": "2027-01-02T11:01:00.135339+00:00",
+      "expires": "2027-01-09T12:01:00.254309+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -532,7 +532,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-26T11:01:00.135339+00:00",
+      "timestamp": "2027-01-02T12:01:00.254309+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wireless_stick/index.html"
     },
     "heltec-wireless-tracker": {
