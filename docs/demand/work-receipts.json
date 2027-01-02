@@ -7942,11 +7942,13 @@
    "key": "universe-0c0e343595aa012c676a3bb8",
    "branch": "jr/research-universe-0c0e343595aa012c676a3bb8",
    "term": "Heltec WiFi LoRa 32",
-   "phase": "research",
+   "phase": "author",
    "state": "reserved",
    "started_on": "2027-01-02",
    "source": "board_universe",
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3427"
+   ],
    "universe": {
     "lead": {
      "source_key": "pioarduino:heltec_wifi_lora_32",
@@ -8012,7 +8014,8 @@
     },
     "reserved_by": "jr/demand_run.py"
    },
-   "last_attempt_on": "2027-01-02"
+   "last_attempt_on": "2027-01-02",
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3427"
   }
  ]
 }

@@ -6006,10 +6006,12 @@
   "universe-0c0e343595aa012c676a3bb8": {
    "term": "Heltec WiFi LoRa 32",
    "source": "board_universe",
-   "status": "validated",
+   "status": "linked",
    "first_seen": "2027-01-02",
    "history": [],
-   "linked_work": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3427"
+   ],
    "snapshot": "data/board_universe.json",
    "universe": {
     "lead": {
