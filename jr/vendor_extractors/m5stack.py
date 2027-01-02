@@ -14,6 +14,12 @@ class="tip-content">…</div>`, AtomS3) or a heading (`<h3 id="download-mode" �
 never in one sentence the shared extractor can take (its first sentence runs on from the flattened spec table). The
 section is quoted whole, as the page writes it: a precondition before the button sequence ("Set the side power switch
 … to the OFF position") is part of the instruction. Fixtures: jr/fixtures/doc_resolvers/m5stack/SOURCES.md.
+A docs page with no such section (Basic, Core2, Fire, Atom-Lite: resolver work resolver-0f6c35d9ecc08abc3cfa897e,
+2027-01-02) names its own "<Product> UiFlow2 Quick Start" guide (`/en/uiflow2/<slug>/program`), titled "<Product>: Flash
+Firmware & Run Code", whose flashing step states how the device enters download mode: "Connect the device to the
+computer with a USB cable. After the device powers on, plug in the USB port to enter download mode." (manual, quoted from
+the step's start through that sentence), or "... plugging in the USB port will automatically enter download mode." (auto).
+That guide is the page read and cited.
 
 usb_serial (resolver work resolver-4159ba53d429e79a2ec02bf0, 2026-12-20): the same docs page names the board's USB bridge
 in its "USB Driver" section (`<h3 id="usb-driver" …>USB Driver</h3>`), by the driver to install: "manually installing the
@@ -77,7 +83,8 @@ _DOWNLOAD_SECTION_RES = (
 # an instruction, not a result: an affirmative engage action (a bare "release" presupposes a hold it never states)
 _ENGAGE_RE = re.compile(r"\b(?:press(?:ing)?|hold(?:ing)?|connect(?:ing)?|plug)\b", re.I)
 # not a manual entry: an automatic one, or leaving the mode
-_NOT_MANUAL_ENTRY_RE = re.compile(r"\bautomatic|\b(?:exit|exits|exiting|leave|leaves|leaving|quit)\b", re.I)
+_AUTOMATIC_RE = re.compile(r"\bautomatic", re.I)
+_EXIT_RE = re.compile(r"\b(?:exit|exits|exiting|leave|leaves|leaving|quit)\b", re.I)
 # inline tags are text as the page shows it ("the <code>G0</code>." is "the G0."); any other tag separates words
 _INLINE_TAG_RE = re.compile(r"</?(?:a|b|code|em|i|span|strong|sub|sup|u)\b[^>]*>", re.I)
 _STEPS_MAX = 600
@@ -88,26 +95,101 @@ def download_mode_page_candidates(fm: dict) -> list[str]:
     return cited_page(fm, _DOC_PAGE_RE, fields=("*", "download_mode"))
 
 
+def _plain(fragment: str) -> str:
+    """A fragment's visible text: inline tags are text as the page shows it, any other tag separates words."""
+    text = re.sub(r"(?s)<[^>]+>", " ", _INLINE_TAG_RE.sub("", fragment))
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
 def _section_text(body: str) -> str | None:
     """The section's visible text, or None when it holds another block (a nested one would end the match early)."""
     if re.search(r"<div\b", body, re.I):
         return None
-    text = re.sub(r"(?s)<[^>]+>", " ", _INLINE_TAG_RE.sub("", body))
-    return re.sub(r"\s+", " ", html.unescape(text)).strip() or None
+    return _plain(body) or None
 
 
 def _instruction(text: str | None) -> str | None:
     """The section's text when it is one complete manual instruction to enter download mode, else None."""
     if (not text or len(text) > _STEPS_MAX or "download mode" not in text.lower() or not _ENGAGE_RE.search(text)
-            or _NOT_MANUAL_ENTRY_RE.search(text)):
+            or _AUTOMATIC_RE.search(text) or _EXIT_RE.search(text)):
         return None
     return text.rstrip(".").rstrip()
+
+
+_GUIDE_RE = re.compile(r"^https://docs\.m5stack\.com/en/uiflow2/[^/?#\s]+/program$")
+# a docs page's link to its UiFlow2 guide ("Basic UiFlow2 Quick Start"; the Learn card's bare "UiFlow2" links it too)
+_GUIDE_LINK_RE = re.compile(r'<a\b[^>]*\bhref="(?P<href>/en/uiflow2/[^/"?#]+/program)"[^>]*>(?P<text>.*?)</a>', re.I | re.S)
+_GUIDE_TITLE_RE = re.compile(r"(?P<name>[^:]+): Flash Firmware & Run Code")
+# the guide's flashing step: its heading ("2. Flash UiFlow2 Firmware", "2. UiFlow2 Firmware Flashing") up to the next
+_FLASH_STEP_RE = re.compile(r"<h2\b[^>]*>(?:(?!</h2>).)*UiFlow2 Firmware(?:(?!</h2>).)*</h2>(?P<body>.*?)(?=<h2\b|$)",
+                            re.I | re.S)
+_FIRMWARE_FOR_RE = re.compile(r"firmware for\s*<code>(?P<name>[^<]*)</code>", re.I)
+_ITEM_RE = re.compile(r"<li\b[^>]*>(?P<item>.*?)</li>", re.I | re.S)
+_ENTER_RE = re.compile(r"\benter(?:s|ing)?\b", re.I)
+_NEGATION_RE = re.compile(r"\b(?:not|no|never|without)\b|n't\b", re.I)
+
+
+def located_download_mode_page(raw: str, url: str) -> str | None:
+    """The page that states the board's download mode: the docs page itself when it has a Download Mode section, else
+    the one UiFlow2 guide it names as its own ("<its title> UiFlow2 Quick Start"); None when it names none, or
+    several, or names it only for another product (then whose steps they are would be a guess)."""
+    raw = raw or ""
+    if any(p.search(raw) for p in _DOWNLOAD_SECTION_RES):
+        return url
+    body = _unchromed(raw)
+    titles = _H1.findall(body)
+    links = list(_GUIDE_LINK_RE.finditer(body))
+    if len(titles) != 1 or len({m.group("href") for m in links}) != 1:
+        return None
+    own = f"{_plain(titles[0])} UiFlow2 Quick Start"
+    if not any(_plain(m.group("text")) == own for m in links):
+        return None
+    return f"https://docs.m5stack.com{links[0].group('href')}"
+
+
+def _entry(item: str) -> dict | None:
+    """What one step of the guide states about entering download mode: auto, manual (the step from its start through
+    the sentence naming the mode, as written), or None when it states no entry, a negated one, or leaving the mode."""
+    sentences = re.split(r"(?<=[.!?])\s+", _plain(item))
+    for i, sentence in enumerate(sentences):
+        if "download mode" not in sentence.lower():
+            continue
+        steps = " ".join(sentences[:i + 1]).rstrip(".").rstrip()
+        if (len(steps) > _STEPS_MAX or not _ENTER_RE.search(sentence) or _NEGATION_RE.search(sentence)
+                or _EXIT_RE.search(sentence)):
+            return None
+        if _AUTOMATIC_RE.search(sentence):
+            return {"mode": "auto"}
+        return {"mode": "manual", "steps": steps} if _ENGAGE_RE.search(steps) else None
+    return None
+
+
+def _guide_download_mode(raw: str) -> dict | None:
+    """The one download-mode entry the guide's flashing step states for the product its title names; None when the
+    title names no one product, the step flashes another product's firmware, or it states no entry or two."""
+    titles = _H1.findall(raw)
+    title = _GUIDE_TITLE_RE.fullmatch(_plain(titles[0])) if len(titles) == 1 else None
+    steps = [m.group("body") for m in _FLASH_STEP_RE.finditer(raw)]
+    if title is None or not steps:
+        return None
+    firmware = {_plain(m.group("name")) for body in steps for m in _FIRMWARE_FOR_RE.finditer(body)}
+    if firmware != {title.group("name").strip()}:
+        return None
+    items = [m.group("item") for body in steps for m in _ITEM_RE.finditer(body)]
+    stated = [item for item in items if "download mode" in _plain(item).lower()]
+    found = {tuple(sorted((e or {}).items())) for e in map(_entry, stated)}
+    if len(found) != 1 or () in found:
+        return None
+    return dict(found.pop())
 
 
 def extract_download_mode(raw: str, page_url: str) -> dict | None:
     """{"mode": "manual", "steps": <the page's one Download Mode section, as written>}; None when the page states no
     such section, two different ones, or any one that is not a complete manual instruction to enter download mode
-    (then which one the board's is would be a guess: never pick another)."""
+    (then which one the board's is would be a guess: never pick another). A UiFlow2 guide states it in its flashing
+    step instead (_guide_download_mode)."""
+    if _GUIDE_RE.match(page_url or ""):
+        return _guide_download_mode(_unchromed(raw))
     found = set()
     for pattern in _DOWNLOAD_SECTION_RES:
         for m in pattern.finditer(raw or ""):
