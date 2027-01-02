@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "complete": true,
  "records": [
   {
@@ -12,18 +12,6 @@
    ],
    "quotes": [
     "OV2640 or OV3660 camera x1 (randomly shipped)"
-   ]
-  },
-  {
-   "record": "data/boards/m5stack/m5stack-papers3/board.md",
-   "id": "m5stack-papers3",
-   "urls": [
-    "https://docs.m5stack.com/en/core/papers3",
-    "https://github.com/clackups/draftling/releases/tag/v1.0.1"
-   ],
-   "quotes": [
-    "ESP32-S3R8 @ Xtensa 32-bit LX7 dual-core processor, clock frequency 240MHz",
-    "4.7 touch e-ink screen (full screen) @EPD_ED047TC1 Resolution: 960x540 pixels 16-level grayscale display"
    ]
   },
   {
@@ -155,6 +143,24 @@
    ]
   },
   {
+   "record": "data/boards/freenove/freenove-esp32-wrover/board.md",
+   "id": "freenove-esp32-wrover",
+   "urls": [
+    "https://github.com/Freenove/Freenove_ESP32_WROVER_Board",
+    "https://docs.freenove.com/projects/fnk0060/en/latest/fnk0060/codes/C/Preface.html",
+    "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/freenove_esp32_wrover.json",
+    "https://docs.freenove.com/projects/fnk0060/en/latest/",
+    "https://raw.githubusercontent.com/Freenove/Freenove_ESP32_WROVER_Board/main/ESP32_Pinout_V3.0.png",
+    "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/freenove_esp32_wrover.json",
+    "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/freenove_esp32_wrover.json"
+   ],
+   "quotes": [
+    "the ESP32-WROVER is designed based on the PCB on-board antenna-packaged ESP32-WROVER module",
+    "ESP32 uses CH340 to download codes",
+    "The version on the left is no longer mass-produced, and we mainly maintain the version on the right"
+   ]
+  },
+  {
    "record": "data/boards/freenove/freenove-fnk0104a/board.md",
    "id": "freenove-fnk0104a",
    "urls": [
@@ -210,6 +216,26 @@
    "quotes": [
     "ESP32 & 0.96 Inch OLED display",
     "Charging circuit",
+    "GPIOs are 3.3V tolerant only"
+   ]
+  },
+  {
+   "record": "data/boards/heltec/heltec-wifi-kit-32-v2/board.md",
+   "id": "heltec-wifi-kit-32-v2",
+   "urls": [
+    "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V2.pdf",
+    "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_pinoutDiagram_V2.pdf",
+    "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V1.PDF",
+    "https://resource.heltec.cn/download/WiFi_Kit_32/WIFI_Kit_32_Schematic_diagram_V2.1.PDF"
+   ],
+   "quotes": [
+    "WIFI_Kit_32(V2)",
+    "OLED Display",
+    "16(OLED_RST)",
+    "WIFI_Kit_32(V2.1)",
+    "NEW WIFI Kit 32 Pinout Diagram",
+    "Pins with this arrow are used by on-board OLED",
+    "Vext control",
     "GPIOs are 3.3V tolerant only"
    ]
   },
@@ -280,6 +306,89 @@
    ]
   },
   {
+   "record": "data/boards/lolin/lolin-c3-mini/board.md",
+   "id": "lolin-c3-mini",
+   "urls": [
+    "https://www.wemos.cc/en/latest/c3/c3_mini.html",
+    "https://documentation.espressif.com/esp32-c3_datasheet_en.html",
+    "https://www.wemos.cc/en/latest/_images/c3_mini_v2.1.0_2_16x16.jpg",
+    "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/lolin_c3_mini.json",
+    "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/lolin_c3_mini.json"
+   ],
+   "quotes": [
+    "Digital I/O Pins | 12"
+   ]
+  },
+  {
+   "record": "data/boards/lolin/lolin-d32/board.md",
+   "id": "lolin-d32",
+   "urls": [
+    "https://www.wemos.cc/en/latest/d32/d32.html",
+    "https://documentation.espressif.com/esp32-wroom-32_datasheet_en.html",
+    "https://mischianti.org/wp-content/uploads/2022/10/ESP32-WeMos-LOLIN-D32-pinout-mischianti.png",
+    "https://github.com/espressif/arduino-esp32/blob/master/variants/d32/pins_arduino.h",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+    "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/lolin_d32.json",
+    "https://www.wemos.cc/en/latest/_images/d32_v1.0.0_1_16x16.jpg",
+    "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/lolin_d32.json",
+    "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/lolin_d32.json"
+   ],
+   "quotes": [
+    "Digital I/O Pins | 22"
+   ]
+  },
+  {
+   "record": "data/boards/lolin/lolin-d32-pro/board.md",
+   "id": "lolin-d32-pro",
+   "urls": [
+    "https://www.wemos.cc/en/latest/d32/d32_pro.html",
+    "https://www.wemos.cc/en/latest/_images/d32_pro_v2.0.0_1_16x16.jpg",
+    "https://github.com/espressif/arduino-esp32/blob/master/variants/d32_pro/pins_arduino.h",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt",
+    "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/lolin_d32_pro.json",
+    "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/lolin_d32_pro.json",
+    "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/lolin_d32_pro.json"
+   ],
+   "quotes": [
+    "Digital I/O Pins | 22"
+   ]
+  },
+  {
+   "record": "data/boards/lolin/lolin-s2-mini/board.md",
+   "id": "lolin-s2-mini",
+   "urls": [
+    "https://www.wemos.cc/en/latest/s2/s2_mini.html",
+    "https://www.wemos.cc/en/latest/_images/s2_mini_v1.0.0_2_16x16.jpg",
+    "https://github.com/platformio/platform-espressif32/blob/v8.0.0/boards/lolin_s2_mini.json",
+    "https://github.com/pioarduino/platform-espressif32/blob/61.04.00/boards/lolin_s2_mini.json"
+   ],
+   "quotes": [
+    "Digital I/O Pins | 27"
+   ]
+  },
+  {
+   "record": "data/boards/lolin/lolin-s3/board.md",
+   "id": "lolin-s3",
+   "urls": [
+    "https://www.wemos.cc/en/latest/s3/s3.html",
+    "https://www.wemos.cc/en/latest/_images/s3_v1.0.0_2_16x16.jpg"
+   ],
+   "quotes": [
+    "Digital I/O Pins | 31"
+   ]
+  },
+  {
+   "record": "data/boards/lolin/lolin-s3-mini/board.md",
+   "id": "lolin-s3-mini",
+   "urls": [
+    "https://www.wemos.cc/en/latest/s3/s3_mini.html",
+    "https://www.wemos.cc/en/latest/_images/s3_mini_v1.0.0_2_16x16.jpg"
+   ],
+   "quotes": [
+    "Digital I/O Pins | 27"
+   ]
+  },
+  {
    "record": "data/boards/m5stack/m5atom-lite/board.md",
    "id": "m5atom-lite",
    "urls": [
@@ -342,11 +451,11 @@
   }
  ],
  "counts": {
-  "with_quotes": 96,
-  "judged": 96,
-  "fail": 6,
-  "inconclusive": 17,
-  "pages": 450,
-  "pages_read": 406
+  "with_quotes": 97,
+  "judged": 97,
+  "fail": 5,
+  "inconclusive": 25,
+  "pages": 453,
+  "pages_read": 388
  }
 }

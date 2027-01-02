@@ -333,12 +333,8 @@
     },
     "firebeetle-2-esp32-c6": {
       "board": "firebeetle-2-esp32-c6",
-      "expires": "2027-01-02T06:01:00.350731+00:00",
+      "expires": "2027-01-09T07:00:59.864954+00:00",
       "field_reasons": {
-        "download_mode": {
-          "manifest": "no_manifest",
-          "vendor": "no_pattern_match"
-        },
         "usb_serial": {
           "boards_txt": "field_absent",
           "manifest": "no_manifest",
@@ -346,20 +342,21 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-26T06:01:00.350731+00:00",
+      "timestamp": "2027-01-02T07:00:59.864954+00:00",
       "url": "https://wiki.dfrobot.com/dfr1075"
     },
     "firebeetle-2-esp32-e": {
       "board": "firebeetle-2-esp32-e",
-      "expires": "2027-01-02T06:01:00.350731+00:00",
+      "expires": "2027-01-09T07:00:59.864954+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "field_absent",
-          "vendor": "field_absent"
+          "vendor": "field_absent",
+          "wiki_page": "field_absent"
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-26T06:01:00.350731+00:00",
+      "timestamp": "2027-01-02T07:00:59.864954+00:00",
       "url": "https://wiki.dfrobot.com/dfr0654"
     },
     "firebeetle-2-esp32-s3": {
@@ -392,7 +389,7 @@
     },
     "freenove-esp32-wrover": {
       "board": "freenove-esp32-wrover",
-      "expires": "2027-01-02T08:00:59.788064+00:00",
+      "expires": "2027-01-09T09:00:59.663730+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -400,12 +397,12 @@
         }
       },
       "reason": "doc-unreachable",
-      "timestamp": "2026-12-26T08:00:59.788064+00:00",
+      "timestamp": "2027-01-02T09:00:59.663730+00:00",
       "url": null
     },
     "freenove-fnk0104a": {
       "board": "freenove-fnk0104a",
-      "expires": "2027-01-02T08:00:59.788064+00:00",
+      "expires": "2027-01-09T09:00:59.663730+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -418,7 +415,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-26T08:00:59.788064+00:00",
+      "timestamp": "2027-01-02T09:00:59.663730+00:00",
       "url": "https://docs.freenove.com/projects/fnk0104/en/latest/"
     },
     "freenove-fnk0104b": {
@@ -501,7 +498,7 @@
     },
     "heltec-wifi-lora-32-v3": {
       "board": "heltec-wifi-lora-32-v3",
-      "expires": "2027-01-02T11:01:00.135339+00:00",
+      "expires": "2027-01-09T12:01:00.254309+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -509,7 +506,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-26T11:01:00.135339+00:00",
+      "timestamp": "2027-01-02T12:01:00.254309+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wifi_lora_32/index.html"
     },
     "heltec-wireless-paper": {
@@ -527,7 +524,7 @@
     },
     "heltec-wireless-stick-v3": {
       "board": "heltec-wireless-stick-v3",
-      "expires": "2027-01-02T11:01:00.135339+00:00",
+      "expires": "2027-01-09T12:01:00.254309+00:00",
       "field_reasons": {
         "download_mode": {
           "manifest": "no_manifest",
@@ -535,7 +532,7 @@
         }
       },
       "reason": "nothing-groundable",
-      "timestamp": "2026-12-26T11:01:00.135339+00:00",
+      "timestamp": "2027-01-02T12:01:00.254309+00:00",
       "url": "https://docs.heltec.org/en/node/esp32/wireless_stick/index.html"
     },
     "heltec-wireless-tracker": {
