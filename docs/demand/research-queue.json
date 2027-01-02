@@ -5964,6 +5964,45 @@
    },
    "closed_on": "2027-01-01"
   },
+  "fix-b002c353d8563af170a3ac78": {
+   "term": "quote fix m5stick-cplus2",
+   "source": "quote_check",
+   "status": "linked",
+   "first_seen": "2027-01-02",
+   "history": [],
+   "linked_work": [
+    "https://github.com/fcavalcantirj/esp-atlas/pull/3424"
+   ],
+   "snapshot": "docs/demand/quote-report.json",
+   "quote": {
+    "record": "data/boards/m5stack/m5stick-cplus2/board.md",
+    "id": "m5stick-cplus2",
+    "quotes": [
+     "External Pins: G0, G25/G26, G36, G32, G33",
+     "Yellow: G32, White: G33"
+    ],
+    "urls": [
+     "https://docs.m5stack.com/en/core/M5StickC%20PLUS2",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt"
+    ],
+    "report_date": "2027-01-02"
+   },
+   "validation": {
+    "verified_on": "2027-01-02",
+    "forbidden_ids": [],
+    "verification_kind": "catalog_quote",
+    "validated_by": "jr demand-work executor (coding delegate), run fix-b002c353d8563af170a3ac78 2027-01-02",
+    "primary_sources": [
+     "https://docs.m5stack.com/en/core/M5StickC%20PLUS2"
+    ],
+    "expected_ids": [
+     "m5stick-cplus2"
+    ],
+    "notes": "The M5Stack docs page's Specifications table now lists External Pins as 'G0, G26, G36/G25, G32, G33' (same GPIO set, G36/G25 share a pad); its HY2.0-4P table renders header cells Black/Red/Yellow/White over PORT.CUSTOM GND 5V G32 G33. Both quotes rewritten as the page's own text; gpio_exposed/gpio_free values unchanged.",
+    "identity_verified": true,
+    "term_key": "quote fix m5stick cplus2"
+   }
+  },
   "resolver-0f6c35d9ecc08abc3cfa897e": {
    "term": "resolver m5stack download_mode",
    "source": "gauge_gap",
