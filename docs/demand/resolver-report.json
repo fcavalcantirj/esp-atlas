@@ -1,6 +1,6 @@
 {
  "version": 1,
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "complete": true,
  "records": [
   {
@@ -72,7 +72,7 @@
     "m5stamp-s3",
     "m5stick-s3"
    ],
-   "demand_impressions": 60,
+   "demand_impressions": 61,
    "ranks_poorly": 0
   },
   {
@@ -131,6 +131,23 @@
    "ranks_poorly": 0
   },
   {
+   "vendor": "heltec",
+   "field": "download_mode",
+   "missing": 7,
+   "records": 8,
+   "boards": [
+    "heltec-wifi-kit-32",
+    "heltec-wifi-kit-32-v2",
+    "heltec-wifi-kit-32-v3",
+    "heltec-wifi-lora-32-v3",
+    "heltec-wireless-paper",
+    "heltec-wireless-stick-v3",
+    "heltec-wireless-tracker"
+   ],
+   "demand_impressions": 0,
+   "ranks_poorly": 0
+  },
+  {
    "vendor": "lilygo",
    "field": "usb_serial",
    "missing": 7,
@@ -143,22 +160,6 @@
     "lilygo-t-qt-pro",
     "lilygo-t-watch-s3",
     "lilygo-t5-epaper-s3-pro"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
-  },
-  {
-   "vendor": "heltec",
-   "field": "download_mode",
-   "missing": 6,
-   "records": 7,
-   "boards": [
-    "heltec-wifi-kit-32",
-    "heltec-wifi-kit-32-v3",
-    "heltec-wifi-lora-32-v3",
-    "heltec-wireless-paper",
-    "heltec-wireless-stick-v3",
-    "heltec-wireless-tracker"
    ],
    "demand_impressions": 0,
    "ranks_poorly": 0
@@ -191,23 +192,8 @@
     "adafruit-metro-esp32-s3",
     "adafruit-sparkle-motion-stick"
    ],
-   "demand_impressions": 72,
+   "demand_impressions": 71,
    "ranks_poorly": 1
-  },
-  {
-   "vendor": "dfrobot",
-   "field": "download_mode",
-   "missing": 5,
-   "records": 7,
-   "boards": [
-    "beetle-esp32-c3",
-    "beetle-esp32-c6",
-    "firebeetle-2-esp32-c6",
-    "firebeetle-2-esp32-e",
-    "firebeetle-esp32"
-   ],
-   "demand_impressions": 0,
-   "ranks_poorly": 0
   },
   {
    "vendor": "dfrobot",
@@ -255,20 +241,6 @@
    "ranks_poorly": 0
   },
   {
-   "vendor": "adafruit",
-   "field": "download_mode",
-   "missing": 4,
-   "records": 27,
-   "boards": [
-    "adafruit-feather-esp32-c6",
-    "adafruit-feather-esp32-s2",
-    "adafruit-qt-py-esp32",
-    "adafruit-qt-py-esp32-c3"
-   ],
-   "demand_impressions": 72,
-   "ranks_poorly": 1
-  },
-  {
    "vendor": "freenove",
    "field": "dimensions_mm",
    "missing": 4,
@@ -279,7 +251,7 @@
     "freenove-fnk0104b",
     "freenove-fnk0104s"
    ],
-   "demand_impressions": 68,
+   "demand_impressions": 74,
    "ranks_poorly": 0
   },
   {
@@ -293,8 +265,22 @@
     "freenove-fnk0104b",
     "freenove-fnk0104s"
    ],
-   "demand_impressions": 68,
+   "demand_impressions": 74,
    "ranks_poorly": 0
+  },
+  {
+   "vendor": "adafruit",
+   "field": "download_mode",
+   "missing": 4,
+   "records": 27,
+   "boards": [
+    "adafruit-feather-esp32-c6",
+    "adafruit-feather-esp32-s2",
+    "adafruit-qt-py-esp32",
+    "adafruit-qt-py-esp32-c3"
+   ],
+   "demand_impressions": 71,
+   "ranks_poorly": 1
   },
   {
    "vendor": "m5stack",
@@ -307,7 +293,21 @@
     "m5stack-fire",
     "m5stick-s3"
    ],
-   "demand_impressions": 60,
+   "demand_impressions": 61,
+   "ranks_poorly": 0
+  },
+  {
+   "vendor": "dfrobot",
+   "field": "download_mode",
+   "missing": 4,
+   "records": 7,
+   "boards": [
+    "beetle-esp32-c3",
+    "beetle-esp32-c6",
+    "firebeetle-2-esp32-e",
+    "firebeetle-esp32"
+   ],
+   "demand_impressions": 0,
    "ranks_poorly": 0
   },
   {
@@ -376,7 +376,20 @@
     "freenove-fnk0104b",
     "freenove-fnk0104s"
    ],
-   "demand_impressions": 68,
+   "demand_impressions": 74,
+   "ranks_poorly": 0
+  },
+  {
+   "vendor": "heltec",
+   "field": "images",
+   "missing": 3,
+   "records": 8,
+   "boards": [
+    "heltec-wifi-kit-32",
+    "heltec-wifi-kit-32-v2",
+    "heltec-wireless-paper"
+   ],
+   "demand_impressions": 0,
    "ranks_poorly": 0
   },
   {
@@ -408,7 +421,7 @@
  ],
  "counts": {
   "vendors": 18,
-  "gaps": 25,
-  "boards_missing_total": 152
+  "gaps": 26,
+  "boards_missing_total": 155
  }
 }

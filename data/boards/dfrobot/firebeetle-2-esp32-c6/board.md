@@ -39,6 +39,9 @@ getting_started: https://wiki.dfrobot.com/dfr1075
 images:
   pinout: https://dfimg.dfrobot.com/5d57611a3416442fa39bffca/wiki/1fa8b29bf6d340347ccdc39f4648b949_0x0.png.webp
   photo: https://dfimg.dfrobot.com/enshop/DFR1075/DFR1075_Main_01_1200x630.jpg.webp
+download_mode:
+  mode: manual
+  steps: Press and hold BOOT, click RST, and then release the BOOT button to burn
 sources:
 - field: '*'
   url: https://wiki.dfrobot.com/dfr1075/
@@ -61,6 +64,9 @@ sources:
 - field: images
   url: https://wiki.dfrobot.com/dfr1075/
   verified: '2026-12-12'
+- field: download_mode
+  url: https://wiki.dfrobot.com/dfr1075/
+  verified: '2027-01-02'
 ---
 
 # DFRobot FireBeetle 2 ESP32-C6

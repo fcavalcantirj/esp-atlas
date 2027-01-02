@@ -4500,7 +4500,7 @@
    "branch": "jr/research-resolver-bd89e838b9e40c067108c5df",
    "term": "resolver m5stack download_mode",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-16",
    "source": "gauge_gap",
    "linked_work": [
@@ -4570,7 +4570,46 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-16",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2886"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2886",
+   "resolution": {
+    "status": "delivered",
+    "reason": "resolver_live postcondition observed",
+    "closed_on": "2027-01-02",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/2886",
+     "merge_sha": "500e9a200e2f5bef41138855c3df87c5ea311ff8",
+     "merged_at": "2026-12-16T18:38:18Z",
+     "verification_kind": "resolver_live",
+     "query": "resolver m5stack download_mode",
+     "checked_at": "2027-01-02T11:15:58.193801+00:00",
+     "expected_ids": [
+      "m5atom-lite",
+      "m5atoms3",
+      "m5atoms3-lite",
+      "m5cardputer",
+      "m5nanoc6",
+      "m5stack-core",
+      "m5stack-core-aws",
+      "m5stack-core2",
+      "m5stack-fire",
+      "m5stamp-c3",
+      "m5stick-c",
+      "m5stick-cplus",
+      "m5stick-cplus2"
+     ],
+     "forbidden_ids": [],
+     "source": "gauge_gap",
+     "vendor": "m5stack",
+     "field": "download_mode",
+     "gained": [
+      "m5atoms3",
+      "m5atoms3-lite",
+      "m5cardputer",
+      "m5nanoc6"
+     ],
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "dead-0018a98ab00715bcf5ca7e0c",
@@ -4984,7 +5023,7 @@
    "branch": "jr/research-resolver-4159ba53d429e79a2ec02bf0",
    "term": "resolver m5stack usb_serial",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-20",
    "source": "gauge_gap",
    "linked_work": [
@@ -5052,7 +5091,44 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-20",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3010"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3010",
+   "resolution": {
+    "status": "delivered",
+    "reason": "resolver_live postcondition observed",
+    "closed_on": "2027-01-02",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3010",
+     "merge_sha": "336f14aec57bab55c4f9bcc9cfd8d27e3c36c0fd",
+     "merged_at": "2026-12-20T17:57:22Z",
+     "verification_kind": "resolver_live",
+     "query": "resolver m5stack usb_serial",
+     "checked_at": "2027-01-02T11:15:58.193801+00:00",
+     "expected_ids": [
+      "m5atom-lite",
+      "m5atoms3",
+      "m5atoms3-lite",
+      "m5nanoc6",
+      "m5stack-core",
+      "m5stack-core-aws",
+      "m5stack-cores3",
+      "m5stack-fire",
+      "m5stamp-s3",
+      "m5stick-c",
+      "m5stick-cplus",
+      "m5stick-s3"
+     ],
+     "forbidden_ids": [],
+     "source": "gauge_gap",
+     "vendor": "m5stack",
+     "field": "usb_serial",
+     "gained": [
+      "m5atom-lite",
+      "m5stick-c",
+      "m5stick-cplus"
+     ],
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "dead-3a0ab8db424f74af5480287b",
@@ -6526,7 +6602,7 @@
    "branch": "jr/research-resolver-ec351679d206ce6166195ecc",
    "term": "resolver dfrobot download_mode",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-27",
    "source": "gauge_gap",
    "linked_work": [
@@ -6584,7 +6660,39 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-27",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3228"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3228",
+   "resolution": {
+    "status": "delivered",
+    "reason": "resolver_live postcondition observed",
+    "closed_on": "2027-01-02",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3228",
+     "merge_sha": "9906318733788204af1298255aceeb6c47ec7607",
+     "merged_at": "2026-12-27T18:38:16Z",
+     "verification_kind": "resolver_live",
+     "query": "resolver dfrobot download_mode",
+     "checked_at": "2027-01-02T11:15:58.193801+00:00",
+     "expected_ids": [
+      "beetle-esp32-c3",
+      "beetle-esp32-c6",
+      "firebeetle-2-esp32-c6",
+      "firebeetle-2-esp32-e",
+      "firebeetle-2-esp32-s3",
+      "firebeetle-esp32",
+      "romeo-esp32-s3"
+     ],
+     "forbidden_ids": [],
+     "source": "gauge_gap",
+     "vendor": "dfrobot",
+     "field": "download_mode",
+     "gained": [
+      "firebeetle-2-esp32-c6",
+      "firebeetle-2-esp32-s3",
+      "romeo-esp32-s3"
+     ],
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "universe-30465e7b8c07c9bbda27f6d2",
@@ -7135,7 +7243,7 @@
    "branch": "jr/research-resolver-a33ba4d618af789b189390cc",
    "term": "resolver m5stack dimensions_mm",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2026-12-30",
    "source": "gauge_gap",
    "linked_work": [
@@ -7193,7 +7301,39 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2026-12-30",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3324"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3324",
+   "resolution": {
+    "status": "delivered",
+    "reason": "resolver_live postcondition observed",
+    "closed_on": "2027-01-02",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3324",
+     "merge_sha": "955633cdb3c88c01cc204aad86d566e336213553",
+     "merged_at": "2026-12-30T17:40:25Z",
+     "verification_kind": "resolver_live",
+     "query": "resolver m5stack dimensions_mm",
+     "checked_at": "2027-01-02T11:15:58.193801+00:00",
+     "expected_ids": [
+      "m5stack-core",
+      "m5stack-core-aws",
+      "m5stack-cores3-se",
+      "m5stack-fire",
+      "m5stick-c",
+      "m5stick-cplus",
+      "m5stick-s3"
+     ],
+     "forbidden_ids": [],
+     "source": "gauge_gap",
+     "vendor": "m5stack",
+     "field": "dimensions_mm",
+     "gained": [
+      "m5stack-cores3-se",
+      "m5stick-c",
+      "m5stick-cplus"
+     ],
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "fix-fc073d6186ff761e094b37d0",
@@ -7475,7 +7615,7 @@
    "branch": "jr/research-fix-f01546d38493de336d573f6d",
    "term": "quote fix m5stack-papers3",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2027-01-01",
    "source": "quote_check",
    "linked_work": [
@@ -7527,14 +7667,34 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2027-01-01",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3396"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3396",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_quote postcondition observed",
+    "closed_on": "2027-01-02",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3396",
+     "merge_sha": "652cda49feb47b5ae96d5386bea78560434668a1",
+     "merged_at": "2027-01-01T16:34:31Z",
+     "verification_kind": "catalog_quote",
+     "query": "quote fix m5stack-papers3",
+     "checked_at": "2027-01-02T11:15:58.193801+00:00",
+     "expected_ids": [
+      "m5stack-papers3"
+     ],
+     "forbidden_ids": [],
+     "source": "quote_check",
+     "record": "data/boards/m5stack/m5stack-papers3/board.md",
+     "verdict": "PASS"
+    }
+   }
   },
   {
    "key": "universe-c7628c06e94abbba9ac3b5de",
    "branch": "jr/research-universe-c7628c06e94abbba9ac3b5de",
    "term": "Heltec WiFi Kit 32 (V2)",
    "phase": "author",
-   "state": "reserved",
+   "state": "delivered",
    "started_on": "2027-01-01",
    "source": "board_universe",
    "linked_work": [
@@ -7606,7 +7766,252 @@
     "reserved_by": "jr/demand_run.py"
    },
    "last_attempt_on": "2027-01-01",
-   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3397"
+   "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3397",
+   "resolution": {
+    "status": "delivered",
+    "reason": "catalog_part postcondition observed",
+    "closed_on": "2027-01-02",
+    "evidence": {
+     "pr_url": "https://github.com/fcavalcantirj/esp-atlas/pull/3397",
+     "merge_sha": "a36c3a20fb71851cfe5c14507946e96da19b4afc",
+     "merged_at": "2027-01-01T17:02:25Z",
+     "verification_kind": "catalog_part",
+     "query": "Heltec WiFi Kit 32 (V2)",
+     "checked_at": "2027-01-02T11:15:58.193801+00:00",
+     "expected_ids": [
+      "heltec-wifi-kit-32-v2"
+     ],
+     "forbidden_ids": [
+      "heltec-wifi-kit-32-v2-1"
+     ],
+     "source": "board_universe",
+     "universe": {
+      "lead": {
+       "source_key": "pioarduino:heltec_wifi_kit_32_v2",
+       "entries": [
+        "pioarduino:heltec_wifi_kit_32_v2"
+       ],
+       "name_hint": "Heltec WiFi Kit 32 (V2)",
+       "chip_hint": "esp32",
+       "vendor_hint": "Heltec Automation",
+       "brand": "heltec",
+       "page": "http://www.heltec.cn/project/wifi-kit-32/?lang=en",
+       "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_kit_32_v2.json"
+      },
+      "generated": "2026-09-07",
+      "registry": {
+       "name": "pioarduino boards/*.json",
+       "repo": "pioarduino/platform-espressif32",
+       "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+       "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+       "fetched": "2026-09-07"
+      },
+      "listed_on": "2027-01-01"
+     },
+     "http": 200,
+     "deployment": "59ef52cf59a598b6d6e01958f566b7278a3d239e",
+     "ids": [
+      "heltec-wifi-kit-32-v2"
+     ],
+     "missing": [],
+     "forbidden_hits": []
+    }
+   }
+  },
+  {
+   "key": "fix-b002c353d8563af170a3ac78",
+   "branch": "jr/research-fix-b002c353d8563af170a3ac78",
+   "term": "quote fix m5stick-cplus2",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2027-01-02",
+   "source": "quote_check",
+   "linked_work": [],
+   "quote": {
+    "record": "data/boards/m5stack/m5stick-cplus2/board.md",
+    "id": "m5stick-cplus2",
+    "quotes": [
+     "External Pins: G0, G25/G26, G36, G32, G33",
+     "Yellow: G32, White: G33"
+    ],
+    "urls": [
+     "https://docs.m5stack.com/en/core/M5StickC%20PLUS2",
+     "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt"
+    ],
+    "report_date": "2027-01-02"
+   },
+   "candidate": {
+    "term": "quote fix m5stick-cplus2",
+    "source": "quote_check",
+    "status": "new",
+    "first_seen": "2027-01-02",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/quote-report.json",
+    "quote": {
+     "record": "data/boards/m5stack/m5stick-cplus2/board.md",
+     "id": "m5stick-cplus2",
+     "quotes": [
+      "External Pins: G0, G25/G26, G36, G32, G33",
+      "Yellow: G32, White: G33"
+     ],
+     "urls": [
+      "https://docs.m5stack.com/en/core/M5StickC%20PLUS2",
+      "https://raw.githubusercontent.com/espressif/arduino-esp32/6048a624f084ea7f645384fd91c57f43e633875d/boards.txt"
+     ],
+     "report_date": "2027-01-02"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/quote-report.json",
+    "opened_on": "2027-01-02",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "resolver-0f6c35d9ecc08abc3cfa897e",
+   "branch": "jr/research-resolver-0f6c35d9ecc08abc3cfa897e",
+   "term": "resolver m5stack download_mode",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2027-01-02",
+   "source": "gauge_gap",
+   "linked_work": [],
+   "resolver": {
+    "vendor": "m5stack",
+    "field": "download_mode",
+    "missing": 9,
+    "records": 20,
+    "boards": [
+     "m5atom-lite",
+     "m5stack-core",
+     "m5stack-core-aws",
+     "m5stack-core2",
+     "m5stack-fire",
+     "m5stamp-c3",
+     "m5stick-c",
+     "m5stick-cplus",
+     "m5stick-cplus2"
+    ],
+    "report_date": "2027-01-02"
+   },
+   "candidate": {
+    "term": "resolver m5stack download_mode",
+    "source": "gauge_gap",
+    "status": "new",
+    "first_seen": "2027-01-02",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "docs/demand/resolver-report.json",
+    "resolver": {
+     "vendor": "m5stack",
+     "field": "download_mode",
+     "missing": 9,
+     "records": 20,
+     "boards": [
+      "m5atom-lite",
+      "m5stack-core",
+      "m5stack-core-aws",
+      "m5stack-core2",
+      "m5stack-fire",
+      "m5stamp-c3",
+      "m5stick-c",
+      "m5stick-cplus",
+      "m5stick-cplus2"
+     ],
+     "report_date": "2027-01-02"
+    }
+   },
+   "provenance": {
+    "snapshot": "docs/demand/resolver-report.json",
+    "opened_on": "2027-01-02",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
+  },
+  {
+   "key": "universe-0c0e343595aa012c676a3bb8",
+   "branch": "jr/research-universe-0c0e343595aa012c676a3bb8",
+   "term": "Heltec WiFi LoRa 32",
+   "phase": "research",
+   "state": "reserved",
+   "started_on": "2027-01-02",
+   "source": "board_universe",
+   "linked_work": [],
+   "universe": {
+    "lead": {
+     "source_key": "pioarduino:heltec_wifi_lora_32",
+     "entries": [
+      "pioarduino:heltec_wifi_lora_32"
+     ],
+     "name_hint": "Heltec WiFi LoRa 32",
+     "chip_hint": "esp32",
+     "vendor_hint": "Heltec Automation",
+     "brand": "heltec",
+     "page": "http://www.heltec.cn",
+     "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_lora_32.json"
+    },
+    "generated": "2026-09-07",
+    "registry": {
+     "name": "pioarduino boards/*.json",
+     "repo": "pioarduino/platform-espressif32",
+     "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+     "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+     "fetched": "2026-09-07"
+    },
+    "listed_on": "2027-01-02"
+   },
+   "candidate": {
+    "term": "Heltec WiFi LoRa 32",
+    "source": "board_universe",
+    "status": "new",
+    "first_seen": "2027-01-02",
+    "history": [],
+    "linked_work": [],
+    "snapshot": "data/board_universe.json",
+    "universe": {
+     "lead": {
+      "source_key": "pioarduino:heltec_wifi_lora_32",
+      "entries": [
+       "pioarduino:heltec_wifi_lora_32"
+      ],
+      "name_hint": "Heltec WiFi LoRa 32",
+      "chip_hint": "esp32",
+      "vendor_hint": "Heltec Automation",
+      "brand": "heltec",
+      "page": "http://www.heltec.cn",
+      "registry_url": "https://github.com/pioarduino/platform-espressif32/blob/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards/heltec_wifi_lora_32.json"
+     },
+     "generated": "2026-09-07",
+     "registry": {
+      "name": "pioarduino boards/*.json",
+      "repo": "pioarduino/platform-espressif32",
+      "ref": "32f6bf400b276b0f61cf42c50490a7808ee3457e",
+      "url": "https://github.com/pioarduino/platform-espressif32/tree/32f6bf400b276b0f61cf42c50490a7808ee3457e/boards",
+      "fetched": "2026-09-07"
+     },
+     "listed_on": "2027-01-02"
+    }
+   },
+   "provenance": {
+    "snapshot": "data/board_universe.json",
+    "opened_on": "2027-01-02",
+    "status": "new",
+    "remote": {
+     "branch": false,
+     "prs": []
+    },
+    "reserved_by": "jr/demand_run.py"
+   }
   }
  ]
 }
