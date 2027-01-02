@@ -1,0 +1,3301 @@
+{
+ "date": "2027-01-02",
+ "window": {
+  "start": "2026-12-04",
+  "end": "2026-12-31"
+ },
+ "weight_formula_version": "v2",
+ "d2_available": false,
+ "gsc_pull_ok": true,
+ "count": 40,
+ "items": [
+  {
+   "term": "esp32-s31",
+   "raw_terms": [
+    "esp32 s31",
+    "esp32-s31",
+    "esp32s31"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc",
+    "trends"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 478,
+   "clicks": 5,
+   "ctr": 0.0105,
+   "position": 14.0,
+   "events": null,
+   "zero_result": null,
+   "weight": 840.96,
+   "trends_interest": 54,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32-s3",
+    "firmware_token": null,
+    "capability": [],
+    "part": "esp32-s31"
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/parts/esp32-s31",
+   "first_seen": "2026-11-25",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "bruce esp32 s3",
+   "raw_terms": [
+    "bruce 1.16.1",
+    "bruce esp",
+    "bruce esp 32",
+    "bruce esp32",
+    "bruce esp32 firmware",
+    "bruce esp32 flasher",
+    "bruce esp32 s3",
+    "bruce firmware",
+    "bruce firmware esp32",
+    "bruce firmware esp32 s3",
+    "bruce firmware esp32-s3",
+    "bruce firmware flasher",
+    "bruce web flash",
+    "bruce web flasher",
+    "esp bruce",
+    "esp32 bruce",
+    "esp32 bruce firmware",
+    "esp32 s3 bruce"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 962,
+   "clicks": 8,
+   "ctr": 0.0083,
+   "position": 8.8,
+   "events": null,
+   "zero_result": null,
+   "weight": 839.53,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": "bruce",
+    "capability": [],
+    "part": "esp32-s3"
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/bruce",
+   "first_seen": "2026-12-28",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esphome web flasher",
+   "raw_terms": [
+    "esphome firmware",
+    "esphome flash",
+    "esphome flasher",
+    "esphome web flasher",
+    "esphome webflasher",
+    "esphome-flasher"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 290,
+   "clicks": 2,
+   "ctr": 0.0069,
+   "position": 8.3,
+   "events": null,
+   "zero_result": null,
+   "weight": 239.04,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": null,
+    "firmware_token": "esphome",
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/esphome",
+   "first_seen": "2026-12-11",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32 s2",
+   "raw_terms": [
+    "esp32 s2",
+    "esp32-s2"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 43,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 53.6,
+   "events": null,
+   "zero_result": null,
+   "weight": 230.48,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": null,
+    "capability": [],
+    "part": "esp32-s2"
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/parts/esp32-s2",
+   "first_seen": "2026-11-25",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32 c5",
+   "raw_terms": [
+    "esp32 c5",
+    "esp32-c5"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 94,
+   "clicks": 1,
+   "ctr": 0.0106,
+   "position": 23.1,
+   "events": null,
+   "zero_result": null,
+   "weight": 214.84,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": null,
+    "capability": [],
+    "part": "esp32-c5"
+   },
+   "gap": "RANKS_POORLY",
+   "landing_page": "https://esp-atlas.com/parts/esp32-c5",
+   "first_seen": "2026-11-03",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32 s3",
+   "raw_terms": [
+    "esp32 s3",
+    "esp32 s3 specs",
+    "esp32-s3",
+    "esp32-s3 datasheet",
+    "esp32-s3 specs"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 151,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 9.7,
+   "events": null,
+   "zero_result": null,
+   "weight": 146.47,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": null,
+    "capability": [],
+    "part": "esp32-s3"
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/parts/esp32-s3",
+   "first_seen": "2026-11-29",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32 marauder flash",
+   "raw_terms": [
+    "esp marauder flasher",
+    "esp32 marauder",
+    "esp32 marauder flash"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 89,
+   "clicks": 1,
+   "ctr": 0.0112,
+   "position": 16.5,
+   "events": null,
+   "zero_result": null,
+   "weight": 145.21,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": "esp32marauder",
+    "capability": [],
+    "part": null
+   },
+   "gap": "RANKS_POORLY",
+   "landing_page": "https://esp-atlas.com/firmware/esp32marauder",
+   "first_seen": "2026-12-15",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "tagtinker",
+   "raw_terms": [
+    "tagtinker"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 176,
+   "clicks": 1,
+   "ctr": 0.0057,
+   "position": 7.8,
+   "events": null,
+   "zero_result": null,
+   "weight": 136.5,
+   "trends_interest": 0,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": null,
+    "firmware_token": "tagtinker-adv",
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/tagtinker-adv",
+   "first_seen": "2026-12-25",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32 h2",
+   "raw_terms": [
+    "esp32 h2",
+    "esp32-h2"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 32,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 42.1,
+   "events": null,
+   "zero_result": null,
+   "weight": 134.72,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": null,
+    "capability": [],
+    "part": "esp32-h2"
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/parts/esp32-h2",
+   "first_seen": "2026-11-26",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32 c6",
+   "raw_terms": [
+    "esp32 c6",
+    "esp32-c6",
+    "esp32-c6 pinout"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 71,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 16.6,
+   "events": null,
+   "zero_result": null,
+   "weight": 117.86,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": null,
+    "capability": [],
+    "part": "esp32-c6"
+   },
+   "gap": "RANKS_POORLY",
+   "landing_page": "https://esp-atlas.com/parts/adafruit-feather-esp32-c6",
+   "first_seen": "2026-11-15",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "cathack firmware",
+   "raw_terms": [
+    "cathack",
+    "cathack firmware"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 186,
+   "clicks": 11,
+   "ctr": 0.0591,
+   "position": 6.6,
+   "events": null,
+   "zero_result": null,
+   "weight": 115.5,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": null,
+    "firmware_token": "cathack",
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/cathack",
+   "first_seen": "2027-01-02",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32 c2",
+   "raw_terms": [
+    "esp32 c2",
+    "esp32-c2",
+    "esp32c2"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 78,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 10.3,
+   "events": null,
+   "zero_result": null,
+   "weight": 80.34,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": null,
+    "capability": [],
+    "part": "esp32-c2"
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/parts/esp32-c2",
+   "first_seen": "2026-11-28",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "cardputer adv os",
+   "raw_terms": [
+    "cardputer adv flipper zero",
+    "cardputer adv flipper zero firmware",
+    "cardputer adv meshcore",
+    "cardputer adv os",
+    "term512 cardputer adv"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 101,
+   "clicks": 3,
+   "ctr": 0.0297,
+   "position": 7.8,
+   "events": null,
+   "zero_result": null,
+   "weight": 76.44,
+   "trends_interest": null,
+   "resolved": {
+    "board": "m5cardputer-adv",
+    "board_model": null,
+    "chip": "esp32-s3",
+    "firmware_token": "advanceos-for-cardputer",
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/meshcore-cardputer-adv",
+   "first_seen": "2026-12-30",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "advance os cardputer",
+   "raw_terms": [
+    "advance os cardputer",
+    "advanceos cardputer",
+    "cardputer area 512",
+    "cardputer meshcore",
+    "cardputer meshcore firmware",
+    "cardputer zero firmware"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 118,
+   "clicks": 11,
+   "ctr": 0.0932,
+   "position": 7.0,
+   "events": null,
+   "zero_result": null,
+   "weight": 74.9,
+   "trends_interest": null,
+   "resolved": {
+    "board": "m5cardputer",
+    "board_model": null,
+    "chip": "esp32-s3",
+    "firmware_token": "advanceos-for-cardputer",
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/meshcore-cardputer-adv",
+   "first_seen": "2026-12-20",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "area 512 cardputer",
+   "raw_terms": [
+    "area 512 cardputer",
+    "area512 cardputer"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 103,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 6.8,
+   "events": null,
+   "zero_result": null,
+   "weight": 70.04,
+   "trends_interest": null,
+   "resolved": {
+    "board": "m5cardputer",
+    "board_model": null,
+    "chip": "esp32-s3",
+    "firmware_token": "area512",
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/area512",
+   "first_seen": "2026-11-15",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "m5 stick s3",
+   "raw_terms": [
+    "m5 stick s3"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 61,
+   "clicks": 2,
+   "ctr": 0.0328,
+   "position": 11.0,
+   "events": null,
+   "zero_result": null,
+   "weight": 64.9,
+   "trends_interest": null,
+   "resolved": {
+    "board": "m5stick-s3",
+    "board_model": null,
+    "chip": "esp32-s3",
+    "firmware_token": null,
+    "capability": [],
+    "part": null
+   },
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/parts/m5stick-s3",
+   "first_seen": "2026-12-20",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32 firmware",
+   "raw_terms": [
+    "esp32 firmware"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 31,
+   "clicks": 2,
+   "ctr": 0.0645,
+   "position": 17.3,
+   "events": null,
+   "zero_result": null,
+   "weight": 50.17,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": null,
+    "capability": [],
+    "part": null
+   },
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/firmware",
+   "first_seen": "2026-12-08",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "fnk0104s",
+   "raw_terms": [
+    "fnk0104s",
+    "freenove fnk0104s"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 74,
+   "clicks": 4,
+   "ctr": 0.0541,
+   "position": 5.6,
+   "events": null,
+   "zero_result": null,
+   "weight": 39.2,
+   "trends_interest": null,
+   "resolved": {
+    "board": "freenove-fnk0104s",
+    "board_model": "fnk0104s",
+    "chip": "esp32-s3",
+    "firmware_token": null,
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/parts/freenove-fnk0104s",
+   "first_seen": "2026-12-27",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "area512 firmware",
+   "raw_terms": [
+    "area512",
+    "area512 firmware"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 85,
+   "clicks": 4,
+   "ctr": 0.0471,
+   "position": 4.8,
+   "events": null,
+   "zero_result": null,
+   "weight": 38.88,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": null,
+    "firmware_token": "area512",
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/area512",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "meshcore cardputer adv",
+   "raw_terms": [
+    "meshcore cardputer adv"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 45,
+   "clicks": 1,
+   "ctr": 0.0222,
+   "position": 8.6,
+   "events": null,
+   "zero_result": null,
+   "weight": 37.84,
+   "trends_interest": null,
+   "resolved": {
+    "board": "m5cardputer-adv",
+    "board_model": null,
+    "chip": "esp32-s3",
+    "firmware_token": "meshcore-cardputer",
+    "capability": [
+     "mesh"
+    ],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/meshcore-cardputer-adv",
+   "first_seen": "2026-12-29",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "teamnerdminer@getalby.com",
+   "raw_terms": [
+    "teamnerdminer@getalby.com"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 48,
+   "clicks": 1,
+   "ctr": 0.0208,
+   "position": 7.3,
+   "events": null,
+   "zero_result": null,
+   "weight": 34.31,
+   "trends_interest": null,
+   "resolved": null,
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/firmware/nerdminer-v2",
+   "first_seen": "2026-11-25",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32 wi-fi game server",
+   "raw_terms": [
+    "esp32 wi-fi game server"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 38,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 9.0,
+   "events": null,
+   "zero_result": null,
+   "weight": 34.2,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": "esp-game-server",
+    "capability": [
+     "wifi"
+    ],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/esp-game-server",
+   "first_seen": "2026-12-22",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32 firmware list",
+   "raw_terms": [
+    "esp32 firmware list"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 46,
+   "clicks": 3,
+   "ctr": 0.0652,
+   "position": 7.5,
+   "events": null,
+   "zero_result": null,
+   "weight": 32.25,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": null,
+    "capability": [],
+    "part": null
+   },
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/firmware",
+   "first_seen": "2026-12-06",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32c5",
+   "raw_terms": [
+    "esp32c5"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 14,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 22.6,
+   "events": null,
+   "zero_result": null,
+   "weight": 31.64,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": "seeed-xiao-esp32c5",
+    "capability": [],
+    "part": "esp32-c5"
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/parts/esp32-c5",
+   "first_seen": "2026-11-30",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32s3",
+   "raw_terms": [
+    "esp32s3",
+    "esp32s3 specs"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 32,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 9.6,
+   "events": null,
+   "zero_result": null,
+   "weight": 30.72,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": "boot-linux-esp32s3-playground",
+    "capability": [],
+    "part": "esp32-s3"
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/parts/esp32-s3",
+   "first_seen": "2026-12-21",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32-h4",
+   "raw_terms": [
+    "esp32-h4"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 11,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 23.9,
+   "events": null,
+   "zero_result": null,
+   "weight": 26.29,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32-h4",
+    "firmware_token": null,
+    "capability": [],
+    "part": "esp32-h4"
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/parts/esp32-h4",
+   "first_seen": "2026-12-02",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "evil flasher",
+   "raw_terms": [
+    "evil flasher"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 29,
+   "clicks": 2,
+   "ctr": 0.069,
+   "position": 8.2,
+   "events": null,
+   "zero_result": null,
+   "weight": 22.14,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": null,
+    "firmware_token": "evil-m5project",
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/evil-m5project",
+   "first_seen": "2026-12-31",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32 firmwares",
+   "raw_terms": [
+    "esp32 firmwares"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 17,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 12.7,
+   "events": null,
+   "zero_result": null,
+   "weight": 21.59,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": null,
+    "capability": [],
+    "part": null
+   },
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/firmware",
+   "first_seen": "2026-12-28",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "nerdminer v2 firmware",
+   "raw_terms": [
+    "nerdminer v2 firmware"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 19,
+   "clicks": 1,
+   "ctr": 0.0526,
+   "position": 9.8,
+   "events": null,
+   "zero_result": null,
+   "weight": 17.64,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": null,
+    "firmware_token": "nerdminer-modded",
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/nerdminer-v2",
+   "first_seen": "2027-01-02",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "keeloq_mfcodes",
+   "raw_terms": [
+    "keeloq_mfcodes"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 21,
+   "clicks": 4,
+   "ctr": 0.1905,
+   "position": 9.5,
+   "events": null,
+   "zero_result": null,
+   "weight": 16.15,
+   "trends_interest": null,
+   "resolved": null,
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/firmware/flipper-zero-esp32-adv",
+   "first_seen": "2026-11-03",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "\ub2e4\ub9c8\uace0\uce58 \ud38c\uc6e8\uc5b4 \ud30c\uc77c",
+   "raw_terms": [
+    "\ub2e4\ub9c8\uace0\uce58 \ud38c\uc6e8\uc5b4 \ud30c\uc77c"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 11,
+   "clicks": 1,
+   "ctr": 0.0909,
+   "position": 15.0,
+   "events": null,
+   "zero_result": null,
+   "weight": 15.0,
+   "trends_interest": null,
+   "resolved": null,
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/firmware/tamaputer",
+   "first_seen": "2026-12-22",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "brucedevices/firmware",
+   "raw_terms": [
+    "brucedevices/firmware"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 12,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 12.4,
+   "events": null,
+   "zero_result": null,
+   "weight": 14.88,
+   "trends_interest": null,
+   "resolved": null,
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/firmware/bruce",
+   "first_seen": "2026-12-18",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "flipper zero meets cardputer",
+   "raw_terms": [
+    "flipper zero meets cardputer"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 32,
+   "clicks": 2,
+   "ctr": 0.0625,
+   "position": 4.6,
+   "events": null,
+   "zero_result": null,
+   "weight": 13.8,
+   "trends_interest": null,
+   "resolved": {
+    "board": "m5cardputer",
+    "board_model": null,
+    "chip": "esp32-s3",
+    "firmware_token": "flipper-tesla-fsd",
+    "capability": [],
+    "part": null
+   },
+   "gap": "UNCOVERED",
+   "landing_page": "https://esp-atlas.com/firmware/flipper-zero-meets-m5stack-cardputer",
+   "first_seen": "2026-12-17",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp 32 s31",
+   "raw_terms": [
+    "esp 32 s31"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 11,
+   "clicks": null,
+   "ctr": 0.0,
+   "position": 10.5,
+   "events": null,
+   "zero_result": null,
+   "weight": 11.55,
+   "trends_interest": null,
+   "resolved": null,
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/parts/esp32-s31",
+   "first_seen": "2026-12-14",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "cyd firmware list",
+   "raw_terms": [
+    "cyd firmware list"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 13,
+   "clicks": 4,
+   "ctr": 0.3077,
+   "position": 12.8,
+   "events": null,
+   "zero_result": null,
+   "weight": 11.52,
+   "trends_interest": null,
+   "resolved": null,
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/firmware",
+   "first_seen": "2026-12-28",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "flipper zero cardputer adv",
+   "raw_terms": [
+    "flipper zero cardputer adv"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 13,
+   "clicks": 1,
+   "ctr": 0.0769,
+   "position": 8.7,
+   "events": null,
+   "zero_result": null,
+   "weight": 10.44,
+   "trends_interest": null,
+   "resolved": {
+    "board": "m5cardputer-adv",
+    "board_model": null,
+    "chip": "esp32-s3",
+    "firmware_token": "flipper-tesla-fsd",
+    "capability": [],
+    "part": null
+   },
+   "gap": "UNCOVERED",
+   "landing_page": "https://esp-atlas.com/firmware/flipper-zero-esp32-adv",
+   "first_seen": "2026-12-27",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "advanceos",
+   "raw_terms": [
+    "advanceos"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 20,
+   "clicks": 1,
+   "ctr": 0.05,
+   "position": 4.6,
+   "events": null,
+   "zero_result": null,
+   "weight": 8.74,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": null,
+    "firmware_token": "advanceos-for-cardputer",
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/advanceos-for-cardputer",
+   "first_seen": "2026-12-27",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "esp32 groovebox",
+   "raw_terms": [
+    "esp32 groovebox"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 11,
+   "clicks": 2,
+   "ctr": 0.1818,
+   "position": 7.5,
+   "events": null,
+   "zero_result": null,
+   "weight": 6.75,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": null,
+    "capability": [],
+    "part": null
+   },
+   "gap": "UNRESOLVED",
+   "landing_page": "https://esp-atlas.com/firmware/microgroove",
+   "first_seen": "2026-12-28",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "dasai mochi esp32 firmware",
+   "raw_terms": [
+    "dasai mochi esp32 firmware"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 11,
+   "clicks": 2,
+   "ctr": 0.1818,
+   "position": 5.9,
+   "events": null,
+   "zero_result": null,
+   "weight": 5.31,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": "esp32",
+    "firmware_token": "bettermochi",
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/bettermochi",
+   "first_seen": "2026-12-21",
+   "last_seen": "2027-01-02"
+  },
+  {
+   "term": "palnagotchi",
+   "raw_terms": [
+    "palnagotchi"
+   ],
+   "source": [
+    "gsc_query"
+   ],
+   "sources": [
+    "gsc"
+   ],
+   "lane_yield": {
+    "lane": "demand",
+    "week": "2026-W53",
+    "per_page": 0.0,
+    "pages": 7,
+    "source": "outcomes-2026-12-27.json"
+   },
+   "impressions": 12,
+   "clicks": 1,
+   "ctr": 0.0833,
+   "position": 4.2,
+   "events": null,
+   "zero_result": null,
+   "weight": 4.62,
+   "trends_interest": null,
+   "resolved": {
+    "board": null,
+    "board_model": null,
+    "chip": null,
+    "firmware_token": "m5-palnagotchi",
+    "capability": [],
+    "part": null
+   },
+   "gap": "COVERED_OK",
+   "landing_page": "https://esp-atlas.com/firmware/m5-palnagotchi",
+   "first_seen": "2026-12-27",
+   "last_seen": "2027-01-02"
+  }
+ ],
+ "trends_ok": true,
+ "trends_error": null,
+ "pages": [
+  {
+   "page": "/firmware/bruce",
+   "clicks": 45,
+   "impressions": 3081,
+   "position": 9.12
+  },
+  {
+   "page": "/firmware/flipper-zero-meets-m5stack-cardputer",
+   "clicks": 45,
+   "impressions": 1142,
+   "position": 7.39
+  },
+  {
+   "page": "/parts/esp32-s3",
+   "clicks": 0,
+   "impressions": 1012,
+   "position": 10.62
+  },
+  {
+   "page": "/firmware/esp32marauder",
+   "clicks": 29,
+   "impressions": 959,
+   "position": 11.38
+  },
+  {
+   "page": "/firmware/nerdminer-v2",
+   "clicks": 31,
+   "impressions": 794,
+   "position": 8.07
+  },
+  {
+   "page": "/parts/m5stick-s3",
+   "clicks": 5,
+   "impressions": 755,
+   "position": 9.39
+  },
+  {
+   "page": "/firmware/flipper-zero-esp32-adv",
+   "clicks": 20,
+   "impressions": 715,
+   "position": 9.35
+  },
+  {
+   "page": "/firmware/meshcore-cardputer-adv",
+   "clicks": 11,
+   "impressions": 711,
+   "position": 7.92
+  },
+  {
+   "page": "/parts/esp32-s31",
+   "clicks": 7,
+   "impressions": 706,
+   "position": 13.52
+  },
+  {
+   "page": "/firmware",
+   "clicks": 37,
+   "impressions": 664,
+   "position": 12.5
+  },
+  {
+   "page": "/firmware/area512",
+   "clicks": 25,
+   "impressions": 637,
+   "position": 6.17
+  },
+  {
+   "page": "/firmware/esphome",
+   "clicks": 7,
+   "impressions": 601,
+   "position": 9.34
+  },
+  {
+   "page": "/firmware/launcher",
+   "clicks": 18,
+   "impressions": 557,
+   "position": 9.49
+  },
+  {
+   "page": "/parts/esp32-c6",
+   "clicks": 0,
+   "impressions": 537,
+   "position": 11.05
+  },
+  {
+   "page": "/firmware/advanceos-for-cardputer",
+   "clicks": 37,
+   "impressions": 523,
+   "position": 4.69
+  },
+  {
+   "page": "/firmware/cathack",
+   "clicks": 29,
+   "impressions": 419,
+   "position": 6.2
+  },
+  {
+   "page": "/firmware/evil-m5project",
+   "clicks": 8,
+   "impressions": 375,
+   "position": 8.39
+  },
+  {
+   "page": "/firmware/ruview",
+   "clicks": 5,
+   "impressions": 347,
+   "position": 9.76
+  },
+  {
+   "page": "/firmware/picoware",
+   "clicks": 4,
+   "impressions": 330,
+   "position": 7.64
+  },
+  {
+   "page": "/parts/freenove-fnk0104s",
+   "clicks": 13,
+   "impressions": 330,
+   "position": 7.06
+  },
+  {
+   "page": "/firmware/tamaputer",
+   "clicks": 18,
+   "impressions": 301,
+   "position": 6.88
+  },
+  {
+   "page": "/firmware/ghostesp",
+   "clicks": 2,
+   "impressions": 294,
+   "position": 11.22
+  },
+  {
+   "page": "/firmware/bettermochi",
+   "clicks": 26,
+   "impressions": 280,
+   "position": 5.46
+  },
+  {
+   "page": "/firmware/evil-portal-m5stack",
+   "clicks": 7,
+   "impressions": 266,
+   "position": 10.26
+  },
+  {
+   "page": "/firmware/m5stick-nemo",
+   "clicks": 18,
+   "impressions": 258,
+   "position": 10.17
+  },
+  {
+   "page": "/firmware/m5porkchop",
+   "clicks": 7,
+   "impressions": 256,
+   "position": 6.45
+  },
+  {
+   "page": "/firmware/tagtinker-adv",
+   "clicks": 6,
+   "impressions": 230,
+   "position": 7.49
+  },
+  {
+   "page": "/boards",
+   "clicks": 1,
+   "impressions": 221,
+   "position": 49.27
+  },
+  {
+   "page": "/parts/esp32-c5",
+   "clicks": 2,
+   "impressions": 201,
+   "position": 21.4
+  },
+  {
+   "page": "/firmware/m5gotchi",
+   "clicks": 1,
+   "impressions": 196,
+   "position": 5.07
+  },
+  {
+   "page": "/firmware/rogueduck",
+   "clicks": 11,
+   "impressions": 187,
+   "position": 9.09
+  },
+  {
+   "page": "/firmware/squachwatch-cyd",
+   "clicks": 3,
+   "impressions": 185,
+   "position": 6.92
+  },
+  {
+   "page": "/firmware/tasmota",
+   "clicks": 1,
+   "impressions": 169,
+   "position": 23.17
+  },
+  {
+   "page": "/firmware/m5cardputer-webradio",
+   "clicks": 1,
+   "impressions": 163,
+   "position": 8.09
+  },
+  {
+   "page": "/parts/esp32-c2",
+   "clicks": 0,
+   "impressions": 161,
+   "position": 9.05
+  },
+  {
+   "page": "/parts/esp32-c3",
+   "clicks": 0,
+   "impressions": 152,
+   "position": 14.66
+  },
+  {
+   "page": "/firmware/wled",
+   "clicks": 2,
+   "impressions": 137,
+   "position": 17.67
+  },
+  {
+   "page": "/firmware/flock-you",
+   "clicks": 2,
+   "impressions": 129,
+   "position": 6.43
+  },
+  {
+   "page": "/firmware/stack-chan",
+   "clicks": 2,
+   "impressions": 127,
+   "position": 12.38
+  },
+  {
+   "page": "/parts/xiao-esp32s3-sense",
+   "clicks": 0,
+   "impressions": 125,
+   "position": 12.66
+  },
+  {
+   "page": "/parts/freenove-fnk0104b",
+   "clicks": 1,
+   "impressions": 121,
+   "position": 7.73
+  },
+  {
+   "page": "/firmware/m5-crystal",
+   "clicks": 6,
+   "impressions": 120,
+   "position": 7.69
+  },
+  {
+   "page": "/firmware/xiaozhi-esp32",
+   "clicks": 4,
+   "impressions": 119,
+   "position": 13.08
+  },
+  {
+   "page": "/parts/m5stick-cplus2",
+   "clicks": 0,
+   "impressions": 119,
+   "position": 32.12
+  },
+  {
+   "page": "/firmware/usbarmyknife",
+   "clicks": 7,
+   "impressions": 107,
+   "position": 8.13
+  },
+  {
+   "page": "/firmware/stackchan-mcp",
+   "clicks": 5,
+   "impressions": 106,
+   "position": 8.93
+  },
+  {
+   "page": "/parts/esp32-h4",
+   "clicks": 1,
+   "impressions": 106,
+   "position": 8.97
+  },
+  {
+   "page": "/parts/esp32-s2",
+   "clicks": 1,
+   "impressions": 102,
+   "position": 32.41
+  },
+  {
+   "page": "/firmware/cardbuddy",
+   "clicks": 5,
+   "impressions": 101,
+   "position": 5.6
+  },
+  {
+   "page": "/firmware/meshtastic",
+   "clicks": 0,
+   "impressions": 95,
+   "position": 21.04
+  },
+  {
+   "page": "/firmware/openmqttgateway",
+   "clicks": 0,
+   "impressions": 94,
+   "position": 17.43
+  },
+  {
+   "page": "/firmware/droidputter",
+   "clicks": 0,
+   "impressions": 93,
+   "position": 12.86
+  },
+  {
+   "page": "/firmware/sound-terrarium",
+   "clicks": 2,
+   "impressions": 92,
+   "position": 7.51
+  },
+  {
+   "page": "/parts/waveshare-esp32-s3-rlcd-42",
+   "clicks": 0,
+   "impressions": 88,
+   "position": 11.91
+  },
+  {
+   "page": "/firmware/zx-spectrum-cardputer-internal",
+   "clicks": 1,
+   "impressions": 85,
+   "position": 6.73
+  },
+  {
+   "page": "/parts/m5stack-cores3-se",
+   "clicks": 1,
+   "impressions": 83,
+   "position": 11.16
+  },
+  {
+   "page": "/firmware/ghost-esp",
+   "clicks": 0,
+   "impressions": 80,
+   "position": 14.43
+  },
+  {
+   "page": "/firmware/esp-game-server",
+   "clicks": 2,
+   "impressions": 78,
+   "position": 7.88
+  },
+  {
+   "page": "/parts/lolin-d32",
+   "clicks": 1,
+   "impressions": 75,
+   "position": 6.16
+  },
+  {
+   "page": "/brands/lolin",
+   "clicks": 1,
+   "impressions": 73,
+   "position": 9.93
+  },
+  {
+   "page": "/wizard",
+   "clicks": 0,
+   "impressions": 73,
+   "position": 22.41
+  },
+  {
+   "page": "/firmware/cyber-controller",
+   "clicks": 2,
+   "impressions": 72,
+   "position": 5.82
+  },
+  {
+   "page": "/firmware/m5-palnagotchi",
+   "clicks": 3,
+   "impressions": 71,
+   "position": 5.32
+  },
+  {
+   "page": "/firmware/m5apps",
+   "clicks": 2,
+   "impressions": 71,
+   "position": 10.73
+  },
+  {
+   "page": "/parts/esp32",
+   "clicks": 0,
+   "impressions": 70,
+   "position": 18.73
+  },
+  {
+   "page": "/firmware/microgroove",
+   "clicks": 4,
+   "impressions": 64,
+   "position": 6.69
+  },
+  {
+   "page": "/firmware/esp-claw",
+   "clicks": 1,
+   "impressions": 61,
+   "position": 10.72
+  },
+  {
+   "page": "/parts/esp32-h2",
+   "clicks": 0,
+   "impressions": 61,
+   "position": 32.74
+  },
+  {
+   "page": "/",
+   "clicks": 10,
+   "impressions": 60,
+   "position": 8.37
+  },
+  {
+   "page": "/firmware/micro-journal",
+   "clicks": 3,
+   "impressions": 57,
+   "position": 8.02
+  },
+  {
+   "page": "/brands/freenove",
+   "clicks": 0,
+   "impressions": 54,
+   "position": 11.04
+  },
+  {
+   "page": "/parts/esp32-p4",
+   "clicks": 0,
+   "impressions": 53,
+   "position": 30.81
+  },
+  {
+   "page": "/parts/esp32-c61",
+   "clicks": 0,
+   "impressions": 52,
+   "position": 12.19
+  },
+  {
+   "page": "/firmware/boot-linux-esp32s3-playground",
+   "clicks": 2,
+   "impressions": 50,
+   "position": 12.6
+  },
+  {
+   "page": "/parts/m5cardputer",
+   "clicks": 1,
+   "impressions": 50,
+   "position": 7.68
+  },
+  {
+   "page": "/parts/adafruit-feather-esp32-c6",
+   "clicks": 0,
+   "impressions": 47,
+   "position": 29.06
+  },
+  {
+   "page": "/firmware/stellar-map",
+   "clicks": 4,
+   "impressions": 42,
+   "position": 5.45
+  },
+  {
+   "page": "/firmware/furble",
+   "clicks": 1,
+   "impressions": 41,
+   "position": 12.12
+  },
+  {
+   "page": "/parts/adafruit-feather-esp32-s3-no-psram",
+   "clicks": 0,
+   "impressions": 41,
+   "position": 30.83
+  },
+  {
+   "page": "/firmware/esp32-homekit-remote",
+   "clicks": 2,
+   "impressions": 39,
+   "position": 7.9
+  },
+  {
+   "page": "/firmware/agent-pilot-m5sticks3",
+   "clicks": 0,
+   "impressions": 37,
+   "position": 6.76
+  },
+  {
+   "page": "/firmware/wifi-capture-page-m5cardputer",
+   "clicks": 2,
+   "impressions": 36,
+   "position": 8.33
+  },
+  {
+   "page": "/firmware/meshtastic-adv",
+   "clicks": 0,
+   "impressions": 35,
+   "position": 6.74
+  },
+  {
+   "page": "/parts/lolin-s3-mini",
+   "clicks": 0,
+   "impressions": 34,
+   "position": 6.62
+  },
+  {
+   "page": "/parts/lolin-s3",
+   "clicks": 1,
+   "impressions": 33,
+   "position": 7.03
+  },
+  {
+   "page": "/firmware/cardputergpsmap",
+   "clicks": 1,
+   "impressions": 31,
+   "position": 6.9
+  },
+  {
+   "page": "/firmware/esp32-bit-pirate",
+   "clicks": 0,
+   "impressions": 30,
+   "position": 29.23
+  },
+  {
+   "page": "/firmware/cardputer-microhydra",
+   "clicks": 0,
+   "impressions": 28,
+   "position": 5.04
+  },
+  {
+   "page": "/how-we-work",
+   "clicks": 0,
+   "impressions": 28,
+   "position": 4.11
+  },
+  {
+   "page": "/parts/beetle-esp32-c6",
+   "clicks": 0,
+   "impressions": 27,
+   "position": 6.89
+  },
+  {
+   "page": "/firmware/ai-cardputer-adv-a-portable-ai-assistant",
+   "clicks": 1,
+   "impressions": 26,
+   "position": 9.04
+  },
+  {
+   "page": "/parts/freenove-fnk0104a",
+   "clicks": 0,
+   "impressions": 26,
+   "position": 7.69
+  },
+  {
+   "page": "/firmware/openhasp",
+   "clicks": 1,
+   "impressions": 25,
+   "position": 7.92
+  },
+  {
+   "page": "/firmware/pyxis",
+   "clicks": 1,
+   "impressions": 24,
+   "position": 6.92
+  },
+  {
+   "page": "/brands/m5stack",
+   "clicks": 1,
+   "impressions": 23,
+   "position": 26.13
+  },
+  {
+   "page": "/parts/waveshare-esp32-s3-touch-lcd-349",
+   "clicks": 0,
+   "impressions": 23,
+   "position": 16.57
+  },
+  {
+   "page": "/parts/xiao-esp32c6",
+   "clicks": 0,
+   "impressions": 23,
+   "position": 17.74
+  },
+  {
+   "page": "/brands/unexpected-maker",
+   "clicks": 1,
+   "impressions": 22,
+   "position": 7.64
+  },
+  {
+   "page": "/parts/adafruit-matrixportal-s3",
+   "clicks": 1,
+   "impressions": 22,
+   "position": 7.55
+  },
+  {
+   "page": "/firmware/pigtail",
+   "clicks": 1,
+   "impressions": 21,
+   "position": 5.86
+  },
+  {
+   "page": "/parts/lolin-d32-pro",
+   "clicks": 0,
+   "impressions": 21,
+   "position": 5.57
+  },
+  {
+   "page": "/parts/m5stack-papers3",
+   "clicks": 1,
+   "impressions": 21,
+   "position": 10.1
+  },
+  {
+   "page": "/brands/waveshare",
+   "clicks": 0,
+   "impressions": 20,
+   "position": 7.5
+  },
+  {
+   "page": "/firmware/cardputer-iss-tracker",
+   "clicks": 0,
+   "impressions": 20,
+   "position": 6.6
+  },
+  {
+   "page": "/firmware/nucleoos",
+   "clicks": 1,
+   "impressions": 20,
+   "position": 5.4
+  },
+  {
+   "page": "/parts/firebeetle-2-esp32-c6",
+   "clicks": 0,
+   "impressions": 20,
+   "position": 12.3
+  },
+  {
+   "page": "/parts/firebeetle-2-esp32-s3",
+   "clicks": 0,
+   "impressions": 20,
+   "position": 7.1
+  },
+  {
+   "page": "/firmware/m5hamradio",
+   "clicks": 2,
+   "impressions": 19,
+   "position": 11.37
+  },
+  {
+   "page": "/firmware/t-deck",
+   "clicks": 0,
+   "impressions": 19,
+   "position": 8.21
+  },
+  {
+   "page": "/parts/esp32-c5-devkitc-1",
+   "clicks": 1,
+   "impressions": 19,
+   "position": 5.21
+  },
+  {
+   "page": "/firmware/birdnetgo-m5stack-atom-echo-rtsp-mic",
+   "clicks": 0,
+   "impressions": 18,
+   "position": 6.39
+  },
+  {
+   "page": "/firmware/tiny-journal",
+   "clicks": 2,
+   "impressions": 18,
+   "position": 25.06
+  },
+  {
+   "page": "/firmware/ghostble",
+   "clicks": 1,
+   "impressions": 17,
+   "position": 5.35
+  },
+  {
+   "page": "/firmware/m5stack-avatar-mic",
+   "clicks": 0,
+   "impressions": 17,
+   "position": 7.47
+  },
+  {
+   "page": "/brands/seeed",
+   "clicks": 0,
+   "impressions": 16,
+   "position": 9.25
+  },
+  {
+   "page": "/firmware/pocketpedia",
+   "clicks": 0,
+   "impressions": 16,
+   "position": 6.38
+  },
+  {
+   "page": "/parts/lilygo-t5-epaper-s3-pro",
+   "clicks": 0,
+   "impressions": 16,
+   "position": 7.19
+  },
+  {
+   "page": "/parts/m5stamp-s3",
+   "clicks": 0,
+   "impressions": 16,
+   "position": 8.31
+  },
+  {
+   "page": "/brands/adafruit",
+   "clicks": 2,
+   "impressions": 15,
+   "position": 20.53
+  },
+  {
+   "page": "/firmware/luxdmx",
+   "clicks": 0,
+   "impressions": 15,
+   "position": 4.33
+  },
+  {
+   "page": "/firmware/raising-hell-cardputer",
+   "clicks": 0,
+   "impressions": 14,
+   "position": 6.29
+  },
+  {
+   "page": "/parts/m5atoms3",
+   "clicks": 0,
+   "impressions": 14,
+   "position": 12.57
+  },
+  {
+   "page": "/parts/m5nanoc6",
+   "clicks": 0,
+   "impressions": 14,
+   "position": 8.07
+  },
+  {
+   "page": "/firmware/bbn-m5stack-tough",
+   "clicks": 0,
+   "impressions": 13,
+   "position": 9.92
+  },
+  {
+   "page": "/firmware/cardputer-adv-wifi-ble-radar",
+   "clicks": 0,
+   "impressions": 13,
+   "position": 6.08
+  },
+  {
+   "page": "/firmware/marauder-t-display-ttgo",
+   "clicks": 0,
+   "impressions": 13,
+   "position": 7.08
+  },
+  {
+   "page": "/firmware/miniacid",
+   "clicks": 1,
+   "impressions": 13,
+   "position": 5.62
+  },
+  {
+   "page": "/firmware/wadamesh",
+   "clicks": 0,
+   "impressions": 13,
+   "position": 7.46
+  },
+  {
+   "page": "/parts/firebeetle-esp32",
+   "clicks": 1,
+   "impressions": 13,
+   "position": 10.0
+  },
+  {
+   "page": "/firmware/draftling",
+   "clicks": 0,
+   "impressions": 12,
+   "position": 6.0
+  },
+  {
+   "page": "/firmware/m5cardputer-userdemo",
+   "clicks": 0,
+   "impressions": 12,
+   "position": 8.83
+  },
+  {
+   "page": "/firmware/xiao-esp32c6-sketches",
+   "clicks": 0,
+   "impressions": 12,
+   "position": 11.17
+  },
+  {
+   "page": "/parts/elecrow-crowpanel-esp32-s3-579-epaper",
+   "clicks": 0,
+   "impressions": 12,
+   "position": 9.67
+  },
+  {
+   "page": "/parts/xiao-esp32c3",
+   "clicks": 0,
+   "impressions": 12,
+   "position": 15.75
+  },
+  {
+   "page": "/brands/lilygo",
+   "clicks": 0,
+   "impressions": 11,
+   "position": 36.09
+  },
+  {
+   "page": "/firmware/little-devhelper",
+   "clicks": 0,
+   "impressions": 11,
+   "position": 14.55
+  },
+  {
+   "page": "/firmware/ratcom",
+   "clicks": 1,
+   "impressions": 11,
+   "position": 5.73
+  },
+  {
+   "page": "/parts/adafruit-magtag",
+   "clicks": 0,
+   "impressions": 11,
+   "position": 17.36
+  },
+  {
+   "page": "/parts/esp32-ethernet-kit",
+   "clicks": 0,
+   "impressions": 11,
+   "position": 11.64
+  },
+  {
+   "page": "/brands/sparkfun",
+   "clicks": 0,
+   "impressions": 10,
+   "position": 41.2
+  },
+  {
+   "page": "/firmware/breezybox-cardputer",
+   "clicks": 0,
+   "impressions": 10,
+   "position": 5.7
+  },
+  {
+   "page": "/firmware/eink-calendar-display",
+   "clicks": 0,
+   "impressions": 10,
+   "position": 5.6
+  },
+  {
+   "page": "/firmware/trail-mate",
+   "clicks": 1,
+   "impressions": 10,
+   "position": 5.3
+  },
+  {
+   "page": "/parts/doit-espduino-32",
+   "clicks": 1,
+   "impressions": 10,
+   "position": 12.5
+  },
+  {
+   "page": "/parts/esp32-s3-devkitc-1",
+   "clicks": 0,
+   "impressions": 10,
+   "position": 7.0
+  },
+  {
+   "page": "/parts/heltec-wifi-lora-32-v4",
+   "clicks": 0,
+   "impressions": 10,
+   "position": 6.4
+  },
+  {
+   "page": "/parts/lolin-s2-mini",
+   "clicks": 0,
+   "impressions": 10,
+   "position": 6.6
+  },
+  {
+   "page": "/firmware/mp3playerform5cardputer",
+   "clicks": 1,
+   "impressions": 9,
+   "position": 8.33
+  },
+  {
+   "page": "/parts/adafruit-sparkle-motion",
+   "clicks": 0,
+   "impressions": 9,
+   "position": 16.56
+  },
+  {
+   "page": "/parts/lilygo-t-display-s3-amoled",
+   "clicks": 0,
+   "impressions": 9,
+   "position": 9.44
+  },
+  {
+   "page": "/parts/m5stack-cores3",
+   "clicks": 0,
+   "impressions": 9,
+   "position": 4.33
+  },
+  {
+   "page": "/firmware/ai-stackchan2-readme",
+   "clicks": 0,
+   "impressions": 8,
+   "position": 6.88
+  },
+  {
+   "page": "/firmware/esp32-wifi-hash-monster",
+   "clicks": 1,
+   "impressions": 8,
+   "position": 5.0
+  },
+  {
+   "page": "/firmware/esp32cam-onvif",
+   "clicks": 0,
+   "impressions": 8,
+   "position": 5.25
+  },
+  {
+   "page": "/firmware/m5cardputer-chat-with-gemini-api",
+   "clicks": 1,
+   "impressions": 8,
+   "position": 5.25
+  },
+  {
+   "page": "/firmware/orca-one",
+   "clicks": 1,
+   "impressions": 8,
+   "position": 5.5
+  },
+  {
+   "page": "/parts/esp32-lyrat",
+   "clicks": 0,
+   "impressions": 8,
+   "position": 10.0
+  },
+  {
+   "page": "/parts/esp32-s2-saola-1",
+   "clicks": 0,
+   "impressions": 8,
+   "position": 8.0
+  },
+  {
+   "page": "/parts/m5atoms3-lite",
+   "clicks": 0,
+   "impressions": 8,
+   "position": 11.25
+  },
+  {
+   "page": "/firmware/nyan",
+   "clicks": 0,
+   "impressions": 7,
+   "position": 7.29
+  },
+  {
+   "page": "/firmware/xadas-hud-link",
+   "clicks": 0,
+   "impressions": 7,
+   "position": 7.14
+  },
+  {
+   "page": "/parts/um-nanos3",
+   "clicks": 0,
+   "impressions": 7,
+   "position": 9.14
+  },
+  {
+   "page": "/brands",
+   "clicks": 0,
+   "impressions": 6,
+   "position": 7.33
+  },
+  {
+   "page": "/firmware/breach-os",
+   "clicks": 1,
+   "impressions": 6,
+   "position": 4.33
+  },
+  {
+   "page": "/firmware/cardputer-ai",
+   "clicks": 0,
+   "impressions": 6,
+   "position": 6.67
+  },
+  {
+   "page": "/firmware/claude-desktop-buddy-cardputer",
+   "clicks": 0,
+   "impressions": 6,
+   "position": 6.67
+  },
+  {
+   "page": "/firmware/esp32-bootloader",
+   "clicks": 1,
+   "impressions": 6,
+   "position": 8.5
+  },
+  {
+   "page": "/firmware/m5cardputer-sun-rider",
+   "clicks": 1,
+   "impressions": 6,
+   "position": 10.5
+  },
+  {
+   "page": "/firmware/meshcoreterm",
+   "clicks": 0,
+   "impressions": 6,
+   "position": 6.83
+  },
+  {
+   "page": "/firmware/solotputer",
+   "clicks": 3,
+   "impressions": 6,
+   "position": 3.5
+  },
+  {
+   "page": "/parts/adafruit-feather-esp32-s2-reverse-tft",
+   "clicks": 0,
+   "impressions": 6,
+   "position": 28.5
+  },
+  {
+   "page": "/parts/adafruit-feather-esp32-s3-tft",
+   "clicks": 0,
+   "impressions": 6,
+   "position": 6.0
+  },
+  {
+   "page": "/parts/heltec-wireless-stick-v3",
+   "clicks": 0,
+   "impressions": 6,
+   "position": 7.33
+  },
+  {
+   "page": "/parts/lilygo-t-dongle-s3",
+   "clicks": 0,
+   "impressions": 6,
+   "position": 9.5
+  },
+  {
+   "page": "/parts/m5stamp-c3",
+   "clicks": 0,
+   "impressions": 6,
+   "position": 9.67
+  },
+  {
+   "page": "/parts/m5stick-cplus",
+   "clicks": 0,
+   "impressions": 6,
+   "position": 7.83
+  },
+  {
+   "page": "/parts/xiao-esp32s3",
+   "clicks": 0,
+   "impressions": 6,
+   "position": 7.83
+  },
+  {
+   "page": "/brands/espressif",
+   "clicks": 0,
+   "impressions": 5,
+   "position": 56.6
+  },
+  {
+   "page": "/firmware/cardputer-abs-b-radar",
+   "clicks": 0,
+   "impressions": 5,
+   "position": 6.6
+  },
+  {
+   "page": "/firmware/cardradio",
+   "clicks": 1,
+   "impressions": 5,
+   "position": 4.2
+  },
+  {
+   "page": "/firmware/m5cardputer-voice-changer",
+   "clicks": 0,
+   "impressions": 5,
+   "position": 5.2
+  },
+  {
+   "page": "/firmware/mclite",
+   "clicks": 0,
+   "impressions": 5,
+   "position": 7.2
+  },
+  {
+   "page": "/firmware/microcast",
+   "clicks": 0,
+   "impressions": 5,
+   "position": 9.0
+  },
+  {
+   "page": "/parts/adafruit-feather-esp32-v2",
+   "clicks": 0,
+   "impressions": 5,
+   "position": 11.8
+  },
+  {
+   "page": "/parts/adafruit-metro-esp32-s3",
+   "clicks": 0,
+   "impressions": 5,
+   "position": 5.4
+  },
+  {
+   "page": "/parts/firebeetle-2-esp32-e",
+   "clicks": 0,
+   "impressions": 5,
+   "position": 13.8
+  },
+  {
+   "page": "/parts/lilygo-t-deck",
+   "clicks": 0,
+   "impressions": 5,
+   "position": 8.4
+  },
+  {
+   "page": "/parts/romeo-esp32-s3",
+   "clicks": 0,
+   "impressions": 5,
+   "position": 26.8
+  },
+  {
+   "page": "/firmware/badcard",
+   "clicks": 1,
+   "impressions": 4,
+   "position": 3.25
+  },
+  {
+   "page": "/firmware/bonsai-gtd-adv",
+   "clicks": 1,
+   "impressions": 4,
+   "position": 3.75
+  },
+  {
+   "page": "/firmware/cardputer-drums",
+   "clicks": 1,
+   "impressions": 4,
+   "position": 1.0
+  },
+  {
+   "page": "/firmware/esp32-r4sgate-for-redmond",
+   "clicks": 0,
+   "impressions": 4,
+   "position": 6.75
+  },
+  {
+   "page": "/firmware/interactivesetup-m5cardputer-sshclient",
+   "clicks": 0,
+   "impressions": 4,
+   "position": 7.5
+  },
+  {
+   "page": "/firmware/pip-boy-weather-clock",
+   "clicks": 0,
+   "impressions": 4,
+   "position": 6.5
+  },
+  {
+   "page": "/firmware/saturn",
+   "clicks": 0,
+   "impressions": 4,
+   "position": 5.0
+  },
+  {
+   "page": "/firmware/tiny-engineer",
+   "clicks": 1,
+   "impressions": 4,
+   "position": 4.0
+  },
+  {
+   "page": "/parts/adafruit-qt-py-esp32-s3-no-psram",
+   "clicks": 0,
+   "impressions": 4,
+   "position": 6.5
+  },
+  {
+   "page": "/parts/beetle-esp32-c3",
+   "clicks": 0,
+   "impressions": 4,
+   "position": 13.25
+  },
+  {
+   "page": "/parts/esp32-c61-devkitc-1",
+   "clicks": 0,
+   "impressions": 4,
+   "position": 11.5
+  },
+  {
+   "page": "/parts/esp32-pico-kit",
+   "clicks": 0,
+   "impressions": 4,
+   "position": 9.0
+  },
+  {
+   "page": "/parts/soldered-inkplate-6",
+   "clicks": 0,
+   "impressions": 4,
+   "position": 7.5
+  },
+  {
+   "page": "/parts/xiao-esp32c5",
+   "clicks": 0,
+   "impressions": 4,
+   "position": 7.0
+  },
+  {
+   "page": "/brands/lcdwiki",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 8.0
+  },
+  {
+   "page": "/firmware/acid-drop",
+   "clicks": 1,
+   "impressions": 3,
+   "position": 4.67
+  },
+  {
+   "page": "/firmware/atom-watch",
+   "clicks": 1,
+   "impressions": 3,
+   "position": 8.33
+  },
+  {
+   "page": "/firmware/bitmap16dx",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 6.33
+  },
+  {
+   "page": "/firmware/infiltra",
+   "clicks": 1,
+   "impressions": 3,
+   "position": 2.67
+  },
+  {
+   "page": "/firmware/m5stamp-c3dev",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 9.67
+  },
+  {
+   "page": "/firmware/paperweb",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 4.67
+  },
+  {
+   "page": "/firmware/sondedeck",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 6.67
+  },
+  {
+   "page": "/firmware/taskhub-for-sticks3",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 9.67
+  },
+  {
+   "page": "/parts/adafruit-feather-esp32-s3-reverse-tft",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 4.0
+  },
+  {
+   "page": "/parts/heltec-wifi-kit-32-v3",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 4.0
+  },
+  {
+   "page": "/parts/heltec-wireless-tracker",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 6.0
+  },
+  {
+   "page": "/parts/lilygo-t-display",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 15.0
+  },
+  {
+   "page": "/parts/lilygo-t-display-s3",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 4.0
+  },
+  {
+   "page": "/parts/lilygo-t-watch-s3",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 4.67
+  },
+  {
+   "page": "/parts/sparkfun-iot-redboard-esp32",
+   "clicks": 0,
+   "impressions": 3,
+   "position": 12.67
+  },
+  {
+   "page": "/brands/elecrow",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 23.5
+  },
+  {
+   "page": "/brands/heltec",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 23.5
+  },
+  {
+   "page": "/brands/soldered",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 10.5
+  },
+  {
+   "page": "/firmware/cardputer-morse-trainer",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 5.0
+  },
+  {
+   "page": "/firmware/cardskimmerdetector-m5cardputer",
+   "clicks": 1,
+   "impressions": 2,
+   "position": 2.0
+  },
+  {
+   "page": "/firmware/clawputer",
+   "clicks": 1,
+   "impressions": 2,
+   "position": 22.0
+  },
+  {
+   "page": "/firmware/codebuddy",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 4.5
+  },
+  {
+   "page": "/firmware/deskpet-firmware",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 6.5
+  },
+  {
+   "page": "/firmware/doutor-vpd",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 14.5
+  },
+  {
+   "page": "/firmware/fennek",
+   "clicks": 1,
+   "impressions": 2,
+   "position": 3.5
+  },
+  {
+   "page": "/firmware/heltec-esp32-lora-v3",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 16.0
+  },
+  {
+   "page": "/firmware/m5isobusvt",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 5.5
+  },
+  {
+   "page": "/firmware/m5stack-sd-updater",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 32.0
+  },
+  {
+   "page": "/firmware/minigotchi-esp32",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 3.5
+  },
+  {
+   "page": "/firmware/plai",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 8.5
+  },
+  {
+   "page": "/firmware/pult",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 3.0
+  },
+  {
+   "page": "/firmware/tinytosh",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 6.0
+  },
+  {
+   "page": "/parts/adafruit-qt-py-esp32-s3",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 12.5
+  },
+  {
+   "page": "/parts/esp8684-devkitm-1",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 21.5
+  },
+  {
+   "page": "/parts/heltec-wireless-paper",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 23.0
+  },
+  {
+   "page": "/parts/lilygo-t-beam",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 3.0
+  },
+  {
+   "page": "/parts/m5atom-lite",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 8.5
+  },
+  {
+   "page": "/parts/sparkfun-thing-plus-esp32-wroom",
+   "clicks": 0,
+   "impressions": 2,
+   "position": 7.0
+  },
+  {
+   "page": "/atlas",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 1.0
+  },
+  {
+   "page": "/compare",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 1.0
+  },
+  {
+   "page": "/firmware/archy-radio",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 11.0
+  },
+  {
+   "page": "/firmware/bytebed",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 9.0
+  },
+  {
+   "page": "/firmware/c-p-s-cardputer-syhnth",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 9.0
+  },
+  {
+   "page": "/firmware/cardputerlorachat",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 4.0
+  },
+  {
+   "page": "/firmware/circuitpython",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 38.0
+  },
+  {
+   "page": "/firmware/clawy",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 1.0
+  },
+  {
+   "page": "/firmware/dualpid",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 6.0
+  },
+  {
+   "page": "/firmware/ens160-aht21",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 9.0
+  },
+  {
+   "page": "/firmware/inw-mesh",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 11.0
+  },
+  {
+   "page": "/firmware/lilyshark",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 7.0
+  },
+  {
+   "page": "/firmware/loa-ting-releases",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 3.0
+  },
+  {
+   "page": "/firmware/m5-clicker-hamster",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 1.0
+  },
+  {
+   "page": "/firmware/m5cardputer-display-off",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 2.0
+  },
+  {
+   "page": "/firmware/pathshield",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 10.0
+  },
+  {
+   "page": "/firmware/pd-camera-m5",
+   "clicks": 1,
+   "impressions": 1,
+   "position": 3.0
+  },
+  {
+   "page": "/firmware/pydos",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 4.0
+  },
+  {
+   "page": "/firmware/qbit",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 5.0
+  },
+  {
+   "page": "/firmware/tinytron",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 9.0
+  },
+  {
+   "page": "/firmware/unigeek",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 7.0
+  },
+  {
+   "page": "/firmware/zapbox",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 4.0
+  },
+  {
+   "page": "/parts/adafruit-feather-esp32-s3",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 4.0
+  },
+  {
+   "page": "/parts/adafruit-funhouse",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 1.0
+  },
+  {
+   "page": "/parts/adafruit-huzzah32-esp32-feather",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 11.0
+  },
+  {
+   "page": "/parts/adafruit-itsybitsy-esp32",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 7.0
+  },
+  {
+   "page": "/parts/adafruit-qt-py-esp32-c3",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 7.0
+  },
+  {
+   "page": "/parts/adafruit-sparkle-motion-mini",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 8.0
+  },
+  {
+   "page": "/parts/esp32-c3-devkitc-02",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 7.0
+  },
+  {
+   "page": "/parts/esp32-c3-mini-1",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 9.0
+  },
+  {
+   "page": "/parts/esp32-c6-devkitc-1",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 17.0
+  },
+  {
+   "page": "/parts/esp32-s2-devkitc-1",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 12.0
+  },
+  {
+   "page": "/parts/esp32-s3-devkitm-1",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 4.0
+  },
+  {
+   "page": "/parts/lilygo-t-embed",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 10.0
+  },
+  {
+   "page": "/parts/lolin-c3-mini",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 7.0
+  },
+  {
+   "page": "/parts/m5dial",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 8.0
+  },
+  {
+   "page": "/parts/m5stack-core2",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 10.0
+  },
+  {
+   "page": "/parts/soldered-inkplate-2",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 9.0
+  },
+  {
+   "page": "/parts/soldered-inkplate-6color",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 1.0
+  },
+  {
+   "page": "/parts/sparkfun-esp32-thing",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 10.0
+  },
+  {
+   "page": "/parts/sparkfun-micromod-esp32-processor",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 10.0
+  },
+  {
+   "page": "/parts/sparkfun-thing-plus-esp32-s2-wroom",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 7.0
+  },
+  {
+   "page": "/parts/um-pros3",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 6.0
+  },
+  {
+   "page": "/parts/um-tinys3",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 9.0
+  }
+ ]
+}
